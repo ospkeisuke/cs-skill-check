@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.3 DNSを狙う攻撃 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="DNSのどこが狙われるのかを、端末やルーターの設定、キャッシュDNSサーバー、ドメインとレコードの管理に分けて整理し、キャッシュポイズニングの仕組みと対策（問い合わせの番号とポート番号のランダム化、DNSSEC）、ルーターの設定の書き換えへの備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.3 DNSを狙う攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.3</span>
+        </div>
+        <h1 class="article-hero__title">DNSを狙う攻撃</h1>
+        <p class="article-hero__lead">正しいドメイン名を入力しても、DNSの答えがすり替えられていれば、偽のサイトへ連れて行かれます。3.8では、DNSが狙われると何が起きるかを学びました。この節では、DNSの仕組みのどこが狙われるのかを整理し、それぞれの攻撃の仕組みと備えを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">DNSのどこが狙われるのか</a></li>
+            <li><a href="#poisoning">キャッシュポイズニング</a></li>
+            <li><a href="#settings">ルーターや端末の設定の書き換え</a></li>
+            <li><a href="#defend">DNSを守る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">DNSのどこが狙われるのか</h2></div>
+        <div class="article-content">
+          <p>3.8で学んだように、名前解決には、端末、端末が問い合わせるキャッシュDNSサーバー、ドメインの情報を持つ権威DNSサーバーが関わります。攻撃者は、この流れのどこかで答えをすり替えようとします。また、DNSそのものを、ほかの攻撃の道具として使うこともあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-4　DNSを狙う攻撃の種類</caption>
+          <thead><tr><th scope="col">狙われる場所</th><th scope="col">攻撃</th><th scope="col">起きること</th><th scope="col">扱う節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末やルーターの設定</th><td>問い合わせ先のDNSサーバーを、攻撃者のものに書き換える</td><td>その端末や、そのルーターにつながるすべての端末が、偽の答えを受け取る</td><td>この節</td></tr>
+          <tr><th scope="row">キャッシュDNSサーバー</th><td>偽の答えを覚え込ませる（キャッシュポイズニング）</td><td>そのサーバーを使う多くの利用者が、偽のサイトへ誘導される</td><td>この節</td></tr>
+          <tr><th scope="row">ドメインとレコードの管理</th><td>ドメインの管理画面のアカウントを乗っ取る。使われなくなったレコードを悪用する</td><td>自社のドメイン名そのものが、攻撃者の思いどおりに使われる</td><td>9.7、第16章</td></tr>
+          <tr><th scope="row">外から問い合わせを受け付けるDNSサーバー</th><td>DNSサーバーを、増幅の道具として使う</td><td>そのサーバーが、ほかの組織へのDDoS攻撃に加担する</td><td>11.4</td></tr>
+          <tr><th scope="row">DNSの通信</th><td>問い合わせに見せかけて、情報や指示をやり取りする</td><td>マルウェアの通信が、ふつうのDNSに紛れる</td><td>10.7、第23章</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="poisoning" aria-labelledby="h-poisoning">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-poisoning">キャッシュポイズニング</h2></div>
+        <div class="article-content">
+          <p>キャッシュDNSサーバーは、一度調べた答えを、決められた時間だけ覚えておきます（3.8）。この仕組みを悪用し、偽の答えを覚え込ませる攻撃を<strong>DNSキャッシュポイズニング</strong>と呼びます。「.jp」のドメイン名の登録管理を担うJPRS（日本レジストリサービス）は、偽のDNSの応答をキャッシュさせることで、利用者を攻撃者の用意したサーバーに誘導し、フィッシングやメールの盗み取りなどを図る攻撃と説明しています。</p>
+          <p>キャッシュDNSサーバーが権威DNSサーバーに問い合わせると、攻撃者は、本物の答えが届く前に、偽の答えを大量に送りつけようとします。偽の答えが受け入れられるには、問い合わせに付けられた番号（ID）や、問い合わせに使ったポート番号などが一致している必要があります。</p>
+          <ul class="dot-list">
+          <li>2008年に、この攻撃を以前より成功させやすくする方法が公表され、多くのDNSの製品が対策を求められました（CERT/CC VU#800113）</li>
+          <li>対策として、RFC 5452は、問い合わせの番号と、送り出すポート番号を、予測できない値にすることを求めています。偽の答えが一致する確率が下がり、攻撃が難しくなります</li>
+          <li>さらに根本的な対策が<strong>DNSSEC</strong>です。権威DNSサーバーの答えに電子署名（8.6）を付け、キャッシュDNSサーバーが署名を検証することで、偽の答えを見分けられます</li>
+          </ul>
+          <p>ただし、DNSSECが働くのは、<span class="marker">ドメインの側が署名し、問い合わせるキャッシュDNSサーバーの側が検証している場合だけ</span>です。3.8で学んだように、使われているかどうかはドメインによって違います。そのため、利用者の側では、HTTPSの証明書の確認が、偽のサイトに気付く大切な手がかりであり続けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="settings" aria-labelledby="h-settings">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-settings">ルーターや端末の設定の書き換え</h2></div>
+        <div class="article-content">
+          <p>3.9で学んだように、端末が使うDNSサーバーは、多くの場合、ルーターがDHCPで配っています。そのため、<span class="marker">ルーターの設定一つを書き換えられると、そこにつながるすべての端末が、攻撃者のDNSサーバーに問い合わせる</span>ことになります。</p>
+          <p>ルーターの設定が書き換えられる主な原因は、3.11で学んだ、初期のままの管理パスワード、更新されていないファームウェア、インターネット側に公開された管理の画面です。マルウェアが、端末そのもののDNSの設定を書き換えることもあります。</p>
+          <p>書き換えられても、利用者の画面にはほとんど変化がありません。偽のサイトへ誘導されたときに気付く手がかりは、11.1と同じく、証明書のエラーです。エラーが出たら先に進まず、報告します（8.10）。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p class="box__title">「アドレス欄の名前が正しければ、本物のサイトにつながっている」</p>
+          <p>アドレス欄の名前は、利用者が入力したものです。DNSの答えがすり替えられていれば、正しい名前のまま、別のIPアドレスのサーバーにつながります。名前が正しいことに加えて、証明書のエラーが出ていないことを確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">DNSを守る</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-5　DNSを狙う攻撃への主な備え</caption>
+          <thead><tr><th scope="col">守る場所</th><th scope="col">備え</th><th scope="col">詳しく学ぶ章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末とルーター</th><td>使うDNSサーバーを決め、ルーターと端末の設定が変わっていないかを確かめる。ルーターの管理パスワードを変え、ファームウェアを更新し、管理の画面を公開しない</td><td>第14章、第15章</td></tr>
+          <tr><th scope="row">キャッシュDNSサーバー</th><td>DNSSECの検証や、問い合わせのランダム化に対応したものを使う。外部の不特定の相手からの問い合わせを受け付けない（11.4）</td><td>第15章</td></tr>
+          <tr><th scope="row">自社のドメイン</th><td>ドメインの管理画面のアカウントを強い認証で守る（3.8、5.8）。使っていないレコードを削除する（9.7）。DNSSECの署名を検討する</td><td>第16章</td></tr>
+          <tr><th scope="row">気付く仕組み</th><td>DNSの問い合わせの記録を残し、見慣れない宛先や、急な問い合わせの増加に気付けるようにする</td><td>第15章、第23章</td></tr>
+          </tbody></table></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">営業所のルーターのDNSの設定</p>
+          <p>3.11で、営業所のWi-Fiルーターは家庭向けの機種で、管理パスワードを変えてファームウェアを更新し、本社と同じ管理ができる機器への入れ替えを計画していました。情報システム担当者は、入れ替えまでの間に、このルーターのDNSの設定を確かめることにしました。</p>
+          <p>管理の画面で見ると、DHCPで配っているDNSサーバーは、契約している通信事業者が案内しているものと同じで、インターネット側から管理の画面に接続する機能も無効でした。担当者は、確かめた日付と設定の内容を記録し、毎月のVPN装置の確認（3.12）と同じ日に、営業所のルーターの設定も見ることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>DNSは、端末やルーターの設定、キャッシュDNSサーバー、ドメインとレコードの管理の、それぞれが狙われる</li>
+            <li>キャッシュポイズニングは、キャッシュDNSサーバーに偽の答えを覚え込ませ、多くの利用者を偽のサイトへ誘導する</li>
+            <li>問い合わせの番号とポート番号のランダム化が攻撃を難しくし、DNSSECは署名で偽の答えを見分ける</li>
+            <li>ルーターのDNSの設定を書き換えられると、つながるすべての端末が影響を受ける</li>
+            <li>正しい名前でも偽のサイトにつながることがあるため、証明書のエラーを手がかりにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>DNSキャッシュポイズニング<small>DNS Cache Poisoning</small></dt><dd>キャッシュDNSサーバーに偽の答えを覚え込ませ、利用者を偽のサーバーへ誘導する攻撃。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>DNSSEC<small>DNS Security Extensions</small></dt><dd>DNSの答えに電子署名を付け、偽の答えを見分けられるようにする仕組み。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>DNSの設定の書き換え</dt><dd>端末やルーターが問い合わせるDNSサーバーを、攻撃者のものに変えること。</dd></div>
+            <div class="terms__item"><dt>ドメインの乗っ取り</dt><dd>ドメインの管理画面のアカウントなどを奪い、ドメイン名を攻撃者の思いどおりに使うこと。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">キャッシュDNSサーバーに偽の答えを覚え込ませる攻撃の影響として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>その攻撃をした攻撃者の端末だけが、偽のサイトにつながる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>そのキャッシュDNSサーバーを使う多くの利用者が、偽のサイトへ誘導される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>権威DNSサーバーの登録情報が、自動的に削除される</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　覚え込まされた答えは、そのサーバーを使う多くの利用者に返されます。<a href="#poisoning">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">DNSSECは、どのドメインの問い合わせにも自動的に働くため、利用者は証明書のエラーを気にしなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　DNSSECは、ドメインの側が署名し、キャッシュDNSサーバーの側が検証している場合に働きます。<a href="#poisoning">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">営業所のルーターのDNSの設定が攻撃者に書き換えられた場合に起きることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ルーターがDHCPで配る設定を通じて、営業所のすべての端末が攻撃者のDNSサーバーに問い合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>営業所の端末のストレージが暗号化される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>営業所の端末だけ、インターネットにまったくつながらなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ルーターの設定一つで、つながるすべての端末が影響を受けます。<a href="#settings">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">自社のドメインを狙う攻撃への備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ドメインの管理画面のアカウントは、前任者の個人のメールアドレスのままにしておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>使わなくなったサブドメインのレコードも、念のため残しておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>管理画面のアカウントを強い認証で守り、使っていないレコードを削除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　3.8と9.7のCASEで見直した内容です。ドメインとレコードの管理も、攻撃対象領域の一部です。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DNSのフィルタリングと問い合わせの記録：第15章「ネットワークセキュリティ」</li>
+              <li>ドメインとレジストラ、DNS事業者の保護：第16章「メールとドメインのセキュリティ」</li>
+            </ul>
+            <p>表11-4では、外から問い合わせを受け付けるDNSサーバーが、ほかへの攻撃の道具になることにも触れました。次の節では、サービスを使えなくするDoS・DDoS攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「DNSキャッシュポイズニング」「カミンスキー型攻撃手法」（JPRS 用語辞典、株式会社日本レジストリサービス、https://jprs.jp/glossary/index.php?ID=0104）：キャッシュポイズニングの定義と、DNSSECの検証で偽の応答を検知できること</li>
+            <li>「RFC 5452 Measures for Making DNS More Resilient against Forged Answers」（IETF、2009年1月、https://www.rfc-editor.org/rfc/rfc5452）：問い合わせの番号と送信元のポート番号を予測できない値にすること</li>
+            <li>「Vulnerability Note VU#800113 Multiple DNS implementations vulnerable to cache poisoning」（CERT/CC、2008年7月8日公開、https://www.kb.cert.org/vuls/id/800113）：2008年に公表されたキャッシュポイズニングの脆弱性</li>
+            <li>「RFC 9364 DNS Security Extensions (DNSSEC)」（BCP 237、IETF、2023年2月、https://www.rfc-editor.org/rfc/rfc9364）：DNSSECの位置づけ</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-02.html"><small>PREV</small>11.2 IPアドレスの偽装</a>
+          <a class="next" href="ch11-04.html"><small>NEXT</small>11.4 DoS・DDoS攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 機密性・完全性・可用性 | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティの三要素である機密性・完全性・可用性の意味と、損なわれる例、三つを同時に考える理由、真正性・責任追跡性・否認防止・信頼性について学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.3 機密性・完全性・可用性</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.3</span>
+        </div>
+        <h1 class="article-hero__title">機密性・完全性・可用性</h1>
+        <p class="article-hero__lead">「情報を守る」とは、具体的に何を保つことなのでしょうか。情報セキュリティでは、その答えを機密性・完全性・可用性という三つの性質で表します。この節で学ぶ三つの言葉は、この資料の最後まで、対策の目的を考えるときの物差しになります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">三つの性質</a></li>
+            <li><a href="#balance">三つは同時に考える</a></li>
+            <li><a href="#others">そのほかの性質</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">三つの性質</h2></div>
+        <div class="article-content">
+          <p>1.2では、情報資産ごとに「漏れると困る」「書き換えられると困る」「使えないと困る」という違いがあることを学びました。この三つの困り方の裏返しが、情報セキュリティの三つの性質です。</p>
+
+          <h3 class="article-h3">機密性：見てよい人だけが見られる</h3>
+          <p><strong>機密性</strong>は、許可された人だけが情報を見たり使ったりでき、許可されていない人には見せないことです。英語のConfidentialityの頭文字から「C」と呼ばれることもあります。顧客データが外部に漏れると、機密性が損なわれたことになります。</p>
+
+          <h3 class="article-h3">完全性：正しく、欠けていない</h3>
+          <p><strong>完全性</strong>は、情報が正確で、欠けたり、勝手に書き換えられたりしていないことです。英語ではIntegrity（I）です。見積書の金額が誰かに書き換えられたり、データの一部が消えたりすると、完全性が損なわれます。</p>
+
+          <h3 class="article-h3">可用性：必要なときに使える</h3>
+          <p><strong>可用性</strong>は、許可された人が、必要なときに情報やシステムを使えることです。英語ではAvailability（A）です。システムが止まって注文を受けられなくなると、可用性が損なわれます。</p>
+          <p>三つの頭文字をとって、<strong>CIA</strong>と呼ぶこともあります。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-7　機密性・完全性・可用性</caption>
+              <thead>
+                <tr><th scope="col">性質</th><th scope="col">ひと言でいうと</th><th scope="col">損なわれる例</th><th scope="col">守る対策の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">機密性</th><td>見てよい人だけが見られる</td><td>顧客データの漏えい、のぞき見、メールの誤送信</td><td>アクセス権の設定、暗号化、画面ロック</td></tr>
+                <tr><th scope="row">完全性</th><td>正しく、欠けていない</td><td>データの改ざん、誤った上書き、Webページの書き換え</td><td>変更の権限を絞る、変更履歴、バックアップ</td></tr>
+                <tr><th scope="row">可用性</th><td>必要なときに使える</td><td>システムの停止、ランサムウェアによる暗号化、停電</td><td>冗長化、バックアップ、障害への備え</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>情報セキュリティとは、情報を漏らさないことだ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>漏らさないこと（機密性）は三つのうちの一つにすぎません。正しさ（完全性）や、使えること（可用性）が損なわれるのも、情報セキュリティの問題です。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="balance" aria-labelledby="h-balance">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-balance">三つは同時に考える</h2></div>
+        <div class="article-content">
+          <p>三つの性質は、一つを強めると、別の一つが弱くなることがあります。そのため、どれか一つだけを見て対策を決めると、思わぬ問題が起きます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-8　一つを強めると、別の性質に影響する例</caption>
+              <thead>
+                <tr><th scope="col">強めたもの</th><th scope="col">対策</th><th scope="col">影響を受けるもの</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">機密性</th><td>ファイルを見られる人を厳しく絞る</td><td>可用性：担当者が休むと、誰も必要なファイルを開けない</td></tr>
+                <tr><th scope="row">機密性</th><td>データを暗号化する</td><td>可用性：鍵をなくすと、正当な持ち主もデータを読めない</td></tr>
+                <tr><th scope="row">可用性</th><td>バックアップを何か所にも置く</td><td>機密性：コピーが増えるほど、漏れる場所も増える</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>どの性質をどれくらい重視するかは、資産によって違います。顧客データは機密性を、受注のシステムは可用性を、見積書は完全性を特に重視する、というように、<span class="marker">資産ごとに三つのバランスを決める</span>ことが大切です。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">対策を考えるときは「どの性質を守るための対策か」を確かめる</p>
+              <p>第6章で学ぶ画面ロックは主に機密性、バックアップは主に可用性と完全性を守る対策です。目的がわかると、対策の過不足に気付きやすくなります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="others" aria-labelledby="h-others">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-others">そのほかの性質</h2></div>
+        <div class="article-content">
+          <p>三つの性質に加えて、次のような性質も、情報セキュリティで大切にされます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-9　三つの性質に加えて大切にされる性質</caption>
+              <thead>
+                <tr><th scope="col">性質</th><th scope="col">意味</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">真正性</th><td>人や情報が、名乗っているとおりの本物であること</td><td>メールの送り主が、本当にその取引先であること</td></tr>
+                <tr><th scope="row">責任追跡性</th><td>誰が、いつ、何をしたかを後からたどれること</td><td>ファイルを書き換えた人を、記録から確認できること</td></tr>
+                <tr><th scope="row">否認防止</th><td>行ったことを、後から「やっていない」と否定できないこと</td><td>電子署名付きの契約を、後から「送っていない」と言えないこと</td></tr>
+                <tr><th scope="row">信頼性</th><td>システムが、意図したとおりに安定して動くこと</td><td>同じ操作をすれば、いつも同じ正しい結果が出ること</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>真正性は、第5章で学ぶ認証と、第8章で学ぶ電子署名や証明書に深く関わります。責任追跡性は、第23章で学ぶログの記録と関わります。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">誰が直したのかわからない見積書</p>
+              <p>営業所で、取引先に送った見積書の金額が、社内で決めた金額と違っていたことがわかりました。見積書はファイルサーバーの共有フォルダーに置かれ、営業所の全員が書き換えられる状態でした。誰がいつ金額を直したのかは、記録が残っておらず、わかりませんでした。</p>
+              <p>これは、完全性と責任追跡性の両方が損なわれた例です。情報システム担当者は、見積書を書き換えられる人を担当者に絞り、変更の履歴が残るクラウドストレージに移すことを提案しました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>機密性は見てよい人だけが見られること、完全性は正しく欠けていないこと、可用性は必要なときに使えること</li>
+            <li>情報セキュリティは「漏らさないこと」だけではなく、三つの性質をすべて守ること</li>
+            <li>一つの性質を強めると、別の性質が弱くなることがあるため、資産ごとにバランスを決める</li>
+            <li>真正性、責任追跡性、否認防止、信頼性も、情報セキュリティで大切にされる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>機密性<small>Confidentiality</small></dt><dd>許可された人だけが情報を見たり使ったりでき、許可されていない人には見せないこと。</dd></div>
+            <div class="terms__item"><dt>完全性<small>Integrity</small></dt><dd>情報が正確で、欠けたり勝手に書き換えられたりしていないこと。</dd></div>
+            <div class="terms__item"><dt>可用性<small>Availability</small></dt><dd>許可された人が、必要なときに情報やシステムを使えること。</dd></div>
+            <div class="terms__item"><dt>真正性</dt><dd>人や情報が、名乗っているとおりの本物であること。<span class="terms__ref">→ 第5章・第8章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>責任追跡性</dt><dd>誰が、いつ、何をしたかを後からたどれること。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>否認防止</dt><dd>行ったことを、後から否定できないようにすること。<span class="terms__ref">→ 第8章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「見積書の金額が、誰かに勝手に書き換えられた」場合、主に損なわれた性質はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>機密性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>完全性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>可用性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　完全性は、情報が正確で、勝手に書き換えられていないことです。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「ランサムウェアにファイルを暗号化され、仕事に使えなくなった」場合、主に損なわれた性質はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>機密性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>真正性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>可用性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　必要なときに使えなくなっているため、可用性が損なわれています。データが盗まれていれば、機密性も損なわれます。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データを暗号化して機密性を強めたときに、起こりうる問題として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>鍵をなくすと、正当な持ち主もデータを読めなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>データが自動的に書き換えられるようになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>誰でもデータを読めるようになる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　機密性を強めると、可用性が弱くなることがあります。三つの性質は同時に考える必要があります。<a href="#balance">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「ファイルを書き換えた人を、記録から後で確認できること」を表す性質はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>可用性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>責任追跡性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>信頼性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　責任追跡性は、誰が、いつ、何をしたかを後からたどれることです。<a href="#others">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">情報セキュリティとは、情報を外部に漏らさないことだけを指す。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　漏らさないこと（機密性）に加えて、正しさ（完全性）と使えること（可用性）も守ります。<a href="#three">→ Section 01</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>真正性を確かめる認証：第5章「パスワードと認証」</li>
+              <li>電子署名と否認防止：第8章「暗号技術の基本」</li>
+              <li>責任追跡性を支えるログ：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>三つの性質が「何を守るか」だとすると、次に考えるのは「何から守るか」です。次の節では、脅威・脆弱性・リスクの違いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>ISO/IEC 27000（JIS Q 27000）の用語の定義を、この資料の説明のために平易な言葉で要約しています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-02.html"><small>PREV</small>1.2 守るべき情報資産</a>
+          <a class="next" href="ch01-04.html"><small>NEXT</small>1.4 脅威・脆弱性・リスクの違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

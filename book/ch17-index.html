@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="誰が、何に、何を、いつまでしてよいかを、会社としてどう決め、確かめ続けるかを学びます。IAMの基本、アカウントのライフサイクル、RBACとABAC、最小権限、特権アクセス管理、シングルサインオン、ID連携、OAuth・OpenID Connect・SAML、条件付きアクセス、アクセス権のレビュー、退職者・異動者の権限管理、IDを中心としたゼロトラストの順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第17章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 17</span>
+        </div>
+        <h1 class="ch-hero__title">IDとアクセス管理</h1>
+        <p class="ch-hero__lead">第14章から第16章では、端末、ネットワーク、メールの守りを学びました。その多くは、最後に「誰に、どの権限を、いつまで持たせるか」に行き着きました。社員がクラウドのサービスに社外から直接入る今、会社の情報の前に立つのは、ログインの入口とIDの仕組みです。この章では、IDを作り、権限を決め、入口をまとめ、入るたびに条件で判断し、確かめ続け、止めるまでを、会社の仕組みとして学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「入口を一つにすれば、全部まとめて管理できるんだろう？」</h2>
+          <p>あおば商事では、13.11で決めた四半期ごとの相談先のセキュリティ会社との見直しで、今回はIDを取り上げました。15.11で書き出した表15-24の「ID」の行には、「ログインのたびに端末の状態を条件にする仕組み」と「権限の定期的な見直し」が、まだ足りないこととして残っていました。</p>
+          <p>情報システム担当者が、会社のアカウントの仕組みと各SaaSからアカウントの一覧を書き出して社員名簿と突き合わせると、社員は120名なのに、顧客管理のクラウドサービスのアカウントは131ありました。退職者、委託先、営業所の共用、導入のときのテスト用、誰のものかわからないアカウントが混じっていました。半年前に営業部から経理部へ異動した社員は、今も全顧客を承認なしで書き出せました。顧客管理のサービスの管理者は6人いて、社員が自分で許可した連携アプリの中には、すべてのメールを読めるものがありました。メールとパソコンのほかのSaaSは、別々のIDとパスワードのままでした。</p>
+          <p>担当者が報告すると、社長は言いました。「多要素認証は全部のサービスに入れたし、退職のときに止める一覧もある。足りないなら、シングルサインオンを入れて入口を一つにすればいい。そうすれば、全部まとめて管理できるんだろう？」。</p>
+          <p class="question"><small>この章の問い</small>会社の情報に、誰が、何を、いつまでしてよいのかを、会社はどう決め、どう確かめ続ければよいのでしょうか。入口を一つにまとめると、何が楽になり、何が新しく大切になるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>IAMが扱うものと、身元確認・認証・ID連携の三つの確かさ、人と人以外のIDの違いを説明できる</li>
+            <li>入社・異動・退職に合わせたアカウントの作り方と止め方、役割と属性による権限の決め方、最小権限と職務の分離を説明できる</li>
+            <li>強い権限を期限付きで扱う方法と、IDの仕組みの緊急用のアカウントの扱いを説明できる</li>
+            <li>シングルサインオンとID連携の仕組み、SAML・OpenID Connect・OAuthの違い、トークンと連携アプリの守り方を説明できる</li>
+            <li>条件付きアクセス、アクセス権のレビュー、退職者・異動者の手順を組み合わせ、IDを中心にゼロトラストへ近づける進め方を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-09.html">第1章 1.9 ゼロトラストの基本</a></li>
+              <li><a href="ch02-06.html">第2章 2.6 ファイルシステムとアクセス権</a></li>
+              <li><a href="ch02-07.html">第2章 2.7 ユーザーと管理者権限</a></li>
+              <li><a href="ch04-05.html">第4章 4.5 APIの仕組み</a></li>
+              <li><a href="ch05-01.html">第5章 5.1 認証と認可の違い</a></li>
+              <li><a href="ch05-08.html">第5章 5.8 パスキー</a></li>
+              <li><a href="ch05-09.html">第5章 5.9 シングルサインオン</a></li>
+              <li><a href="ch05-10.html">第5章 5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li><a href="ch09-06.html">第9章 9.6 内部不正</a></li>
+              <li><a href="ch12-09.html">第12章 12.9 認証・認可の不備</a></li>
+              <li><a href="ch14-07.html">第14章 14.7 最小権限</a></li>
+              <li><a href="ch14-08.html">第14章 14.8 特権アカウント管理</a></li>
+              <li><a href="ch14-10.html">第14章 14.10 モバイル端末管理</a></li>
+              <li><a href="ch15-11.html">第15章 15.11 ゼロトラストネットワーク</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch17-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">IAMの基本</span><span class="lesson__desc">IAMが扱うもの、SP 800-63-4の三つの確かさ、人と人以外のIDの種類、IDの元とIDの仕組みの置き方を学び、章全体の地図を作ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">アカウントのライフサイクル</span><span class="lesson__desc">入社・異動・退職に合わせた作成から削除までの流れ、作るときの本人確認、SCIMによる自動化、アカウントが残る理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">RBACとABAC</span><span class="lesson__desc">役割に権限をまとめるRBACと、属性で判断するABAC、役割と権限の表、職務の分離、権限がどこで確かめられるかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">最小権限の原則</span><span class="lesson__desc">対象・操作・期間・場所と端末の四つの観点での絞り方、異動で増える権限、人以外のIDの権限、業務を止めない絞り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">特権アクセス管理</span><span class="lesson__desc">IDとSaaSの強い権限、必要なときだけ期限付きで有効にする方法、PAMの機能、IDの仕組みの緊急用のアカウントを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">シングルサインオン</span><span class="lesson__desc">SaaSをつなぐ前の確認表、IdPとアプリの二つのセッション、つないだ後の裏口と、つなげないSaaSの扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ID連携</span><span class="lesson__desc">IdP・RP・信頼の取り決め、社外の人との連携の形、署名の鍵と信頼の設定が狙われる危険と、その守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">OAuth・OpenID Connect・SAML</span><span class="lesson__desc">三つの規格の役割の違い、OAuthの流れとトークンの性質、RFC 9700の勧め、同意フィッシングと連携アプリの管理を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">条件付きアクセス</span><span class="lesson__desc">信号と判断、会社の端末だけで使わせる方法、記録だけの段階での試し方、再認証と、多要素認証をすり抜ける手口への備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">定期的なアクセス権レビュー</span><span class="lesson__desc">権限がずれる理由、何を誰がどの頻度で確かめるか、形だけの承認にしない進め方と、結果から手順を直す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">退職者・異動者の権限管理</span><span class="lesson__desc">退職のときに止めるものと順番、急な退職の注意、異動のときの付け替え、委託先の担当者の交代への備えを、一つの手順にまとめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch17-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">IDを中心としたゼロトラスト</span><span class="lesson__desc">IDの仕組みが判断の中心になる理由、ログインの後の継続的な評価、IDそのものが狙われる危険を、章のまとめとして学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch17-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第17章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-summary.html"><small>PREV</small>第16章 章末</a>
+          <a class="next" href="ch17-01.html"><small>NEXT</small>17.1 IAMの基本</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

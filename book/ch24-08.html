@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.8 証拠保全 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントの手がかりを、後から使えるように変えずに残す証拠保全を学びます。残す目的、記録・メモリ・ディスク・クラウドの写し・メール・設定などの残すもの、消える前に保存期間を延ばすこと、揮発性の順番、ハッシュ値と保管と受け渡しの記録、誰が行うかと早く戻すこととの折り合いを確かめ、あおば商事が残したものの一覧を作るまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.8 証拠保全</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.8</span>
+        </div>
+        <h1 class="article-hero__title">証拠保全</h1>
+        <p class="article-hero__lead">封じ込めや復旧の作業は、手がかりを上書きし、消していきます。後から「何が起きたのか」「誰に影響したのか」を説明し、必要なら警察や裁判で示すためには、作業の前と途中で、手がかりを変えずに残しておかなければなりません。この節では、証拠保全の考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ残すのか</a></li>
+            <li><a href="#what">何を残すか</a></li>
+            <li><a href="#order">消えやすいものから</a></li>
+            <li><a href="#integrity">変えずに残す</a></li>
+            <li><a href="#who">誰が行うか</a></li>
+            <li><a href="#aoba">あおば商事が残したもの</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ残すのか</h2></div>
+        <div class="article-content">
+          <p><b>証拠保全</b>は、インシデントの手がかりを、後から使えるように、変えずに残すことです。残した手がかりは、次のことに使います。</p>
+          <ul class="dot-list">
+          <li><b>調べる</b>：入口、範囲、影響を確かめる（24.4）。封じ込めの後に、深く調べ直す</li>
+          <li><b>説明する</b>：経営層、取引先、個人情報保護委員会などへの報告の根拠にする（24.9、24.10）</li>
+          <li><b>法的に使う</b>：警察への相談、訴訟や契約上の争いに備える</li>
+          <li><b>学ぶ</b>：振り返りで、何がどう起きたかを正確にたどる（24.12）</li>
+          </ul>
+          <p>IPAの手引きは、訴訟の対応などを見越して、事実関係を裏付ける情報や証拠を保全し、必要に応じてフォレンジックの調査を行うよう示しています。証拠の扱いの基本は、2002年のRFC 3227（BCP 55）に、収集と保管の指針としてまとめられています。RFC 3227は、収集と分析のどちらかを選ぶ場面では、<span class="marker">まず集め、分析は後で行う</span>ことを勧めています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">何を残すか</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表24-22　インシデントで残す主なもの</caption>
+          <thead><tr><th scope="col">もの</th><th scope="col">例</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">記録（ログ）</th><td>IdP、メールの監査、SaaS、クラウドの操作、出入口の機器、DNS、EDRの記録</td><td>自動で消える期限の前に書き出すか、保存期間を延ばす</td></tr>
+          <tr><th scope="row">メモリ</th><td>動いているプロセス、通信の状態、メモリの中だけにある手がかり</td><td>電源を切ると消える（10.12）。取得は専門家が行う</td></tr>
+          <tr><th scope="row">ディスクの写し</th><td>端末やサーバーの記憶装置の写し、クラウドの仮想サーバーのスナップショット（18.12）</td><td>作り直す前に取る</td></tr>
+          <tr><th scope="row">メールとファイル</th><td>偽のメールの元の形（ヘッダーを含む）、不審なファイル</td><td>開かずに、決めた方法で書き出す。検査のサイトに上げない（10.13）</td></tr>
+          <tr><th scope="row">設定</th><td>攻撃者が作った規則、追加されたアカウントや権限、変えられた設定</td><td>消す前に中身を書き出し、画面の写しも取る</td></tr>
+          <tr><th scope="row">対応の記録</th><td>わかったこと、決めたこと、行った作業と時刻（24.3）</td><td>後から書き換えない。直すときは直したことがわかるように</td></tr>
+          <tr><th scope="row">人の話</th><td>社員が見たこと、したこと、気付いた時刻</td><td>早く聞いて書き留める。記憶は薄れる</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">消える前に延ばす</h3>
+          <p>多くのサービスの記録は、決まった期間が過ぎると自動で消えます。18.6で学んだとおり、クラウドの記録には初めの設定で90日しか残らないものもあります。インシデントに気付いたら、<span class="marker">調べ終わるまで、関係する記録が消えないように、保存期間を延ばすか書き出す</span>ことを、最初の作業の一つにします。19.9で決めたとおり、調査や訴訟で保全が要るデータは、保管期限による削除の対象から外します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="order" aria-labelledby="h-order">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-order">消えやすいものから</h2></div>
+        <div class="article-content">
+          <p>手がかりには、すぐに消えるものと、長く残るものがあります。RFC 3227は、<b>揮発性</b>（消えやすさ）の高いものから低いものへ順に集めるよう勧め、典型的なシステムの例として図24-5のような順番を示しています。</p>
+          <figure class="figure">
+          <figcaption><span>図24-5</span>揮発性の順番（RFC 3227の例をもとに）</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:6"><b>CPUのレジスタ、キャッシュ</b><span>最も消えやすい</span></div>
+          <div class="layer" style="--lv:5"><b>通信の経路の表、ARPのキャッシュ、プロセスの一覧、メモリ</b><span>電源を切ると消える</span></div>
+          <div class="layer" style="--lv:4"><b>一時的なファイルシステム</b><span>再起動で消えることがある</span></div>
+          <div class="layer" style="--lv:3"><b>ディスク</b><span>使い続けると上書きされる</span></div>
+          <div class="layer" style="--lv:3"><b>その機器に関係する、ほかの場所の記録と監視のデータ</b><span>保存期間が過ぎると消える</span></div>
+          <div class="layer" style="--lv:2"><b>機器の物理的な構成、ネットワークの構成</b><span>変更や入れ替えで変わる</span></div>
+          <div class="layer" style="--lv:1"><b>保管用の媒体</b><span>最も残りやすい</span></div>
+          </div>
+          <p class="figure__note">上ほど消えやすく、先に集めます。クラウドやSaaSでは、機器を押さえられないため、事業者が残す記録の保存期間が、実際の消えやすさを決めます。</p>
+          </figure>
+          <p>RFC 3227は、証拠を集め終わるまでシャットダウンしないこと、システムの中のプログラムを信頼せず、守られた媒体から集める道具を動かすこと、ネットワークから切り離すことで証拠を消す仕掛けが動く場合があることにも注意を促しています。どれも専門の作業で、詳しくは第25章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="integrity" aria-labelledby="h-integrity">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-integrity">変えずに残す</h2></div>
+        <div class="article-content">
+          <p>残した手がかりが、後から変えられていないことを示せなければ、証拠として信頼されません。次のことを行います。</p>
+          <ul class="dot-list">
+          <li><b>ハッシュ値を取る</b>：書き出したファイルのハッシュ値を記録し、後で同じ値になることを確かめられるようにする（8.5）</li>
+          <li><b>写しで調べる</b>：元のものは保管し、調べるときは写しを使う。調べる作業は、ファイルの時刻などを変えてしまうため</li>
+          <li><b>見られる人を絞って保管する</b>：保管の場所を決め、触れる人を絞り、触れた記録を残す</li>
+          <li><b>受け渡しを記録する</b>：誰が、いつ、どこで見つけて集め、誰が持ち、いつ誰に渡したかを書く。この記録を<b>Chain of Custody</b>（証拠の保管の連続性）と呼ぶ（第25章）</li>
+          <li><b>時計のずれを書く</b>：RFC 3227は、集めた機器の時計のずれも記録するよう勧めている（23.4）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="who" aria-labelledby="h-who">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-who">誰が行うか</h2></div>
+        <div class="article-content">
+          <p>メモリやディスクの写しの取得は、専門の知識と道具が要る作業です。社員や担当者が慌てて触ると、かえって手がかりを変えてしまいます。社員がすることは、10.12で学んだ「切り離す。電源は切らない。触らずに報告する」です。担当者がすることは、記録が消えないようにすること、攻撃者が作ったものを消す前に書き出すこと、そして専門家を呼ぶ判断です。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>早く戻すことと、証拠を残すことは、ぶつかることがあります。たとえば、乗っ取られたサーバーをすぐに作り直せば早く戻せますが、写しを取らなければ、何をされたかを後から調べられません。どちらを優先するかは、指揮をする人と経営層が、業務の影響と、後で説明する必要の大きさを比べて決めます（24.2）。迷うときは、作り直す前にディスクの写しやスナップショットを取る手順を、前もってプレイブックに入れておきます（24.14）。集めた手がかりには、社員や取引先の個人情報が含まれることもあるため、扱う人と目的を絞ります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事が残したもの</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">消す前に書き出したもの</p>
+          <p>水曜日の朝、担当者が最初に行ったのは、記録が消えないようにすることでした。メールとIdPの記録は18.6と23.3で1年残る設定になっていましたが、念のため、相談先に、火曜日の夜の前後の記録を書き出してもらいました。担当者は、残したものを表24-23の一覧にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-23　あおば商事の保全の一覧（抜粋）</caption>
+          <thead><tr><th scope="col">もの</th><th scope="col">集めた人と日時</th><th scope="col">保管</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IdPのサインインの記録と監査の記録（火曜日の20時〜水曜日の12時）</th><td>相談先、水 8:20</td><td>書き出したファイルとハッシュ値</td></tr>
+          <tr><th scope="row">メールの監査の記録と送受信の記録（同じ時間）</th><td>相談先、水 8:20</td><td>同上</td></tr>
+          <tr><th scope="row">DNSフィルタリングとEDRの記録（社員5人の端末、同じ時間）</th><td>相談先、水 8:30</td><td>同上</td></tr>
+          <tr><th scope="row">最初の偽のメール（ヘッダーを含む元の形）</th><td>担当者、水 8:50（隔離の前）</td><td>開かずに書き出し、ハッシュ値を記録</td></tr>
+          <tr><th scope="row">攻撃者が作った受信箱の規則の中身</th><td>担当者、水 9:10（消す前）</td><td>設定の書き出しと画面の写し</td></tr>
+          <tr><th scope="row">攻撃者が送った26通のメール</th><td>担当者、水 9:15</td><td>送信済みの記録の書き出し</td></tr>
+          <tr><th scope="row">火曜日の夜の担当者のメモ、社員の話</th><td>担当者と記録の係、水 9:30</td><td>対応の記録に書き写し、紙のメモも保管</td></tr>
+          </tbody></table></div>
+          <p>保管の場所は、ファイル共有のサービスに作った「インシデントの記録」のフォルダーで、見られるのは担当者と総務部長と記録の係の3人だけにし、開いた記録が残るようにしました。総務部長は、このフォルダーと、関係する記録を、19.9の保管期限による削除の対象から外しました。担当者は、偽のページそのものは、会社のパソコンで開いて確かめることはせず、JPCERT/CCへの閉鎖の依頼にURLを書くだけにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>証拠保全は、手がかりを後から使えるように変えずに残すこと。調べる、説明する、法的に使う、学ぶために使う。まず集め、分析は後で行う</li>
+            <li>記録、メモリ、ディスクの写し、メールとファイル、設定、対応の記録、人の話を残す。記録が自動で消える前に、保存期間を延ばすか書き出す</li>
+            <li>揮発性の高いものから順に集める。電源を切る、システムの中のプログラムを使うなどの操作で手がかりが消えることがある</li>
+            <li>ハッシュ値を取り、写しで調べ、見られる人を絞って保管し、受け渡しを記録し、時計のずれも書く</li>
+            <li>メモリやディスクの取得は専門家が行う。早く戻すことと残すことの優先は、指揮をする人と経営層が決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>証拠保全<small>evidence preservation</small></dt><dd>インシデントの手がかりを、後から使えるように変えずに残すこと。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>揮発性の順番<small>order of volatility</small></dt><dd>消えやすい手がかりから先に集めるための順番。RFC 3227が例を示している。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Chain of Custody<small>chain of custody</small></dt><dd>証拠を誰が、いつ、どこで集め、誰が持ち、いつ誰に渡したかの記録。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ハッシュ値による確かめ<small>hash verification</small></dt><dd>書き出したファイルのハッシュ値を記録し、後で変わっていないことを確かめること。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>保全の要請<small>legal hold</small></dt><dd>調査や訴訟のために、関係するデータを保管期限による削除の対象から外すこと。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">RFC 3227が勧める考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>収集と分析のどちらかを選ぶ場面では、まず集め、分析は後で行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>分析を先に終わらせ、必要なものだけを後から集める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>集めるより先に、システムをシャットダウンする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　作業が手がかりを上書きしていくため、先に集めます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員のアカウントの乗っ取りに気付きました。SaaSの監査の記録は、初めの設定で90日たつと自動で消えます。最初の作業の一つとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>記録は消えるので、調べるのをあきらめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>90日たってから、残っている記録を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>調べ終わるまで、関係する記録が消えないよう保存期間を延ばすか、書き出す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　調査や訴訟で保全が要るデータは、保管期限による削除の対象から外します。<a href="#what">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">揮発性の高いものから順に並べたものとして、最も適切なものはどれですか。<br>① ディスク　② メモリ　③ 保管用の媒体</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　メモリは電源を切ると消えるため、ディスクより先に集めます。<a href="#order">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">書き出した証拠のファイルのハッシュ値を記録しておくと、後で同じ値になることを確かめて、変えられていないことを示しやすくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　調べるときは写しを使い、元のものは見られる人を絞って保管します。<a href="#integrity">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者は、攻撃者が作った受信箱の規則を、消す前に書き出しました。この理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>規則を消すと、メールのサービスが止まるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>規則を書き出せば、根絶の作業が不要になるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>消すと、攻撃者が何を隠そうとしたかという手がかりが失われるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　攻撃者が作ったものは、消す前に中身を書き出し、画面の写しも取ります。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録の保存期間：<a href="ch18-06.html">18.6 ログと監視</a>、<a href="ch22-08.html">22.8 ログ設計</a></li>
+              <li>保管期限と保全の要請：<a href="ch19-09.html">19.9 保管期限と安全な廃棄</a></li>
+              <li>証拠の完全性、Chain of Custody、ディスクとメモリの取得：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>ここまで、技術の側の対応を見てきました。次の節からは、伝える側の対応です。まず、社内の関係部署と経営層への報告を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Guidelines for Evidence Collection and Archiving」（RFC 3227、BCP 55、2002年2月、https://www.rfc-editor.org/rfc/rfc3227）：収集を先に分析を後に、揮発性の順番の例、避けること（シャットダウン、システムの中のプログラムの使用、切り離しによる仕掛け）、時計のずれの記録、チェックサム、Chain of Custodyの記録の項目、プライバシーへの配慮</li>
+            <li>「中小企業の情報セキュリティ対策ガイドライン 第4.0版」付録8「中小企業のためのセキュリティインシデント対応の手引き」（IPA、2026年3月27日公開・2026年9月30日最終更新、https://www.ipa.go.jp/security/guide/sme/about.html）：訴訟対応等を見越した証拠の保全とフォレンジック調査</li>
+            <li>表24-22、表24-23と図24-5の日本語の整理は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-07.html"><small>PREV</small>24.7 復旧</a>
+          <a class="next" href="ch24-09.html"><small>NEXT</small>24.9 関係部署・経営層への報告</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

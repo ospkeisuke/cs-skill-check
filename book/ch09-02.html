@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.2 攻撃者の目的 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃者が手に入れようとするお金、情報、機器と計算資源、ほかの組織への足がかり、混乱と主張を整理し、目的によって狙う資産と手口が変わることと、「盗られて困るものはない」という考えの落とし穴を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.2 攻撃者の目的</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.2</span>
+        </div>
+        <h1 class="article-hero__title">攻撃者の目的</h1>
+        <p class="article-hero__lead">攻撃者は、何かを手に入れるために攻撃します。それはお金のこともあれば、情報や、乗っ取った機器そのもの、さらに別の組織へ入るための足がかりのこともあります。この節では、攻撃者の目的を整理し、それを1.2で学んだ情報資産と結びつけて、「うちには盗られて困るものはない」という考えが正しいのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#goals">攻撃者が手に入れようとするもの</a></li>
+            <li><a href="#chain">目的によって、狙う資産と手口が変わる</a></li>
+            <li><a href="#value">「盗られて困るものはない」は本当か</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="goals" aria-labelledby="h-goals">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-goals">攻撃者が手に入れようとするもの</h2></div>
+        <div class="article-content">
+          <p>攻撃者の目的は、大きく次の五つに分けられます。どの目的も、1.3で学んだ機密性、完全性、可用性のどれかを損ないます。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-3　攻撃者の主な目的</caption>
+          <thead><tr><th scope="col">目的</th><th scope="col">具体的に狙うもの</th><th scope="col">主に損なわれる性質</th><th scope="col">主な手口の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">お金</th><td>身代金、だまし取る送金、盗んだカード情報や口座の不正利用</td><td>可用性、機密性</td><td>ランサムウェア（第10章）、ビジネスメール詐欺（7.2）、フィッシング（7.1）</td></tr>
+          <tr><th scope="row">情報</th><td>個人情報、顧客や取引の情報、技術情報、IDとパスワードなどの認証情報</td><td>機密性</td><td>標的型攻撃（9.4）、内部不正（9.6）</td></tr>
+          <tr><th scope="row">機器と計算資源</th><td>乗っ取ったパソコン、サーバー、ネットワーク機器の処理能力と通信</td><td>完全性、可用性</td><td>ほかへの攻撃の踏み台、乗っ取った機器の集まり（第10章のボットネット）</td></tr>
+          <tr><th scope="row">足がかり</th><td>本当の狙いの組織へ入るための入口や、その入口を売ること</td><td>機密性、完全性</td><td>サプライチェーン攻撃（9.5）、入口の売買（9.3）</td></tr>
+          <tr><th scope="row">混乱と主張</th><td>サービスの停止、Webサイトの書き換え、評判や世論への影響</td><td>可用性、完全性</td><td>DoS・DDoS攻撃（第11章）、Webサイトの改ざん（第12章）</td></tr>
+          </tbody></table></div>
+          <p>攻撃者のねらいは、機器やネットワークだけでなく、情報、お金、人の意見や組織の評判にまで及びます。乗っ取られた機器は、別の攻撃を行うための道具としても使われます。</p>
+          <p>一つの攻撃が、複数の目的を兼ねることもあります。たとえば、データを盗んでから暗号化し、「お金を払わなければ、盗んだデータを公開する」と脅す手口では、情報とお金の両方がねらわれ、機密性と可用性が同時に損なわれます（9.3）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="chain" aria-labelledby="h-chain">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-chain">目的によって、狙う資産と手口が変わる</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、目的を果たしやすい資産と手口を選びます。</p>
+          <ul class="dot-list">
+          <li><b>お金が目的なら</b>：相手がお金を払わざるを得ない状況を作ります。業務を止める、盗んだデータを公開すると脅す、急がせて送金させる、といった手口です。気付かれることは問題になりません。むしろ、気付かせて圧力をかけます</li>
+          <li><b>情報が目的なら</b>：気付かれないことが大切です。正規のアカウントや管理用の道具を使って普段の操作に紛れ、長い期間潜んで、少しずつ情報を外へ運びます（9.4）</li>
+          <li><b>機器が目的なら</b>：多くの機器を集めることが大切です。更新されていない機器や初期設定のパスワードのままの機器を、手当たり次第に探します（9.1）</li>
+          </ul>
+          <p>このことは、守る側にとって大切な手がかりになります。1.4では、資産、脅威、脆弱性、リスク、対策の順に考えました。攻撃者の目的から逆に見ると、<span class="marker">自分たちの資産が、攻撃者にとってどんな価値を持つのか</span>がわかり、どんな手口で狙われやすいかを考えられるようになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="value" aria-labelledby="h-value">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-value">「盗られて困るものはない」は本当か</h2></div>
+        <div class="article-content">
+          <p>「うちには、盗られて困るような秘密はない」と考える人は少なくありません。しかし、表9-3の五つの目的で見直すと、攻撃者にとって価値のあるものは、秘密の情報だけではないことがわかります。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-4　攻撃者から見た、中小企業の価値の例</caption>
+          <thead><tr><th scope="col">攻撃者にとっての価値</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">業務が止まると困ること</th><td>受注や出荷が止まれば、早く元に戻したいという圧力が生まれ、身代金の材料になる</td></tr>
+          <tr><th scope="row">お金のやり取り</th><td>請求や支払いのメールに割り込めば、送金をだまし取れる（7.2）</td></tr>
+          <tr><th scope="row">顧客の情報</th><td>取引先の担当者の名前や連絡先は、売ったり、次の詐欺に使ったりできる</td></tr>
+          <tr><th scope="row">社員のアカウント</th><td>メールやクラウドサービスのアカウントは、ほかのサービスへの入口になる（5.3）</td></tr>
+          <tr><th scope="row">取引先とのつながり</th><td>大きな取引先へ入るための足がかりになる（9.5）</td></tr>
+          <tr><th scope="row">端末とネットワーク</th><td>ほかへの攻撃の踏み台や、計算資源として使える</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>機密の情報を持っていなければ、攻撃者に狙われる理由はない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>業務が止まって困ること自体が、身代金の材料になります。お金のやり取り、社員のアカウント、取引先とのつながりも、攻撃者にとっては価値があります。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">台帳を、攻撃者の目で見直す</p>
+          <p>「うちには、盗られて困るような秘密はないんだけどね」と言う社長に、情報システム担当者は、第1章で作り始めた情報資産の台帳を見せました。そして、表9-3の五つの目的ごとに、あおば商事の資産を並べ直しました。</p>
+          <p>お金の目的には受注管理のシステムと経理の送金の手続き、情報の目的には顧客管理のデータ、足がかりの目的には大口の取引先とのメールのやり取りが当てはまりました。社長は、「止まって困るものと、取引先に迷惑がかかるものが、こんなにあるのか」と話しました。担当者は、この並べ方を、次の予算の会議で対策の優先度を説明するときにも使うことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>攻撃者の主な目的は、お金、情報、機器と計算資源、ほかの組織への足がかり、混乱と主張である</li>
+            <li>どの目的も、機密性、完全性、可用性のどれかを損なう。一つの攻撃が複数の目的を兼ねることもある</li>
+            <li>お金が目的なら気付かせて圧力をかけ、情報が目的なら気付かれないように長く潜む。目的によって手口が変わる</li>
+            <li>攻撃者の目的から逆に見ると、自分たちの資産の価値と、狙われやすい手口が見えてくる</li>
+            <li>秘密の情報がなくても、業務の停止、お金のやり取り、アカウント、取引先とのつながりが狙われる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃の目的</dt><dd>攻撃者が手に入れようとするもの。お金、情報、機器、足がかり、混乱と主張に分けられる。</dd></div>
+            <div class="terms__item"><dt>認証情報</dt><dd>IDとパスワードなど、本人であることを確かめるための情報。盗まれると、ほかのサービスへの入口になる。<span class="terms__ref">→ 第5章を参照</span></dd></div>
+            <div class="terms__item"><dt>踏み台</dt><dd>攻撃者が乗っ取り、ほかへの攻撃の中継に使う機器やアカウント。<span class="terms__ref">→ 第10章・第11章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>足がかり</dt><dd>本当の狙いの組織へ入るために、先に入り込む別の組織やシステム。<span class="terms__ref">→ 9.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>攻撃者から見た資産の価値</dt><dd>自分たちの資産が、攻撃者にとってどれくらい役に立つか。狙われやすさを考える手がかりになる。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データを盗んでから暗号化し、「払わなければ公開する」と脅す手口で、主に損なわれる性質の組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>機密性と可用性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>完全性だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どの性質も損なわれない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　データが外に出て機密性が、暗号化されて使えなくなり可用性が損なわれます。<a href="#goals">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">攻撃者が求めるのは情報とお金だけで、パソコンやサーバーそのものが狙われることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　乗っ取った機器は、ほかへの攻撃の踏み台や計算資源として使われます。<a href="#goals">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">情報を盗むことが目的の攻撃者の行動として、最も考えられるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>侵入してすぐに、画面に脅迫の文章を表示する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>Webサイトを書き換えて、自分たちの主張を表示する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>正規のアカウントを使って普段の操作に紛れ、長い期間潜む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　情報が目的の攻撃者にとっては、気付かれないことが大切です。<a href="#chain">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「うちには盗られて困るような秘密はない」と言いました。この節の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>秘密がないのであれば、セキュリティの対策は要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>業務の停止、お金のやり取り、社員のアカウント、取引先とのつながりも、攻撃者にとって価値がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>顧客の情報だけを守れば、ほかは考えなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者の目的で資産を見直すと、秘密の情報以外にも狙われるものがあることがわかります。<a href="#value">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ランサムウェアとボットネット：第10章「マルウェア」</li>
+              <li>資産の価値と影響の評価：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>お金を目的とする攻撃は、いまや一人の犯罪者ではなく、役割を分けた多くの犯罪者によって行われています。次の節では、サイバー犯罪がビジネスのように分業している仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「An introduction to the cyber threat environment」（Canadian Centre for Cyber Security、2022年、https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment）：攻撃者が狙う対象（機器、情報、お金、意見と評判）、機器の処理能力の利用や情報の窃取などの目的</li>
+            <li>表9-4は、この節の考え方を説明するための例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-01.html"><small>PREV</small>9.1 攻撃者の種類</a>
+          <a class="next" href="ch09-03.html"><small>NEXT</small>9.3 サイバー犯罪のビジネス化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

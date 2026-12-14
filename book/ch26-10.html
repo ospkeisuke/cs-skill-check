@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26.10 IOCの作成 | 第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="解析の結果を、ほかの端末や次の攻撃に気付くための印にまとめる方法を学びます。IOCに書く項目（種類、値、意味、確かさ、出どころ、期限、照らす記録と止める仕組み、共有の範囲、持ち主）、STIX 2.1のIndicatorの書き方と有効期間、使えるIOCと誤検知を生むIOC、自社にある記録で照らせるか、振る舞いをATT&amp;CKの技術で書くことを確かめ、あおば商事のIOCの一覧を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">26.10 IOCの作成</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">SECTION 26.10</span>
+        </div>
+        <h1 class="article-hero__title">IOCの作成</h1>
+        <p class="article-hero__lead">10.13と23.10では、IOCを受け取り、記録と照らし、止める一覧に加える側を学びました。この節では、解析の結果からIOCを作る側に立ちます。作ったIOCは、自社の守りに使うだけでなく、ほかの組織にも渡ります。使える形で、誤検知を生まないように、期限を付けて作ることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">解析の結果を、印にする</a></li>
+            <li><a href="#fields">IOCに書く項目</a></li>
+            <li><a href="#quality">使えるIOC、誤検知を生むIOC</a></li>
+            <li><a href="#ttp">振る舞いを、ATT&amp;amp;CKの技術で書く</a></li>
+            <li><a href="#aoba">あおば商事のIOCの一覧</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">解析の結果を、印にする</h2></div>
+        <div class="article-content">
+          <p><b>IOC</b>（Indicator of Compromise）は、侵害の痕跡を示す特徴でした（10.13、23.10）。解析の結果からは、大きく二つのものを作ります。</p>
+          <ul class="dot-list">
+          <li><b>IOCの一覧</b>：ハッシュ値、ドメイン名、IPアドレス、ファイルの場所、登録の名前など、記録と照らせる値</li>
+          <li><b>振る舞いの説明</b>：何を、どの順で行うか。MITRE ATT&amp;CKの技術（TTP）で表し、検知ルール（26.11）の材料にする</li>
+          </ul>
+          <p>23.10のPyramid of Painのとおり、ハッシュ値やアドレスは攻撃者が変えやすく、振る舞いは変えにくい印です。26.9で見たように、包み直せばハッシュ値は変わります。<span class="marker">変えやすい印は早く、広く配って過去を探すために、変えにくい振る舞いは長く気付き続けるために</span>使います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="fields" aria-labelledby="h-fields">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-fields">IOCに書く項目</h2></div>
+        <div class="article-content">
+          <p>値だけを並べた一覧は、受け取った人が使い方に迷い、誤検知を生みます。IOCには、次の項目を付けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-30　IOCに書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">番号と種類</th><td>一覧で探せる番号と、ハッシュ値、ドメイン名、IPアドレス、ファイルの場所、登録の名前などの種類</td></tr>
+          <tr><th scope="row">値</th><td>照らす値。文書では、誤って開かないよう、点を [.] に替えるなどの書き方（defang）を使うことがある</td></tr>
+          <tr><th scope="row">意味</th><td>何の印か。「指示を受ける通信先」「外側のプログラム」など</td></tr>
+          <tr><th scope="row">確かさ</th><td>高、中、低など。解析で確かめたか、文字列から推測しただけか</td></tr>
+          <tr><th scope="row">出どころと日付</th><td>どの検体の、どの解析で、いつ見つけたか</td></tr>
+          <tr><th scope="row">期限</th><td>いつまで有効と考えるか。いつ見直すか</td></tr>
+          <tr><th scope="row">使い方</th><td>過去の記録を探すだけか、止める一覧に加えるか。どの仕組みで使うか</td></tr>
+          <tr><th scope="row">共有の範囲</th><td>TLPのラベル（23.10）。預かったファイルの名前や個人の情報を含めない（25.9）</td></tr>
+          <tr><th scope="row">持ち主</th><td>誰が直し、期限で見直すか</td></tr>
+          </tbody></table></div>
+          <p>機械で読める形で渡すときは、23.10で学んだSTIX 2.1が使われます。STIX 2.1の<b>Indicator</b>は、検知に使う型（pattern）を必ず持ち、いつから有効か（valid_from）は必ず、いつまで有効か（valid_until）は必要に応じて書きます。型は、STIXの型の言葉のほか、YARAやSnortなどの別の言葉でも書けます。</p>
+          <figure class="figure">
+          <figcaption><span>図26-8</span>STIX 2.1のIndicatorの例（説明のために作ったもの）</figcaption>
+          <pre class="code"><code>{
+  "type": "indicator",
+  "spec_version": "2.1",
+  "id": "indicator--&lt;uuid&gt;",
+  "created": "&lt;date-time&gt;",
+  "modified": "&lt;date-time&gt;",
+  "name": "Domain used to receive commands (domain A)",
+  "indicator_types": ["malicious-activity"],
+  "pattern": "[domain-name:value = 'domain-a.example']",
+  "pattern_type": "stix",
+  "valid_from": "&lt;date-time&gt;",
+  "valid_until": "&lt;date-time, six months later&gt;"
+}</code></pre>
+          <p class="figure__note">&lt; &gt; の部分は、実際には決まった形式の値が入ります。ドメイン名は、説明のための例（.example）に置き換えています。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="quality" aria-labelledby="h-quality">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-quality">使えるIOC、誤検知を生むIOC</h2></div>
+        <div class="article-content">
+          <p>IOCは、作れば作るほどよいわけではありません。誤検知を生むIOCは、23.8で学んだ知らせの山を増やし、正しい業務を止めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-31　IOCを作るときに確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">例と理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">正規のものではないか</th><td>検体が通信を確かめるために使う、正規の大きなサービスの名前は、IOCにしない。止めれば業務が止まる</td></tr>
+          <tr><th scope="row">共有の基盤ではないか</th><td>クラウドやCDN（15.4）のIPアドレスは、多くの利用者が共有する。過去を探す手がかりにとどめ、止めるなら短い期限を付ける</td></tr>
+          <tr><th scope="row">自社の記録で照らせるか</th><td>暗号化された通信の中のURLの道筋は、TLSの検査（15.6）をしていなければ自社の記録に残らない。照らせない印は、自社では使えない</td></tr>
+          <tr><th scope="row">ほかの組織が使えるか</th><td>自社では照らせなくても、TLSの検査をしている組織や、検体を扱う組織には役立つ。共有の一覧には残す</td></tr>
+          <tr><th scope="row">変わりやすさに合った期限か</th><td>IPアドレスは短く、ドメイン名はそれより長く、振る舞いはさらに長く。期限を過ぎたら見直す（23.10）</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>IOCの一覧にあるドメイン名やURLを、確かめるためにブラウザーで開いたり、名前を調べるサービスで問い合わせたりしないでください（23.10）。一覧は、記録と照らす文字のデータとして扱います。共有の一覧に、取引先から預かったファイルの名前、社員の名前、社内のサーバーの名前を含めないでください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ttp" aria-labelledby="h-ttp">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ttp">振る舞いを、ATT&amp;amp;CKの技術で書く</h2></div>
+        <div class="article-content">
+          <p>振る舞いは、「何を使ったか」ではなく「何をしたか」で書きます。MITRE ATT&amp;CKの技術の番号を付けると、受け取った組織が、自社のどの検知ルールで気付けるかを確かめやすくなります（23.7、第30章）。</p>
+          <p>書くときは、技術の番号だけでなく、<span class="marker">この検体に特有のやり方</span>を言葉で添えます。たとえば「予定の仕組みで居座る（T1053.005）」だけでは、正規のソフトウェアの多くも当てはまります。「利用者の権限で、タスク スケジューラの一番上の場所に、利用者のフォルダーの下のプログラムを、ログオンのたびに動かす登録を作る」と書けば、検知ルールの条件に近づきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のIOCの一覧</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「止める」と「探す」を分け、期限を付ける</p>
+          <p>相談先の解析の担当は、報告書にIOCの一覧と振る舞いの説明を付けました。担当者は、相談先と、それぞれをあおば商事のどの仕組みで使うかを決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-32　あおば商事のIOCの一覧（抜粋。値は省略）</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">種類と意味</th><th scope="col">確かさ</th><th scope="col">期限</th><th scope="col">あおば商事での使い方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">I-01</th><td>SHA-256：外側のプログラム</td><td>高</td><td>1年</td><td>EDRの止める一覧（25.9で追加済み）。EDRの記録をさかのぼって探す</td></tr>
+          <tr><th scope="row">I-02</th><td>SHA-256：ダウンロードされた圧縮ファイル</td><td>高</td><td>1年</td><td>EDRの記録をさかのぼって探す</td></tr>
+          <tr><th scope="row">I-03</th><td>SHA-256：メモリの中で元に戻った中身</td><td>高</td><td>1年</td><td>記憶装置にファイルとして置かれないため、EDRの止める一覧には効かない。相談先がメモリやファイルを調べるときの照合と、仲間の検体の比べに使う</td></tr>
+          <tr><th scope="row">I-04、I-05</th><td>ドメイン名：ドメインA（指示を受ける）、ドメインB（送り先）</td><td>高</td><td>半年</td><td>DNSフィルタリングの止める一覧（25.9で追加済み）。過去1年のDNSの記録を探す</td></tr>
+          <tr><th scope="row">I-06</th><td>IPアドレス：解析の時点のドメインAとBのアドレス</td><td>中</td><td>1か月</td><td>出入口の機器と営業所のルーターの記録を探すだけ。止めない（共有の基盤の可能性）</td></tr>
+          <tr><th scope="row">I-07</th><td>登録の名前と場所：更新の確認に似せた名前の、タスク スケジューラの一番上の場所の予定の登録</td><td>中</td><td>1年</td><td>EDRで全社を探す。26.11の検知ルールの材料</td></tr>
+          <tr><th scope="row">I-08</th><td>ファイルの場所：利用者のフォルダーの下の、更新の道具に似せた名前のフォルダーと写し</td><td>中</td><td>1年</td><td>EDRで全社を探す</td></tr>
+          <tr><th scope="row">I-09</th><td>文字列：版の情報の、実在しない会社名と製品名</td><td>中</td><td>1年</td><td>26.11のYARAのルールの材料</td></tr>
+          </tbody></table></div>
+          <p>報告書には、Webの通信のURLの道筋と、通信のときに名乗る名前（User-Agent）もありました。あおば商事はTLSの検査をしていないため（15.6）、自社の記録では照らせません。担当者は自社の一覧には載せず、相談先がJPCERT/CCに伝える共有の一覧には残すことにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-33　振る舞いの説明（抜粋）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">この検体のやり方</th><th scope="col">ATT&amp;CK</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">動く</th><td>検索広告の偽のサイトから、PDFのソフトに似せた署名のないプログラムを、利用者に動かさせる</td><td>T1204.002、T1036</td></tr>
+          <tr><th scope="row">隠れる</th><td>独自の包み方で包み、約10分待ち、デバッガーを確かめ、正規の名前のプロセスに入り込み、写しの時刻をOSのファイルに合わせる</td><td>T1027.002、T1497.003、T1622、T1055、T1070.006</td></tr>
+          <tr><th scope="row">居座る</th><td>利用者の権限で、タスク スケジューラの一番上の場所に、利用者のフォルダーの下の写しをログオンで動かす登録を作る</td><td>T1053.005</td></tr>
+          <tr><th scope="row">集める</th><td>ブラウザーのCookieと保存されたパスワードのファイルを写す</td><td>T1539、T1555.003</td></tr>
+          <tr><th scope="row">つながる、送る</th><td>約10分ごと（ずれあり）にHTTPSで指示を受け、指示があれば、指示の相手とは別のドメインへファイルを分けて送る</td><td>T1071.001。持ち出しの技術の当てはめは、送り先が指示の相手と別であることを報告書に注記</td></tr>
+          </tbody></table></div>
+          <p>相談先は、表26-32のうちI-01〜I-08とURLの道筋などを、TLPのラベルを付けてJPCERT/CCに伝えました（25.9）。担当者は、IOCの一覧の期限を、13.11の四半期ごとの相談先との見直しで確かめる項目に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>解析の結果からは、記録と照らせる値のIOCの一覧と、何をどの順で行うかを表す振る舞いの説明を作る。変えやすい印は早く広く過去を探すため、変えにくい振る舞いは長く気付き続けるために使う</li>
+            <li>IOCには、番号と種類、値、意味、確かさ、出どころと日付、期限、使い方、共有の範囲、持ち主を書く。STIX 2.1のIndicatorは、pattern と valid_from を必ず持ち、valid_until で有効期間の終わりを書ける</li>
+            <li>正規のサービスや共有の基盤のアドレスは、誤検知と業務の停止を生む。自社の記録で照らせるか、ほかの組織が使えるかを分けて考え、変わりやすさに合った期限を付ける</li>
+            <li>IOCのドメイン名やURLは開かずに、文字のデータとして扱う。共有の一覧に、預かったファイルの名前や個人の情報を含めない</li>
+            <li>振る舞いは、ATT&amp;CKの技術の番号に、この検体に特有のやり方を言葉で添えて書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IOCの一覧<small>IOC list</small></dt><dd>解析の結果から作る、記録と照らせる値の一覧。確かさ、期限、使い方、共有の範囲、持ち主を付ける。<span class="terms__ref">→ 26.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>STIX Indicator<small>STIX 2.1 Indicator</small></dt><dd>STIX 2.1で、検知に使う型（pattern）と有効期間（valid_from、valid_until）を持つ情報のまとまり。</dd></div>
+            <div class="terms__item"><dt>有効期間<small>validity period</small></dt><dd>IOCを有効と考える期間。変わりやすさに合わせて決め、過ぎたら見直す。</dd></div>
+            <div class="terms__item"><dt>defang<small>defang</small></dt><dd>文書に書いたドメイン名やURLを誤って開かないよう、点を [.] に替えるなどして無害な書き方にすること。</dd></div>
+            <div class="terms__item"><dt>振る舞いの説明<small>behavior description</small></dt><dd>検体が何をどの順で行うかを、ATT&amp;CKの技術と、その検体に特有のやり方で書いたもの。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">IOCの一覧に、値と一緒に書いておくべき項目として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>意味、確かさ、出どころと日付、期限、使い方、共有の範囲、持ち主</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>解析の担当の個人の連絡先と自宅の住所</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>値だけで十分で、ほかの項目は要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　値だけの一覧は、受け取った人が使い方に迷い、誤検知を生みます。<a href="#fields">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検体が通信を確かめるために使った正規の大きなサービスのドメイン名も、IOCとして止める一覧に加えるべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　正規のものを止めれば、業務が止まります。IOCにしません。<a href="#quality">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">解析報告書に、HTTPSの通信のURLの道筋がIOCとして書かれていました。TLSの検査をしていない会社の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>出入口の機器の止める一覧に、URLの道筋を加えれば止められる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>自社の記録では照らせないので、報告書から消すよう相談先に頼む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>自社の記録では照らせないため自社の一覧には載せず、ほかの組織が使える共有の一覧には残す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　照らせない印は自社では使えませんが、TLSの検査をしている組織などには役立ちます。<a href="#quality">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">振る舞いの説明の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>「T1053.005」と技術の番号だけを書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>技術の番号に、「利用者の権限で、タスク スケジューラの一番上の場所に、利用者のフォルダーの下のプログラムをログオンで動かす登録を作る」のような、この検体に特有のやり方を添える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>「怪しい動きをする」とだけ書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　特有のやり方を書くと、検知ルールの条件に近づきます。<a href="#ttp">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、メモリの中で元に戻った中身のハッシュ値（I-03）を、EDRの止める一覧ではなく、相談先の照合と比べに使うことにした理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>その中身は記憶装置にファイルとして置かれないため、ファイルのハッシュ値で止める一覧には効かないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>その値は確かさが低いから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ハッシュ値は共有してはいけない決まりがあるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　中身は、正規の名前のプロセスのメモリの中で動いていました（25.5）。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>IOCとTTP、STIX、TLP：<a href="ch23-10.html">23.10 脅威インテリジェンス</a></li>
+              <li>誤検知と見逃し：<a href="ch23-08.html">23.8 誤検知と見逃し</a></li>
+              <li>ATT&amp;CKによる検知のすき間の確認と脅威ハンティング：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>IOCの一覧と振る舞いの説明ができました。次の節では、それを、DNSフィルタリング、EDR、SIEMなどの検知ルールに反映し、安全に確かめる方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「STIX Version 2.1」（OASIS、2021年6月にOASIS Standard、https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html）：Indicatorのpatternとpattern_typeが必須であること、patternをSTIXの型の言葉のほかSnortやYARAなどでも書けること、valid_fromが必須でvalid_untilで有効の終わりを書けること、indicator_types、confidenceなどの共通の項目、defangedの項目</li>
+            <li>「The Pyramid of Pain」（David J. Bianco、2013年3月、https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html）：23.10で参照した考え方</li>
+            <li>「User Execution: Malicious File（T1204.002）」ほか表26-33の技術（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1204/002/）。「Exfiltration Over C2 Channel（T1041）」は、すでにある指示の通信の道で持ち出す技術と説明されている</li>
+            <li>表26-30〜表26-33と図26-8は、この本での整理です。期限の長さは、この本での例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-09.html"><small>PREV</small>26.9 難読化とパッキング</a>
+          <a class="next" href="ch26-11.html"><small>NEXT</small>26.11 検知ルールへの反映</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

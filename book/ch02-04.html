@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.4 プロセスとサービス | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="プログラム、プロセス、サービスの違い、動いているプロセスの見方、見慣れないプロセスを名前だけで判断せずに確かめる手がかり、サービスとセキュリティの関係を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.4 プロセスとサービス</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.4</span>
+        </div>
+        <h1 class="article-hero__title">プロセスとサービス</h1>
+        <p class="article-hero__lead">「プログラム」「プロセス」「サービス」は、どれもコンピューターの中で動くものを指す言葉ですが、意味が違います。この節では三つを区別し、動いているものを見たときに、それが正常かどうかを確かめる手がかりを学びます。この章の問いに答えるための中心となる節です。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">プログラム・プロセス・サービス</a></li>
+            <li><a href="#view">動いているプロセスを見る</a></li>
+            <li><a href="#check-process">見慣れないプロセスを確かめる</a></li>
+            <li><a href="#service">サービスとセキュリティ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">プログラム・プロセス・サービス</h2></div>
+        <div class="article-content">
+          <p>料理にたとえて考えてみましょう。料理の手順を書いたレシピがあり、それを見ながら実際に料理をしている人がいます。</p>
+          <ul class="dot-list">
+            <li><b>プログラム</b>は、レシピです。ストレージに保存された、命令の書かれたファイルです。保存されているだけでは、何も起きません</li>
+            <li><b>プロセス</b>は、レシピを見ながら料理をしている状態です。プログラムが読み込まれ、メモリの上で実際に動いているものを指します</li>
+            <li><b>サービス</b>は、店が開いている間ずっと厨房で待機している料理人です。利用者が画面を開かなくても裏で動き続け、頼まれた仕事を引き受けるプロセスを指します</li>
+          </ul>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図2-4</span>プログラムとプロセスとサービスのたとえ</figcaption>
+            <img class="figure__img" src="images/ch02/ch02-04-program-process.png" width="1600" height="900" alt="左に棚に並んだレシピの本、中央にレシピを見ながら料理をしている人が二人、右に厨房の奥で注文を待って待機している料理人が描かれている。左の本から中央の二人へ矢印が伸びている。">
+            <p class="figure__note">一つのレシピ（プログラム）から、同時に何人もが料理（プロセス）をすることができます。ブラウザーを二つ開くと、同じプログラムから二つのプロセスが動くことがあるのと同じです。</p>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表2-5　プログラム・プロセス・サービスの違い</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">プログラム</th><th scope="col">プロセス</th><th scope="col">サービス</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">どこにあるか</th><td>ストレージ</td><td>メモリ</td><td>メモリ</td></tr>
+                <tr><th scope="row">状態</th><td>保存されているだけ</td><td>動いている</td><td>裏で動き続け、頼まれるのを待っている</td></tr>
+                <tr><th scope="row">例</th><td>ブラウザーのプログラムのファイル</td><td>開いているブラウザー</td><td>更新を確かめる仕組み、ファイル共有を受け付ける仕組み</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>サービスは、Windowsでは「サービス」、LinuxやmacOSでは「デーモン」と呼ばれることもあります。多くは、コンピューターの起動と同時に動き始めます。</p>
+
+          <h3 class="article-h3">プロセスは、誰かの権限で動く</h3>
+          <p>プロセスには、OSが番号（プロセスID）を付けて管理しています。また、すべてのプロセスは、<span class="marker">特定のユーザーの権限で動きます</span>。あなたがブラウザーを開けば、そのプロセスはあなたの権限で動き、あなたが読めるファイルを読めます。このことは、2.7で学ぶ管理者権限の話につながります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="view" aria-labelledby="h-view">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-view">動いているプロセスを見る</h2></div>
+        <div class="article-content">
+          <p>動いているプロセスの一覧は、OSに付いている道具で見られます。見るだけなら、端末に影響はありません。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-6　プロセスを見る道具の例</caption>
+              <thead>
+                <tr><th scope="col">OS</th><th scope="col">道具</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Windows</th><td>タスクマネージャー（「Ctrl＋Shift＋Esc」キーで開ける）</td></tr>
+                <tr><th scope="row">macOS</th><td>アクティビティモニタ</td></tr>
+                <tr><th scope="row">Linux</th><td><code>ps</code>、<code>top</code>などのコマンド（2.9）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>一覧には、プロセスの名前、プロセスID、動かしているユーザー、CPUやメモリの使用量などが表示されます。道具によっては、元になったプログラムのファイルの場所や、発行元を表示することもできます。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>一覧を見るだけなら安全ですが、プロセスを終了させる操作は、OSやアプリが正しく動かなくなる原因になることがあります。会社の端末では、自分の判断でプロセスを終了させないでください。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check-process" aria-labelledby="h-check-process">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-check-process">見慣れないプロセスを確かめる</h2></div>
+        <div class="article-content">
+          <p>プロセスの一覧を初めて見ると、知らない名前がたくさん並んでいて驚くかもしれません。その多くは、OSや、入れているアプリ、ドライバーが動かしている正規のプロセスです。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>見慣れない名前のプロセスはマルウェアで、知っている名前のプロセスは安全だ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>正規のプロセスにも、名前だけでは役割がわからないものが多くあります。逆に、マルウェアがOSのプロセスとそっくりの名前を名乗ることもあります。名前だけでは判断できません。</p></div>
+            </div>
+          </div>
+
+          <h3 class="article-h3">名前以外の手がかり</h3>
+          <p>プロセスが正常かどうかは、名前ではなく、いくつかの手がかりを組み合わせて考えます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-7　プロセスを確かめる手がかり</caption>
+              <thead>
+                <tr><th scope="col">手がかり</th><th scope="col">確かめること</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ファイルの場所</th><td>元になったプログラムが、OSやアプリが普通に置かれる場所にあるか。一時的なファイルを置く場所などから動いていないか</td></tr>
+                <tr><th scope="row">発行元</th><td>プログラムに、正規の開発元の電子署名（第8章）が付いているか</td></tr>
+                <tr><th scope="row">動かしているユーザー</th><td>そのプロセスを動かしているのは、誰の権限か。想定と違う強い権限で動いていないか</td></tr>
+                <tr><th scope="row">起動のされ方</th><td>どのプロセスから起動されたか。たとえば、文書作成ソフトから見慣れないプログラムが起動されていないか</td></tr>
+                <tr><th scope="row">動き</th><td>CPUを使い続けていないか、見慣れない相手と通信していないか</td></tr>
+                <tr><th scope="row">時期</th><td>動き始めたのはいつか。不審なメールを開いた時期と重なっていないか</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>どれか一つが当てはまっても、それだけで不正とは限りません。<span class="marker">複数の手がかりを組み合わせて、根拠を持って判断する</span>ことが大切です。会社の端末で気になるプロセスを見つけたら、自分で止めたり消したりせず、画面の写真などを添えて情報システム担当者に相談します。より詳しい調べ方は、第10章、第23章、第26章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">「見たことのない名前」の正体</p>
+              <p>章の導入で社員が気にしていたプロセスの中に、確かに業務では聞かない名前のものがありました。情報システム担当者がプログラムの場所と発行元を確かめると、営業所のプリンターのドライバーを提供しているメーカーの署名が付いており、ドライバーと同じ場所に置かれていました。</p>
+              <p>担当者は、名前ではなく場所と発行元を見て判断したことを社員に説明しました。そして、気になるプロセスを見つけたら、終了させずに画面の写真を撮って相談するよう伝えました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="service" aria-labelledby="h-service">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-service">サービスとセキュリティ</h2></div>
+        <div class="article-content">
+          <p>サービスは、利用者の目に触れないところで動き続けるため、セキュリティの面で特に注意が必要です。</p>
+          <ul class="dot-list">
+            <li><b>外からの接続を待っていることがある</b>：ファイル共有やリモート接続のサービスは、ネットワークからの接続を受け付けています。こうしたサービスは攻撃の入口になりうるため、ファイアウォールで守り（第6章 6.3）、使わないものは止めます（第6章 6.4）</li>
+            <li><b>強い権限で動くことが多い</b>：サービスの多くは、OSが用意した強い権限のアカウントで動きます。サービスに脆弱性があると、攻撃者が強い権限を手に入れるおそれがあります</li>
+            <li><b>知らないうちに増える</b>：アプリを入れると、そのアプリのサービスも一緒に入ることがあります</li>
+          </ul>
+          <p>サービスを動かすアカウントにも、<strong>最小権限</strong>の考え方が当てはまります。サービスに必要な権限だけを与えることで、乗っ取られたときの被害を小さくできます。サービス用のアカウントの管理は、第17章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>プログラムはストレージにある命令のファイル、プロセスはメモリで動いているもの、サービスは裏で動き続けるプロセス</li>
+            <li>すべてのプロセスは、特定のユーザーの権限で動く</li>
+            <li>プロセスの一覧は、タスクマネージャーなどで見られる。見るだけなら安全だが、終了させる操作は避ける</li>
+            <li>見慣れないプロセスを名前だけでマルウェアと決めつけず、場所、発行元、ユーザー、起動のされ方、動き、時期を組み合わせて確かめる</li>
+            <li>サービスは外からの接続を待ち、強い権限で動くことがあるため、不要なものを止め、最小権限で動かす</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>プログラム</dt><dd>ストレージに保存された、命令の書かれたファイル。</dd></div>
+            <div class="terms__item"><dt>プロセス</dt><dd>プログラムが読み込まれ、メモリの上で動いているもの。特定のユーザーの権限で動く。</dd></div>
+            <div class="terms__item"><dt>サービス（デーモン）</dt><dd>利用者が画面を開かなくても裏で動き続け、頼まれた仕事を引き受けるプロセス。</dd></div>
+            <div class="terms__item"><dt>プロセスID</dt><dd>OSが、動いているプロセスを区別するために付ける番号。</dd></div>
+            <div class="terms__item"><dt>発行元</dt><dd>プログラムを作って配布した開発元。電子署名で確かめられることがある。<span class="terms__ref">→ 第8章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「プログラムが読み込まれ、メモリの上で実際に動いているもの」を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ファイル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>プロセス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ドライバー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　プログラムはストレージにあるファイル、プロセスはそれがメモリで動いている状態です。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">プロセスの一覧に見慣れない名前があれば、それはマルウェアだと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　正規のプロセスにも見慣れない名前のものは多く、マルウェアが正規の名前を名乗ることもあります。<a href="#check-process">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">見慣れないプロセスが正規のものかを確かめる手がかりとして、最も役立つ組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>プログラムの場所と、発行元の電子署名</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>プロセスの名前の長さと、文字の種類</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>一覧の中での表示の順番</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　場所、発行元、ユーザー、起動のされ方、動き、時期などを組み合わせて判断します。<a href="#check-process">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンで、気になるプロセスを見つけました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>すぐにプロセスを終了させ、元のファイルを削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>終了させずに画面の写真を撮り、情報システム担当者に相談する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>名前をインターネットで検索し、最初に出てきた削除方法を試す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　自分で止めたり消したりすると、端末が正しく動かなくなったり、調査の手がかりが失われたりします。<a href="#check-process">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サービスについて、セキュリティの面で注意すべき点として正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>サービスは利用者が画面を開いたときだけ動くので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>サービスは必ず最も弱い権限で動く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>外からの接続を待ち、強い権限で動くことがあるため、攻撃の入口になりうる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　不要なサービスは止め、必要なサービスは最小権限で動かします。<a href="#service">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>電子署名と発行元の確認：第8章「暗号技術の基本」</li>
+              <li>マルウェアの感染の兆候：第10章「マルウェア」</li>
+              <li>プロセスと通信の観察：第26章「マルウェア解析とリバースエンジニアリング」</li>
+            </ul>
+            <p>プログラムは、ストレージの中にファイルとして保存されています。次の節では、ファイルとディレクトリの仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>タスクマネージャーやアクティビティモニタで表示される項目は、OSの版によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-03.html"><small>PREV</small>2.3 OSの役割</a>
+          <a class="next" href="ch02-05.html"><small>NEXT</small>2.5 ファイルとディレクトリ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

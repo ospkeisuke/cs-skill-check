@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.5 スパイウェア | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="利用者に気付かれないように情報を集めて送るスパイウェアの仕組み、ブラウザーに保存されたパスワードやCookieを盗む情報窃取型マルウェア、Cookieが盗まれると多要素認証を通り抜けられる理由、監視アプリ、盗まれたときの対応と備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.5 スパイウェア</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.5</span>
+        </div>
+        <h1 class="article-hero__title">スパイウェア</h1>
+        <p class="article-hero__lead">ランサムウェアが「止めて払わせる」マルウェアなら、スパイウェアは「気付かれずに盗み続ける」マルウェアです。盗まれた情報は、それ自体が売り物になり、別の犯罪者の入口になります。この節では、スパイウェアが何を盗むのかを確かめ、盗まれたときに、パスワードを変えるだけでは足りない理由を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">気付かれずに集めて送る</a></li>
+            <li><a href="#stealer">情報窃取型マルウェア</a></li>
+            <li><a href="#monitor">端末を手に取って入れられる監視アプリ</a></li>
+            <li><a href="#defend">盗まれにくくし、盗まれたら無効にする</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">気付かれずに集めて送る</h2></div>
+        <div class="article-content">
+          <p><strong>スパイウェア</strong>は、利用者や組織が知らないうちに端末に入り込み、情報を集めて外へ送るマルウェアです。NISTの用語集では、個人や組織の情報を、本人が知らないうちに集めるために、ひそかに入れられるソフトウェアと説明されています。</p>
+          <p>スパイウェアが集める情報には、次のようなものがあります。</p>
+          <ul class="dot-list">
+          <li>ブラウザーやアプリに保存されたIDとパスワード、ログインの状態を保つCookie（4.4）</li>
+          <li>キーボードの入力、画面の内容、コピーした文字（10.6）</li>
+          <li>メール、連絡先、文書のファイル</li>
+          <li>閲覧の履歴、位置の情報、端末やネットワークの情報</li>
+          </ul>
+          <p>広告を表示するために閲覧の履歴を集めるソフトウェア（アドウェア）の中にも、利用者に十分な説明をしないまま情報を送るものがあります。正規のソフトウェアとの境目がはっきりしないこともありますが、<span class="marker">何を集め、どこへ送るのかを利用者が知らされていない</span>点が問題になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="stealer" aria-labelledby="h-stealer">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-stealer">情報窃取型マルウェア</h2></div>
+        <div class="article-content">
+          <p>9.3で学んだように、ブラウザーに保存されたパスワードやCookieなどを盗むマルウェアは、<strong>情報窃取型マルウェア</strong>（インフォスティーラー）と呼ばれ、道具として売られています。盗まれた情報は犯罪の市場で売られ、別の犯罪者が組織への入口として使います。</p>
+          <h3 class="article-h3">Cookieが盗まれると、多要素認証を通り抜けられる</h3>
+          <p>4.4で学んだように、ログインした後のWebサービスは、ブラウザーに保存されたCookieの中のセッションIDで、利用者を見分けています。多要素認証は、ログインの時点で本人かを確かめる仕組みです。そのため、<span class="marker">ログインした後のセッションIDを盗まれると、攻撃者はログインの手順を通らずに、本人として扱われる</span>ことがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-8　盗まれる情報と、攻撃者ができること</caption>
+          <thead><tr><th scope="col">盗まれる情報</th><th scope="col">攻撃者ができること</th><th scope="col">必要な対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">保存されたIDとパスワード</th><td>そのサービスと、同じパスワードを使っているサービスにログインする</td><td>安全な端末からパスワードを変える（5.3、5.10）</td></tr>
+          <tr><th scope="row">セッションIDを含むCookie</th><td>有効な間は、ログインをせずに本人として操作する</td><td>セッションを終了させる（ログアウトさせる）（4.4、5.10）</td></tr>
+          <tr><th scope="row">メールや連絡先</th><td>実際のやり取りに見せかけたメールを、取引先などに送る</td><td>取引先に注意を呼びかける（7.4）</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>多要素認証を使っていれば、端末から情報を盗まれても、アカウントには入られない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ログインした後のセッションIDを盗まれると、多要素認証を通らずに使われることがあります。5.5で学んだように、多要素認証は万能ではありません。端末を守ることと、不審なときにセッションを終了させることを組み合わせます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="monitor" aria-labelledby="h-monitor">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-monitor">端末を手に取って入れられる監視アプリ</h2></div>
+        <div class="article-content">
+          <p>スパイウェアは、ネットワークの向こうの攻撃者だけが使うものではありません。スマートフォンやパソコンを手に取ることができる身近な人が、位置やメッセージを知らないうちに見るためのアプリを入れることもあります。</p>
+          <p>こうしたアプリは、端末の画面ロックを解除できる人なら、短い時間で入れられることがあります。6.5で学んだ画面ロックと、他人に端末を預けないことは、この種のスパイウェアへの備えにもなります。スマートフォンの設定で、見覚えのないアプリや、位置情報、通知、ほかのアプリの画面を読む権限などを与えられたアプリがないかを確かめます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>家族や知人に監視されている心配がある場合、アプリをすぐに削除すると、相手に気付かれて状況が悪くなることがあります。一人で判断せず、警察などの相談窓口に相談してください。他人の端末に、本人の同意なく監視のアプリを入れてはいけません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">盗まれにくくし、盗まれたら無効にする</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>業務のパスワードをブラウザーに保存しない</b>：会社が決めたパスワードマネージャー（5.4）を使います。私用のブラウザーのアカウントと同期しないようにします</li>
+          <li><b>フィッシング耐性のある認証を使う</b>：パスキー（5.8）は、入力したパスワードを盗まれる危険を減らします。ただし、盗まれたCookieには効きません</li>
+          <li><b>セッションの有効期間を管理する</b>：会社のサービスでは、長すぎるログインの状態を許さない設定を検討します。条件付きアクセスは第17章で学びます</li>
+          <li><b>盗まれた疑いがあれば、パスワードとセッションの両方を扱う</b>：安全な端末から、パスワードを変え、すべてのセッションを終了させ、連携アプリや転送の設定も確かめます（5.10）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">私物のパソコンに同期されていたパスワード</p>
+          <p>営業部の社員が、会社のパソコンのブラウザーに、私用のブラウザーのアカウントでログインしていました。そのため、会社のパソコンで保存したSaaSのパスワードが、自宅の私物のパソコンにも同期されていました。社員は、自宅のパソコンにセキュリティ製品を入れていませんでした。</p>
+          <p>情報システム担当者は、社員を責めず、私物のパソコンで盗まれれば会社の入口になることを説明しました。社員と一緒に会社の端末から同期を止め、SaaSのパスワードを変えて、セッションを終了させました。そして、会社のパソコンのブラウザーでは、私用のアカウントへのログインと、パスワードの保存の機能を、会社の設定で使えないようにしました。パスワードは、会社が用意したパスワードマネージャーで管理します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>スパイウェアは、利用者が知らないうちに情報を集めて外へ送るマルウェアである</li>
+            <li>情報窃取型マルウェアは、保存されたパスワードやCookieを盗み、盗まれた情報は売られて別の犯罪者の入口になる</li>
+            <li>セッションIDを含むCookieを盗まれると、多要素認証を通らずに本人として使われることがある</li>
+            <li>身近な人が端末を手に取って監視のアプリを入れることもある。画面ロックとアプリの権限の確認が備えになる</li>
+            <li>盗まれた疑いがあれば、安全な端末から、パスワードの変更とセッションの終了の両方を行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>スパイウェア<small>Spyware</small></dt><dd>利用者や組織が知らないうちに端末に入り込み、情報を集めて外へ送るマルウェア。</dd></div>
+            <div class="terms__item"><dt>情報窃取型マルウェア<small>Infostealer</small></dt><dd>ブラウザーに保存されたパスワードやCookieなどを盗むマルウェア。<span class="terms__ref">→ 9.3で学んだ内容</span></dd></div>
+            <div class="terms__item"><dt>セッションの乗っ取り</dt><dd>盗んだセッションIDを使って、ログインせずに本人として操作すること。<span class="terms__ref">→ 第11章・第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アドウェア<small>Adware</small></dt><dd>広告を表示するためのソフトウェア。説明のないまま閲覧の情報を送るものもある。</dd></div>
+            <div class="terms__item"><dt>ブラウザーの同期</dt><dd>ブラウザーのアカウントで、保存したパスワードや履歴を、ほかの端末と共有する機能。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">情報窃取型マルウェアに、ブラウザーのCookieを盗まれた場合に起こりうることはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ログインした状態のセッションを使われ、多要素認証を通らずに本人として操作される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>パソコンのファイルがすべて暗号化される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パソコンの画面ロックが解除できなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　セッションIDを盗まれると、ログインの手順を通らずに本人として扱われることがあります。<a href="#stealer">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">情報窃取型マルウェアに感染した疑いがあるときは、パスワードを変えるだけで十分である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　パスワードの変更に加えて、すべてのセッションを終了させ、連携アプリや転送の設定も確かめます。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">家族に監視のアプリを入れられているかもしれないと心配する人への助言として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>すぐにアプリを削除して、相手を問い詰める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>何もせず、様子を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>一人で判断せず、相談窓口に相談する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　すぐに削除すると相手に気付かれ、状況が悪くなることがあります。<a href="#monitor">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">社員が、会社のパソコンのブラウザーに私用のアカウントでログインし、業務のパスワードが私物のパソコンに同期されていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>私物のパソコンにも業務のパスワードがあると便利なので、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>同期を止め、パスワードを変えてセッションを終了させ、会社の設定で私用のアカウントとパスワードの保存を使えないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員に始末書を書かせ、同じことをしないよう誓わせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　個人を責めるのではなく、会社の設定で同じことが起きないようにします。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Cookieとセッションの仕組み：4.4、アカウントが乗っ取られたときの対応：5.10</li>
+              <li>セッションを狙う攻撃：第11章「ネットワーク攻撃」、第12章「Webアプリケーション攻撃」</li>
+              <li>条件付きアクセス：第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>スパイウェアが盗むものの中で、特に古くから使われてきたのが、キーボードの入力です。次の節では、入力を記録するキーロガーを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「spyware」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/spyware）：スパイウェアの定義</li>
+            <li>「Ransomware, extortion and the cyber crime ecosystem」（英国 National Cyber Security Centre・National Crime Agency、2023年、https://www.ncsc.gov.uk/whitepaper/ransomware-extortion-and-the-cyber-crime-ecosystem）：情報窃取型マルウェアが盗む情報と、盗まれた情報が売られること</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-04.html"><small>PREV</small>10.4 ランサムウェア</a>
+          <a class="next" href="ch10-06.html"><small>NEXT</small>10.6 キーロガー</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

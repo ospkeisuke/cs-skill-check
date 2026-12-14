@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.6 Webアプリケーション診断 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリケーション診断で確かめる観点（OWASP WSTGの分類）、道具で見つけやすいものと人の手でしか見つからないもの、権限の表とテスト用のアカウントを使った認可の確かめ方、APIの診断、業務とデータを壊さない進め方を学び、あおば商事のマイページの第2期の診断を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.6 Webアプリケーション診断</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.6</span>
+        </div>
+        <h1 class="article-hero__title">Webアプリケーション診断</h1>
+        <p class="article-hero__lead">第12章では、Webアプリへの攻撃の多くが、信頼境界を越えて届いたものの扱いと、相手と権限の確認の抜けを突くことを学びました。この節では、それらの弱点を、許可を得た診断で確かめる方法を学びます。Webアプリの診断で最も大切なのは、アプリが「何をしてよいか」を知ったうえで、「してはいけないことができないか」を確かめることです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#scope">何を確かめるか</a></li>
+            <li><a href="#toolhuman">道具と人の手の分担</a></li>
+            <li><a href="#authz">権限の表で、できてはいけないことを確かめる</a></li>
+            <li><a href="#api">APIを確かめる</a></li>
+            <li><a href="#safe">業務とデータを壊さずに確かめる</a></li>
+            <li><a href="#aoba">マイページの第2期の診断</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">何を確かめるか</h2></div>
+        <div class="article-content">
+          <p>OWASPのWeb Security Testing Guide（WSTG）は、Webアプリの試験の項目を、次の分類にまとめています。確認時点の安定版は4.2で、5.0を開発中です。表の右の二つの列は、この本で第12章と結び付け、道具と人の手の向き不向きの目安を書き加えたものです。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-17　WSTG 4.2の試験の分類と、道具と人の手の目安</caption>
+          <thead><tr><th scope="col">分類</th><th scope="col">確かめることの例</th><th scope="col">関連する節</th><th scope="col">道具と人の手の目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4.1 情報収集</th><td>使っている仕組み、入口、処理の流れ</td><td>28.3</td><td>道具が補助し、人がまとめる</td></tr>
+          <tr><th scope="row">4.2 構成と配備の管理</th><td>不要なファイル、管理の画面、応答の見出しの設定</td><td>13.3、20.4</td><td>道具が向く</td></tr>
+          <tr><th scope="row">4.3 IDの管理</th><td>利用者の登録、役割、アカウントの有無が外からわかるか</td><td>20.6</td><td>人が要る</td></tr>
+          <tr><th scope="row">4.4 認証</th><td>ログイン、多要素認証、パスワードの再設定</td><td>12.9、20.6</td><td>両方。流れの抜けは人</td></tr>
+          <tr><th scope="row">4.5 認可</th><td>ほかの利用者のデータや、許されていない操作に届かないか</td><td>12.9、12.12</td><td>人が要る</td></tr>
+          <tr><th scope="row">4.6 セッション管理</th><td>セッションIDの作り直し、Cookieの属性、CSRF</td><td>12.5、12.10</td><td>両方</td></tr>
+          <tr><th scope="row">4.7 入力値の確かめ</th><td>SQLインジェクション、XSS、コマンドインジェクション、パストラバーサル、SSRF</td><td>12.2〜12.7、12.11</td><td>道具が候補を出し、人が確かめる</td></tr>
+          <tr><th scope="row">4.8 エラーの扱い</th><td>エラーの画面に中の情報が出ないか</td><td>20.7</td><td>道具が向く</td></tr>
+          <tr><th scope="row">4.9 弱い暗号</th><td>通信の暗号、保存のしかた</td><td>第8章、20.6</td><td>両方</td></tr>
+          <tr><th scope="row">4.10 業務の流れ</th><td>手順の飛ばし、上限の回避、決めた順番の抜け</td><td>12.12</td><td>人だけ</td></tr>
+          <tr><th scope="row">4.11 ブラウザー側</th><td>ページの中のスクリプトの扱い、枠に入れさせない設定</td><td>12.4、20.4</td><td>両方</td></tr>
+          </tbody></table></div>
+          <p>公開の前に、すべての分類を同じ深さで確かめる時間はありません。28.3で渡した権限の表と、第20章の脅威と対応の一覧（表20-8）から、そのアプリで重い分類を選び、深く確かめる分類と、道具の確かめにとどめる分類を、診断事業者と決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="toolhuman" aria-labelledby="h-toolhuman">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-toolhuman">道具と人の手の分担</h2></div>
+        <div class="article-content">
+          <p>Webアプリの診断の道具は、画面をたどって入口を集め、入力の欄に決まった型の値を入れて、応答の変化から弱点の候補を見つけます。入力値の扱いの不備（4.7）や、エラーの表示（4.8）の候補を、多くの画面について速く出せます。</p>
+          <p>一方で、WSTGは、業務の流れの不備（4.10）は脆弱性スキャナーでは見つけられず、診断員の力量と工夫に頼ると説明しています。道具は、アプリの文脈を理解できず、引数の書き換えで手順を飛ばせることや、権限を上げて制限された資源に届くことを、見分ける手段を持たないとしています。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>道具は「この値を入れたら、応答が変わった」を見つけます。人は「この利用者が、この操作をできてはいけない」を確かめます。後者には、そのアプリで<span class="marker">何が許されているかを書いた権限の表</span>が要ります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="authz" aria-labelledby="h-authz">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-authz">権限の表で、できてはいけないことを確かめる</h2></div>
+        <div class="article-content">
+          <p>認可の確かめは、権限の表（20.6）を、そのまま試験の表として使います。役割ごとのテスト用のアカウントを用意し、表の「できない」の欄を一つずつ確かめます。</p>
+          <ol class="steps">
+          <li><div><b>役割ごとのアカウントを用意する</b><span>取引先Xの管理者と担当者、取引先Yの管理者と担当者のように、少なくとも二つの取引先と、すべての役割の分</span></div></li>
+          <li><div><b>上の役割で操作を記録する</b><span>管理者のアカウントで、注文の確定や担当者の追加などの操作を行い、送られたリクエストを記録する</span></div></li>
+          <li><div><b>下の役割で同じリクエストを送る</b><span>担当者のアカウントで、画面にボタンがなくても、同じリクエストを直接送る。断られるかを確かめる</span></div></li>
+          <li><div><b>ほかの取引先で同じリクエストを送る</b><span>取引先Yのアカウントで、取引先Xのデータの番号を指定したリクエストを送る。断られるかを確かめる（12.9）</span></div></li>
+          <li><div><b>記録と照らす</b><span>断られた操作が、記録（20.7）に残り、決めた知らせになるかも確かめる</span></div></li>
+          </ol>
+          <p>画面にボタンを出さないことは、操作を禁じることではありません（12.9）。診断員は、画面ではなく、サーバーに届くリクエストで確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="api" aria-labelledby="h-api">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-api">APIを確かめる</h2></div>
+        <div class="article-content">
+          <p>APIは、画面がないため、道具が入口をたどって集めることができません。APIの記述（21.3）を渡し、版ごとのすべての操作を確かめます。OWASP API Security Top 10 2023は、データの単位の認可の抜け（API1:2023 Broken Object Level Authorization）と並んで、機能の単位の認可の抜け（API5:2023 Broken Function Level Authorization）を挙げ、役割の階層が複雑で、管理の機能と一般の機能の分け方があいまいなときに起こりやすいとしています。</p>
+          <ul class="dot-list">
+          <li>記述にある操作が、記述どおりの役割にだけ許されているか</li>
+          <li>記述にない操作や古い版が、外から届かないか（12.12）</li>
+          <li>受け取る項目が、決めた項目だけか（20.5）。返す項目に、出してはいけない値が入っていないか</li>
+          <li>回数や件数の上限が働くか（12.12）。ただし、上限の確かめで大量に送ることはしない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="safe" aria-labelledby="h-safe">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safe">業務とデータを壊さずに確かめる</h2></div>
+        <div class="article-content">
+          <p>Webアプリの診断では、注文、メール、データの書き換えなど、本物の業務につながる操作を試します。次のように準備します。</p>
+          <ul class="dot-list">
+          <li><b>検証用の環境で行う</b>：本番と同じ版の検証用の環境（27.1のステージング）で、架空のデータを使います。本番で行うのは、決めた画面の読み取りの確かめなどに限ります</li>
+          <li><b>外に出る機能の向け先を変える</b>：メールの送信、外のサービスとの連携は、検証用の受け口や試験用の環境に向けます</li>
+          <li><b>消す操作の前に戻せるようにする</b>：削除や一括の変更を試す前に、検証用の環境のデータを戻せることを確かめます</li>
+          <li><b>見つけた弱点を、深く使わない</b>：ほかの取引先のデータが見えた時点で、確かめは止め、見えたことの証拠だけを残します。データを集めたり、権限を使ってさらに先へ進んだりすることは、第29章の目的と許可がある場合に限ります</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">マイページの第2期の診断</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">画面にボタンがなくても、APIは断らなければならない</p>
+          <p>マイページの第2期の診断（A）は、制作会社の検証用の環境で、平日の5日間行いました。担当者は、権限の表（表20-16）、APIの記述、二つの検証用の取引先（各社の管理者と担当者）のアカウントを渡しました。診断事業者は、道具の確かめを初日に行い、残りの日で、権限の表と業務の流れを人の手で確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-18　マイページの第2期の診断で確かめたことと、見つかったこと（抜粋）</caption>
+          <thead><tr><th scope="col">確かめたこと</th><th scope="col">結果</th><th scope="col">見つけ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">取引先の担当者が、注文を確定できないか（表20-16では管理者だけ）</th><td>注文の確定の画面とそのAPIは断った。しかし、最近の変更で加わった「見積もりをまとめて承認する」APIを担当者のアカウントで直接呼ぶと、注文が確定した（W-01）</td><td>人の手。画面には、担当者にはボタンが出ていなかった</td></tr>
+          <tr><th scope="row">取引先Yのアカウントで、取引先Xの見積書と請求書に届かないか</th><td>番号を書き換えたリクエストは、すべて断られた。第1期の不備（12.9）は直ったまま</td><td>人の手</td></tr>
+          <tr><th scope="row">パスワードの再設定</th><td>登録されているメールアドレスかどうかで、画面の文が違い、取引先の担当者のアドレスが登録済みかを確かめられた（W-02）</td><td>人の手</td></tr>
+          <tr><th scope="row">注文の確定の前の再認証、請求書の署名付きURLの期限</th><td>決めたとおり働いた（20.6）</td><td>人の手</td></tr>
+          <tr><th scope="row">エラーの応答</th><td>一部のエラーの応答の見出しに、Webサーバーの製品名と版が出ていた（W-03）</td><td>道具</td></tr>
+          <tr><th scope="row">入力値の確かめ</th><td>道具は、一覧の並べ替えの項目に、SQLインジェクションの疑いを出した</td><td>道具。28.7で確かめる</td></tr>
+          </tbody></table></div>
+          <p>W-01について、診断事業者は、担当者のアカウントで注文が一件確定したことを確かめた時点で確かめを止め、その日のうちに担当者と制作会社に電話で知らせました（28.2の取り決め）。注文は検証用の環境の架空のもので、受注管理のクラウドサービスの試験用の環境に届いていました。</p>
+          <p>制作会社の開発の責任者は、まとめて承認するAPIが、前の月に第2期に加わり、権限の表の試験の一覧（21.3）にまだ載っていなかったことを確かめました。毎週の自動の検査（20.10）は、このAPIを、管理者のアカウントで動かしていました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>WSTG 4.2は、情報収集から認可、セッション管理、入力値、業務の流れ、ブラウザー側までの分類で、Webアプリの試験の項目をまとめている</li>
+            <li>道具は入力値の扱いなどの候補を速く出すが、業務の流れや権限の意味の不備は、人の手でしか確かめられない</li>
+            <li>認可は、権限の表を試験の表として使い、役割ごと、取引先ごとのアカウントで、できてはいけない操作をリクエストで確かめる</li>
+            <li>APIは、記述を渡してすべての操作を確かめる。機能の単位の認可の抜けは、OWASP API Security Top 10 2023のAPI5に当たる</li>
+            <li>検証用の環境と架空のデータで行い、外に出る機能の向け先を変え、弱点が見えた時点で確かめを止めて知らせる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>Webアプリケーション診断<small>web application assessment</small></dt><dd>Webアプリの入力の扱い、認証と認可、セッション管理、業務の流れなどの弱点を、許可を得て確かめる診断。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>権限の表に沿った試験<small>authorization test</small></dt><dd>権限の表をもとに、役割ごと、取引先ごとのアカウントで、できてはいけない操作が本当にできないかを確かめる試験。<span class="terms__ref">→ 20.6・21.3を参照</span></dd></div>
+            <div class="terms__item"><dt>機能の単位の認可の抜け<small>Broken Function Level Authorization：BFLA</small></dt><dd>下の役割の利用者が、上の役割だけに許された操作を行えてしまう不備。OWASP API Security Top 10 2023のAPI5。<span class="terms__ref">→ 12.12を参照</span></dd></div>
+            <div class="terms__item"><dt>業務の流れの不備<small>business logic flaw</small></dt><dd>手順の飛ばし、上限の回避など、アプリの業務の決まりを破れてしまう不備。道具では見つけられない。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先の担当者の画面に注文の確定のボタンを出していなければ、担当者が注文を確定することはできない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　画面にボタンを出さないことは、操作を禁じることではありません。サーバーで断る必要があります。<a href="#authz">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">WSTGが「脆弱性スキャナーでは見つけられない」と説明している分類はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>業務の流れの不備（ビジネスロジック）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>エラーの画面に出る情報</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>応答の見出しの設定</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　業務の流れの不備は、診断員の力量と工夫に頼ります。<a href="#toolhuman">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">権限の表を使った認可の確かめの手順として、最も適切な順番はどれですか。<br>① 下の役割で同じリクエストを直接送る　② 役割ごとのアカウントを用意する　③ 上の役割で操作を行い、リクエストを記録する　④ ほかの取引先のアカウントで同じリクエストを送る</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　アカウントを用意し、上の役割の操作を記録してから、下の役割とほかの取引先で同じリクエストを送ります。<a href="#authz">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Webアプリの診断の進め方として、最も適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>メールを送る機能は、検証用の受け口に向けてから試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ほかの取引先のデータが見えたら、できるだけ多くのデータを集めて影響を示す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>削除を試す前に、検証用の環境のデータを戻せることを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　弱点が見えた時点で確かめを止め、見えたことの証拠だけを残します。<a href="#safe">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の診断で、まとめて承認するAPIの認可の抜けが、毎週の自動の検査では見つからなかった理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>毎週の自動の検査は、本番の環境だけに向けていたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>このAPIは画面から使えないため、誰も使えないと判断されていたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>このAPIが権限の表の試験の一覧に載っておらず、自動の検査は管理者のアカウントで動かしていたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　試験の一覧に載っていない操作は、確かめられていません（28.9）。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Webアプリへの攻撃の仕組み：<a href="ch12-09.html">12.9 認証・認可の不備</a></li>
+              <li>権限の表と認可の実装：<a href="ch20-06.html">20.6 認証・認可の実装</a></li>
+              <li>権限の試験の自動化とAPIの記述：<a href="ch21-03.html">21.3 セキュリティテストの自動化</a></li>
+              <li>弱点をつないで目的に届くかを確かめる：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>道具の指摘も、人の手の指摘も、まだ「候補」です。次の節では、指摘を確かめて、本当の脆弱性と誤検知を分ける方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OWASP Web Security Testing Guide」（OWASP Foundation、安定版4.2、https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing、2026年12月10日確認）：試験の分類（4.1〜4.11）。「Introduction to Business Logic」（https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic）：業務の流れの不備は脆弱性スキャナーでは見つけられず、試験する人の力量と工夫に頼ること、道具は文脈を理解できず、引数の書き換えによる流れの回避や権限の上昇を見分けられないこと</li>
+            <li>「OWASP API Security Top 10 2023」（OWASP Foundation、2023年版、https://api-security.owasp.org/editions/2023/en/0x11-t10、2026年12月10日確認）：API1:2023 Broken Object Level Authorization、API5:2023 Broken Function Level Authorizationの説明（役割の階層が複雑で管理の機能と一般の機能の分け方があいまいなときに起こりやすいこと）。確認時点の最新の版</li>
+            <li>表28-17の分類の日本語の名前、「関連する節」と「道具と人の手の目安」の列は、この本での訳と整理です。表28-18は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-05.html"><small>PREV</small>28.5 脆弱性スキャン</a>
+          <a class="next" href="ch28-07.html"><small>NEXT</small>28.7 誤検知の確認</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

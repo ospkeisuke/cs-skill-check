@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.6 TCPとUDP | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="確実に届けるTCPと、速く届けるUDPの違い、TCPが通信を始めるときの手順、それぞれが使われる場面と、セキュリティで知っておくべき性質を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.6 TCPとUDP</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.6</span>
+        </div>
+        <h1 class="article-hero__title">TCPとUDP</h1>
+        <p class="article-hero__lead">IPアドレスで機器まで届いたデータは、その機器の中のプログラムに渡されます。そのときの届け方には、確実さを重視するTCPと、速さを重視するUDPの二つがあります。この節では、二つの違いと使い分け、セキュリティとの関わりを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#two">二つの届け方</a></li>
+            <li><a href="#handshake">TCPが通信を始めるときの手順</a></li>
+            <li><a href="#security">セキュリティで知っておくこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="two" aria-labelledby="h-two">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-two">二つの届け方</h2></div>
+        <div class="article-content">
+          <p>3.3で学んだトランスポート層では、主に二つのプロトコルが使われます。</p>
+          <ul class="dot-list">
+          <li><b>TCP</b>：相手とつながりを確かめてから送り、届いたかどうかを確認し、届かなければ送り直す。順番も整える</li>
+          <li><b>UDP</b>：つながりを確かめずに、すぐに送る。届いたかどうかの確認はしない</li>
+          </ul>
+          <p>TCPは書留郵便、UDPははがきにたとえられます。書留は確実に届きますが手間がかかり、はがきは手軽ですが、届いたかどうかはわかりません。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-8　TCPとUDPの比較</caption>
+          <thead><tr><th scope="col"></th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">送る前の確認</th><td>相手とつながりを確立する</td><td>しない</td></tr>
+          <tr><th scope="row">届いたかの確認と送り直し</th><td>する</td><td>しない</td></tr>
+          <tr><th scope="row">速さ</th><td>確認の分、手間がかかる</td><td>速い</td></tr>
+          <tr><th scope="row">主な用途</th><td>Webページ、メール、ファイルの転送</td><td>名前の問い合わせ（DNS）、音声や動画の通話</td></tr>
+          </tbody></table></div>
+          <p>動画の通話では、少しのデータが欠けても、送り直しを待つより先に進むほうが大切です。そのため、UDPが向いています。なお、最近のWebの通信の一部には、UDPの上に確実に届ける仕組みを組み立てた新しい方式も使われています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="handshake" aria-labelledby="h-handshake">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-handshake">TCPが通信を始めるときの手順</h2></div>
+        <div class="article-content">
+          <p>TCPは、データを送る前に、三回のやり取りで相手とのつながりを確立します。これを<strong>3ウェイハンドシェイク</strong>と呼びます。</p>
+          <ol class="steps">
+          <li><div><b>SYN</b><span>接続したい側が「つながりたい」という合図を送ります。</span></div></li>
+          <li><div><b>SYN＋ACK</b><span>受ける側が「受け取りました。こちらもつながりたい」と返します。</span></div></li>
+          <li><div><b>ACK</b><span>接続したい側が「受け取りました」と返し、つながりが確立します。</span></div></li>
+          </ol>
+          <p>このやり取りが終わってから、実際のデータの送受信が始まります。通信が終わるときにも、決まった手順でつながりを閉じます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="security" aria-labelledby="h-security">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-security">セキュリティで知っておくこと</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">つながりの途中で止められる攻撃</h3>
+          <p>受ける側は、最初の合図（SYN）を受け取ると、つながりの準備をして相手の返事を待ちます。この仕組みを悪用し、最初の合図だけを大量に送りつけて、受ける側の資源を使い果たさせる攻撃があります。サービスを使えなくする攻撃の一種で、第11章で学びます。</p>
+          <h3 class="article-h3">UDPは送り主を偽りやすい</h3>
+          <p>UDPはつながりを確かめずに送るため、送り主のIPアドレスを偽ったパケットを送りやすいという性質があります。この性質は、小さな問い合わせに対して大きな答えを返すサービスと組み合わされると、偽った送り主に大量の答えを送りつける攻撃に悪用されることがあります。</p>
+          <h3 class="article-h3">ファイアウォールでの扱いの違い</h3>
+          <p>TCPは「つながりの始まり」がはっきりしているため、ファイアウォールは、どちらから始まった通信かを判断しやすくなります。6.3で学んだ「外からの受信は止め、中からの送信は通す」という扱いは、この仕組みを使っています。UDPには始まりの合図がないため、ファイアウォールは別の方法で判断しています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>TCPは届いたかどうかを確かめるので、通信の中身も暗号化されて守られている。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>TCPが確かめるのは、データが欠けずに順番どおり届いたかどうかです。中身の暗号化は、TCPの役割ではありません。暗号化は、HTTPS（3.10）などの仕組みで行います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>TCPは、つながりを確立し、届いたかを確認して送り直す、確実な届け方である</li>
+            <li>UDPは、確認をせずにすぐに送る、速い届け方である</li>
+            <li>TCPは、SYN、SYN＋ACK、ACKの3ウェイハンドシェイクでつながりを確立する</li>
+            <li>最初の合図だけを大量に送る攻撃や、UDPの送り主の偽装を悪用する攻撃がある</li>
+            <li>TCPは確実に届けるための仕組みで、中身を暗号化するものではない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>TCP</dt><dd>つながりを確立し、確実に順番どおり届ける、トランスポート層のプロトコル。</dd></div>
+            <div class="terms__item"><dt>UDP</dt><dd>つながりを確立せず、すぐに送る、トランスポート層のプロトコル。</dd></div>
+            <div class="terms__item"><dt>3ウェイハンドシェイク</dt><dd>TCPが、三回のやり取りでつながりを確立する手順。</dd></div>
+            <div class="terms__item"><dt>サービスを使えなくする攻撃</dt><dd>大量の通信などで、相手の資源を使い果たさせる攻撃。DoS攻撃とも呼ぶ。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">音声や動画の通話に、UDPが使われることが多い理由として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>UDPは通信の中身を暗号化するから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>少し欠けても、送り直しを待つより速く届けることが大切だから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>UDPは必ず全部のデータを届けるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　UDPは確認をせずにすぐに送るため、速さが大切な用途に向いています。<a href="#two">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">TCPの3ウェイハンドシェイクの順番として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>SYN → SYN＋ACK → ACK</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ACK → SYN → SYN＋ACK</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>SYN＋ACK → ACK → SYN</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　接続したい側の合図、受ける側の返事、接続したい側の確認の順です。<a href="#handshake">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">TCPは届いたかどうかを確かめる仕組みなので、通信の中身も自動的に暗号化される。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　TCPが確かめるのは、欠けずに順番どおり届いたかどうかです。暗号化はHTTPSなどで行います。<a href="#security">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">UDPが攻撃に悪用されやすい性質として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>3ウェイハンドシェイクに時間がかかる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>必ず送り直しをする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>つながりを確かめずに送るため、送り主のIPアドレスを偽りやすい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　送り主を偽ったパケットが、偽った相手に大量の答えを送りつける攻撃に悪用されることがあります。<a href="#security">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>サービスを使えなくする攻撃（DoS・DDoS）：第11章「ネットワーク攻撃」</li>
+              <li>中身を暗号化する仕組み：3.10「HTTPとHTTPS」、第8章「暗号技術の基本」</li>
+            </ul>
+            <p>TCPもUDPも、届いたデータを機器の中のどのプログラムに渡すかを、番号で決めています。次の節では、その番号であるポート番号を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-05.html"><small>PREV</small>3.5 MACアドレスとARP</a>
+          <a class="next" href="ch03-07.html"><small>NEXT</small>3.7 ポート番号</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

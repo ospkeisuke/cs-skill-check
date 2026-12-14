@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第28章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第28章「脆弱性診断」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンで待ち受けているポートを決めた姿と比べる課題、自宅のWi-Fiルーターの遠隔管理の設定の表示を確かめる課題、架空の会社の診断の範囲と急ぐ順を紙の上で決める課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">CHAPTER 28 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第28章のまとめと確認</h1>
+        <p class="article-hero__lead">第28章では、自社のシステムの弱点を、許可と範囲を決めて見つけ、確かめ、評価し、直し、直ったことを確かめて伝える方法を学びました。脆弱性診断の種類、対象範囲の決定、情報収集、ポートとサービスの確認、脆弱性スキャン、Webアプリケーション診断、誤検知の確認、リスク評価、改善提案、再診断、そして診断報告書の作成です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch28-01.html"><span class="recap__no">28.1</span><span class="recap__title">脆弱性診断の種類</span><span class="recap__text">対象と調べ方で分かれる。道具と人の手を組み合わせる。価格ではなく目的から選ぶ。</span></a></li>
+            <li><a href="ch28-02.html"><span class="recap__no">28.2</span><span class="recap__title">対象範囲の決定</span><span class="recap__text">管理する者ごとに許可を得る。日時、送り元、連絡先、止める合図を文書に。SaaSは原則対象外。</span></a></li>
+            <li><a href="ch28-03.html"><span class="recap__no">28.3</span><span class="recap__title">情報収集</span><span class="recap__text">触れずに集め、台帳と突き合わせる。台帳にないのに見える入口を探す。ASMで続ける。</span></a></li>
+            <li><a href="ch28-04.html"><span class="recap__no">28.4</span><span class="recap__title">ポートとサービスの確認</span><span class="recap__text">状態は見る場所で変わる。外からと中から。決めた姿と見えた姿を比べる。</span></a></li>
+            <li><a href="ch28-05.html"><span class="recap__no">28.5</span><span class="recap__title">脆弱性スキャン</span><span class="recap__text">既知の弱点の候補を速く出す。認証ありで中を読む。0件は安全の証明ではない。</span></a></li>
+            <li><a href="ch28-06.html"><span class="recap__no">28.6</span><span class="recap__title">Webアプリケーション診断</span><span class="recap__text">権限の表で、できてはいけないことをリクエストで確かめる。業務の流れは人の手で。</span></a></li>
+            <li><a href="ch28-07.html"><span class="recap__no">28.7</span><span class="recap__title">誤検知の確認</span><span class="recap__text">確かめて四つに分け、同じ原因をまとめる。外した理由を残す。見逃しは見えない。</span></a></li>
+            <li><a href="ch28-08.html"><span class="recap__no">28.8</span><span class="recap__title">リスク評価</span><span class="recap__text">危険度と急ぐ順は違う。悪用、届く範囲、資産の重さ、公開の時期を重ねる。</span></a></li>
+            <li><a href="ch28-09.html"><span class="recap__no">28.9</span><span class="recap__title">改善提案</span><span class="recap__text">その場所、同じ種類、仕組みの三つの層で。直すのは持ち主。持ち主と期限と確かめ方。</span></a></li>
+            <li><a href="ch28-10.html"><span class="recap__no">28.10</span><span class="recap__title">再診断</span><span class="recap__text">同じ条件で確かめる。残すリスクは記録する。頻度の違う確かめを組み合わせて続ける。</span></a></li>
+            <li><a href="ch28-11.html"><span class="recap__no">28.11</span><span class="recap__title">診断報告書の作成</span><span class="recap__text">範囲、制約、時点を書く。決める人に要約する。報告書は弱点の一覧として扱う。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>自社のシステムの弱点を、業務と第三者に影響を与えずに見つけ、本当に直すべきものから直し、直ったことを確かめるには、何を目的に、どの範囲を、誰の許可で、どの方法で調べ、見つかったことをどう確かめて評価し、どう直し、どう伝えればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">脆弱性診断は、道具を回して一覧を受け取ることではなく、決めた範囲と時点で弱点を確かめ、直すまでをつなぐ一連の流れ</span>だということです（28.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表28-35　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何を目的に、どの方法で</th><td>目的、守りたいもの、攻撃者の来る場所、渡せる情報から種類を選ぶ。道具と人の手を組み合わせる</td><td>「全部」を目的ごとの四つの診断に分け、マイページは手動を含めた（表28-5）</td><td>28.1</td></tr>
+                <tr><th scope="row">どの範囲を、誰の許可で</th><td>管理する者ごとに許可を得て、対象と対象外、日時、送り元、禁止する方法、連絡先、止める合図を文書にする</td><td>委託先と通信事業者の承諾を得て、SaaSを対象外にした（表28-8）</td><td>28.2</td></tr>
+                <tr><th scope="row">どう調べるか</th><td>外から見える姿を触れずに集めて台帳と比べ、届く入口を決めた姿と比べ、既知の弱点をスキャンし、Webアプリは権限の表で確かめる</td><td>台帳にない入口、規則の書き方の誤り、再起動待ちの更新、APIの認可の抜けを見つけた</td><td>28.3〜28.6</td></tr>
+                <tr><th scope="row">どう確かめて評価するか</th><td>指摘を確かめて誤検知を除き、同じ原因をまとめ、危険度に自社の条件を重ねて急ぐ順を決める</td><td>66件の候補を7件の指摘にし、診断の指摘の急ぐ順の決まりを作った（表28-21、表28-24）</td><td>28.7、28.8</td></tr>
+                <tr><th scope="row">どう直すか</th><td>その場所、同じ種類、仕組みの三つの層で、持ち主が直し、同じ条件の再診断で確かめる</td><td>改善の計画を作り、再診断の後に第2期を公開した（表28-27、表28-29）</td><td>28.9、28.10</td></tr>
+                <tr><th scope="row">どう伝えるか</th><td>範囲、制約、時点を書き、決める人に要約し、報告書を弱点の一覧として扱い、社外には事実の要約を伝える</td><td>社長向けの1枚と、取引先の質問票への書き方を決めた（表28-33）</td><td>28.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「いちばん安いツール診断で、全部まとめて頼めばいい。夜中に向こうで勝手にやってもらい、報告書に『問題なし』と書いてもらえば、取引先にもそう答えられる」と言いました。しかし、ツール診断だけでは、取引先の担当者が管理者の承認なしに注文を確定できる認可の抜け（W-01）は見つかりませんでした。「全部」には、通信事業者が管理する機器や、診断してはいけないSaaSが混ざっていました。夜中に誰もいなければ、W-01をその日のうちに知らせてもらうことも、監視の知らせが診断のものかを確かめることもできませんでした。そして、報告書は「問題なし」の証明ではなく、決めた範囲と時点の確かめの記録でした。</p>
+          <p><b>目的から種類を選び、管理する者の許可で範囲と日時と連絡を文書にし、外から見える姿と届く入口を決めた姿と比べ、道具と人の手を組み合わせて調べ、指摘を確かめて誤検知を除き、自社の条件で急ぐ順を決め、三つの層で持ち主が直し、同じ条件の再診断で確かめ、範囲と時点を添えて決める人に伝える</b>ことが、この章の答えです。見つからなかったことは安全の証明ではなく、確かめは一回で終わりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脆弱性診断</dt><dd>動いているシステムや機器に、決めた範囲と方法で問いかけ、ある時点の脆弱性を確かめること。<span class="terms__ref"><a href="ch28-01.html#whatis">28.1</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>手動診断</dt><dd>診断員が、道具の補助を受けながら、画面と通信を見て確かめる診断。権限の抜けや業務の流れの悪用を見つけられる。<span class="terms__ref"><a href="ch28-01.html#methods">28.1</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>対象範囲</dt><dd>診断で調べてよいものと調べてはいけないものの境目。対象、対象外、日時、送り元、方法を文書にする。<span class="terms__ref"><a href="ch28-02.html#items">28.2</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>診断の承諾</dt><dd>対象を管理する者が、決めた範囲、日時、方法で診断することを認めること。持ち主と管理する者が違うものに気を付ける。<span class="terms__ref"><a href="ch28-02.html#owner">28.2</a> → 第29章・第33章</span></dd></div>
+            <div class="terms__item"><dt>情報セキュリティサービス基準</dt><dd>経済産業省が定める、情報セキュリティのサービスの技術と品質の管理の要件。適合したサービスは台帳に載る。<span class="terms__ref"><a href="ch28-02.html#vendor">28.2</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>ASM</dt><dd>組織の外から届くIT資産を見つけ、そのリスクを続けて見つけて評価する一連の流れ。外から見える資産の管理。<span class="terms__ref"><a href="ch28-03.html#asm">28.3</a></span></dd></div>
+            <div class="terms__item"><dt>ポートの状態</dt><dd>確かめた場所から見た、ポートの届き方。ポートそのものの性質ではなく、見る場所で変わる。<span class="terms__ref"><a href="ch28-04.html#states">28.4</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>認証ありのスキャン</dt><dd>診断用のアカウントでログインし、入っているソフトウェア、更新、設定の値を読んで確かめるスキャン。<span class="terms__ref"><a href="ch28-05.html#auth">28.5</a></span></dd></div>
+            <div class="terms__item"><dt>権限の表に沿った試験</dt><dd>権限の表をもとに、役割ごと、取引先ごとのアカウントで、できてはいけない操作が本当にできないかを、リクエストで確かめる試験。<span class="terms__ref"><a href="ch28-06.html#authz">28.6</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>機能の単位の認可の抜け</dt><dd>下の役割の利用者が、上の役割だけに許された操作を行えてしまう不備。OWASP API Security Top 10 2023のAPI5。<span class="terms__ref"><a href="ch28-06.html#api">28.6</a></span></dd></div>
+            <div class="terms__item"><dt>誤検知と見逃し</dt><dd>脆弱性がないのにあると指摘することと、あるのに指摘しないこと。見逃しは報告書を読んでも見えない。<span class="terms__ref"><a href="ch28-07.html#four">28.7</a></span></dd></div>
+            <div class="terms__item"><dt>急ぐ順</dt><dd>自社の環境で、指摘をどれだけ早く直す必要があるか。危険度に、悪用の状況、届く範囲、資産の重さ、公開の時期を重ねて決める。<span class="terms__ref"><a href="ch28-08.html#context">28.8</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>根本的解決と保険的対策</dt><dd>脆弱性の原因そのものをなくす対策と、原因が残っていても攻撃による影響を小さくする対策。<span class="terms__ref"><a href="ch28-09.html#root">28.9</a></span></dd></div>
+            <div class="terms__item"><dt>再診断</dt><dd>指摘を直した後に、同じ条件と手順で、同じ指摘がなくなったことを確かめる診断。リテストとも呼ぶ。<span class="terms__ref"><a href="ch28-10.html#why">28.10</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>診断報告書</dt><dd>診断の範囲、制約、時点、指摘とその詳細、直し方をまとめた文書。安全の保証ではなく、自社の弱点の一覧として扱う。<span class="terms__ref"><a href="ch28-11.html#structure">28.11</a> → 第29章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第28章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">診断報告書に「指摘なし」と書かれていれば、診断の後に公表された脆弱性や、範囲の外のシステムを含めて、自社のシステムは安全だと言える。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　報告書は、決めた範囲、方法、その日の情報と状態の中での確かめの記録です。見つからなかったことは、安全の証明ではありません。<a href="ch28-07.html#notfound">→ 28.7</a>・<a href="ch28-11.html#limits">28.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">診断の前に、範囲として文書に決める項目の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>対象と対象外、管理する者の許可、日時、送り元、禁止する方法、連絡先と止める合図</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>使う道具の名前と、指摘の件数の目標</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>「自社のシステム全部」という一行と、診断の費用</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　範囲は、調べてよいものと調べてはいけないものの境目です。管理する者ごとに許可を得て、止められる取り決めにします。<a href="ch28-02.html#items">→ 28.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社で使っている顧客管理のSaaSも、年に一度の診断の対象に入れたいという意見が出ました。最も適切な判断はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>料金を払っているので、診断事業者にスキャンしてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>事業者に知られないよう、短い時間だけ診断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>事業者の決まりを確かめ、決まりがなければ原則として対象にせず、事業者の資料、第三者の評価、質問票と、自社の設定の見直しで確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　SaaSは事業者の設備の上で、ほかの利用者と一緒に動いています。利用の契約は、事業者の設備に問いかける許可ではありません。<a href="ch28-02.html#cloud">→ 28.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">診断の流れとして、最も適切な順番はどれですか。<br>① 指摘を確かめて誤検知を除く　② 範囲と許可を文書で決める　③ 急ぐ順を決め、持ち主が直す　④ 同じ条件の再診断で直ったことを確かめる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>② → ① → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③ → ② → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　範囲と許可から始め、確かめた指摘だけを評価して直し、再診断で確かめます。<a href="ch28-02.html#items">→ 28.2</a>・<a href="ch28-10.html#why">28.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、道具だけの診断では見つけにくく、権限の表とテスト用のアカウントを使った人の手の確かめが要るものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>機器のソフトウェアの版が、既知の脆弱性に当てはまること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>エラーの応答の見出しに、Webサーバーの製品名と版が出ること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先の担当者が、取引先の管理者だけに許された操作を、APIを直接呼んでできてしまうこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　道具は「この利用者がこの操作をできてはいけない」という意味を知りません。画面にボタンがなくても、サーバーで断る必要があります。<a href="ch28-06.html#authz">→ 28.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「いちばん安いツール診断で全部まとめて、夜中に向こうで勝手にやってもらい、報告書に『問題なし』と書いてもらえばいい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>目的ごとに種類を選び、管理する者ごとに許可を得て、止められる人がいる時間に行う。報告書は範囲と時点の確かめの記録で、安全の証明ではない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおりで、ツール診断で指摘が出なければ、取引先に「問題なし」と答えてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>診断は危険なので、どのシステムにも行わない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　あおば商事では、手動を含む診断でW-01が見つかり、取り決めどおりその日のうちに知らせを受け、再診断の後に第2期を公開しました。<a href="ch28-01.html#aoba">→ 28.1</a>・<a href="ch28-11.html#aoba">28.11を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコンと家庭のWi-Fiルーターの表示</b>と、<b>紙の上の設計</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。ポートスキャンや脆弱性スキャンの道具を入れたり動かしたりせず、設定も変えません。ほかの人の機器、会社の機器、集合住宅や通信事業者が管理するルーターでは行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>この章で学んだポートの確認やスキャンは、許可と範囲を文書で決めた診断の中で、診断事業者が行うものです。自分のパソコンからであっても、家族の機器、隣の家のWi-Fi、インターネット上のサーバーに問いかけてはいけません（28.2）。課題2では、ルーターの管理の画面の設定を変えずに閉じてください。変えると、インターネットにつながらなくなることがあります。画面の写しには、機器の名前やアドレスなどが含まれます。人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンで待ち受けているポートを、決めた姿と比べる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ポートの確認の結果は、決めた姿と比べて初めて意味が出ることと、待ち受けている場所によって届く範囲が違うことを、自分のパソコンの表示で確かめる（28.4）</dd>
+              <dt>対象</dt><dd>自分が管理する個人のWindowsのパソコン。表示だけを行う</dd>
+              <dt>手順</dt><dd>①先に、紙に「このパソコンで、ほかの機器からの通信を待ち受けていてほしいアプリ」を書く（なければ「なし」と書く）。これが決めた姿になる　②3.7と同じく、PowerShellで <code>Get-NetTCPConnection -State Listen</code> を実行し、表示された待ち受けのアドレス（LocalAddress）とポート（LocalPort）を紙に書き写す　③待ち受けのアドレスが「127.0.0.1」や「::1」のもの（そのパソコンの中からだけ届く）と、「0.0.0.0」や「::」のもの（ネットワークからも届きうる）に分ける　④表示の OwningProcess の番号を、タスクマネージャーの「詳細」の画面のPIDの列と照らして、どのプログラムかを書く</dd>
+              <dt>確認すること</dt><dd>①で書いた決めた姿と、②の見えた姿を並べ、決めていないのにネットワークから届きうる待ち受けがあるかを書けたか。その理由として考えられること（OSの機能、入れたアプリ）を一つ書けたか。この課題では、プログラムを止めたり、ファイアウォールの設定を変えたりしない。名前だけで不審なものと決めつけない。気になるものがあれば、提供元の説明で確かめる</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自宅のWi-Fiルーターの、外からの管理の設定の表示を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>管理の画面がインターネットから開ける設定（遠隔管理）が、機器の入口の一つになることを、自分が管理するルーターの表示で確かめる（28.3、28.4のP-01）</dd>
+              <dt>対象</dt><dd>自分が購入して管理している家庭用のWi-Fiルーター。管理の画面の表示だけを行う。集合住宅の共用の機器、回線の事業者が管理する機器、管理のパスワードがわからない機器では行わない</dd>
+              <dt>手順</dt><dd>①ルーターの取扱説明書か提供元の説明で、管理の画面の開き方と、「遠隔管理」「リモート管理」「インターネット側からのアクセス」などの設定の場所を確かめる　②管理の画面にログインし、その設定が有効か無効かを紙に書く　③管理の画面に表示される機器のソフトウェアの版を紙に書き、提供元のWebサイトで、新しい版が公開されているかを確かめる　④何も変えずにログアウトする</dd>
+              <dt>確認すること</dt><dd>遠隔管理の設定の状態と、ソフトウェアの版が最新かを書けたか。遠隔管理が有効だった場合、自分がそれを使っているかを考え、使っていないなら、どう直すかの計画（提供元の説明で確かめてから、自分で無効にする）を一文で書けたか。この課題の中では設定を変えない。インターネット側から自分のルーターに問いかけて確かめることもしない（画面の表示で確かめる）。画面の名前は目安で、機器によって違う</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の会社の、診断の範囲と急ぐ順を紙の上で決める</h3></div>
+            <dl>
+              <dt>目的</dt><dd>範囲と許可の決め方と、危険度に自社の条件を重ねて急ぐ順を決める方法を、一つの小さな診断の計画にまとめる練習をする（28.2、28.8、28.9）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員15名の架空の設計事務所。事務所は、①制作会社が管理するクラウドの上の自社のWebサイト（問い合わせフォームあり）、②事務所の出口のルーター（回線の事業者が管理）、③事務所の中のファイルサーバー（事務所が管理）、④クラウドの会計のSaaSを使っている。架空の診断の結果、「A：Webサイトの問い合わせフォームの管理の画面に、インターネットのどこからでも届く（危険度：高）」「B：ファイルサーバーの更新の一部が、再起動を待つ状態（危険度：中、悪用が確認された脆弱性を一つ含む）」「C：Webサイトのエラーの画面に、製品名と版が出る（危険度：低）」が見つかった</dd>
+              <dt>手順</dt><dd>①表28-6にならって、①〜④のそれぞれについて、範囲に入れるか、許可を得る相手は誰かを書く　②表28-6の項目のうち、日時、送り元、止める合図の三つについて、事務所としての決め方を一行ずつ書く　③表28-24にならって、A〜Cの急ぐ順と期限を決め、診断事業者の危険度と違う順にしたものがあれば、その理由を書く　④A〜Cの一つを選び、表28-26の三つの層（その場所、同じ種類、仕組み）で直し方を書く</dd>
+              <dt>確認すること</dt><dd>会計のSaaSを、事業者の決まりを確かめずに範囲に入れなかったか。ルーターについて、回線の事業者の承諾を書けたか。Bの危険度が「中」でも、悪用が確認されていることと、ファイルサーバーの重さから、急ぐ順を上げる理由を書けたか。仕組みの層に「担当者が気を付ける」以外の直し方を書けたか。この課題では、実在の組織やサービスの名前、実在しうるドメイン名やIPアドレスを使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第29章　ペネトレーションテスト</p>
+            <p>第28章では、決めた範囲に、どのような弱点が、どれだけあるかを確かめ、見つかった弱点を確かめて評価し、直し、直ったことを確かめました。診断では、弱点が見えた時点で確かめを止め、その先へは進みませんでした（28.6）。</p>
+            <p>第29章では、その先を学びます。ペネトレーションテストは、「顧客の情報に届くか」のような決めた目的について、弱点をつないで実際に達成できるかを確かめます。脆弱性診断との違い、目的とルールの設定、Rules of Engagement、偵察と情報収集、攻撃経路の分析、初期侵入、権限昇格、横展開の検証、影響範囲の評価、証拠の記録、環境の復旧、経営層向け報告です。この章で決めた範囲と許可の文書、診断報告書の扱い、再診断の考え方は、そのまま第29章の土台になります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「Get-NetTCPConnection」（Microsoft Learn、PowerShellのNetTCPIPモジュール、https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection）：実践課題1で使うコマンド。-State の値にListenがあること。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版や機器によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-11.html"><small>PREV</small>28.11 診断報告書の作成</a>
+          <a class="next" href="ch29-index.html"><small>NEXT</small>第29章 ペネトレーションテスト</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33.12 海外拠点・国外データへの対応 | 第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="国の外の法令が関わる場面（国外の人の情報、国外からの受け取り、国外への提供と保存、国外の拠点と出張、国外への製品の販売）、EUのGDPRの適用の範囲と移転の決まり、日本の十分性認定と補完的ルール、当てはまらないと判断した理由も一覧に残すことを学び、あおば商事が欧州の取引先の子会社から取り決めを求められる場面と、章の振り返りを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch33-index.html">第33章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch33-index.html">第33章 法令・規格・コンプライアンス</a></li>
+          <li aria-current="page">33.12 海外拠点・国外データへの対応</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第33章 法令・規格・コンプライアンス</span>
+          <span class="article-hero__no">SECTION 33.12</span>
+        </div>
+        <h1 class="article-hero__title">海外拠点・国外データへの対応</h1>
+        <p class="article-hero__lead">19.10では、日本の個人情報保護法の目から、データが国を越えるときに確かめることを学びました。この節では、反対に、国の外の法令の目から自社を見ます。海外に拠点がない会社でも、国外の人の情報を受け取ったり、国外のサービスを使ったり、社員が出張したりする場面で、国の外の法令が関わることがあります。最後に、第33章を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">国の外の法令が関わる場面</a></li>
+            <li><a href="#gdpr">GDPRと、日本の十分性認定</a></li>
+            <li><a href="#practice">日々の仕事での備え</a></li>
+            <li><a href="#aoba">あおば商事の七つ目の項目</a></li>
+            <li><a href="#review">章の振り返り：守ることを見分け、結び、示し、保つ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">国の外の法令が関わる場面</h2></div>
+        <div class="article-content">
+          <p>どの国の法令が当てはまるかは、会社の所在地だけでは決まりません。データの持ち主がどこにいるか、データがどこにあるか、誰がどこから扱うか、何をどこで売るかで変わります。</p>
+          <figure class="figure figure--image" data-img="images/ch33/ch33-12-borders.png">
+          <figcaption><span>図33-4</span>国を越えるデータの道</figcaption>
+          <div class="figure__ph" role="img" aria-label="横長の地図のような絵に、三つの地域が淡い色で分かれて描かれている。左の地域には日本の事務所の建物、中央の地域には欧州の取引先の事務所、右の地域にはクラウドのデータセンターの建物がある。建物の間を、封筒の形をしたデータが細い道を通って行き来している。道の途中には、小さな門が三つあり、それぞれの門の横に、簡略な人物が書類を確かめて立っている。手前では、出張中の人物がノートパソコンを入れたかばんを持って、空港の通路を歩いている。"><span class="en">IMAGE</span>画像準備中：ch33-12-borders.png</div>
+          <p class="figure__note">データが国を越えるたびに、どちらの国の決まりが関わるかを確かめます。海外の拠点がなくても、受け取る、置く、渡す、持ち出す、売るの場面で関わります。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表33-30　国の外の法令が関わる主な場面</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">例</th><th scope="col">確かめること</th><th scope="col">この本で</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">国外の人の情報を扱う</th><td>国外の顧客や取引先の担当者の情報</td><td>その国の法令が、国外の事業者にも当てはまる条件</td><td>33.12</td></tr>
+          <tr><th scope="row">国外から受け取る</th><td>EUの取引先から担当者の連絡先を受け取る</td><td>送る側の国の移転の決まりと、受け取った後の扱いの決まり</td><td>33.12</td></tr>
+          <tr><th scope="row">国外に置く、国外に渡す</th><td>国外の事業者のクラウド、国外の委託先</td><td>日本の外国にある第三者への提供の決まりと外的環境の把握。相手の国の制度</td><td>19.10、33.2</td></tr>
+          <tr><th scope="row">国外に拠点を持つ、国外で働く</th><td>海外の営業所、国外に住む社員、出張</td><td>その国の個人情報、労働、通信などの法令。端末と接続の決まり</td><td>32.6、11.2</td></tr>
+          <tr><th scope="row">国外で製品を売る</th><td>デジタルの要素を持つ製品をEUで売る</td><td>EUのサイバーレジリエンス法などの製品の決まり</td><td>20.11</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="gdpr" aria-labelledby="h-gdpr">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-gdpr">GDPRと、日本の十分性認定</h2></div>
+        <div class="article-content">
+          <p>国の外の法令の代表的な例が、EUの<strong>GDPR</strong>（General Data Protection Regulation：一般データ保護規則）です。2016年に発効し、2018年5月25日から適用されています。GDPRの要点のうち、日本の会社に関わりやすいものを整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-31　GDPRの要点のうち、日本の会社に関わりやすいもの（要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">要点</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">当てはまる範囲（第3条）</th><td>EUに拠点を持つ管理者や処理者の活動に当てはまる。EUに拠点がなくても、EUにいる人に商品やサービスを提供する場合や、EUにいる人の行動を監視する場合は当てはまる</td></tr>
+          <tr><th scope="row">EUの外への移転（第5章）</th><td>EUの外に個人データを移すには、十分性の認定（第45条）か、標準契約条項（SCC）などの適切な保護の措置（第46条）などが要る</td></tr>
+          <tr><th scope="row">侵害の通知（第33条）</th><td>個人データの侵害を知ったときは、原則として、知ってから72時間以内に監督機関に通知する</td></tr>
+          <tr><th scope="row">制裁金（第83条）</th><td>違反の種類によって、最大で2,000万ユーロまたは前年の世界全体の売上高の4%のいずれか高い額</td></tr>
+          </tbody></table></div>
+          <p>欧州委員会は、2019年1月23日に、日本の個人情報保護法のもとで個人情報を扱う事業者への移転について、日本が十分な水準の保護を確保していると認める決定をしました（<strong>十分性認定</strong>）。日本の個人情報保護委員会も、EU（と英国）を、日本と同じ水準の制度がある国として指定しています（19.10）。このため、EUから日本の事業者への個人データの移転は、十分性認定に基づいて行えます。</p>
+          <p>その代わりに、日本の事業者は、十分性認定に基づいてEUや英国から受け取った個人データについて、個人情報保護委員会が定めた<strong>補完的ルール</strong>を守らなければなりません。補完的ルールは、日本の法律とガイドラインに加えて守るべき決まりで、たとえば、GDPRで特別な扱いを受ける性生活、性的指向、労働組合に関する情報も要配慮個人情報と同じに扱うことや、受け取ったときに決められた利用目的の範囲で使うこと、日本からさらに国外の第三者に渡すときの決まりなどを定めています。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>国の外の法令が自社に当てはまるかどうか、どの移転の方法を使うかは、取引の形とデータの扱い方の事実で変わります。この節は考え方の整理で、法的な助言ではありません。実際には、顧問の弁護士や、その国の法令に詳しい専門家に確かめてください。EU以外の国にも、それぞれの個人情報の保護の法令があります。個人情報保護委員会は、外国の制度の調査の報告書を公表しています（19.10）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="practice" aria-labelledby="h-practice">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-practice">日々の仕事での備え</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>どこから来たデータかを記録する</b>：国外から受け取った個人データは、受け取った根拠（十分性認定、契約など）と、守る決まりが分かるよう、一覧やシステムに印を付ける</li>
+          <li><b>当てはまらないと判断した理由も残す</b>：「この法令は当てはまらない」と判断したときも、理由と判断した日を法令と約束の一覧に書く。事業が変わったら判断し直す</li>
+          <li><b>出張と国外での仕事の決まりを使う</b>：国外へ持ち出す端末と情報を絞り、国外からの接続は申請の手順で扱う（11.2、32.6）。持ち込む機器や暗号の扱いに決まりのある国もあるため、出張の前に確かめる</li>
+          <li><b>国外の事業者とサービスの一覧を保つ</b>：事業者の国、保存の地域、運用の所在（19.10）を、契約の更新や機能の追加のたびに確かめる</li>
+          <li><b>報告の期限が重なることに備える</b>：日本の委員会への速報と確報（19.2）、取引先との約束（33.5）、国外の法令の通知の期限が重なる場合に、誰が何をいつ知らせるかを前もって決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の七つ目の項目</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「SCCに署名してほしい」と言われて</p>
+          <p>大口の取引先の欧州の子会社と、共同で受けた注文の出荷を調整することになり、子会社の担当者の名前とメールアドレスなどを受け取ることになりました。子会社からは、「GDPRのために、標準契約条項（SCC）に署名してほしい」と求められました。</p>
+          <p>総務部長は、顧問の弁護士と、欧州の法令に詳しい弁護士の事務所に相談しました。分かったことは三つでした。一つ目に、あおば商事はEUにいる人に商品を売ったり、行動を監視したりしているわけではないため、GDPRの第3条の条件に当たるかは慎重に確かめる必要があるが、送る側の子会社にはGDPRが当てはまり、移転の根拠が要ること。二つ目に、日本の個人情報保護法のもとで個人情報を扱う事業者への移転は、十分性認定に基づいて行えるため、移転のためだけならSCCは必ずしも要らないこと。三つ目に、その代わりに、受け取ったデータには補完的ルールが当てはまることです。</p>
+          <p>弁護士の助言をもとに、子会社と話し合い、SCCの代わりに、十分性認定に基づく移転であること、使う目的（共同の注文の出荷の調整）、守りの措置、侵害を知ったときの連絡、取引が終わったときの消去を書いた短い取り決めを結ぶことで合意しました。子会社の側の判断は、子会社の法務の担当者が確かめました。</p>
+          <p>担当者は、顧客管理のサービスで、子会社から受け取った連絡先に「EUから十分性認定で受領」の印を付け、補完的ルールに沿って、決めた目的の外で使わないこと、国外の第三者に渡さないことを、営業部の手順に書きました。法令と約束の一覧には、C-07 GDPR（十分性認定に基づく受け取りと補完的ルール）と、K-06 子会社との取り決めの行を加えました。EUのサイバーレジリエンス法は、あおば商事がデジタルの要素を持つ製品をEUで売っていないため「当てはまらない」とし、その理由と判断した日も書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：守ることを見分け、結び、示し、保つ</h2></div>
+        <div class="article-content">
+          <p>第33章で学んだことを、章の問いの順に振り返ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-32　第33章で決めることと、あおば商事が行ったこと</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">考え方</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何を守らなければならないか</th><td>法令、契約、規格とガイドライン、社内の決まりを見分け、一覧に持ち主と確かめた日を書く</td><td>法令と約束の一覧（表33-3）</td><td>33.1</td></tr>
+          <tr><th scope="row">法令は何を求めるか</th><td>個人情報の一生、不正アクセスの禁止と努力、著作権とライセンスを、自社の仕事に当てはめる</td><td>公表の内容と保管期限、モニタリングの確認、社外のアカウントの引き継ぎ、制作会社との権利、ソフトの一覧</td><td>33.2〜33.4</td></tr>
+          <tr><th scope="row">何を約束するか</th><td>要件を一つずつ自社の仕組みと結び、守れないものは代わりの案で話し合う</td><td>要件書への回答（表33-12）</td><td>33.5</td></tr>
+          <tr><th scope="row">どの物差しを使うか</th><td>ISMSで仕組みを回し、CSFで全体を見渡し、CIS Controlsで優先順位を決め、取引や業界の基準を範囲ごとに当てる</td><td>ISMSの一回りの計画、プロファイル（表33-17）、IG1の自己評価、カードの受け付け方（表33-23）、対応表</td><td>33.6〜33.10</td></tr>
+          <tr><th scope="row">どう示し、確かめるか</th><td>証跡で示し、独立した目で監査し、修正と是正処置を分ける</td><td>初めての内部監査（表33-29）と取引先の書面の監査</td><td>33.11</td></tr>
+          <tr><th scope="row">国を越えるとき</th><td>どこの誰の、どこにあるデータかで、関わる法令を確かめ、当てはまらない理由も残す</td><td>欧州の子会社との取り決め、補完的ルールの印</td><td>33.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>国の外の法令は、会社の所在地だけでなく、データの持ち主がどこにいるか、データがどこにあるか、誰がどこから扱うか、何をどこで売るかで関わる</li>
+            <li>GDPRは、EUに拠点がなくても、EUにいる人に商品やサービスを提供する場合などに当てはまる。EUの外への移転には、十分性の認定やSCCなどが要る</li>
+            <li>EUは日本の個人情報保護法のもとで個人情報を扱う事業者について十分性を認定している。EUや英国から十分性認定で受け取った個人データには、補完的ルールが当てはまる</li>
+            <li>受け取った根拠と守る決まりを記録し、当てはまらないと判断した理由も一覧に残し、出張や国外のサービス、重なる報告の期限に備える</li>
+            <li>第33章の答えは、守ることを見分け、自社の仕組みに結び、証跡で示して確かめ、変化に合わせて保ち続けること</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>GDPR<small>General Data Protection Regulation</small></dt><dd>EUの一般データ保護規則。EUに拠点がない事業者にも当てはまる場合があり、EUの外への移転の決まりを定める。</dd></div>
+            <div class="terms__item"><dt>十分性認定<small>adequacy decision</small></dt><dd>ある国の個人データの保護の水準が十分だと認める決定。EUは2019年に日本について認定した。<span class="terms__ref">→ 19.10を参照</span></dd></div>
+            <div class="terms__item"><dt>補完的ルール<small>Supplementary Rules</small></dt><dd>EUや英国から十分性認定で受け取った個人データの扱いについて、個人情報保護委員会が定めた、法律に加えて守る決まり。</dd></div>
+            <div class="terms__item"><dt>標準契約条項<small>Standard Contractual Clauses：SCC</small></dt><dd>EUの外への個人データの移転のために、欧州委員会が定めたひな形の契約条項。</dd></div>
+            <div class="terms__item"><dt>サイバーレジリエンス法<small>Cyber Resilience Act：CRA</small></dt><dd>デジタルの要素を持つ製品の作り手などに、セキュリティの要件と脆弱性への対応を求めるEUの規則。<span class="terms__ref">→ 20.11を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">日本の会社は、EUに拠点がなければ、GDPRが当てはまることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　EUにいる人に商品やサービスを提供する場合や、EUにいる人の行動を監視する場合は、EUに拠点がなくても当てはまります。<a href="#gdpr">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">EUの十分性認定に基づいて、EUから日本の事業者が個人データを受け取ったときの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>日本の法律とガイドラインに加えて、個人情報保護委員会の補完的ルールを守る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>十分性認定があるので、受け取った後はどのように使ってもよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>必ずEUの監督機関に、受け取るたびに届け出る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　補完的ルールは、受け取ったときの利用目的の範囲や、さらに国外に渡すときの決まりなどを定めています。<a href="#gdpr">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">GDPRのもとで、EUの外への個人データの移転のために欧州委員会が定めたひな形の契約条項を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>十分性認定</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>補完的ルール</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>標準契約条項（SCC）</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　十分性認定がない国への移転では、SCCなどの適切な保護の措置が使われます。<a href="#gdpr">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">法令と約束の一覧を見直していて、EUのある規則が自社に当てはまらないと判断しました。一覧の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>当てはまらないので、一覧には何も書かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>「当てはまらない」と、その理由と判断した日を書き、事業が変わったら判断し直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>念のため、規則のすべての要件を守ることにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　理由を残しておくと、取引先や監査への説明と、事業が変わったときの判断し直しに役立ちます。<a href="#practice">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、欧州の子会社から受け取る連絡先について行ったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>求められたとおり、内容を確かめずにSCCに署名した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>欧州の情報なので、日本の法律は当てはまらないとした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>弁護士に相談し、十分性認定に基づく移転と目的や守りなどを書いた取り決めを結び、受け取った連絡先に印を付けて補完的ルールに沿う手順にした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　受け取った根拠と守る決まりが分かるよう、データに印を付けました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>国を越えるデータとクラウド：<a href="ch19-10.html">19.10 データ越境とクラウド利用</a></li>
+              <li>国外での仕事の決まり：<a href="ch32-06.html">32.6 リモートワーク規程</a></li>
+              <li>国外の委託先とクラウドの事業者の評価：第34章「サードパーティーとサプライチェーン」</li>
+              <li>製品の決まり：<a href="ch20-11.html">20.11 ソフトウェア部品表</a></li>
+            </ul>
+            <p>これで第33章の節は終わりです。章末のページで、第33章全体を振り返り、確認問題と実践課題に取り組みます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Regulation (EU) 2016/679 (General Data Protection Regulation)」（EUR-Lex、2026年12月10日確認、https://eur-lex.europa.eu/eli/reg/2016/679/oj）：第3条（地理的な適用範囲）、第33条（監督機関への個人データ侵害の通知）、第45条・第46条（移転）、第83条（制裁金）</li>
+            <li>「EU 一般データ保護規則（GDPR）について」（ジェトロ、2026年12月10日確認、https://www.jetro.go.jp/world/europe/eu/gdpr/）：2016年5月24日の発効、2018年5月25日の適用開始</li>
+            <li>「Report from the Commission on the first review of the functioning of the adequacy decision for Japan」（European Commission、COM(2023) 275 final、2023年4月3日、https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52023DC0275）：2019年1月23日の十分性認定（日本の個人情報保護法のもとで個人情報を扱う事業者への移転）</li>
+            <li>「個人情報の保護に関する法律に係るEU及び英国域内から十分性認定により移転を受けた個人データの取扱いに関する補完的ルール」（個人情報保護委員会、https://www.ppc.go.jp/files/pdf/Supplementary_Rules.pdf）：法令とガイドラインに加えて最低限守るべき規律（要配慮個人情報、利用目的、外国にある第三者への提供など）。内容は委員会の資料と解説の検索結果で確かめた</li>
+            <li>「Cyber Resilience Act - Summary of the legislative text」（European Commission、2026年12月10日確認、https://digital-strategy.ec.europa.eu/en/policies/cra-summary）：2024年12月10日の発効、第14条の報告の義務の2026年9月11日からの適用、2027年12月11日の全面適用</li>
+            <li>表33-30〜表33-32は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-11.html"><small>PREV</small>33.11 監査への対応</a>
+          <a class="next" href="ch33-summary.html"><small>NEXT</small>第33章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

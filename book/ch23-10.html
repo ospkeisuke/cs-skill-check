@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.10 脅威インテリジェンス | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="外の脅威の情報を、監視に生かす方法を学びます。NIST SP 800-150による脅威の情報の範囲、IOCとTTPの違いと変えやすさ、情報の入手先、STIXとTAXII、共有の範囲を示すTLP 2.0のラベル、過去の記録をさかのぼって照らすことと情報の期限、安全な扱い方を確かめ、あおば商事が注意喚起のIOCで過去1年を確かめた流れを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.10 脅威インテリジェンス</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.10</span>
+        </div>
+        <h1 class="article-hero__title">脅威インテリジェンス</h1>
+        <p class="article-hero__lead">23.9では、自分の会社の記録から、ふだんとの違いに気付く方法を学びました。一方で、攻撃者がいま、どんな手口で、何を狙っているかは、外の情報から知る必要があります。この節では、脅威の情報を受け取り、監視と守りに生かす方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">脅威インテリジェンスとは</a></li>
+            <li><a href="#pyramid">痕跡は、変えやすい</a></li>
+            <li><a href="#share">入手先と、共有の決まり</a></li>
+            <li><a href="#use">監視に生かす</a></li>
+            <li><a href="#aoba">注意喚起のIOCで、過去1年を確かめる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">脅威インテリジェンスとは</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-150（2016年10月）は、脅威の情報を、組織がサイバーの脅威を見つけ、評価し、見張り、対応するのに役立つあらゆる情報と説明しています。そこには、侵害の痕跡（IOC）、攻撃者の戦術・技術・手順（TTP）、攻撃を見つけ、封じ込め、防ぐための推奨、事故の分析の結果が含まれます。こうした情報を集め、自社に当てはめて判断に使える形にしたものを、<b>脅威インテリジェンス</b>と呼びます。</p>
+          <p>情報は、使う人と目的によって、次のように分けて考えられることがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-20　脅威の情報の分け方と使い方</caption>
+          <thead><tr><th scope="col">分け方</th><th scope="col">内容の例</th><th scope="col">使う人と使い方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">経営の判断に使う情報</th><td>業界でどんな攻撃が増えているか、取引先の被害の傾向（9.3）</td><td>経営層。リスクと予算の判断（22.12、第31章）</td></tr>
+          <tr><th scope="row">攻撃の手口の情報（TTP）</th><td>攻撃者が入口に使う機器、横展開の方法、ATT&amp;CKの技術</td><td>担当者と監視をする人。ルールと守りの見直し（23.7）</td></tr>
+          <tr><th scope="row">技術的な痕跡（IOC）</th><td>不正なファイルのハッシュ値、通信先のアドレスやドメイン名</td><td>監視の仕組み。照合と遮断（15.7）、過去の記録の確かめ</td></tr>
+          <tr><th scope="row">脆弱性と悪用の情報</th><td>悪用が確認された脆弱性（KEV）、注意喚起（13.7）</td><td>担当者。更新の優先順位（13.10）と侵害の確かめ</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="pyramid" aria-labelledby="h-pyramid">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pyramid">痕跡は、変えやすい</h2></div>
+        <div class="article-content">
+          <p>IOCは、照合しやすく、すぐに使える一方で、攻撃者が簡単に変えられます。10.13で学んだハッシュ値は、ファイルを1バイト変えるだけで別の値になります。アドレスやドメイン名も、取り直せば変わります。これに対して、TTP、つまり攻撃者が何をどの順で行うかは、変えるのに手間がかかります。</p>
+          <p>2013年にDavid J. Biancoが示した「Pyramid of Pain」は、守る側が見つける対象が、ハッシュ値、アドレス、ドメイン名、通信やホストの痕跡、道具、TTPと上に行くほど、攻撃者にとって変えるのがつらくなる、という考え方です。<span class="marker">IOCの照合だけに頼らず、TTPに基づく振る舞いのルール（23.7）を重ねる</span>ことが大切です。</p>
+          <figure class="figure">
+          <figcaption><span>図23-8</span>痕跡の変えにくさ（Pyramid of Painの考え方）</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:6"><b>TTP</b><span>何を、どの順で行うか。変えるのがいちばんつらい</span></div>
+          <div class="layer" style="--lv:5"><b>道具</b><span>攻撃に使うソフトウェア</span></div>
+          <div class="layer" style="--lv:4"><b>通信やホストの痕跡</b><span>特徴のある通信の形、作られるファイルや登録</span></div>
+          <div class="layer" style="--lv:3"><b>ドメイン名</b><span>取り直すには少し手間がかかる</span></div>
+          <div class="layer" style="--lv:2"><b>IPアドレス</b><span>変えやすい</span></div>
+          <div class="layer" style="--lv:1"><b>ハッシュ値</b><span>いちばん変えやすい</span></div>
+          </div>
+          <p class="figure__note">上に行くほど、攻撃者にとって変えるのがつらくなります。守る側は、下の段の照合だけでなく、上の段の振る舞いでも気付けるようにします。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="share" aria-labelledby="h-share">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-share">入手先と、共有の決まり</h2></div>
+        <div class="article-content">
+          <p>情報の入手先には、JPCERT/CCやIPAの注意喚起、製品の提供元の脆弱性の情報（11.9、13.7）、CISAのKEV（13.10）、業界の情報共有の団体、監視サービスの事業者などがあります。機械で読み取って交換するための形式として、OASISの<b>STIX</b> 2.1（情報の書き方）と<b>TAXII</b> 2.1（情報の受け渡しの方法）があり、どちらも2021年6月に標準になりました。</p>
+          <p>受け取った情報には、共有してよい範囲が決められていることがあります。FIRSTが定める<b>TLP</b>（Traffic Light Protocol）の第2.0版（2022年8月から）は、次の四つのラベルを定めています。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-21　TLP 2.0のラベル</caption>
+          <thead><tr><th scope="col">ラベル</th><th scope="col">共有してよい範囲</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">TLP:RED</th><td>受け取った本人だけ。ほかの人には伝えない</td></tr>
+          <tr><th scope="row">TLP:AMBER</th><td>自分の組織と、その顧客の中で、知る必要がある人だけ。TLP:AMBER+STRICTは自分の組織の中だけ</td></tr>
+          <tr><th scope="row">TLP:GREEN</th><td>同じ分野の仲間の中。公開の場所には出さない</td></tr>
+          <tr><th scope="row">TLP:CLEAR</th><td>制限なし</td></tr>
+          </tbody></table></div>
+          <p>TLPのラベルより広く伝えたいときは、情報を出した側の明示の許可を得ます。<span class="marker">ラベルを守ることは、次も情報を受け取れる信頼を守ること</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="use" aria-labelledby="h-use">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-use">監視に生かす</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>さかのぼって照らす</b>：新しいIOCを受け取ったら、これからの記録だけでなく、残っている過去の記録とも照らす。記録の保存期間（22.8）が、さかのぼれる範囲を決める</li>
+          <li><b>止めるものに加える</b>：確かさの高いドメイン名やアドレスを、DNSフィルタリング（15.7）や出入口の機器で止める</li>
+          <li><b>期限を付ける</b>：アドレスやドメイン名は、後で別の正しい相手に使われることがある。古いIOCは誤検知の元になるため、期限を決めて見直す</li>
+          <li><b>手口を守りに戻す</b>：TTPの情報から、自社のどのルールで気付けるかを確かめ、抜けていれば足す（23.7、第30章）</li>
+          <li><b>「該当なし」も残す</b>：照らして見つからなかったことも、確かめた範囲と一緒に記録する（13.7）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>IOCの一覧にあるURLやドメイン名を、確かめるためにブラウザーで開いたり、一覧にあるファイルを手に入れようとしたりしないでください。会社の端末や、ふだんの環境から攻撃者の仕組みに接続することになります。IOCは、記録と照らすための文字のデータとして扱います。ファイルを調べるときは、10.13で学んだとおり、ハッシュ値で調べます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">注意喚起のIOCで、過去1年を確かめる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「該当なし」を、範囲と一緒に残す</p>
+          <p>ある週、11.9で登録したJPCERT/CCの配信から、あおば商事が使っているものとは別の提供元のVPN装置を狙った攻撃の注意喚起が届きました。注意喚起には、攻撃に使われた通信先のアドレスとドメイン名、ファイルのハッシュ値が載っていました。あおば商事の製品は対象外でしたが、同じ攻撃者がほかの入口も使うことがあると書かれていました。</p>
+          <p>相談先は、IOCを相談先のSIEMで、残っている過去1年分のDNSの記録、出入口の機器の記録、EDRの記録と照らし、当てはまるものがないことを確かめました。担当者は、13.7の脆弱性の情報の確認票に、「製品は対象外。IOCを過去1年のDNS、出入口の機器、EDRの記録と照らして該当なし（照らした日と範囲）」と書きました。ドメイン名はDNSフィルタリングで止める一覧に加え、半年後に見直す期限を付けました。</p>
+          <p>あおば商事は、脅威の情報の扱いを次のように決めました。受け取るのは担当者と相談先で、TLPのラベルが付いた情報はラベルの範囲を守り、社内で伝えるときもラベルを付けること。IOCは期限を付けて止める一覧に加えること。自社で不審な通信やファイルを見つけたときは、相談先と相談して、JPCERT/CCへの報告やIPAへの届け出（10.12）を検討すること。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脅威の情報には、IOC、攻撃者のTTP、対応の推奨、事故の分析の結果が含まれる。自社に当てはめて判断に使える形にしたものが脅威インテリジェンスである</li>
+            <li>情報は、経営の判断、攻撃の手口、技術的な痕跡、脆弱性と悪用の情報のように、使う人と目的で分けて考えられる</li>
+            <li>ハッシュ値やアドレスは変えやすく、TTPは変えにくい。IOCの照合だけに頼らず、振る舞いのルールを重ねる</li>
+            <li>STIXとTAXIIは情報を交換する形式。TLP 2.0は、RED、AMBER、GREEN、CLEARのラベルで共有してよい範囲を示す</li>
+            <li>IOCは過去の記録ともさかのぼって照らし、期限を付けて見直し、「該当なし」も範囲と一緒に残す。IOCのURLを開かない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脅威インテリジェンス<small>threat intelligence</small></dt><dd>脅威の情報を集め、自社に当てはめて、判断に使える形にしたもの。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>IOC<small>Indicator of Compromise</small></dt><dd>侵害の痕跡。不正なファイルのハッシュ値、通信先のアドレスやドメイン名など。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>TTP<small>Tactics, Techniques, and Procedures</small></dt><dd>攻撃者の戦術・技術・手順。何を、どの順で行うか。変えるのに手間がかかる。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>TLP<small>Traffic Light Protocol</small></dt><dd>情報を共有してよい範囲を、RED、AMBER、GREEN、CLEARのラベルで示す決まり。</dd></div>
+            <div class="terms__item"><dt>STIX・TAXII</dt><dd>脅威の情報を書く形式（STIX）と、受け渡す方法（TAXII）。OASISの標準。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">攻撃者にとって、変えるのが最もつらいとされるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>不正なファイルのハッシュ値</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者の戦術・技術・手順（TTP）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>通信先のIPアドレス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ハッシュ値はファイルを1バイト変えるだけで変わります。TTPに基づく振る舞いのルールを重ねます。<a href="#pyramid">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">TLP 2.0のラベルと、共有してよい範囲の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>TLP:RED 受け取った本人だけ　TLP:CLEAR 制限なし</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>TLP:RED 制限なし　TLP:CLEAR 受け取った本人だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>TLP:GREEN 受け取った本人だけ　TLP:AMBER 制限なし</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ラベルより広く伝えたいときは、情報を出した側の明示の許可を得ます。<a href="#share">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">注意喚起に載っていたURLが本当に危ないかを確かめるため、会社のパソコンのブラウザーで開いてみるのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　IOCは、記録と照らすための文字のデータとして扱います。開くと、攻撃者の仕組みに接続することになります。<a href="#use">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">新しいIOCを受け取りました。監視に生かす方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>これからの記録だけと照らし、期限を付けずに止める一覧に加え続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社の製品が対象外なら、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>残っている過去の記録ともさかのぼって照らし、結果を範囲と一緒に残し、期限を付けて止める一覧に加える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　保存期間がさかのぼれる範囲を決めます。古いIOCは誤検知の元になります。<a href="#use">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">不正なファイルのハッシュ値や通信先のドメイン名など、侵害の痕跡を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>TLP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>SIEM</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>IOC</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　IOCはIndicator of Compromiseの略です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性の情報の入手先と読み方：第13章 13.7「脆弱性情報の読み方」</li>
+              <li>ハッシュ値で調べる：第10章 10.13「マルウェア解析の概要」</li>
+              <li>IOCの作成と検知ルールへの反映：第26章「マルウェア解析とリバースエンジニアリング」</li>
+              <li>TTPによる演習の評価：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>ここまでで、記録を集め、そろえ、知らせに変え、外の情報で補う方法を学びました。次の節では、それらを使って、知らせを見て判断する組織であるSOCの役割を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-150 Guide to Cyber Threat Information Sharing」（NIST、2016年10月、https://csrc.nist.gov/pubs/sp/800/150/final）：脅威の情報の定義と、IOC、TTP、推奨、事故の分析の結果が含まれること</li>
+            <li>「The Pyramid of Pain」（David J. Bianco、2013年3月、https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html）：見つける対象の段階と、攻撃者にとっての変えにくさの考え方。日本語の段階の名前は、この本での訳</li>
+            <li>「STIX Version 2.1」「TAXII Version 2.1」（OASIS、2021年6月にOASIS Standard、https://www.oasis-open.org/standard/stix-version-2-1/）</li>
+            <li>「Traffic Light Protocol (TLP) FIRST Standards Definitions and Usage Guidance — Version 2.0」（FIRST、2022年8月から有効、2026年12月9日確認、https://www.first.org/tlp/）：四つのラベル、AMBER+STRICT、ラベルより広く共有するときは明示の許可を得ること</li>
+            <li>表23-20の分け方は、一般的な整理をこの本でまとめたものです。CASEの注意喚起は、説明のための架空の例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-09.html"><small>PREV</small>23.9 ベースラインと異常検知</a>
+          <a class="next" href="ch23-11.html"><small>NEXT</small>23.11 SOCの役割</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

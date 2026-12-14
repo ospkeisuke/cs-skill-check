@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.3 発生可能性と影響度 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="発生可能性と影響度を、人によって変わらないように会社で決めた物差しで見積もる方法を学びます。回数の目安と条件で書く発生可能性、業務・情報・お金・取引先の観点で書く影響度、リスクの大きさの表の作り方、根拠と確かさの書き添え方を確かめ、あおば商事の十二の候補を見積もります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.3 発生可能性と影響度</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.3</span>
+        </div>
+        <h1 class="article-hero__title">発生可能性と影響度</h1>
+        <p class="article-hero__lead">31.2で材料を集めても、「高い」「大きい」の感じ方が人によって違えば、リスクを比べられません。1.4では、発生可能性と影響でリスクの大きさを考えると学びました。この節では、その二つを会社で決めた物差しで見積もり、リスクの大きさの段階に変える方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">物差しを、先に決める</a></li>
+            <li><a href="#likelihood">発生可能性の物差し</a></li>
+            <li><a href="#impact">影響度の物差し</a></li>
+            <li><a href="#matrix">リスクの大きさの表</a></li>
+            <li><a href="#confidence">根拠と確かさを書き添える</a></li>
+            <li><a href="#aoba">あおば商事の見積もり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">物差しを、先に決める</h2></div>
+        <div class="article-content">
+          <p>同じリスクでも、担当者は「高い」と言い、部長は「中くらい」と言うことがあります。言葉の意味が人によって違うからです。そこで、評価の前に、発生可能性と影響度の段階ごとに、何を満たせばその段階になるかを書いた<strong>物差し</strong>を決めておきます。</p>
+          <p>NISTのSP 800-30 Rev. 1は、発生可能性や影響を「非常に高い」から「非常に低い」までの段階で表す例を示しつつ、組織が自分の状況に合わせて物差しを決めることを前提にしています。NIST CSF 2.0（2024年2月）も、統治（Govern）の機能のGV.RM-06で、サイバーセキュリティのリスクを計算し、記録し、分類し、優先順位を付ける標準化した方法を決め、伝えることを挙げています。</p>
+          <p>段階の数は、多すぎると選ぶのに迷い、少なすぎると差が出ません。この本では、説明のために、どちらも4段階にします。真ん中の段がないため、「とりあえず中くらい」と書くことができず、どちらに寄るかを考える必要が出ます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="likelihood" aria-labelledby="h-likelihood">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-likelihood">発生可能性の物差し</h2></div>
+        <div class="article-content">
+          <p>発生可能性は、根拠のない確率の数字（「3.7%」など）ではなく、<span class="marker">回数の目安と、その回数になる条件</span>で書きます（22.12）。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-7　発生可能性の物差し（あおば商事の例）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">回数の目安</th><th scope="col">条件の目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4 非常に高い</th><td>年に1回以上</td><td>すでに試みが観測されている（第11章のパスワードスプレーなど）</td></tr>
+          <tr><th scope="row">3 高い</th><td>1〜3年に1回</td><td>入口が外から見え、手口が出回っている。または、社内で起きたことがある</td></tr>
+          <tr><th scope="row">2 中くらい</th><td>3〜10年に1回</td><td>入口はあるが、守りが重なっている。同じような会社で起きた報告がある</td></tr>
+          <tr><th scope="row">1 低い</th><td>10年に1回より少ない</td><td>いくつもの条件が重ならないと起きない。社内でも同業でも、ほとんど聞かない</td></tr>
+          </tbody></table></div>
+          <p>見積もるのは、今の守りがある状態での発生可能性です（31.2）。守りがまったくないとした場合のリスクとの違いは、31.7で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">影響度の物差し</h2></div>
+        <div class="article-content">
+          <p>影響度は、業務の停止、情報、お金、取引先や法令や信用の観点ごとに段階を書き、<b>観点のうち最も高い段を取ります</b>。お金だけで決めると、取引先の信頼のように金額にしにくい影響が抜けるためです。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-8　影響度の物差し（あおば商事の例）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">業務の停止</th><th scope="col">情報</th><th scope="col">お金の目安</th><th scope="col">取引先・法令・信用</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4 非常に大きい</th><td>会社全体が1週間を超えて</td><td>限定の情報、または顧客の情報の大量の漏えい</td><td>3,000万円以上</td><td>大口の取引先との取引の停止、公表が必要</td></tr>
+          <tr><th scope="row">3 大きい</th><td>主な業務が3日〜1週間</td><td>機密の情報が多く漏れる。個人の情報で報告が必要になるおそれ</td><td>500万〜3,000万円</td><td>複数の取引先への連絡、監督の機関への報告</td></tr>
+          <tr><th scope="row">2 中くらい</th><td>一つの業務が1〜2日</td><td>機密の情報が少し漏れる</td><td>50万〜500万円</td><td>個別の取引先への説明</td></tr>
+          <tr><th scope="row">1 小さい</th><td>一部の部署が半日未満</td><td>社内の情報</td><td>50万円未満</td><td>社内で収まる</td></tr>
+          </tbody></table></div>
+          <p>金額の区切りは、会社の売上や手元の資金によって変わります。この表の値は、あおば商事のための説明用の目安です。情報の段階は、19.1の分類（公開・社内・機密・限定）に合わせています。</p>
+          <p>影響は、考えうる最悪の場面ではなく、<b>起こりうる現実的な筋書き</b>で見積もります。「隕石が本社に落ちたら」まで考えると、すべてが「非常に大きい」になり、比べられなくなります。一方で、重い筋書きを「めったにないから」と影響度まで下げてはいけません。めったにないことは発生可能性で表し、影響度は起きたときの大きさで表します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="matrix" aria-labelledby="h-matrix">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-matrix">リスクの大きさの表</h2></div>
+        <div class="article-content">
+          <p>発生可能性と影響度の組み合わせを、リスクの大きさの段階に変える表を決めます。<b>掛け算で機械的に決めるのではなく</b>、会社として「この組み合わせは、どの段階として扱うか」を決めた表です。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-9　リスクの大きさの表（あおば商事の例）</caption>
+          <thead><tr><th scope="col">発生可能性＼影響度</th><th scope="col">1 小さい</th><th scope="col">2 中くらい</th><th scope="col">3 大きい</th><th scope="col">4 非常に大きい</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4 非常に高い</th><td>中</td><td>高</td><td><b>重大</b></td><td><b>重大</b></td></tr>
+          <tr><th scope="row">3 高い</th><td>低</td><td>中</td><td>高</td><td><b>重大</b></td></tr>
+          <tr><th scope="row">2 中くらい</th><td>低</td><td>中</td><td>中</td><td>高</td></tr>
+          <tr><th scope="row">1 低い</th><td>低</td><td>低</td><td>中</td><td>高</td></tr>
+          </tbody></table></div>
+          <p>右下の「発生可能性1・影響度4」を「高」にしているのは、めったに起きなくても、起きたら会社の存続に関わるものを、低い段階に埋もれさせないためです。どの組み合わせをどの段階にするかは、31.9で学ぶ「どこまでのリスクを取るか」の方針と合わせて、経営層と決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="confidence" aria-labelledby="h-confidence">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-confidence">根拠と確かさを書き添える</h2></div>
+        <div class="article-content">
+          <p>見積もりには、必ず誤差があります。そこで、段階と一緒に、<b>根拠</b>（どの事実から、その段階にしたか）と、<b>確かさ</b>（根拠がどれくらい固いか）を書き添えます。</p>
+          <ul class="dot-list">
+          <li><b>確かさが高い</b>：社内で起きたこと、演習や診断の結果、記録の数など、自社の事実が根拠になっている</li>
+          <li><b>確かさが中くらい</b>：同じような会社の報告や、外の情報が根拠になっている</li>
+          <li><b>確かさが低い</b>：委託先の中のことなど、確かめる手段がなく、推測に頼っている</li>
+          </ul>
+          <p>確かさが低いリスクは、段階が中くらいでも、「確かめる」こと自体を対策にします（委託先への質問、試しなど）。見積もりは一人で決めず、担当者、相談先、業務の責任者の数人で行います。最初に誰かが言った段階に、ほかの人の考えが引っ張られないよう、まず各自が書いてから見比べるとよいでしょう。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>CVSSの値や診断事業者の危険度を、そのまま会社のリスクの大きさとして使えばよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>CVSSの基本値や危険度は、弱点そのものの重さです（13.6、28.8）。会社のリスクの大きさは、その弱点がどの業務の、どの筋書きにつながり、今の守りで何が止まるかを重ねて見積もります。弱点の重さは、発生可能性と影響度を考える材料の一つです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の見積もり</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">十二の候補を、同じ物差しで並べる</p>
+          <p>担当者は、表31-7〜表31-9の物差しの案を作り、部長会で確かめてもらいました。そのうえで、担当者、相談先、各リスクに関わる部長の三者が、まず各自で段階を書き、見比べて話し合いました。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-10　あおば商事のリスクの見積もり（今の守りがある状態）</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">発生可能性</th><th scope="col">影響度</th><th scope="col">大きさ</th><th scope="col">主な根拠と確かさ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">R-01 暗号化と業務の停止</th><td>2</td><td>4</td><td>高</td><td>VPNの機能が外から見え、同じ種類の機器の悪用の注意喚起が続く。区画、EDR、消せないバックアップが重なる。情報を盗んでから暗号化する手口（9.3）で顧客の情報の漏えいも重なる（確かさ：中）</td></tr>
+          <tr><th scope="row">R-02 IdPの管理者の乗っ取り</th><td>1</td><td>4</td><td>高</td><td>セキュリティキーのパスキーと期限付きの特権（17.5）。乗っ取られればすべてのSaaSに届く（確かさ：高）</td></tr>
+          <tr><th scope="row">R-03 制作会社からのIaaSの操作</th><td>1</td><td>3</td><td>中</td><td>期限付きの役割とガードレール（18.2）。委託先の端末の中は確かめられない（確かさ：低）</td></tr>
+          <tr><th scope="row">R-05 出入口の機器の故障</th><td>1</td><td>2</td><td>低</td><td>翌営業日の交換の保守、回線2本（22.12）（確かさ：高）</td></tr>
+          <tr><th scope="row">R-07 メールアカウントの乗っ取り</th><td>3</td><td>3</td><td>高</td><td>第24章で実際に起きた。演習で見極めと連絡のすき間を直した（30.9）（確かさ：高）</td></tr>
+          <tr><th scope="row">R-08 偽の振込先への送金</th><td>2</td><td>3</td><td>中</td><td>送金のルールと、登録済みの番号への電話での確認（7.2）。1件の金額が大きい（確かさ：中）</td></tr>
+          <tr><th scope="row">R-09 機器からの探索</th><td>2</td><td>2</td><td>中</td><td>区画の守りは効いている。機器の区画の中は見えていない（31.2）（確かさ：中）</td></tr>
+          <tr><th scope="row">R-10 配送の委託先からの漏えい</th><td>2</td><td>3</td><td>中</td><td>顧客の住所と担当者の情報。委託先の守りは確かめていない（確かさ：低）</td></tr>
+          <tr><th scope="row">R-11 担当者の長い不在</th><td>2</td><td>3</td><td>中</td><td>1週間の不在で一部の業務が止まった。1か月は確かめていない（31.2）（確かさ：中）</td></tr>
+          </tbody></table></div>
+          <p>表には、R-04、R-06、R-12（いずれも「中」）を省いています。十二の候補は、「高」が3つ、「中」が8つ、「低」が1つになりました。「重大」はありませんでした。</p>
+          <p>話し合いで、総務部長が気付きました。「R-11が起きると、更新が止まって、R-01やR-09の発生可能性も上がるのではないか」。担当者は、R-11の欄に「ほかのリスクの発生可能性を上げる」と書き加えました。リスクは、一つずつ独立しているとは限りません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>発生可能性と影響度は、段階ごとに何を満たせばその段階になるかを書いた、会社の物差しで見積もる。NIST CSF 2.0のGV.RM-06も、リスクを計算し記録し優先順位を付ける標準化した方法を求めている</li>
+            <li>発生可能性は、根拠のない確率ではなく、回数の目安と条件で書く。今の守りがある状態で見積もる</li>
+            <li>影響度は、業務・情報・お金・取引先や法令や信用の観点ごとに書き、最も高い段を取る。最悪ではなく、起こりうる現実的な筋書きで見積もる</li>
+            <li>発生可能性と影響度の組み合わせを、会社で決めた表でリスクの大きさに変える。めったに起きないが影響の非常に大きいものを、低い段に埋もれさせない</li>
+            <li>段階には、根拠と確かさを書き添える。確かさが低いものは、確かめること自体を対策にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>発生可能性<small>likelihood</small></dt><dd>リスクとなる出来事が、どれくらい起こりやすいか。回数の目安と条件で表す。<span class="terms__ref">→ 1.4を参照</span></dd></div>
+            <div class="terms__item"><dt>影響度<small>impact</small></dt><dd>出来事が起きたときに、業務、情報、お金、取引先や信用に、どれくらいの損害が出るか。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>物差し<small>risk criteria / scale</small></dt><dd>発生可能性と影響度の段階ごとに、何を満たせばその段階になるかを書いた、会社の決まり。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスクの大きさの表<small>risk matrix</small></dt><dd>発生可能性と影響度の組み合わせを、リスクの大きさの段階に変える表。会社として決める。</dd></div>
+            <div class="terms__item"><dt>確かさ<small>confidence</small></dt><dd>見積もりの根拠が、どれくらい固いか。自社の事実か、外の情報か、推測かで分ける。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">発生可能性の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>根拠がなくても、小数点以下まで確率を書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>担当者の感じ方で「高い」「低い」と書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>会社で決めた物差しの段階を、回数の目安と、その回数になる条件とともに書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　根拠のない確率の数字を作らず、回数の目安と条件で書きます。<a href="#likelihood">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">影響度を、業務の停止、情報、お金、取引先や信用の観点ごとに書いたとき、段階の決め方として、この節で示した方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>観点のうち最も高い段を取る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>観点の段の平均を取る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>お金の観点の段だけを使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　お金だけで決めると、金額にしにくい取引先の信頼のような影響が抜けます。<a href="#impact">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">起きる回数がとても少ない筋書きは、影響度も小さくして評価するのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　めったにないことは発生可能性で表し、影響度は起きたときの大きさで表します。<a href="#impact">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">委託先の中の守りを確かめる手段がないまま、発生可能性を「中くらい」と見積もりました。次にすることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>中くらいなので、何もせずに次のリスクに進む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>確かさが「低い」ことを書き添え、委託先への質問など、確かめること自体を対策に加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>確かめられないので、そのリスクを一覧から外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　確かさが低いものは、段階が中くらいでも、確かめることを対策にします。<a href="#confidence">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の見積もりで、総務部長がR-11について気付いたこととして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>R-11が起きると更新が止まり、R-01やR-09の発生可能性も上がること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>R-11は技術のリスクではないので、一覧から外すべきこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>R-11は「重大」にすべきこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　リスクは一つずつ独立しているとは限りません。つながりを登録簿に書き残します。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性の優先順位の決まり：<a href="ch13-10.html">13.10 脆弱性の優先順位付け</a></li>
+              <li>診断の指摘の急ぐ順：<a href="ch28-08.html">28.8 リスク評価</a></li>
+              <li>インシデントの重さ：<a href="ch24-01.html">24.1 セキュリティインシデントとは何か</a></li>
+            </ul>
+            <p>ここまでの見積もりは、段階の言葉と数字の組み合わせでした。お金で比べたいとき、たとえば対策や保険の費用と比べたいときは、どうすればよいのでしょうか。次の節では、定性的評価と定量的評価を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-30 Rev. 1 Guide for Conducting Risk Assessments」（NIST、2012年9月、https://csrc.nist.gov/pubs/sp/800/30/r1/final）：発生可能性と影響の段階で表す評価の例（付録）と、組織が評価の物差しを決めること</li>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月、https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final）：GV.RM-06（リスクを計算し、記録し、分類し、優先順位を付ける標準化した方法を決め、伝える）。小分類の文はcsf.toolsの掲載で確認（https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-rm/、2026年12月10日確認）</li>
+            <li>表31-7〜表31-10の段階、回数、金額の区切りは、この本での説明のための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-02.html"><small>PREV</small>31.2 資産・脅威・脆弱性の評価</a>
+          <a class="next" href="ch31-04.html"><small>NEXT</small>31.4 定性的評価と定量的評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

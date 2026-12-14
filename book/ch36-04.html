@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>36.4 開発者向け教育 | 第36章 セキュリティ教育と組織文化 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="開発者向けの教育を学びます。作る人の間違いが多くの利用者に届く理由、NIST SSDFとCIS Controlsが求める役割に応じた教育、委託先の開発者・情報システム担当者・業務でマクロやスクリプトを作る社員という広い意味の作る人、自社の指摘を教材にする方法を確かめ、あおば商事が開発のセキュリティの取り決めに教育を加える場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch36-index.html">第36章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch36-index.html">第36章 セキュリティ教育と組織文化</a></li>
+          <li aria-current="page">36.4 開発者向け教育</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第36章 セキュリティ教育と組織文化</span>
+          <span class="article-hero__no">SECTION 36.4</span>
+        </div>
+        <h1 class="article-hero__title">開発者向け教育</h1>
+        <p class="article-hero__lead">第20章で、あおば商事は、自分では作らない会社も作る過程のどこで何を決めるかを学びました。けれども、作る人が安全な作り方を知らなければ、取り決めは守られません。この節では、ソフトウェアやしくみを作る人に向けた教育を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">作る人の間違いは、多くの人に届く</a></li>
+            <li><a href="#who">誰が「作る人」か</a></li>
+            <li><a href="#methods">自社の指摘を教材にする</a></li>
+            <li><a href="#aoba">開発のセキュリティの取り決め 第2版</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">作る人の間違いは、多くの人に届く</h2></div>
+        <div class="article-content">
+          <p>社員一人の間違いは、多くの場合、その人のアカウントや端末の範囲にとどまります。一方、作る人の一つの間違いは、作ったものを使うすべての人に届きます。12.9の認可の確かめの抜けは、マイページを使うすべての取引先の見積書を危険にさらしました。</p>
+          <p>NISTの「SP 800-218 Secure Software Development Framework（SSDF）Version 1.1」（2022年2月）は、組織の準備（PO）の実践の一つとして、安全な開発に関わるすべての人に<b>役割に応じた教育</b>を行い、定期的に力量と教育の内容を見直すこと（PO.2.2）を挙げています。CIS Controlsの14.9も、役割に応じた教育の例として、Webアプリの開発者向けのOWASP Top 10の脆弱性の理解と防ぎ方の教育を挙げています。</p>
+          <p>開発者向けの教育は、全社員向けの教育の延長ではありません。全社員向けの教育が「使う人の行動」を扱うのに対し、開発者向けの教育は、<span class="marker">作るものの中に守りを入れる力</span>を扱います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="who" aria-labelledby="h-who">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-who">誰が「作る人」か</h2></div>
+        <div class="article-content">
+          <p>あおば商事のように自分で開発しない会社でも、作る人は社内外にいます。</p>
+          <div class="table-wrap"><table>
+          <caption>表36-6　作る人の役割と、教育の中身</caption>
+          <thead><tr><th scope="col">作る人</th><th scope="col">作るもの</th><th scope="col">教育の中身の例</th><th scope="col">誰が用意するか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">委託先の開発者</th><td>Webサイト、マイページ、API</td><td>OWASP Top 10とASVSの要件、認証・認可・セッションの共通の仕組み、シークレットの扱い、レビューと自動の検査の結果の読み方</td><td>委託先。発注する側は取り決めで求め、記録を受け取る</td></tr>
+          <tr><th scope="row">情報システム担当者</th><td>連携のスクリプト、クラウドやSaaSの設定</td><td>シークレットを書かない、最小の権限のアカウント、設定の基準、変更の記録</td><td>自社と相談先</td></tr>
+          <tr><th scope="row">業務で道具を作る社員</th><td>表計算のマクロ、業務の自動化の設定</td><td>信頼できる場所（14.4）、外からのデータの扱い、共有の範囲、作った人がいなくなったときの引き継ぎ</td><td>自社</td></tr>
+          <tr><th scope="row">AIの道具で作る人</th><td>AIに書かせたコードや設定</td><td>本物のデータやシークレットを入力しない、出てきたものを確かめずに使わない</td><td>自社と委託先（詳しくは第42章）</td></tr>
+          </tbody></table></div>
+          <p>業務で道具を作る社員は、自分を「開発者」と思っていないことが多く、教育の対象から漏れやすい人たちです。作ったものが部署の外にも広がっているかどうかを、ソフトの一覧（10.3）や相談の記録（36.7）から見つけます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">自社の指摘を教材にする</h2></div>
+        <div class="article-content">
+          <p>開発者向けの教育でいちばん効くのは、<b>自分たちが作ったものから見つかった指摘</b>を教材にすることです。一般的な脆弱性の講義より、自分のコードで起きたことのほうが、同じ間違いに気付きやすくなります。</p>
+          <ul class="dot-list">
+          <li><b>診断と検査の指摘</b>：脆弱性診断（第28章）、自動の検査（20.10）、ペネトレーションテスト（第29章）の指摘を、なぜ起きたか、どう直したか、どの共通の仕組みで防げるかで振り返る</li>
+          <li><b>レビューの中の学び</b>：コードのレビュー（20.9）で見つかったことを、指摘の種類ごとに数え、多い種類を次の勉強会の話題にする</li>
+          <li><b>新しい手口と部品の知らせ</b>：使っている部品の脆弱性の知らせ（20.11）や、新しい攻撃の手口が出たとき、自分たちのどこに関係するかを短く話し合う</li>
+          <li><b>安全な初期値を教える</b>：フレームワークの安全な機能を外さない（20.4）。外すときは理由を書く</li>
+          </ul>
+          <p>個人の誤りを数えて評価に使うと、指摘が隠され、レビューが形だけになります。指摘の数は、<span class="marker">作り方のどこを直すかを決める材料として、チームの単位で見ます</span>。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>勉強会で脆弱性の仕組みを確かめるときは、検証用の環境（第27章）や、学ぶために用意された正規の演習の環境だけを使います。本番の環境や、他社のサービスで試してはいけません（13.8）。公開された攻撃のコードを、会社の端末で入手したり動かしたりしないという会社の決まりも守ります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">開発のセキュリティの取り決め 第2版</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「作るのは制作会社だ」の、その先</p>
+          <p>担当者は、20.12の「開発のセキュリティの取り決め 第1版」を読み直し、教育について書かれていないことに気付きました。制作会社の開発の責任者に尋ねると、社内の勉強会はあるものの、あおば商事の案件に入る開発者が何を学んだかの記録はなく、新しく入った開発者は前任者のコードを見て覚えているとのことでした。</p>
+          <p>3社（制作会社、相談先、あおば商事）で話し合い、取り決めを第2版にして、次のことを加えました。</p>
+          <ul class="dot-list">
+          <li>あおば商事の案件に入る開発者は、入る前に、認証・認可・セッションの共通の仕組みと、表20-16の権限の表の読み方の説明を受ける</li>
+          <li>制作会社は、開発者ごとに年1回の役割に応じた教育の記録を残し、月次の報告で受けた人の一覧を示す</li>
+          <li>半年に1回、3社で1時間の勉強会を開く。教材は、12.9の認可の確かめの抜けと12.10のセッションの不備、20.10の検査で見つかった指摘、28章の診断の指摘とし、誰が書いたかは扱わない</li>
+          </ul>
+          <p>社内では、経理部でマクロ付きのファイルを保存できる2人（14.4）と担当者自身を「作る人」として教育の対象にし、相談先の担当者に1時間の説明を頼みました。担当者は、自分が書いた経理部の夜間の取り込みのスクリプトに以前APIキーが書かれていたこと（20.8）を、自分の失敗の例として勉強会で話しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>作る人の一つの間違いは、作ったものを使うすべての人に届く。作るものの中に守りを入れる力を教える</li>
+            <li>NIST SSDFのPO.2.2は、安全な開発に関わるすべての人への役割に応じた教育と、力量と内容の定期的な見直しを求めている。CIS Controlsの14.9も役割に応じた教育を挙げている</li>
+            <li>作る人には、委託先の開発者だけでなく、情報システム担当者、業務でマクロや自動化を作る社員、AIの道具で作る人も含まれる</li>
+            <li>自社の診断、検査、レビューの指摘を教材にすると効く。指摘の数はチームの単位で見て、個人の評価に使わない</li>
+            <li>脆弱性を確かめる学びは、検証用の環境や正規の演習の環境だけで行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>役割に応じた教育<small>role-based training</small></dt><dd>役割ごとに必要な知識と技能を教える教育。開発者、管理者、経営層など、全社員向けの教育に加えて行う。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SSDF PO.2.2<small>Secure Software Development Framework</small></dt><dd>NISTの安全なソフトウェア開発の枠組みで、安全な開発に関わる人への役割に応じた教育と、その見直しを求める実践。<span class="terms__ref">→ 20.2で詳しく</span></dd></div>
+            <div class="terms__item"><dt>自社の指摘を教材にする</dt><dd>自社の診断、検査、レビューで見つかった指摘を、原因と防ぎ方の学びに使うこと。</dd></div>
+            <div class="terms__item"><dt>業務で道具を作る社員</dt><dd>表計算のマクロや業務の自動化など、開発者と思われていないが、ほかの人が使うものを作る社員。<span class="terms__ref">→ 第42章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NIST SSDFのPO.2.2が求めていることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>安全な開発に関わるすべての人に役割に応じた教育を行い、力量と教育の内容を定期的に見直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>開発者だけが、年に1回、全社員向けの動画を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>開発者の書いたコードの指摘の数を、個人の評価に使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　作るものの中に守りを入れる力は、役割に応じて教えます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">教育の対象から漏れやすい「作る人」として、本文で挙げたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>委託先の開発の責任者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>相談先のセキュリティ会社の担当者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>表計算のマクロや業務の自動化を作る社員</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自分を開発者と思っていないため、対象から漏れやすくなります。<a href="#who">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">開発者向けの勉強会では、本番の環境や他社のサービスで脆弱性を実際に試してみるのが、最も学びになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　脆弱性を確かめる学びは、検証用の環境や正規の演習の環境だけで行います。<a href="#methods">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">コードのレビューの指摘の数を、開発者ごとに数えて評価に使い始めたところ、指摘が急に減りました。考えられることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>全員の技術が急に上がった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>指摘が隠され、レビューが形だけになっているおそれがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>レビューが不要になった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　指摘の数は、作り方のどこを直すかを決める材料として、チームの単位で見ます。<a href="#methods">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、開発のセキュリティの取り決め 第2版で、半年に1回の勉強会の教材にしたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>他社のサービスで見つかった脆弱性を試した結果</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>開発者ごとの失敗の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>12.9と12.10の不備、検査と診断の指摘。誰が書いたかは扱わない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自分たちが作ったものの指摘を、個人を責めずに教材にしました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>開発のセキュリティの取り決め：<a href="ch20-02.html">20.2 セキュア開発ライフサイクル</a>、<a href="ch20-12.html">20.12 オープンソースソフトウェアの管理</a></li>
+              <li>安全なコードの書き方とレビュー：<a href="ch20-04.html">20.4 セキュアコーディング</a>、<a href="ch20-09.html">20.9 コードレビュー</a></li>
+              <li>検証用の環境：<a href="ch27-01.html">27.1 実験環境を分離する理由</a></li>
+              <li>プログラミングの技術：第38章「プロに必要な技術力」</li>
+              <li>AIの道具の利用の決まり：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>ここまで、役割ごとの教育を見てきました。次の節では、多くの会社が行っているフィッシング訓練を取り上げ、意味のある、安全な訓練の作り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-218 Secure Software Development Framework (SSDF) Version 1.1」（NIST、2022年2月、https://csrc.nist.gov/pubs/sp/800/218/final）：PO.2.2 安全な開発に関わる人への役割に応じた教育と、力量と教育の定期的な見直し</li>
+            <li>「CIS Controls Assessment Specification for Controls v8.1」のCIS Control 14（CIS、2026年12月11日確認、https://cas.docs.cisecurity.org/en/latest/source/Controls14/）：14.9 役割に応じた教育（Webアプリの開発者向けのOWASP Top 10の教育の例）</li>
+            <li>表36-6は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch36-03.html"><small>PREV</small>36.3 経営層向け教育</a>
+          <a class="next" href="ch36-05.html"><small>NEXT</small>36.5 フィッシング訓練</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

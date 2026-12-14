@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性診断の種類、対象範囲と許可の決め方、情報収集と外から見える資産の管理（ASM）、ポートとサービスの確認、脆弱性スキャン、Webアプリケーション診断、誤検知の確認、リスク評価、改善提案、再診断、診断報告書の作成を、自社の弱点を安全に見つけて直す視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+            <li aria-current="page">第28章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第7部 実践的なセキュリティテスト</span>
+          <span class="ch-hero__chapter">CHAPTER 28</span>
+        </div>
+        <h1 class="ch-hero__title">脆弱性診断</h1>
+        <p class="ch-hero__lead">第27章では、守りや手口を本番の外で試す場所を作り、自分たちが管理しない外のシステムは、管理する者の許可を得て診断事業者に頼むと決めました。この章では、その診断を学びます。脆弱性診断は、道具を動かして一覧を受け取ることではありません。目的から種類と範囲を決め、許可を文書にし、外から見える姿を確かめ、道具と人の手で調べ、見つかったことを確かめて評価し、直し、直ったことを確かめ、決める人に伝える一連の流れです。依頼する会社の立場で、その流れの一つひとつで何を決めればよいかを学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「いちばん安いツール診断で、全部まとめて」</h2>
+          <p>検証環境を作り直した翌月、あおば商事に、診断事業者から見積書が届きました。11.5でVPN装置の管理の画面がインターネットから開けることを見つけた、あの事業者です。依頼したのは、マイページの第2期（20.1）を取引先に公開する前の診断と、相談先が勧めた会社のネットワークの年に一度の診断でした。見積書には「ツール診断」「手動診断」「外部」「内部」「認証あり」といった言葉が並び、診断する対象を書き込む欄、診断の日時の欄、診断の送り元のIPアドレス、緊急時の連絡先の欄がありました。</p>
+          <p>社長は言いました。「制作会社が毎週、自動の検査を動かしているんだろう。同じような道具をもう一度回してもらうだけなら、いちばん安いツール診断で、全部まとめて頼めばいい。対象は『うちのシステム全部』と書いておけば済む。業務の邪魔にならないよう、夜中に向こうで勝手にやってもらおう。報告書に『問題なし』と書いてもらえば、取引先の質問票にもそう答えられる」。</p>
+          <p>担当者は、見積書の言葉の違いも、「全部」に何が入り、誰の許可が要るのかも、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>自社のシステムの弱点を、業務と第三者に影響を与えずに見つけ、本当に直すべきものから直し、直ったことを確かめるには、何を目的に、どの範囲を、誰の許可で、どの方法で調べ、見つかったことをどう確かめて評価し、どう直し、どう伝えればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>脆弱性診断の種類を、対象と調べ方で区別し、目的に合わせて選べる</li>
+            <li>対象範囲、管理する者の許可、日時、送り元、連絡先、やめ方を文書で決め、外から見える資産を洗い出せる</li>
+            <li>ポートとサービスの確認、脆弱性スキャン、Webアプリケーション診断の仕組みと、それぞれで見えるもの、見えないものを説明できる</li>
+            <li>診断の指摘を確かめて誤検知を除き、危険度と自社の条件から、直す順を決められる</li>
+            <li>根本から直す改善を計画し、再診断で直ったことを確かめ、決める人に伝わる報告書として扱える</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch03-07.html">第3章 3.7 ポート番号</a></li>
+              <li><a href="ch09-07.html">第9章 9.7 攻撃対象領域</a></li>
+              <li><a href="ch11-05.html">第11章 11.5 ポートスキャン</a></li>
+              <li><a href="ch12-13.html">第12章 12.13 OWASP Top 10の活用</a></li>
+              <li><a href="ch13-06.html">第13章 13.6 CVE・CWE・CVSS</a></li>
+              <li><a href="ch13-10.html">第13章 13.10 脆弱性の優先順位付け</a></li>
+              <li><a href="ch20-10.html">第20章 20.10 SAST・DAST・IAST</a></li>
+              <li><a href="ch23-08.html">第23章 23.8 誤検知と見逃し</a></li>
+              <li><a href="ch27-01.html">第27章 27.1 実験環境を分離する理由</a></li>
+              <li><a href="ch27-09.html">第27章 27.9 法的・倫理的な注意点</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch28-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">脆弱性診断の種類</span><span class="lesson__desc">診断する対象と調べ方による種類の違い、道具と人の手の役割、自動の検査やペネトレーションテストとの違い、目的から種類を選ぶ考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">対象範囲の決定</span><span class="lesson__desc">対象と対象外、管理する者の許可、クラウドの事業者の決まり、日時と送り元と連絡先、やめ方を文書にする方法と、診断事業者の選び方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">情報収集</span><span class="lesson__desc">診断の前に、外から見える自社の資産と入口を、触れずに集める方法と、外から見える資産の管理（ASM）、台帳との突き合わせを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">ポートとサービスの確認</span><span class="lesson__desc">ポートの状態の読み方、見る場所によって結果が変わる理由、外からと中からの確認、決めた規則と見えた姿の突き合わせを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">脆弱性スキャン</span><span class="lesson__desc">スキャナーが脆弱性を見つける仕組み、認証なしと認証ありの違い、止めてはいけない機器への配慮、結果の読み方と限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">Webアプリケーション診断</span><span class="lesson__desc">Webアプリの診断の観点、道具で見つけやすいものと人の手でしか見つからないもの、テスト用のアカウントと権限の表を使った確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">誤検知の確認</span><span class="lesson__desc">誤検知と見逃しが起きる理由、指摘を確かめて分ける方法、同じ原因の指摘をまとめる考え方、「見つからなかった」の意味を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">リスク評価</span><span class="lesson__desc">診断事業者の危険度と自社の急ぐ順の違い、CVSSの基本・脅威・環境の考え方、届く範囲と資産の重さから、指摘ごとに直す期限を決める方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">改善提案</span><span class="lesson__desc">根本的な直し方と影響を小さくする対策、その場所・同じ種類・仕組みの三つの層で直す考え方、持ち主と期限と確かめ方を決めた改善の計画を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">再診断</span><span class="lesson__desc">直したことを同じ条件で確かめる再診断、同じ種類の箇所の確かめ、残すリスクの扱い、定期の診断と続ける確かめの組み合わせを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch28-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">診断報告書の作成</span><span class="lesson__desc">報告書の構成、範囲と制約と時点の書き方、経営層向けの要約、報告書の取り扱い、取引先への伝え方を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch28-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第28章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-summary.html"><small>PREV</small>第27章 章末</a>
+          <a class="next" href="ch28-01.html"><small>NEXT</small>28.1 脆弱性診断の種類</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

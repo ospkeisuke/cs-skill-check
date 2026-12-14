@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webサイトが表示される仕組み、ブラウザーとWebサーバー、URLとドメイン、Cookieとセッション、API、データベース、クラウドサービス、IaaS・PaaS・SaaS、共有責任モデル、オンプレミスとの違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+            <li aria-current="page">第4章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第1部 ITとセキュリティの基礎</span>
+          <span class="ch-hero__chapter">CHAPTER 04</span>
+        </div>
+        <h1 class="ch-hero__title">Webとクラウドの基礎</h1>
+        <p class="ch-hero__lead">仕事で使うシステムの多くは、ブラウザーで開くWebサービスや、インターネットの向こうにあるクラウドサービスになりました。データは社内の機械ではなく、他社が運用する設備に置かれていることも少なくありません。この章では、Webとクラウドがどう動いているかを学び、誰が、どこで、何を守るのかを考えるための土台を作ります。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「クラウドの会社が守ってくれるんでしょう？」</h2>
+          <p>あおば商事では、顧客管理と受注管理にクラウドサービスを使っています。自社のWebサイトは、外部の制作会社が用意したサーバーで動いています。</p>
+          <p>ある会議で、営業部長が言いました。「顧客のデータはクラウドに入っているし、Webサイトは制作会社に任せている。セキュリティは、それぞれの会社がやってくれるんでしょう？」。情報システム担当者は、「全部ではないはずです」と答えましたが、どこまでが相手の責任で、どこからが自社の責任なのかを、はっきり説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>Webサイトやクラウドサービスを使うとき、データはどこにあり、誰が、何を守る必要があるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>Webページが表示されるまでの流れを、ブラウザーとWebサーバーのやり取りとして説明できる</li>
+            <li>URLの各部分の意味を知り、ドメイン名から接続先の持ち主を読み取れる</li>
+            <li>Cookie、セッション、認証、認可を区別し、セッションIDが狙われる理由を説明できる</li>
+            <li>APIとデータベースの役割を知り、画面に表示しないことが守りにならない理由を説明できる</li>
+            <li>IaaS・PaaS・SaaSと共有責任モデルを使って、クラウドで利用者に残る責任を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-03.html">第1章 1.3 機密性・完全性・可用性</a></li>
+              <li><a href="ch02-08.html">第2章 2.8 仮想化とコンテナ</a></li>
+              <li><a href="ch03-08.html">第3章 3.8 DNSの仕組み</a></li>
+              <li><a href="ch03-10.html">第3章 3.10 HTTPとHTTPS</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch04-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">Webサイトが表示される仕組み</span><span class="lesson__desc">URLを入力してからページが表示されるまでの流れと、一つのページに多くの提供者が関わることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">ブラウザーとWebサーバー</span><span class="lesson__desc">リクエストとレスポンスの中身と、ブラウザー側の確認だけでは守れない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">URL・ドメイン・DNSの関係</span><span class="lesson__desc">URLの読み方、ドメインの持ち主の見分け方、使い終わったDNSの設定が残る危険を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">Cookieとセッション</span><span class="lesson__desc">ログインした状態が保たれる仕組みと、セッションIDが「ログインした状態」そのものである理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">APIの仕組み</span><span class="lesson__desc">プログラムどうしが機能やデータをやり取りする仕組みと、APIキーや連携アプリの管理を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">データベースの基礎</span><span class="lesson__desc">データを表で管理する仕組みとSQLの役割、データベースを守る基本の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">クラウドサービスとは何か</span><span class="lesson__desc">クラウドの特徴と種類、クラウドを使うと守り方の何が変わるのかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">IaaS・PaaS・SaaS</span><span class="lesson__desc">クラウドの三つのサービスモデルと、それぞれで利用者が管理する範囲の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">共有責任モデル</span><span class="lesson__desc">クラウドの事業者と利用者が守る責任を分け合う考え方と、どのモデルでも利用者に残る責任を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch04-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">オンプレミスとクラウドの違い</span><span class="lesson__desc">自社で設備を持つ場合とクラウドを使う場合を比べ、章の問いに答えます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch04-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第4章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-summary.html"><small>PREV</small>第3章 章末</a>
+          <a class="next" href="ch04-01.html"><small>NEXT</small>4.1 Webサイトが表示される仕組み</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

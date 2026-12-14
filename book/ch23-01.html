@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.1 ログが必要な理由 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="記録を残すことと、攻撃や誤りに気付けることの違いを学びます。記録・知らせ・インシデントの区別、集める・そろえる・見つける・判断する・確かめるという監視の流れ、各国の機関の共同の指針が示す四つの要素を確かめ、あおば商事が三つの場面で「誰が、いつ気付くか」をたどった結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.1 ログが必要な理由</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.1</span>
+        </div>
+        <h1 class="article-hero__title">ログが必要な理由</h1>
+        <p class="article-hero__lead">第22章では、記録を目的から設計し、何を、どこに、どれだけ残すかを決めました。ところが、記録が1年残っていても、誰も気付かなければ、攻撃は続きます。この節では、記録がなぜ必要なのかを、残す側ではなく「気付く」側から見直し、この章で学ぶ監視の全体の流れを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#keep">残すことと、気付くこと</a></li>
+            <li><a href="#words">記録・知らせ・インシデント</a></li>
+            <li><a href="#flow">監視の流れ</a></li>
+            <li><a href="#aoba">三つの場面で、誰がいつ気付くか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="keep" aria-labelledby="h-keep">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keep">残すことと、気付くこと</h2></div>
+        <div class="article-content">
+          <p>22.8で学んだとおり、記録（ログ）には、気付く、調べる、示す、直すという目的があります。このうち「調べる」「示す」は、記録が残ってさえいれば、後から使えます。ところが、<span class="marker">「気付く」は、記録が残っているだけでは働きません</span>。記録が集められ、規則で知らせに変わり、誰かが見て判断して、初めて気付きになります。</p>
+          <p>JPCERT/CCの「高度サイバー攻撃への対処におけるログの活用と分析方法」（2015年11月）は、侵入されることも想定したうえで、いかに早く異常に気付き対処できるかが成否の分かれ目になると述べています。そして、専門家が調査に入っても、必要な機器の記録がない、あっても期間が足りないために、全容がわからなかった例が少なくないとしています。</p>
+          <figure class="figure figure--image" data-img="images/ch23/ch23-01-guardroom.png">
+          <figcaption><span>図23-1</span>録画している警備室と、見ている警備室</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に二つの警備室が並んでいる。左の警備室では、たくさんのモニターに建物の中が映り、録画の装置の明かりもついているが、席には誰もいない。右の警備室では、モニターの数は少ないが、警備員が席に着いて画面を見ており、手元の一覧表と見比べながら電話の受話器に手を伸ばしている。"><span class="en">IMAGE</span>画像準備中：ch23-01-guardroom.png</div>
+          <p class="figure__note">録画がそろっていても、誰も見ていなければ、起きている間には気付けません。何を見て、気付いたら誰に知らせるかが決まっていて、初めて監視になります。</p>
+          </figure>
+          <p>この章では、記録を<b>集め</b>、時刻と項目を<b>そろえ</b>、規則で<b>見つけ</b>、人が<b>判断し</b>、その仕組みが働いていることを<b>確かめる</b>までを、セキュリティ監視として学びます。気付いた後の対応は、第24章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="words" aria-labelledby="h-words">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-words">記録・知らせ・インシデント</h2></div>
+        <div class="article-content">
+          <p>監視の話では、似た言葉がいくつも出てきます。この章では、次のように使い分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-1　記録・知らせ・インシデントの違い</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col">例</th><th scope="col">詳しく</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">出来事（イベント）</th><td>仕組みの中で起きた、一つひとつのこと</td><td>ある社員がログインした。通信が拒否された</td><td>23.2</td></tr>
+          <tr><th scope="row">記録（ログ）</th><td>出来事を、時刻や項目と一緒に書き残したもの</td><td>IdPのサインインの記録、出入口の機器の通信の記録</td><td>23.2〜23.4</td></tr>
+          <tr><th scope="row">知らせ（アラート）</th><td>規則に当てはまった記録から作られる、人に判断を求める通知</td><td>「国外から管理者がログインした」</td><td>23.7、23.8</td></tr>
+          <tr><th scope="row">インシデント</th><td>調べた結果、守りたいものに害が出た、または出るおそれがあると判断した事態</td><td>アカウントの乗っ取り、マルウェアの感染</td><td>第24章</td></tr>
+          </tbody></table></div>
+          <p>出来事は一日に何万件も起こりますが、知らせになるのはその一部で、インシデントになるのはさらにその一部です。<span class="marker">知らせは、インシデントの確定ではなく、「確かめてほしい」という依頼</span>です。知らせの多くは、確かめると問題のないものです（23.8）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">監視の流れ</h2></div>
+        <div class="article-content">
+          <p>セキュリティ監視は、次の流れを回し続けることです。</p>
+          <ol class="steps">
+          <li><div><b>集める</b><span>目的に合った記録を、機器の外の一か所に集める（23.2、23.3）。</span></div></li>
+          <li><div><b>そろえる</b><span>時刻を合わせ、項目の名前と表し方をそろえて、並べて読めるようにする（23.3、23.4）。</span></div></li>
+          <li><div><b>見つける</b><span>規則や、普段との違いで、確かめるべき記録を知らせに変える（23.5〜23.10）。</span></div></li>
+          <li><div><b>判断する</b><span>人が知らせを確かめ、問題がないか、急ぐか、誰に伝えるかを決める（23.8、23.11）。</span></div></li>
+          <li><div><b>確かめて直す</b><span>見逃しや知らせの多すぎを測り、記録と規則と手順を直す（23.8、23.12）。</span></div></li>
+          </ol>
+          <p>オーストラリアのASDのACSCが中心となり、日本の内閣サイバーセキュリティセンター（NISC。2025年7月に国家サイバー統括室に改組）とJPCERT/CCも共同で署名した指針「Best practices for event logging and threat detection」（2024年8月22日）は、記録と検知で考えるべき四つの要素を挙げています。</p>
+          <ul class="dot-list">
+          <li>組織として承認した、記録の方針を作る（22.8）</li>
+          <li>記録を一か所に集め、結び付けて見る（23.3、23.5）</li>
+          <li>記録を守られた場所に保存し、記録が正しいことを保つ（22.8）</li>
+          <li>関係する脅威に合わせた、検知の方針を作る（23.7〜23.10）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>記録を1年残しているのだから、攻撃があってもすぐにわかる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>記録を残すことは、後から調べるための準備です。起きている間に気付くには、記録を集めて知らせに変える規則と、知らせを見て判断する人と手順が要ります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">三つの場面で、誰がいつ気付くか</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">記録はあるのに、気付く人がいない場面</p>
+          <p>担当者は、相談先と一緒に、表22-4のシナリオから三つの場面を選び、「この操作が起きたら、どの記録に残り、どの知らせが、誰に、いつ届くか」を机上でたどりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-2　三つの場面をたどった結果</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">残る記録と届く知らせ</th><th scope="col">わかったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">A：営業所のパソコンが感染し、夜間に本社のサーバーやほかの端末へ次々に接続を試みる</th><td>EDRの知らせは相談先に届く。区画の間で拒否された通信の記録は、出入口の機器の中だけ</td><td>EDRで気付けても、ほかにどこへ届こうとしたかは、数日で記録が上書きされると追えない（22.8）</td></tr>
+          <tr><th scope="row">B：社員のログインのセッションが盗まれ、別の場所からメールを読み、社外への転送の規則が作られる</th><td>IdPの危険なサインインの知らせは相談先へ。転送の規則の知らせはメールで担当者と相談先へ。リンクを開いた記録は相談先へ</td><td>三つの知らせが別々に届き、一つの出来事としてつながらない。担当者が見るのは翌朝以降</td></tr>
+          <tr><th scope="row">C：夜間に、ファイルサーバーの多くのファイルが書き換えられる</th><td>サーバーのEDRの知らせは相談先へ。機密のフォルダーの記録（19.4）は相談先に届くが、量を見る規則はない</td><td>気付けるかどうかは、EDRが動きを見つけるかだけにかかっている（9.9）</td></tr>
+          </tbody></table></div>
+          <p>担当者と総務部長に届く役割のアドレスには、3か月で約1,900件の知らせが届いていました。ほとんどが開かれておらず、総務部長は自動でフォルダーに移す設定をしていました。相談先の月次の報告には「知らせ約1,200件、うち連絡3件」とだけあり、残りが何だったのか、担当者は知りませんでした。</p>
+          <p>社長は言いました。「相談先が24時間見てくれているし、記録も1年残すことにした。足りないなら、全部のログを相談先に送ればいいだろう。量が多ければ多いほど、見逃さないんじゃないか」。</p>
+          <p>担当者は、表22-4のシナリオごとに、気付くための記録、知らせに変える規則、見る人、見た後の手順を一行ずつ書く「監視の対応表」を、この章の進め方で作ることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>記録を残すことは後から調べる準備であり、起きている間に気付くには、集める仕組み、知らせに変える規則、見て判断する人と手順が要る</li>
+            <li>出来事、記録、知らせ、インシデントを区別する。知らせは、インシデントの確定ではなく、確かめてほしいという依頼である</li>
+            <li>監視は、集める、そろえる、見つける、判断する、確かめて直すの流れを回し続けることである</li>
+            <li>各国の機関の共同の指針は、記録の方針、一か所に集めて結び付けること、守られた保存、脅威に合わせた検知の方針の四つを挙げている</li>
+            <li>シナリオごとに「どの記録で、誰が、いつ気付くか」をたどると、記録があっても気付けない場面が見える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティ監視<small>security monitoring</small></dt><dd>記録を集め、そろえ、規則で知らせに変え、人が判断し、その仕組みが働いていることを確かめ続けること。<span class="terms__ref">→ 第37章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>出来事<small>event</small></dt><dd>仕組みの中で起きた、一つひとつのこと。記録の元になる。</dd></div>
+            <div class="terms__item"><dt>知らせ<small>alert</small></dt><dd>規則に当てはまった記録から作られる、人に判断を求める通知。インシデントの確定ではない。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>監視の対応表</dt><dd>シナリオごとに、気付くための記録、規則、見る人、見た後の手順を書いた表。この章であおば商事が作るもの。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">記録を1年間残す設定にしていれば、攻撃が起きている間に気付ける。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　記録を残すことは、後から調べる準備です。気付くには、集める仕組み、規則、見る人と手順が要ります。<a href="#keep">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「知らせ（アラート）」の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>調べた結果、害が出たと確定した事態</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>仕組みの中で起きた、すべての出来事の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>規則に当てはまった記録から作られる、人に確かめてほしいという通知</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　知らせの多くは、確かめると問題のないものです。害が出たと判断した事態がインシデントです。<a href="#words">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">監視の流れとして、最も適切な順番はどれですか。<br>① 規則で知らせに変える　② 記録を一か所に集める　③ 人が判断する　④ 時刻と項目をそろえる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　集める、そろえる、見つける、判断する、そして確かめて直すを回し続けます。<a href="#flow">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、IdPの危険なサインイン、転送の規則の作成、リンクを開いた記録の三つの知らせが、別々に届いていました。わかった問題として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>知らせが三つもあるので、見逃すことはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>一つの出来事に関わる知らせがつながらず、全体の流れに気付くのが遅れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>知らせが届いているので、記録は残さなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　知らせを結び付けて一つの出来事として見る方法は、23.5で学びます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録の目的と、記録の設計表：第22章 22.8「ログ設計」</li>
+              <li>気付いた後の対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>次の節では、監視の材料となる記録が、OS、ネットワーク、アプリのどこに、どんな形で残るのかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「高度サイバー攻撃への対処におけるログの活用と分析方法」（JPCERT/CC、2015年11月17日公開、2026年12月9日確認、https://www.jpcert.or.jp/research/apt-loganalysis.html）：侵入を想定して早く異常に気付き対処できるかが分かれ目になること、調査に必要な記録がない、期間が足りないために全容がわからなかった例があること</li>
+            <li>「Best practices for event logging and threat detection」（ASD's ACSC ほか、2024年8月22日。当時のNISCとJPCERT/CCが共同で署名。カナダのCyber Centreの紹介ページ、2026年12月9日確認、https://www.cyber.gc.ca/en/news-events/best-practices-event-logging-and-threat-detection）：記録の方針、一か所での収集と結び付け、守られた保存と記録の正しさ、脅威に合わせた検知の方針の四つの要素。ASDのWebサイトは確認時点で応答がなかったため、共同で発行した機関の紹介ページとNISCの発表で確かめた</li>
+            <li>「Co-sealing the Australian-Led International Guidance on the Best Practices for Event Logging and Threat Detection」（NISC、2024年8月22日、国家サイバー統括室のWebサイトに掲載、https://www.cyber.go.jp/eng/pdf/press_ASD_LOTL_Guidance_en.pdf）</li>
+            <li>表23-1、表23-2は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-index.html"><small>PREV</small>第23章 ログ管理とセキュリティ監視</a>
+          <a class="next" href="ch23-02.html"><small>NEXT</small>23.2 OS・ネットワーク・アプリのログ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

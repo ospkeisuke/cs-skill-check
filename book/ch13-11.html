@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.11 脆弱性を悪用されるまでの流れ | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性が生まれてから悪用されるまでを、時間の流れと攻撃者の行動の両方から整理します。修正の公開から悪用までの日数が短くなっていること、偵察、初期アクセス、居座り、権限昇格、横展開、目的の段階ごとに脆弱性がどう使われ、守る側がどこで止め、気付けるかを学び、脆弱性管理を回し続ける仕組みを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.11 脆弱性を悪用されるまでの流れ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.11</span>
+        </div>
+        <h1 class="article-hero__title">脆弱性を悪用されるまでの流れ</h1>
+        <p class="article-hero__lead">この章では、脆弱性が生まれる場所、知られ方、番号と点数、情報の読み方、突く方法、修正の当て方、優先順位を学んできました。最後の節では、これらを一つの流れにつなげます。脆弱性は、時間の流れの中で、守る側と攻撃者のどちらが先に動くかの競争になります。そして攻撃者は、一つの脆弱性を入口にして、さらに奥へ進みます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#timeline">時間の流れで見る</a></li>
+            <li><a href="#attacker">攻撃者の行動で見る</a></li>
+            <li><a href="#loop">脆弱性管理を、回し続ける</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="timeline" aria-labelledby="h-timeline">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-timeline">時間の流れで見る</h2></div>
+        <div class="article-content">
+          <figure class="figure">
+          <figcaption><span>図13-4</span>脆弱性の時間の流れと、守る側が動ける時期</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:1"><b>1　生まれる</b><span>設計、実装、設定のどこかで弱点が入り込む。誰も気付いていない（13.2、13.3）</span></div>
+          <div class="layer" style="--lv:2"><b>2　見つかる</b><span>提供元や研究者が見つけて調整に入るか、攻撃者が見つけて悪用を始める。攻撃者が先なら、ゼロデイの期間が始まる（13.4、13.5）</span></div>
+          <div class="layer" style="--lv:3"><b>3　公表と修正</b><span>番号が付き、修正や回避策とともに知らされる。ここから、守る側が修正を当てられる（13.6、13.7）</span></div>
+          <div class="layer" style="--lv:4"><b>4　突く方法が広まる</b><span>修正の中身の分析、PoC、武器化されたエクスプロイトが出回り、攻撃できる者が増える（13.8）</span></div>
+          <div class="layer" style="--lv:5"><b>5　悪用が広がる</b><span>修正を当てていない相手が、自動で探されて狙われる</span></div>
+          <div class="layer" style="--lv:6"><b>6　自社で修正を当てる</b><span>優先順位に沿って当て、当たったことと、それまでに入られていないかを確かめる（13.9、13.10）</span></div>
+          </div>
+          <p class="figure__note">3から6までの間が、自社が狙われうる期間です。6を早めるほど、この期間は短くなります。2で攻撃者が先に見つけた場合は、3より前から攻撃が始まっています。</p>
+          </figure>
+          <p>この期間は、短くなっています。Mandiantの分析では、脆弱性が修正の公開の前か後に悪用されるまでの平均の日数は、2018年から2019年は63日、2020年から2021年初めは44日、2021年と2022年は32日でした。2023年は5日まで短くなりました（外れ値を除いた値で、除かないと47日）。修正の後に初めて悪用された脆弱性のうち、29%は修正の公開から1週間以内、56%は1か月以内に悪用されていました。</p>
+          <figure class="figure figure--image" data-img="images/ch13/ch13-11-window.png">
+          <figcaption><span>図13-5</span>修正が届いてから当てるまで、窓は開いている</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に長い一本の道が、左から右へ続いている。左の端では、建物の窓を直すための部品が届けられている。道の途中の建物の窓は開いたままで、道の向こうから、窓が開いている建物を探して回る人影が近づいている。右の端では、作業員が窓を閉めて鍵をかけている。道には時計が描かれ、左から右へ時間が進んでいる。"><span class="en">IMAGE</span>画像準備中：ch13-11-window.png</div>
+          <p class="figure__note">修正の部品が届いても、取り付けるまで窓は開いています。攻撃者は、開いている窓を自動で探して回ります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="attacker" aria-labelledby="h-attacker">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attacker">攻撃者の行動で見る</h2></div>
+        <div class="article-content">
+          <p>攻撃者の側から見ると、脆弱性は、侵入の段階ごとに違う使われ方をします。9.8のサイバーキルチェーンと、9.9のMITRE ATT&amp;CKの見方に当てはめると、次のようになります。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-23　攻撃の段階ごとの脆弱性の使われ方と、守る側の手</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">脆弱性の使われ方</th><th scope="col">ATT&amp;CKの例</th><th scope="col">守る側の手</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">偵察</th><td>インターネットに見えている機器の製品と版を調べ、既知の脆弱性がある相手を探す（11.5）</td><td>Active Scanning（T1595）</td><td>見えるものを減らす。管理の画面を公開しない（9.7、11.5）</td></tr>
+          <tr><th scope="row">初期アクセス</th><td>公開された機器やアプリの脆弱性を突いて入る。細工したファイルで、端末のソフトウェアの脆弱性を突く</td><td>Exploit Public-Facing Application（T1190）、Exploitation for Client Execution（T1203）</td><td>急ぐものを急いで当てる（13.10）。届く範囲を絞る（第15章）</td></tr>
+          <tr><th scope="row">居座り</th><td>入った機器にWebシェルや遠隔操作のプログラムを置き、修正を当てられても戻れるようにする（10.3、12.8）</td><td>Server Software Component: Web Shell（T1505.003）</td><td>修正の後に侵害を確かめる（11.9）</td></tr>
+          <tr><th scope="row">権限昇格</th><td>OSやドライバーの脆弱性を突いて、管理者の権限を手に入れる（13.8）</td><td>Exploitation for Privilege Escalation（T1068）</td><td>端末とサーバーの修正を当てる。業務に必要な最小限の権限にする（第14章）</td></tr>
+          <tr><th scope="row">横展開</th><td>社内のほかの機器のサービスの脆弱性を突いて広がる（11.10）</td><td>Exploitation of Remote Services（T1210）</td><td>社内の機器も修正を当てる。ネットワークを区切る（第15章）</td></tr>
+          <tr><th scope="row">目的</th><td>情報を盗む、暗号化して身代金を求める、業務を止める（10.4）</td><td>Data Encrypted for Impact（T1486）など</td><td>バックアップと復旧の備え（第19章、第35章）</td></tr>
+          </tbody></table></div>
+          <p>表のとおり、<span class="marker">インターネットから届く機器だけでなく、社内の端末とサーバーの修正も、入られた後の広がりを止める守り</span>になります。「外から届かないから急がない」ものも、期限を決めて当て続ける理由がここにあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>修正を当てたので、その脆弱性による被害の心配はなくなった。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>修正は、これからの侵入を防ぎますが、修正の前に入り込んで置かれたWebシェルや、追加されたアカウント、盗まれた認証情報はそのまま残ります。悪用が確認されている脆弱性では、修正の後に、侵害の確認と、必要なら認証情報の変更まで行います（11.9、第24章）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="loop" aria-labelledby="h-loop">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-loop">脆弱性管理を、回し続ける</h2></div>
+        <div class="article-content">
+          <p>ここまでの流れから、脆弱性への備えは、一度で終わる作業ではないことがわかります。この章で学んだことは、次の繰り返しにまとめられます。</p>
+          <ol class="steps">
+          <li><div><b>知る</b><span>何を、どの版で、どこで使い、誰が更新するかの一覧を保つ（13.1）。</span></div></li>
+          <li><div><b>受け取る</b><span>提供元、JVN、JPCERT/CC、KEV、委託先から情報を受け取り、確認票に記録する（13.7）。</span></div></li>
+          <li><div><b>判断する</b><span>深刻度、悪用の状況、外から届くか、資産の重要さで、優先度と期限を決める（13.10）。</span></div></li>
+          <li><div><b>対処する</b><span>修正を当てる。すぐに当てられなければ、緩和策と期限付きの例外にする。使っていないものはなくす（13.9）。</span></div></li>
+          <li><div><b>確かめる</b><span>当たったこと、業務が動くこと、入られていないことを確かめる（13.9、11.9）。</span></div></li>
+          <li><div><b>見直す</b><span>設定の基準、取り決め、優先順位の決まりを見直す。外から自社がどう見えるかを、許可を得た診断で確かめる（13.3、第28章）。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「脆弱性への備え」を、1枚にまとめる</p>
+          <p>情報システム担当者は、この章で作ったものを、社長に説明するための1枚にまとめました。製品と版の一覧（13.1）、機器を入れるときの確認表（13.3）、脆弱性の連絡の窓口（13.4）、修正が出る前の手順（13.5）、確認票（表13-17）、更新の取り決め（13.9）、優先順位の決まり（表13-22）です。それぞれに、担当する人と、見直す時期を書きました。</p>
+          <p>担当者は、四半期に1回、相談先のセキュリティ会社と、確認票と例外の一覧を見直すことにしました。修正の前に入られた場合に早く気付く仕組みとして、端末の動きを見張る仕組み（EDR、未導入）を、第14章の方法と合わせて検討することも書き添えました。社長は、「点数の順ではなく、急ぐ順に、決めた期限で、委託先の分も含めて確かめる。そのための仕組みだね」とまとめました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脆弱性は、生まれる、見つかる、公表と修正、突く方法が広まる、悪用が広がる、自社で当てる、という時間の流れをたどる。公表から自社で当てるまでが、狙われうる期間である</li>
+            <li>Mandiantの分析では、悪用までの平均の日数は2023年に5日まで短くなり、修正の後に悪用されたものの56%は1か月以内だった</li>
+            <li>攻撃者は、偵察、初期アクセス、居座り、権限昇格、横展開、目的の段階ごとに脆弱性を使う</li>
+            <li>インターネットから届く機器だけでなく、社内の端末とサーバーの修正も、入られた後の広がりを止める守りになる</li>
+            <li>修正の後も、置かれたものや盗まれた認証情報は残る。脆弱性管理は、知る、受け取る、判断する、対処する、確かめる、見直す、を回し続ける</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>悪用までの日数<small>time-to-exploit</small></dt><dd>脆弱性が修正の公開の前か後に、悪用されるまでの日数。短くなっている。</dd></div>
+            <div class="terms__item"><dt>Exploit Public-Facing Application</dt><dd>MITRE ATT&amp;CKで、インターネットに公開された機器やアプリの脆弱性を突いて入る手口（T1190）。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Exploitation of Remote Services</dt><dd>MITRE ATT&amp;CKで、社内のほかの機器のサービスの脆弱性を突いて広がる手口（T1210）。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>侵害の確認</dt><dd>修正を当てた後に、それまでに入られていなかったかを確かめること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">図13-4で、自社が狙われうる期間として示されているのはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>脆弱性が生まれてから、見つかるまで</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>自社で修正を当ててから、次の定期の更新まで</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>公表と修正から、自社で修正を当てるまで</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　修正が届いても、当てるまでは狙われます。攻撃者が先に見つけた場合は、公表より前から攻撃が始まっています。<a href="#timeline">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Mandiantの分析では、2023年に、悪用までの平均の日数は5日まで短くなった。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　2018年から2019年の63日から、年々短くなっています。<a href="#timeline">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">攻撃の段階と、脆弱性の使われ方の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>偵察：OSの脆弱性で管理者の権限を得る　権限昇格：機器の製品と版を調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>初期アクセス：公開された機器の脆弱性を突いて入る　権限昇格：OSやドライバーの脆弱性で管理者の権限を得る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>横展開：機器の製品と版を調べる　初期アクセス：データを暗号化する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　段階ごとに、脆弱性の使われ方が違います。<a href="#attacker">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社内からしか届かないサーバーの修正を、期限を決めて当て続ける理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>入られた後に、攻撃者が社内のほかの機器の脆弱性を突いて広がるのを止めるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社内のサーバーはインターネットから必ず届くため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>修正を当てると、バックアップが要らなくなるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　横展開では、社内の機器のサービスの脆弱性が使われます。<a href="#attacker">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">悪用が確認されていたVPN装置の脆弱性について、修正を当て終えました。次に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>修正を当てたので、何も確かめずに終わりにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>VPN装置の電源を切り、そのまま使わないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>提供元の手順などで侵害の有無を確かめ、必要なら認証情報の変更まで行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　修正の前に置かれたものや盗まれた認証情報は、修正では消えません。<a href="#attacker">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の守りと、端末の動きを見張る仕組み：第14章「エンドポイントセキュリティ」</li>
+              <li>届く範囲を絞るネットワークの守り：第15章「ネットワークセキュリティ」</li>
+              <li>侵害の確認と対応：第24章「インシデントレスポンス」</li>
+              <li>許可を得た診断：第28章「脆弱性診断」</li>
+            </ul>
+            <p>これで第13章の各節は終わりです。章末ページで第13章を振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「どこまで短くなるのか？2023 年の脆弱性悪用までの時間の傾向分析」（Mandiant、Google Cloud ブログ、米国時間2024年10月16日公開の抄訳、https://cloud.google.com/blog/ja/topics/threat-intelligence/time-to-exploit-trends-2023）：悪用までの平均の日数（63日、44日、32日、5日、外れ値を含めると47日）、修正の後に悪用されたものの29%が1週間以内、56%が1か月以内</li>
+            <li>「Active Scanning」（T1595）、「Exploit Public-Facing Application」（T1190）、「Exploitation for Client Execution」（T1203）、「Server Software Component: Web Shell」（T1505.003）、「Exploitation for Privilege Escalation」（T1068）、「Exploitation of Remote Services」（T1210）、「Data Encrypted for Impact」（T1486）（MITRE ATT&amp;CK v20.1、2026年12月7日確認、https://attack.mitre.org/techniques/T1190/）</li>
+            <li>「Ivanti Connect Secureなどにおける脆弱性（CVE-2025-0282）に関する注意喚起」（JPCERT/CC、JPCERT-AT-2025-0001、2025年1月9日公開・2025年2月13日更新、https://www.jpcert.or.jp/at/2025/at250001.html）：悪用の前の偵察で製品の版の推定が試みられたこと、パッチの適用と侵害の確認</li>
+            <li>CASEの例は、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-10.html"><small>PREV</small>13.10 脆弱性の優先順位付け</a>
+          <a class="next" href="ch13-summary.html"><small>NEXT</small>第13章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

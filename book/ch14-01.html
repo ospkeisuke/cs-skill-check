@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.1 エンドポイント防御の全体像 | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パソコン、スマートフォン、サーバーなどのエンドポイントを守る対策を、予防、データの保護、状態の維持、検知と対応の四つの働きに分けて整理します。第6章の個人の守りとの違い、守る端末の一覧から始める理由、この章で扱う範囲と後続章へ回す範囲も確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.1 エンドポイント防御の全体像</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.1</span>
+        </div>
+        <h1 class="article-hero__title">エンドポイント防御の全体像</h1>
+        <p class="article-hero__lead">第6章では、自分のパソコンとスマートフォンを守る基本を学びました。第10章から第13章では、マルウェア、ネットワーク攻撃、脆弱性が、最後には端末の上で動くことを見てきました。会社では、何十台、何百台もの端末を、同じ水準で守り続ける必要があります。この節では、第4部の最初の節として、会社の端末を守る対策の全体像を整理し、この章の地図を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">エンドポイントとは</a></li>
+            <li><a href="#company">個人の守りと、会社の守りの違い</a></li>
+            <li><a href="#layers">四つの働きで、守りを重ねる</a></li>
+            <li><a href="#inventory">守る端末の一覧から始める</a></li>
+            <li><a href="#scope">この章で扱う範囲</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">エンドポイントとは</h2></div>
+        <div class="article-content">
+          <p><strong>エンドポイント</strong>は、ネットワークの端につながり、人が使ったり、サービスを動かしたりする機器のことです。社員のノートパソコンとスマートフォン、タブレット、社内のファイルサーバーなどがあたります。英語の「end point（端の点）」から来た言葉で、この章では「端末」とも呼びます。</p>
+          <p>端末は、攻撃の通り道の終点です。10.10で学んだように、メールの添付ファイルも、Webサイトからのダウンロードも、最後は端末の上で開かれます。11.10で学んだ横展開も、端末から端末へ移っていく動きでした。13.11で見たように、脆弱性を突く攻撃も、最後は端末やサーバーの上で動きます。<span class="marker">ネットワークやメールの守りをすり抜けたものが、最後に動くのが端末</span>です。</p>
+          <p>同時に、端末は仕事の道具です。社員は毎日、端末でメールを読み、ファイルを開き、クラウドのサービスにログインします。守りを強くしすぎて仕事ができなくなれば、社員は別の道を探します（1.7）。エンドポイントセキュリティは、この二つの性質の釣り合いを取りながら、端末を守る取り組みです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="company" aria-labelledby="h-company">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-company">個人の守りと、会社の守りの違い</h2></div>
+        <div class="article-content">
+          <p>第6章で学んだ更新、ウイルス対策ソフト、画面ロック、暗号化、バックアップは、会社の端末でも土台になります。違うのは、<b>台数が多く、使う人と管理する人が別である</b>ことです。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-1　個人の端末と、会社の端末の守り方の違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">個人の端末（第6章）</th><th scope="col">会社の端末（この章）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">誰が決めるか</th><td>持ち主が自分で決める</td><td>会社が基準を決め、すべての端末に同じように当てる</td></tr>
+          <tr><th scope="row">設定の方法</th><td>一台ずつ、設定の画面で変える</td><td>端末をまとめて管理する仕組みで配り、利用者が勝手に変えられないようにする</td></tr>
+          <tr><th scope="row">状態の確かめ方</th><td>自分の端末の画面で見る</td><td>管理の画面で、全台の状態を一覧で見る。外れた端末を見つけて直す</td></tr>
+          <tr><th scope="row">何かあったとき</th><td>自分で判断して対処する</td><td>利用者は報告し、担当者や相談先が、決めた手順で調べて対応する</td></tr>
+          <tr><th scope="row">守る範囲</th><td>自分のデータとアカウント</td><td>会社のデータ、顧客の情報、社内のほかの端末やサーバーへの広がり</td></tr>
+          </tbody></table></div>
+          <p>会社の端末は、端末をまとめて管理する仕組みで、設定の配布、更新の状況の確認、紛失したときのロックなどを行います。このような仕組みを<strong>端末管理の仕組み</strong>と呼ぶことにします。スマートフォンの管理（MDM）は14.10で、パソコンの設定を保つ方法は14.9で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">四つの働きで、守りを重ねる</h2></div>
+        <div class="article-content">
+          <p>端末を守る対策は数多くありますが、何のための対策かで、四つの働きに分けると整理できます。1.8で学んだ多層防御の考え方を、端末の上に当てはめたものです。</p>
+          <figure class="figure">
+          <figcaption><span>図14-1</span>端末を守る四つの働き</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:1"><b>予防：動かせるもの、つなげるもの、使える権限を絞る</b><span>マルウェアを見つけて止める（14.2、14.3）。許可したソフトウェアだけを動かす（14.4）。許可した機器だけをつなげる（14.5）。普段は強い権限を使わない（14.7、14.8）</span></div>
+          <div class="layer" style="--lv:2"><b>データの保護：盗まれても読めないようにする</b><span>ストレージを暗号化し、回復キーを管理する（14.6）。スマートフォンの業務データを分けて守る（14.10、14.11）</span></div>
+          <div class="layer" style="--lv:3"><b>状態の維持：決めた設定を、全台で保ち続ける</b><span>設定の基準を決めて配り、外れた端末を見つけて直す。更新を当て続ける（14.9、13.9）</span></div>
+          <div class="layer" style="--lv:4"><b>検知と対応：いつもと違う動きに気付き、止める</b><span>端末の動きを記録して不審な動きを知らせ、端末を切り離すなどの対応をする（14.3）</span></div>
+          </div>
+          <p class="figure__note">上の層ほど「入れない、動かさない」ための守り、下の層ほど「入られた後」に備える守りです。どれか一つの層だけでは、守れない場面が残ります。</p>
+          </figure>
+          <p>13.4で学んだように、未知の脆弱性やまだ知られていないマルウェアは、個別に止めることができません。そのため、<span class="marker">特定の攻撃によらない守り</span>である、動かせるものを絞る、権限を絞る、盗まれても読めないようにする、いつもと違う動きに気付く、を重ねておくことが大切です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>端末を守る製品を一つ入れれば、エンドポイントセキュリティは完成する。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>製品は、四つの働きのうちの一部を担う道具です。製品があっても、管理者の権限を全員が持っていたり、暗号化が止まっていたり、設定が端末ごとにばらばらだったりすれば、守れない場面が残ります。製品を入れることと、設定を決めて保つこと、知らせを誰が見るかを決めることは、別の仕事です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="inventory" aria-labelledby="h-inventory">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-inventory">守る端末の一覧から始める</h2></div>
+        <div class="article-content">
+          <p>四つの働きは、どれも「どの端末を守るのか」がわかって初めて当てられます。1.2で学んだ情報資産台帳と、13.1で作った製品と版の一覧が出発点です。端末について、次のことがわかるようにしておきます。</p>
+          <ul class="dot-list">
+          <li><b>何があるか</b>：端末の種類、管理番号、OSと版、使う人と部署</li>
+          <li><b>管理されているか</b>：端末管理の仕組みに登録され、設定と更新が届いているか</li>
+          <li><b>誰のものか</b>：会社が貸与したものか、社員の私物か（14.11）</li>
+          <li><b>何が入っているか</b>：扱う情報の重要さ、入っているソフトウェア</li>
+          </ul>
+          <p>台帳に載っていても、端末管理の仕組みに登録されていない端末には、設定も更新も届きません。逆に、管理の画面に出てこない端末は、台帳と突き合わせないと見落とします。<span class="marker">二つの一覧を突き合わせて、ずれを見つける</span>ことが、端末の守りの最初の作業です。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">端末管理の画面と、台帳を突き合わせる</p>
+          <p>あおば商事は、社員に貸与したノートパソコンとスマートフォンを、クラウド型の端末管理の仕組みに登録し、画面ロックの設定（6.5）や紛失時のロック（6.9）に使っていました。章の導入で相談先のセキュリティ会社に勧められ、情報システム担当者は、この管理の画面の一覧と、情報資産台帳（1.2）を突き合わせました。</p>
+          <p>すると、営業所の受付で来客の記録に使っている共用のパソコン1台が、管理の仕組みに登録されていないことがわかりました。開業の時に業者が設定したもので、更新が数か月止まっていました。担当者はこのパソコンを登録し、ほかの端末と同じ設定と更新が届くようにしました。そして、端末を新しく入れるときは、使い始める前に管理の仕組みに登録することを、13.3で作った機器を入れるときの確認表に加えました。</p>
+          <p>担当者は、相談先と一緒に、図14-1の四つの働きごとに、今の状態を書き出しました。予防には、ウイルス対策ソフトがあるだけで、使える権限やつなげる機器は絞られていませんでした。検知と対応には、ウイルス対策ソフトの知らせのほかに、何もありませんでした。この章では、この表を一つずつ埋めていきます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">この章で扱う範囲</h2></div>
+        <div class="article-content">
+          <p>エンドポイントセキュリティは、ほかの章と重なる部分が多い分野です。この章では、<b>端末の上で行う守り</b>を中心に扱い、次のように分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-2　この章で扱う範囲と、ほかの章との分担</caption>
+          <thead><tr><th scope="col">テーマ</th><th scope="col">これまでに学んだこと</th><th scope="col">この章で扱うこと</th><th scope="col">詳しく扱う章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">マルウェア対策</th><td>ウイルス対策ソフトの役割（6.2）、マルウェアの種類（第10章）</td><td>組織での運用、EPP・EDR・XDRの違い</td><td>第23章、第24章</td></tr>
+          <tr><th scope="row">ソフトウェアと機器の制限</th><td>不要なものを減らす（6.4）、外部媒体（6.6）</td><td>アプリケーション制御、デバイス制御</td><td>第32章（規程）</td></tr>
+          <tr><th scope="row">暗号化</th><td>画面ロックと暗号化の違い（6.5）、暗号の仕組み（第8章）</td><td>組織での暗号化と回復キーの管理</td><td>第19章</td></tr>
+          <tr><th scope="row">権限</th><td>標準ユーザーと管理者（2.7）、横展開（11.10）</td><td>端末の上の最小権限と特権アカウント</td><td>第17章（ID全体）</td></tr>
+          <tr><th scope="row">設定と更新</th><td>初期設定の見直し（6.4）、設定ミス（13.3）、パッチ管理（13.9）</td><td>セキュリティベースラインと、更新をまとめて管理する方法</td><td>第18章（クラウド）、第21章</td></tr>
+          <tr><th scope="row">スマートフォン</th><td>紛失時の対応（6.9）</td><td>モバイル端末管理とBYOD</td><td>第17章、第32章</td></tr>
+          </tbody></table></div>
+          <p>ネットワークの区切りや、端末をつなぐ前に状態を確かめる仕組みは第15章、サービスにログインするときに端末の状態を条件にする仕組みは第17章、端末の記録を集めて監視する仕組みは第23章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>エンドポイントは、ネットワークの端につながる端末やサーバーで、攻撃の通り道の終点であり、仕事の道具でもある</li>
+            <li>会社の端末は、会社が基準を決め、端末管理の仕組みでまとめて設定し、全台の状態を確かめて直す</li>
+            <li>端末の守りは、予防、データの保護、状態の維持、検知と対応の四つの働きに分けて重ねる</li>
+            <li>製品を入れることと、設定を決めて保つこと、知らせを誰が見るかを決めることは、別の仕事である</li>
+            <li>守る端末の一覧と、端末管理の仕組みの一覧を突き合わせ、ずれを見つけることから始める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>エンドポイント<small>endpoint</small></dt><dd>ネットワークの端につながり、人が使ったりサービスを動かしたりする機器。パソコン、スマートフォン、サーバーなど。</dd></div>
+            <div class="terms__item"><dt>エンドポイントセキュリティ<small>endpoint security</small></dt><dd>端末の上で、予防、データの保護、状態の維持、検知と対応を重ねて守る取り組み。</dd></div>
+            <div class="terms__item"><dt>端末管理の仕組み</dt><dd>会社の端末に、設定や更新をまとめて配り、状態を一覧で確かめる仕組み。<span class="terms__ref">→ 14.9・14.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>特定の攻撃によらない守り</dt><dd>動かせるもの、権限、つなげる機器を絞るなど、未知の攻撃にも効く守り。<span class="terms__ref">→ 13.4を参照</span></dd></div>
+            <div class="terms__item"><dt>端末の台帳</dt><dd>会社が持つ端末の種類、OSと版、使う人、管理の状態をまとめた一覧。<span class="terms__ref">→ 1.2・13.1を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の端末の守り方が、個人の端末と違う点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>会社の端末では、画面ロックや更新が要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>会社が基準を決め、端末管理の仕組みで全台に配り、外れた端末を見つけて直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>会社の端末では、利用者がそれぞれの判断で設定を変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　台数が多く、使う人と管理する人が別であることが、会社の端末の特徴です。<a href="#company">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">図14-1の四つの働きのうち、「入られた後」に備える働きはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>予防</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>状態の維持</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>検知と対応</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検知と対応は、いつもと違う動きに気付き、端末を切り離すなどして止める働きです。<a href="#layers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">端末を守る製品を一つ入れれば、権限や設定の管理をしなくても、エンドポイントセキュリティは完成する。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　製品は四つの働きの一部を担う道具です。権限、暗号化、設定の基準も合わせて保ちます。<a href="#layers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、台帳には載っているのに、端末管理の仕組みに登録されていない共用のパソコンが見つかりました。この端末について起こりうることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>会社の設定や更新が届かず、ほかの端末と同じ水準で守られていない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>台帳に載っているので、自動的に設定と更新が届いている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>共用のパソコンなので、守る必要がない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　管理の仕組みに登録されていない端末には、設定も更新も届きません。二つの一覧を突き合わせます。<a href="#inventory">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">この章で扱う内容と、詳しく扱う後続章の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>端末の記録を集めて監視する仕組みは、第23章で詳しく扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ネットワークの区切りは、この章で詳しく扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>アカウント全体の権限の管理は、この章ですべて扱う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　この章は、端末の上で行う守りを中心に扱います。ネットワークは第15章、IDは第17章です。<a href="#scope">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末をつなぐ前に状態を確かめる仕組み、ネットワークの区切り：第15章「ネットワークセキュリティ」</li>
+              <li>端末の状態を条件にしたログイン：第17章「IDとアクセス管理」</li>
+              <li>端末の記録の収集と監視：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>次の節からは、四つの働きを一つずつ見ていきます。まず、予防の働きの中心である、マルウェアを見つけて止めるアンチウイルスを、組織で運用する視点から学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Top Ten Cybersecurity Misconfigurations」（CISA・NSA、AA23-278A、2023年10月5日、https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a）：表14-1と図14-1の背景として、利用者と管理者の権限の分離の不備、制限のないコードの実行などが、よくある設定の不備として挙げられていること（この章の14.4、14.7で扱う）</li>
+            <li>図14-1の四つの働きの分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-index.html"><small>PREV</small>第14章 エンドポイントセキュリティ</a>
+          <a class="next" href="ch14-02.html"><small>NEXT</small>14.2 アンチウイルス</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

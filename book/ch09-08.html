@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.8 サイバーキルチェーン | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ロッキード・マーティン社が示したサイバーキルチェーンの七つの段階、段階ごとに守る側が止めたり気付いたりできること、鎖のどこかを断ち切るという考え方と、盗んだアカウントでの侵入や内部不正を表しにくいという限界を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.8 サイバーキルチェーン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.8</span>
+        </div>
+        <h1 class="article-hero__title">サイバーキルチェーン</h1>
+        <p class="article-hero__lead">攻撃は、ある瞬間にいきなり起きるわけではありません。相手を調べ、道具を用意し、届け、動かし、居座り、操り、目的を果たす、という段階を踏みます。この節では、攻撃をこうした段階に分けて表すサイバーキルチェーンを学び、これまでに学んだ守りが、攻撃のどの段階を止めるためのものなのかを整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">攻撃を七つの段階に分けて見る</a></li>
+            <li><a href="#break">鎖のどこかを断ち切る</a></li>
+            <li><a href="#limits">キルチェーンで表しにくい攻撃</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">攻撃を七つの段階に分けて見る</h2></div>
+        <div class="article-content">
+          <p><strong>サイバーキルチェーン</strong>は、米国のロッキード・マーティン社が示した、外部からの侵入を段階に分けて表すモデルです。もとは軍事の用語で、攻撃者が目的を果たすまでに通らなければならない段階を、七つに分けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-14　サイバーキルチェーンの七つの段階と、守る側ができること</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">攻撃者がすること</th><th scope="col">止める・気付くための例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1 偵察<br><small>Reconnaissance</small></th><td>相手を調べる。公開されている情報、社員、外から見える機器を探す</td><td>公開する情報を見直し、攻撃対象領域を把握して減らす（7.7、9.7）</td></tr>
+          <tr><th scope="row">2 武器化<br><small>Weaponization</small></th><td>侵入に使う道具を用意する。不正なファイルと、脆弱性を突く仕組みやマルウェアを組み合わせる</td><td>守る側からは見えにくい。公的機関などが出す脅威の情報を集めて、備える（第23章）</td></tr>
+          <tr><th scope="row">3 配送<br><small>Delivery</small></th><td>道具を相手に届ける。メール、Webサイト、USBメモリなど</td><td>メールの添付ファイルやURLの検査、外部媒体の制限、怪しいメールの報告（6.6、7.4）</td></tr>
+          <tr><th scope="row">4 攻撃<br><small>Exploitation</small></th><td>脆弱性や、人の操作を利用して、道具を動かす</td><td>OSとアプリの更新、マクロの制限、知らないファイルを開かない（6.1）</td></tr>
+          <tr><th scope="row">5 インストール<br><small>Installation</small></th><td>マルウェアを置き、再起動しても動き続けるようにする</td><td>ウイルス対策ソフトやEDR、管理者権限を普段使わない（2.7、6.2）</td></tr>
+          <tr><th scope="row">6 遠隔操作<br><small>Command and Control</small></th><td>外から指示を送り、乗っ取った端末を操る通り道を作る</td><td>通信の記録を残し、不審な宛先への通信を止める（第15章、第23章）</td></tr>
+          <tr><th scope="row">7 目的の実行<br><small>Actions on Objectives</small></th><td>情報を盗む、データを暗号化する、ほかの端末に広がる</td><td>権限を分け、記録を見張り、端末から書き換えられないバックアップを持つ（6.7）</td></tr>
+          </tbody></table></div>
+          <p>段階を表す日本語の名前は、資料によって少しずつ違います。ここでは、英語の名前を合わせて示しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="break" aria-labelledby="h-break">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-break">鎖のどこかを断ち切る</h2></div>
+        <div class="article-content">
+          <p>キルチェーンという名前には、<span class="marker">攻撃は鎖のようにつながっていて、どこか一つの輪を断ち切れば、目的を果たせなくなる</span>という考え方が込められています。ロッキード・マーティン社の資料でも、攻撃者が目的を果たせるのは、それまでのすべての段階を進めたときだけだと説明されています。</p>
+          <p>この考え方から、守る側にとって大切なことが二つわかります。</p>
+          <ul class="dot-list">
+          <li><b>早い段階で止めるほど、被害は小さい</b>：偵察や配送の段階で止められれば、端末に何も起きません。目的の実行の段階で気付いたときには、すでに情報が出ていることがあります</li>
+          <li><b>どの段階も、止める機会であり、気付く機会である</b>：一つの段階で止められなくても、次の段階で止められます。1.8で学んだ多層防御は、複数の段階に守りを置くことでもあります</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>入口で止められなかったら、もう打つ手はない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>入り込まれた後も、遠隔操作の通信を止める、広がる前に気付く、バックアップから戻す、といった手があります。予防だけでなく、検知、対応、復旧の守りを用意しておくことが大切です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">キルチェーンで表しにくい攻撃</h2></div>
+        <div class="article-content">
+          <p>サイバーキルチェーンは、外部の攻撃者が、マルウェアを届けて侵入する流れをもとに作られています。そのため、次のような攻撃は、七つの段階にうまく当てはまりません。</p>
+          <ul class="dot-list">
+          <li><b>盗んだ正規のアカウントでの侵入</b>：VPNやクラウドサービスに、盗んだIDとパスワードで直接ログインすると、配送からインストールまでの段階がありません（9.3）</li>
+          <li><b>内部不正</b>：内部の人は、すでに中にいて、正当な権限を持っています（9.6）</li>
+          <li><b>マルウェアを使わない詐欺</b>：ビジネスメール詐欺は、だましたメールだけで目的を果たします（7.2）</li>
+          <li><b>クラウドの設定の誤りを突く攻撃</b>：公開になっていたデータを、そのまま取り出します（4.9）</li>
+          </ul>
+          <p>また、実際の攻撃は、一方向にきれいに進むとは限りません。中に入った後に、もう一度調べ直したり、別の入口を作り直したりします。キルチェーンは、攻撃の大きな流れをつかむための地図として使い、細かな行動は、次の節で学ぶMITRE ATT&amp;CKで見ていきます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">取引先の被害を、段階に分けてみる</p>
+          <p>情報システム担当者は、章の導入で知らせのあった、取引先のランサムウェアの被害を、キルチェーンに当てはめてみました。取引先の知らせでは、侵入の入口はVPN装置でした。</p>
+          <p>当てはめてみると、攻撃者がVPNのアカウントの情報で直接ログインしていた場合、配送、攻撃、インストールの段階はありません。偵察の次は、いきなり中での目的の実行に進みます。担当者は、「入口の認証を強くすること」と「入った後の動きに気付くこと」の二つが、あおば商事でも特に大切だと考えました。そして、入った後の動きを細かく考えるために、次の節で学ぶATT&amp;CKを使ってみることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>サイバーキルチェーンは、外部からの侵入を、偵察、武器化、配送、攻撃、インストール、遠隔操作、目的の実行の七つの段階で表す</li>
+            <li>攻撃者は、すべての段階を進めて初めて目的を果たせる。どこか一つの段階を断ち切れば止められる</li>
+            <li>早い段階で止めるほど被害は小さい。どの段階も、止める機会であり、気付く機会である</li>
+            <li>盗んだ正規のアカウントでの侵入、内部不正、マルウェアを使わない詐欺、クラウドの設定の誤りは、七つの段階に当てはまりにくい</li>
+            <li>キルチェーンは大きな流れをつかむ地図として使い、細かな行動はATT&amp;CKで見る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>サイバーキルチェーン<small>Cyber Kill Chain</small></dt><dd>ロッキード・マーティン社が示した、外部からの侵入を七つの段階で表すモデル。</dd></div>
+            <div class="terms__item"><dt>偵察<small>Reconnaissance</small></dt><dd>攻撃の前に、相手の情報や外から見える機器を調べる段階。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>配送<small>Delivery</small></dt><dd>侵入に使う道具を、メールやWebサイトなどで相手に届ける段階。</dd></div>
+            <div class="terms__item"><dt>遠隔操作<small>Command and Control</small></dt><dd>外から指示を送り、乗っ取った端末を操る段階。C2とも呼ばれる。<span class="terms__ref">→ 第10章・第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>目的の実行<small>Actions on Objectives</small></dt><dd>情報を盗む、データを暗号化するなど、攻撃者が目的を果たす段階。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">サイバーキルチェーンの段階の順番として、正しいものはどれですか。<br>① 配送　② 偵察　③ 目的の実行　④ インストール</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　相手を調べ、道具を届け、居座ってから、目的を果たします。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「配送」の段階で攻撃を止めるための対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>端末から書き換えられないバックアップを持つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>公開する情報を見直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>メールの添付ファイルやURLを検査する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　配送は、道具をメールやWebサイトなどで届ける段階です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">サイバーキルチェーンの考え方では、最初の段階で止められなかった攻撃に対して、守る側にできることはもうない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　どの段階も、止める機会であり、気付く機会です。<a href="#break">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サイバーキルチェーンの七つの段階で表しにくい攻撃として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>盗んだ正規のアカウントでVPNに直接ログインする攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>メールの添付ファイルでマルウェアを感染させ、外から操る攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>不正なファイルをWebサイトに置き、訪れた人の端末に送り込む攻撃</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　盗んだアカウントでのログインには、配送からインストールまでの段階がありません。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>遠隔操作の通信とマルウェアの動き：第10章「マルウェア」</li>
+              <li>段階ごとの記録と検知：第23章「ログ管理とセキュリティ監視」</li>
+              <li>偵察と攻撃経路の分析を、許可を得て行う方法：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>キルチェーンは大きな流れを示しますが、盗んだアカウントでの侵入や、中に入った後の細かな行動は表しにくいものでした。次の節では、実際に観測された攻撃者の行動を細かく整理したMITRE ATT&amp;CKを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Cyber Kill Chain」（Lockheed Martin、https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html）：Intelligence Driven Defense の一部であること、七つの段階、攻撃者が目的を果たすために進めなければならない段階を示すモデルであること</li>
+            <li>「Gaining the Advantage: Applying Cyber Kill Chain Methodology to Network Defense」（Lockheed Martin、2015年、https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/Gaining_the_Advantage_Cyber_Kill_Chain.pdf）：七つの段階の名前、攻撃者はそれまでの段階をすべて進めて初めて最後の段階に達すること</li>
+            <li>「What is the relationship between ATT&amp;CK and the Lockheed Martin Cyber Kill Chain?」（MITRE ATT&amp;CK FAQ、https://attack.mitre.org/resources/faq/）：キルチェーンは順序のある段階で大きな目的を表すこと</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-07.html"><small>PREV</small>9.7 攻撃対象領域</a>
+          <a class="next" href="ch09-09.html"><small>NEXT</small>9.9 MITRE ATT&amp;CKの考え方</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

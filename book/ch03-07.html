@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7 ポート番号 | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="機器の中のどのサービスと通信するかを示すポート番号、よく使われるポート番号、「ポートが開いている」ことの意味、自分の端末で待ち受けているポートの確かめ方と、ポートスキャンの注意を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.7 ポート番号</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.7</span>
+        </div>
+        <h1 class="article-hero__title">ポート番号</h1>
+        <p class="article-hero__lead">IPアドレスが建物の住所だとすると、ポート番号は建物の中の部屋番号です。一台のコンピューターの中で、どのサービスと通信するのかを示します。この節では、ポート番号の仕組みと、「開いているポート」がセキュリティにとって何を意味するのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#port">ポート番号とは</a></li>
+            <li><a href="#client">通信を始める側のポート番号</a></li>
+            <li><a href="#open">「ポートが開いている」とは</a></li>
+            <li><a href="#scan">ポートスキャンと、その注意</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="port" aria-labelledby="h-port">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-port">ポート番号とは</h2></div>
+        <div class="article-content">
+          <p>一台のサーバーで、Webサーバーとメールサーバーが同時に動いていることがあります。届いたパケットを、どちらのサービスに渡せばよいかを示すのが<strong>ポート番号</strong>です。TCPとUDPのヘッダーに書かれ、0から65535までの数が使われます。</p>
+          <p>2.4で学んだように、サービスは、外からの接続を待ち受けています。サービスは特定のポート番号で待ち受け、そのポート番号宛てに届いた通信を受け取ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-9　よく使われるポート番号の例</caption>
+          <thead><tr><th scope="col">ポート番号</th><th scope="col">サービス</th><th scope="col">関連する節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">22</th><td>SSH（サーバーを遠隔で操作する）</td><td>第38章</td></tr>
+          <tr><th scope="row">25</th><td>SMTP（メールを送る）</td><td>第16章</td></tr>
+          <tr><th scope="row">53</th><td>DNS（名前を問い合わせる）</td><td>3.8</td></tr>
+          <tr><th scope="row">80</th><td>HTTP（Webページ）</td><td>3.10</td></tr>
+          <tr><th scope="row">443</th><td>HTTPS（暗号化されたWebページ）</td><td>3.10</td></tr>
+          <tr><th scope="row">445</th><td>Windowsのファイル共有</td><td>第2章 2.6</td></tr>
+          <tr><th scope="row">3389</th><td>Windowsのリモートデスクトップ</td><td>第11章</td></tr>
+          </tbody></table></div>
+          <p>0から1023までの番号は、よく知られたサービスのために割り当てられています。ただし、これは決まりごとにすぎず、サービスを別の番号で動かすこともできます。<span class="marker">番号だけで、そこで動いているサービスを決めつけることはできません</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="client" aria-labelledby="h-client">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-client">通信を始める側のポート番号</h2></div>
+        <div class="article-content">
+          <p>ブラウザーでWebサイトを見るとき、宛先のポート番号は443（HTTPS）などですが、送り主の側にもポート番号が付けられます。こちらは、通信のたびにOSが空いている番号を選んで使います。</p>
+          <pre class="code"><code><span class="out">送り主：192.168.10.15 のポート 53122　→　宛先：203.0.113.10 のポート 443</span></code></pre>
+          <p>このように、通信は「送り主のIPアドレスとポート番号」と「宛先のIPアドレスとポート番号」の組で区別されます。同じパソコンでブラウザーのタブを複数開いても、通信が混ざらないのはこのためです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="open" aria-labelledby="h-open">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-open">「ポートが開いている」とは</h2></div>
+        <div class="article-content">
+          <p>ある機器で、サービスが特定のポート番号で接続を待ち受けていて、ファイアウォールでも止められていない状態を、「<strong>ポートが開いている</strong>」と言います。</p>
+          <p>開いているポートは、外からつながれる入口です。正規の利用者だけでなく、攻撃者もその入口を探します。第6章で学んだ「使っていないサービスを止める」「ファイアウォールで受信を制限する」は、どちらも<span class="marker">不要な入口を閉じる</span>ための対策です。</p>
+          <h3 class="article-h3">自分の端末の待ち受けを確かめる</h3>
+          <p>自分の端末で、どのポートで接続を待ち受けているかは、次のコマンドで確かめられます。どちらも表示するだけのコマンドです。</p>
+          <p class="code-label">Windows（PowerShell）</p>
+          <pre class="code"><code><span class="prompt">PS&gt; </span>Get-NetTCPConnection -State Listen</code></pre>
+          <p class="code-label">Linux</p>
+          <pre class="code"><code><span class="prompt">$ </span>ss -tln</code></pre>
+          <p>表示されたポート番号を、2.4で学んだプロセスの確認と合わせると、どのプログラムが待ち受けているかがわかります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="scan" aria-labelledby="h-scan">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scan">ポートスキャンと、その注意</h2></div>
+        <div class="article-content">
+          <p>相手の機器のどのポートが開いているかを、順に通信を送って調べることを<strong>ポートスキャン</strong>と呼びます。攻撃者は、攻撃の前にポートスキャンで入口を探します。守る側も、自分の管理する機器に不要な入口がないかを確かめるために使います。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>自分が管理していない機器やネットワークに、許可なくポートスキャンをしてはいけません。相手のシステムに負担をかけたり、攻撃の準備と受け取られたりするおそれがあり、法律や契約に触れる場合もあります。この資料の演習では、自分の端末で待ち受けを確かめる操作だけを扱います。許可を得た診断の進め方は、第28章で学びます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">開いたままだったリモートデスクトップ</p>
+          <p>以前、保守業者が本社のサーバーを遠隔で操作するために、リモートデスクトップのポートをインターネットから使えるように開けていました。作業が終わった後も、ポートは開いたままになっていました。</p>
+          <p>情報システム担当者は、契約している診断事業者に依頼して、自社のインターネット側の入口を確かめてもらい、このことに気付きました。担当者はポートを閉じ、保守業者が遠隔で作業するときは、必要な期間だけ、決められた方法で接続する手順に改めました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ポート番号は、機器の中のどのサービスと通信するかを示す番号で、0から65535までが使われる</li>
+            <li>よく知られたサービスには決まった番号があるが、番号だけでサービスを決めつけられない</li>
+            <li>通信は、送り主と宛先のIPアドレスとポート番号の組で区別される</li>
+            <li>開いているポートは外からつながれる入口で、不要な入口は閉じる</li>
+            <li>許可なく他人の機器にポートスキャンをしない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ポート番号</dt><dd>機器の中のどのサービスと通信するかを示す番号。TCPとUDPで使われる。</dd></div>
+            <div class="terms__item"><dt>待ち受け</dt><dd>サービスが特定のポート番号で、接続が来るのを待っている状態。</dd></div>
+            <div class="terms__item"><dt>ポートが開いている</dt><dd>サービスが待ち受けていて、ファイアウォールでも止められていない状態。外からの入口になる。</dd></div>
+            <div class="terms__item"><dt>ポートスキャン</dt><dd>相手の機器のどのポートが開いているかを、順に調べること。許可なく行わない。<span class="terms__ref">→ 第11章・第28章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">ポート番号と、よく使われるサービスの組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>22：HTTPS　443：SSH　53：メールの送信</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>25：DNS　53：HTTP　80：SSH</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>53：DNS　80：HTTP　443：HTTPS</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　よく知られたサービスには、決まったポート番号が割り当てられています。<a href="#port">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ポート番号443で通信しているなら、そこで動いているのは必ずHTTPSのWebサーバーである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　番号は決まりごとにすぎず、サービスを別の番号で動かすこともできます。<a href="#port">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「ポートが開いている」ことの、セキュリティ上の意味として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>外からつながれる入口があり、攻撃者もその入口を探す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>その機器は、すでに乗っ取られている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>その機器は、インターネットにつながっていない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　開いているポートは入口です。不要な入口は、サービスを止めたりファイアウォールで閉じたりします。<a href="#open">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先のサーバーに、不要なポートが開いていないか気になりました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自分のパソコンから、取引先のサーバーにポートスキャンをする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>インターネットで見つけた無料の道具で、取引先のサーバーを調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自分では調べず、取引先の担当者に確認や対応を依頼する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　許可なく他人の機器にポートスキャンをしてはいけません。<a href="#scan">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ポートスキャンと、リモート接続を狙う攻撃：第11章「ネットワーク攻撃」</li>
+              <li>許可を得て行う脆弱性診断：第28章「脆弱性診断」</li>
+            </ul>
+            <p>ここまでは、IPアドレスとポート番号という番号で相手を指定してきました。しかし、私たちは普段、番号ではなく名前でWebサイトにアクセスしています。次の節では、名前から番号を調べるDNSを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>ポート番号の割り当ては、IANA（Internet Assigned Numbers Authority）が管理しています。表の番号は代表的な例です。</li>
+            <li>例のIPアドレス <code>203.0.113.10</code> は、説明用に予約されたアドレス（RFC 5737）です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-06.html"><small>PREV</small>3.6 TCPとUDP</a>
+          <a class="next" href="ch03-08.html"><small>NEXT</small>3.8 DNSの仕組み</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

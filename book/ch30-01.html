@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.1 各チームの役割 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃者の役を担うレッドチーム、守る側のブルーチーム、演習を統制するホワイトチーム、両者が協力して守りを直すパープルチームの役割と、演習が勝ち負けを決める対戦ではないこと、小さな会社での役割の割り当て方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.1 各チームの役割</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.1</span>
+        </div>
+        <h1 class="article-hero__title">各チームの役割</h1>
+        <p class="article-hero__lead">第29章では、決めた目的に弱点をつないで届くかを確かめました。この章で確かめるのは、その先の「守る側が気付き、対応できるか」です。そのために、攻撃者の役、守る役、演習を統制する役を分け、最後に両者が協力して守りを直します。この節では、それぞれのチームの役割と、あおば商事での割り当てを見ます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#roles">演習に登場するチーム</a></li>
+            <li><a href="#white">ホワイトチームが、演習を安全にする</a></li>
+            <li><a href="#purple">パープルは、チームより進め方</a></li>
+            <li><a href="#pictures">役割の関係を図で見る</a></li>
+            <li><a href="#aoba">あおば商事の役割の割り当て</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="roles" aria-labelledby="h-roles">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-roles">演習に登場するチーム</h2></div>
+        <div class="article-content">
+          <p>攻撃と守りの演習では、参加する人を役割ごとにチームに分けます。色の名前は、軍の演習で攻撃側と守備側を色で呼び分けたことに由来する呼び方で、セキュリティの分野でも広く使われています。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-1　演習に登場するチームと役割</caption>
+          <thead><tr><th scope="col">チーム</th><th scope="col">役割</th><th scope="col">知っていること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">レッドチーム<br><small>Red Team</small></th><td>許可を受けて、攻撃者になりうる相手の手口を再現し、守りを試す</td><td>演習の目的、シナリオ、ルール</td></tr>
+          <tr><th scope="row">ブルーチーム<br><small>Blue Team</small></th><td>ふだんどおりに守り、気付き、対応する。監視の担当（SOC）、情報システムの担当者、インシデントの対応チーム</td><td>知らせずに行う演習では、いつ何が起きるかを知らない</td></tr>
+          <tr><th scope="row">ホワイトチーム<br><small>White Team</small></th><td>演習を統制する審判の役。ルールを決めて守らせ、本物の出来事と演習を見分け、止める判断をし、結果をまとめる</td><td>すべて。知っている人は、ごく少数に絞る</td></tr>
+          <tr><th scope="row">パープルチーム<br><small>Purple Team</small></th><td>レッドとブルーが一緒に、手口と記録を並べて見て、検知と対応を直す進め方。別のチームを作らないことも多い</td><td>両方の情報を持ち寄る</td></tr>
+          </tbody></table></div>
+          <p>NISTの用語集（出典はCNSSI 4009-2022）は、レッドチームを「許可を受け、組織されて、攻撃者になりうる相手の攻撃の能力をまねる人々」とし、その目的を、攻撃が成功したときの影響と、守る側（ブルーチーム）にとって何が効くかを示して、組織のセキュリティを良くすることだと説明しています。<span class="marker">レッドチームの目的は、守る側を負かすことではなく、守る側を強くすること</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="white" aria-labelledby="h-white">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-white">ホワイトチームが、演習を安全にする</h2></div>
+        <div class="article-content">
+          <p>知らせずに行う演習では、守る側のほとんどの人が、演習だと知りません。そのため、ルールを守らせ、本物の出来事と見分け、必要なら止める役が欠かせません。それがホワイトチームです。</p>
+          <p>NISTの用語集は、ホワイトチームを、知らせずに行うレッドチームの活動を前もって知っている少人数のグループで、活動を見守り、範囲が決めた線を越えないようにする役としています。さらに、ルールと結果の測り方を決めること、教訓をまとめて結果を伝えることも、ホワイトチームの役割に挙げています。</p>
+          <ul class="dot-list">
+          <li><b>ルールを決めて守らせる</b>：第29章のRules of Engagement（29.3）を土台に、演習のルールを決める</li>
+          <li><b>見分ける</b>：守る側が本物の攻撃だと判断して社外に連絡したり、業務を止めたりする前に、演習かどうかを確かめられるようにする</li>
+          <li><b>止める</b>：業務に影響が出たとき、本物のインシデントが起きたときに、演習を止める</li>
+          <li><b>まとめる</b>：レッドの記録とブルーの記録を突き合わせ、結果と教訓をまとめる</li>
+          </ul>
+          <p>欧州中央銀行の枠組みTIBER-EUも、テストが行われていることを知っている、対象の組織の中の少人数のチームを「コントロールチーム」と呼び、テストを管理する役としています。呼び方は違っても、考え方は同じです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="purple" aria-labelledby="h-purple">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-purple">パープルは、チームより進め方</h2></div>
+        <div class="article-content">
+          <p>パープルは、赤と青を混ぜた色です。レッドとブルーが別々に動き、報告書を渡して終わりにするのではなく、<span class="marker">同じ机で、手口と記録を一つずつ並べて見て、気付けなかった理由を一緒に探し、その場で直して確かめ直す</span>進め方を指します。</p>
+          <p>大きな組織では、専任のパープルチームを置くこともあります。しかし多くの場合、パープルは独立したチームではなく、レッドとブルーが協力する場や進め方の名前です。演習の会社SCYTHEが公開しているPurple Team Exercise Framework（PTEF）も、その場限りの協力の演習から、続けて行う体制、専任の担当までを、パープルの形として整理しています。</p>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「レッドがブルーを出し抜けば成功、ブルーが全部止めれば成功」という勝ち負けの見方は、誤りです。どちらが勝っても、気付けなかった理由を直さなければ守りは強くなりません。TIBER-EUも、テストの結果は合格か不合格かではなく、守りの強みと弱みを明らかにして学ぶためのものだと説明しています。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="pictures" aria-labelledby="h-pictures">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pictures">役割の関係を図で見る</h2></div>
+        <div class="article-content">
+          <figure class="figure figure--image" data-img="images/ch30/ch30-01-teams.png">
+          <figcaption><span>図30-1</span>演習の四つの役割</figcaption>
+          <div class="figure__ph" role="img" aria-label="中央に、会社の建物の模型が置かれた大きな机がある。机の左側では、赤い札を付けた簡略な人物たちが、模型の入口を指さして手順を確かめている。右側では、青い札を付けた簡略な人物たちが、画面と記録の紙を見ている。机の奥には、白い札を付けた少人数が立って全体を見守り、手元に止める合図の旗を持っている。机の手前では、赤い札と青い札の人物が並んで座り、一枚の紙を一緒に見ている。"><span class="en">IMAGE</span>画像準備中：ch30-01-teams.png</div>
+          <p class="figure__note">レッドは手口を再現し、ブルーはふだんどおりに守り、ホワイトは全体を見守ってルールを守らせます。演習の後、レッドとブルーが並んで記録を見て直す場がパープルです。</p>
+          </figure>
+          <p>どの役も、会社の守りを強くするという同じ目的のために動きます。誰がどの役を担うかは、確かめたいことと、会社の体制で決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の役割の割り当て</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「見逃したら相談先の負け」ではなく、役割を分ける</p>
+          <p>章の導入で、社長は「別の会社に攻撃の役を頼んで、相談先には内緒で攻めさせ、見逃したら相談先の負けにしよう」と言いました。相談先のセキュリティ会社は、あおば商事の監視（SOC、23.11）を担っています。担当者と相談先は、表30-1をもとに役割を整理し、社長に説明しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-2　あおば商事の演習の役割の割り当て</caption>
+          <thead><tr><th scope="col">役割</th><th scope="col">担う人</th><th scope="col">理由と注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">レッドチーム</th><td>第29章のペネトレーションテストを行った診断事業者</td><td>監視を担う相談先とは別の会社にする。自社の監視を自社で試すと、手の内がわかってしまう</td></tr>
+          <tr><th scope="row">ブルーチーム</th><td>相談先のSOCの当番のアナリスト、担当者、インシデントの対応チーム（表24-6）</td><td>ふだんどおりに動く。演習の日時は知らせない</td></tr>
+          <tr><th scope="row">ホワイトチーム</th><td>総務部長（責任者）、相談先のSOCの管理者1名、診断事業者の演習の責任者</td><td>相談先の会社として演習に同意し、本物の知らせと見分けられるよう、SOCの管理者を加える。社長は計画を承認し、期間だけを知る</td></tr>
+          <tr><th scope="row">パープルの会</th><td>演習の後に、レッドとブルーとホワイトが集まる</td><td>手順を一つずつ確かめ直し、その場で直す（30.4、30.9）</td></tr>
+          </tbody></table></div>
+          <p>相談先の会社に無断で抜き打ちをすると、本物の攻撃として取引先や警察に連絡が回るおそれがあり、契約にも反します。<b>知らせないのは、当番のアナリストと担当者に対してであって、相談先の会社に対してではない</b>と、担当者は説明しました。</p>
+          <p>社長は「見逃したら負け」という考えを取り下げ、「見逃した理由を一緒に見つけて直すための演習」として計画を承認しました。ただし、総務部長はふだん対応チームで指揮の代わりと社内外の連絡を担っています。今回はホワイトチームに入るため、総務部長の判断は演習では確かめられないことを、担当者は計画の限界として書き残しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>演習では、手口を再現するレッドチーム、ふだんどおりに守るブルーチーム、演習を統制するホワイトチームに役割を分ける</li>
+            <li>レッドチームの目的は守る側を負かすことではなく、攻撃の影響と、守る側に何が効くかを示して、守りを強くすること</li>
+            <li>ホワイトチームは、知らせずに行う演習を前もって知る少人数で、ルールを守らせ、本物と見分け、止め、結果をまとめる</li>
+            <li>パープルは独立したチームより、レッドとブルーが手口と記録を並べて見て、その場で直して確かめ直す進め方を指すことが多い</li>
+            <li>演習は勝ち負けではない。知らせないのは当番の担当者に対してで、監視を担う会社には同意を得る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>レッドチーム<small>Red Team</small></dt><dd>許可を受けて、攻撃者になりうる相手の手口を再現し、守りを試すチーム。目的は守りを強くすること。<span class="terms__ref">→ 30.2で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ブルーチーム<small>Blue Team</small></dt><dd>ふだんどおりに守り、気付き、対応するチーム。監視の担当や対応チーム。<span class="terms__ref">→ 30.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ホワイトチーム<small>White Team</small></dt><dd>演習を前もって知る少人数で、ルールを守らせ、本物と見分け、止め、結果をまとめる統制の役。コントロールチームとも呼ぶ。</dd></div>
+            <div class="terms__item"><dt>パープルチーム<small>Purple Team</small></dt><dd>レッドとブルーが協力し、手口と記録を並べて見て、検知と対応を直す進め方。<span class="terms__ref">→ 30.4で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">レッドチームの目的として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>守る側を出し抜いて、勝ち負けを決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃の影響と、守る側に何が効くかを示して、組織の守りを強くする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>見つけた弱点の件数を増やす</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　NISTの用語集も、目的を組織のセキュリティを良くすることとしています。<a href="#roles">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">知らせずに行う演習で、ホワイトチームが担う役割に当たらないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ルールを決めて守らせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>本物の出来事と演習を見分け、必要なら止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ブルーチームに、攻撃の日時をこっそり教えて、見逃しを防ぐ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ホワイトチームは審判の役です。ブルーに日時を教えると、気付きと対応を確かめられません。<a href="#white">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パープルチームは、独立したチームを作らず、レッドとブルーが協力する進め方の名前として使われることが多い。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　大きな組織では専任を置くこともありますが、多くの場合は協力の進め方を指します。<a href="#purple">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、知らせずに行う演習について決めたこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>相談先の会社には無断で抜き打ちを行い、見逃したら相談先の負けとする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>相談先のSOCがレッドチームも兼ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>当番のアナリストと担当者には日時を知らせず、相談先の会社としては同意を得て、SOCの管理者をホワイトチームに加える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　知らせないのは当番の人に対してで、監視を担う会社には同意を得ます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>監視を担うSOCとの分担：<a href="ch23-11.html">23.11 SOCの役割</a></li>
+              <li>対応チームの役割：<a href="ch24-02.html">24.2 対応体制と役割分担</a></li>
+              <li>監視チームへ知らせるか知らせないか：<a href="ch29-03.html">29.3 Rules of Engagement</a></li>
+              <li>セキュリティの専門職としての仕事：第37章「セキュリティ専門職を知る」</li>
+            </ul>
+            <p>役割が決まったら、レッドチームが何を、どんな決まりで行うかを決めます。次の節では、レッドチーム演習を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「red team」「blue team」「white team」（NIST CSRC Glossary、出典はCNSSI 4009-2022、https://csrc.nist.gov/glossary/term/red_team ほか、2026年12月10日確認）：各チームの定義。ホワイトチームが知らせずに行うレッドチームの活動を前もって知る少人数であること、ルールと結果の測り方を決め、教訓をまとめること</li>
+            <li>「What is TIBER-EU?」（European Central Bank、https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html、2026年12月10日確認）：ブルーチーム、脅威インテリジェンスの提供者、レッドチームのテスター、コントロールチーム、当局のチームの五つの役割。結果が合格・不合格ではなく、強みと弱みを明らかにして学ぶためのものであること</li>
+            <li>「Purple Team Exercise Framework（PTEF）」（SCYTHE、v4、https://github.com/scythe-io/purple-team-exercise-framework、2026年12月10日確認）：その場限りの協力の演習、続けて行う体制、専任の担当というパープルの形の整理。製品名と会社名は、考え方を理解するための例として挙げています</li>
+            <li>表30-1、表30-2は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-index.html"><small>PREV</small>第30章 レッドチーム・ブルーチーム・パープルチーム</a>
+          <a class="next" href="ch30-02.html"><small>NEXT</small>30.2 レッドチーム演習</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

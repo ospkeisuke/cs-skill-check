@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.6 マスキングと匿名化 | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データを安全に使うために中身を変える方法を学びます。必要な欄だけを使う考え方、マスキング、トークン化、仮名化、一般化と集計、合成データの違い、ハッシュ値への置き換えの落とし穴、組み合わせで個人が特定される再識別の危険、法律の仮名加工情報と匿名加工情報を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.6 マスキングと匿名化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.6</span>
+        </div>
+        <h1 class="article-hero__title">マスキングと匿名化</h1>
+        <p class="article-hero__lead">18.11では、「検証には架空のデータを使い、本物が必要なときは承認と期限を決める」ことにしました。19.3では、画面に表示する欄を絞ることを学びました。データは、守るだけでなく、試験や分析や外部との協力のために使う必要もあります。この節では、データの中身を隠したり置き換えたりして、使い道に必要な分だけを渡す方法と、その限界を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">使い道に必要な分だけを渡す</a></li>
+            <li><a href="#methods">隠す、置き換える、まとめる</a></li>
+            <li><a href="#reid">名前を消しても、特定できることがある</a></li>
+            <li><a href="#law">法律の仮名加工情報と匿名加工情報</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">使い道に必要な分だけを渡す</h2></div>
+        <div class="article-content">
+          <p>データを使う場面は、たくさんあります。システムの試験、売上の分析、委託先での作業、問い合わせの窓口での表示、外部の専門家への相談などです。そのたびに本物のデータをそのまま渡せば、守るべきデータの写しが、守りの弱い場所に増えていきます（19.1）。</p>
+          <p>最初に考えるのは、<b>そもそも本物の個人や取引先のデータが要るか</b>です。試験なら架空のデータで足りることが多く、分析なら名前や連絡先の欄は要らないことがほとんどです。必要な欄だけを、必要な期間だけ使うことを、<strong>データの最小化</strong>と呼びます。そのうえで、残った欄をどう変えれば使い道を満たせるかを考えます。</p>
+          <p>個人情報保護委員会のQ&amp;Aも、個人データを扱うシステムの動作の確認では、試験のデータとして個人データを使うことを禁止したり、確認に影響のない範囲で一部をほかのデータに置き換えたりして、使う個人データを必要最小限にする手法の例を挙げています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">隠す、置き換える、まとめる</h2></div>
+        <div class="article-content">
+          <p>データの中身を変える方法には、いくつかの種類があります。元に戻せるかどうかが、大きな違いです。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-15　データの中身を変える主な方法</caption>
+          <thead><tr><th scope="col">方法</th><th scope="col">内容</th><th scope="col">例</th><th scope="col">元に戻せるか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">マスキング</th><td>表示や写しで、欄の一部を隠す</td><td>カードの番号を下4桁だけ表示する、電話番号の途中を伏せる</td><td>元のデータは別にあり、隠す前の値を見られる人がいる</td></tr>
+          <tr><th scope="row">トークン化</th><td>値を、意味のない別の値に置き換え、対応表を別の場所で守る</td><td>カードの番号を、決済の事業者が発行する置き換えの値で持つ</td><td>対応表を持つ仕組みだけが戻せる</td></tr>
+          <tr><th scope="row">仮名化</th><td>氏名などの直接わかる欄を消すか、仮の番号に置き換える</td><td>顧客の名前を「顧客0001」にして分析に使う</td><td>対応表や元のデータと照らし合わせれば戻せる</td></tr>
+          <tr><th scope="row">一般化・丸め</th><td>細かい値を、幅のある値にする</td><td>生年月日を年代に、住所を都道府県に</td><td>戻せないが、ほかの欄との組み合わせに注意が要る</td></tr>
+          <tr><th scope="row">集計</th><td>一人ひとりの記録ではなく、合計や平均にする</td><td>地域と月ごとの売上の合計</td><td>戻せない。ただし人数の少ない区分には注意が要る</td></tr>
+          <tr><th scope="row">合成データ</th><td>本物のデータの形や傾向をまねて、新しく作ったデータ</td><td>試験用の架空の顧客の一覧</td><td>本物の記録と一対一では対応しない</td></tr>
+          </tbody></table></div>
+          <p>マスキングは、利用時の守り（19.3）にもなります。窓口の担当者には下4桁だけを表示し、全部を見られる役割を絞る、という使い方です。トークン化は、カードの番号のように、それ自体を持たずに済ませたい値に使われます。</p>
+          <figure class="figure figure--image" data-img="images/ch19/ch19-06-masking.png">
+          <figcaption><span>図19-3</span>隠す、名札を替える、まとめる</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に三つの場面が並んでいる。左では、名簿の一部の欄に黒い付箋が貼られ、その部分が見えなくなっている。中央では、人の形の駒に付いた名札が番号の札に付け替えられ、外した名札は鍵のかかった別の箱にしまわれている。右では、たくさんの駒が地域ごとの箱にまとめられ、箱の上には数を示す棒の高さだけが表示されている。"><span class="en">IMAGE</span>画像準備中：ch19-06-masking.png</div>
+          <p class="figure__note">隠す（マスキング）は元のデータが残り、名札を替える（仮名化）は対応表を守る必要があり、まとめる（集計）は一人ひとりの記録をなくします。</p>
+          </figure>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>氏名やメールアドレスをハッシュ値に置き換えれば、元に戻せないので、匿名のデータになる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>8.5で学んだように、ハッシュ関数は同じ入力から必ず同じ値を出します。候補の氏名やアドレスの一覧からハッシュ値を作って照らし合わせれば、元の値がわかることがあります。また、同じ人には同じ値が付くため、ほかのデータと結びつけられます。ハッシュ値への置き換えは、仮名化の一つと考えます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reid" aria-labelledby="h-reid">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-reid">名前を消しても、特定できることがある</h2></div>
+        <div class="article-content">
+          <p>氏名を消しても、残った欄の組み合わせで、個人がわかることがあります。生年月日、郵便番号、性別のように、一つでは個人を特定できなくても、組み合わせると特定に近づく欄を<strong>準識別子</strong>と呼びます。社員が数人しかいない営業所の「年代と役職」、珍しい病名、ほかに公開されている情報との照らし合わせも、特定の手がかりになります。名前などを消したデータから個人を特定し直すことを、<strong>再識別</strong>と呼びます。</p>
+          <p>NISTのSP 800-188（2023年9月）は、個人を識別できないようにする処理（非識別化）の方法として、識別子を取り除く、準識別子を変える、モデルで合成データを作る、を挙げています。そのうえで、使う前に目的と、データを出したときの危険を評価すること、再識別の危険を測ること、単に個人情報を隠すだけの道具では十分な非識別化にならないことがあることを説明しています。</p>
+          <p>危険を測る考え方の一つに、<strong>k-匿名性</strong>があります。準識別子の組み合わせが同じ記録が、どれもk件以上あるように一般化する考え方です。たとえばk=5なら、どの「年代・地域・性別」の組み合わせにも5人以上がいるようにし、一人に絞り込めないようにします。集計の表で人数が少ない区分を、ほかの区分とまとめるのも同じ考え方です。より数学的な考え方として、差分プライバシーもあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="law" aria-labelledby="h-law">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-law">法律の仮名加工情報と匿名加工情報</h2></div>
+        <div class="article-content">
+          <p>個人情報保護法には、加工した情報について、二つの決まった形があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-16　仮名加工情報と匿名加工情報</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">仮名加工情報</th><th scope="col">匿名加工情報</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">加工の目的</th><td>ほかの情報と照らし合わせない限り、特定の個人を識別できないようにする</td><td>特定の個人を識別できず、元の個人情報に戻せないようにする</td></tr>
+          <tr><th scope="row">加工の基準の例</th><td>氏名など識別できる記述の削除や置き換え、個人識別符号の全部の削除、カードの番号など財産的な被害につながる記述の削除</td><td>規則で決められた基準に従って加工する</td></tr>
+          <tr><th scope="row">主な使い道</th><td>社内での分析など</td><td>第三者への提供を含む利用</td></tr>
+          <tr><th scope="row">主な決まり</th><td>削除した情報や加工の方法（削除情報等）の安全管理。第三者への提供は原則として禁止。本人を識別するための照らし合わせや、本人への連絡に使うことの禁止</td><td>作成と提供のときの公表。本人を識別するための照らし合わせの禁止</td></tr>
+          </tbody></table></div>
+          <p>表は要約です。会社の中で名前を消したり、ハッシュ値に置き換えたりしただけでは、法律上の仮名加工情報や匿名加工情報になるとは限りません。法律の形で使うときは、ガイドライン（仮名加工情報・匿名加工情報編）の基準と手続きに従います。法律の詳しい内容は第33章で学びます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">対応表は、元のデータと同じかそれ以上に守る</p>
+          <p>トークン化や仮名化の対応表、仮名加工情報の削除情報等があれば、元に戻せます。対応表は「限定」として扱い、加工したデータとは別の場所で、別の人が管理します。19.3の鍵と同じ考え方です。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">本物の顧客のデータを100件ください</p>
+          <p>制作会社から、マイページ（12.13）の新しい検索の機能を試すために、本物の顧客と見積もりのデータを100件ほどもらえないかと相談がありました。18.11で決めた「検証には架空のデータを使う」に照らし、情報システム担当者は、まず架空のデータで足りないかを確かめました。必要だったのは、会社名の長さや、全角と半角の混ざり方、見積もりの件数の偏りなど、本物の<b>形と傾向</b>でした。</p>
+          <p>担当者は、顧客管理のサービスから、会社名の文字数、見積もりの件数と金額の分布だけを集計し、それをもとに架空の会社名、試験用の予約されたドメイン名（example.comなど）のメールアドレス、架空の金額で、合成データを200件作りました。制作会社に渡したのは合成データだけで、本物のデータは渡していません。</p>
+          <p>同じころ、営業部長から、外部の専門家に売上の傾向を分析してもらいたいという相談もありました。担当者は、顧客の名前や担当者の連絡先は渡さず、都道府県・月・製品の分類ごとの集計にし、顧客が5社に満たない区分は「その他」にまとめた表を渡すことを提案しました。社内で顧客ごとの分析をするときは、顧客の番号を仮の番号に置き換え、対応表は営業部長だけが届くフォルダーに置くことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>まず、本物のデータが要るかを考え、必要な欄だけを必要な期間だけ使う（データの最小化）</li>
+            <li>マスキング、トークン化、仮名化、一般化・丸め、集計、合成データは、元に戻せるかどうかが違う。ハッシュ値への置き換えは仮名化の一つで、匿名化ではない</li>
+            <li>名前を消しても、準識別子の組み合わせやほかの情報との照らし合わせで、個人が再識別されることがある。k-匿名性などで危険を測る</li>
+            <li>個人情報保護法には仮名加工情報と匿名加工情報の形があり、法律の基準と手続きに従って初めてその扱いになる</li>
+            <li>対応表や削除情報等は、元のデータと同じかそれ以上に守り、加工したデータとは別に管理する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マスキング<small>masking</small></dt><dd>表示や写しで、データの欄の一部を隠すこと。元のデータは別に残る。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>仮名化<small>pseudonymization</small></dt><dd>氏名などの直接わかる欄を消すか、仮の番号に置き換えること。対応表があれば戻せる。</dd></div>
+            <div class="terms__item"><dt>準識別子<small>quasi-identifier</small></dt><dd>一つでは個人を特定できないが、組み合わせると特定に近づく欄。生年月日、郵便番号、性別など。</dd></div>
+            <div class="terms__item"><dt>再識別<small>re-identification</small></dt><dd>名前などを消したデータから、個人を特定し直すこと。</dd></div>
+            <div class="terms__item"><dt>仮名加工情報</dt><dd>ほかの情報と照らし合わせない限り特定の個人を識別できないよう、法律の基準で加工した情報。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>匿名加工情報</dt><dd>特定の個人を識別できず、元に戻せないよう、法律の基準で加工した情報。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">システムの試験のためにデータが必要になったとき、最初に考えることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>本物のデータを、すべての欄のまま、できるだけ多く渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>そもそも本物のデータが要るかを考え、架空のデータで足りないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>本物のデータを渡し、試験が終わったら消してもらうよう口頭で頼む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　データの最小化では、本物が要るか、どの欄が要るかから考えます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">顧客の氏名をハッシュ値に置き換えたデータは、元に戻せないため、匿名のデータとして扱ってよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　候補の一覧からハッシュ値を作って照らし合わせれば元がわかることがあり、同じ人には同じ値が付きます。仮名化の一つと考えます。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の加工と、その名前の組み合わせとして、正しいものはどれですか。<br>① カードの番号を下4桁だけ表示する　② 顧客の名前を「顧客0001」に置き換え、対応表を別に守る　③ 地域と月ごとの売上の合計にする</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① 集計　② マスキング　③ 仮名化</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① 仮名化　② 集計　③ マスキング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① マスキング　② 仮名化　③ 集計</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　マスキングは一部を隠し、仮名化は仮の番号に置き換え、集計は一人ひとりの記録をなくします。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">氏名と住所を消した社員のデータに、営業所の名前、年代、役職が残っていました。営業所には社員が3人しかいません。このデータについての考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>準識別子の組み合わせで個人が特定されるおそれがあるため、営業所をまとめる、年代を広げるなどの一般化を検討する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>氏名を消したので、個人は特定されない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>役職は個人情報ではないので、何もしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　人数の少ない区分では、組み合わせで一人に絞り込めます。k-匿名性の考え方で一般化します。<a href="#reid">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">仮名化の対応表の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>加工したデータと同じファイルの別のシートに入れておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>分析する人全員が見られるように、共有のフォルダーに置く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>元のデータと同じかそれ以上に守り、加工したデータとは別の場所で、別の人が管理する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　対応表があれば元に戻せます。19.3の鍵と同じく、データと分けて守ります。<a href="#law">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>表示のマスキングと試験のデータの扱いの実装：第20章「安全な設計と開発」</li>
+              <li>検証環境のデータの扱い：第27章「セキュリティ検証環境の構築」</li>
+              <li>仮名加工情報・匿名加工情報の法律の決まり：第33章「法令・規格・コンプライアンス」</li>
+              <li>学習データと個人情報：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>ここまでは、データが漏れないようにする守りでした。次の節からは、データが消えたり壊れたりしても戻せるようにする、バックアップと復元を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-188, De-Identifying Government Datasets: Techniques and Governance」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/188/final）：非識別化の定義、識別子の除去・準識別子の変換・合成データの作成、使う前の目的と危険の評価、再識別の検証、個人情報を隠すだけの道具では十分でないことがあること、k-匿名性・差分プライバシー・仮名化の用語</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：仮名加工情報の作成の基準（規則第31条）、削除情報等の安全管理（規則第32条）、第三者提供の禁止、識別行為と本人への連絡等の禁止、匿名加工情報の作成（法第43条）。詳細は「仮名加工情報・匿名加工情報編」を参照</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン」に関するQ&amp;A（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/faq/APPI_QA/）：Q10-21（動作確認のテストデータに個人データを使うことを禁止する、一部を置き換えて必要最小限にする手法の例）</li>
+            <li>試験用に予約されたドメイン名（example.comなど）は、RFC 2606（1999年6月）とRFC 6761（2013年2月）で決められています。</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-05.html"><small>PREV</small>19.5 DLP</a>
+          <a class="next" href="ch19-07.html"><small>NEXT</small>19.7 バックアップと復元</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

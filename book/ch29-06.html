@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.6 初期侵入の検証 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="初期侵入（攻撃者が最初の足場を得る段階）の意味、主な入口の種類、公開された実証コード（PoC）を安全に扱う考え方、検証環境を優先し、経路があることを示した時点で止める進め方を学び、あおば商事のシナリオ1の入口の確認を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.6 初期侵入の検証</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.6</span>
+        </div>
+        <h1 class="article-hero__title">初期侵入の検証</h1>
+        <p class="article-hero__lead">攻撃経路の最初の一歩が、初期侵入です。外から、最初の足場を得られるか。ここを確かめるには、本物のシステムに実際に働きかけます。だからこそ、安全に、証拠だけを残して、必要以上に先へ進まない進め方が大切です。この節では、入口の種類と、安全な確かめ方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">初期侵入とは</a></li>
+            <li><a href="#ways">主な入口の種類</a></li>
+            <li><a href="#safe">安全に確かめる</a></li>
+            <li><a href="#aoba">あおば商事のシナリオ1の入口の確認</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">初期侵入とは</h2></div>
+        <div class="article-content">
+          <p><strong>初期侵入</strong>（initial access、足場を得ること）は、攻撃者が、外から最初の足場を得る段階です。ATT&CKでも一つの段階（戦術）として置かれています（9章）。攻撃経路の分析（29.5）で、この入口が本当に使えるかを、ここで確かめます。</p>
+          <p>脆弱性診断（第28章）では、弱点が「ありそう」だと見えた時点で、確かめを止めて記録しました。ペネトレーションテストでは、ゴールに向かうために、その弱点が「本当に使える入口か」を、一歩だけ踏み込んで確かめます。ただし、踏み込むのは、経路があることを示すのに必要な分だけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ways" aria-labelledby="h-ways">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ways">主な入口の種類</h2></div>
+        <div class="article-content">
+          <p>初期侵入の入口は、おおむね次の種類に分かれます。どれも、これまでの章で守りを学んだものです。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-11　初期侵入の主な入口と、守りの備え</caption>
+          <thead><tr><th scope="col">入口</th><th scope="col">攻撃者が使う形</th><th scope="col">守りの備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">公開サービスの弱点</th><td>外から届く機器やアプリの、既知の弱点や設定の不備を突く</td><td>脆弱性の更新（13章）、外から届く範囲の制限（15章）、Webアプリの作り（12章）</td></tr>
+          <tr><th scope="row">認証</th><td>漏れた・使い回された・弱いパスワードや、多要素認証のすり抜けを試す</td><td>パスキーと多要素認証（17章）、条件付きアクセス（17章）、連続失敗の制限（11章）</td></tr>
+          <tr><th scope="row">人をだます</th><td>フィッシングなどで、社員に入口を開かせる</td><td>教育と訓練（第36章）、メールの検査（16章）。人を試す手法は、同意のもとで別に行う（29.2）</td></tr>
+          <tr><th scope="row">物理</th><td>建物に入り、機器や差し込み口を使う</td><td>入退室の管理、差し込み口の制御（11章）。物理を含めるかはRoEで決める</td></tr>
+          <tr><th scope="row">つながる相手</th><td>委託先や取引先の経路を通る</td><td>委託先の管理（第34章）、相手の経路の制限（15章）</td></tr>
+          </tbody></table></div>
+          <p>この本では、入口の具体的な突き方の手順は示しません。大切なのは、どの入口にどの守りが備えられていて、テストでその守りが実際に止めるかを確かめる、という見方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="safe" aria-labelledby="h-safe">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safe">安全に確かめる</h2></div>
+        <div class="article-content">
+          <p>初期侵入の確かめは、本物のシステムに働きかけるため、最も慎重に進める段階の一つです。次の考え方で、安全を保ちます。</p>
+          <ul class="dot-list">
+          <li><b>検証環境を優先する</b>：アプリの深い確かめや、壊す恐れのある手法は、検証環境（27章）で行う。本番では、外から見える入口の確認と、守りが止めるかの確認に絞る（29.2の表29-4）</li>
+          <li><b>公開された実証コード（PoC）を慎重に扱う</b>：弱点の実証コードは、何をするかわからないまま動かすと、対象を壊したり、別のものを持ち込んだりすることがある。出どころと中身を確かめ、検証環境で確かめてから使う。会社の端末や本番で、不用意に動かさない（13.8、27.7）</li>
+          <li><b>経路があることを示したら止める</b>：足場を得られることを示した時点で、それ以上は踏み込まない。本物のデータを見たり、壊したりはしない</li>
+          <li><b>記録を残す</b>：いつ、どの送り元から、どの入口に、何をして、どうなったかを残す（29.10）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>初期侵入の確かめは、業務への影響が最も出やすい段階です。本番で行うときは、RoEで決めた時間に、止められる人と連絡がつく状態で行い、業務に影響が出たらすぐ止めます。認証を試す確かめは、本物の利用者のアカウントを締め出さないよう、連続失敗の制限（11章）に触れない範囲や、テスト用のアカウントで行うことを、RoEで決めます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のシナリオ1の入口の確認</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">検証環境のマイページで深く、本番では入口だけ確かめる</p>
+          <p>診断事業者は、シナリオ1（外部からゴールG1）の入口を、二つの道で確かめました。</p>
+          <ul class="dot-list">
+          <li><b>マイページのアプリの道（検証環境）</b>：28.6の診断で見つけ、公開前に直したW-01（取引先の担当者が管理者の承認なしに注文を確定できたAPIの認可の抜け）が、本当に直っているかを、検証環境で、二つの検証用の取引先のアカウントを使って確かめました。直った後の作りでは、担当者のアカウントでそのAPIを呼んでも断られ、ほかの取引先の見積書にも到達できませんでした。この道は、関所（認可の確かめ）で止まりました</li>
+          <li><b>認証の道（本番の入口の確認）</b>：外に見えるログインの画面に、偵察（29.4）で見つけた、過去の他社の漏えいに出ていた数名のメールアドレスで、RoEで決めた範囲（テスト用のアカウントと、連続失敗の制限に触れない範囲）で確かめました。会社のアカウントはパスキーと多要素認証（17章）で守られ、条件付きアクセスで会社の端末以外からは拒否され、足場は得られませんでした。この道も、関所で止まりました</li>
+          </ul>
+          <p>公開された実証コードは、検証環境のLAB-NET（27.4）の中だけで、出どころと中身を確かめてから使い、本番や会社の端末では動かしませんでした。診断事業者は、二つの道が入口で止まったことを、送り元・時刻・手順とともに記録しました。シナリオ1は、入口の段階でゴールに届く道が見つからず、ここまでで止まりました。次の段階（権限昇格、横展開）は、主にシナリオ2で確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>初期侵入は、攻撃者が外から最初の足場を得る段階。攻撃経路の最初の入口が本当に使えるかを、一歩だけ踏み込んで確かめる</li>
+            <li>入口は、公開サービスの弱点、認証、人をだます、物理、つながる相手に分かれる。どれも守りの備えが対応している</li>
+            <li>検証環境を優先し、本番では入口の確認と守りの効き目の確認に絞る。公開された実証コードは、出どころと中身を確かめ、検証環境で確かめてから使う</li>
+            <li>経路があることを示した時点で止め、本物のデータを見たり壊したりしない。記録を残す</li>
+            <li>業務への影響が最も出やすい段階。認証の確かめは、本物の利用者を締め出さない範囲で、RoEに沿って行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>初期侵入<small>initial access</small></dt><dd>攻撃者が外から最初の足場を得る段階。入口が本当に使えるかを確かめる。<span class="terms__ref">→ 第9章を参照</span></dd></div>
+            <div class="terms__item"><dt>実証コード<small>PoC, proof of concept</small></dt><dd>弱点が突けることを示すために公開されたコード。中身を確かめず動かすと危ないため、検証環境で確かめてから扱う。<span class="terms__ref">→ 第13章を参照</span></dd></div>
+            <div class="terms__item"><dt>経路があることを示す<small>proof of access</small></dt><dd>足場を得られることを示した時点で止め、それ以上踏み込まないこと。本物のデータは見ない。</dd></div>
+            <div class="terms__item"><dt>入口の種類<small>entry points</small></dt><dd>公開サービスの弱点、認証、人をだます、物理、つながる相手。守りの備えがそれぞれ対応する。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ペネトレーションテストの初期侵入の確かめでは、足場を得られたら、本物のデータをできるだけ多く集めて、攻撃の深さを示すべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　経路があることを示した時点で止め、本物のデータは見たり持ち出したりしません。<a href="#safe">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">公開された実証コード（PoC）の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>出どころと中身を確かめ、検証環境で確かめてから使う。本番や会社の端末で不用意に動かさない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>公開されているので、本番でそのまま動かしてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>中身がわからなくても、速いので会社の端末で動かす</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　中身を確かめず動かすと、対象を壊したり、別のものを持ち込んだりします。<a href="#safe">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">初期侵入の入口のうち、「人をだます」手口について、この章での扱いとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ペネトレーションテストでは必ず含める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>どんなテストでも行ってはいけない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>人を試すことになるため、同意のもとで別に行う訓練とし、含めるかはRoEで決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　人を試す手法は、同意のもとで、別の目的のもとで行います（29.2、第36章）。<a href="#ways">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">本番の環境で認証を試す確かめを行うとき、特に気を付けることはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>できるだけ多くのアカウントを、速く何度も試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>本物の利用者を締め出さないよう、連続失敗の制限に触れない範囲や、テスト用のアカウントで行うことをRoEで決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>業務時間の真ん中に、知らせずに行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　認証の確かめは、本物の利用者の締め出しを避けます。<a href="#safe">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のシナリオ1で、二つの入口の道が「関所で止まった」とはどういうことですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>マイページの認可の確かめと、パスキー・多要素認証・条件付きアクセスが、それぞれ足場を得る前に道を断った</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>二つの道でゴールに届いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>守りを一時的に外して確かめた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　入口の段階で守りが道を断てば、ゴールに届きません。止まった場所を記録します。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>公開された実証コードの扱い：<a href="ch13-08.html">13.8 PoCと悪用コードの扱い</a></li>
+              <li>Webアプリの認可の確かめ：<a href="ch28-06.html">28.6 Webアプリケーション診断</a></li>
+              <li>多要素認証とパスキー、条件付きアクセス：<a href="ch17-05.html">17.5 多要素認証の運用</a></li>
+              <li>人をだます手口への備えと訓練：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>入口で足場を得た後、攻撃者は、できることを増やそうとします。次の節では、権限昇格を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：攻撃の段階で、まず足場を得ること（Gaining Access）。テストは、必要以上に対象に影響を与えないよう慎重に行うこと</li>
+            <li>「MITRE ATT&CK」（The MITRE Corporation、エンタープライズ、https://attack.mitre.org/、2026年12月10日確認）：初期アクセス（Initial Access、TA0001）が一つの段階として置かれていること。版はv20.1（9.2）に合わせた</li>
+            <li>表29-11は、この本で整理したものです。初期侵入の具体的な手順は示していません。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-05.html"><small>PREV</small>29.5 攻撃経路の分析</a>
+          <a class="next" href="ch29-07.html"><small>NEXT</small>29.7 権限昇格</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

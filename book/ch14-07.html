@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.7 最小権限 | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="端末の上で、利用者、プログラム、サービスに与える権限を、業務に必要な最小限にする考え方を学びます。管理者の権限が攻撃者に与える力、権限の段階の分け方、管理者の権限を求められる場面での代わりの方法、権限を外すときの進め方と、権限が増え続けることへの備えを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.7 最小権限</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.7</span>
+        </div>
+        <h1 class="article-hero__title">最小権限</h1>
+        <p class="article-hero__lead">2.7では、普段は標準ユーザーで作業し、管理者の権限は必要なときだけ使う、と学びました。11.10では、管理者の権限を持つアカウントが、横展開で狙われることを見ました。会社では、「必要なときだけ」を、社員一人ひとりの判断に任せず、仕組みで支える必要があります。この節では、端末の上の最小権限を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">最小権限とは</a></li>
+            <li><a href="#why">管理者の権限が、攻撃者に与えるもの</a></li>
+            <li><a href="#levels">権限の段階を分ける</a></li>
+            <li><a href="#instead">「管理者の権限をください」への答え方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">最小権限とは</h2></div>
+        <div class="article-content">
+          <p><strong>最小権限</strong>は、利用者や、利用者の代わりに動くプロセスの権限を、<b>業務に必要な最小限</b>に絞る考え方です。NISTの用語集は、割り当てられた仕事を果たすのに必要な最小限に、利用者やプロセスのアクセスの権限を制限すべきだという原則として説明しています。</p>
+          <p>この節では、端末の上の権限を扱います。端末でソフトウェアを入れる、設定を変える、ほかの利用者のファイルを見る、といった権限です。社内のファイルやクラウドのサービスで、誰が何にアクセスできるかという、アカウント全体の権限の考え方は、第17章で学びます。</p>
+          <p>最小権限は、守りの効果を大きく左右します。2.4で学んだように、プロセスは、起動した利用者の権限で動きます。利用者が開いてしまったマルウェアは、<span class="marker">その利用者が持つ権限の範囲でしか、悪いことができません</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">管理者の権限が、攻撃者に与えるもの</h2></div>
+        <div class="article-content">
+          <p>CISAとNSAは、両機関の攻撃役と防御役のチームが見つけた、組織によくある設定の不備の上位10項目の一つに、「利用者と管理者の権限の分離の不備」を挙げています。普段のアカウントに管理者の権限があると、攻撃者は、入り込んだ最初の一歩から強い力を手にします。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-13　端末の管理者の権限で、攻撃者ができること</caption>
+          <thead><tr><th scope="col">できること</th><th scope="col">影響</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">セキュリティの機能を止める</th><td>アンチウイルスやEDRを無効にし、気付かれずに動く。改ざん防止（14.2）が備え</td><td>2.7、14.2</td></tr>
+          <tr><th scope="row">ソフトウェアやドライバーを入れる</th><td>再起動の後も動く仕組みを作る。OSの深いところに入り込む</td><td>10.1、10.8</td></tr>
+          <tr><th scope="row">認証情報を集める</th><td>OSが記憶しているほかの利用者の認証情報を手に入れ、横展開に使う</td><td>11.10、14.8</td></tr>
+          <tr><th scope="row">ほかの利用者のファイルを見る</th><td>同じ端末を使うほかの人の情報も盗める</td><td>2.7</td></tr>
+          <tr><th scope="row">記録を消す</th><td>何が起きたかを、後から調べにくくする</td><td>第23章</td></tr>
+          </tbody></table></div>
+          <p>Microsoftも、Windowsのセキュリティベースライン（14.9）を、一般の利用者が管理者の権限を持たない組織を前提に作っていると説明しています。<span class="marker">一般の社員から管理者の権限を外すことは、多くの守りの前提</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="levels" aria-labelledby="h-levels">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-levels">権限の段階を分ける</h2></div>
+        <div class="article-content">
+          <p>最小権限は、「管理者か、そうでないか」の二つだけで考えるものではありません。業務に合わせて、次のような段階で考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-14　端末の上の権限の段階</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">できること</th><th scope="col">使う人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">標準ユーザー</th><td>自分のファイルを扱い、会社が入れたアプリを使う</td><td>すべての社員の普段の作業</td></tr>
+          <tr><th scope="row">特定の操作だけの許可</th><td>特定のフォルダーへの書き込みなど、必要な操作だけを足す（2.7のCASE）</td><td>業務アプリの都合で必要な社員</td></tr>
+          <tr><th scope="row">一時的な昇格</th><td>決めた作業の間だけ、管理者の権限で操作する。担当者が離れた場所から作業する方法もある</td><td>ソフトウェアの導入などの作業のとき</td></tr>
+          <tr><th scope="row">その端末の管理者</th><td>端末全体の設定を変える</td><td>情報システム担当者の、管理の作業のときだけ（14.8）</td></tr>
+          <tr><th scope="row">多くの端末の管理者</th><td>端末管理の仕組みなどで、全台の設定を変える</td><td>ごく少数の担当者（14.8）</td></tr>
+          </tbody></table></div>
+          <p>プログラムとサービスにも、同じ考え方を当てはめます。2.4で学んだサービス用のアカウントや、12.6で見たWebアプリを動かすアカウントは、用途ごとに分けて、必要な権限だけを与えます。OSが用意する、利用者に確認を求める仕組み（Windowsのユーザーアカウント制御など）も、出なくする設定にはしません（2.7）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="instead" aria-labelledby="h-instead">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-instead">「管理者の権限をください」への答え方</h2></div>
+        <div class="article-content">
+          <p>管理者の権限を外すと、社員から「仕事ができない」という声が出ます。多くの場合、理由は限られています。<span class="marker">権限を渡すのではなく、その操作を別の方法でできるようにする</span>ことを考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-15　管理者の権限を求められる場面と、代わりの方法</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">代わりの方法</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">業務で使うソフトウェアを入れたい</th><td>許可したソフトウェアを、社員が自分で選んで入れられる会社の配布の画面を用意する（14.4）</td></tr>
+          <tr><th scope="row">プリンターを追加したい</th><td>端末管理の仕組みで、使うプリンターとドライバーを配る</td></tr>
+          <tr><th scope="row">業務アプリが保存のたびにエラーになる</th><td>必要なフォルダーへの書き込みだけを許可する（2.7のCASE）</td></tr>
+          <tr><th scope="row">業務アプリを更新したい</th><td>端末管理の仕組みで更新を配る。導入業者の作業は、一時的な昇格で行う（14.8）</td></tr>
+          <tr><th scope="row">新しい道具を試したい</th><td>会社の端末ではなく、検証用の端末や仮想マシンで試す（第27章）</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>最小権限は、導入のときに一度決めれば、それで済む。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>権限は、「急ぎで一時的に」「異動しても前の仕事のために」と、足されることはあっても、外されることは少なく、時間とともに増えていきます。一時的な権限には期限を付け、定期的に、今の業務に必要かを見直します。アカウント全体の権限の見直しは、第17章で学びます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">管理者の権限を、理由を聞いてから外す</p>
+          <p>情報システム担当者が端末管理の画面で確かめると、営業部と営業所の一部の社員のパソコンで、普段のアカウントに管理者の権限が付いていました。営業所に新しい複合機が入ったときに、プリンターのドライバーを自分で入れるために付けたもので、そのまま残っていました。</p>
+          <p>担当者は、いきなり外すと仕事が止まるかもしれないと考え、まず、それぞれの社員に、管理者の権限を何に使っているかを聞きました。理由は、プリンターの追加と、受注の業務アプリの更新が大半でした。担当者は、営業所の複合機のドライバーと業務アプリの更新を、端末管理の仕組みで配るようにし、許可したソフトウェアを社員が自分で入れられる会社の配布の画面を用意しました。</p>
+          <p>そのうえで、2週間前に予告してから、管理者の権限を外しました。それでも管理者の権限が必要な作業は、担当者に申請してもらい、担当者が離れた場所から作業します。外した後の1か月の申請は数件で、業務が止まることはありませんでした。担当者は、管理者の権限を一時的に付けるときは、期限を決め、毎月の確認で残っていないかを見ることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>最小権限は、利用者やプロセスの権限を、業務に必要な最小限に絞る考え方で、マルウェアができることの範囲を狭める</li>
+            <li>普段のアカウントに管理者の権限があると、攻撃者は最初からセキュリティの停止、ソフトウェアの導入、認証情報の収集などができる</li>
+            <li>権限は、標準ユーザー、特定の操作だけの許可、一時的な昇格、端末の管理者、多くの端末の管理者の段階で考える</li>
+            <li>管理者の権限を求められたら、権限を渡すのではなく、配布の画面や管理の仕組みなど、その操作を別の方法でできるようにする</li>
+            <li>理由を聞いて代わりの方法を用意してから外す。一時的な権限には期限を付け、定期的に見直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>最小権限<small>least privilege</small></dt><dd>利用者やプロセスの権限を、業務に必要な最小限に絞る考え方。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>標準ユーザー</dt><dd>端末全体に関わる操作が制限されたアカウント。すべての社員の普段の作業に使う。<span class="terms__ref">→ 2.7を参照</span></dd></div>
+            <div class="terms__item"><dt>一時的な昇格</dt><dd>決めた作業の間だけ、管理者の権限で操作すること。期限を付けて使う。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>会社の配布の画面</dt><dd>許可したソフトウェアを、社員が管理者の権限なしで自分で選んで入れられる仕組み。</dd></div>
+            <div class="terms__item"><dt>権限の膨張</dt><dd>足された権限が外されないまま、時間とともに権限が増えていくこと。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">最小権限の考え方で、普段の作業を標準ユーザーで行うと被害を小さくできる理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>開いてしまったマルウェアが、その利用者の権限の範囲でしか動けないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>標準ユーザーでは、マルウェアのファイルを開けないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>標準ユーザーでは、インターネットに接続できないから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　プロセスは起動した利用者の権限で動きます。権限が小さければ、マルウェアができることも小さくなります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CISAとNSAが、組織によくある設定の不備の一つとして挙げているものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>画面の明るさの設定の不統一</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>端末の壁紙の不統一</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>利用者と管理者の権限の分離の不備</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　普段のアカウントに管理者の権限があると、攻撃者は最初の一歩から強い力を手にします。<a href="#why">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">最小権限は、導入のときに一度決めれば、その後は見直す必要がない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　権限は時間とともに増えていきます。一時的な権限に期限を付け、定期的に見直します。<a href="#instead">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員から「業務で使うソフトを入れたいので、管理者の権限をください」と頼まれました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>頼まれたので、その社員の普段のアカウントに管理者の権限を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>管理者のパスワードを社員に教える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>許可したソフトウェアなら、会社の配布の画面から入れられるようにし、管理者の権限は渡さない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　権限を渡すのではなく、その操作を別の方法でできるようにします。<a href="#instead">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、プリンターのドライバーを入れるために付けた管理者の権限が、営業部の一部の社員に残っていました。外すときの進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>使っている理由を聞き、ドライバーと更新を管理の仕組みで配るなど代わりの方法を用意し、予告してから外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>何も知らせずに、その日のうちに全員から外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>業務が止まると困るので、全社員に管理者の権限を付ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　理由を聞いて代わりの方法を先に用意すると、業務を止めずに外せます。<a href="#instead">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アカウント全体の最小権限と、権限の見直し：第17章「IDとアクセス管理」</li>
+              <li>検証用の端末と仮想マシン：第27章「セキュリティ検証環境の構築」</li>
+              <li>権限昇格の検証：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>一般の社員から管理者の権限を外しても、管理の作業をする人には、強い権限が残ります。次の節では、その強い権限を持つアカウントを守る、特権アカウント管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「least privilege」（NIST CSRC Glossary、https://csrc.nist.gov/glossary/term/least_privilege）：割り当てられた仕事を果たすのに必要な最小限に、利用者や利用者の代わりに動くプロセスの権限を制限する原則（CNSSI 4009-2022、NIST SP 800-12 Rev. 1）</li>
+            <li>「NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations」（CISA・NSA、AA23-278A、2023年10月5日、https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a）：よくある設定の不備の上位10項目の一つとしての、利用者と管理者の権限の分離の不備</li>
+            <li>「Security baselines guide」（Microsoft Learn、2026年11月17日更新、https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines）：セキュリティベースラインが、一般の利用者が管理者の権限を持たない組織を前提にしていること</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-06.html"><small>PREV</small>14.6 ハードディスク暗号化</a>
+          <a class="next" href="ch14-08.html"><small>NEXT</small>14.8 特権アカウント管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

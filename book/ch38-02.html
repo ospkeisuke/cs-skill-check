@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38.2 Linuxの管理 | 第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webのサーバー、クラウドの仮想サーバー、コンテナ、記録を集める仕組みで多く使われるLinuxの管理を学びます。アカウントとroot、sudo、ファイルのアクセス権、サービスと定期の実行、パッケージの更新、記録、SSHと鍵を、Windowsと対応づけて確かめ、仮想化とコンテナの土台も見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch38-index.html">第38章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch38-index.html">第38章 プロに必要な技術力</a></li>
+          <li aria-current="page">38.2 Linuxの管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第38章 プロに必要な技術力</span>
+          <span class="article-hero__no">SECTION 38.2</span>
+        </div>
+        <h1 class="article-hero__title">Linuxの管理</h1>
+        <p class="article-hero__lead">会社の中でLinuxに直接触れる機会は少なくても、Webのサーバー、クラウドの仮想サーバー、コンテナ、ネットワーク機器やセキュリティ製品の中では、Linuxが多く動いています。この節では、Linuxの管理で知っておくことを、38.1で学んだWindowsと対応づけて学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">Linuxが動いている場所</a></li>
+            <li><a href="#manage">Linuxの管理で知ること</a></li>
+            <li><a href="#compare">Windowsと対応づけて学ぶ</a></li>
+            <li><a href="#virtual">仮想化とコンテナの土台</a></li>
+            <li><a href="#aoba">検証環境にLinuxの仮想マシンを加える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">Linuxが動いている場所</h2></div>
+        <div class="article-content">
+          <p>Linuxは、OSの中心の部分（カーネル）の名前で、実際には、カーネルに管理の道具やソフトウェアを組み合わせた<strong>ディストリビューション</strong>として配られます。ディストリビューションごとに、更新の配り方、記録の置き場所、サポートの期間が違います。管理する人は、どのディストリビューションの、どの版かを最初に確かめます。</p>
+          <ul class="dot-list">
+          <li><b>Webのサーバー</b>：Webサイトやアプリを動かすサーバー。12.8で学んだWebシェルが置かれる場所にもなる</li>
+          <li><b>クラウドの仮想サーバー</b>：IaaSの仮想サーバー（4.8、18.4）。管理の入口とアクセス権の設定が守りの中心になる</li>
+          <li><b>コンテナ</b>：アプリと必要な部品をまとめて動かす仕組み（2.8、21.5）。多くはLinuxの機能の上で動く</li>
+          <li><b>機器と製品の中</b>：ルーター、UTM、録画機、セキュリティ製品の中で、利用者からは見えない形で動いていることが多い</li>
+          </ul>
+          <p>専門職の仕事では、Webのサーバーの記録を読むSOCアナリスト、Linuxのサーバーを診断する脆弱性診断士、ELF形式（26.3）の不正なプログラムを調べるマルウェアアナリストなど、Linuxに触れる場面が多くあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="manage" aria-labelledby="h-manage">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-manage">Linuxの管理で知ること</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表38-5　Linuxの管理で知ること</caption>
+          <thead><tr><th scope="col">領域</th><th scope="col">知ること</th><th scope="col">攻撃者が使う形（ATT&amp;CKの例）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">アカウントとroot</th><td>最も強い権限を持つroot、一般のアカウント、グループ。rootで直接ログインさせない設定</td><td>盗んだ認証情報で正規のアカウントとして入る（T1078）</td></tr>
+          <tr><th scope="row">sudo</th><td>決めた人に、決めた命令だけを、強い権限で動かすことを許す仕組み。許す内容は sudoers の設定に書く</td><td>設定の甘さを使って権限を上げる（T1548.003）</td></tr>
+          <tr><th scope="row">ファイルのアクセス権</th><td>持ち主、グループ、そのほかの人ごとの、読む・書く・実行する（2.6）</td><td>誰でも書き換えられる設定のファイルや実行ファイルを書き換える</td></tr>
+          <tr><th scope="row">サービスと定期の実行</th><td>systemdなどで自動で動くサービス、決まった時刻に動く仕組み（cronなど）</td><td>サービスや定期の実行に登録して居座る（T1053）</td></tr>
+          <tr><th scope="row">パッケージと更新</th><td>ディストリビューションのパッケージの管理の道具で、部品をまとめて更新する</td><td>修正を当てていない部品の脆弱性を突く</td></tr>
+          <tr><th scope="row">記録</th><td>journald、syslog、/var/log の中のファイル。認証の記録の置き場所はディストリビューションで違う（23.2）</td><td>記録を書き換える、記録が外に送られていないサーバーを選ぶ</td></tr>
+          <tr><th scope="row">SSHと鍵</th><td>遠隔の管理に使うSSH。パスワードではなく鍵で入る設定と、許す鍵の一覧（authorized_keys）</td><td>許す鍵の一覧に自分の鍵を加えて居座る（T1098.004）</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">sudoの考え方</h3>
+          <p>sudoは、利用者がrootのパスワードを知らなくても、許された命令だけを強い権限で動かせるようにする仕組みです。sudoの文書によると、初めの設定のsudoersは、成功と失敗の両方の試みを記録し、確かめるのはrootではなく<b>使う本人</b>のパスワードです。一度確かめると、初めの設定では5分間、パスワードを聞き直さずに使えます。</p>
+          <p>sudoの設定では、パスワードを聞かずに強い権限を与える書き方もできます。ATT&amp;CKも、この書き方を権限を上げる攻撃に使われうる設定の例に挙げています。管理する人は、誰に、どの命令を許しているかを一覧で確かめ、すべての命令を許す行や、パスワードを聞かない行には理由を残します。</p>
+          <h3 class="article-h3">表示するだけの命令から学ぶ</h3>
+          <p>Linuxでも、学び始めは、状態を変えない命令から使います。</p>
+          <p class="code-label">Linux（表示するだけの命令の例）</p>
+          <pre class="code"><code># Who am I, and which groups do I belong to
+id
+
+# Which commands may I run with sudo (lists them, runs nothing)
+sudo -l
+
+# Show the owner and permissions of the SSH server settings file
+ls -l /etc/ssh/sshd_config
+
+# Show running services
+systemctl list-units --type=service --state=running
+
+# Show the SSH service log for one day (unit name differs: ssh or sshd)
+journalctl -u ssh --since "2026-12-01" --until "2026-12-02"</code></pre>
+          <p>Linuxでは、多くの設定が /etc の下のテキストのファイルに書かれます。テキストなので、前の状態と比べたり、版を管理したりしやすいという特徴があります。この特徴は、38.7で学ぶ自動化や、21.4のInfrastructure as Codeにつながります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>Linuxは攻撃者に狙われないので、Windowsほど守りを考えなくてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>インターネットに公開されたWebのサーバーやVPNの装置、クラウドの仮想サーバーの多くはLinuxで動き、攻撃者に狙われます。Linux向けの不正なプログラムもあります（26.3）。更新、アクセス権、管理の入口、記録を外に送ることは、Windowsと同じように行います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="compare" aria-labelledby="h-compare">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-compare">Windowsと対応づけて学ぶ</h2></div>
+        <div class="article-content">
+          <p>WindowsとLinuxは、名前や操作は違っても、管理で確かめることの多くは同じです。片方を学んだら、もう片方の同じ働きの仕組みを探すと、早く身につきます。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-6　WindowsとLinuxの、同じ働きの仕組み</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最も強い権限</th><td>管理者のグループ（Administrators）</td><td>root</td></tr>
+          <tr><th scope="row">必要なときだけ強い権限を使う</th><td>管理の作業用の別のアカウント、昇格の確認</td><td>sudo</td></tr>
+          <tr><th scope="row">自動で動くプログラム</th><td>サービス、タスクスケジューラ</td><td>systemdのサービス、cronなどの定期の実行</td></tr>
+          <tr><th scope="row">記録</th><td>イベントログ（イベントIDで区別）</td><td>journald、syslog、/var/log のファイル</td></tr>
+          <tr><th scope="row">更新</th><td>Windows Update、端末管理の仕組みでの配布</td><td>ディストリビューションのパッケージの管理の道具</td></tr>
+          <tr><th scope="row">遠隔の管理</th><td>リモートデスクトップ、PowerShellのリモートの実行</td><td>SSH</td></tr>
+          <tr><th scope="row">設定の置き場所</th><td>レジストリ、グループポリシー、端末管理の仕組み</td><td>/etc の下のテキストのファイル</td></tr>
+          </tbody></table></div>
+          <p>表のとおり、どちらのOSでも、強い権限の持ち方、自動で動くもの、記録、更新、遠隔の入口の五つが、攻撃者に狙われる場所と重なります。四つの問い（38.1）のうち「悪用」の問いは、この五つから当てると考えやすくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="virtual" aria-labelledby="h-virtual">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-virtual">仮想化とコンテナの土台</h2></div>
+        <div class="article-content">
+          <p>第27章では、検証環境を仮想マシンで作りました。仮想化とコンテナは、クラウドの土台でもあります。違いを、OSの管理の目で確かめます。</p>
+          <ul class="dot-list">
+          <li><b>仮想マシン</b>：ハイパーバイザーの上で、OSを丸ごと動かす。仮想マシンごとに自分のカーネルを持つ</li>
+          <li><b>コンテナ</b>：NISTのSP 800-190は、コンテナを、OSの仮想化とアプリの梱包を組み合わせたものと説明しています。同じホストのコンテナは、ホストのOSのカーネルを分け合う</li>
+          </ul>
+          <p>カーネルを分け合うため、ホストのOSの脆弱性や、コンテナに強い権限を与える設定は、同じホストのほかのコンテナにも影響しうる点に注意します（21.5）。仮想マシンも、完全に安全な箱ではありません（27.1）。どちらも、何を何から切り離しているのかを、仕組みで説明できるようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">検証環境にLinuxの仮想マシンを加える</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「Webアプリのサーバーで、sudoを使える人は誰ですか」</p>
+          <p>あおば商事の検証環境には、Windowsの仮想マシンしかありませんでした（27.2）。担当者は、推進役の会でLinuxを紹介する前に、「検証環境の決まり 第1版」（27.9）に従って、無償で使えるディストリビューションの仮想マシン「LAB-LX01」を作り、仮想マシンの台帳（表27-6）に加え、検証用のネットワーク（LAB-NET）だけにつなぎました。</p>
+          <p>推進役の会では、LAB-LX01で、検証環境の中だけのアカウントに sudo を一つの命令だけ許す設定にし、許していない命令を sudo で動かそうとしたときに、認証の記録に「許されていない」と残ることを見せました。推進役の社員は、「Windowsのログオンの失敗の記録と同じで、何をしようとして断られたのかが残るんですね」と言いました。</p>
+          <p>担当者は、会の後、WebサイトのWebアプリのサーバーがLinuxで動いていることを制作会社に確かめ、次の三つを尋ねました。</p>
+          <ul class="dot-list">
+          <li>サーバーの中で sudo を使えるアカウントと、許している命令の一覧</li>
+          <li>パスワードを聞かずに強い権限を与える設定があるか。あれば、その理由</li>
+          <li>sudo の記録が、記録だけのアカウント（18.6）に届いているか</li>
+          </ul>
+          <p>制作会社の回答では、管理のポートを開けずにクラウドの管理の機能から入る形（18.4）にした後も、配備の仕組みのために、パスワードを聞かずにすべての命令を許す行が一つ残っていました。配備は今は一時的な認証情報で役割を引き受ける形（第21章）になっていて、この行は使われていませんでした。制作会社は、検証用のアカウントで影響がないことを確かめてから、この行を削除し、sudoの設定の一覧を毎月の報告に加えることにしました。</p>
+          <p>担当者は、技術の表の2行目に、「Linux：表示するだけの命令と sudo の記録を読む。練習はLAB-LX01で」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Linuxは、Webのサーバー、クラウドの仮想サーバー、コンテナ、機器や製品の中で多く動いている。ディストリビューションと版を最初に確かめる</li>
+            <li>Linuxの管理では、rootとsudo、ファイルのアクセス権、サービスと定期の実行、パッケージの更新、記録、SSHと鍵を知る</li>
+            <li>sudoは、許された命令だけを強い権限で動かす仕組み。初めの設定では試みを記録し、本人のパスワードを確かめる。パスワードを聞かない行には理由を残す</li>
+            <li>WindowsとLinuxは、強い権限、自動で動くもの、記録、更新、遠隔の入口の五つで対応づけて学ぶと身につきやすく、この五つが攻撃者に狙われる場所と重なる</li>
+            <li>仮想マシンは自分のカーネルを持ち、コンテナはホストのカーネルを分け合う。何を何から切り離しているのかを説明できるようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ディストリビューション<small>distribution</small></dt><dd>Linuxのカーネルに、管理の道具やソフトウェアを組み合わせて配るもの。更新の配り方や記録の置き場所が違う。</dd></div>
+            <div class="terms__item"><dt>root</dt><dd>Linuxで最も強い権限を持つアカウント。直接のログインを許さず、必要なときだけsudoで使う。</dd></div>
+            <div class="terms__item"><dt>sudo</dt><dd>決めた利用者に、決めた命令だけを強い権限で動かすことを許す仕組み。許す内容はsudoersに書く。</dd></div>
+            <div class="terms__item"><dt>SSH<small>Secure Shell</small></dt><dd>遠隔のコンピューターを暗号化した通信で管理する仕組み。鍵で入る設定と、許す鍵の一覧を管理する。</dd></div>
+            <div class="terms__item"><dt>コンテナ<small>container</small></dt><dd>アプリと部品をまとめて動かす仕組み。同じホストのコンテナはホストのOSのカーネルを分け合う。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">sudoについて、本文で紹介したsudoの文書の説明に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>初めの設定では、成功と失敗の両方の試みを記録し、確かめるのは使う本人のパスワードである</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>初めの設定では、rootのパスワードを全員に知らせて使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>一度確かめると、その日のうちはパスワードを聞き直さない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　初めの設定では、一度確かめると5分間はパスワードを聞き直さずに使えます。<a href="#manage">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Linuxは攻撃者に狙われないため、更新や記録の扱いをWindowsほど考えなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　公開されたWebのサーバーやVPNの装置の多くはLinuxで動き、狙われます。<a href="#manage">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">Windowsのイベントログと同じ働きをする、Linuxの仕組みとして適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>sudo</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>authorized_keys</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>journaldやsyslog、/var/log のファイル</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　強い権限、自動で動くもの、記録、更新、遠隔の入口の五つで対応づけて学びます。<a href="#compare">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">コンテナと仮想マシンの違いとして、本文の説明に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>コンテナは仮想マシンごとに自分のカーネルを持つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>同じホストのコンテナは、ホストのOSのカーネルを分け合う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>仮想マシンは完全に安全な箱なので、切り離しを考えなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　カーネルを分け合うため、ホストの脆弱性や強い権限の設定はほかのコンテナにも影響しえます。<a href="#virtual">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が制作会社に尋ねて見つかった、Webアプリのサーバーのsudoの設定の問題はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>今は使われていない配備の仕組みのために、パスワードを聞かずにすべての命令を許す行が残っていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>sudoの記録が、毎日すべて消されていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>制作会社の全員がrootのパスワードを共有していた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　制作会社は影響がないことを確かめてから行を削除し、sudoの設定の一覧を毎月の報告に加えました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>OSの違い、仮想化とコンテナ：<a href="ch02-08.html">2.8 仮想化とコンテナ</a>、<a href="ch02-10.html">2.10 Windows・Linux・macOSの違い</a></li>
+              <li>クラウドの仮想サーバーの管理の入口：<a href="ch18-04.html">18.4 ネットワーク設定</a></li>
+              <li>コンテナの守り：<a href="ch21-05.html">21.5 コンテナセキュリティ</a></li>
+            </ul>
+            <p>次の節では、OSの外側で、端末とサーバーと機器をつなぐネットワークを、設計する側の目で学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「sudoers - default sudo security policy plugin」（Sudo Project、2026年12月11日確認、https://www.sudo.ws/docs/man/sudoers.man/）：sudoersが初めの設定で成功と失敗の試みを記録すること、確かめるのは使う本人の認証情報であること、初めの設定では5分間（timestamp_timeout）聞き直さないこと</li>
+            <li>「journalctl」（systemd、freedesktop.org、2026年12月11日確認、https://www.freedesktop.org/software/systemd/man/latest/journalctl.html）：--since と --until の日付の書き方、-u でユニットを指定すること</li>
+            <li>「SP 800-190 Application Container Security Guide」（NIST、2017年9月、https://csrc.nist.gov/pubs/sp/800/190/final）：コンテナがOSの仮想化とアプリの梱包を組み合わせたものであること</li>
+            <li>「MITRE ATT&amp;CK」（MITRE、2026年12月11日確認、https://attack.mitre.org/）：T1548.003 Abuse Elevation Control Mechanism: Sudo and Sudo Caching（パスワードを聞かない設定の例）、T1098.004 Account Manipulation: SSH Authorized Keys、T1053 Scheduled Task/Job、T1078 Valid Accounts</li>
+            <li>表38-5、表38-6は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch38-01.html"><small>PREV</small>38.1 Windowsの管理</a>
+          <a class="next" href="ch38-03.html"><small>NEXT</small>38.3 ネットワーク設計</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.1 OSとアプリのアップデート | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="OS、アプリ、ブラウザー、ドライバー、ファームウェアの更新の違い、自動更新と手動更新、サポート終了のリスク、個人の端末と会社の端末での考え方の違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.1 OSとアプリのアップデート</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.1</span>
+        </div>
+        <h1 class="article-hero__title">OSとアプリのアップデート</h1>
+        <p class="article-hero__lead">パソコンやスマートフォンの「更新」には、OS、アプリ、ブラウザー、ドライバー、ファームウェアなど、対象の違う複数の種類があります。この節では、それぞれの役割と、更新を止めないための考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ更新が必要なのか</a></li>
+            <li><a href="#targets">更新の対象は一つではない</a></li>
+            <li><a href="#auto-manual">自動更新と手動更新</a></li>
+            <li><a href="#eol">サポートが終了したソフトウェアのリスク</a></li>
+            <li><a href="#personal-company">個人の端末と会社の端末の違い</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ更新が必要なのか</h2></div>
+        <div class="article-content">
+          <p>パソコンやスマートフォンのソフトウェアには、作った時点では気付かれなかった欠陥が後から見つかることがあります。そのうち、攻撃者に悪用されるおそれがある欠陥を<strong>脆弱性</strong>と呼びます。第1章で学んだとおり、脆弱性は、脅威が実際の被害につながる入り口になります。</p>
+          <p>ソフトウェアの開発元は、脆弱性を見つけると、それを修正するプログラムを作って配布します。これが<strong>セキュリティ更新</strong>です。更新を適用すると、その脆弱性を突く攻撃は通用しなくなります。</p>
+
+          <h3 class="article-h3">修正が公開された後が危ない</h3>
+          <p>修正が公開されると、どこに欠陥があったのかが、更新の内容や公表された情報から推測しやすくなります。そのため、<span class="marker">更新を適用していない端末は、修正が公開された後に狙われやすくなります</span>。更新を後回しにする期間が長いほど、攻撃を受ける機会も増えます。</p>
+
+          <h3 class="article-h3">更新はセキュリティのためだけのものではない</h3>
+          <p>更新には、脆弱性の修正のほかに、不具合の修正や新しい機能の追加が含まれることがあります。一方で、更新によって、それまで使えていた周辺機器や業務アプリが動かなくなることもあります。</p>
+          <p>つまり更新は、情報を守るだけでなく、<strong>可用性</strong>（必要なときに使えること）にも影響します。この両面を知っておくと、会社が更新の時期を管理する理由が理解しやすくなります。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">更新は、脆弱性を減らすための基本的な対策です</p>
+              <p>ウイルス対策ソフトやファイアウォールを使っていても、脆弱性が残っていれば、そこから攻撃される可能性があります。ほかの対策は、更新の代わりにはなりません。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="targets" aria-labelledby="h-targets">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-targets">更新の対象は一つではない</h2></div>
+        <div class="article-content">
+          <p>「端末を更新する」と言っても、更新の対象は一つではありません。端末の中では、役割の違うソフトウェアが層のように重なって動いています。</p>
+
+          <figure class="figure">
+            <figcaption><span>図6-1</span>端末の中で動くソフトウェアの層</figcaption>
+            <div class="layers">
+              <div class="layer" style="--lv:6"><b>ブラウザーの拡張機能</b><span>ブラウザーに機能を追加する小さなプログラム</span></div>
+              <div class="layer" style="--lv:5"><b>ブラウザー・アプリ</b><span>利用者が直接操作するソフトウェア</span></div>
+              <div class="layer" style="--lv:4"><b>OS</b><span>端末全体を管理し、アプリが動く土台になる</span></div>
+              <div class="layer" style="--lv:3"><b>ドライバー</b><span>OSが、プリンターやカメラなどの機器を動かすためのソフトウェア</span></div>
+              <div class="layer" style="--lv:2"><b>ファームウェア</b><span>機器そのものに組み込まれ、起動や基本的な動作を制御する</span></div>
+              <div class="layer" style="--lv:0"><b>ハードウェア</b><span>CPU、メモリ、ストレージなどの機器そのもの</span></div>
+            </div>
+            <p class="figure__note">上の層ほど利用者の目に触れやすく、下の層ほど意識されにくくなります。どの層に脆弱性があっても、端末全体の安全に影響します。</p>
+          </figure>
+
+          <h3 class="article-h3">対象ごとに、更新の経路が違う</h3>
+          <p>層が違えば、更新を届ける経路も違います。OSを更新しただけでは、ほかの層が最新になるとは限りません。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-1　更新の対象と主な更新経路</caption>
+              <thead>
+                <tr><th scope="col">対象</th><th scope="col">主な更新の経路</th><th scope="col">気付きにくい点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">OS</th><td>OSの更新機能（例：Windows Update、macOSのソフトウェアアップデート、スマートフォンのシステム更新）</td><td>ダウンロードしても、再起動するまで適用されない場合がある</td></tr>
+                <tr><th scope="row">アプリ</th><td>アプリストア、またはアプリ自身の更新機能</td><td>ストア以外から入れたアプリは、ストアの一括更新の対象にならない</td></tr>
+                <tr><th scope="row">ブラウザー</th><td>ブラウザー自身の自動更新</td><td>ブラウザーを再起動するまで、新しい版にならない場合がある</td></tr>
+                <tr><th scope="row">拡張機能</th><td>ブラウザーの拡張機能の配布元</td><td>開発が止まった拡張機能は、更新されないまま残る</td></tr>
+                <tr><th scope="row">ドライバー</th><td>OSの更新機能、または機器メーカーの更新ツール</td><td>OSの更新だけでは、最新にならないことがある</td></tr>
+                <tr><th scope="row">ファームウェア</th><td>機器メーカーの更新ツール、またはOSの更新機能</td><td>通知が目立たず、更新があること自体に気付かれにくい</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Linuxでは、パッケージ管理と呼ばれる仕組みで、OSと多くのアプリをまとめて更新できます。それでも、パッケージ管理の外から入れたソフトウェアは、別に更新する必要があります。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>OSを更新すれば、端末の中のソフトウェアはすべて最新になる。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>OSの更新で最新になるのは、OSと、OSの更新機能で配布される部品だけです。アプリ、拡張機能、ファームウェアは、別の経路で更新が必要な場合があります。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="auto-manual" aria-labelledby="h-auto">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-auto">自動更新と手動更新</h2></div>
+        <div class="article-content">
+          <p>多くのOSやアプリには、更新を自動でダウンロードして適用する<strong>自動更新</strong>の機能があります。利用者が自分で確認して適用する方法は<strong>手動更新</strong>と呼びます。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-2　自動更新と手動更新の比較</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">自動更新</th><th scope="col">手動更新</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">良い点</th><td>適用し忘れが起きにくい</td><td>適用する時期を選べる。業務への影響を確かめてから適用できる</td></tr>
+                <tr><th scope="row">注意点</th><td>作業中に再起動を求められることがある</td><td>忘れると、脆弱性が残ったままになる</td></tr>
+                <tr><th scope="row">向いている場面</th><td>個人の端末では、こちらを基本にする</td><td>業務で使う機器で、事前に動作確認が必要な場合</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">更新が適用されるまでの流れ</h3>
+          <ol class="steps">
+            <li><div><b>開発元が更新を配布する</b><span>脆弱性の修正などを含む更新が公開されます。</span></div></li>
+            <li><div><b>端末が更新をダウンロードする</b><span>自動更新が有効なら、利用者が操作しなくても進みます。</span></div></li>
+            <li><div><b>再起動する</b><span>OSの更新の多くは、ここで初めて適用されます。</span></div></li>
+            <li><div><b>適用が完了する</b><span>設定画面で、更新が完了したことを確認できます。</span></div></li>
+          </ol>
+
+          <h3 class="article-h3">「再起動待ち」の状態に注意する</h3>
+          <p>自動更新を有効にしていても、更新が完了しているとは限りません。上の流れのとおり、OSの更新の多くは<span class="marker">再起動して初めて適用されます</span>。再起動を何日も先延ばしにすると、更新は届いているのに、端末は古いままという状態が続きます。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">自動更新を有効にし、再起動を求められたら早めに応じる</p>
+              <p>仕事の区切りなど、再起動しやすい時間を決めておくと、先延ばしを防げます。</p>
+            </div>
+          </div>
+
+          <h3 class="article-h3">更新の通知を装った偽物</h3>
+          <p>Webサイトを見ているときに「ソフトウェアが古くなっています」「今すぐ更新してください」と表示され、ファイルをダウンロードさせようとする手口があります。これは更新を装って、不正なプログラムを入れさせるための偽の警告であることがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>更新は、OSの設定画面、公式のアプリストア、ソフトウェア自身の更新機能から行いましょう。Webページの表示やメールのリンクから、更新用のファイルを入手するのは避けてください。偽の警告の見分け方は、第7章「メール・Web・SNSの安全な利用」で詳しく学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="eol" aria-labelledby="h-eol">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-eol">サポートが終了したソフトウェアのリスク</h2></div>
+        <div class="article-content">
+          <p>OSやアプリには、開発元が更新を提供する期間が決まっていることがあります。この期間が終わることを<strong>サポート終了</strong>と呼びます。サポートが終了すると、新しい脆弱性が見つかっても、修正のための更新は原則として提供されません。</p>
+
+          <h3 class="article-h3">使えることと、安全なことは違う</h3>
+          <p>サポートが終了しても、ソフトウェアはそれまでどおり動きます。見た目に変化がないため、危険に気付きにくいのが問題です。サポートが終了したソフトウェアには、<span class="marker">修正されない脆弱性がたまっていきます</span>。</p>
+          <p>スマートフォンでも同じです。発売から年数がたった機種には、新しいOSの更新が提供されなくなることがあります。サポート期間はメーカーや製品によって異なるため、公式の情報で確認する必要があります。</p>
+
+          <h3 class="article-h3">サポート終了が近づいたら</h3>
+          <ul class="dot-list">
+            <li>後継の版へ移行する（OSやアプリを新しい版にする）</li>
+            <li>新しい版に対応していない端末は、買い替えを検討する</li>
+            <li>業務の事情ですぐに移行できない場合は、個人で判断せず、情報システム担当者に相談する</li>
+          </ul>
+          <p>会社では、移行できない理由と、その間のリスクをどう抑えるかを、組織として判断します。リスクを評価して受け入れるかどうかを決める考え方は、第31章「リスクマネジメント」で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="personal-company" aria-labelledby="h-pc">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pc">個人の端末と会社の端末の違い</h2></div>
+        <div class="article-content">
+          <p>更新の考え方は同じでも、誰が判断し、誰が責任を持つかは、端末の持ち主によって変わります。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-3　個人の端末と会社が管理する端末の違い</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">個人の端末</th><th scope="col">会社が管理する端末</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">判断する人</th><td>持ち主本人</td><td>情報システム担当者など、組織が決めた担当者</td></tr>
+                <tr><th scope="row">更新の時期</th><td>本人が決める。自動更新を基本にする</td><td>組織が決める。動作確認のため、配布を少し遅らせることもある</td></tr>
+                <tr><th scope="row">利用者がすること</th><td>自動更新を有効にし、再起動に応じる</td><td>案内に従って再起動する。更新を勝手に止めない</td></tr>
+                <tr><th scope="row">困ったとき</th><td>メーカーなどの公式サポートで確認する</td><td>自分で対処せず、情報システム担当者に連絡する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>会社の端末では、管理用のツールを使って、更新の配布や適用状況の確認をまとめて行うことがあります。この仕組みの詳細は、第14章「エンドポイントセキュリティ」で扱います。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">再起動されないままのパソコン</p>
+              <p>あおば商事の情報システム担当者が社内のパソコンの状態を確認したところ、OSの更新をダウンロードしたまま、長い間再起動されていない端末がいくつも見つかりました。営業部の社員に聞くと、「外出先で再起動すると時間がかかるので、後回しにしていた」という答えでした。</p>
+              <p>担当者は、これを個人の不注意として済ませませんでした。再起動が後回しになるのは、再起動のタイミングが業務の流れに合っていないためだと考え、更新を適用する期限を設定し、昼休みなどに再起動するよう社内に案内しました。</p>
+              <p><b>考えてみよう：</b>あなたの職場では、更新のための再起動を、いつ行うことになっているでしょうか。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>更新は、脆弱性を修正するための基本的な対策である</li>
+            <li>更新の対象には、OS、アプリ、ブラウザー、拡張機能、ドライバー、ファームウェアがあり、それぞれ更新の経路が違う</li>
+            <li>自動更新を有効にしても、再起動するまで適用されない場合がある</li>
+            <li>サポートが終了したソフトウェアは、動いていても新しい脆弱性が修正されない</li>
+            <li>会社の端末では、更新の時期と方法を組織が決める。利用者は勝手に止めず、困ったら担当者に連絡する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脆弱性<small>ぜいじゃくせい</small></dt><dd>ソフトウェアなどの欠陥のうち、攻撃者に悪用されるおそれがあるもの。<span class="terms__ref">→ 第13章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>セキュリティ更新</dt><dd>脆弱性を修正するために、開発元が配布する更新。適用して初めて効果がある。</dd></div>
+            <div class="terms__item"><dt>ドライバー</dt><dd>OSが、プリンターやカメラなどの機器を動かすためのソフトウェア。</dd></div>
+            <div class="terms__item"><dt>ファームウェア</dt><dd>機器そのものに組み込まれ、起動や基本的な動作を制御するソフトウェア。更新に気付かれにくい。</dd></div>
+            <div class="terms__item"><dt>自動更新</dt><dd>更新のダウンロードと適用を、利用者の操作なしに行う仕組み。再起動が必要な場合がある。</dd></div>
+            <div class="terms__item"><dt>サポート終了</dt><dd>開発元が更新の提供を終えること。その後に見つかった脆弱性は、原則として修正されない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro">
+            <p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p>
+            <span class="quiz__score" aria-live="polite"></span>
+          </div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">OSを更新すれば、ブラウザーの拡張機能も自動的に最新になる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　拡張機能は、ブラウザーの拡張機能の配布元から更新されます。OSの更新とは経路が違います。<a href="#targets">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動更新を有効にしているのに、OSが古いままになっています。最も考えられる原因はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ウイルス対策ソフトが入っていない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ファイアウォールが有効になっている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>更新をダウンロードした後、再起動していない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="d"><span class="quiz-opt__key">D</span><span>画面ロックを設定している</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　OSの更新の多くは、再起動して初めて適用されます。<a href="#auto-manual">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webサイトを見ていると「お使いのソフトウェアは古くなっています。今すぐ更新してください」という表示と、ダウンロードボタンが出ました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>表示に従ってダウンロードし、すぐに実行する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>そのページを閉じ、OSの設定画面や公式ストアから更新があるか確認する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ダウンロードだけしておき、時間があるときに実行する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　Webページに表示される更新の案内は、偽の警告であることがあります。更新は、OSの設定画面、公式のアプリストア、ソフトウェア自身の更新機能から行います。<a href="#auto-manual">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サポートが終了したOSの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>新しい脆弱性が見つかっても、修正のための更新は原則として提供されない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サポートが終了すると、OSは起動しなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ウイルス対策ソフトを入れれば、サポート中のOSと同じように安全になる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　サポートが終了しても、OSはそれまでどおり動きます。動いているのに脆弱性が修正されない点が問題です。ほかの対策は、更新の代わりにはなりません。<a href="#eol">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンに更新の通知が出ました。更新すると業務アプリが動かなくなるのではないかと心配です。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自分の判断で、自動更新を無効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>再起動を求められても、心配がなくなるまで先延ばしにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>更新を止めずに、心配な点を情報システム担当者に相談する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　会社の端末では、更新の時期と方法を組織が決めます。利用者は更新を勝手に止めず、困ったときは担当者に連絡します。<a href="#personal-company">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性の種類、パッチ管理、更新の優先順位の付け方：第13章「脆弱性とエクスプロイト」</li>
+              <li>会社の端末をまとめて管理する仕組み：第14章「エンドポイントセキュリティ」</li>
+              <li>偽の警告の見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+            </ul>
+            <p>更新で脆弱性を減らしても、すべての攻撃を防げるわけではありません。次の節では、更新と組み合わせて使うウイルス対策ソフトの役割と限界を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。製品名（Windows Update、macOSのソフトウェアアップデート）は、更新機能の例として挙げています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-index.html"><small>PREV</small>第6章 パソコンとスマートフォンを守る</a>
+          <a class="next" href="ch06-02.html"><small>NEXT</small>6.2 ウイルス対策ソフトの役割</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

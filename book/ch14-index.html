@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="会社のパソコンとスマートフォンを守るエンドポイントセキュリティを、アンチウイルス、EPP・EDR・XDR、アプリケーション制御、デバイス制御、ハードディスク暗号化、最小権限、特権アカウント管理、セキュリティベースライン、モバイル端末管理、BYODへの対応の順に学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第14章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 14</span>
+        </div>
+        <h1 class="ch-hero__title">エンドポイントセキュリティ</h1>
+        <p class="ch-hero__lead">第3部では、マルウェア、ネットワーク攻撃、Webアプリケーション攻撃、脆弱性の悪用を学びました。その多くは、最後には社員のパソコンやスマートフォン、サーバーの上で動きます。第4部では、守る側の技術に移ります。その最初の章として、会社の端末を守る対策を、予防、データの保護、状態の維持、検知と対応の四つの働きに分けて学び、製品を入れるだけでなく、何を決め、どう保ち、どう確かめるかを整理します。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「足りないなら、EDRを買えばいいだろう」</h2>
+          <p>あおば商事の情報システム担当者は、13.11で、修正の前に入られたときに早く気付く仕組みとして、EDRを検討すると書き添えました。四半期ごとの見直しの場で相談すると、相談先のセキュリティ会社は、「製品を選ぶ前に、まず会社の端末の今の状態を確かめましょう」と提案しました。</p>
+          <p>担当者が、端末管理の画面と各部の聞き取りで確かめると、気になることがいくつも見つかりました。定義の更新が止まったままのパソコン。普段のアカウントに管理者の権限が付いたままの営業部の社員。暗号化が止まったままのパソコン。営業所で使われていた私物のUSBメモリ。私物のスマートフォンで顧客管理のサービスにログインしている社員。10.10から検討していた、ショートカットのファイルを動かさない設定も、まだ手付かずでした。</p>
+          <p>担当者が報告すると、社長は言いました。「ウイルス対策ソフトは全部のパソコンに入っているんだから、だいたいは守れているはずだ。それで足りないなら、そのEDRという製品を入れれば、全部解決するんだろう？」。担当者は、製品を入れることと、端末を守ることの違いを、うまく説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>会社の端末を守るには、どんな製品を入れ、何を決め、どう保ち、どう確かめればよいのでしょうか。私物の端末を仕事に使う場合は、どこまでを会社が守り、どこから先には立ち入らないのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>端末の守りを、予防、データの保護、状態の維持、検知と対応の四つの働きに分けて説明できる</li>
+            <li>アンチウイルス、EPP、EDR、XDRの役割の違いと、EDRを役に立つ形で動かすために決めることを説明できる</li>
+            <li>アプリケーション制御とデバイス制御で、動かせるものとつなげる機器を絞る考え方と、記録だけの段階から始める導入の進め方を説明できる</li>
+            <li>暗号化と回復キーの管理、最小権限、特権アカウント管理、セキュリティベースラインで、全台の状態を保つ方法を説明できる</li>
+            <li>会社のスマートフォンの管理と、私物の端末の業務利用で、会社のデータを守ることと社員のプライバシーの釣り合いを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-07.html">第2章 2.7 ユーザーと管理者権限</a></li>
+              <li><a href="ch06-02.html">第6章 6.2 ウイルス対策ソフトの役割</a></li>
+              <li><a href="ch06-04.html">第6章 6.4 不要なアプリとサービスの削除</a></li>
+              <li><a href="ch06-05.html">第6章 6.5 画面ロックと端末の暗号化</a></li>
+              <li><a href="ch06-06.html">第6章 6.6 USBメモリなどの外部媒体</a></li>
+              <li><a href="ch10-09.html">第10章 10.9 ファイルレスマルウェア</a></li>
+              <li><a href="ch11-10.html">第11章 11.10 ネットワーク侵入後の横展開</a></li>
+              <li><a href="ch13-09.html">第13章 13.9 パッチ管理</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch14-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">エンドポイント防御の全体像</span><span class="lesson__desc">個人の端末と会社の端末の守り方の違い、四つの働きで守りを重ねる考え方、守る端末の一覧から始める理由を学び、章全体の地図を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">アンチウイルス</span><span class="lesson__desc">検出の仕組みの組み合わせと、全台で確かめること、除外を広げる危険、改ざん防止、知らせを受けたときに確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">EPP・EDR・XDR</span><span class="lesson__desc">侵入を防ぐ守りと、侵入の後に気付いて対応する仕組みの違い、EDRが記録するものと、入れる前に決めることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">アプリケーション制御</span><span class="lesson__desc">許可したソフトウェアだけを動かす考え方、許可の決め方、マクロやスクリプトなど危ない入口を止める設定、導入の進め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">デバイス制御</span><span class="lesson__desc">端末につなぐ機器ごとのリスク、機器の見分け方と読み書きの制限、許可する機器と例外の決め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ハードディスク暗号化</span><span class="lesson__desc">TPMとセキュアブートが鍵を守る仕組み、全台で暗号化を保つ方法、回復キーの預け方と渡し方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">最小権限</span><span class="lesson__desc">管理者の権限が攻撃者に与える力、権限の段階の分け方、管理者の権限を求められたときの代わりの方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">特権アカウント管理</span><span class="lesson__desc">端末に関わる強い権限のアカウントの種類と、端末ごとの管理者のパスワードの管理、分ける・減らす・絞る守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">セキュリティベースライン</span><span class="lesson__desc">公開された基準をもとに端末の設定の基準を作り、全台に配り、外れた端末を直し、更新を段階に分けて配る方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">モバイル端末管理</span><span class="lesson__desc">MDMでできること、会社のスマートフォンの持たせ方、渡す前から返却までの管理を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch14-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">BYODへの対応</span><span class="lesson__desc">私物の端末を仕事に使うときのリスク、認める範囲の決め方、仕事と私生活を分ける仕組み、決めておくルールを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch14-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第14章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-summary.html"><small>PREV</small>第13章 章末</a>
+          <a class="next" href="ch14-01.html"><small>NEXT</small>14.1 エンドポイント防御の全体像</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

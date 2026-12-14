@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.8 OAuth・OpenID Connect・SAML | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="認証の結果を受け渡すSAMLとOpenID Connect、アプリに範囲を決めた許可を渡すOAuth 2.0の違いを学びます。OAuthの流れとスコープ、アクセストークンとリフレッシュトークンの性質、2025年のRFC 9700が勧める守り方、同意の画面を悪用する同意フィッシングと、会社としての連携アプリの管理を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.8 OAuth・OpenID Connect・SAML</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.8</span>
+        </div>
+        <h1 class="article-hero__title">OAuth・OpenID Connect・SAML</h1>
+        <p class="article-hero__lead">4.5では、「このアプリに、あなたのアカウントへのアクセスを許可しますか」と表示され、許可するとアプリにアクセストークンが渡されることを学びました。16.2では、パスワードをそのまま送る基本認証の代わりに、トークンによる認証が使われることを見ました。この節では、その裏で使われる三つの規格の役割の違いと、トークンを会社としてどう扱うかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">三つの規格の役割</a></li>
+            <li><a href="#oauth">OAuthの流れとスコープ</a></li>
+            <li><a href="#tokens">トークンの性質と、守り方</a></li>
+            <li><a href="#consent">同意の画面が狙われる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">三つの規格の役割</h2></div>
+        <div class="article-content">
+          <p>SAML、OpenID Connect、OAuthは、まとめて「シングルサインオンの規格」と呼ばれることがありますが、答える問いが違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-15　SAML・OpenID Connect・OAuth 2.0の違い</caption>
+          <thead><tr><th scope="col">規格</th><th scope="col">答える問い</th><th scope="col">受け渡すもの</th><th scope="col">主な使われ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">SAML 2.0</th><td>この利用者は誰で、IdPでどう認証されたか</td><td>XMLで書かれ、署名されたアサーション</td><td>会社のIdPと業務のSaaSの間のシングルサインオン</td></tr>
+          <tr><th scope="row">OpenID Connect</th><td>この利用者は誰で、IdPでどう認証されたか</td><td>署名されたIDトークン（JWTという形式）</td><td>シングルサインオン、「〇〇のアカウントでログイン」、スマートフォンのアプリ</td></tr>
+          <tr><th scope="row">OAuth 2.0</th><td>このアプリに、利用者のどのデータへの、どの操作を許すか</td><td>アクセストークン（範囲と期限のある許可）</td><td>連携アプリやAPIへのアクセス（4.5、12.12）</td></tr>
+          </tbody></table></div>
+          <p>SAML 2.0は、標準化団体OASISが2005年3月に標準にした規格です。OAuth 2.0は、IETFのRFC 6749（2012年10月）で定められた、<b>認可の委任</b>のための枠組みです。OpenID Connectは、OpenID Foundationが、OAuth 2.0の上に<b>認証</b>の仕組みを加えた規格で、OpenID Connect Coreは、2024年に国際規格（ISO/IEC 26131:2024）にもなりました。</p>
+          <p>大切なのは、<span class="marker">OAuthのアクセストークンは「何をしてよいか」の許可で、「誰か」の証明ではない</span>ことです。誰かを確かめてログインさせるには、OpenID ConnectのIDトークンやSAMLのアサーションを使います。この区別は、5.1の認証と認可の区別と同じです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="oauth" aria-labelledby="h-oauth">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-oauth">OAuthの流れとスコープ</h2></div>
+        <div class="article-content">
+          <p>OAuthには、四つの役割が登場します。データの持ち主である<b>利用者</b>、利用者のデータを使いたい<b>アプリ</b>（クライアント）、許可を出す<b>認可サーバー</b>、データを持つ<b>リソースサーバー</b>（APIを持つサービス）です。</p>
+          <ol class="steps">
+          <li><div><b>アプリが許可を求める</b><span>アプリは、利用者を認可サーバーの画面に案内し、使いたい範囲（スコープ）を示します。たとえば「カレンダーの読み取り」です。</span></div></li>
+          <li><div><b>利用者が確かめて同意する</b><span>利用者は認可サーバーにログインし、同意の画面で、アプリの名前と求められた範囲を確かめて、許可します。アプリにはパスワードを渡しません。</span></div></li>
+          <li><div><b>アプリがトークンを受け取る</b><span>認可サーバーは、決めた範囲と期限のアクセストークンを、アプリに渡します。</span></div></li>
+          <li><div><b>アプリがAPIを呼ぶ</b><span>アプリは、アクセストークンを付けてAPIを呼び、許された範囲のデータを読み書きします。</span></div></li>
+          </ol>
+          <figure class="figure figure--image" data-img="images/ch17/ch17-08-pass.png">
+          <figcaption><span>図17-4</span>合鍵を渡すか、範囲と期限を決めた入館証を渡すか</figcaption>
+          <div class="figure__ph" role="img" aria-label="左の場面では、社員が出入りの業者に、自分の机の引き出しから取り出した建物の合鍵を手渡している。右の場面では、建物の受付の係が、業者に一枚の入館証を渡していて、入館証には一つの部屋の形の印と、砂時計の印が付いている。業者は、その一つの部屋の扉の前に立ち、ほかの部屋の扉は閉まっている。"><span class="en">IMAGE</span>画像準備中：ch17-08-pass.png</div>
+          <p class="figure__note">パスワードをアプリに預けるのは、合鍵を渡すようなものです。OAuthでは、受付（認可サーバー）が、決めた範囲と期限の入館証（アクセストークン）を発行します。ただし、入館証も、持っている人なら誰でも使えます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tokens" aria-labelledby="h-tokens">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tokens">トークンの性質と、守り方</h2></div>
+        <div class="article-content">
+          <p>多くのアクセストークンは、<b>持っている人が使える</b>形（ベアラートークン）です。盗まれると、パスワードも多要素認証も通らずに、そのトークンの範囲で使われます。MITRE ATT&amp;CKは、アプリのアクセストークンを盗んで、クラウドやSaaSのデータに届く手口を「Steal Application Access Token」（T1528）としています。</p>
+          <ul class="dot-list">
+          <li><b>アクセストークン</b>：APIを呼ぶための許可。期限が短く作られることが多い</li>
+          <li><b>リフレッシュトークン</b>：アクセストークンの期限が切れたときに、利用者に聞かずに新しいアクセストークンをもらうためのもの。期限が長く、盗まれると長く使われる</li>
+          </ul>
+          <p>5.10で、連携アプリに渡したトークンは、パスワードを変えても使えることがあると学んだのは、このためです。乗っ取りや退職のときは、パスワードの変更に加えて、トークンを無効にする操作を行います。</p>
+          <p>IETFは、2025年1月のRFC 9700「Best Current Practice for OAuth 2.0 Security」で、2012年以降の経験を踏まえた守り方をまとめ、安全でない使い方の一部を勧めないものにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-16　RFC 9700の主な勧め（作る側と選ぶ側の目安）</caption>
+          <thead><tr><th scope="col">勧め</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">認可コードの流れとPKCEを使う</th><td>アクセストークンを画面の移動の中で直接受け取る方式（インプリシット）を使わず、認可コードを受け取ってから交換する方式を使う。コードの横取りに備えるPKCE（RFC 7636）を使う</td></tr>
+          <tr><th scope="row">パスワードをアプリに渡す方式を使わない</th><td>利用者のパスワードをアプリが受け取ってトークンに替える方式（Resource Owner Password Credentials）は使わない</td></tr>
+          <tr><th scope="row">戻り先を厳密に確かめる</th><td>認可サーバーは、登録された戻り先のURLと完全に一致するかを確かめる</td></tr>
+          <tr><th scope="row">トークンを使い手に結びつける</th><td>盗まれたトークンを別の場所で使われないよう、使い手の鍵と結びつける仕組みを使う</td></tr>
+          <tr><th scope="row">許可の範囲を絞る</th><td>アクセストークンの範囲を、必要な操作とAPIに絞る</td></tr>
+          </tbody></table></div>
+          <p>これらは、主にアプリやサービスを作る側の勧めです。会社として使う側は、SaaSや連携アプリを選ぶときに、こうした方式に対応しているかを確かめます。実装の詳細は第20章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="consent" aria-labelledby="h-consent">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-consent">同意の画面が狙われる</h2></div>
+        <div class="article-content">
+          <p>OAuthの同意の画面は、本物の認可サーバーが表示します。そこを悪用するのが<strong>同意フィッシング</strong>（consent phishing）です。攻撃者は、もっともらしい名前のアプリを作って認可サーバーに登録し、メールのリンクで利用者を本物の同意の画面に案内して、メールやファイルを読む広い範囲の許可を求めます。Microsoftは、同意の画面は正規の事業者が表示しているため、利用者が許可してしまいやすいと説明しています。</p>
+          <p>パスワードを盗むわけではないため、パスワードを変えても、多要素認証を使っていても、許可を取り消すまでアプリはデータに届きます。会社としての備えは、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-17　会社としての連携アプリの管理</caption>
+          <thead><tr><th scope="col">備え</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">社員が許可できる範囲を絞る</th><td>社員が自分で許可できるのは、提供元が確かめられたアプリの、影響の小さい範囲だけにする。それ以外は、管理者の承認を申請する形にする</td></tr>
+          <tr><th scope="row">許可の一覧を定期的に見る</th><td>会社のアカウントで許可されているアプリと範囲の一覧を出し、使い道に見合わない広い範囲のものや、使われていないものを取り消す（17.10）</td></tr>
+          <tr><th scope="row">名前や見た目で信頼しない</th><td>アプリの名前や表示されるURLは、本物に似せられる。提供元の確認の印と、求めている範囲を見る</td></tr>
+          <tr><th scope="row">取り消しを手順に入れる</th><td>乗っ取り、退職、怪しいアプリの発見のときに、許可とトークンを取り消す（5.10、17.11）</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>同意の画面は、本物のサービスが表示しているのだから、そこで許可したアプリは安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>画面が本物でも、許可を求めているアプリが本物とは限りません。同意フィッシングは、本物の画面で、攻撃者のアプリに許可を出させる手口です。アプリの提供元と、求めている範囲が使い道に見合うかを確かめます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">日程調整のアプリが、全部のメールを読めた</p>
+          <p>情報システム担当者が、会社のアカウントで許可されている連携アプリの一覧を出すと、社員が自分で許可したアプリが23ありました。そのうち12は、取引先との日程を合わせるためのアプリでした。11はカレンダーの読み書きだけを求めていましたが、1つは、提供元が確かめられず、すべてのメールの読み取りと送信を求めるものでした。</p>
+          <p>許可していた営業部の社員に聞くと、展示会の後に届いた「日程の候補をお送りします」というメールのリンクから許可したものでした。担当者は、相談先と一緒にそのアプリの許可とトークンを取り消し、アプリがメールを読んだ記録を確かめました。読まれたメールがあったため、その範囲を一覧にして社長に報告しました。社員には、パスワードではなく許可を狙う手口だったことを説明し、責めずに報告に感謝しました。</p>
+          <p>そのうえで、社員が自分で許可できるのは、提供元が確かめられたアプリのカレンダーやプロフィールの読み取りなどの影響の小さい範囲だけにし、それ以外は担当者の承認を申請する形にしました。使っている日程調整のアプリは一つに決めて、会社で承認しました。許可の一覧は、17.10の見直しで四半期ごとに確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SAMLとOpenID Connectは「誰か」を受け渡し、OAuth 2.0は「アプリに何を許すか」を受け渡す。アクセストークンは誰かの証明ではない</li>
+            <li>OAuthでは、利用者が同意の画面で範囲を確かめて許可し、アプリはパスワードを受け取らずに、範囲と期限のあるアクセストークンでAPIを呼ぶ</li>
+            <li>多くのトークンは持っている人が使える。リフレッシュトークンは長く使われうる。乗っ取りや退職のときはトークンも無効にする</li>
+            <li>RFC 9700は、認可コードとPKCE、パスワードを渡す方式の不使用、戻り先の厳密な確認、トークンの結びつけ、範囲の絞り込みを勧める</li>
+            <li>同意フィッシングは本物の画面で攻撃者のアプリに許可させる。社員が許可できる範囲を絞り、許可の一覧を見直し、取り消しを手順に入れる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>OAuth 2.0</dt><dd>アプリに、利用者のデータへの範囲と期限を決めた許可（アクセストークン）を渡すための枠組み（RFC 6749）。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>OpenID Connect<small>OIDC</small></dt><dd>OAuth 2.0の上に認証を加え、IDトークンで利用者が誰かを受け渡す規格。</dd></div>
+            <div class="terms__item"><dt>SAML 2.0<small>Security Assertion Markup Language</small></dt><dd>XMLの署名されたアサーションで、認証の結果を受け渡す規格。</dd></div>
+            <div class="terms__item"><dt>アクセストークン<small>access token</small></dt><dd>APIを呼ぶための、範囲と期限のある許可。持っている人が使える形が多い。</dd></div>
+            <div class="terms__item"><dt>リフレッシュトークン<small>refresh token</small></dt><dd>利用者に聞かずに新しいアクセストークンをもらうためのもの。期限が長く、盗まれると長く使われる。</dd></div>
+            <div class="terms__item"><dt>同意フィッシング<small>consent phishing</small></dt><dd>本物の同意の画面で、攻撃者のアプリに広い範囲の許可を出させる手口。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">OAuth 2.0のアクセストークンの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>利用者が誰かを証明する、ログインのための証明書</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>利用者のパスワードを暗号化したもの</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>アプリに、利用者のデータへの決めた範囲と期限の操作を許す許可</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　アクセストークンは「何をしてよいか」の許可です。誰かを確かめるには、OpenID ConnectやSAMLを使います。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">OAuthの流れで、利用者がアプリにパスワードを渡さずに済む理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>利用者は認可サーバーにログインして同意し、アプリはトークンだけを受け取るから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>アプリが、パスワードを自動で推測するから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>アプリは、利用者のデータを使わないから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　アプリには、範囲と期限のあるトークンが渡されます。<a href="#oauth">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">連携アプリに渡したトークンは、利用者がパスワードを変えれば、必ずすべて使えなくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　トークンは、パスワードを変えても使えることがあります。乗っ取りや退職のときは、トークンも無効にします。<a href="#tokens">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員から「日程調整のアプリを許可したら、すべてのメールの読み取りと送信を求められていた」と報告がありました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>報告に感謝し、許可とトークンを取り消して、アプリがメールを読んだ記録を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>パスワードを変えれば十分なので、許可はそのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本物の同意の画面だったので、問題はないと伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　同意フィッシングでは、パスワードを変えても、許可を取り消すまでアプリはデータに届きます。<a href="#consent">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">同意フィッシングへの会社としての備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社員が、どんなアプリにも、どんな範囲でも自由に許可できるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員が許可できる範囲を、提供元が確かめられたアプリの影響の小さい範囲に絞り、それ以外は承認の申請にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>アプリの名前が有名な会社に似ていれば、許可してよいと案内する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　名前や見た目は似せられます。提供元と範囲で判断し、許可の一覧を定期的に見直します。<a href="#consent">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>APIの仕組みとアクセストークン：<a href="ch04-05.html">4.5 APIの仕組み</a></li>
+              <li>認証・認可とトークンの実装：第20章「安全な設計と開発」</li>
+              <li>乗っ取られたアカウントと連携アプリへの対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>規格とトークンで、入口と許可の受け渡しは整いました。では、その入口で、利用者や端末や場所を見て「今回は通すか」を判断するには、どうすればよいのでしょうか。次の節では、条件付きアクセスを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SAML V2.0」（OASIS、2005年3月の標準の文書群、https://docs.oasis-open.org/security/saml/v2.0/）：SAML 2.0の中核、バインディング、プロファイルなどの文書</li>
+            <li>「RFC 6749 The OAuth 2.0 Authorization Framework」（IETF、2012年10月、https://www.rfc-editor.org/info/rfc6749）</li>
+            <li>「RFC 9700 Best Current Practice for OAuth 2.0 Security」（IETF、2025年1月、https://www.rfc-editor.org/info/rfc9700）：RFC 6749などの守り方の更新と、安全でない使い方を勧めないこと、認可コードとPKCE、インプリシットを使わないこと、パスワードを渡す方式を使わないこと、戻り先の厳密な確認、トークンの使い手への結びつけ、範囲の絞り込み</li>
+            <li>「OpenID Specifications」（OpenID Foundation、https://openid.net/developers/specs/）：OpenID Connect Coreの役割、OpenID Connect Core 1.0 incorporating errata set 2 がISO/IEC 26131:2024として発行されたこと</li>
+            <li>「Steal Application Access Token (T1528)」（MITRE ATT&amp;CK、v20.1、https://attack.mitre.org/techniques/T1528/）：アクセストークンを盗む手口、攻撃者のアプリに許可させる手口、リフレッシュトークン</li>
+            <li>「Protect against consent phishing」（Microsoft Learn、2026年12月7日更新、https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing）：同意フィッシングの説明、利用者の同意の設定を提供元が確かめられたアプリと影響の小さい範囲に絞ること、許可の定期的な確認、名前やURLで信頼しないこと。製品名は仕組みを理解するための例として挙げています</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-07.html"><small>PREV</small>17.7 ID連携</a>
+          <a class="next" href="ch17-09.html"><small>NEXT</small>17.9 条件付きアクセス</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

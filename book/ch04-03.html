@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.3 URL・ドメイン・DNSの関係 | 第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="URLの各部分の意味、ドメイン名の階層と持ち主の読み取り方、URLからDNSで接続先が決まる流れ、使い終わったDNSの設定が残ることの危険を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch04-index.html">第4章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch04-index.html">第4章 Webとクラウドの基礎</a></li>
+          <li aria-current="page">4.3 URL・ドメイン・DNSの関係</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第4章 Webとクラウドの基礎</span>
+          <span class="article-hero__no">SECTION 4.3</span>
+        </div>
+        <h1 class="article-hero__title">URL・ドメイン・DNSの関係</h1>
+        <p class="article-hero__lead">メールのリンクを開く前に「URLを確かめましょう」とよく言われます。しかし、URLのどこを見れば、接続先が本物かを判断できるのでしょうか。この節では、URLを部分に分けて読み、ドメイン名の持ち主を見分ける方法と、3.8で学んだDNSとのつながりを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#url">URLの構造</a></li>
+            <li><a href="#domain">ドメイン名の階層と持ち主</a></li>
+            <li><a href="#dns">URLからDNSへ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="url" aria-labelledby="h-url">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-url">URLの構造</h2></div>
+        <div class="article-content">
+          <p><strong>URL</strong>（Uniform Resource Locator）は、インターネット上の情報の場所を示す書き方です。次のURLを例に、部分ごとの意味を見ます。</p>
+          <pre class="code"><code>https://shop.example.com:443/products/list?category=pen#top</code></pre>
+          <div class="table-wrap"><table>
+          <caption>表4-6　URLの各部分</caption>
+          <thead><tr><th scope="col">部分</th><th scope="col">例</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">スキーム</th><td><code>https</code></td><td>どの方法でやり取りするか（<a href="ch03-10.html#https">3.10</a>）</td></tr>
+          <tr><th scope="row">ホスト名</th><td><code>shop.example.com</code></td><td>接続先の名前。DNSでIPアドレスを調べる対象になる</td></tr>
+          <tr><th scope="row">ポート番号</th><td><code>443</code></td><td>接続先のどのサービスか（<a href="ch03-07.html#port">3.7</a>）。httpsなら443、httpなら80が決まりで、その場合は普通は省略される</td></tr>
+          <tr><th scope="row">パス</th><td><code>/products/list</code></td><td>サーバーの中の、どの情報か</td></tr>
+          <tr><th scope="row">クエリ</th><td><code>?category=pen</code></td><td>サーバーに渡す追加の条件。検索の言葉などが入る</td></tr>
+          <tr><th scope="row">フラグメント</th><td><code>#top</code></td><td>ページの中の位置。サーバーには送られず、ブラウザーの中だけで使われる</td></tr>
+          </tbody></table></div>
+          <p>4.2で学んだ<strong>オリジン</strong>は、このうちスキーム、ホスト名、ポート番号の組み合わせです。<code>https://shop.example.com</code> と <code>https://www.example.com</code> は、ホスト名が違うため、別のオリジンとして扱われます。</p>
+          <h3 class="article-h3">URLに秘密を入れない</h3>
+          <p>HTTPSでは、パスとクエリも暗号化されて送られます。しかし、URLはブラウザーの履歴やWebサーバーのアクセスログに残り、画面の共有やスクリーンショットで人の目にも触れます。<span class="marker">パスワードや個人情報などの秘密は、URLに入れて送らない</span>ように作るのが基本です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="domain" aria-labelledby="h-domain">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-domain">ドメイン名の階層と持ち主</h2></div>
+        <div class="article-content">
+          <p>3.8で学んだように、ドメイン名は右から左へ、大きな区分から小さな区分へと並んでいます。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-7　ドメイン名の区分（shop.example.com の場合）</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">例</th><th scope="col">決める人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">トップレベルドメイン</th><td><code>com</code></td><td>国際的な取り決めで定められている。<code>jp</code>、<code>com</code>、<code>org</code>など</td></tr>
+          <tr><th scope="row">登録したドメイン</th><td><code>example.com</code></td><td>登録の窓口（レジストラ）を通じて、申し込んだ人が登録する</td></tr>
+          <tr><th scope="row">サブドメイン</th><td><code>shop</code></td><td>登録したドメインの持ち主が、自由に作れる</td></tr>
+          </tbody></table></div>
+          <p><code>co.jp</code> のように、二段で一つの区分になっているものもあります。この場合、持ち主を示すのは、その左にある名前です。</p>
+          <p>大切なのは、<span class="marker">サブドメインは、登録したドメインの持ち主なら、どんな名前でも作れる</span>ことです。つまり、URLの左の方に有名な会社名が書かれていても、その会社のサイトとは限りません。</p>
+          <h3 class="article-h3">持ち主を読み取る</h3>
+          <p>次の表では、あおば商事のドメイン名を、架空の <code>aoba-shoji.example</code> として、持ち主の読み取り方を確かめます。<code>evil.example</code> は、あおば商事とは関係のない第三者のドメインとします。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-8　URLとドメインの持ち主</caption>
+          <thead><tr><th scope="col">URL</th><th scope="col">ホスト名の持ち主</th><th scope="col">読み取り方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><code>https://www.aoba-shoji.example/</code></th><td>あおば商事</td><td>トップレベルドメインのすぐ左が <code>aoba-shoji</code></td></tr>
+          <tr><th scope="row"><code>https://login.aoba-shoji.example.evil.example/</code></th><td>第三者</td><td>右から読むと <code>evil.example</code>。<code>aoba-shoji</code> はその中のサブドメインにすぎない</td></tr>
+          <tr><th scope="row"><code>https://evil.example/aoba-shoji.example/login</code></th><td>第三者</td><td>ホスト名は <code>evil.example</code>。<code>aoba-shoji.example</code> はパスの一部</td></tr>
+          <tr><th scope="row"><code>https://aoba-shoji.example@evil.example/</code></th><td>第三者</td><td><code>@</code> より前はホスト名ではない。接続先は <code>evil.example</code></td></tr>
+          </tbody></table></div>
+          <p>最後の例の <code>@</code> を使う書き方は、HTTPの仕様（RFC 9110）でも、接続先をごまかすためにフィッシングで使われるおそれがあると注意されています。見た目の似た文字を使う偽のドメイン名や、偽サイトの見分け方は、第7章で学びます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">ホスト名を、右から読む</p>
+          <p>URLを確かめるときは、スキームの後ろから最初の <code>/</code> までのホスト名を取り出し、右から読んで、登録したドメインが本物かどうかを確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="dns" aria-labelledby="h-dns">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-dns">URLからDNSへ</h2></div>
+        <div class="article-content">
+          <p>ブラウザーは、URLからホスト名を取り出し、DNSでIPアドレスを調べます（<a href="ch03-08.html#flow">3.8</a>）。このとき使われるのが、3.8で学んだDNSのレコードです。</p>
+          <ul class="dot-list">
+          <li><b>Aレコード・AAAAレコード</b>：ホスト名に、IPアドレスを直接結びつける</li>
+          <li><b>CNAMEレコード</b>：ホスト名に、別のホスト名を結びつける。クラウドサービスやWebサイトの配信サービスを使うとき、自社のサブドメインを、事業者が用意したホスト名に向けるためによく使われる</li>
+          </ul>
+          <p>たとえば、<code>campaign.aoba-shoji.example</code> をCNAMEで外部のサービスのホスト名に向けると、利用者には自社のドメイン名のまま、外部のサービスのページが表示されます。</p>
+          <h3 class="article-h3">使い終わったDNSの設定が残る危険</h3>
+          <p>外部のサービスの契約をやめても、DNSのCNAMEレコードを消し忘れると、自社のサブドメインが、もう使っていない向け先を指したまま残ります。このような設定を、宙に浮いたDNSの設定（dangling DNS）と呼びます。</p>
+          <p>サービスによっては、その向け先の名前を、別の利用者が新しく取得できることがあります。そうなると、<span class="marker">自社のドメイン名のまま、第三者が用意した内容が表示される</span>おそれがあります。これを<strong>サブドメインの乗っ取り</strong>と呼びます。利用者から見ると、URLは本物の会社のドメインなので、偽物と気付くのは困難です。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">終わったはずのキャンペーンサイト</p>
+          <p>情報システム担当者は、3.8で見直したドメインの管理画面で、DNSのレコードを一覧にしました。すると、以前のキャンペーンで使った <code>campaign.aoba-shoji.example</code> のCNAMEレコードが、契約をやめた外部のサービスを指したまま残っていました。</p>
+          <p>担当者は、不要になったレコードを削除しました。そして、DNSのレコードを情報資産台帳に加え、レコードごとに、目的、担当者、使い終わる予定日を書き、外部のサービスの契約をやめるときは、DNSの設定も見直す手順にしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>URLは、スキーム、ホスト名、ポート番号、パス、クエリ、フラグメントからなる</li>
+            <li>URLは履歴やログに残るため、秘密をURLに入れて送らない</li>
+            <li>ドメイン名は右から読む。サブドメインは、登録したドメインの持ち主が自由に作れる</li>
+            <li>ブラウザーはホスト名をDNSで調べる。CNAMEは、自社の名前を外部のサービスに向けるときに使われる</li>
+            <li>使い終わったDNSの設定が残ると、自社のドメイン名のまま第三者の内容が表示されるおそれがある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>URL<small>Uniform Resource Locator</small></dt><dd>インターネット上の情報の場所を示す書き方。</dd></div>
+            <div class="terms__item"><dt>ホスト名</dt><dd>URLの中の、接続先の名前。DNSでIPアドレスを調べる対象。</dd></div>
+            <div class="terms__item"><dt>サブドメイン</dt><dd>登録したドメインの持ち主が、その左側に自由に作れる名前。</dd></div>
+            <div class="terms__item"><dt>レジストラ</dt><dd>ドメイン名の登録を受け付ける窓口となる事業者。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CNAMEレコード</dt><dd>ホスト名に、別のホスト名を結びつけるDNSのレコード。</dd></div>
+            <div class="terms__item"><dt>サブドメインの乗っ取り</dt><dd>使い終わったDNSの設定を悪用され、自社のドメイン名で第三者の内容が表示されること。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem"><code>https://shop.example.com/list?item=10#review</code> のうち、サーバーに送られず、ブラウザーの中だけで使われる部分はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span><code>?item=10</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span><code>#review</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span><code>/list</code></span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　フラグメントはページの中の位置を示し、サーバーには送られません。クエリは送られ、ログにも残ります。<a href="#url">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事（<code>aoba-shoji.example</code>）を名乗るメールに、次のURLが書かれていました。あおば商事が持つドメインのURLはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span><code>https://aoba-shoji.example.evil.example/login</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span><code>https://aoba-shoji.example@evil.example/</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span><code>https://support.aoba-shoji.example/login</code></span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ホスト名を取り出して右から読みます。Cのホスト名は <code>support.aoba-shoji.example</code> で、あおば商事のサブドメインです。<a href="#domain">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">登録したドメインの持ち主は、そのドメインの左側に、どんな名前のサブドメインでも作ることができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　そのため、URLの左の方に有名な会社名が書かれていても、その会社のサイトとは限りません。<a href="#domain">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">外部のサービスで作ったキャンペーンサイトの契約を終了しました。自社のサブドメインがそのサービスを指すCNAMEレコードは、まだ残っています。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>サイトはもう見られないので、レコードはそのままでよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>不要になったレコードを削除し、契約の終了時にDNSも見直す手順にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>レコードのことは、ドメインの登録の窓口がすべて管理してくれる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　使い終わったDNSの設定が残ると、自社のドメイン名のまま、第三者の内容が表示されるおそれがあります。<a href="#dns">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>見た目の似たドメイン名と、偽サイトの見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>DNSとドメインの安全な管理、レジストラとDNS事業者の保護：第16章「メールとドメインのセキュリティ」</li>
+            </ul>
+            <p>URLでつながったブラウザーとサーバーは、何度もやり取りを繰り返します。次の節では、サーバーがそのやり取りの相手を覚えておくための、Cookieとセッションを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 3986「Uniform Resource Identifier (URI): Generic Syntax」（IETF、2005年1月、https://www.rfc-editor.org/rfc/rfc3986）：URLの構造</li>
+            <li>RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）：既定のポート番号、<code>@</code> を含むURLへの注意（4.2.4節）</li>
+            <li>RFC 6454「The Web Origin Concept」（IETF、2011年12月、https://www.rfc-editor.org/rfc/rfc6454）：オリジン</li>
+            <li>「Prevent dangling DNS entries and avoid subdomain takeover」（Microsoft Learn、2026年7月更新、https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover）：サブドメインの乗っ取り</li>
+            <li><code>example.com</code> と <code>.example</code> は、説明用に予約された名前（RFC 2606）です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-02.html"><small>PREV</small>4.2 ブラウザーとWebサーバー</a>
+          <a class="next" href="ch04-04.html"><small>NEXT</small>4.4 Cookieとセッション</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

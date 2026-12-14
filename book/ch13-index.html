@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性とは何か、設計上の欠陥と実装上の欠陥、設定ミス、既知の脆弱性と未知の脆弱性、ゼロデイ脆弱性、CVE・CWE・CVSS、脆弱性情報の読み方、PoCとエクスプロイト、パッチ管理、優先順位付け、脆弱性が悪用されるまでの流れを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+            <li aria-current="page">第13章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第3部 サイバー攻撃の仕組み</span>
+          <span class="ch-hero__chapter">CHAPTER 13</span>
+        </div>
+        <h1 class="ch-hero__title">脆弱性とエクスプロイト</h1>
+        <p class="ch-hero__lead">第10章から第12章では、マルウェア、ネットワーク、Webアプリケーションへの攻撃を学びました。その多くは、ソフトウェアや機器、設定のどこかにある弱点を突いていました。この章では、その弱点である脆弱性がどこで生まれ、どのように知られ、番号と点数で表され、突く方法が広まり、悪用されていくのかを学びます。そして、次々に届く脆弱性の情報を読み、何から、いつまでに直すかを決め、修正を当て続ける仕組みを整理します。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「点数の高い順に、全部直せばいいだろう」</h2>
+          <p>あおば商事の情報システム担当者は、11.9で、VPN装置の提供元の脆弱性情報と、JPCERT/CCの注意喚起の配信に登録しました。制作会社からも、Webサイトの管理画面の更新の記録が毎月届くようになりました。すると、脆弱性の知らせが、毎週のように届くようになりました。</p>
+          <p>ある週には、三つの知らせが重なりました。Webサイトの管理画面のソフトウェアの追加機能に、深刻度の点数（CVSS）が9.8の脆弱性。本社のVPN装置に、点数が7.5の脆弱性。本社の複合機のファームウェアに、点数が中程度の脆弱性。VPN装置の知らせには、「悪用を確認している」と書かれていました。</p>
+          <p>担当者が相談すると、社長は言いました。「10点満点で点数が付いているなら、点数の高い順に直していけばいい。まず9.8の追加機能からだ。点数の低いものは後回しでいいだろう。それに、更新を入れれば、それで終わりだよね」。担当者は、どれを先に、いつまでに直すべきか、更新の後に何を確かめるべきかを、うまく説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>脆弱性はなぜ生まれ、どのように悪用されるのでしょうか。次々に届く脆弱性の情報の中から、どれを、いつまでに、どのように直せばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>脆弱性が被害につながる条件と、設計上の欠陥、実装上の欠陥、設定ミスの違いを説明できる</li>
+            <li>既知の脆弱性、未知の脆弱性、ゼロデイ脆弱性の違いと、見つかった脆弱性が調整されて公表される流れを説明できる</li>
+            <li>CVE、CWE、CVSSの役割を区別し、脆弱性の情報から、自社との関係、悪用の状況、解決策と回避策を読み取れる</li>
+            <li>PoCとエクスプロイトの違いと、守る側がPoCを扱うときの注意を説明できる</li>
+            <li>深刻度、悪用の状況、外から届くか、資産の重要さで優先順位を決め、パッチ管理の流れと、修正の後の侵害の確認を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-04.html">第1章 1.4 脅威・脆弱性・リスクの違い</a></li>
+              <li><a href="ch04-09.html">第4章 4.9 共有責任モデル</a></li>
+              <li><a href="ch06-01.html">第6章 6.1 OSとアプリのアップデート</a></li>
+              <li><a href="ch09-07.html">第9章 9.7 攻撃対象領域</a></li>
+              <li><a href="ch09-09.html">第9章 9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li><a href="ch11-09.html">第11章 11.9 VPNを狙う攻撃</a></li>
+              <li><a href="ch12-13.html">第12章 12.13 OWASP Top 10の活用</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch13-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">脆弱性とは何か</span><span class="lesson__desc">脆弱性の定義とこの章で扱う範囲、脆弱性がなくならない理由、被害につながる条件を学び、章全体の地図を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">設計上の欠陥と実装上の欠陥</span><span class="lesson__desc">仕様どおりに作っても弱い設計の欠陥と、正しい設計を誤って作る実装の欠陥の違い、見つけ方と直し方の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">設定ミス</span><span class="lesson__desc">作りに欠陥がなくても設定の誤りが入口になる理由と、よくある設定ミス、仕組みで防ぐ方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">既知の脆弱性と未知の脆弱性</span><span class="lesson__desc">知られている脆弱性と知られていない脆弱性の違い、調整された開示と日本の届け出の仕組み、気付いたときの行動を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ゼロデイ脆弱性</span><span class="lesson__desc">修正が出る前から悪用される脆弱性の意味と、狙われる製品の傾向、修正がない間に守る側ができることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">CVE・CWE・CVSS</span><span class="lesson__desc">脆弱性の番号、弱点の種類、深刻度の点数の役割の違いと、CVSS v4.0の点数をリスクそのものと読まない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">脆弱性情報の読み方</span><span class="lesson__desc">脆弱性の情報の入手先と、影響を受ける版、悪用の状況、解決策と回避策の読み取り方、確認票の作り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">PoCとエクスプロイト</span><span class="lesson__desc">脆弱性を示すコードと突くコードの違い、公開が持つ意味と限界、組み合わせと権限昇格、PoCを扱うときの注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">パッチ管理</span><span class="lesson__desc">組織で修正を当て続けるための流れ、定期と緊急の計画、当てられないときの扱い、委託先との分担を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">脆弱性の優先順位付け</span><span class="lesson__desc">CVSS、KEV、EPSS、外から届くか、資産の重要さを組み合わせて、何から、いつまでに直すかを決める方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch13-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">脆弱性を悪用されるまでの流れ</span><span class="lesson__desc">時間の流れと攻撃者の行動の両方から、脆弱性が悪用されるまでを整理し、脆弱性管理を回し続ける仕組みを確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch13-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第13章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-summary.html"><small>PREV</small>第12章 章末</a>
+          <a class="next" href="ch13-01.html"><small>NEXT</small>13.1 脆弱性とは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

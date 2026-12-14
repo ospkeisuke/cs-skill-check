@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38.7 スクリプトによる自動化 | 第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="手作業の確認を、スクリプトで正確に繰り返せる形にする技術を学びます。自動化に向く作業と、読み取りだけの自動化と変える自動化の違い、安全なスクリプトの八つの決まり、PowerShellの試しの実行と実行ポリシーの位置づけを確かめ、あおば商事の担当者が毎週の確認をスクリプトにする場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch38-index.html">第38章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch38-index.html">第38章 プロに必要な技術力</a></li>
+          <li aria-current="page">38.7 スクリプトによる自動化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第38章 プロに必要な技術力</span>
+          <span class="article-hero__no">SECTION 38.7</span>
+        </div>
+        <h1 class="article-hero__title">スクリプトによる自動化</h1>
+        <p class="article-hero__lead">担当者は、毎週月曜日に、定義の更新が止まった端末や、設定の基準を満たさない端末を確かめています（14.2、14.9）。こうした決まった確認は、手作業のままだと、見落としと手間が積み重なります。この節では、作業を正確に繰り返せる形にし、何を確かめたかを記録に残す、スクリプトによる自動化を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">自動化に向く作業</a></li>
+            <li><a href="#rules">安全なスクリプトの八つの決まり</a></li>
+            <li><a href="#example">読み取りだけの確認のスクリプト</a></li>
+            <li><a href="#aoba">毎週の確認を、スクリプトにする</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">自動化に向く作業</h2></div>
+        <div class="article-content">
+          <p><strong>スクリプト</strong>は、命令を並べて、決まった作業を自動で行わせる短いプログラムです。PowerShell（38.1）、Linuxのシェル（38.2）、Python（38.6）などで書きます。自動化に向くのは、決まった手順で、何度も繰り返し、結果を残す必要がある作業です。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-17　自動化に向く作業の例</caption>
+          <thead><tr><th scope="col">作業</th><th scope="col">自動化の効果</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">決まった確認（更新の止まった端末、基準の外れ）</th><td>毎回同じ条件で確かめ、見落としが減る</td><td>条件そのものが正しいかを、ときどき人が確かめる</td></tr>
+          <tr><th scope="row">一覧の突き合わせ（台帳とIdP、名簿とアカウント）</th><td>件数が多くても速く、差だけを人が見られる</td><td>名前の書き方のゆれで、違うものを同じと見なさない</td></tr>
+          <tr><th scope="row">記録の取り出しと集計</th><td>同じ問い合わせを毎月繰り返せる（38.9）</td><td>時刻の表し方をそろえる（23.4）</td></tr>
+          <tr><th scope="row">設定の外れの確認</th><td>多くの資源の設定を一度に確かめられる（18.8）</td><td>読み取りだけの権限で動かす</td></tr>
+          <tr><th scope="row">対応の手順（隔離、セッションの取り消し）</th><td>夜間でも早く動ける（23.6）</td><td>自動で行ってよい操作を前もって決める（表23-12）</td></tr>
+          </tbody></table></div>
+          <p>自動化には、<b>読み取りだけの自動化</b>（確かめて、結果を残す）と、<b>変える自動化</b>（設定を変える、アカウントを止める）があります。変える自動化は、誤りがあると、多くの端末やアカウントに一度に影響します。<span class="marker">自動化は、読み取りだけのものから始める</span>のが基本です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">安全なスクリプトの八つの決まり</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>読み取りから始める</b><span>まず、表示して結果を残すだけのスクリプトにする。変える処理は、読み取りの結果を人が確かめてから加える。</span></div></li>
+          <li><div><b>変える前に試しの実行をする</b><span>何が起きるかを表示だけして止める試しの実行を用意する。PowerShellでは -WhatIf と -Confirm が使える。</span></div></li>
+          <li><div><b>専用の、権限を絞った認証情報を使う</b><span>人のアカウントではなく、必要な読み取りだけを許した専用のアカウントにする（17.9）。</span></div></li>
+          <li><div><b>秘密をスクリプトに書かない</b><span>パスワードやAPIキーは、OSの資格情報を保管する仕組みやシークレットの保管庫に置く（18.7、20.8）。</span></div></li>
+          <li><div><b>何をしたかを記録する</b><span>いつ、何を対象に、何件を確かめ、結果はどうだったかを残す。</span></div></li>
+          <li><div><b>失敗したら止めて知らせる</b><span>途中の誤りを無視して先へ進まない。止まったことに人が気付けるようにする。</span></div></li>
+          <li><div><b>版で管理し、レビューを受ける</b><span>変更の前後を比べられる形で保存し、書いた人以外が確かめる（20.9）。</span></div></li>
+          <li><div><b>持ち主と止め方を決める</b><span>誰のスクリプトで、どこで動き、止めるにはどうするかを一覧に残す。</span></div></li>
+          </ol>
+          <p>PowerShellの -WhatIf は、命令を実行せずに、何が起きるかを表示する、危険を減らすためのパラメーターです。Microsoftの文書は、システムや利用者のデータに危険のある命令の多くが、-WhatIf と -Confirm を備えていると説明しています。</p>
+          <h3 class="article-h3">実行ポリシーは、守りの境界ではない</h3>
+          <p>Windowsでは、PowerShellのスクリプトをどの条件で動かすかを、<strong>実行ポリシー</strong>で決められます。ただし、Microsoftは、実行ポリシーは<b>セキュリティの境界ではない</b>と明記しています。利用者が、スクリプトの中身を命令として直接打ち込めば、ポリシーを簡単に回避できるからです。実行ポリシーは、うっかり動かしてしまうことを防ぐ決まりと考えます。</p>
+          <p>スクリプトを使った攻撃への守りは、アプリケーション制御（14.4）、スクリプトへの署名（21.9）、PowerShellのスクリプトの記録（23.2）と、記録を見る監視を重ねて作ります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>自動化すれば、人が確かめる必要はなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>スクリプトは、書かれた条件を正確に繰り返すだけです。条件が古くなったり、入力の形が変わったりすると、正確に間違え続けます。結果の件数が急に0になった、急に増えたといった変化に、人が気付けるようにしておきます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="example" aria-labelledby="h-example">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-example">読み取りだけの確認のスクリプト</h2></div>
+        <div class="article-content">
+          <p>次の例は、端末管理の仕組みから書き出した端末の一覧（CSVのファイル）を読み、定義の更新が決めた日数より古い端末を書き出すスクリプトです。読み取りだけで、端末にも管理の仕組みにも何も変えません。</p>
+          <p class="code-label">PowerShell（読み取りだけのスクリプトの例）</p>
+          <pre class="code"><code>param(
+  [Parameter(Mandatory)] [string]$InputCsv,   # list exported from the device manager
+  [int]$Days = 7
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"              # stop on any error
+
+$limit   = (Get-Date).AddDays(-$Days)
+$devices = Import-Csv -Path $InputCsv
+# LastDefinitionUpdate is expected in yyyy-MM-dd format
+$stale   = @($devices | Where-Object { [datetime]$_.LastDefinitionUpdate -lt $limit })
+
+$out = "stale-devices-{0:yyyyMMdd}.csv" -f (Get-Date)
+$stale | Select-Object DeviceName, Owner, LastDefinitionUpdate |
+  Export-Csv -Path $out -NoTypeInformation -Encoding UTF8
+
+# record what was checked and the result
+$line = "{0:s} checked={1} stale={2} input={3}" -f
+  (Get-Date), $devices.Count, $stale.Count, $InputCsv
+Add-Content -Path "check-log.txt" -Value $line</code></pre>
+          <ul class="dot-list">
+          <li><b>入力を受け取る</b>：読み込むファイルと日数を、スクリプトの外から渡す。中に書き込まない</li>
+          <li><b>誤りで止める</b>：<code>$ErrorActionPreference = "Stop"</code> で、途中の誤りを無視しない</li>
+          <li><b>日付の形を決める</b>：日付の書き方は地域の設定で読み方が変わることがあるため、入力の形を決めておく</li>
+          <li><b>記録を残す</b>：確かめた件数と、外れた件数と、入力のファイルを、1行ずつ残す</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>インターネットで見つけたスクリプトを、中身を読まずに会社の端末で動かしてはいけません。業務でスクリプトを動かすときは、情報システム担当者の承認を得て、検証環境と架空のデータで試してからにします。会社の記録や一覧のファイルを、私物の端末や個人のクラウドに持ち出して試さないでください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">毎週の確認を、スクリプトにする</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「何を確かめたかが、毎週1行で残る」</p>
+          <p>担当者は、毎週月曜日に、端末管理の仕組みから端末の一覧を書き出し、表計算のソフトで絞り込んで、定義の更新が7日以上止まった端末を確かめていました（14.2）。作業には30分ほどかかり、確かめた件数は、どこにも残っていませんでした。</p>
+          <p>担当者は、Section 03の形のスクリプトを書き、まず検証環境で、架空の端末の名前と日付だけの一覧（27.8）を使って試しました。日付が「12/1/2026」の形で入った行で止まることがわかり、端末の管理の仕組みの書き出しの設定を「2026-12-01」の形にそろえました。</p>
+          <p>スクリプトは、相談先にレビューしてもらいました。相談先からは、「端末管理の仕組みのAPIから直接取り出すこともできるが、そのためには新しい認証情報が要る。今は手で書き出したファイルを読む形のほうが、守る秘密が増えない」と助言がありました。担当者は、APIを使うことにしたときは、読み取りだけの専用の認証情報をOSの資格情報を保管する仕組みに置き（20.8）、APIと連携の一覧（12.12）に加えることを、手順書に書きました。</p>
+          <p>スクリプトは、版の番号と変更の記録を付けて、ファイル共有のサービスの情報システムのフォルダーに置き、持ち主を担当者、代わりを総務部長にしました。最初の月の4回の結果は、手作業の確認と一致しました。総務部長は、「毎週、何台を確かめて何台が外れたかが1行で残るので、監査（33.11）のときにも見せられる」と言いました。</p>
+          <p>技術の表の7行目には、「自動化：読み取りだけのスクリプトから始め、記録を1行で残す。練習は検証環境と架空のデータで」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>スクリプトは、決まった作業を自動で行わせる短いプログラム。決まった手順で、繰り返し、結果を残す作業が自動化に向く</li>
+            <li>自動化は、読み取りだけのものから始める。変える自動化は、誤りが多くの端末やアカウントに一度に及ぶ</li>
+            <li>安全なスクリプトは、読み取りから始め、試しの実行をし、専用の権限を絞った認証情報を使い、秘密を書かず、記録し、失敗で止めて知らせ、版で管理してレビューを受け、持ち主と止め方を決める</li>
+            <li>PowerShellの実行ポリシーはセキュリティの境界ではない。スクリプトへの守りは、アプリケーション制御、署名、記録と監視を重ねて作る</li>
+            <li>スクリプトは条件を正確に繰り返すだけで、条件が古くなれば正確に間違え続ける。結果の変化に人が気付けるようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>スクリプト<small>script</small></dt><dd>命令を並べて、決まった作業を自動で行わせる短いプログラム。</dd></div>
+            <div class="terms__item"><dt>試しの実行<small>dry run</small></dt><dd>命令を実行せずに、何が起きるかだけを表示して止めること。PowerShellでは -WhatIf。</dd></div>
+            <div class="terms__item"><dt>実行ポリシー<small>execution policy</small></dt><dd>PowerShellのスクリプトをどの条件で動かすかの決まり。Microsoftはセキュリティの境界ではないとしている。</dd></div>
+            <div class="terms__item"><dt>SOAR<small>Security Orchestration, Automation and Response</small></dt><dd>監視の知らせに応じた対応の手順を自動で行う仕組み。自動で行ってよい操作を前もって決める。<span class="terms__ref">→ 第42章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動化の進め方として、本文の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>読み取りだけの自動化から始め、変える処理は結果を人が確かめてから加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>最初から、アカウントを止める自動化を全社に当てる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>変える自動化だけを作り、読み取りは人が行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　変える自動化は、誤りが多くの端末やアカウントに一度に影響します。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">PowerShellの実行ポリシーを最も厳しく設定すれば、利用者はどんな方法でもスクリプトの中身を動かせなくなるため、セキュリティの境界として使える。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　Microsoftは、実行ポリシーはセキュリティの境界ではないと明記しています。中身を命令として打ち込めば回避できます。<a href="#rules">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">PowerShellで、命令を実行せずに何が起きるかを表示する、危険を減らすためのパラメーターはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>-Verbose</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>-ErrorAction</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>-WhatIf</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　-WhatIf と -Confirm は、危険を減らすためのパラメーターです。<a href="#rules">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本文の読み取りだけのスクリプトの例で、記録として1行ずつ残しているものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>端末の利用者のパスワード</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>確かめた件数、外れた件数、入力のファイル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>端末管理の仕組みのAPIキー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　何を確かめたかを残し、秘密はスクリプトにも記録にも書きません。<a href="#example">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">相談先が、端末管理の仕組みのAPIから直接取り出さず、手で書き出したファイルを読む形を勧めた理由はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>APIを使うには新しい認証情報が要り、守る秘密が増えるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>APIからは端末の一覧を取り出せないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>スクリプトではCSVのファイルしか読めないため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　APIを使うときは、読み取りだけの専用の認証情報を保管する仕組みに置き、一覧に加えることを手順書に書きました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>夜間の取り込みのスクリプトと秘密の置き場所：<a href="ch20-08.html">20.8 シークレットをコードに書かない</a></li>
+              <li>自動で行う対応：<a href="ch23-06.html">23.6 SOAR</a></li>
+              <li>スクリプトの実行の守り：<a href="ch14-04.html">14.4 アプリケーション制御</a>、<a href="ch21-09.html">21.9 コード署名</a></li>
+            </ul>
+            <p>次の節では、多くのシステムの中心にあり、記録の分析にも使うデータベースの技術を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「about_Execution_Policies」（Microsoft Learn、2026年9月1日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies）：実行ポリシーがセキュリティの境界ではなく多層防御の一つであること、中身を命令として打ち込めば回避できること</li>
+            <li>「about_CommonParameters」（Microsoft Learn、2026年12月11日確認、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters）：危険を減らすためのパラメーター -WhatIf と -Confirm、システムや利用者のデータに危険のある命令の多くがこれらを備えていること、-ErrorAction の働き</li>
+            <li>表38-17は、この資料で整理したものです。八つの決まりは、この資料での整理です。スクリプトの例は、説明のための架空のものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch38-06.html"><small>PREV</small>38.6 プログラミング</a>
+          <a class="next" href="ch38-08.html"><small>NEXT</small>38.8 データベース</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

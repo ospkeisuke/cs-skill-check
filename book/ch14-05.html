@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.5 デバイス制御 | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="USBメモリ、スマートフォン、Bluetoothの機器など、端末につなぐ機器を制限するデバイス制御を学びます。機器の種類ごとのリスク、機器の見分け方と読み書きの制限、許可する機器と例外の決め方、デバイス制御だけでは情報の持ち出しを防げない理由も確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.5 デバイス制御</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.5</span>
+        </div>
+        <h1 class="article-hero__title">デバイス制御</h1>
+        <p class="article-hero__lead">6.6では、外部媒体には、紛失、マルウェアの侵入、情報の持ち出しという三つのリスクがあり、会社では許可された媒体以外をつないでも使えないように制限することがある、と学びました。この節では、その制限の仕組みであるデバイス制御を学び、許可する機器と例外の決め方を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">つなぐ機器を決める</a></li>
+            <li><a href="#how">機器を見分けて、使い方を絞る</a></li>
+            <li><a href="#rules">許可する機器と、例外を決める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">つなぐ機器を決める</h2></div>
+        <div class="article-content">
+          <p><strong>デバイス制御</strong>は、端末につなぐ機器のうち、どれを使えるようにし、どれを使えないようにするかを、端末の設定で決める仕組みです。14.4のアプリケーション制御が「動かすもの」を絞ったのに対し、デバイス制御は「つなぐもの」を絞ります。</p>
+          <p>端末につなぐ機器は、USBメモリだけではありません。機器の種類によって、リスクも制御の方法も違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-10　端末につなぐ機器の種類と、制御の例</caption>
+          <thead><tr><th scope="col">機器</th><th scope="col">主なリスク</th><th scope="col">制御の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">USBメモリ、外付けストレージ、SDカード</th><td>紛失、マルウェアの持ち込み、情報の持ち出し（6.6）</td><td>登録した機器だけを許可する。書き込みは暗号化したものだけにする</td></tr>
+          <tr><th scope="row">スマートフォン、カメラ</th><td>充電のつもりでつないでも、ファイルのやり取りができる（6.6）</td><td>ファイルの転送を止め、充電だけを許可する</td></tr>
+          <tr><th scope="row">キーボードを装う機器</th><td>つないだだけで、勝手に入力して命令を実行する（6.6）</td><td>見知らぬ機器をつながない決まりと、受け取った機器を預ける窓口。端末の設定だけでは止めにくい</td></tr>
+          <tr><th scope="row">Bluetoothの機器</th><td>知らない機器との接続、ファイルの受け渡し</td><td>使える機器の種類を絞る。使わない端末では無効にする（6.4）</td></tr>
+          <tr><th scope="row">プリンター</th><td>印刷物の置き忘れ、許可していない場所への印刷</td><td>使えるプリンターを絞る。印刷の記録を残す</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKは、攻撃者が、外部媒体を使ってマルウェアを広げるだけでなく、機器そのものを物理的につなぎ、入力の注入や通信の横取りなどに使うことがあると説明しています（Hardware Additions、T1200）。こうした機器の多くは、ほかの機器と見分けにくい形をしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">機器を見分けて、使い方を絞る</h2></div>
+        <div class="article-content">
+          <p>デバイス制御では、つないだ機器を、機器の種類、製造元と製品の番号、一台ごとの識別の番号などで見分けます。そのうえで、次のような段階で使い方を絞ります。</p>
+          <ul class="dot-list">
+          <li><b>つなげない</b>：機器を端末に認識させない。OSの機器の導入を止める設定で行う</li>
+          <li><b>読むだけにする</b>：中のファイルは開けるが、端末から書き込めないようにする。持ち出しを防ぐ</li>
+          <li><b>暗号化したものにだけ書き込める</b>：14.6で学ぶ暗号化をした媒体にだけ書き込めるようにする。なくしたときに中身を読まれにくくする</li>
+          <li><b>登録した機器だけ使える</b>：会社が支給し、台帳に登録した一台ごとの番号の機器だけを許可する</li>
+          </ul>
+          <p>Windowsでは、OSの機能で、特定の種類の機器の導入を止めたり、外部媒体への書き込みを、BitLockerで暗号化したものに限ったりできます。Microsoft Defender for Endpointのデバイス制御では、機器、機器の種類、操作（読む、書く、実行する）、利用者のグループなどの組み合わせで、細かく決めることもできます。</p>
+          <p>ただし、Microsoftは、ここでいう外部媒体は、つなぐとドライブ（E:など）として現れる機器のことで、USBでつなぐすべての機器ではないと注意しています。キーボードを装う機器のように、記録装置として現れない機器は、外部媒体の制限では止まりません。<span class="marker">端末の設定で止められるものと、決まりと窓口で防ぐものを分けて考える</span>ことが大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">許可する機器と、例外を決める</h2></div>
+        <div class="article-content">
+          <p>デバイス制御は、強くするほど安全になりますが、業務で外部媒体を使う場面がなくなるわけではありません。取引先から図面をUSBメモリで受け取る、展示会で配る資料を用意する、といった場面があります。そのため、次のことを決めておきます。</p>
+          <ol class="steps">
+          <li><div><b>原則を決める</b><span>たとえば「登録した会社の媒体以外は使えない。書き込みは暗号化した媒体だけ」とします。</span></div></li>
+          <li><div><b>支給する媒体を決める</b><span>暗号化の機能が付いた媒体を、台帳の番号で登録して配ります（6.6）。数を絞り、誰が持っているかを台帳でわかるようにします。</span></div></li>
+          <li><div><b>代わりの方法を用意する</b><span>社内と社外のファイルの受け渡しには、会社が認めたクラウドストレージの共有を使えるようにします。外部媒体を使う理由そのものを減らします。</span></div></li>
+          <li><div><b>例外の申請と期限を決める</b><span>決まりの外の機器を使う必要があるときは、理由と期間を申請してもらい、期限が来たら元に戻します（13.9の例外の一覧）。</span></div></li>
+          <li><div><b>記録を残して見る</b><span>どの端末に、どの機器がつながれ、何が書き込まれたかの記録を残し、定期的に確かめます。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>USBメモリを使えないようにすれば、情報の持ち出しは防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>情報は、メール、クラウドストレージ、画面の写真など、ほかの道からも外に出ます。デバイス制御は、道の一つを絞る仕組みです。情報の中身を見て持ち出しを止める仕組み（DLP）は第19章で、持ち出しの規程は第32章で学びます。</p></div>
+          </div></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>会社の端末で、デバイス制御を避けるために、私物の機器を別の方法でつないだり、設定を変えようとしたりしないでください。必要な場合は、決められた申請をしてください。拾った機器や見知らぬ機器は、自分の端末につながず、情報システム担当者に渡してください（6.6）。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">私物のUSBメモリで運んでいた見積書</p>
+          <p>情報システム担当者が営業所で聞き取りをすると、営業所のパソコンから本社への見積書の受け渡しに、社員の私物のUSBメモリが使われていました。また、私物のスマートフォンを会社のパソコンにつなぎ、現場で撮った写真を移している社員もいました。どちらも、業務を早く進めたいという理由で、決まりを知らなかった社員もいました。</p>
+          <p>担当者は、社員に注意するだけでは同じことが続くと考え、仕組みを変えました。まず、見積書の受け渡しには、会社が使っているクラウドストレージの部署の共有フォルダーを使うよう案内しました。次に、暗号化の機能が付いたUSBメモリを各営業所に2本ずつ、台帳の番号で登録して配りました。そして、端末管理の仕組みで、登録した媒体以外の外部媒体は読み書きできない設定と、スマートフォンをつないでもファイルのやり取りはできず充電だけができる設定を、全台に配りました。現場の写真は、会社のスマートフォンで撮り、共有フォルダーに保存する手順にしました。</p>
+          <p>取引先から媒体で資料を受け取る場合は、6.6で決めた窓口に預けて確かめることにし、どうしても別の機器が必要なときは、理由と期限を申請してもらうことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>デバイス制御は、端末につなぐ機器のうち、どれを使えるようにするかを、端末の設定で決める仕組みである</li>
+            <li>外部媒体、スマートフォン、キーボードを装う機器、Bluetooth、プリンターなど、機器ごとにリスクと制御の方法が違う</li>
+            <li>機器を見分けて、つなげない、読むだけ、暗号化したものにだけ書き込める、登録した機器だけ、の段階で絞る</li>
+            <li>外部媒体の制限で止まらない機器もある。端末の設定で止めるものと、決まりと窓口で防ぐものを分ける</li>
+            <li>原則、支給する媒体、代わりの方法、例外と期限、記録を決める。デバイス制御だけでは持ち出しは防げない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>デバイス制御<small>device control</small></dt><dd>端末につなぐ機器のうち、使えるものと使えないものを、端末の設定で決める仕組み。<span class="terms__ref">→ 6.6を参照</span></dd></div>
+            <div class="terms__item"><dt>外部媒体の制限</dt><dd>外部媒体を、つなげない、読むだけ、暗号化したものだけに書き込める、などに絞ること。</dd></div>
+            <div class="terms__item"><dt>登録した機器</dt><dd>会社が支給し、一台ごとの番号を台帳に載せた機器。デバイス制御で許可の対象にする。</dd></div>
+            <div class="terms__item"><dt>Hardware Additions<small>T1200</small></dt><dd>攻撃者が機器を物理的につなぎ、入力の注入や通信の横取りなどに使う手口（MITRE ATT&amp;CK）。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">デバイス制御の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>端末で動かしてよいソフトウェアを決める仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>端末のストレージを暗号化する仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>端末につなぐ機器のうち、使えるものと使えないものを端末の設定で決める仕組み</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　アプリケーション制御は動かすものを、デバイス制御はつなぐものを絞ります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">外部媒体の制限を設定すれば、USBでつなぐキーボードを装う機器も、すべて止められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　記録装置として現れない機器は、外部媒体の制限では止まりません。決まりと窓口で防ぐ部分が残ります。<a href="#how">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">なくしたときに中身を読まれにくくするための、外部媒体の使い方の絞り方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>暗号化した媒体にだけ書き込めるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>書き込みはすべて許可し、読むことだけを止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>媒体の名前を、会社の名前に変えてから使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　暗号化した媒体にだけ書き込めるようにすると、紛失したときの影響を小さくできます。<a href="#how">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先から、図面の入ったUSBメモリを受け取りました。会社の端末では、登録した媒体以外は読み書きできない設定になっています。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自宅のパソコンにつないで中身を確かめ、メールで会社に送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>決められた窓口に預けて確かめてもらい、必要なら例外を申請する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>設定を一時的に外す方法を調べて、自分で読み込む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　決まりの外の機器は、窓口と例外の申請の手順で扱います。自分で制限を避けないでください。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の営業所で、私物のUSBメモリで見積書を運んでいたことがわかりました。仕組みで再発を防ぐ対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社員に注意して、反省文を書いてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>営業所のパソコンから、すべてのUSB端子を取り外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>クラウドストレージの共有を案内し、登録した暗号化付きの媒体を配り、それ以外を使えない設定にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　代わりの方法を用意し、使ってよい媒体を決め、端末の設定で支えます。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>情報の中身を見て持ち出しを止める仕組み（DLP）：第19章「データセキュリティ」</li>
+              <li>外部媒体の利用規程：第32章「セキュリティポリシーと規程」</li>
+              <li>物理的な機器の持ち込みを使う検証：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>デバイス制御では、暗号化した媒体にだけ書き込めるようにする方法がありました。次の節では、端末そのもののストレージを暗号化し、組織として回復キーを管理する方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Device control in Microsoft Defender for Endpoint」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview）：機器の導入の制限、操作（読む、書く、実行する）や利用者のグループによる制御、BitLockerで暗号化した媒体への書き込みに限る方法、外部媒体はドライブとして現れる機器であること</li>
+            <li>「Hardware Additions, Technique T1200」（MITRE ATT&amp;CK、https://attack.mitre.org/techniques/T1200/）：機器を物理的につなぎ、入力の注入、通信の横取り、DMAによるメモリの読み取りなどに使うこと、外部媒体でマルウェアを広げる手口（Replication Through Removable Media）との違い</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-04.html"><small>PREV</small>14.4 アプリケーション制御</a>
+          <a class="next" href="ch14-06.html"><small>NEXT</small>14.6 ハードディスク暗号化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

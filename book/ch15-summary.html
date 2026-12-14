@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第15章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第15章「ネットワークセキュリティ」の内容を振り返り、章全体の重要用語、確認問題と、自宅のルーターの区切りの状態を確かめる、自分のパソコンのDNSの設定を確かめる、区画と通信の許可の一覧を机上で書く、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">CHAPTER 15 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第15章のまとめと確認</h1>
+        <p class="article-hero__lead">第15章では、会社のネットワークの守りを、区切る・通す・見るの三つの働きで学びました。区画の分け方とVLAN、ファイアウォール、WAF、IDS・IPS、プロキシ、DNSフィルタリング、リモートアクセス、NAC、SASE・SSE、ゼロトラストネットワーク、そして設計の原則です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch15-01.html"><span class="recap__no">15.1</span><span class="recap__title">ネットワーク分離</span><span class="recap__text">平らなネットワークでは、一台に入られると社内に広がる。区画に分けて区画の間の通信を絞る。「入られたら、どこまで届くか」を書き出すことから始める。</span></a></li>
+            <li><a href="ch15-02.html"><span class="recap__no">15.2</span><span class="recap__title">VLANとセグメンテーション</span><span class="recap__text">VLANで一台のスイッチの上に区画を作る。分けることと区画の間の規則は一組。区画の中はDHCPスヌーピングやARPの検査で守る。</span></a></li>
+            <li><a href="ch15-03.html"><span class="recap__no">15.3</span><span class="recap__title">ファイアウォール</span><span class="recap__text">規則は上から順に比べ、最後は既定の拒否。外へ出る通信も絞る。規則は増え続けるため、理由と期限を一覧にして見直す。</span></a></li>
+            <li><a href="ch15-04.html"><span class="recap__no">15.4</span><span class="recap__title">WAF</span><span class="recap__text">Webへのリクエストの中身を確かめる保険的な対策。WAFを迂回する道を閉じ、記録だけの段階から始める。認可の抜けは止められない。</span></a></li>
+            <li><a href="ch15-05.html"><span class="recap__no">15.5</span><span class="recap__title">IDS・IPS</span><span class="recap__text">IDSは気付いて知らせ、IPSは止める。暗号化された中身や正規の道具の動きは見えにくい。知らせを誰が見るかを決めて初めて働く。</span></a></li>
+            <li><a href="ch15-06.html"><span class="recap__no">15.6</span><span class="recap__title">プロキシサーバー</span><span class="recap__text">代わりに中継して確かめ、記録する。TLSの検査は、確認の設定、鍵の守り、対象、説明を決めてから。会社の出入口のプロキシは社外の通信を守れない。</span></a></li>
+            <li><a href="ch15-07.html"><span class="recap__no">15.7</span><span class="recap__title">DNSフィルタリング</span><span class="recap__text">名前を調べる段階で、手前で広く軽く止める。ほかのDNSサーバーや暗号化されたDNSによるすり抜けの道を閉じる。止めた記録は感染の手がかり。</span></a></li>
+            <li><a href="ch15-08.html"><span class="recap__no">15.8</span><span class="recap__title">VPNと安全なリモートアクセス</span><span class="recap__text">つないだ後に届く範囲を、利用者のグループごとに絞る。出入口を通らない通信を何で守るかを決める。境目の機器は、更新、管理の画面、記録で守る。</span></a></li>
+            <li><a href="ch15-09.html"><span class="recap__no">15.9</span><span class="recap__title">NAC</span><span class="recap__text">つなぐ前に誰の、どんな状態の端末かを確かめ、届く区画を決める。端末の証明書なら共有のパスワードが要らない。MAC認証は弱い。</span></a></li>
+            <li><a href="ch15-10.html"><span class="recap__no">15.10</span><span class="recap__title">SASE・SSE</span><span class="recap__text">守りをクラウドに置き、どこからでも同じ規則を当てる。機能は提供元によって違う。止まったとき、管理の画面、見られるものを確かめて選ぶ。</span></a></li>
+            <li><a href="ch15-11.html"><span class="recap__no">15.11</span><span class="recap__title">ゼロトラストネットワーク</span><span class="recap__text">場所や持ち主で信頼せず、資源への接続のたびに確かめる。ZTNAは仕組みの一部。五つの柱ごとに少しずつ近づける。</span></a></li>
+            <li><a href="ch15-12.html"><span class="recap__no">15.12</span><span class="recap__title">安全なネットワーク設計</span><span class="recap__text">守るものと使い方から始め、通信の許可の一覧から規則を作る。管理の通り道を分け、止まっても戻せる備えをし、変更のたびに一覧と構成図を直す。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>会社のネットワークは、どこで区切り、どの通信を通し、何を見て気付けばよいのでしょうか。社員が社外やクラウドで働くとき、ネットワークの守りはどこに置けばよいのでしょうか。</p>
+          <p>ネットワークの守りは、出入口に壁を一枚置くことではありません。<span class="marker">区画を分けて届く範囲を業務に必要な分だけにし（区切る）、決めた通信だけを中身と相手を確かめて通し（通す）、通った通信の記録を誰かが見て気付く（見る）</span>ことを重ねます（15.1）。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表15-27　区切る・通す・見ると、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">働き</th><th scope="col">仕組み</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" rowspan="3">区切る</th><td>区画とVLAN</td><td>社員の端末、サーバー、機器、来客、管理の五つの区画。営業所のスイッチも管理機能を持つものにし、防犯カメラの録画機を機器の区画に移した</td><td>15.1、15.2</td></tr>
+                <tr><td>スイッチの機能</td><td>DHCPスヌーピングとARPの検査を有効にし、スイッチの管理の画面は管理の区画からだけにした</td><td>15.2</td></tr>
+                <tr><td>つなぐ前の確認</td><td>社員用のWi-Fiを802.1Xと端末の証明書にし、共有のパスワードをやめた。複合機と録画機はMAC認証で機器の区画だけ。有線は本社から順に進める</td><td>15.9</td></tr>
+                <tr><th scope="row" rowspan="5">通す</th><td>ファイアウォール</td><td>以前の業者のための受信の規則を消し、規則の一覧（理由、頼んだ人、作った日、見直す日）を作った。サーバーと機器の区画から外への通信を絞った</td><td>15.3</td></tr>
+                <tr><td>WAFとCDN</td><td>制作会社の契約するクラウドの機能で、記録だけの段階から始め、例外は欄と規則に絞った。サーバーはCDNを通ったリクエストだけを受け付ける</td><td>15.4</td></tr>
+                <tr><td>WebとDNS</td><td>危険な分類のサイトを止めた（TLSの検査は今は行わない）。DNSフィルタリングを、どこにいても会社の端末に当てた</td><td>15.6、15.7</td></tr>
+                <tr><td>リモートアクセス</td><td>VPNでつないだ後の範囲を、利用者のグループごとに絞った。業者は作業の日だけ</td><td>15.8</td></tr>
+                <tr><td>次の形</td><td>2年後の機器の入れ替えで、ZTNAとSWGを数人の部署から試して判断する</td><td>15.10、15.11</td></tr>
+                <tr><th scope="row" rowspan="2">見る</th><td>IPS</td><td>ライセンスを更新し、知らせを相談先の24時間の監視に届けた。インターネットとの間は止める設定、区画の間はまだ知らせだけ</td><td>15.5</td></tr>
+                <tr><td>記録</td><td>VPN装置、DNSフィルタリングの記録を相談先に送った。構成図と通信の許可の一覧と規則の一覧を、四半期ごとに見直す</td><td>15.8、15.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「外からは入れないのだから、中を区切る必要はないだろう。心配なら、もっと高いファイアウォールに買い替えればいい」と言いました。しかし、拠点間VPNやテレワークのVPNを通れば、外からでも社内のすべてに届きました（15.1）。そして、出入口の機器を買い替えなくても、今の機器で区画の間の規則とIPSを使えました。足りなかったのは、区切ること、通してよい通信を決めること、記録を誰かが見ることでした（15.12）。</p>
+          <p>社員が社外やクラウドで働くと、会社の出入口を通らない通信が増えます。そのため、守りの一部を端末の上（第14章）やクラウドの上（15.7、15.10）に置き、場所ではなく、人と端末と資源ごとに確かめる形（15.11）へ、少しずつ近づけます。<b>ネットワークの守りは、場所を固めることから、通り道ごとに確かめることへ広がっていきます。</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ネットワーク分離</dt><dd>ネットワークを区画に分け、区画の間の通信を止めたり決めたものに絞ったりして、届く範囲を限ること。<span class="terms__ref"><a href="ch15-01.html#what">15.1</a> → 第22章・第43章</span></dd></div>
+            <div class="terms__item"><dt>VLAN</dt><dd>一台のスイッチの差し込み口を設定でグループに分け、グループごとに別のLANとして扱う仕組み。<span class="terms__ref"><a href="ch15-02.html#vlan">15.2</a></span></dd></div>
+            <div class="terms__item"><dt>マイクロセグメンテーション</dt><dd>機器やアプリごとに、通してよい通信を細かく決める考え方。<span class="terms__ref"><a href="ch15-02.html#micro">15.2</a> → 第18章・第22章</span></dd></div>
+            <div class="terms__item"><dt>ファイアウォール</dt><dd>ネットワークや機器の間の通信を、決めた規則に従って通したり止めたりする機器やプログラム。<span class="terms__ref"><a href="ch15-03.html#what">15.3</a> → 第18章</span></dd></div>
+            <div class="terms__item"><dt>既定の拒否</dt><dd>どの規則にも当てはまらない通信を止めること。許可した通信だけを通す考え方。<span class="terms__ref"><a href="ch15-03.html#rules">15.3</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>WAF</dt><dd>Webアプリの手前でHTTPのリクエストの中身を調べ、攻撃に見えるものを止める仕組み。保険的な対策。<span class="terms__ref"><a href="ch15-04.html#what">15.4</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>IDS・IPS</dt><dd>通信や機器の動きから攻撃や侵入の試みを見つけて知らせる仕組み（IDS）と、それを止める仕組み（IPS）。<span class="terms__ref"><a href="ch15-05.html#what">15.5</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>プロキシサーバー</dt><dd>利用者とサーバーの間に入り、通信を代わりに中継して、確かめ、記録し、止めるサーバー。<span class="terms__ref"><a href="ch15-06.html#what">15.6</a></span></dd></div>
+            <div class="terms__item"><dt>DNSフィルタリング</dt><dd>キャッシュDNSサーバーで、危険と知られたドメインへの問い合わせに本来の答えを返さず、接続を止める仕組み。<span class="terms__ref"><a href="ch15-07.html#what">15.7</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>スプリットトンネル</dt><dd>会社のシステムへの通信だけをVPNに通し、それ以外はその場からインターネットに出す方式。<span class="terms__ref"><a href="ch15-08.html#tunnel">15.8</a></span></dd></div>
+            <div class="terms__item"><dt>エッジデバイス</dt><dd>VPN装置やファイアウォールなど、会社のネットワークの境目に置かれ、インターネットから届く機器。<span class="terms__ref"><a href="ch15-08.html#edge">15.8</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>NAC</dt><dd>LANや無線LANにつなぐ前に、誰の端末か、決めた状態かを確かめ、つなぐかどうかと届く区画を決める仕組み。<span class="terms__ref"><a href="ch15-09.html#what">15.9</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>SASE・SSE</dt><dd>守りの機能をクラウドから提供するもの。SSEはSWG、CASB、ZTNAなど、SASEはそれにネットワークの機能を合わせたもの。<span class="terms__ref"><a href="ch15-10.html#parts">15.10</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>ZTNA</dt><dd>アプリを使うたびに利用者と端末を確かめ、許可したアプリだけにつなぐ仕組み。<span class="terms__ref"><a href="ch15-11.html#ztna">15.11</a> → 第17章・第22章</span></dd></div>
+            <div class="terms__item"><dt>通信の許可の一覧</dt><dd>区画の組み合わせごとに、通してよい通信を書いた表。ファイアウォールの規則のもとになる。<span class="terms__ref"><a href="ch15-12.html#flows">15.12</a> → 第22章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第15章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の対策と、この章の三つの働きの組み合わせとして、正しいものはどれですか。<br>① VLANで社員の端末とサーバーの区画を分ける　② WAFでWebサイトへのリクエストの中身を確かめる　③ IPSの知らせを相談先が24時間見る</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 通す　② 見る　③ 区切る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 区切る　② 通す　③ 見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 見る　② 区切る　③ 通す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　どの節の対策も、区切る・通す・見るのどれか、または複数を担います。一つの働きだけでは守れない場面が残ります。<a href="ch15-01.html#scope">→ 15.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">VLANで区画を分けても、区画の間をつなぐ機器がすべての通信を通していれば、届く範囲は絞れていない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　分けることと、区画の間の規則は一組です。規則は、通信の許可の一覧から作ります。<a href="ch15-02.html#between">→ 15.2</a>・<a href="ch15-12.html#flows">15.12を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、それぞれの仕組みでは止められないものの組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>WAFでは、SQLインジェクションに典型的な文字列を含むリクエストは止められない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>DNSフィルタリングでは、一覧に載った危険なドメインへの接続は止められない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>WAFでは認可の抜けを、DNSフィルタリングではIPアドレスへの直接の接続を止められない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　どの仕組みにも、見ているものと見ていないものがあります。重ねて使い、不備は作り方で直します。<a href="ch15-04.html#limits">→ 15.4</a>・<a href="ch15-07.html#can">15.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">テレワークの社員がVPNでつなぐと、社内のすべての機器に届く設定になっていました。VPNには多要素認証を使っています。最も適切な見直しはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>多要素認証を使っているので、見直しは要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>利用者のグループごとに、届く区画と通信を業務に必要な分だけに絞り、業者は作業の日だけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>VPNをやめ、ファイルサーバーをインターネットに直接公開する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　感染した端末が正しくVPNにつなぐ道筋は、多要素認証では止まりません。つないだ後の範囲を絞ります。<a href="ch15-08.html#scope">→ 15.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社員用のWi-Fiを、共有のパスワードから、802.1Xと端末の証明書による方式に切り替えました。この切り替えの利点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>会社が証明書を配った端末だけがつながり、辞めた人の端末だけを止められる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>つないだ後の端末の動きを、EDRなしで見られるようになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>MACアドレスを偽った機器も、確実に見分けられるようになる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　NACは入口での確認です。つないだ後の動きは、EDRやIDSで見ます。<a href="ch15-09.html#dot1x">→ 15.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「SASEを契約してVPNをZTNAに替えれば、ネットワークの守りもゼロトラストも完成だね」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、区画や規則を決める仕事は提供元に任せられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>SASEは規格で、どの提供元でも同じ機能なので、費用だけで選べばよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>守りを置く場所が変わるだけで、通してよい通信の決め方、IDと端末の管理、知らせを見る人は会社に残る。五つの柱ごとに少しずつ進める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ゼロトラストは製品の名前ではなく、段階的に近づけるものです。提供元が止まったときや、管理の画面の守りも確かめます。<a href="ch15-10.html#concerns">→ 15.10</a>・<a href="ch15-11.html#steps">15.11を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する自宅のルーターと、自分の個人のパソコン</b>で行うことを前提にしています。どの課題も、設定の画面を開いて表示を確かめ、書き出すだけです。設定の変更、ファイアウォールの規則の追加や削除、VLANやゲストネットワークの作成、DNSサーバーの変更、スキャンの道具の実行は行いません。表示の名前や場所は、機器やOSの版によって違うことがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のネットワーク機器やパソコンでは行わず、会社の機器について確かめたいときは、情報システム担当者に相談してください。他人や会社のネットワークで、つながっている機器を調べる道具を動かしたり、管理の画面にログインを試したりしてはいけません（11.5）。書き出した結果には、機器の名前、IPアドレス、MACアドレスなど、守りの弱いところを示す情報が含まれるため、人に見せたり、SNSに載せたりしないでください。ルーターの管理のパスワードは、画面に表示されても書き写さないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自宅のルーターの、区切りと出入口の状態を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自宅のネットワークが平らなネットワークになっていないか、来客用の区切りと出入口の守りがどうなっているかを確かめる（15.1、15.3）</dd>
+              <dt>対象</dt><dd>自分が管理する自宅のWi-Fiルーター（家族と共用の場合は、管理している人の了解を得る）</dd>
+              <dt>手順</dt><dd>①ルーターの取扱説明書か提供元の案内で、管理の画面の開き方を確かめ、自分の端末から開く　②つながっている機器の一覧を表示し、パソコン、スマートフォン、テレビ、ゲーム機、スマートスピーカー、カメラなどの種類と台数を書き出す　③ゲスト用（来客用）のネットワークの機能があるか、使っているか、ゲスト用から家の中の機器に届かない設定になっているかを表示する　④ファイアウォールの機能と、外からの接続を受け付ける設定（ポートの開放など）の一覧を表示する　⑤管理の画面がインターネット側から開ける設定になっていないか、ファームウェアの版と更新の状態を表示する</dd>
+              <dt>確認すること</dt><dd>見覚えのない機器がないか。家族の来客や、更新が止まりやすい機器（カメラなど）を、ゲスト用に分けられるか。理由のわからない外からの受信の設定が残っていないか。管理の画面がインターネット側から開けないか。この課題では、設定を変えない。変える場合は、別の機会に、取扱説明書を確かめてから自分の判断で行う</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のパソコンが使っているDNSの設定を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自分のパソコンの名前の問い合わせが、どこへ、どのように送られているかを確かめ、DNSフィルタリングのすり抜けの道を理解する（15.7）</dd>
+              <dt>対象</dt><dd>自分の個人のパソコン（WindowsまたはmacOS）と、普段使うブラウザー</dd>
+              <dt>手順</dt><dd>①Windowsでは設定の「ネットワークとインターネット」で、つないでいるネットワークのプロパティを開き、DNSサーバーの割り当てと暗号化の表示を確かめる。コマンドプロンプトで <code>ipconfig /all</code> を実行して「DNS サーバー」の行を見てもよい。macOSでは「システム設定」の「ネットワーク」で、つないでいるネットワークの「詳細」から「DNS」を表示する　②使っているブラウザーの設定で、「セキュア DNS」「セキュリティで保護された DNS」などの項目を表示し、有効か、どの提供元を使う設定かを書き出す　③①と②が同じ先かどうかを比べる</dd>
+              <dt>確認すること</dt><dd>パソコンのDNSサーバーは、ルーターから配られたものか、自分で決めたものか。ブラウザーが、パソコンとは別のDNSサーバーに暗号化して問い合わせる設定になっていないか。もしこれが会社の端末だったら、表15-15のどの道にあたるかを説明できるか。この課題では、設定を変えない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>小さな事務所の区画と、通信の許可の一覧を書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>区画の決め方と、通信の許可の一覧の作り方を、机上で確かめる（15.1、15.12）</dd>
+              <dt>対象</dt><dd>机上の課題。社員10名の架空の事務所（社員のパソコン10台、ファイルサーバー1台、複合機1台、防犯カメラの録画機1台、来客用のWi-Fi、テレワークのVPN、顧客管理のクラウドサービス）</dd>
+              <dt>手順</dt><dd>①架空の事務所の機器を、15.1の考え方で区画に分け、区画ごとに「守る大切さ」と「信頼できる度合い」を一言で書く　②表15-26の形で、行に送り主の区画、列に宛先の区画とインターネットを並べた表を作る　③それぞれの欄に、業務に必要な通信だけを書き、必要のない欄には「止める」と書く　④「止める」と書いた欄のうち、業務の担当者から「やはり必要だ」と言われそうなものを一つ選び、例外にするなら何を確かめ、何を記録するかを書く</dd>
+              <dt>確認すること</dt><dd>来客の区画から社内の区画への欄が、すべて「止める」になっているか。サーバーと機器の区画からインターネットへの欄が、必要な宛先だけになっているか。管理の画面に入れる区画が一つに絞られているか。例外の記録に、理由、頼んだ人、見直す日が含まれているか。実在の会社の構成は書かない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第16章　メールとドメインのセキュリティ</p>
+            <p>第15章では、ネットワークの通り道に、区切る・通す・見るの守りを置きました。しかし、メールは、ファイアウォールが「通してよい」と決めた通信の中で、毎日社員の手元に届きます。第7章で学んだなりすましや、第10章で学んだ添付ファイルとリンクの多くは、この道を通ってきました。そして、DNSフィルタリングで守った名前の仕組みは、自社のドメインを守るための仕組みでもあります。</p>
+            <p>第16章では、メールが届く仕組みと、SPF・DKIM・DMARCによるなりすまし対策、メールの暗号化、添付ファイルとURLの検査、メールゲートウェイ、そして自社のドメインとDNS、レジストラとDNS事業者の守り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。機器、OSの版、ブラウザーによって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-12.html"><small>PREV</small>15.12 安全なネットワーク設計</a>
+          <a class="next" href="ch16-index.html"><small>NEXT</small>第16章 メールとドメインのセキュリティ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

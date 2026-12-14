@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.7 復旧 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントで止めた業務とシステムを、安全を確かめながら戻す復旧を学びます。戻す順番の決め方、侵入より前の時点のバックアップと安全な材料の選び方、つなぐ前に確かめること、段階的に戻すことと戻した後の見張り、インシデントの終了の条件と復旧の連絡を確かめ、あおば商事が社員のアカウントを戻し、インシデントを閉じるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.7 復旧</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.7</span>
+        </div>
+        <h1 class="article-hero__title">復旧</h1>
+        <p class="article-hero__lead">原因と仕掛けを取り除いたら、止めていた業務を戻します。ただし、急いで戻すと、取り除けていなかった仕掛けや、侵入の後に取ったバックアップから、被害が戻ってくることがあります。この節では、何から、何を使って、どう確かめながら戻すか、そしていつインシデントを閉じるかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#order">戻す順番</a></li>
+            <li><a href="#point">何を使って戻すか</a></li>
+            <li><a href="#watch">段階的に戻し、見張る</a></li>
+            <li><a href="#close">インシデントを閉じる</a></li>
+            <li><a href="#aoba">あおば商事の復旧</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="order" aria-labelledby="h-order">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-order">戻す順番</h2></div>
+        <div class="article-content">
+          <p><b>復旧</b>は、止めたシステムと業務を、安全を確かめたうえで、ふだんの状態に戻すことです。いくつものシステムが止まっているときは、戻す順番を決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-20　戻す順番を決める観点</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">考え方の例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">業務の重さ</th><td>止まると困る時間が短い業務を支えるものから。受注と出荷は、社内の掲示板より先</td><td>第35章</td></tr>
+          <tr><th scope="row">つながり</th><td>ほかの仕組みが頼っているものから。IdP、DNS、ネットワークの機器は、業務のシステムより先</td><td>22.6</td></tr>
+          <tr><th scope="row">安全の確かめ</th><td>根絶と確かめが終わったものから。終わっていないものは、つながずに待つ</td><td>24.6</td></tr>
+          <tr><th scope="row">戻す人の手</th><td>同時に作業できる数には限りがある。委託先の作業の日も合わせる</td><td>24.2</td></tr>
+          </tbody></table></div>
+          <p>業務の重さと、止まっても耐えられる時間は、本来は事前に決めておくものです。業務への影響の分析（BIA）と、目標の復旧時間（RTO）や目標の復旧の時点（RPO）の決め方は、第35章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="point" aria-labelledby="h-point">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-point">何を使って戻すか</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">侵入より前の時点を選ぶ</h3>
+          <p>19.8で学んだとおり、バックアップから戻すときは、<b>侵入より前の時点</b>の写しを選びます。分析で「いつから入られていたか」（24.4）がわかっていなければ、どの時点が安全かもわかりません。攻撃者は、知らせが出る前から長く入り込んでいることがあるため、戻した写しの中に仕掛けが入っていないかも確かめます。</p>
+          <h3 class="article-h3">つなぐ前に確かめる</h3>
+          <p>JPCERT/CCは、切り離したシステムをネットワークに戻す前に、攻撃者が残したマルウェアや裏口、不正な設定が取り除かれていることを確かめ、侵入の原因に対処するよう説明しています（10.12）。つなぐ前には、少なくとも次を確かめます。</p>
+          <ul class="dot-list">
+          <li>入口になった弱点を塞いだこと（修正、設定の直し、認証の方式の切り替え）</li>
+          <li>攻撃者が読めたおそれのある認証情報を入れ替えたこと（24.6）</li>
+          <li>戻したシステムに、見つけた痕跡が残っていないこと（EDRなどで確かめる）</li>
+          <li>戻した後に見張る仕組み（記録と知らせ）が動いていること</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="watch" aria-labelledby="h-watch">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-watch">段階的に戻し、見張る</h2></div>
+        <div class="article-content">
+          <p>すべてを一度に戻すと、問題が残っていたときに、どこから戻ってきたのかがわからなくなります。一部の利用者や一部の拠点から戻し、問題がないことを確かめてから広げます。13.9の更新や14.4のアプリケーション制御で、少数から試して広げたのと同じ考え方です。</p>
+          <p>戻した後は、しばらく見張りを強めます。攻撃者は、締め出された後に、同じ入口や盗んだ別の認証情報で戻ってこようとすることがあるからです。</p>
+          <ul class="dot-list">
+          <li>戻したアカウントや端末について、ふだんより低い条件で知らせが出るよう、相談先に頼む（23.7、23.8）</li>
+          <li>見つけた送り元のアドレスや通信先を、期限を付けて止め、照らし合わせる（23.10）</li>
+          <li>見張りを強める期間と、終える条件を決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="close" aria-labelledby="h-close">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-close">インシデントを閉じる</h2></div>
+        <div class="article-content">
+          <p>復旧が終わっても、いつまでもインシデントの体制のままでは、ふだんの仕事に戻れません。逆に、早く閉じすぎると、残っていた作業が忘れられます。<span class="marker">インシデントを閉じる条件を決め、条件を満たしたことを確かめて、決めた人が閉じます</span>。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-21　インシデントを閉じる条件の例</caption>
+          <thead><tr><th scope="col">条件</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">攻撃者が締め出された</th><td>根絶の確かめが終わり、見張りを強めた期間に戻ってくる動きがない</td></tr>
+          <tr><th scope="row">業務が戻った</th><td>止めたシステムと業務が、ふだんどおり動いている</td></tr>
+          <tr><th scope="row">伝えるべき相手に伝えた</th><td>経営層への報告、法令や契約に基づく報告と通知、取引先への連絡が終わった。期限のある報告（確報など）の予定が決まっている（24.9）</td></tr>
+          <tr><th scope="row">証拠を残した</th><td>残した証拠の一覧と保管の場所が決まり、保管の期限が決まっている（24.8）</td></tr>
+          <tr><th scope="row">残る作業に持ち主がいる</th><td>再発防止の対策に、持ち主と期限が決まっている（24.12）</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">戻ったことを伝える</h3>
+          <p>NISTのCSF 2.0は、復旧（Recover）の機能に、復旧の状況を社内外の関係者に伝えることを含めています。止めた業務が戻ったこと、利用者にしてほしいこと（パスワードの再設定など）、問い合わせの窓口を、社員と、影響を受けた取引先に伝えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の復旧</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">アカウントを戻した日と、閉じた日</p>
+          <p>水曜日の午前、社員は担当者の席で、会社のパソコンからパスキーを使ってログインし直しました。止めている間、社員は営業部の共有のアドレスと電話で取引先とやり取りし、急ぎの見積もりは同じ課の社員が代わりに送っていました。担当者は、表24-19の確かめが終わっていることを確かめてから、11時にアカウントの停止を解きました。</p>
+          <p>担当者は、相談先に、戻したアカウントへの見張りを30日間強めることを頼みました。その間は、危険度が「低」のサインインでも、受信箱の規則や連携アプリの変更があれば、すぐに知らせが届くようにしました。攻撃者の送り元のアドレスと偽のページのドメイン名は、半年の期限付きで止めました（23.10）。</p>
+          <p>30日の間に、戻ってくる動きはありませんでした。担当者は、表24-21の条件を確かめました。個人情報保護委員会への確報（24.9）はまだ出していませんでしたが、出す日と担当が決まっていたため、総務部長と相談して、確報を出す日を記録に書いたうえでインシデントを閉じ、確報の提出を再発防止の作業の一覧に加えました。閉じたことは、対応チームと、偽のメールを受け取った取引先の営業の担当者に伝えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>復旧は、止めたシステムと業務を、安全を確かめたうえで戻すこと。業務の重さ、つながり、安全の確かめ、戻す人の手で順番を決める</li>
+            <li>バックアップは侵入より前の時点を選ぶ。つなぐ前に、入口を塞ぎ、認証情報を入れ替え、痕跡がなく、見張りが動いていることを確かめる</li>
+            <li>一部から段階的に戻し、戻した後はしばらく見張りを強める。期間と終える条件を決める</li>
+            <li>インシデントを閉じる条件（締め出し、業務、伝達、証拠、残る作業の持ち主）を決め、満たしたことを確かめて決めた人が閉じる</li>
+            <li>業務が戻ったことと、利用者にしてほしいことを、社員と影響を受けた相手に伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>復旧<small>recovery</small></dt><dd>止めたシステムと業務を、安全を確かめたうえで、ふだんの状態に戻すこと。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>復元の時点<small>recovery point</small></dt><dd>バックアップから戻すときに選ぶ、写しを取った時点。侵入より前の時点を選ぶ。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>段階的な復旧<small>phased recovery</small></dt><dd>一部の利用者や拠点から戻し、問題がないことを確かめてから広げること。</dd></div>
+            <div class="terms__item"><dt>見張りの強化<small>heightened monitoring</small></dt><dd>戻した後、攻撃者が戻ってくる動きに気付けるよう、一定の期間、知らせの条件を下げること。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>インシデントの終了<small>incident closure</small></dt><dd>決めた条件を満たしたことを確かめて、インシデントの体制を解くこと。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">いくつものシステムが止まっているときに戻す順番の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>業務の重さ、ほかの仕組みが頼っているか、安全の確かめが終わったか、戻す人の手を見て決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>止まった順番に戻す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>社長がよく使うシステムから戻す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　IdPやDNSなど、ほかの仕組みが頼っているものは先に戻します。<a href="#order">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ランサムウェアの被害からの復旧では、最も新しいバックアップを選べば、侵入の時期を確かめなくても安全に戻せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　侵入の後に取ったバックアップには、仕掛けが入っていることがあります。侵入より前の時点を選びます。<a href="#point">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">復旧した後に見張りを強める理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>見張りを強めると、根絶の作業を省けるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社員の働きぶりを調べるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>攻撃者が、同じ入口や盗んだ別の認証情報で戻ってこようとすることがあるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　期間と、見張りを終える条件も決めます。<a href="#watch">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">復旧が終わり、業務は戻りました。しかし、法令に基づく確報はまだ出していません。インシデントを閉じる考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>業務が戻ったので、確報のことは考えずに閉じる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>確報を出す日と担当が決まっていることを確かめて記録し、残る作業として持ち主と期限を付けたうえで閉じる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>確報を出すまでは、何年でも体制を続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　期限のある報告の予定が決まっていることも、閉じる条件の一つです。<a href="#close">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事は、戻したアカウントについて、30日間、危険度の低いサインインでも規則や連携アプリの変更があれば知らせが届くようにしました。この対応の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>戻した後の見張りの強化で、期間を決めて、攻撃者が戻ってくる動きに気付けるようにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>根絶の代わりに行ったもので、根絶の作業は不要になった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社員の私的なメールを読むために行った</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　30日の間に戻ってくる動きがないことも、閉じる条件の確かめに使いました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>復元の手順と確かめ：<a href="ch19-07.html">19.7 バックアップと復元</a>、<a href="ch19-08.html">19.8 ランサムウェアに強いバックアップ</a></li>
+              <li>BIA、RTOとRPO、ランサムウェアからの事業の復旧：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>封じ込めから復旧までの間、手がかりを残すことは、ずっと続けてきました。次の節では、何を、どの順で、どう残すかという証拠保全を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「侵入型ランサムウェア攻撃を受けたら読むFAQ」（JPCERT/CC、2022年1月初版・2026年6月18日更新、https://www.jpcert.or.jp/magazine/security/ransom-faq.html）：ネットワークに戻す前に、マルウェア、裏口、不正な設定が取り除かれていることを確かめ、侵入の原因に対処すること</li>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST CSWP 29、2024年2月、https://www.nist.gov/cyberframework）：復旧（Recover）の機能の、復旧の計画の実行と復旧の連絡の分類</li>
+            <li>「SP 800-61 Rev. 3」（NIST、2025年4月、https://csrc.nist.gov/pubs/sp/800/61/r3/final）</li>
+            <li>表24-20、表24-21は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-06.html"><small>PREV</small>24.6 根絶</a>
+          <a class="next" href="ch24-08.html"><small>NEXT</small>24.8 証拠保全</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ペネトレーションテストの、脆弱性診断との違い、目的とルールの設定、Rules of Engagement、偵察と情報収集、攻撃経路の分析、初期侵入・権限昇格・横展開の検証、影響範囲の評価、証拠の記録、環境の復旧、経営層向け報告を、決めた目的に弱点をつないで届くかを安全に確かめる視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+            <li aria-current="page">第29章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第7部 実践的なセキュリティテスト</span>
+          <span class="ch-hero__chapter">CHAPTER 29</span>
+        </div>
+        <h1 class="ch-hero__title">ペネトレーションテスト</h1>
+        <p class="ch-hero__lead">第28章では、決めた範囲に、どのような弱点が、どれだけあるかを確かめ、見つかった弱点を直しました。この章では、その先を学びます。ペネトレーションテストは、弱点を数え上げることでも、無制限に攻め込むことでもありません。「顧客の情報に届くか」のような決めた目的（ゴール）に、攻撃者がたどりうる道を通って本当に届くかを、許可とルールの範囲で、安全を保ちながら確かめ、通れた道と止まった場所を証拠とともに残し、環境を元に戻し、守りの改善と経営の判断に変える、目的に向けた一連の検証です。依頼する会社の立場で、その進め方を学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「制限なしで全力で攻めて、侵入不可を証明して」</h2>
+          <p>マイページの第2期を取引先に公開し（28.10）、年に一度の脆弱性診断を終えたあと、四半期ごとの見直しで、相談先と診断事業者が、目的を決めた検証（ペネトレーションテスト）を勧めました。見積書には、「ゴール：顧客の情報に届くか」「外部からのシナリオ」「内部からのシナリオ（営業所の端末1台を入口と想定）」「フィッシングを含めるか」といった言葉が並んでいました。</p>
+          <p>社長は言いました。「この前、全部診断して直したばかりじゃないか。弱点はもう一覧になっている。今度は、プロに制限なしで本気で攻めてもらって、どこからも入れないことを証明してもらおう。制限なんて付けたら本当の攻撃じゃない。うちの会社のサーバーを乗っ取れるか、全力で試してくれと頼めばいい。取引先にも『ペネトレーションテスト済み、侵入不可』と言える」。</p>
+          <p>担当者は、脆弱性診断と何が違うのか、「全力で」「制限なし」に何を決めればよいのか、「侵入不可」と言ってよいのか、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>決めた目的に、攻撃者がたどりうる道を通って本当に届くかを、業務と第三者を傷つけず、後からも信頼できる形で確かめ、守りの改善と経営の判断につなげるには、何を目的に、どんなルールで、どこまで、どう進め、何を記録し、どう元に戻し、どう伝えればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>ペネトレーションテストと脆弱性診断の違いを、網羅と目的、幅と深さ、一覧と道筋で説明できる</li>
+            <li>ゴールと想定を決め、Rules of Engagementに目的・手法・到達点・連絡・やめ方を書き、署名の意味を説明できる</li>
+            <li>偵察から攻撃経路の分析、初期侵入・権限昇格・横展開の検証までを、守りの効き目を確かめる視点でたどれる</li>
+            <li>結果を、ゴールに届いたかと業務への影響で評価し、「届かなかった」が安全の証明ではないことを説明できる</li>
+            <li>証拠を後から信じられる形で残し、作ったものを元に戻し、ゴールへの到達と効いた守りを経営層に伝えられる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch09-02.html">第9章 9.2 サイバーキルチェーンとMITRE ATT&CK</a></li>
+              <li><a href="ch14-07.html">第14章 14.7 最小権限と管理者権限</a></li>
+              <li><a href="ch15-02.html">第15章 15.2 ネットワークセグメンテーション</a></li>
+              <li><a href="ch17-05.html">第17章 17.5 多要素認証の運用</a></li>
+              <li><a href="ch22-03.html">第22章 22.3 信頼境界</a></li>
+              <li><a href="ch25-01.html">第25章 25.1 デジタルフォレンジックとは何か</a></li>
+              <li><a href="ch27-09.html">第27章 27.9 法的・倫理的な注意点</a></li>
+              <li><a href="ch28-01.html">第28章 28.1 脆弱性診断の種類</a></li>
+              <li><a href="ch28-02.html">第28章 28.2 対象範囲の決定</a></li>
+              <li><a href="ch28-11.html">第28章 28.11 診断報告書の作成</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch29-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">脆弱性診断との違い</span><span class="lesson__desc">弱点がどれだけあるかを広く確かめる診断と、目的に届くかを深く確かめるテストの違い、目的を決めた検証という種類の分け方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">目的とルールの設定</span><span class="lesson__desc">ゴールの決め方、守りたいものから重い想定を選ぶ方法、想定する攻撃者と開始の前提、本番と検証環境の使い分けを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">Rules of Engagement</span><span class="lesson__desc">テストのルールを定める文書に書く項目、許可書、本物のインシデントとの見分け、監視チームへ知らせるか知らせないか、やめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">偵察と情報収集</span><span class="lesson__desc">相手に触れずに集める受動的な偵察（OSINT）と、問いかける能動的な偵察の違い、集めた情報を道の入口に結ぶ考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">攻撃経路の分析</span><span class="lesson__desc">入口から足場、権限、横展開を経てゴールに届く道筋、攻撃の段階、経路を地図にして関所を確かめる方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">初期侵入の検証</span><span class="lesson__desc">最初の足場を得る段階、入口の種類、公開された実証コードの安全な扱い、経路があることを示した時点で止める進め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">権限昇格</span><span class="lesson__desc">得た足場でできることを増やす縦の動き、よくある糸口、最小権限と端末ごとの管理者パスワードがどう止めるかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">横展開</span><span class="lesson__desc">ほかの端末やサーバーへ移る横の動き、よくある手口、ネットワークの区切りとEDRがどう届く範囲を絞るかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">影響範囲の評価</span><span class="lesson__desc">ゴールに届いたか・部分的に届いたか・止まったかの判定、通れた道を業務の言葉で評価する方法、「届かなかった」の意味を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">証拠の記録</span><span class="lesson__desc">記録する項目、本物のデータを持ち出さず伏せる扱い、守る側の監視の記録との突き合わせを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">環境の復旧</span><span class="lesson__desc">テストで作ったものを元に戻す理由、戻すものの一覧、検証環境はスナップショット・本番はチェックリストで戻す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch29-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">経営層向け報告</span><span class="lesson__desc">ゴールに届いたか・効いた守り・直すほころびを業務の言葉で伝える報告、再テスト、取引先への伝え方を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch29-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第29章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-summary.html"><small>PREV</small>第28章 章末</a>
+          <a class="next" href="ch29-01.html"><small>NEXT</small>29.1 脆弱性診断との違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

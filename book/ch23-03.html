@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.3 ログの収集と一元管理 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="機器やサービスに分かれた記録を、一か所に集めて並べて読めるようにする方法を学びます。エージェント、syslogの転送、APIでの取り込みという集め方、項目をそろえる正規化、届かなくなったことに気付く仕組み、量と費用の考え方を確かめ、あおば商事が送る記録と送らない記録を決めます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.3 ログの収集と一元管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.3</span>
+        </div>
+        <h1 class="article-hero__title">ログの収集と一元管理</h1>
+        <p class="article-hero__lead">23.2では、記録が、OS、ネットワークの機器、クラウドとSaaSのそれぞれに、違う形で残ることを学びました。ばらばらの場所にある記録を、事故のたびに一つずつ開いて調べるのでは、気付くのも調べるのも遅れます。この節では、記録を一か所に集め、並べて読めるようにする方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">一か所に集める理由</a></li>
+            <li><a href="#how">集め方</a></li>
+            <li><a href="#normalize">項目をそろえ、届いていることを確かめる</a></li>
+            <li><a href="#volume">量と費用</a></li>
+            <li><a href="#aoba">送る記録と、送らない記録</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">一か所に集める理由</h2></div>
+        <div class="article-content">
+          <p>記録を、記録を出す機器の外に送る理由は、22.8で学びました。攻撃者に消されないこと、機器が壊れても失われないことです。監視の立場からは、さらに二つの理由があります。</p>
+          <ul class="dot-list">
+          <li><b>結び付けて見る</b>：23.1の場面Bのように、一つの出来事の跡は、IdP、メール、端末の記録に分かれて残る。並べて初めて、一つの流れとして見える</li>
+          <li><b>同じ規則を当てる</b>：「管理者の追加」を見張る規則を、IdP、SaaS、端末のそれぞれに別々に作るのではなく、集めた記録に対して一度に当てられる</li>
+          </ul>
+          <p>このように、記録を一か所に集めて管理することを<b>一元管理</b>と呼びます。集めた記録を蓄え、探し、規則を当てる仕組みの代表がSIEMです（23.5）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">集め方</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表23-6　記録の主な集め方</caption>
+          <thead><tr><th scope="col">集め方</th><th scope="col">仕組み</th><th scope="col">向いているもの</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">エージェント</th><td>端末やサーバーに入れた小さなソフトウェアが、記録を読み取って送る</td><td>パソコン、サーバー</td><td>エージェントが止められると届かない。EDRが兼ねることもある</td></tr>
+          <tr><th scope="row">syslogの転送</th><td>機器が、決まった形式で記録を送り出す</td><td>ファイアウォール、スイッチ、ルーター、Wi-Fiの機器</td><td>UDPでは届いたかを確かめない。TLSで送れる形式を選ぶ</td></tr>
+          <tr><th scope="row">APIでの取り込み</th><td>集める側が、サービスのAPIで記録を定期的に取り出す</td><td>IdP、メール、SaaS</td><td>取り出すための認証情報の権限を、読み取りだけに絞る（18.7）</td></tr>
+          <tr><th scope="row">クラウドの書き出し</th><td>クラウドの記録の機能で、保存先や集める仕組みに送る</td><td>IaaSの管理とデータの操作</td><td>記録だけのアカウントに送る（18.6）</td></tr>
+          </tbody></table></div>
+          <p>syslogの元の形式（RFC 3164）は、UDPで送られることが多く、届かなくても送り手は気付きません。新しい形式（RFC 5424）と、TLSで送る方法（RFC 5425）を使える機器では、それを選びます。拠点の機器が多い場合は、拠点に記録を一度まとめて送り直す中継の仕組みを置くこともあります。</p>
+          <figure class="figure">
+          <figcaption><span>図23-3</span>記録を集める流れ（あおば商事の例）</figcaption>
+          <pre class="code"><code>  [PCs / file server]   [HQ gateway (UTM)]   [IdP / mail / SaaS]   [IaaS]
+   agent (EDR + OS)      syslog over TLS       API (read-only)      log export
+          |                     |                     |                  |
+          v                     v                     v                  v
+  +---------------------------------------------------------------------------+
+  |  Partner's SIEM : parse -> normalize (UTC) -> store -> rules -> alerts     |
+  +---------------------------------------------------------------------------+
+          |                                   |
+          v                                   v
+   [Partner SOC (24h)]                 [Log account on IaaS : 1 year, WORM]</code></pre>
+          <p class="figure__note">集める仕組みは、相談先のSIEMです。クラウドの記録は、記録だけのアカウント（18.6）にも残します。どの出どころも、届かなくなったら知らせが出るようにします。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="normalize" aria-labelledby="h-normalize">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-normalize">項目をそろえ、届いていることを確かめる</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">項目の名前と形をそろえる</h3>
+          <p>同じ「利用者」でも、ある記録では user、別の記録では account、別の記録ではメールアドレスの形で書かれています。送り主のアドレスの項目の名前も、時刻の書き方も、出どころごとに違います。集める仕組みでは、記録を読み取って項目に分け（解析）、共通の名前と形に置き換えます。これを<b>正規化</b>と呼びます。正規化すると、「この利用者の、すべての出どころの記録」を一度に探せるようになります。</p>
+          <p>正規化の途中で、元の記録の項目が落ちたり、読み取れずに捨てられたりすることがあります。調べるときに元の形が必要になることもあるため、<span class="marker">正規化した記録と一緒に、元の記録も残す</span>ようにします。</p>
+          <h3 class="article-h3">届かなくなったことに気付く</h3>
+          <p>集める仕組みでいちばん見落としやすいのは、<b>記録が来ないこと</b>です。機器の設定が変わった、エージェントが止まった、APIの認証情報の期限が切れた、という理由で、ある日から記録が届かなくなっても、知らせは出ません。来ない記録には、規則も当たらないからです。出どころごとに、ふだん届く間隔を決めておき、それを超えて届かなければ知らせが出るようにします。22.7では、記録の転送が止まったときは手元にためて後で送ると決めました。その間に何が起きたかを見られないことも、知らせで伝わるようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="volume" aria-labelledby="h-volume">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-volume">量と費用</h2></div>
+        <div class="article-content">
+          <p>集める仕組みの多くは、取り込む量や保存する量で料金が決まります。外部の監視サービスでも、送る記録の種類と量で費用が変わることがあります。各国の機関が2025年5月に共同で公表したSIEMとSOARの指針も、取り込む記録に優先順位を付けるための文書（23.2）を別に用意しています。</p>
+          <ul class="dot-list">
+          <li><b>目的から選ぶ</b>：答えたい問い（23.2）に使わない記録は送らない。社長の「全部送ればいい」は、費用を増やし、規則の当て先を増やし、知らせを増やす（22.8）</li>
+          <li><b>中身を絞る</b>：同じ出来事の繰り返しの記録や、調べにも使わない項目を、送る前に除く</li>
+          <li><b>置き場所を分ける</b>：すぐに探したい直近の記録は探しやすい場所に、それより古い記録は安い保存先に置き、必要なときに戻す</li>
+          <li><b>送らない理由を書く</b>：送らないと決めた記録は、その理由と、代わりにどこで見るかを記録の設計表に書く</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>集める仕組みに、すべての機器の、すべての記録を送れば、見逃しはなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>見逃しを減らすのは、量ではなく、シナリオに必要な記録が届いていることと、それに当てる規則です。量を増やすと、費用と知らせが増え、届かなくなった出どころにも気付きにくくなります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">送る記録と、送らない記録</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">区画の間の記録は、拒否とサーバーへの許可を送る</p>
+          <p>22.8で、区画の間の通信の記録を相談先に送るための量と費用を見積もってもらっていました。すべての許可と拒否の記録を送ると、今の監視の費用のおよそ2倍になるという見積もりでした。担当者は、社長の「全部送ればいい」に対して、表23-2の場面ごとに、どの記録が要るかを示して、送る範囲を決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-7　あおば商事が新たに送る記録と、送らない記録</caption>
+          <thead><tr><th scope="col">記録</th><th scope="col">決めたこと</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">区画の間の通信</th><td>拒否はすべて送る。サーバーと管理の区画に入る許可を送る</td><td>場面Aの、ほかの端末やサーバーへの接続の試みをたどるため</td></tr>
+          <tr><th scope="row">社員の端末からインターネットへの許可</th><td>送らない。出入口の機器の中に残し、DNSフィルタリングの記録で代える</td><td>量が最も多い。宛先の名前はDNSの記録（15.7）でたどれる</td></tr>
+          <tr><th scope="row">メールとIdPとSaaSの監査の記録</th><td>相談先のSIEMにAPIで取り込む</td><td>場面Bの知らせを結び付けるため（14.3、16.10で持ち越していたこと）</td></tr>
+          <tr><th scope="row">営業所のDHCPの記録</th><td>出入口の機器を通して送る</td><td>アドレスから端末をたどるため（23.2）</td></tr>
+          <tr><th scope="row">ファイルサーバーの記録</th><td>今までどおり送り、量を見る規則を加える</td><td>場面Cのため（23.9）</td></tr>
+          </tbody></table></div>
+          <p>あわせて、出どころごとにふだん届く間隔を決め、出入口の機器とIdPは1時間、そのほかは24時間届かなければ、相談先から担当者に知らせることにしました。APIで取り込むための認証情報は、読み取りだけの権限で作り、12.12のAPIと連携の一覧に加えました。新しく送る記録の量は、最初の1か月を見てから、相談先と費用を確かめ直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>記録を一か所に集めると、一つの出来事の跡を結び付けて見られ、同じ規則を一度に当てられる</li>
+            <li>集め方には、エージェント、syslogの転送、APIでの取り込み、クラウドの書き出しがある。syslogは、TLSで送れる形式を選ぶ</li>
+            <li>集めた記録は、項目の名前と形をそろえる（正規化）。元の記録も一緒に残す</li>
+            <li>記録が届かなくなっても知らせは出ない。出どころごとにふだんの間隔を決め、届かなければ知らせが出るようにする</li>
+            <li>量で費用が決まることが多い。目的から送る記録を選び、送らない記録は理由と代わりの見方を書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>一元管理</dt><dd>ばらばらの機器やサービスの記録を、一か所に集めて管理すること。<span class="terms__ref">→ 23.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>正規化<small>normalization</small></dt><dd>出どころごとに違う記録の項目の名前と形を、共通のものに置き換えること。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エージェント<small>agent</small></dt><dd>端末やサーバーに入れて、記録を読み取って送る小さなソフトウェア。</dd></div>
+            <div class="terms__item"><dt>RFC 5424</dt><dd>syslogの新しい形式。時刻を年と時間帯の差を含めて書く。TLSで送る方法はRFC 5425。<span class="terms__ref">→ 23.4で詳しく</span></dd></div>
+            <div class="terms__item"><dt>届かない記録の知らせ</dt><dd>出どころから決めた間隔を超えて記録が届かないときに出す知らせ。<span class="terms__ref">→ 23.12で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">記録を一か所に集める理由として、22.8で学んだ「消されない、失われない」のほかに、監視の立場から挙げられるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>各機器の記録の保存期間を、短くできる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>一つの出来事の跡を結び付けて見られ、同じ規則を一度に当てられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>記録を誰でも読めるようになる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　場面Bのように、一つの出来事の跡は、いくつもの記録に分かれて残ります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">機器の設定の変更やエージェントの停止で、ある出どころの記録が届かなくなっても、それだけでは知らせは出ない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　来ない記録には規則が当たりません。ふだんの間隔を決めて、届かなければ知らせが出るようにします。<a href="#normalize">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SaaSの記録をAPIで取り込むときの注意として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>取り込むための認証情報には、管理者の権限を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>取り込む認証情報は、担当者の個人のアカウントのパスワードを使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>取り込むための認証情報の権限を、読み取りだけに絞る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　記録を読むための認証情報が漏れても、設定を変えられないようにします。<a href="#how">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社長が「全部のログを送れば、見逃しはなくなる」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>シナリオに必要な記録を選び、送らない記録には理由と代わりの見方を書く。量を増やすと、費用と知らせが増える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおり、全部を送れば見逃しはなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>費用がかかるので、記録は一つも送らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　見逃しを減らすのは、量ではなく、必要な記録が届いていることと、それに当てる規則です。<a href="#volume">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">出どころごとに違う記録の項目の名前と形を、共通のものに置き換えることを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>暗号化</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>正規化</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>冗長化</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　正規化した記録と一緒に、元の記録も残します。<a href="#normalize">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録を機器の外に送り、守る：第22章 22.8「ログ設計」</li>
+              <li>クラウドの記録を記録だけのアカウントに送る：第18章 18.6「ログと監視」</li>
+              <li>記録を調べる技術：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>記録を一か所に集めても、時刻がずれていたり、書き方が違ったりすると、並べて読めません。次の節では、タイムスタンプと時刻同期を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 3164「The BSD syslog Protocol」（IETF、2001年8月、https://www.rfc-editor.org/rfc/rfc3164）、RFC 5424「The Syslog Protocol」（IETF、2009年3月、https://www.rfc-editor.org/rfc/rfc5424）、RFC 5425「Transport Layer Security (TLS) Transport Mapping for Syslog」（IETF、2009年3月、https://www.rfc-editor.org/rfc/rfc5425）：syslogの形式と、TLSで送る方法</li>
+            <li>「Implementing SIEM and SOAR platforms: Executive guidance」（ASD's ACSC、CISAほか、2025年5月27日、https://media.defense.gov/2025/May/27/2003722068/-1/-1/0/IMPLEMENTING-SIEM-AND-SOAR-PLATFORMS-EXECUTIVE-GUIDANCE.PDF）：経営層向けに、SIEMとSOARの定義、利点と課題、導入の推奨をまとめた文書。PDFは確認の道具で開けなかったため、三つの文書の構成と取り込む記録の優先順位の文書があることは、CISAの紹介ページとNSAの発表で確かめた</li>
+            <li>表23-6、図23-3は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-02.html"><small>PREV</small>23.2 OS・ネットワーク・アプリのログ</a>
+          <a class="next" href="ch23-04.html"><small>NEXT</small>23.4 タイムスタンプと時刻同期</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

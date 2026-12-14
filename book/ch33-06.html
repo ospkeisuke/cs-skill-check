@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33.6 ISO/IEC 27001とISMS | 第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティマネジメントシステム（ISMS）の考え方、ISO/IEC 27000ファミリーの主な規格、ISO/IEC 27001の箇条4〜10と附属書Aの93の管理策、適用宣言書、ISMS適合性評価制度による認証の流れ、認証が示すことと示さないことを学び、あおば商事がこれまでの章の取り組みを規格の箇条と突き合わせる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch33-index.html">第33章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch33-index.html">第33章 法令・規格・コンプライアンス</a></li>
+          <li aria-current="page">33.6 ISO/IEC 27001とISMS</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第33章 法令・規格・コンプライアンス</span>
+          <span class="article-hero__no">SECTION 33.6</span>
+        </div>
+        <h1 class="article-hero__title">ISO/IEC 27001とISMS</h1>
+        <p class="article-hero__lead">第31章のリスクマネジメントと第32章の規程の体系は、ISMSの部品でした。この節では、それらを一つの仕組みとして回すための国際規格ISO/IEC 27001を学びます。そして、要件書の一つ目の項目だった「認証」が、何を確かめるものなのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#isms">ISMSとは</a></li>
+            <li><a href="#clauses">箇条4〜10と附属書A</a></li>
+            <li><a href="#cert">認証の仕組みと、認証が示すこと</a></li>
+            <li><a href="#aoba">あおば商事の突き合わせ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="isms" aria-labelledby="h-isms">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-isms">ISMSとは</h2></div>
+        <div class="article-content">
+          <p><strong>ISMS</strong>（Information Security Management System：情報セキュリティマネジメントシステム）は、組織が情報セキュリティのリスクを管理し続けるための仕組みです。仕組みとは、方針、体制と役割、リスクを見つけて扱う手順、決まりと記録、確かめて直す手順の組み合わせを指します。製品や設定の名前ではありません。</p>
+          <p>ISMSの要求事項を定めた国際規格が<strong>ISO/IEC 27001</strong>です。2022年版が使われており、2024年に気候変動に関する追補（Amendment 1）が出ました。日本では同じ内容がJIS Q 27001として定められ、JIS Q 27001:2023が2025年の追補1で改正されてJIS Q 27001:2025となっています。ISMSは、計画し、実行し、確かめ、改善することを繰り返す考え方で説明されることが多く、第31章の見直しと第32章の点検も、この繰り返しの一部です。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-13　ISO/IEC 27000ファミリーの主な規格</caption>
+          <thead><tr><th scope="col">規格</th><th scope="col">内容</th><th scope="col">この本で</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ISO/IEC 27000</th><td>ISMSの概要と用語</td><td>—</td></tr>
+          <tr><th scope="row">ISO/IEC 27001</th><td>ISMSの要求事項。認証の基準になる</td><td>33.6</td></tr>
+          <tr><th scope="row">ISO/IEC 27002</th><td>管理策の手引き。27001の附属書Aの管理策ごとに、目的と実施の手引きを示す</td><td>第32章</td></tr>
+          <tr><th scope="row">ISO/IEC 27005</th><td>情報セキュリティのリスクマネジメントの手引き</td><td>第31章</td></tr>
+          <tr><th scope="row">ISO/IEC 27017</th><td>クラウドサービスの管理策の手引き</td><td>第18章</td></tr>
+          <tr><th scope="row">ISO/IEC 27701</th><td>プライバシー情報のマネジメントシステムの要求事項。2025年版で、27001から独立した規格になった</td><td>33.2</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="clauses" aria-labelledby="h-clauses">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-clauses">箇条4〜10と附属書A</h2></div>
+        <div class="article-content">
+          <p>ISO/IEC 27001の本文は、箇条4から箇条10に、組織がしなければならないことを定めています。品質や環境のマネジメントシステムの規格と共通の骨組みで書かれているため、ほかの規格の仕組みと合わせて運用することもできます。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-14　ISO/IEC 27001の箇条と、あおば商事の今の状態</caption>
+          <thead><tr><th scope="col">箇条</th><th scope="col">求めること（要約）</th><th scope="col">あおば商事の今の状態</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4 組織の状況</th><td>内外の課題、利害関係者の求めを明らかにし、ISMSの範囲を決める</td><td>法令と約束の一覧（表33-3）がある。範囲は未決定</td></tr>
+          <tr><th scope="row">5 リーダーシップ</th><td>経営者が関わり、方針を定め、役割と責任と権限を決める</td><td>情報セキュリティ基本方針 第1版（32.1）、体制（表32-3）</td></tr>
+          <tr><th scope="row">6 計画</th><td>リスクアセスメントとリスク対応の手順を決め、適用宣言書を作り、リスク対応の計画をリスク所有者が承認する。情報セキュリティの目的を決める</td><td>リスク登録簿と受け入れの基準（31.6、表31-22）。適用宣言書と目的は未作成</td></tr>
+          <tr><th scope="row">7 支援</th><td>資源、力量、認識、コミュニケーション、文書化した情報を整える</td><td>規程の体系と文書の管理（32.2）、説明会と4ページの要点（32.10）</td></tr>
+          <tr><th scope="row">8 運用</th><td>計画どおりに運用し、決めた間隔でリスクアセスメントとリスク対応を行う</td><td>規程と仕組みの対応表（表32-24）、年1回の全社のリスクアセスメント（31.10）</td></tr>
+          <tr><th scope="row">9 パフォーマンス評価</th><td>監視し、測り、評価する。内部監査を行う。経営者がマネジメントレビューを行う</td><td>監視の指標（23.12）、規程の点検（32.10）。内部監査とマネジメントレビューは行っていない</td></tr>
+          <tr><th scope="row">10 改善</th><td>継続的に改善する。不適合に対して是正処置をとる</td><td>再発防止の対策の一覧（24.12）、例外の一覧（表32-22）</td></tr>
+          </tbody></table></div>
+          <p>規格の<b>附属書A</b>には、93の管理策が、組織的（37）、人的（8）、物理的（14）、技術的（34）の四つのテーマに分けて並んでいます。組織は、リスク対応で必要な管理策を決めた後、附属書Aと比べて抜けがないかを確かめ、<strong>適用宣言書</strong>（Statement of Applicability：SoA）を作ります。適用宣言書には、必要な管理策、それを含める理由、実施しているかどうか、附属書Aの管理策を除いた場合はその理由を書きます。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>附属書Aは、すべてを入れなければならない一覧ではありません。<span class="marker">管理策を選ぶ出発点はリスクで、附属書Aは抜けを確かめるための照らし合わせの表</span>です。93の項目を上から順に埋める作業から始めると、自社のリスクに合わない守りが増え、必要な守りの強さが見えなくなります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cert" aria-labelledby="h-cert">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cert">認証の仕組みと、認証が示すこと</h2></div>
+        <div class="article-content">
+          <p>日本では、<b>ISMS適合性評価制度</b>のもとで、ISMS-AC（情報マネジメントシステム認定センター）が認定した<b>認証機関</b>が、組織のISMSを審査します。一般的な流れは次のとおりです。</p>
+          <ol class="steps">
+          <li><div><b>範囲を決めて、ISMSを作り、運用する</b><span>会社全体か、一部の部署や拠点かを決めます。内部監査とマネジメントレビューまで、一回りは回しておきます。</span></div></li>
+          <li><div><b>認証機関を選び、申し込む</b><span>ISMS-ACの認定を受けた認証機関から選びます。</span></div></li>
+          <li><div><b>審査を受ける</b><span>初めての審査は、仕組みと文書を確かめる段階と、実際の運用を確かめる段階に分けて行われるのが一般的です。指摘された不適合は、是正してから認証されます。</span></div></li>
+          <li><div><b>認証を維持する</b><span>認証の後は、毎年の維持審査（サーベイランス審査）と、3年ごとの更新審査があります。</span></div></li>
+          </ol>
+          <p>規格の版が改められると、認証を持つ組織は移行の審査を受けます。2013年版から2022年版への移行の期限は、2025年10月31日でした。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-15　ISMSの認証が示すことと、示さないこと</caption>
+          <thead><tr><th scope="col">示すこと</th><th scope="col">示さないこと</th></tr></thead>
+          <tbody>
+          <tr><td>決めた範囲で、ISMSが規格の要求事項に沿って作られ、運用されていることを、審査の時点で、選んだ記録や人への質問によって確かめたこと</td><td>範囲の外の部署、拠点、システムの状態</td></tr>
+          <tr><td>リスクを見つけて扱い、確かめて直す仕組みが動いていること</td><td>事故が起きないこと。選んだ管理策の強さが、どの相手から見ても十分であること</td></tr>
+          <tr><td>法令や契約の求めを明らかにし、扱う手順があること（附属書Aの管理策5.31など）</td><td>すべての法令と契約を、実際に守っていること</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>取引先がISMSの認証を持っていれば、その会社に預けた情報は安全だと考えてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>まず、認証の範囲を確かめます。預ける情報を扱う部署やシステムが、範囲に入っているとは限りません。認証の登録の情報で範囲を確かめ、必要なら適用宣言書の版や、預ける情報に関わる管理策の状態を尋ねます。認証は、相手を評価する材料の一つで、評価そのものの代わりにはなりません（第34章）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の突き合わせ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「一番早く取れるところに頼めばいい」の前に</p>
+          <p>担当者は、相談先のセキュリティ会社と一緒に、これまでの章で作ったものを表33-14の箇条に並べました。足りないものは、ISMSの範囲、情報セキュリティの目的、適用宣言書、内部監査、マネジメントレビューの五つでした。どれも、これまでの取り組みを「一つの仕組みとして回し、確かめる」ための部分でした。</p>
+          <p>範囲は、会社全体（本社と二つの営業所、会社が使うクラウドサービスの設定と運用）としました。取引先の情報を扱う営業部だけに絞る案もありましたが、図面は全社のクラウドストレージに置かれ、端末と認証の仕組みも全社で共通のため、一部だけを範囲にすると、境目の説明が難しくなると判断しました。</p>
+          <p>適用宣言書の案は、リスク登録簿の対策から管理策を選び、附属書Aの93の管理策と照らし合わせて作りました。社内でソフトウェアを開発していないため、開発に関わる管理策の多くは自社の作業としては当てはまりませんでしたが、委託した開発（管理策8.30）は、制作会社に頼むマイページの開発（第20章、第21章）として当てはまりました。照らし合わせで見つかった抜けは、社員が辞めた後も続く秘密を守る義務の確認など、三つでした。</p>
+          <p>情報セキュリティの目的は、「預かった情報の漏えいにつながる事故をなくす」「受注を3日を超えて止めない」（31.9のリスクの方針）を測れる形にしたものにしました。内部監査は33.11の方法で、マネジメントレビューは社長が議長となり、内部監査の結果と目的の達成の状況を見て、半年後に初めて開くことにしました。</p>
+          <p>社長は、「一番早く取れるところに頼めばいい」と言っていたことを取り下げました。「認証は、仕組みを回していることを他人に確かめてもらう手段で、仕組みそのものではない。一回りしてから、ISMS-ACの認定を受けた認証機関を二つ比べて決めよう」。担当者は、要件書の回答（表33-12）のとおり、1年後に判断して取引先に報告する予定を、法令と約束の一覧のK-01に書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ISMSは、組織が情報セキュリティのリスクを管理し続けるための方針、体制、手順、記録の仕組み。ISO/IEC 27001がその要求事項を定める</li>
+            <li>27001の本文は、組織の状況、リーダーシップ、計画、支援、運用、パフォーマンス評価、改善の箇条でできている。内部監査とマネジメントレビューが、仕組みを確かめる部分にあたる</li>
+            <li>附属書Aの93の管理策は、リスク対応で選んだ管理策の抜けを確かめる照らし合わせの表。適用宣言書に、必要な管理策と理由、実施の状況を書く</li>
+            <li>認証は、ISMS-ACが認定した認証機関の審査で得る。毎年の維持審査と3年ごとの更新審査がある</li>
+            <li>認証は、決めた範囲で仕組みが動いていることを示すが、範囲の外、事故が起きないこと、すべての法令を守っていることは示さない。相手の認証は範囲から確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ISMS<small>Information Security Management System</small></dt><dd>組織が情報セキュリティのリスクを管理し続けるための、方針、体制、手順、記録の仕組み。</dd></div>
+            <div class="terms__item"><dt>ISO/IEC 27001<small>ISO/IEC 27001:2022</small></dt><dd>ISMSの要求事項を定めた国際規格。日本ではJIS Q 27001として定められ、認証の基準になる。</dd></div>
+            <div class="terms__item"><dt>適用宣言書<small>Statement of Applicability：SoA</small></dt><dd>必要な管理策、含める理由、実施の状況、附属書Aの管理策を除く理由を書いた文書。</dd></div>
+            <div class="terms__item"><dt>マネジメントレビュー<small>management review</small></dt><dd>経営者が、決めた間隔で、ISMSが適切で有効かを見直し、改善を決めること。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ISMS適合性評価制度<small>ISMS conformity assessment scheme</small></dt><dd>認定機関が認定した認証機関が、組織のISMSを審査して認証する日本の制度。</dd></div>
+            <div class="terms__item"><dt>認証の範囲<small>scope of certification</small></dt><dd>認証が対象とする組織、拠点、業務、システムの範囲。範囲の外は認証の対象ではない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ISO/IEC 27001の附属書Aの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>リスク対応で必要な管理策を決めた後、抜けがないかを確かめるために照らし合わせ、適用宣言書に必要な管理策、理由、実施の状況を書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>93の管理策をすべて、例外なく実施しなければならない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>附属書Aは参考なので、見る必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　管理策を選ぶ出発点はリスクです。除く場合も理由を書きます。<a href="#clauses">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">経営者が、決めた間隔で、ISMSが適切で有効かを見直し、改善を決めることを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>適用宣言書</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>サーベイランス審査</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>マネジメントレビュー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　箇条9のパフォーマンス評価に、内部監査とマネジメントレビューが含まれます。<a href="#clauses">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ISMSの認証を取得していれば、その会社がすべての法令と契約を実際に守っていることが保証される。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　認証は、決めた範囲で仕組みが動いていることを確かめたものです。法令の求めを扱う手順があることは示しますが、すべてを守っていることの保証ではありません。<a href="#cert">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">情報を預ける委託先の候補が「ISMSの認証を持っています」と答えました。次に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>認証があるので、ほかには何も確かめない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>認証の範囲に、預ける情報を扱う部署やシステムが入っているかを確かめ、必要なら関わる管理策の状態を尋ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>認証を持っていない会社と同じ質問票を、すべて省略する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　認証は評価の材料の一つです。範囲の外は認証の対象ではありません。<a href="#cert">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、ISMSの範囲を会社全体にした理由として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>図面は全社のクラウドストレージに置かれ、端末と認証の仕組みも全社で共通のため、一部だけを範囲にすると境目の説明が難しくなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>認証の費用が、範囲を広げるほど安くなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>規格が、必ず会社全体を範囲にするよう求めているから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　範囲は、情報の置き場所と仕組みのつながりから決めました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>リスクアセスメントと残余リスクの受け入れ：<a href="ch31-07.html">31.7 残余リスク</a></li>
+              <li>規程の体系と文書の管理：<a href="ch32-02.html">32.2 ポリシー・規程・手順書</a></li>
+              <li>内部監査の進め方：<a href="ch33-11.html">33.11 監査への対応</a></li>
+              <li>委託先の認証の確かめ方：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>ISMSは仕組みの規格で、守りの全体を見渡す地図としては、別の枠組みもよく使われます。次の節では、NIST Cybersecurity Framework 2.0を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — Information security management systems — Requirements」（ISO/IEC、2022年10月、https://www.iso.org/standard/27001）：箇条4〜10、附属書A、適用宣言書（6.1.3）</li>
+            <li>「ISO/IEC 27001:2022/Amd 1:2024 Climate action changes」（ISO/IEC、2024年、https://www.iso.org/standard/88435.html）</li>
+            <li>「情報セキュリティマネジメントシステム（ISMS）適合性評価制度の概要」（ISMS-AC、2026年12月10日確認、https://isms.jp/isms/about.html）：認証基準（ISO/IEC 27001:2022＋Amd 1:2024、JIS Q 27001:2025はJIS Q 27001:2023と併せて適用）、認定された認証機関による審査</li>
+            <li>「JIS Q 27001:2025（ISO/IEC 27001:2022+Amd 1:2024）発行のお知らせ」（ISMS-AC、2025年5月20日、https://isms.jp/topics/news/202500520.html）</li>
+            <li>「ISMS適合性評価制度 ISO/IEC 27001:2022 への対応について」（ISMS-AC、2022年10月25日、https://isms.jp/topics/news/20221025.html）：移行期間（2025年10月31日まで）</li>
+            <li>「ISO/IEC 27701:2025 Privacy information management systems — Requirements and guidance」（ISO/IEC、2025年10月、https://www.iso.org/standard/27701）：独立したマネジメントシステムの規格になったこと（ISOのページと解説の検索結果で確認）</li>
+            <li>「ISO/IEC 27001の審査の流れ」（日本能率協会 審査登録センター、2026年12月10日確認、https://jmaqa.jma.or.jp/27001isms/flow.html）：毎年の維持審査と3年ごとの更新審査</li>
+            <li>附属書Aの管理策の数とテーマごとの内訳、管理策5.31・8.30の名前は、ISMS.onlineの管理策の一覧（https://www.isms.online/iso-27001/annex-a-2022/）と規格の解説で確認した。規格の本文は有料のため、規格を引用した解説で確かめている</li>
+            <li>表33-13〜表33-15は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-05.html"><small>PREV</small>33.5 契約上のセキュリティ要件</a>
+          <a class="next" href="ch33-07.html"><small>NEXT</small>33.7 NIST Cybersecurity Framework</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

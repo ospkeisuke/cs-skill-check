@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.6 SOAR | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="知らせの後の決まった作業を自動化するSOARを学びます。つなぐ・自動化する・対応するという三つの働きとプレイブック、自動にしやすい作業と人が決めるべき作業、自動の対応が誤検知や攻撃者に使われる危険とSOARの権限の守り方を確かめ、あおば商事の「自動で行ってよい操作の表」を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.6 SOAR</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.6</span>
+        </div>
+        <h1 class="article-hero__title">SOAR</h1>
+        <p class="article-hero__lead">SIEMが知らせを作ると、担当者は毎回、その利用者の部署、端末、最近のサインイン、ほかの知らせを調べ、関係する人に連絡します。同じ作業を夜中に何度も繰り返すと、遅れと誤りが生まれます。この節では、こうした決まった作業を自動化するSOARを学び、何を自動にし、何を人が決めるかを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">SOARとは</a></li>
+            <li><a href="#split">自動にする作業と、人が決める作業</a></li>
+            <li><a href="#risks">自動の対応の危険</a></li>
+            <li><a href="#aoba">自動で行ってよい操作の表</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">SOARとは</h2></div>
+        <div class="article-content">
+          <p><b>SOAR</b>（Security Orchestration, Automation and Response）は、2025年5月に各国の機関が共同で公表した指針の説明では、ネットワークで見つかった異常への対応を自動化する一群の仕組みです。名前のとおり、三つの働きがあります。</p>
+          <ul class="dot-list">
+          <li><b>つなぐ</b>（Orchestration）：SIEM、EDR、IdP、メールサービス、チケットの仕組み、連絡の道具などを、APIでつなぐ</li>
+          <li><b>自動化する</b>（Automation）：決めた手順を、人が操作しなくても順に実行する</li>
+          <li><b>対応する</b>（Response）：知らせごとに、調べた経過と対応を一か所に記録し、関係する人に伝える</li>
+          </ul>
+          <p>決めた手順を書いたものを<b>プレイブック</b>と呼びます。たとえば「危険なサインインの知らせが来たら、利用者の部署と役割を調べ、その利用者の直近24時間の知らせを集め、端末の状態を確かめ、結果を添えて担当者に伝える」という手順です。プレイブックの作り方は、インシデント対応の手順として第24章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="split" aria-labelledby="h-split">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-split">自動にする作業と、人が決める作業</h2></div>
+        <div class="article-content">
+          <p>自動化で最も効き目が大きく、危険が小さいのは、<span class="marker">判断の材料を集める作業</span>です。どの知らせでも同じように行い、間違っても業務は止まりません。一方、止める、消す、外すといった操作は、誤った知らせで動くと業務を止めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-11　自動にしやすい作業と、人が決める作業</caption>
+          <thead><tr><th scope="col">分類</th><th scope="col">作業の例</th><th scope="col">考え方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">材料を集める</th><td>利用者の部署と役割、端末の状態、直近の知らせ、アドレスやハッシュ値の評判（23.10）を集める</td><td>自動にしやすい。人の判断を速く、そろったものにする</td></tr>
+          <tr><th scope="row">記録して伝える</th><td>知らせの記録を作る、担当者に連絡する、重さで連絡先を変える</td><td>自動にしやすい。届いたかを確かめる</td></tr>
+          <tr><th scope="row">元に戻せる小さな対応</th><td>疑わしいメールを受信箱から隔離する、一台の端末をネットワークから隔離する、セッションを取り消して再認証を求める</td><td>確かさの高い知らせに限って自動にするか、承認の一押しで動かす</td></tr>
+          <tr><th scope="row">影響の大きい対応</th><td>サーバーの隔離、アカウントの停止、規則の変更、データの削除</td><td>人が決める。誰が承認できるかを先に決める</td></tr>
+          </tbody></table></div>
+          <p>自動の対応を入れるときは、15.5のIPSや14.4のアプリケーション制御と同じく、まず<b>記録だけ</b>の段階で、動いたとしたら何が起きたかを確かめてから広げます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="risks" aria-labelledby="h-risks">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risks">自動の対応の危険</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>誤検知で業務を止める</b>：月末の大量の書き出し（23.9）を攻撃と判断して、営業の責任者のアカウントを止めてしまう</li>
+          <li><b>攻撃者に使われる</b>：自動で止める仕組みを知った攻撃者が、わざと知らせを起こして、正しい利用者や管理者を締め出す</li>
+          <li><b>SOARの権限が強い</b>：SOARは、端末の隔離やアカウントの停止を行うため、強い権限の認証情報を持つ。SOARそのものが乗っ取られると、会社全体の守りを外す道具になる（17.5、22.9）</li>
+          <li><b>誰が何をしたかわからない</b>：自動で動いた操作が記録されないと、後から調べられない</li>
+          </ul>
+          <p>SOARの認証情報は、ほかの特権のアカウントと同じく、必要な操作だけに絞り、保管庫で守り（18.7）、使った記録を残し、記録をSIEMに送ります。<span class="marker">自動の対応は、それ自体が監視の対象</span>です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>SOARを入れれば、知らせへの対応はすべて自動で終わり、人は要らなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>SOARが速くするのは、決めた手順の実行です。どの知らせに、どの手順を、どこまで自動で当てるかを決めるのは人です。手順が間違っていれば、間違いを速く広げます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">自動で行ってよい操作の表</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">止める操作は、誰が承認するかを先に決める</p>
+          <p>相談先の監視の仕組みには、SOARの機能がありました。これまでは、14.3の取り決めで夜間に端末を隔離することと、18.12のクラウドの「対応」の役割を担当者の電話の承認で使うことだけを決めていました。23.3でメールとIdPとSaaSの記録も相談先に届くようになり、相談先は、自動で行える操作が増えると説明しました。担当者は、相談先と一緒に、操作ごとに自動にするかを決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-12　あおば商事の自動で行ってよい操作の表</caption>
+          <thead><tr><th scope="col">操作</th><th scope="col">決めたこと</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">判断の材料を集める</th><td>すべての知らせで自動</td><td>業務を止めない。判断が速くなる</td></tr>
+          <tr><th scope="row">社員の端末の隔離</th><td>EDRの確かさの高い知らせ（暗号化の動きなど）は自動。そのほかは相談先が判断して隔離し、担当者に電話する（14.3のまま）</td><td>一台の隔離は元に戻せる。待つ間に広がる</td></tr>
+          <tr><th scope="row">疑わしいメールの隔離</th><td>同じメールが複数の社員に届き、一人が報告したら、ほかの受信箱からも自動で隔離</td><td>元に戻せる。開く人を減らす（16.10）</td></tr>
+          <tr><th scope="row">セッションの取り消しと再認証</th><td>危険なサインインと社外への転送の規則の作成が続いたら、担当者の電話の承認で行う。夜間につながらないときは総務部長</td><td>本人の業務が一時止まる。誤りなら戻せる</td></tr>
+          <tr><th scope="row">アカウントの停止、サーバーの隔離</th><td>自動にしない。担当者か総務部長が判断する（ファイルサーバーの隔離は社長にも連絡）</td><td>会社の業務の多くが止まる</td></tr>
+          <tr><th scope="row">緊急用のアカウントと管理者</th><td>自動の対応の対象から外し、知らせだけにする</td><td>締め出されると戻せなくなる（17.5）</td></tr>
+          </tbody></table></div>
+          <p>相談先のSOARがあおば商事の環境で使う認証情報は、表の操作に要る権限だけにし、使った記録をあおば商事の担当者も読めるようにしました。自動の隔離とメールの隔離は、最初の1か月は記録だけの段階にし、動いたとしたら何が起きたかを確かめてから有効にすることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SOARは、SIEMやEDRなどの仕組みをつなぎ、決めた手順（プレイブック）を自動で実行し、知らせごとの対応を記録して伝える仕組みである</li>
+            <li>自動化の効き目が大きく危険が小さいのは、判断の材料を集める作業と、記録して伝える作業である</li>
+            <li>止める、消す、外す操作は、誤検知で業務を止める。元に戻せる小さな対応から、確かさの高い知らせに限って自動にし、影響の大きい対応は人が決める</li>
+            <li>自動の対応は、攻撃者に使われることがあり、SOARの認証情報は強い権限を持つ。権限を絞り、記録を残し、それ自体を監視する</li>
+            <li>自動の対応は、記録だけの段階で確かめてから広げる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SOAR<small>Security Orchestration, Automation and Response</small></dt><dd>仕組みをつなぎ、決めた手順を自動で実行し、知らせへの対応を記録して伝える仕組み。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>プレイブック<small>playbook</small></dt><dd>知らせや事態の種類ごとに、誰が、何を、どの順で行うかを決めた手順。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>材料の自動収集<small>enrichment</small></dt><dd>知らせに、利用者、端末、過去の知らせ、評判などの判断の材料を自動で付け加えること。</dd></div>
+            <div class="terms__item"><dt>自動で行ってよい操作の表</dt><dd>操作ごとに、自動にするか、誰の承認で行うかを決めた表。あおば商事が作ったもの。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SOARで自動化したときに、効き目が大きく、業務を止める危険が最も小さい作業はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>利用者の部署、端末の状態、直近の知らせなど、判断の材料を集める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>知らせが来たら、ファイルサーバーを自動で隔離する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>知らせが来たら、そのアカウントを自動で削除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　材料を集める作業は、間違っても業務は止まりません。止める、消す操作は、人が決めるか承認で動かします。<a href="#split">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SOARが使う認証情報は、多くの操作を自動で行えるように、会社の全体の管理者の権限を付けておくのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　SOARが乗っ取られると、守りを外す道具になります。必要な操作だけに絞り、記録を残します。<a href="#risks">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">自動でアカウントを止める仕組みがあることを知った攻撃者が、わざと知らせを起こして、管理者を締め出そうとすることがあります。この危険への備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>すべての知らせで、すべてのアカウントを自動で止めるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>自動の対応の記録は、残さないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>緊急用のアカウントや管理者は自動の対応の対象から外し、影響の大きい操作は人が決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　締め出されると戻せなくなるアカウントは、知らせだけにします（17.5）。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動の対応を新しく入れるときの進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>最初から、すべての知らせで有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>記録だけの段階で、動いたとしたら何が起きたかを確かめてから広げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>一度も試さずに、問題が起きたら止める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　IPSやアプリケーション制御と同じく、まず記録だけの段階から始めます。<a href="#split">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>夜間の端末の隔離の取り決め：第14章 14.3「EPP・EDR・XDR」</li>
+              <li>クラウドの「対応」の役割と初動の手順：第18章 18.12「クラウドインシデント対応」</li>
+              <li>プレイブックの作成：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>自動化も人の判断も、出発点は知らせです。次の節では、記録を知らせに変える検知ルールの作り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Co-sealing the Australian-Led International Document "Implementing SIEM and SOAR Platforms"」（NISC、2025年5月27日、国家サイバー統括室のWebサイトに掲載、https://www.cyber.go.jp/eng/pdf/press_IMPLEMENTING_SIEM_AND_SOAR_PLATFORMS_en.pdf）：SOARの定義。検索結果の要約で確かめた</li>
+            <li>「Guidance for SIEM and SOAR Implementation」（CISA、2025年5月27日、https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation）：実務者向けの文書が、見つかった異常に応じた決めた操作の自動化で、対応を速くする方法を扱うこと</li>
+            <li>表23-11、表23-12は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-05.html"><small>PREV</small>23.5 SIEM</a>
+          <a class="next" href="ch23-07.html"><small>NEXT</small>23.7 検知ルール</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

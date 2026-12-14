@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.8 横展開 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="横展開（得た権限で、ほかの端末やサーバーへ移る横の動き）の意味、よくある手口、ネットワークの区切り・EDR・最小権限がどう届く範囲を絞るか、区切りの効き目を図で示し、あおば商事のシナリオ2の横展開の確認を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.8 横展開</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.8</span>
+        </div>
+        <h1 class="article-hero__title">横展開</h1>
+        <p class="article-hero__lead">権限を得た攻撃者は、一台にとどまりません。ほかの端末やサーバーへ移り、ゴールに近づこうとします。これが横展開です。横展開がどこまで届くかは、ネットワークの区切りや最小権限で、あらかじめ決まります。この節では、横展開の手口と、届く範囲を絞る守りの効き目を、テストでどう確かめるかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">横展開とは</a></li>
+            <li><a href="#ways">横展開の手口と、絞る守り</a></li>
+            <li><a href="#stop">区切りが、届く範囲を決める</a></li>
+            <li><a href="#aoba">あおば商事のシナリオ2の横展開</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">横展開とは</h2></div>
+        <div class="article-content">
+          <p><strong>横展開</strong>（lateral movement、横の動き）は、得た足場や権限を使って、ほかの端末やサーバーへ移る動きです。権限昇格（29.7）が「縦」の動きだったのに対し、横展開は「横」の動きです。攻撃者は、入った一台からゴールの場所へ、いくつかの機器を渡り歩いて近づきます（25章の出来事でも、営業所の端末から本社のサーバーの区画への接続が試されました）。</p>
+          <p>横展開がどこまで届くかは、攻撃者の腕よりも、ネットワークの作りで、あらかじめ大きく決まります。第15章で学んだネットワークの区切りは、「一台に入られても、届く範囲を業務に必要な分だけにする」ためのものでした。横展開のテストは、この「届く範囲」が、本当に設計のとおりに絞られているかを確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ways" aria-labelledby="h-ways">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ways">横展開の手口と、絞る守り</h2></div>
+        <div class="article-content">
+          <p>横展開のよくある手口と、それを絞る守りは、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-13　横展開の手口と、届く範囲を絞る守り</caption>
+          <thead><tr><th scope="col">手口</th><th scope="col">攻撃者が使う形</th><th scope="col">絞る守り（これまでの章）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">資格情報の再利用</th><td>一台で得たパスワードや鍵を、ほかの端末やサーバーで使い回す</td><td>端末ごとに違う管理者パスワード（14.8）、最小権限（14.7、17章）</td></tr>
+          <tr><th scope="row">届く範囲を使う</th><td>入った区画から、つながっているほかの区画や機器へ移る</td><td>ネットワークの区切り（15.2）、区画の間の通信の制限（表15-26）</td></tr>
+          <tr><th scope="row">管理の経路を使う</th><td>遠隔で機器を操作する正規の仕組みを、攻撃に使う</td><td>管理の区画の分離（15.2）、管理用の端末とアカウントの分離（15.8）</td></tr>
+          <tr><th scope="row">共有の仕組みを使う</th><td>ファイル共有や、共通のサービスを足がかりにする</td><td>共有の範囲の最小化（19章）、機器の区画の分離（15.9）</td></tr>
+          </tbody></table></div>
+          <p>これらの守りは、どれも「一台に入られたとき、そこから先を狭くする」ものです。横展開のテストは、設計上は狭いはずの範囲が、設定のずれや、消し忘れた経路で、実は広くつながっていないかを確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stop" aria-labelledby="h-stop">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-stop">区切りが、届く範囲を決める</h2></div>
+        <div class="article-content">
+          <p>横展開のテストで最も大切なのは、「届く範囲」が設計のとおりかの確認です。図で見ると、区切りの効き目がよくわかります。</p>
+          <figure class="figure figure--image" data-img="images/ch29/ch29-08-segment.png">
+          <figcaption><span>図29-3</span>区切りがあると、一台に入られても届く範囲が限られる</figcaption>
+          <div class="figure__ph" role="img" aria-label="上下に二つの図。上は区切りのない状態で、一つの端末から出た線が、ほかのすべての端末、サーバー、機器に届いている。下は区切りのある状態で、同じ端末から出た線が、同じ区画の中と、関所を通って許された相手にだけ届き、サーバーの区画や機器の区画へは関所で止まっている。下の図では、関所をすり抜けて一本だけ細い線がサーバーの区画へ届いている。"><span class="en">IMAGE</span>画像準備中：ch29-08-segment.png</div>
+          <p class="figure__note">上は区切りがない状態です。一台に入られると、すべてに届きます。下は区切りがある状態です。届く範囲は、同じ区画と、関所（表15-26の規則）を通って許された相手だけに絞られます。テストは、下の図で、設計では止まるはずの道が、設定のずれで一本すり抜けていないかを確かめます。</p>
+          </figure>
+          <p>横展開を止める守りと、気付く守りは、役割が違います。区切りや最小権限は、<span class="marker">届く範囲を狭くして止める</span>守りです。EDR（14.3）や記録（23章）は、<span class="marker">横展開の動きに気付く</span>守りです。両方を重ねて、「止まるか」と「気付くか」を確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のシナリオ2の横展開</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">営業所の端末から、サーバーの区画へ届くかを確かめる</p>
+          <p>診断事業者は、シナリオ2で、侵入済みの端末から、本社のサーバーの区画や顧客管理の情報へ横に広がれるかを確かめました。検証環境で深く確かめ、本番では区切りが止めるかを範囲を絞って確かめました。</p>
+          <ul class="dot-list">
+          <li><b>区切りで止まる道</b>：社員の端末の区画から、本社のサーバーの区画への直接の接続は、15.2のVLANと表15-26の規則で止まりました。25章の出来事で試された、サーバーの区画への接続が拒否されたのと同じ動きです。設計のとおり、届く範囲は絞られていました</li>
+          <li><b>資格情報の再利用</b>：一台の管理者パスワードは、端末ごとに違う自動管理（14.8）のため、ほかの端末では使えませんでした</li>
+          <li><b>見つかった、設計とのずれ</b>：社員の端末の区画から、本社の複合機の管理の画面に届く経路が残っていました。これは、28.4で見つけて直したはずの出入口の機器の規則の書き方の誤り（印刷の規則が宛先のポートを広く許していた）と同じ種類のもので、別の区画の間の規則に、同じ書き方が一か所残っていたためでした。ゴール（サーバーの区画のファイルサーバー、顧客管理の情報）には届きませんでしたが、設計で想定していない経路が一本残っていたことがわかりました</li>
+          </ul>
+          <p>担当者は、この一本の経路を、表15-26の規則の一覧と照らし、どの規則が原因かを特定しました。直し方は、29.9の影響範囲の評価と、章末の改善につなげます。顧客管理のSaaSそのものへ問いかける道は、RoEのとおり手前で止めました（29.5）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>横展開は、得た足場や権限で、ほかの端末やサーバーへ移る横の動き。一台からゴールの場所へ渡り歩いて近づく</li>
+            <li>横展開がどこまで届くかは、攻撃者の腕より、ネットワークの作りであらかじめ大きく決まる</li>
+            <li>手口は、資格情報の再利用、届く範囲を使う、管理の経路を使う、共有の仕組みを使うなど。どれも区切りと最小権限で絞れる</li>
+            <li>区切りや最小権限は届く範囲を狭くして止める守り、EDRや記録は動きに気付く守り。役割が違い、重ねて確かめる</li>
+            <li>テストは、設計上は狭いはずの範囲が、設定のずれや消し忘れた経路で広くつながっていないかを確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>横展開<small>lateral movement</small></dt><dd>得た足場や権限で、ほかの端末やサーバーへ移る横の動き。<span class="terms__ref">→ 第15章を参照</span></dd></div>
+            <div class="terms__item"><dt>届く範囲<small>reachable range</small></dt><dd>一台に入られたときに、そこから接続できる相手の範囲。区切りと規則であらかじめ決まる。<span class="terms__ref">→ 第15章を参照</span></dd></div>
+            <div class="terms__item"><dt>ネットワークの区切り<small>network segmentation</small></dt><dd>区画を分け、区画の間を関所で確かめて、届く範囲を業務に必要な分だけにすること。<span class="terms__ref">→ 第15章を参照</span></dd></div>
+            <div class="terms__item"><dt>資格情報の再利用<small>credential reuse</small></dt><dd>一台で得たパスワードや鍵を、ほかの端末で使い回す手口。端末ごとに違うパスワードで防ぐ。<span class="terms__ref">→ 第14章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">得た足場や権限で、ほかの端末やサーバーへ移る横の動きを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>権限昇格</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>横展開</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>初期侵入</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　横の動きが横展開、縦の動きが権限昇格です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">横展開がどこまで届くかは、攻撃者の腕よりも、ネットワークの区切りなどの作りで、あらかじめ大きく決まる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　区切りは「届く範囲を業務に必要な分だけにする」ためのものです。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">区切り・最小権限と、EDR・記録の役割の違いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>どちらも、横展開の動きに気付くための守り</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>どちらも、届く範囲を狭くして止めるための守り</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>区切りと最小権限は届く範囲を狭くして止める守り、EDRと記録は動きに気付く守り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　止める守りと気付く守りは役割が違い、重ねて確かめます。<a href="#stop">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">横展開のテストが確かめる主なことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>弱点の件数を数えること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>設計上は狭いはずの届く範囲が、設定のずれや消し忘れた経路で広くつながっていないか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>攻撃者が何人いるか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　設計のとおりに範囲が絞られているかを確かめます。<a href="#ways">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のシナリオ2で見つかった「設計とのずれ」はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>サーバーの区画のファイルサーバーに届いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>顧客管理のSaaSに直接問いかけられた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社員の端末の区画から複合機の管理の画面に届く経路が、規則の書き方の誤りで一本残っていた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ゴールには届きませんでしたが、想定していない経路が一本残っていました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ネットワークの区切りと、区画の間の規則：<a href="ch15-02.html">15.2 ネットワークセグメンテーション</a></li>
+              <li>入られたら届く範囲の表：<a href="ch15-01.html">15.1 ネットワーク分離の考え方</a></li>
+              <li>EDRによる検知と、相談先の監視：<a href="ch14-03.html">14.3 EDRとMDR</a></li>
+              <li>横展開の動きの検知を演習で確かめる：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>通れた道と止まった場所がわかったら、それが会社にとって何を意味するかを評価します。次の節では、影響範囲の評価を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：攻撃の段階で、足場を得て周りを調べ、次の対象へ移ること（System Browsing）と、繰り返しで深く進むこと（第5章）</li>
+            <li>「MITRE ATT&CK」（The MITRE Corporation、エンタープライズ、https://attack.mitre.org/、2026年12月10日確認）：横展開（Lateral Movement、TA0008）が一つの段階として置かれていること。版はv20.1（9.2）に合わせた</li>
+            <li>表29-13は、この本で整理したものです。横展開の具体的な手順は示していません。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-07.html"><small>PREV</small>29.7 権限昇格</a>
+          <a class="next" href="ch29-09.html"><small>NEXT</small>29.9 影響範囲の評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.5 画面ロックと端末の暗号化 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="画面ロック、ログイン認証、ストレージ暗号化、ファイル暗号化の違いと、それぞれが防げること、暗号化の回復キーを安全に管理する方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.5 画面ロックと端末の暗号化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.5</span>
+        </div>
+        <h1 class="article-hero__title">画面ロックと端末の暗号化</h1>
+        <p class="article-hero__lead">端末が自分の手を離れたとき、中の情報を守るのが画面ロックと暗号化です。二つは似ているようで、守れる場面が違います。この節では、画面ロック、ログイン認証、ストレージ暗号化、ファイル暗号化を区別し、暗号化の回復キーを安全に管理する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#four">四つの仕組みを区別する</a></li>
+            <li><a href="#lock">画面ロック</a></li>
+            <li><a href="#storage">ストレージ暗号化</a></li>
+            <li><a href="#recovery">回復キーの管理</a></li>
+            <li><a href="#file">ファイル暗号化</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">四つの仕組みを区別する</h2></div>
+        <div class="article-content">
+          <p>端末の情報を守る仕組みには、よく似た名前のものがいくつかあります。それぞれが「何を」「どんな場面で」守るのかを区別しておくことが大切です。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-10　端末の情報を守る四つの仕組み</caption>
+              <thead>
+                <tr><th scope="col">仕組み</th><th scope="col">何をするか</th><th scope="col">守れる場面</th><th scope="col">守れない場面</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">画面ロック</th><td>使っていない間、画面を操作できないようにする</td><td>席を離れたすきに、他人に操作される</td><td>ストレージを取り出され、別の機器で読まれる</td></tr>
+                <tr><th scope="row">ログイン認証</th><td>端末を使い始めるときに、本人であることを確認する</td><td>電源を入れた他人に、そのまま使われる</td><td>ストレージを取り出され、別の機器で読まれる</td></tr>
+                <tr><th scope="row">ストレージ暗号化</th><td>ストレージ全体のデータを、鍵がなければ読めない形にする</td><td>端末の盗難や、ストレージの取り出し</td><td>ロックを解除して使っている間の、画面からの盗み見や操作</td></tr>
+                <tr><th scope="row">ファイル暗号化</th><td>個々のファイルを、鍵がなければ読めない形にする</td><td>ファイルを送ったり、持ち出したりする途中</td><td>暗号化していないほかのファイル</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-4</span>画面ロックとストレージ暗号化の違い</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-05-lock-vs-encryption.png" width="1600" height="900" alt="左は鍵のかかった玄関扉、右は中身が読めない文字に変わった金庫のイメージ。画面ロックは扉の鍵、ストレージ暗号化は中身そのものを読めなくする金庫にたとえている。">
+            <p class="figure__note">画面ロックは「入口の鍵」、ストレージ暗号化は「中身そのものを読めなくする」仕組みです。扉を壊されても、暗号化されていれば中身は読めません。</p>
+          </figure>
+
+          <p>二つを組み合わせると、端末を使っている間も、盗まれた後も、情報を守れます。<span class="marker">画面ロックだけ、暗号化だけでは、守れない場面が残ります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lock" aria-labelledby="h-lock">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lock">画面ロック</h2></div>
+        <div class="article-content">
+          <p><strong>画面ロック</strong>は、一定の時間操作しないと、自動で画面を操作できない状態にする機能です。解除するときは、PIN、パスワード、指紋や顔などの生体認証を使います。認証の方法ごとの特徴は、第5章で学びました。</p>
+
+          <h3 class="article-h3">設定のポイント</h3>
+          <ul class="dot-list">
+            <li>自動で画面ロックがかかるまでの時間を、短めに設定する</li>
+            <li>席を離れるときは、自分ですぐにロックする。Windowsでは「Windowsキー＋L」、macOSでは「control＋command＋Q」でロックできる</li>
+            <li>スマートフォンは、推測されにくいPINやパスコードを設定する。誕生日や「0000」のような並びは避ける</li>
+            <li>ロック画面に、メールやメッセージの内容が表示されないように設定する</li>
+          </ul>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">ロックされていない営業所のパソコン</p>
+              <p>営業所では、来客が多い時間帯に、社員が画面を開いたまま席を離れることがありました。画面には顧客管理のクラウドサービスが表示されたままでした。</p>
+              <p>情報システム担当者は、席を離れるたびに操作するのは忘れやすいと考え、自動でロックがかかるまでの時間を短くする設定を全端末に適用しました。あわせて、ロックのショートカットキーを書いたカードを各席に置きました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="storage" aria-labelledby="h-storage">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-storage">ストレージ暗号化</h2></div>
+        <div class="article-content">
+          <p>ノートパソコンが盗まれた場合、ストレージ（データを保存する部品）を取り出して別のパソコンにつなぐと、ログイン認証を通らずに中身を読めてしまうことがあります。<strong>ストレージ暗号化</strong>は、ストレージに保存するデータ全体を暗号化し、鍵がなければ読めないようにする仕組みです。</p>
+          <p>暗号化の仕組みそのものは、第8章「暗号技術の基本」で学びます。ここでは、「鍵を持たない人には、中身が意味のない文字の並びにしか見えない」と理解しておけば十分です。</p>
+
+          <h3 class="article-h3">主なOSの機能</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-11　ストレージ暗号化の機能の例</caption>
+              <thead>
+                <tr><th scope="col">OS</th><th scope="col">機能の例</th><th scope="col">補足</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Windows</th><td>BitLocker、デバイスの暗号化</td><td>使える機能は、Windowsのエディションや機種によって異なる</td></tr>
+                <tr><th scope="row">macOS</th><td>FileVault</td><td>設定画面から有効にできる</td></tr>
+                <tr><th scope="row">Linux</th><td>ディスク全体の暗号化</td><td>OSのインストール時に設定することが多い</td></tr>
+                <tr><th scope="row">スマートフォン</th><td>OSによる標準の暗号化</td><td>多くの機種では、画面ロックのパスコードを設定するとデータが暗号化された状態で保存される</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">暗号化しても、画面ロックは必要</h3>
+          <p>ストレージ暗号化が効果を発揮するのは、主に端末の電源が切れているときや、ロックされているときです。ロックを解除して使っている間は、データは読める状態になっています。そのため、使っている途中で席を離れれば、暗号化していても他人に見られてしまいます。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>ログインにパスワードを設定していれば、ストレージの中身も守られている。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>ログイン認証は端末の操作を制限するだけで、ストレージを取り出されると中身を読まれることがあります。ストレージ暗号化を組み合わせて初めて、盗難に備えられます。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="recovery" aria-labelledby="h-recovery">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recovery">回復キーの管理</h2></div>
+        <div class="article-content">
+          <p>ストレージ暗号化を有効にすると、多くの場合<strong>回復キー</strong>が作られます。回復キーは、パスワードを忘れたときや、端末の部品を交換したときなどに、暗号化されたデータを取り出すための予備の鍵です。</p>
+          <p>回復キーには、二つの相反する注意点があります。</p>
+          <ul class="dot-list">
+            <li><b>なくすと、データを取り出せなくなる</b>：暗号化は強力なので、回復キーがなければ、正当な持ち主でもデータを元に戻せません。これは第1章で学んだ可用性の問題です</li>
+            <li><b>他人に知られると、暗号化の意味がなくなる</b>：回復キーがあれば、誰でもデータを読めます。端末と一緒に保管すると、盗まれたときに両方を持っていかれます</li>
+          </ul>
+
+          <h3 class="article-h3">安全な保管の仕方</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-12　回復キーの保管</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">個人の端末</th><th scope="col">会社が管理する端末</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">保管する場所</th><td>OSの提供元のアカウントに保存する、印刷して端末とは別の安全な場所に保管する、など</td><td>組織が管理の仕組みで一元的に保管する</td></tr>
+                <tr><th scope="row">避けること</th><td>端末の中だけに保存する、端末と同じバッグに入れる</td><td>個人で控えて持ち歩く、メールやチャットで送る</td></tr>
+                <tr><th scope="row">必要になったとき</th><td>保管した場所から取り出す</td><td>情報システム担当者に連絡し、本人確認を受けてから教えてもらう</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>電話やメールで「回復キーを教えてください」と求められても、相手が本当に情報システム部門なのかを確かめずに伝えてはいけません。回復キーは、パスワードと同じように扱う秘密の情報です。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="file" aria-labelledby="h-file">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-file">ファイル暗号化</h2></div>
+        <div class="article-content">
+          <p>ストレージ暗号化は、データが端末の中にある間を守ります。ファイルをメールで送ったり、外部媒体にコピーしたりすると、ファイルは端末の外に出て、ストレージ暗号化の守りから外れます。</p>
+          <p>このような場面では、ファイルそのものを暗号化する<strong>ファイル暗号化</strong>が役立ちます。ただし、暗号化したファイルと、それを開くためのパスワードを同じ経路で送ると、途中で両方を見られたときに守れません。<span class="marker">鍵は、ファイルとは別の安全な方法で伝える</span>必要があります。</p>
+          <p>会社では、ファイルの送り方が規程で決められていることがあります。メールでの安全なファイルの受け渡しは第16章、データの保護全般は第19章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>画面ロック、ログイン認証、ストレージ暗号化、ファイル暗号化は、守れる場面が違う</li>
+            <li>画面ロックは使っている途中の操作を、ストレージ暗号化は盗難やストレージの取り出しを防ぐ</li>
+            <li>暗号化しても、ロックを解除して使っている間は読める状態になるため、画面ロックも必要である</li>
+            <li>回復キーは、なくすとデータを取り出せず、知られると暗号化の意味がなくなる。端末とは別に保管する</li>
+            <li>ファイルを暗号化して送るときは、鍵をファイルとは別の安全な方法で伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>画面ロック</dt><dd>一定時間操作しないと、画面を操作できない状態にする機能。使っている途中の盗み見や操作を防ぐ。</dd></div>
+            <div class="terms__item"><dt>ログイン認証</dt><dd>端末を使い始めるときに本人を確認する仕組み。ストレージを取り出されると守れない。</dd></div>
+            <div class="terms__item"><dt>ストレージ暗号化</dt><dd>ストレージ全体のデータを、鍵がなければ読めない形で保存する仕組み。盗難に備える。<span class="terms__ref">→ 第8章・第14章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>回復キー</dt><dd>暗号化されたデータを取り出すための予備の鍵。端末とは別の安全な場所に保管する。</dd></div>
+            <div class="terms__item"><dt>ファイル暗号化</dt><dd>個々のファイルを暗号化すること。端末の外にファイルを出すときに役立つ。<span class="terms__ref">→ 第19章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ノートパソコンが盗まれ、ストレージを取り出されて別の機器につながれたとします。中身を守れる仕組みはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>画面ロック</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ログイン認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ストレージ暗号化</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　画面ロックとログイン認証は端末の操作を制限するだけで、ストレージを取り出されると守れません。<a href="#four">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ストレージ暗号化を有効にしていれば、ロックを解除したまま席を離れても情報は守られる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ロックを解除して使っている間、データは読める状態です。席を離れるときは画面ロックが必要です。<a href="#storage">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">個人のノートパソコンの回復キーの保管方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>印刷して、パソコンとは別の安全な場所に保管する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>パソコンのデスクトップにテキストファイルで保存する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>紙に書いて、パソコンと同じバッグに入れておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　端末の中や端末と同じ場所に保管すると、端末を失ったときに取り出せなかったり、盗まれたときに一緒に持っていかれたりします。<a href="#recovery">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">情報システム部門を名乗る人から電話があり、「確認のため、パソコンの回復キーを読み上げてください」と言われました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>会社の人なので、すぐに読み上げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>メールで送るよう頼まれたので、メールで送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>その場では伝えず、知っている正規の連絡先に自分からかけ直して確認する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　回復キーはパスワードと同じ秘密の情報です。相手が本物かを確かめずに伝えてはいけません。会社の端末の回復キーは、組織が一元的に管理しています。<a href="#recovery">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">暗号化したファイルを取引先に送るときの注意として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ファイルと同じメールにパスワードを書いておくと親切である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>パスワードは、ファイルとは別の安全な方法で伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>暗号化したファイルは、どんな方法で送っても安全である</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ファイルと鍵を同じ経路で送ると、途中で両方を見られたときに守れません。会社で決められた送り方があれば、それに従います。<a href="#file">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>暗号化と鍵の仕組み：第8章「暗号技術の基本」</li>
+              <li>会社でのハードディスク暗号化の運用：第14章「エンドポイントセキュリティ」</li>
+              <li>保存時・通信時・利用時のデータの保護：第19章「データセキュリティ」</li>
+            </ul>
+            <p>暗号化は、端末の外に出たデータを守れません。次の節では、データを端末の外に持ち出す代表的な道具である、USBメモリなどの外部媒体のリスクを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>BitLocker、デバイスの暗号化、FileVaultは、OSに組み込まれた機能の例として挙げています。使える機能や設定画面は、OSの版、エディション、機種によって異なります。各社の公式情報で確認してください。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-04.html"><small>PREV</small>6.4 不要なアプリとサービスの削除</a>
+          <a class="next" href="ch06-06.html"><small>NEXT</small>6.6 USBメモリなどの外部媒体</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

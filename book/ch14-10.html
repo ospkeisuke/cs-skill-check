@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.10 モバイル端末管理 | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="会社のスマートフォンやタブレットを、端末管理の仕組み（MDM）でまとめて管理する方法を学びます。MDMでできること、会社の端末の持たせ方の違い、渡す前から返却までの流れ、状態を満たさない端末をサービスに入れない考え方、MDMに登録しても残るリスクを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.10 モバイル端末管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.10</span>
+        </div>
+        <h1 class="article-hero__title">モバイル端末管理</h1>
+        <p class="article-hero__lead">6.9では、なくしたスマートフォンを探してロックし、遠隔消去は組織の手順で判断する、と学びました。スマートフォンは、メールやクラウドのサービスに入るための道具であり、多要素認証の認証器でもあります（第5章）。会社のスマートフォンを、パソコンと同じように会社の基準で守るには、まとめて管理する仕組みが必要です。この節では、モバイル端末管理を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">モバイル端末管理とは</a></li>
+            <li><a href="#can">MDMでできること</a></li>
+            <li><a href="#models">会社の端末の持たせ方</a></li>
+            <li><a href="#life">渡す前から、返却まで</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">モバイル端末管理とは</h2></div>
+        <div class="article-content">
+          <p><strong>モバイル端末管理</strong>（Mobile Device Management：MDM）は、スマートフォンやタブレットを会社の管理の仕組みに登録し、設定やアプリを配り、状態を確かめ、紛失のときにロックや消去を行う仕組みです。14.1で「端末管理の仕組み」と呼んだものの、スマートフォンやタブレットを扱う部分にあたります。同じ仕組みで、パソコンも一緒に管理できる製品も多くあります。</p>
+          <p>NISTのSP 800-124 Rev. 2（2023年5月）は、組織でモバイル端末を管理し守るためのガイドラインです。モバイル端末、まとめて管理する技術、端末を守る技術を対象にし、組織が支給する端末と、社員の私物の端末の両方の場合を扱っています。また、端末を用意して配る、使う、手放すまでの、端末の一生を通じた勧めを示しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="can" aria-labelledby="h-can">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-can">MDMでできること</h2></div>
+        <div class="article-content">
+          <p>MDMでできることは、OSと製品によって違いますが、おおむね次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-21　MDMでできることの例</caption>
+          <thead><tr><th scope="col">分野</th><th scope="col">できることの例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">設定を配る</th><td>パスコードの長さ、画面ロックまでの時間、暗号化、Wi-FiとVPNの設定</td><td>6.5、14.9</td></tr>
+          <tr><th scope="row">アプリを配る</th><td>業務のアプリを配り、更新する。業務のアプリの中のデータを、業務以外のアプリに移せないようにする</td><td>14.4</td></tr>
+          <tr><th scope="row">状態を確かめる</th><td>OSの版、更新の状況、パスコードの有無、OSの制限を外す改造がされていないか</td><td>13.9</td></tr>
+          <tr><th scope="row">紛失に備える</th><td>位置の確認、遠隔ロック、遠隔消去。会社のデータだけを消す</td><td>6.9</td></tr>
+          <tr><th scope="row">手放す</th><td>返却のときに、会社の設定とデータを消し、登録を外す</td><td>6.10</td></tr>
+          </tbody></table></div>
+          <p>OSの制限を外す改造（iPhoneの脱獄、Androidのroot化などと呼ばれます）をした端末では、OSがアプリごとに動ける範囲を制限している守り（6.2）が働かなくなります。MDMは、こうした端末を見つけて、会社のサービスに入れないようにするためにも使われます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="models" aria-labelledby="h-models">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-models">会社の端末の持たせ方</h2></div>
+        <div class="article-content">
+          <p>会社がスマートフォンを持たせるときは、業務だけに使わせるか、私用もある程度認めるかを決めます。NISTのNCCoEは、端末の配り方の例として、社員の私物を使うBYOD（Bring Your Own Device）と、会社が持ち、私用も認めるCOPE（Corporate-Owned, Personally-Enabled）を挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-22　スマートフォンの持たせ方の違い</caption>
+          <thead><tr><th scope="col">持たせ方</th><th scope="col">持ち主</th><th scope="col">私用</th><th scope="col">会社が管理する範囲</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">業務だけに使う会社の端末</th><td>会社</td><td>認めない</td><td>端末全体</td></tr>
+          <tr><th scope="row">私用も認める会社の端末（COPE）</th><td>会社</td><td>決めた範囲で認める</td><td>端末全体。私用の部分のプライバシーへの配慮が要る</td></tr>
+          <tr><th scope="row">私物の端末（BYOD）</th><td>社員</td><td>もともと私用の端末</td><td>業務に使う部分だけ（14.11）</td></tr>
+          </tbody></table></div>
+          <p>どの持たせ方でも、会社の端末だからといって、社員のすべての操作を見てよいわけではありません。<span class="marker">何を管理し、何を見ないかを決めて、社員に説明する</span>ことが大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="life" aria-labelledby="h-life">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-life">渡す前から、返却まで</h2></div>
+        <div class="article-content">
+          <p>SP 800-124 Rev. 2が示すように、端末は、一生を通じて管理します。会社のスマートフォンでは、次のような流れになります。</p>
+          <ol class="steps">
+          <li><div><b>登録してから渡す</b><span>MDMに登録し、会社の基準の設定と業務のアプリが入った状態で、社員に渡します。台帳（14.1）に載せます。</span></div></li>
+          <li><div><b>使う間は、状態を確かめる</b><span>OSの更新の状況と、基準を満たしているかを、管理の画面で確かめます。更新が止まった端末には、期限を決めて更新してもらいます（13.9）。</span></div></li>
+          <li><div><b>なくしたら、手順で対応する</b><span>報告を受けて、位置の確認、遠隔ロック、セッションの終了、認証器の解除を行い、遠隔消去は決めた人が判断します（6.9）。</span></div></li>
+          <li><div><b>返却のときに、消して登録を外す</b><span>退職や機種の変更のときに、会社の設定とデータを消し、認証器を外し、登録を外してから、次の人に渡すか廃棄します（6.10）。</span></div></li>
+          </ol>
+          <h3 class="article-h3">状態を満たさない端末を、サービスに入れない</h3>
+          <p>MDMで分かった端末の状態を、会社のサービスに入れるかどうかの条件に使うこともできます。たとえば、「OSが決めた版より新しく、MDMに登録されている端末からだけ、メールと顧客管理のサービスにログインできる」とします。こうすると、更新していない端末や、管理されていない端末から、会社のデータに届かなくなります。この仕組みは条件付きアクセスと呼ばれ、第17章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>MDMに登録してあれば、スマートフォンは安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>MDMは、設定と状態を管理する仕組みです。フィッシングのメッセージやQRコードの偽サイト（7.1、7.5）、更新されていないアプリの脆弱性は、MDMに登録していても残ります。更新、利用者の行動、条件付きアクセスと重ねて守ります。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">更新を後回しにしていたスマートフォン</p>
+          <p>あおば商事の会社のスマートフォンは、すべてMDMに登録されていて、6.9のように紛失したときのロックには使われていました。情報システム担当者が管理の画面で確かめると、更新の通知を後回しにしたままのスマートフォンが何台もあり、OSの版がそろっていませんでした。業務のアプリも、社員がそれぞれストアから入れていました。</p>
+          <p>担当者は、スマートフォンの基準を作り、「端末の設定の基準」（14.9）の第2版に加えました。パスコードは6桁以上、画面ロックまでの時間、OSの版の下限、業務のアプリは管理の画面から配ること、業務のアプリの中のデータを業務以外のアプリに移せないこと、を項目にしました。OSの版の下限を満たさない端末は、2週間の猶予の後、メールと顧客管理のサービスに入れなくする方針を、社員に予告しました。この条件の設定は、第17章の方法と合わせて進めます。</p>
+          <p>紛失のときの遠隔消去は、6.9のとおり、情報システム担当者が判断します。担当者は、返却のときに認証器を外し、登録を外す手順を、退職の手続きの一覧に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>MDMは、スマートフォンやタブレットを登録し、設定とアプリを配り、状態を確かめ、紛失のときにロックや消去を行う仕組みである</li>
+            <li>NISTのSP 800-124 Rev. 2は、組織の端末と私物の端末の両方を対象に、端末の一生を通じた管理を勧めている</li>
+            <li>会社の端末には、業務だけに使う形と、私用も認める形（COPE）がある。何を管理し、何を見ないかを決めて説明する</li>
+            <li>登録してから渡し、使う間は状態を確かめ、なくしたら手順で対応し、返却のときに消して登録を外す</li>
+            <li>状態を満たさない端末をサービスに入れない方法がある。MDMに登録しても、フィッシングやアプリの脆弱性は残る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>モバイル端末管理<small>Mobile Device Management：MDM</small></dt><dd>スマートフォンやタブレットを登録し、設定とアプリを配り、状態を確かめ、紛失時にロックや消去を行う仕組み。</dd></div>
+            <div class="terms__item"><dt>COPE<small>Corporate-Owned, Personally-Enabled</small></dt><dd>会社が持ち、決めた範囲で私用も認めるスマートフォンの持たせ方。</dd></div>
+            <div class="terms__item"><dt>OSの制限を外す改造</dt><dd>脱獄やroot化など、OSがアプリの動ける範囲を制限する守りを外す改造。</dd></div>
+            <div class="terms__item"><dt>条件付きアクセス<small>conditional access</small></dt><dd>端末の状態などを条件にして、サービスに入れるかどうかを決める仕組み。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">MDMでできることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>設定とアプリを配り、OSの版や更新の状況を確かめ、紛失のときにロックや消去を行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>フィッシングのメッセージを、すべて自動で見分けて止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>社員の私的なメッセージを読み、仕事をしているかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　MDMは、設定と状態を管理する仕組みです。社員のすべての操作を見るためのものではありません。<a href="#can">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社が持ち、決めた範囲で私用も認めるスマートフォンの持たせ方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>BYOD</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>業務だけに使う会社の端末</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>COPE</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　COPEは会社の端末ですが、私用の部分のプライバシーへの配慮が要ります。BYODは社員の私物を使う形です。<a href="#models">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">MDMに登録してあれば、フィッシングのメッセージやアプリの脆弱性の心配はなくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　MDMに登録しても、フィッシングやアプリの脆弱性は残ります。更新、利用者の行動、条件付きアクセスと重ねます。<a href="#life">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">会社のスマートフォンの管理の流れとして、最も適切な順番はどれですか。① 返却のときに消して登録を外す　② MDMに登録し、基準の設定とアプリを入れて渡す　③ 使う間は、更新と基準の状態を確かめる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>③ → ② → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　端末は、渡す前から返却まで、一生を通じて管理します。<a href="#life">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、更新の通知を後回しにしたままのスマートフォンが何台も見つかりました。仕組みで対応する方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>更新しない社員の名前を、社内に掲示する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>更新するかどうかは、社員の判断に任せ続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>OSの版の下限を基準に加えて予告し、猶予の後、満たさない端末は会社のサービスに入れないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　個人の注意に頼らず、基準と条件で、更新されていない端末から会社のデータに届かないようにします。<a href="#life">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>条件付きアクセスと、端末の状態を使ったログインの条件：第17章「IDとアクセス管理」</li>
+              <li>端末利用規程：第32章「セキュリティポリシーと規程」</li>
+              <li>スマートフォンの業務データの保護：第19章「データセキュリティ」</li>
+            </ul>
+            <p>この節では、会社が持つスマートフォンを扱いました。次の節では、社員の私物の端末を仕事に使う、BYODへの対応を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-124 Rev. 2, Guidelines for Managing the Security of Mobile Devices in the Enterprise」（NIST、2023年5月、https://csrc.nist.gov/pubs/sp/800/124/r2/final）：組織でのモバイル端末の管理と保護の技術と方法、組織が支給する端末と私物の端末の両方を扱うこと、配る、使う、手放すまでの一生を通じた勧め</li>
+            <li>「5 Step Strategy for Enterprise Mobile Deployment」（NIST NCCoE、2023年6月、https://www.nccoe.nist.gov/news-insights/5-step-strategy-enterprise-mobile-deployment）：端末の配り方の例としてのBYODとCOPE</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-09.html"><small>PREV</small>14.9 セキュリティベースライン</a>
+          <a class="next" href="ch14-11.html"><small>NEXT</small>14.11 BYODへの対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

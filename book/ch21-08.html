@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21.8 シークレットスキャン | 第21章 DevSecOps | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="シークレットスキャンを学びます。手元、送信、保管場所の履歴、作業の記録、イメージ、状態のファイルなど探す場所、事業者ごとの形・一般的な形・独自の形による見つけ方と限界、送信を止める仕組み、パイプラインが持つシークレットの守り方と2025年のtj-actionsの事件、見つかったときの対応を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch21-index.html">第21章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch21-index.html">第21章 DevSecOps</a></li>
+          <li aria-current="page">21.8 シークレットスキャン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第21章 DevSecOps</span>
+          <span class="article-hero__no">SECTION 21.8</span>
+        </div>
+        <h1 class="article-hero__title">シークレットスキャン</h1>
+        <p class="article-hero__lead">20.8では、シークレットをコードに書かない作り方と、書いてしまったときの順番を学び、見つける仕組みは網の一つだとしました。この節では、その網であるシークレットスキャンを、どこに、どう張るかを学びます。あわせて、パイプラインそのものが持つシークレットの守り方も確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">どこを探すか</a></li>
+            <li><a href="#how">見つけ方と、限界</a></li>
+            <li><a href="#pipeline">パイプラインが持つシークレット</a></li>
+            <li><a href="#respond">見つかったら</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">どこを探すか</h2></div>
+        <div class="article-content">
+          <p><strong>シークレットスキャン</strong>は、コードやファイルの中から、パスワード、APIキー、秘密鍵などのシークレットの形をした文字列を見つける仕組みです。20.8で見たように、シークレットはコピーのたびに広がります。探す場所も、コードだけでは足りません。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-17　シークレットを探す場所と、仕組みの例</caption>
+          <thead><tr><th scope="col">探す場所</th><th scope="col">例</th><th scope="col">仕組みの例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">開発者の手元</th><td>保管場所に入れる前の変更</td><td>手元で動かす検査の道具</td></tr>
+          <tr><th scope="row">保管場所への送信</th><td>送ろうとしている変更</td><td>送信を止める仕組み（Section 02）</td></tr>
+          <tr><th scope="row">保管場所の全体と変更の履歴</th><td>過去の変更に残った値</td><td>履歴を含めた全体の検査</td></tr>
+          <tr><th scope="row">パイプラインの作業の記録</th><td>試しの出力に出た接続の文字列</td><td>記録の検査、値を隠す設定、記録の保存期間</td></tr>
+          <tr><th scope="row">配布物とイメージ</th><td>イメージの層に残った設定ファイル（21.5）</td><td>イメージの検査</td></tr>
+          <tr><th scope="row">IaCの状態のファイル</th><td>データベースの初期のパスワード（21.4）</td><td>置き場所と読める人の制限</td></tr>
+          <tr><th scope="row">票、チャット、共有の文書</th><td>問い合わせに貼り付けた設定ファイル</td><td>サービスの検査の機能、DLP（19.5）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">見つけ方と、限界</h2></div>
+        <div class="article-content">
+          <p>見つけ方には、主に次の種類があります。GitHubの文書を例にします。</p>
+          <ul class="dot-list">
+          <li><b>事業者ごとの形</b>：クラウドやSaaSの事業者が決めた、決まった形の鍵やトークン。GitHubは、事業者と協力する仕組み（パートナーの仕組み）で、その形を見つける</li>
+          <li><b>一般的な形</b>：秘密鍵や、データベースの接続の文字列のように、特定の事業者に限らない形</li>
+          <li><b>独自の形</b>：自社の仕組みだけで使う鍵の形を、組織が正規表現で決めて加える</li>
+          <li><b>前後の文脈から推し量る</b>：決まった形のないパスワードを、周りのコードから見つける。GitHubではAIを使う方法が試験的に提供されている</li>
+          </ul>
+          <p>どの方法にも、見落としと誤検知があります。決まった形のない短いパスワードは見つけにくく、試験用の架空の値はシークレットと間違えられます。</p>
+          <h3 class="article-h3">送信を止める</h3>
+          <p>見つけるのが早いほど、広がる前に止められます。GitHubの<strong>プッシュ保護</strong>（push protection）は、シークレットを含む変更が保管場所に届く前に、その送信を止めて理由を示す仕組みです。止められた開発者は、該当する部分を確かめて取り除き、送り直します。後から知らせる仕組みと違い、<span class="marker">保管場所と履歴にシークレットが入らない</span>のが利点です。誤検知として通す道を残す場合は、理由を残し、担当者に知らせる設定にします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pipeline" aria-labelledby="h-pipeline">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pipeline">パイプラインが持つシークレット</h2></div>
+        <div class="article-content">
+          <p>パイプラインは、配備や部品の取り込みのために、多くのシークレットを持ちがちです。表21-5の「認証情報の扱いの不備」を防ぐために、次のことを行います。</p>
+          <ul class="dot-list">
+          <li><b>そもそも持たない</b>：クラウドへの配備は、OIDCによる作業ごとの短い期限の認証情報にする（21.2）。部品の公開は、信頼された公開にする（21.11）</li>
+          <li><b>使える作業を絞る</b>：GitHubの環境（environment）に置いたシークレットは、その環境を指定した作業だけが使え、承認が要る環境では承認されるまで使えない</li>
+          <li><b>記録で隠すことに頼らない</b>：多くの仕組みは、作業の記録に出たシークレットの値を自動で隠すが、形を変えて出力されると隠せない</li>
+          <li><b>試しの出力を止める</b>：環境変数や設定の一覧を記録に出す試しの設定を、初めは切っておく</li>
+          </ul>
+          <p>記録で隠す機能の限界を示したのが、2025年3月のtj-actions/changed-filesの事件です。GitHubの脆弱性の情報によると、広く使われていたパイプラインの部品が乗っ取られ、複数の版のタグが、さかのぼって悪意のある変更に付け替えられました。悪意のある命令は、作業を動かす仕組みのメモリからシークレットを取り出し、二重に符号化して作業の記録に出力しました。作業の記録を公開している保管場所では、誰でも読める状態になりました。影響は23,000を超える保管場所に及び、悪意のある状態は3月14日から15日にかけて続きました。利用者には、その期間の作業の記録を確かめ、触れたおそれのあるシークレットを無効にして作り直すことが求められました。</p>
+          <p>この事件から、二つのことがわかります。部品をタグではなくコミットのハッシュで固定していれば、付け替えの影響を受けなかったこと（21.2）、そして<b>パイプラインが持つシークレットは、その作業で動く部品のすべてに届きうる</b>ことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="respond" aria-labelledby="h-respond">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-respond">見つかったら</h2></div>
+        <div class="article-content">
+          <p>見つかったときの順番は、20.8と同じです。履歴から消すより先に、シークレットそのものを無効にし、使われた跡を確かめ、入り込んだ道を断ちます。そのうえで、仕組みとして次のことを決めておきます。</p>
+          <ul class="dot-list">
+          <li><b>誰に届くか</b>：委託先の保管場所でも、自社の環境の鍵が見つかったときは、自社の担当者にも知らせが届くようにする</li>
+          <li><b>本物かの確かめ方</b>：自社の鍵が使えるものかは、発行した事業者の管理の画面で、その鍵の状態や最後に使われた日時を確かめる。鍵を使って試さない</li>
+          <li><b>記録に残す</b>：見つかった場所、無効にした日時、使われた跡の有無、原因を残し、13.11の見直しで傾向を見る</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>公開の保管場所や作業の記録で、他人や他社のものらしいシークレットを見つけても、使えるかを試してはいけません（20.8）。持ち主の連絡の窓口があればそこへ、わからなければ、会社の情報システム担当者や相談先に伝えます。シークレットスキャンの道具を、許可のない他人の保管場所に向けることもしないでください。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">履歴の中の古い鍵と、記録に出た接続の文字列</p>
+          <p>20.8で、変更を入れる前と保管場所の両方でシークレットスキャンを動かすことにしていました。この節の見直しでは、マイページの保管場所の、これまでのすべての変更の履歴も検査してもらいました。</p>
+          <p>三つ見つかりました。一つめは、2年前の変更に書かれていた、前のアカウントの管理者のアクセスキーでした。18.7で無効にして削除した鍵で、担当者が前のアカウントの記録で無効になっていることを確かめ、「無効化済み」として記録しました。二つめは、受注管理のクラウドサービスの試験用の環境のAPIキーで、制作会社が新しいものに替えて古いものを取り消しました。三つめは、21.1で見つかった、ビルドの作業の記録に出ていた検証用のデータベースへの接続の文字列で、試しの出力の設定が入ったままでした。検証用のデータベースのパスワードを替え、作業の記録を消し、試しの出力を初めは切る設定にしました。</p>
+          <p>あおば商事の保管場所では、プッシュ保護を有効にし、受注管理のAPIキーの形を独自の形として加えました。シークレットが見つかったときの知らせは、制作会社の担当者に加えて、あおば商事の情報システム担当者にも届くようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>シークレットスキャンは、コードやファイルの中からシークレットの形をした文字列を見つける仕組みで、手元、送信、履歴、作業の記録、イメージ、状態のファイル、票やチャットまで探す</li>
+            <li>事業者ごとの形、一般的な形、独自の形、前後の文脈から見つけるが、見落としと誤検知がある。プッシュ保護は、保管場所に届く前に送信を止める</li>
+            <li>パイプラインはシークレットを持たない形を基本にし、持つなら使える作業を絞る。記録で値を隠す機能に頼らず、試しの出力を切る</li>
+            <li>2025年3月のtj-actionsの事件では、タグの付け替えで悪意のある部品が動き、シークレットが作業の記録に出た。部品のハッシュでの固定と、作業が持つシークレットの最小化が大切である</li>
+            <li>見つかったら20.8の順で無効にし、知らせが自社にも届くようにし、事業者の画面で状態を確かめ、記録を残す。他人のシークレットは試さない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>シークレットスキャン<small>secret scanning</small></dt><dd>コードやファイルの中から、シークレットの形をした文字列を見つける仕組み。<span class="terms__ref">→ 20.8を参照</span></dd></div>
+            <div class="terms__item"><dt>プッシュ保護<small>push protection</small></dt><dd>シークレットを含む変更が保管場所に届く前に、送信を止める仕組み。</dd></div>
+            <div class="terms__item"><dt>独自の形<small>custom pattern</small></dt><dd>自社の仕組みだけで使う鍵の形を、組織が正規表現で決めて加えた検出の規則。</dd></div>
+            <div class="terms__item"><dt>環境のシークレット<small>environment secret</small></dt><dd>決めた配備の先の環境を指定した作業だけが使え、承認の後に使えるシークレット。<span class="terms__ref">→ 21.2を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シークレットを探す場所として、コードのほかに含めるべきものの組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社内の会議室の予約の一覧だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>本番の利用者のパスワードの入力の画面</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>保管場所の変更の履歴、パイプラインの作業の記録、イメージの層、IaCの状態のファイル</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　シークレットは、コピーのたびに広がります。今のコードから消えていても、履歴や記録に残ります。<a href="#where">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パイプラインの仕組みに、作業の記録でシークレットの値を隠す機能があれば、パイプラインのシークレットが記録から漏れることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　形を変えて出力されると隠せません。tj-actionsの事件では、二重に符号化して記録に出されました。<a href="#pipeline">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">開発者が変更を送ろうとしたところ、プッシュ保護で止められ、APIキーが含まれていると示されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>該当する部分を確かめて取り除き、値は保管庫から受け取る形に直して送り直す。ほかの場所にコピーしていれば、その値は無効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤検知と決めて、理由を残さずに通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>別の保管場所に送り直して、止められないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　保管場所に入る前に止まったのが利点です。ほかの場所にすでに広がっていれば、値そのものを無効にします。<a href="#how">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">使っているパイプラインの部品が乗っ取られ、タグがさかのぼって悪意のある変更に付け替えられていたと公表されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>タグで指定しているので、影響はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>その期間の作業の記録を確かめ、その作業が触れたおそれのあるシークレットを無効にして作り直し、部品をコミットのハッシュで固定し直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>部品の名前を変えれば、使い続けてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　タグは付け替えられます。作業が持つシークレットは、その作業で動く部品のすべてに届きえます。<a href="#pipeline">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>シークレットをコードに書かない作り方と、漏れたときの順番：第20章 20.8「シークレットをコードに書かない」</li>
+              <li>漏えいへの対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>次の節では、作った物が、作った人から変わらずに届いたことを示す、コード署名を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Push protection」（GitHub Docs、2026年12月9日確認、https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection）：送信の前にシークレットを止める仕組み、パートナーの仕組みの事業者ごとの形、一般的な形、独自の形、AIで見つける形（試験的な提供）</li>
+            <li>「Deployments and environments」（GitHub Docs、2026年12月9日確認、https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments）：環境のシークレットは、その環境を指定した作業だけが使え、承認が要る環境では承認まで使えないこと、自前の実行環境では分けられないこと</li>
+            <li>「CVE-2025-30066（GHSA-mrrh-fwg8-r2c3）」（GitHub Advisory Database、2026年12月9日確認、https://github.com/advisories/GHSA-mrrh-fwg8-r2c3）：tj-actions/changed-filesの乗っ取り、複数の版のタグのさかのぼった付け替え、作業を動かす仕組みのメモリからのシークレットの取り出しと記録への出力、23,000を超える保管場所、2025年3月14日から15日、記録の確かめとシークレットの作り直し</li>
+            <li>「Secure use reference」（GitHub Docs、2026年12月9日確認、https://docs.github.com/en/actions/reference/security/secure-use）：外部の部品が保管場所のすべてのシークレットに届きうること、コミットのハッシュでの固定</li>
+            <li>製品名（GitHub）は、仕組みを理解するための例として扱っています。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-07.html"><small>PREV</small>21.7 依存関係の脆弱性管理</a>
+          <a class="next" href="ch21-09.html"><small>NEXT</small>21.9 コード署名</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

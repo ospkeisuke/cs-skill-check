@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.7 ユーザーと管理者権限 | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ユーザーアカウントとグループ、管理者権限でできること、普段は標準ユーザーで作業する理由、権限の確認画面への向き合い方、共有アカウントを使わない理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.7 ユーザーと管理者権限</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.7</span>
+        </div>
+        <h1 class="article-hero__title">ユーザーと管理者権限</h1>
+        <p class="article-hero__lead">コンピューターを使う人は、ユーザーアカウントで区別されます。中でも、端末全体を変更できる管理者権限は、便利な一方で、乗っ取られたときの被害も大きくなります。この節では、ユーザーと管理者権限の仕組みと、普段の使い方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#accounts">ユーザーアカウントとグループ</a></li>
+            <li><a href="#admin">管理者権限でできること</a></li>
+            <li><a href="#standard">普段は標準ユーザーで使う</a></li>
+            <li><a href="#shared">アカウントを共有しない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="accounts" aria-labelledby="h-accounts">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-accounts">ユーザーアカウントとグループ</h2></div>
+        <div class="article-content">
+          <p><strong>ユーザーアカウント</strong>は、コンピューターやサービスを使う人を区別するための登録です。ユーザー名などで「誰か」を区別し、パスワードなどで本人であることを確かめてから、使えるようにします。区別することと確かめることの違いは、第5章で詳しく学びます。</p>
+          <p>多くのユーザーに同じ権限を与えるときは、ユーザーを<strong>グループ</strong>にまとめ、グループに権限を与えます。2.6で学んだように、グループを使うと、人の入れ替わりがあっても管理しやすくなります。</p>
+
+          <h3 class="article-h3">端末だけのアカウントと、組織のアカウント</h3>
+          <p>個人のパソコンでは、そのパソコンの中だけで使うアカウントや、OSの提供元のアカウントでログインすることが多くあります。会社では、社員のアカウントをまとめて管理する仕組みを使い、どのパソコンにも同じアカウントでログインできるようにすることがあります。組織のアカウントの管理は、第17章と第38章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="admin" aria-labelledby="h-admin">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-admin">管理者権限でできること</h2></div>
+        <div class="article-content">
+          <p><strong>管理者権限</strong>は、端末全体に関わる操作ができる強い権限です。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-14　管理者権限と標準ユーザーの違い</caption>
+              <thead>
+                <tr><th scope="col">操作</th><th scope="col">標準ユーザー</th><th scope="col">管理者権限</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">自分のファイルを作る、編集する</th><td>できる</td><td>できる</td></tr>
+                <tr><th scope="row">端末全体にソフトウェアを入れる</th><td>できない</td><td>できる</td></tr>
+                <tr><th scope="row">OSの重要な設定を変える</th><td>できない</td><td>できる</td></tr>
+                <tr><th scope="row">ほかのユーザーのファイルを見る</th><td>できない</td><td>できることが多い</td></tr>
+                <tr><th scope="row">セキュリティの機能を止める</th><td>できない</td><td>できる</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">OSごとの管理者</h3>
+          <ul class="dot-list">
+            <li><b>Windows</b>：Administratorsグループに入っているユーザーが管理者です。管理者権限が必要な操作をすると、「ユーザーアカウント制御」の確認画面が表示されます</li>
+            <li><b>macOS</b>：管理者のユーザーが、設定の変更などのときにパスワードを入力して許可します</li>
+            <li><b>Linux</b>：すべての権限を持つ特別なユーザーを<code>root</code>と呼びます。普段は一般のユーザーで作業し、必要なときだけ<code>sudo</code>というコマンドで、一時的に強い権限を使うのが一般的です</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="standard" aria-labelledby="h-standard">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-standard">普段は標準ユーザーで使う</h2></div>
+        <div class="article-content">
+          <p>2.4で学んだように、プロセスは、起動したユーザーの権限で動きます。管理者権限で普段の作業をしていると、誤って開いたマルウェアも管理者権限で動き、ソフトウェアを勝手に入れたり、セキュリティの機能を止めたりできてしまいます。</p>
+          <p>そのため、<span class="marker">普段の作業は標準ユーザーで行い、管理者権限は必要なときだけ使う</span>ことが基本です。これは、第1章で学んだ最小権限の考え方そのものです。</p>
+
+          <h3 class="article-h3">確認画面は、立ち止まるための合図</h3>
+          <p>管理者権限が必要な操作をすると、OSは確認画面を出します。これは、本当にその操作をしてよいかを考えるための合図です。</p>
+          <ul class="dot-list">
+            <li>自分で始めた操作で、内容に心当たりがあるときだけ許可する</li>
+            <li>何もしていないのに確認画面が出たら、許可しない</li>
+            <li>何度も出るからといって、確認画面そのものを出なくする設定にしない</li>
+          </ul>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>自分のパソコンなのだから、いつも管理者権限で使ったほうが便利で問題ない。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>管理者権限で動いていると、マルウェアも強い権限で動きます。少しの手間で、被害の大きさを大きく減らせます。</p></div>
+            </div>
+          </div>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">「管理者権限をください」という依頼</p>
+              <p>営業部の社員から、「業務アプリが保存のたびにエラーになるので、管理者権限をください」と依頼がありました。情報システム担当者が調べると、アプリが設定ファイルを書き込むフォルダーに、標準ユーザーの書き込みが許可されていないことが原因でした。</p>
+              <p>担当者は、管理者権限を渡すのではなく、そのフォルダーに必要な書き込みの許可だけを与えて解決しました。困っていることの原因を確かめると、強い権限を渡さずに済むことが多くあります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="shared" aria-labelledby="h-shared">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-shared">アカウントを共有しない</h2></div>
+        <div class="article-content">
+          <p>複数の人が一つのアカウントを使い回すと、次のような問題が起きます。</p>
+          <ul class="dot-list">
+            <li><b>誰が何をしたのかわからなくなる</b>：OSのログには、アカウントの名前が記録されます。共有していると、誰の操作かを区別できず、第1章で学んだ責任追跡性が失われます</li>
+            <li><b>パスワードが広まる</b>：口頭やメモでパスワードが伝わり、退職した人も知っている状態になります</li>
+            <li><b>権限を絞れない</b>：使う人によって必要な権限が違っても、一つのアカウントでは分けられません</li>
+          </ul>
+          <p>共用のパソコンでも、一人ひとりが自分のアカウントでログインするのが基本です。2.4で学んだサービス用のアカウントのように、人が使わないアカウントも、用途ごとに分けて、必要な権限だけを与えます。管理者のアカウントのような強い権限の管理は、第14章と第17章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ユーザーアカウントは使う人を区別するための登録で、グループにまとめて権限を与えると管理しやすい</li>
+            <li>管理者権限は、ソフトウェアの導入、重要な設定の変更、セキュリティの機能の停止などができる強い権限</li>
+            <li>普段は標準ユーザーで作業し、管理者権限は必要なときだけ使う</li>
+            <li>確認画面は立ち止まる合図。心当たりのない確認は許可しない</li>
+            <li>アカウントを共有すると、責任追跡性が失われ、パスワードが広まり、権限を絞れない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ユーザーアカウント</dt><dd>コンピューターやサービスを使う人を区別するための登録。<span class="terms__ref">→ 第5章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>グループ</dt><dd>同じ権限を与えるユーザーをまとめたもの。</dd></div>
+            <div class="terms__item"><dt>管理者権限</dt><dd>端末全体に関わる操作ができる強い権限。普段は使わない。<span class="terms__ref">→ 第14章・第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>標準ユーザー</dt><dd>端末全体に関わる操作が制限されたアカウント。日常の作業に使う。</dd></div>
+            <div class="terms__item"><dt>ユーザーアカウント制御</dt><dd>Windowsで、管理者権限が必要な操作の前に表示される確認の仕組み。</dd></div>
+            <div class="terms__item"><dt>root と sudo</dt><dd>Linuxで、すべての権限を持つ特別なユーザーと、一時的に強い権限を使うためのコマンド。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">普段の作業を標準ユーザーで行う理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>誤って開いたマルウェアが、強い権限で動くのを防ぐため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>パソコンの動作を速くするため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ほかのユーザーのファイルを見られるようにするため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　プロセスは起動したユーザーの権限で動くため、普段の権限を小さくしておくと被害を減らせます。<a href="#standard">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">何も操作していないのに、管理者権限を求める確認画面が表示されました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>邪魔なので「はい」を押して閉じる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>確認画面が出ないように設定を変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>許可せず、会社の端末なら担当者に相談する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確認画面は立ち止まるための合図です。心当たりのない確認は許可しません。<a href="#standard">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">Linuxで、一般のユーザーが一時的に強い権限を使うためのコマンドはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span><code>ls</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span><code>sudo</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span><code>ps</code></span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　<code>sudo</code>は、必要なときだけ強い権限を使うためのコマンドです。<code>ls</code>はファイルの一覧、<code>ps</code>はプロセスの一覧を表示します。<a href="#admin">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">複数の社員で一つのアカウントを共有することの問題点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ログを見ても、誰が操作したのかを区別できない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>パソコンのストレージがすぐにいっぱいになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>OSの更新ができなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　共有すると責任追跡性が失われます。パスワードが広まり、権限を絞れないという問題もあります。<a href="#shared">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>識別・認証・認可の違い：第5章「パスワードと認証」</li>
+              <li>管理者権限の削減と特権アカウント管理：第14章「エンドポイントセキュリティ」</li>
+              <li>アカウントのライフサイクルと特権アクセス管理：第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>ここまでは、一台のコンピューターの中の仕組みを見てきました。次の節では、一台の機器の中で複数のコンピューターを動かす、仮想化とコンテナの仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>管理者の扱いや確認画面の表示は、OSの版や組織の設定によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-06.html"><small>PREV</small>2.6 ファイルシステムとアクセス権</a>
+          <a class="next" href="ch02-08.html"><small>NEXT</small>2.8 仮想化とコンテナ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

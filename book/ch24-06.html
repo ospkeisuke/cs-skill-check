@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.6 根絶 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントの原因と、攻撃者が残した道を取り除く根絶を学びます。メールとID、端末、サーバー、クラウド、ネットワークの機器に残る居座りの仕掛け、入口になった弱点を塞ぐこと、直接の原因と根本の原因、直して使うか作り直すかの判断、入れ替える認証情報の範囲、根絶できたことの確かめ方を確かめ、あおば商事が乗っ取られたアカウントを確かめて直すまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.6 根絶</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.6</span>
+        </div>
+        <h1 class="article-hero__title">根絶</h1>
+        <p class="article-hero__lead">広がりを止めても、攻撃者が残した仕掛けや、入口になった弱点が残っていれば、同じ道で、また入られます。この節では、攻撃者がどこに道を残すのかを知り、原因ごと取り除いて、取り除けたことを確かめる方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">根絶とは</a></li>
+            <li><a href="#persist">居座りの仕掛けを探す</a></li>
+            <li><a href="#cause">入口を塞ぎ、原因を確かめる</a></li>
+            <li><a href="#rebuild">直すか、作り直すか</a></li>
+            <li><a href="#verify">取り除けたことを確かめる</a></li>
+            <li><a href="#aoba">あおば商事の根絶</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">根絶とは</h2></div>
+        <div class="article-content">
+          <p><b>根絶</b>は、インシデントの原因と、攻撃者が残したもの（マルウェア、仕掛け、追加したアカウントや権限、変えた設定）を取り除くことです。10.12で学んだとおり、ウイルス対策ソフトが最初に届いた部品を消しても、別の仕掛けが残っていることがあります。封じ込めで止めたものの多くは、根絶の作業で初めて取り除かれます。</p>
+          <p>根絶で取り除くものは、二つに分けて考えます。</p>
+          <ul class="dot-list">
+          <li><b>攻撃者が足したもの</b>：また入るための道や、気付かれないための仕掛け（居座りの仕掛け）</li>
+          <li><b>攻撃者が通った弱点</b>：入口になった脆弱性、設定の誤り、狙われやすい認証の方式</li>
+          </ul>
+          <p>どちらか一方だけでは足りません。仕掛けを消しても入口が開いていれば、また入られます。入口を塞いでも仕掛けが残っていれば、攻撃者は入口を通らずに戻ってきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="persist" aria-labelledby="h-persist">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-persist">居座りの仕掛けを探す</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、見つかって締め出されたときに備えて、別の道を残すことがあります。どこに残しやすいかは、入られた場所によって違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-17　居座りの仕掛けが残りやすい場所</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">確かめるものの例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メールとID</th><td>受信箱の規則、転送の設定、ほかの人への閲覧や送信の委任、追加された認証の方式、許可された連携アプリとトークン、登録された端末、署名の書き換え</td><td>5.10、16.9、17.8</td></tr>
+          <tr><th scope="row">端末</th><td>OSの予定の仕組み、自動で起動する登録、新しいサービス、追加された利用者、遠隔操作のソフトウェア</td><td>10.8、10.9、10.12</td></tr>
+          <tr><th scope="row">Webサーバー</th><td>公開のフォルダーの見覚えのないファイル（Webシェル）、書き換えられたページ、追加された管理者</td><td>12.8</td></tr>
+          <tr><th scope="row">クラウド</th><td>新しい利用者やアクセスキー、役割、ほかのアカウントとの信頼の設定、使っていない地域のリソース</td><td>18.2、18.12</td></tr>
+          <tr><th scope="row">ネットワークの機器</th><td>追加された管理者のアカウント、変えられた設定、提供元が示す侵害の痕跡</td><td>11.9、13.11</td></tr>
+          <tr><th scope="row">会社のIdP</th><td>追加された管理者、信頼するIdPや連携の設定、署名の証明書</td><td>17.5、17.7</td></tr>
+          </tbody></table></div>
+          <p>探す範囲は、分析で確かめた「攻撃者が使えた権限」で決めます。管理者の権限が使われていれば、その権限で変えられるすべての場所が対象になります。<span class="marker">見つけたものを消す前に、中身を書き出して残します</span>（24.8）。何を、いつ消したかも、対応の記録に書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cause" aria-labelledby="h-cause">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cause">入口を塞ぎ、原因を確かめる</h2></div>
+        <div class="article-content">
+          <p>入口になった弱点は、その種類に合わせて塞ぎます。脆弱性なら修正を当て、修正がなければ回避策を当てます（13.5、13.9）。設定の誤りなら直し、同じ誤りがほかにないかを確かめます（13.3、18.11）。盗まれやすい認証の方式なら、フィッシング耐性のある方式に切り替えます（5.8）。</p>
+          <h3 class="article-h3">直接の原因と、根本の原因</h3>
+          <p>「社員がフィッシングのページにパスワードを入れた」ことは、直接の原因です。しかし、それだけを原因とすると、対策は「社員に注意させる」で終わります。<b>根本の原因</b>は、なぜそれが起きることを仕組みが許していたのか、という問いへの答えです。たとえば、盗まれても使えない認証の方式になっていなかったこと、会社の端末以外からもメールに入れたことです。<span class="marker">人のミスを、個人の注意不足だけで片付けず、ミスが起きても被害にならない仕組みを探します</span>（1.5）。根本の原因の分析と対策は、振り返りで深めます（24.12）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rebuild" aria-labelledby="h-rebuild">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rebuild">直すか、作り直すか</h2></div>
+        <div class="article-content">
+          <p>入られた端末やサーバーは、見つけた仕掛けを消して使い続けるか、安全な状態から作り直すかを決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-18　直して使うか、作り直すかの考え方</caption>
+          <thead><tr><th scope="col"></th><th scope="col">直して使う</th><th scope="col">作り直す</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">向いている場面</th><td>攻撃者の操作の範囲が記録で確かめられ、残したものをすべて特定できた</td><td>攻撃者が管理者の権限で動いた。マルウェアが動いた。何を残したかを確かめきれない</td></tr>
+          <tr><th scope="row">利点</th><td>早く戻せる。設定を作り直す手間がない</td><td>見落とした仕掛けが残らない</td></tr>
+          <tr><th scope="row">注意</th><td>見落としがあると、また入られる</td><td>作り直す材料（ひな形、イメージ、バックアップ）が安全な時点のものか確かめる（24.7）</td></tr>
+          </tbody></table></div>
+          <p>端末やサーバーで攻撃者がマルウェアを動かしていた場合は、多くの場合、作り直します（10.8、18.12）。</p>
+          <h3 class="article-h3">入れ替える認証情報の範囲</h3>
+          <p>攻撃者が読めた、または読めたおそれのある認証情報は、使われた跡がなくても入れ替えます。乗っ取られたアカウントのパスワードだけでなく、そのアカウントで見られたメールに書かれていたパスワード、その端末に保存されていた認証情報、攻撃者の権限で読めたシークレット（18.7）も対象です。入れ替えは、感染していない安全な端末から行います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="verify" aria-labelledby="h-verify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-verify">取り除けたことを確かめる</h2></div>
+        <div class="article-content">
+          <p>根絶ができたかは、次のように確かめます。</p>
+          <ul class="dot-list">
+          <li>見つけた痕跡（送り元のアドレス、通信先、ファイルのハッシュ値）を、会社全体の記録で改めて探し、ほかに残っていないことを確かめる（23.10）</li>
+          <li>攻撃者が戻ってこようとする動きに気付けるよう、その利用者や端末の検知を、しばらく強める（24.7）</li>
+          <li>作業をした人とは別の人（相談先など）が、確かめの結果を見直す</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>乗っ取られたアカウントのパスワードを変えれば、攻撃者は入れなくなるので、根絶は終わりである。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>攻撃者が許可した連携アプリのトークン、追加した認証の方式、作った規則や委任は、パスワードを変えても残ることがあります（5.10、17.8）。表24-17の場所を、攻撃者が使えた権限の範囲で一つずつ確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の根絶</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">パスワードの変更の前に、確かめたもの</p>
+          <p>担当者と相談先は、止めたアカウントについて、表24-17のメールとIDの行を一つずつ確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-19　あおば商事が確かめたものと、結果</caption>
+          <thead><tr><th scope="col">確かめたもの</th><th scope="col">結果と行ったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受信箱の規則</th><td>攻撃者が作った規則が1つ。中身を書き出してから消した。目立たないフォルダーに移されていた取引先からの返信2通を受信箱に戻した</td></tr>
+          <tr><th scope="row">転送と委任</th><td>なし（社外への自動の転送は16.9で止めてある）</td></tr>
+          <tr><th scope="row">認証の方式</th><td>攻撃者が追加した方式はなし。社員が以前から使っていた認証アプリの承認の方式を外し、パスキーだけにした</td></tr>
+          <tr><th scope="row">連携アプリと登録した端末</th><td>攻撃者が許可した連携アプリと、登録した端末はなし（17.8）</td></tr>
+          <tr><th scope="row">パスワード</th><td>本人と一緒に、担当者の会社のパソコンから新しいパスワードに変えた</td></tr>
+          <tr><th scope="row">開かれたメールの中の認証情報</th><td>開かれた41通に、パスワードや回復のコードが書かれたものはなかった</td></tr>
+          <tr><th scope="row">社員の端末</th><td>リンクを開いただけで、ファイルのダウンロードはなかった。相談先がEDRの記録を確かめ、異常はなかったため、作り直さなかった</td></tr>
+          <tr><th scope="row">会社全体</th><td>攻撃者のアドレスと偽のページのドメイン名を、過去30日のIdP、メール、DNSの記録で探し、ほかには見つからなかった</td></tr>
+          </tbody></table></div>
+          <p>担当者は、直接の原因を「社員が、本物の取引先のアドレスから届いたメールのリンクで、偽のページにパスワードを入れて承認を押した」とし、根本の原因の候補として、「フィッシングで盗める認証の方式が残っていた」「メールには会社の端末以外からも入れた」の二つを書き留めました。どちらも、振り返りで対策を決めることにしました（24.12）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>根絶は、原因と、攻撃者が残したものを取り除くこと。攻撃者が足したものと、攻撃者が通った弱点の両方を扱う</li>
+            <li>居座りの仕掛けは、メールとID、端末、Webサーバー、クラウド、ネットワークの機器、IdPに残りやすい。攻撃者が使えた権限の範囲で探し、消す前に書き出す</li>
+            <li>入口は種類に合わせて塞ぐ。直接の原因だけでなく、仕組みが許していた根本の原因を探し、個人の注意不足で片付けない</li>
+            <li>操作の範囲を確かめきれない端末やサーバーは作り直す。読めたおそれのある認証情報は、跡がなくても安全な端末から入れ替える</li>
+            <li>痕跡を会社全体で探し直し、検知をしばらく強め、別の人が見直して、取り除けたことを確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>根絶<small>eradication</small></dt><dd>インシデントの原因と、攻撃者が残したマルウェア、仕掛け、アカウント、設定を取り除くこと。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>居座りの仕掛け<small>persistence</small></dt><dd>締め出されても戻れるように、攻撃者が残す別の道や自動で動く仕組み。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>根本の原因<small>root cause</small></dt><dd>問題が起きることを仕組みが許していた理由。直接の原因の奥にある。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>再構築<small>rebuild</small></dt><dd>入られた端末やサーバーを、安全な状態のOSや設定、データから作り直すこと。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>認証情報の入れ替え<small>credential rotation</small></dt><dd>攻撃者が読めたおそれのあるパスワード、鍵、トークンを、新しいものに替えること。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">根絶で取り除くものとして、最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者が足したものだけ。入口の弱点は根絶とは関係ない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が足した居座りの仕掛けと、攻撃者が通った入口の弱点の両方</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>入口の弱点だけ。仕掛けは時間がたてば消える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　どちらか一方だけでは、また入られます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">乗っ取られたメールアカウントのパスワードを変えれば、攻撃者が許可させた連携アプリのトークンも自動ですべて使えなくなるので、ほかに確かめることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　トークン、追加された認証の方式、規則や委任は、パスワードの変更で残ることがあります。<a href="#persist">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「社員がフィッシングのページにパスワードを入れた」ことについて、根本の原因を探す問いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>なぜ、パスワードを盗まれても使えない仕組みや、会社の端末以外から入れない仕組みになっていなかったのか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>なぜ、その社員は注意が足りなかったのか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>なぜ、その社員はメールを読んだのか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　人のミスを個人の注意不足で片付けず、ミスが起きても被害にならない仕組みを探します。<a href="#cause">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">攻撃者が管理者の権限でサーバーにマルウェアを置いて動かしていましたが、何を残したかを確かめきれません。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>見つかったファイルだけを消して、そのまま使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サーバーを再起動して、様子を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>安全な時点の材料から作り直し、攻撃者が読めたおそれのある認証情報を入れ替える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　見落とした仕掛けが残らないよう、作り直します。<a href="#rebuild">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事では、根絶の後、攻撃者のアドレスと偽のページのドメイン名を過去30日の記録で探しました。この作業の目的として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>攻撃者の名前を突き止めるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員の私的な通信を調べるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ほかのアカウントや端末に同じ痕跡が残っていないことを、会社全体で確かめるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　見つけた痕跡を会社全体の記録で探し直し、取り除けたことを確かめます。<a href="#verify">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アカウントの乗っ取りへの対応：<a href="ch05-10.html">5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li>連携アプリとトークン：<a href="ch17-08.html">17.8 OAuth・OpenID Connect・SAML</a></li>
+              <li>居座りの仕掛けの解析：第26章「マルウェア解析とリバースエンジニアリング」</li>
+            </ul>
+            <p>原因と仕掛けを取り除いたら、止めていた業務とシステムを戻します。次の節では、安全を確かめながら戻す復旧を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Respond to a compromised email account in Microsoft 365」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account）：攻撃者が居座りやアカウントの奪い返しに使う方法への対処の手順（受信箱の規則、転送など）</li>
+            <li>「Hide Artifacts: Email Hiding Rules（T1564.008）」（MITRE ATT&amp;CK v20.1、2026年12月9日確認、https://attack.mitre.org/techniques/T1564/008/）</li>
+            <li>「Guide to Malware Incident Prevention and Handling for Desktops and Laptops」（NIST SP 800-83 Rev. 1、2013年7月、https://csrc.nist.gov/pubs/sp/800/83/r1/final）：マルウェアのインシデントの根絶と復旧</li>
+            <li>表24-17〜表24-19は、この本での整理です。CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-05.html"><small>PREV</small>24.5 封じ込め</a>
+          <a class="next" href="ch24-07.html"><small>NEXT</small>24.7 復旧</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

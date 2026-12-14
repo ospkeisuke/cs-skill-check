@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フィッシング、ビジネスメール詐欺、なりすましメール、不審なURLと添付ファイル、QRコード、偽サイトと偽警告、SNSでの情報漏えい、なりすましアカウント、ソーシャルエンジニアリング、ディープフェイク、被害に遭ったときの初動を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+            <li aria-current="page">第7章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第2部 身近なセキュリティ対策</span>
+          <span class="ch-hero__chapter">CHAPTER 07</span>
+        </div>
+        <h1 class="ch-hero__title">メール・Web・SNSの安全な利用</h1>
+        <p class="ch-hero__lead">多くの攻撃は、システムの弱点ではなく、メールやWebサイト、SNSを通じて、人に「操作させる」ことから始まります。この章では、本物らしく見せかける手口の仕組みを学び、見た目で見分ける力に頼りすぎず、確かめる手順と報告の仕組みで被害を止める方法を考えます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「今月から、振込先が変わります」</h2>
+          <p>月末、あおば商事の経理担当者に、長く付き合いのある取引先の担当者からメールが届きました。件名は先週の請求書のやり取りの続きで、差出人のアドレスもいつもと同じです。本文には「銀行の都合で、今月から振込先の口座が変わります。急ぎで申し訳ありませんが、今回の支払いからこちらへお願いします」と書かれていました。</p>
+          <p>同じ週、営業部の社員のスマートフォンには荷物の不在通知のSMSが届き、総務部の社員は検索結果から開いたページで警告音に驚きました。どれも、本物の連絡のように見えました。</p>
+          <p class="question"><small>この章の問い</small>本物らしく見えるメール、Webサイト、SNS、電話を前にしたとき、何を確かめ、どう行動すれば、だまされても被害を止められるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>フィッシング、ビジネスメール詐欺、なりすましメールの違いと、差出人の表示が偽れる理由を説明できる</li>
+            <li>URL、添付ファイル、QRコード、偽サイト、偽の警告について、確かめる場所と避ける行動を判断できる</li>
+            <li>SNSから漏れる情報と、なりすましアカウント、ソーシャルエンジニアリング、ディープフェイクの手口を説明できる</li>
+            <li>声や見た目に頼らず、別の経路で確かめる手順を、個人と組織のルールとして示せる</li>
+            <li>被害に遭ったとき、自分がしたことに応じた初動と、報告・相談の窓口を選べる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-05.html">第1章 1.5 技術だけでは防げない理由</a></li>
+              <li><a href="ch03-10.html">第3章 3.10 HTTPとHTTPS</a></li>
+              <li><a href="ch04-03.html">第4章 4.3 URL・ドメイン・DNSの関係</a></li>
+              <li><a href="ch05-06.html">第5章 5.6 ワンタイムパスワード</a></li>
+              <li><a href="ch05-10.html">第5章 5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li><a href="ch06-02.html">第6章 6.2 ウイルス対策ソフトの役割</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch07-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">フィッシングメールの見分け方</span><span class="lesson__desc">偽サイトに誘うメールやSMSの手がかりと、見た目だけでは見分けきれないときの行動を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">ビジネスメール詐欺</span><span class="lesson__desc">取引先や経営者になりすまして送金させる手口と、会社の手順で防ぐ方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">なりすましメール</span><span class="lesson__desc">差出人の表示が偽れる理由と、送信ドメイン認証で確かめられること、確かめられないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">不審なURLと添付ファイル</span><span class="lesson__desc">リンクの行き先の確かめ方と、注意が必要な添付ファイルの形、マクロの警告の扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">QRコードを悪用した攻撃</span><span class="lesson__desc">目で見ても行き先がわからないQRコードの手口と、読み取る前と後に確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">偽サイトと偽警告</span><span class="lesson__desc">偽サイトの種類と、検索広告などの経路、偽ショッピングサイトと偽の警告への対処を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">SNSでの情報漏えい</span><span class="lesson__desc">投稿や写真から漏れる情報が、攻撃の下調べに使われる仕組みと、投稿前の確認を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">なりすましアカウント</span><span class="lesson__desc">著名人や会社、知人を装うアカウントと、SNS型投資詐欺の流れ、本物の確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">ソーシャルエンジニアリング</span><span class="lesson__desc">人の判断を狙う手口に共通する心の動きと、電話や対面の手口、組織の手順での防ぎ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">ディープフェイクへの備え</span><span class="lesson__desc">声や顔まで偽れる時代に、見分ける力より確かめる手順で備える方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch07-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">被害に遭った場合の初動</span><span class="lesson__desc">自分がしたことに応じた初動と、記録の残し方、報告と相談の窓口を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch07-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第7章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-summary.html"><small>PREV</small>第6章 章末</a>
+          <a class="next" href="ch07-01.html"><small>NEXT</small>7.1 フィッシングメールの見分け方</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

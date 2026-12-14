@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.10 継続的なリスク評価 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクの評価を続ける仕組みとして、見直すきっかけ（新しいサービスや委託、変更、事故や演習、脆弱性と脅威の情報、組織の変化、受け入れの期限）、毎月・四半期・年1回の見直しの間隔、リスクが大きくなる兆しを数で見る方法、これまでの仕組みとのつなぎ方を学び、第31章を振り返ります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.10 継続的なリスク評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.10</span>
+        </div>
+        <h1 class="article-hero__title">継続的なリスク評価</h1>
+        <p class="article-hero__lead">リスクは、評価した日から古くなり始めます。新しいサービスを使い始め、委託先が替わり、人が異動し、新しい手口が出回るたびに、登録簿の大きさは実際とずれていきます。最後の節では、リスクの評価を一度の作業で終わらせず、続ける仕組みを学び、第31章を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#triggers">見直すきっかけ</a></li>
+            <li><a href="#cadence">見直しの間隔</a></li>
+            <li><a href="#signals">リスクが大きくなる兆しを、数で見る</a></li>
+            <li><a href="#connect">これまでの仕組みとつなぐ</a></li>
+            <li><a href="#aoba">あおば商事の次の四半期</a></li>
+            <li><a href="#review">章の振り返り：リスクマネジメントで決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="triggers" aria-labelledby="h-triggers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-triggers">見直すきっかけ</h2></div>
+        <div class="article-content">
+          <p>決まった間隔の見直しを待たずに、次のような出来事があったら、関係するリスクを見直します。NIST CSF 2.0のID.RA-07も、変更と例外を管理し、リスクへの影響を評価し、記録して追うことを挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-24　リスクを見直すきっかけ</caption>
+          <thead><tr><th scope="col">きっかけ</th><th scope="col">例</th><th scope="col">見直すこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">新しく始めること</th><td>新しいSaaS、新しい委託先、新しい機能、新しい営業所</td><td>新しいリスクの候補を書く。使い始める前に評価する</td></tr>
+          <tr><th scope="row">変えること</th><td>構成の変更、機器の入れ替え、規則の変更（13.3、15.12）</td><td>欠かせない守り（31.7）が弱まらないか</td></tr>
+          <tr><th scope="row">起きたこと・試したこと</th><td>インシデント、ヒヤリとした出来事、演習、診断（24.12、28.10、30.9）</td><td>発生可能性の根拠と、守りが効いているか</td></tr>
+          <tr><th scope="row">外の情報</th><td>悪用が確認された脆弱性、同業の被害、新しい手口（13.7、23.10）</td><td>発生可能性の段階が変わらないか</td></tr>
+          <tr><th scope="row">人と組織の変化</th><td>所有者や担当者の異動、退職、組織の改編</td><td>所有者の引き継ぎ、人に頼っているリスク（R-11）</td></tr>
+          <tr><th scope="row">法令と契約の変化</th><td>法令の改正、取引先からの新しい要求（第33章）</td><td>影響度と、受け入れの対象にしない守り</td></tr>
+          <tr><th scope="row">期限</th><td>受け入れや例外の期限、見直す条件に書いた出来事</td><td>延ばすか、対策するか（31.9）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="cadence" aria-labelledby="h-cadence">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cadence">見直しの間隔</h2></div>
+        <div class="article-content">
+          <p>きっかけによる見直しに加えて、決まった間隔で全体を見ます。間隔ごとに、見る人と範囲を決めておきます。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-25　見直しの間隔（あおば商事の例）</caption>
+          <thead><tr><th scope="col">間隔</th><th scope="col">誰が</th><th scope="col">何を見るか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">毎月</th><td>事務局（担当者）</td><td>対策の期限と状態、受け入れと例外の期限、兆しの数（次の小見出し）</td></tr>
+          <tr><th scope="row">四半期ごと</th><td>担当者、総務部長、相談先（13.11の見直し）</td><td>「重大」「高」のリスクと、前回からの変化。新しい候補。社長への報告の一枚（31.9）</td></tr>
+          <tr><th scope="row">年1回</th><td>社長と部長会</td><td>すべてのリスクの見直し、物差しと基準と方針の見直し、取引先の質問票への回答の確かめ</td></tr>
+          <tr><th scope="row">きっかけのたび</th><td>所有者と事務局</td><td>表31-24の出来事に関係するリスク</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch31/ch31-10-cycle.png">
+          <figcaption><span>図31-4</span>リスクの評価を続ける輪</figcaption>
+          <div class="figure__ph" role="img" aria-label="時計回りの大きな円の矢印に、四つの場面が並んでいる。一つめは、人物たちが付箋でリスクを書き出している場面。二つめは、人物が物差しの表を見ながら、表の升目に印を付けている場面。三つめは、机を囲んだ人物たちが一枚の紙を見て、一人が署名している場面。四つめは、人物が壁の暦と、いくつかの計器の針を見ている場面。輪の中央には、一冊の綴りが置かれている。"><span class="en">IMAGE</span>画像準備中：ch31-10-cycle.png</div>
+          <p class="figure__note">見つける、見積もる、決めて受け入れる、見張る、を回し続けます。中央の綴りが、リスク登録簿です。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="signals" aria-labelledby="h-signals">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signals">リスクが大きくなる兆しを、数で見る</h2></div>
+        <div class="article-content">
+          <p>31.7で学んだように、守りが弱まると、残余リスクは知らないうちに戻ります。そこで、欠かせない守りが弱まっていないかを示す数を、いくつか決めて毎月見ます。たとえば、次のような数です。</p>
+          <ul class="dot-list">
+          <li>定義やOSの更新が7日以上止まった端末の数（14.2、14.9）</li>
+          <li>端末の設定の基準を満たさない端末の数（14.9）</li>
+          <li>期限を過ぎた例外と、期限を過ぎた対策の数（13.9、24.12）</li>
+          <li>「高」以上で、直すまでの期限を過ぎた診断の指摘の数（28.8）</li>
+          <li>確かさが「低」のままのリスクと、所有者が空欄のリスクの数</li>
+          </ul>
+          <p>数は、増えたこと自体が見直しのきっかけになります。どの数を選び、どこからを注意の水準とするかは、欠かせない守りから逆にたどって決めます。リスクの兆しを表す指標（KRI）と、成果を表す指標（KPI）の作り方は、第41章で詳しく学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="connect" aria-labelledby="h-connect">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-connect">これまでの仕組みとつなぐ</h2></div>
+        <div class="article-content">
+          <p>リスクの評価を続けるために、新しい会議や書類を増やす必要はありません。これまでの章で作った仕組みの中に、「関係するリスクを見直す」という一行を加えます。</p>
+          <ul class="dot-list">
+          <li><b>機器を入れるときの確認表（13.3）</b>：関係するリスクの番号と、欠かせない守りに影響がないか</li>
+          <li><b>会社で使ってよいソフトとクラウドサービスの一覧（10.3、15.10）</b>：新しく加えるときに、リスクの候補を書く</li>
+          <li><b>委託の手続き</b>：委託を始めるとき、替えるときに評価する（第34章）</li>
+          <li><b>振り返りの会（24.12）と演習の改善の計画（30.9）</b>：見つかったすき間を、登録簿のリスクの根拠に反映する</li>
+          <li><b>四半期ごとの見直し（13.11）</b>：登録簿の上位のリスクを、決まった項目にする</li>
+          </ul>
+          <p>ISO/IEC 27001に基づくISMSでは、このような見直しを、計画、実行、確かめ、改善の繰り返しとして組み立てます。ISMSとの関係は、第33章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の次の四半期</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">登録簿が、会議の中心になる</p>
+          <p>次の四半期の見直しでは、初めて登録簿が会議の中心になりました。事務局の担当者は、表31-23の一枚と、毎月の兆しの数を持って臨みました。</p>
+          <ul class="dot-list">
+          <li><b>新しい候補</b>：営業部から、見積書の文案を作るのに生成AIのサービスを使いたいという相談がありました。担当者は、使い始める前に、R-13「社員が取引先の情報を生成AIのサービスに入力し、意図しない範囲に保存・利用される」を候補として登録簿に加え、営業部長を所有者の候補にしました。評価と使い方の決まりは、第42章の方法で進めることにしました</li>
+          <li><b>変化</b>：R-07は、メールの監査の記録をSIEMに送る作業が終わり、検索の跡が見えることを確かめたため、残余リスクを「確かめた：中」にしました。R-11は、手順書の半分ができ、相談先との取り決めを結びました</li>
+          <li><b>兆し</b>：更新が7日以上止まった端末が、前の月の1台から4台に増えていました。調べると、展示会の準備で営業所の予備の端末を使い回した後、電源を切ったまま棚に戻していたためでした。担当者は、予備の端末を貸し出しの前と返却の後に更新する手順を、端末の貸し出しの記録に加え、R-01の欠かせない守りに関わる数として、引き続き毎月見ることにしました</li>
+          <li><b>期限</b>：R-09の受け入れの条件にした「録画機の入れ替えの予定の日」が、次の四半期に来ることを確かめました</li>
+          </ul>
+          <p>社長は、報告の一枚を見て言いました。「点数の高いものから全部つぶす、保険に入れば済む、判を押すだけ、と言っていたな。実際は、見つけて、比べて、誰が持つかを決めて、私が範囲を決めて、毎回見直す、だった。これなら、取引先にも、うちはリスクを管理していると胸を張って言える」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：リスクマネジメントで決めること</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表31-26　リスクマネジメントで決めることと、あおば商事が決めたこと</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">決めること</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何が起こりうるか</th><td>入口を組み合わせて見つけ、一文で書く</td><td>部長会で十二の候補（表31-3）</td><td>31.1</td></tr>
+          <tr><th scope="row">材料は何か</th><td>資産の重さ、脅威、弱み、守りが効いているか</td><td>R-09とR-11の四つの材料</td><td>31.2</td></tr>
+          <tr><th scope="row">どれくらいの大きさか</th><td>物差し、大きさの表、根拠と確かさ</td><td>表31-7〜表31-10</td><td>31.3</td></tr>
+          <tr><th scope="row">お金で比べるか</th><td>上位のリスクを幅で見積もる</td><td>R-01の1回650万〜2,300万円</td><td>31.4</td></tr>
+          <tr><th scope="row">どう扱うか</th><td>回避・低減・移転・受容の組み合わせ</td><td>扱い方（表31-15）、サイバー保険への加入</td><td>31.5</td></tr>
+          <tr><th scope="row">どこに残すか</th><td>登録簿の項目と、ほかの一覧とのつながり</td><td>一冊の登録簿（表31-18）</td><td>31.6</td></tr>
+          <tr><th scope="row">何が残るか</th><td>固有・今・残余、欠かせない守り、確かめた根拠</td><td>R-09の確かめ直しと受け入れ</td><td>31.7</td></tr>
+          <tr><th scope="row">誰が持つか</th><td>所有者と、ほかの役割の違い</td><td>部長と社長を所有者に（表31-21）</td><td>31.8</td></tr>
+          <tr><th scope="row">どこまで取るか</th><td>方針、受け入れの基準、報告の一枚</td><td>リスクの方針と表31-22</td><td>31.9</td></tr>
+          <tr><th scope="row">どう続けるか</th><td>きっかけ、間隔、兆しの数、仕組みとのつなぎ</td><td>四半期ごとの見直しの中心を登録簿に</td><td>31.10</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>新しく始めること、変えること、起きたこと・試したこと、外の情報、人と組織の変化、法令と契約の変化、期限をきっかけに、関係するリスクを見直す。NIST CSF 2.0のID.RA-07は、変更と例外のリスクへの影響の評価を挙げている</li>
+            <li>毎月（事務局）、四半期ごと（担当者・総務部長・相談先）、年1回（社長と部長会）、きっかけのたび、と間隔ごとに見る人と範囲を決める</li>
+            <li>欠かせない守りが弱まっていないかを示す数を決めて毎月見る。数の増加は見直しのきっかけになる</li>
+            <li>新しい会議を増やさず、確認表、一覧、委託の手続き、振り返り、四半期ごとの見直しに「関係するリスクを見直す」を加える</li>
+            <li>リスクマネジメントは、見つけ、比べ、扱い方を選び、所有者を決め、経営が範囲を決めて受け入れ、見直し続ける仕組みである</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>継続的なリスク評価<small>continuous risk assessment</small></dt><dd>決まった間隔と、変化のきっかけで、リスクの大きさと扱い方を見直し続けること。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>見直しのきっかけ<small>review trigger</small></dt><dd>新しいサービス、変更、事故、外の情報、人の変化、期限など、決まった間隔を待たずにリスクを見直す出来事。</dd></div>
+            <div class="terms__item"><dt>リスクの兆し<small>risk signal</small></dt><dd>欠かせない守りが弱まっていることを示す数。増えたら見直す。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>重要リスク指標<small>key risk indicator (KRI)</small></dt><dd>リスクが大きくなる兆しを、数で表す指標。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">決まった間隔を待たずにリスクを見直すきっかけとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>新しいSaaSを使い始めるとき、委託先が替わるとき、演習で新しいすき間が見つかったとき</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>社長の機嫌がよいとき</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>何も起きていない月の月末</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　新しく始める、変える、起きたこと・試したこと、外の情報、人の変化、法令、期限がきっかけです。<a href="#triggers">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">見直しの間隔と見る人の組み合わせとして、この節で示したあおば商事の例に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>毎月、社長と部長会がすべてのリスクを見直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>四半期ごとに、担当者・総務部長・相談先が「重大」「高」のリスクと変化を見て、社長への報告の一枚を作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>年1回、事務局が一人で対策の期限だけを見る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　間隔ごとに、見る人と範囲を決めておきます。<a href="#cadence">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">毎月見ている「更新が7日以上止まった端末の数」が、1台から4台に増えました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>数が小さいので、気にしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>数を見るのをやめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>増えたことを見直しのきっかけにして理由を調べ、関係するリスクの守りが弱まっていないかを確かめ、手順を直す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　数は、増えたこと自体が見直しのきっかけになります。<a href="#signals">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">リスクの評価を続けるには、これまでの仕組みとは別に、新しい会議と書類をたくさん作る必要がある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　これまでの確認表、一覧、振り返り、四半期ごとの見直しに、「関係するリスクを見直す」を加えます。<a href="#connect">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の次の四半期で、生成AIのサービスを使いたいという相談に対して行ったこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>使い始める前に、新しいリスクの候補R-13として登録簿に加え、所有者の候補を決め、評価を第42章の方法で進めることにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>便利なので、評価せずに使い始めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>すべての生成AIのサービスを、理由を確かめずに禁止した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　新しく始めることは、使い始める前に評価するきっかけです。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>四半期ごとの見直し：<a href="ch13-11.html">13.11 脆弱性を悪用されるまでの流れ</a></li>
+              <li>機器を入れるときの確認表：<a href="ch13-03.html">13.3 設定ミス</a></li>
+              <li>続ける演習の体制：<a href="ch30-10.html">30.10 継続的な演習体制</a></li>
+              <li>規程と例外の申請：第32章「セキュリティポリシーと規程」</li>
+              <li>ISMSと監査：第33章「法令・規格・コンプライアンス」</li>
+              <li>生成AIのリスク：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>第31章では、リスクを見つけ、比べ、扱い方を選び、責任を持つ人を決め、経営の判断につなげ、見直し続ける方法を学びました。章末のページで、全体を振り返り、確認問題と実践課題で理解を確かめましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月、https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final）：ID.RA-07（変更と例外を管理し、リスクへの影響を評価し、記録して追う）。小分類の文はcsf.toolsの掲載で確認（https://csf.tools/reference/nist-cybersecurity-framework/v2-0/id/id-ra/、2026年12月10日確認）</li>
+            <li>「SP 800-39 Managing Information Security Risk: Organization, Mission, and Information System View」（NIST、2011年3月、https://csrc.nist.gov/pubs/sp/800/39/final）：リスクの監視（monitor）を、組織のリスク管理の働きの一つとすること</li>
+            <li>「ISO/IEC 27001:2022」（ISO/IEC、2022年10月、https://www.iso.org/standard/27001）：ISMSの継続的な改善</li>
+            <li>表31-24〜表31-26は、この本で整理したものです。CASEは、説明のための架空の会社の例で、数は説明のための例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-09.html"><small>PREV</small>31.9 経営判断とのつなげ方</a>
+          <a class="next" href="ch31-summary.html"><small>NEXT</small>第31章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

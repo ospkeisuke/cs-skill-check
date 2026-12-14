@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第25章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第25章「デジタルフォレンジック」の内容を振り返り、章全体の重要用語、確認問題と、自分のファイルのハッシュ値と時刻を確かめる課題、自分のパソコンの記録の時刻の書き方を確かめて小さなタイムラインを作る課題、架空の店の記録票と報告書の要約を書く課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">CHAPTER 25 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第25章のまとめと確認</h1>
+        <p class="article-hero__lead">第25章では、インシデントで何が起きたのかを、変えずに残した証拠で明らかにし、伝える方法を学びました。デジタルフォレンジックとは何か、証拠の完全性、Chain of Custody、ディスクイメージの取得、メモリフォレンジック、ネットワークフォレンジック、ログ分析、タイムライン分析、マルウェア解析との連携、調査報告書の作成、そして法務・警察との連携です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch25-01.html"><span class="recap__no">25.1</span><span class="recap__title">デジタルフォレンジックとは何か</span><span class="recap__text">変えずに集め、調べ、確かめられる形で示す。収集・検査・分析・報告。調べる前に、決めることにつながる問いを決める。</span></a></li>
+            <li><a href="ch25-02.html"><span class="recap__no">25.2</span><span class="recap__title">証拠の完全性</span><span class="recap__text">元と同じ、変わっていない、集め方を示せる。ハッシュ値、書き込み防止、写しで調べる、作業の記録。</span></a></li>
+            <li><a href="ch25-03.html"><span class="recap__no">25.3</span><span class="recap__title">Chain of Custody</span><span class="recap__text">誰が持ち、どこにあり、誰に渡したかをすき間なく。記録票と封印。遠隔の操作で途切れさせない。</span></a></li>
+            <li><a href="ch25-04.html"><span class="recap__no">25.4</span><span class="recap__title">ディスクイメージの取得</span><span class="recap__text">全体の写しで消されたものまで。取り方を組み合わせる。暗号化、SSD、クラウドに前もって備える。</span></a></li>
+            <li><a href="ch25-05.html"><span class="recap__no">25.5</span><span class="recap__title">メモリフォレンジック</span><span class="recap__text">ディスクより先に取る。入り込んだコードと解かれた設定はメモリに。道具と版を記録。EDRの記録と組み合わせる。</span></a></li>
+            <li><a href="ch25-06.html"><span class="recap__no">25.6</span><span class="recap__title">ネットワークフォレンジック</span><span class="recap__text">途中の記録は攻撃者の手が届きにくい。暗号化でも相手、時刻、量、くり返しは見える。量の一致は証明ではない。</span></a></li>
+            <li><a href="ch25-07.html"><span class="recap__no">25.7</span><span class="recap__title">ログ分析</span><span class="recap__text">手がかりから広げ、さかのぼり、別の仕組みで確かめる。記録がない理由を分ける。人の話は責めずに聞いて照らす。</span></a></li>
+            <li><a href="ch25-08.html"><span class="recap__no">25.8</span><span class="recap__title">タイムライン分析</span><span class="recap__text">時刻の種類と書き方とずれをそろえて一本に。空白、矛盾、順番を読む。一つの時刻だけに頼らない。</span></a></li>
+            <li><a href="ch25-09.html"><span class="recap__no">25.9</span><span class="recap__title">マルウェア解析との連携</span><span class="recap__text">能力は解析で、使われたかは記録で。検体は写しから安全に渡す。結果で全社を探して範囲を確かめ直す。</span></a></li>
+            <li><a href="ch25-10.html"><span class="recap__no">25.10</span><span class="recap__title">調査報告書の作成</span><span class="recap__text">読む人ごとに作っても事実と言葉は同じ。事実に根拠、解釈は分ける。確からしさの言葉を決める。版を残す。</span></a></li>
+            <li><a href="ch25-11.html"><span class="recap__no">25.11</span><span class="recap__title">法務・警察との連携</span><span class="recap__text">弁護士には始める時点で。証拠は記録して写しを渡す。自分たちで攻撃者を追わない。調査に前もって備える。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>インシデントで何が起きたのかを、後から誰が確かめても同じ答えになるように明らかにするには、何を、どの順で残し、どう扱い、どう調べ、どう伝えればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">調べる前に、決めることにつながる問いを決め、その問いに答えられる証拠を、変えずに残すこと</span>です（25.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表25-30　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何を残すか</th><td>問いに答えるための、メモリ、ディスク、通信、記録、人の話。機器の中だけに残る記録を真っ先に</td><td>調査の問い（表25-3）、取得物の記録（表25-5）、営業所のルーターの記録の書き出し</td><td>25.1、25.4〜25.6</td></tr>
+                <tr><th scope="row">どの順で残すか</th><td>消えやすいものから。メモリをディスクより先に。作り直す前に写しを取る</td><td>電源を入れたままメモリを取り、暗号化を解いた状態の写しを取ってから電源を切った</td><td>25.4、25.5</td></tr>
+                <tr><th scope="row">どう扱うか</th><td>ハッシュ値で元と同じことと変わっていないことを示し、写しで調べ、作業と受け渡しをすき間なく記録する</td><td>記録票（表25-8）、封印袋、回復キーの手渡し、調査のための変更の記録</td><td>25.2、25.3</td></tr>
+                <tr><th scope="row">どう調べるか</th><td>記録を読み合わせ、時刻をそろえて一本に並べ、空白と矛盾を読み、解析の結果で範囲を確かめ直す</td><td>六つの仕組みの記録の読み合わせ（表25-18）、タイムライン（表25-20）、時刻の書き換えの発見、解析の結果での全社の探索</td><td>25.7〜25.9</td></tr>
+                <tr><th scope="row">どう伝えるか</th><td>事実と解釈を分け、決めた確からしさの言葉で、読む人ごとに同じ事実から伝える。法的な手続きは弁護士と進める</td><td>調査報告書の要約（表25-27）、速報と確報の予定、警察への写しの任意の提出、取引先への連絡</td><td>25.10、25.11</td></tr>
+                <tr><th scope="row">次にどう備えるか</th><td>記録、鍵と権限、頼む先、手順と道具、決まりを、インシデントの前にそろえる</td><td>調査に備える一覧（表25-29）を四半期ごとの見直しの項目にした</td><td>25.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「パソコンは初期化して、すぐ返せばいい。どのファイルを見られたかは、ファイルサーバーの記録でわかる」と言いました。ファイルサーバーの記録からわかったのは、214件のファイルが読まれたことだけでした。入口が検索広告の偽のサイトだったこと、金曜日の夕方から動いていたこと、ブラウザーのログインの情報が盗まれて土曜日にログインが試されていたこと、まとめたファイルが外へ送られた可能性が高いこと、ほかの端末には広がっていなかったこと、止められるはずの許可リストが記録だけの段階だったことは、メモリとディスクの写し、通信の記録、解析の結果を組み合わせて、はじめてわかりました（25.4〜25.9）。初期化していれば、取引先に何を伝え、何を直せばよいかを決める材料は残りませんでした。</p>
+          <p><b>決めることにつながる問いを先に決め、消えやすいものから変えずに残し、ハッシュ値と記録票で扱いを示し、さまざまな記録を読み合わせて時刻の順に並べ、解析の結果で範囲を確かめ直し、事実と解釈を決めた言葉で分けて伝え、弁護士と警察と連携し、次の調査に前もって備える</b>ことが、この章の答えです。デジタルフォレンジックは、犯人を当てる技術ではなく、後から誰が確かめても同じ答えになる形で、何が起きたかを示すための手順です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>デジタルフォレンジック</dt><dd>電子的な記録を変えずに集め、調べ、事実を明らかにして、ほかの人が確かめられる形で示す技術と手順。<span class="terms__ref"><a href="ch25-01.html#what">25.1</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>調査の問い</dt><dd>フォレンジックで答える問い。決めることにつながる問いと、答えの期限を先に決める。<span class="terms__ref"><a href="ch25-01.html#questions">25.1</a></span></dd></div>
+            <div class="terms__item"><dt>証拠の完全性</dt><dd>集めた証拠が元と同じで、その後も変わっておらず、どう集めたかを示せること。<span class="terms__ref"><a href="ch25-02.html#what">25.2</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>同一性の検証</dt><dd>写しが元と同じであることを、元と写しのハッシュ値を比べて確かめること。<span class="terms__ref"><a href="ch25-02.html#hash">25.2</a></span></dd></div>
+            <div class="terms__item"><dt>Chain of Custody</dt><dd>証拠を誰が、いつ、どこで集め、誰が持ち、どう保管し、いつ誰に渡したかを、すき間なく書き残した記録。<span class="terms__ref"><a href="ch25-03.html#what">25.3</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>ディスクイメージ</dt><dd>記憶装置の内容を、使われていない領域まで含めてそのまま写し取ったファイル。<span class="terms__ref"><a href="ch25-04.html#what">25.4</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>ファスト・フォレンジック</dt><dd>調べることの多い記録だけを選んで集め、短い時間で多くの端末を調べる方法。<span class="terms__ref"><a href="ch25-04.html#kinds">25.4</a></span></dd></div>
+            <div class="terms__item"><dt>メモリフォレンジック</dt><dd>メモリの内容を写し取り、動いていたプロセス、通信、入り込んだコードなどを調べること。<span class="terms__ref"><a href="ch25-05.html#why">25.5</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>ネットワークフォレンジック</dt><dd>通信の記録から、外の相手との通信、データの持ち出し、ほかへの広がりを明らかにすること。<span class="terms__ref"><a href="ch25-06.html#what">25.6</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>フローの記録</dt><dd>送り主と宛先、時刻、送った量などを、中身なしで記録したもの。IPFIXなどの形式がある。<span class="terms__ref"><a href="ch25-06.html#kinds">25.6</a></span></dd></div>
+            <div class="terms__item"><dt>タイムライン分析</dt><dd>出どころの違う記録の出来事を、時刻の基準をそろえて一本に並べ、順番、空白、矛盾を明らかにすること。<span class="terms__ref"><a href="ch25-08.html#what">25.8</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>Timestomp</dt><dd>攻撃者がファイルの時刻を書き換えて、ほかのファイルに紛れ込ませる手口。MITRE ATT&amp;CKのT1070.006。<span class="terms__ref"><a href="ch25-08.html#read">25.8</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>検体</dt><dd>解析のために取り出した、マルウェアと疑われるプログラム。写しから取り出し、危険なものとして扱う。<span class="terms__ref"><a href="ch25-09.html#handoff">25.9</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>確からしさの言葉</dt><dd>「確かめた」「可能性が高い」など、判断の確かさを示す言葉。使う条件を報告書の初めに決める。<span class="terms__ref"><a href="ch25-10.html#confidence">25.10</a> → 第39章</span></dd></div>
+            <div class="terms__item"><dt>フォレンジックへの備え</dt><dd>調査に必要な記録、鍵と権限、頼む先、手順と道具、決まりを、インシデントの前にそろえておくこと。<span class="terms__ref"><a href="ch25-11.html#readiness">25.11</a> → 第32章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第25章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">電源を切った記憶装置の写しを取る流れとして、最も適切な順番はどれですか。<br>① 元と写しのハッシュ値を比べて記録する　② 状態を確かめて写真に撮る　③ 書き込み防止の装置を通してつなぐ</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　状態を記録してから、読み出しだけができる状態でつなぎ、写した後に元と写しのハッシュ値を比べます。<a href="ch25-04.html#steps">→ 25.4</a>・<a href="ch25-02.html#hash">25.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ハッシュ値は証拠の中身が変わっていないことを示し、Chain of Custodyはその間に誰が証拠を持ち、どこにあったかを示すため、二つを組み合わせて証拠の信頼を支える。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　どちらかが欠けると、「その間にすり替えられたのではないか」「調べる途中で書き換わったのではないか」という疑いに答えられません。<a href="ch25-02.html#what">→ 25.2</a>・<a href="ch25-03.html#what">25.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ディスクの写しでは見つけにくく、メモリの写しで見つけやすい手がかりとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>何週間も前に消されたファイルの名前</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ダウンロードのフォルダーにある圧縮ファイル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>正規のプロセスの中に入り込んで動いているコードと、メモリの中でだけ解かれたマルウェアの設定</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　入り込んだコードや解かれた設定は、記憶装置のファイルに残らず、電源を切ると消えます。そのため、メモリはディスクより先に取ります。<a href="ch25-05.html#why">→ 25.5</a>・<a href="ch25-04.html#what">25.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">EDRの記録はUTC、ファイルサーバーの記録は日本時間で残っていました。二つの記録を一本のタイムラインに並べる方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>記録に書かれた時刻のまま並べ、違いは読む人に考えてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>時刻の書き方と機器の時計のずれを確かめて一つの基準にそろえ、元の時刻とそろえ方も残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>書き方の違う記録は使わず、ファイルサーバーの記録だけで並べる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　UTCに9時間を足すと日本時間になります。どの記録をどれだけ直したかを書いておくと、後から別の人が確かめられます。<a href="ch25-08.html#align">→ 25.8</a>・<a href="ch23-04.html">23.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ほかの端末への広がりを調べた結果、EDRで全端末を探し、DNSの記録を1年分調べても、同じ跡は見つかりませんでした。調査報告書の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>「調べた範囲では見つからなかった」と書き、調べた記録と期間を一緒に書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>「ほかの端末には一切被害がない」と言い切って書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>見つからなかったことは、報告書に書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　跡が見つからないことと、何もなかったことは違います。確からしさの言葉とその条件を初めに決め、すべての文書で同じ意味で使います。<a href="ch25-10.html#confidence">→ 25.10</a>・<a href="ch25-07.html#absence">25.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「パソコンは初期化して、すぐ返せばいい。どのファイルを見られたかは、ファイルサーバーの記録でわかる」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>社長の言うとおりで、ファイルサーバーの記録があれば、パソコンを調べる必要はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>パソコンを調べれば、攻撃者の名前と居場所がわかるので、初期化してはいけない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>記録でわかるのは読まれたファイルだけで、入口、いつから何が動いていたか、外に出たもの、ほかへの広がりは、パソコンの写しと通信の記録などを調べなければわからない。初期化すると、報告と連絡と対策を決める材料が失われる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　入口が検索広告の偽のサイトだったこと、ログインの情報が盗まれていたこと、許可リストが記録だけの段階だったことは、写しと記録と解析を組み合わせてわかりました。攻撃者を突き止めるのは捜査機関の仕事です。<a href="ch25-01.html#aoba">→ 25.1</a>・<a href="ch25-10.html#aoba">25.10</a>・<a href="ch25-11.html#aoba">25.11を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコン</b>と、<b>紙の上の架空の店</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。調査の道具を入れたり、メモリや記憶装置の写しを取ったり、記録やファイルを消したり、設定を変えたりはしません。ほかの人のパソコンや、会社のパソコンでは行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1と課題2は、自分が持ち主で、自分で管理している個人のパソコンだけで行ってください。会社のパソコンで試したいときは、情報システム担当者の承認を得てください。イベントビューアーやブラウザーの履歴には、使ったサービスやファイルの名前が表示されます。画面の写しを人に見せたり、SNSに載せたりしないでください。表示を確かめるだけで、記録の消去や設定の変更は行わないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のファイルのハッシュ値と時刻を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ハッシュ値で「中身が変わっていない」ことを確かめる方法と、ファイルの時刻が操作によって変わったり変わらなかったりすることを、自分のファイルで体験する（25.2、25.8）</dd>
+              <dt>対象</dt><dd>自分のパソコンにある、自分で作った文書のファイル一つ。中身に個人の情報や秘密の情報がないものを選ぶ</dd>
+              <dt>手順</dt><dd>①PowerShellを開き、<code>Get-FileHash</code> でそのファイルのSHA-256のハッシュ値を表示し、先頭の8文字を紙に書く　②エクスプローラーでファイルのプロパティを開き、作成日時、更新日時、アクセス日時を紙に書く　③ファイルを開いて中身を読み、保存せずに閉じる　④もう一度①と②を行い、前の値と比べる</dd>
+              <dt>確認すること</dt><dd>保存しなかったとき、ハッシュ値が同じだったか。三つの時刻のうち、変わったものと変わらなかったものはどれか（設定によっては、アクセス日時は変わらないことがある）。この結果から、「ファイルを開いて確かめるだけ」の操作が、調査の前の機器で何を変えうるかを一文で書く。この課題では、ファイルを編集して保存しない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>記録の時刻の書き方を確かめ、小さなタイムラインを作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>記録によって時刻の書き方が違うことを確かめ、基準をそろえて出来事を並べる体験をする（25.7、25.8）</dd>
+              <dt>対象</dt><dd>自分のパソコンのイベントビューアーの「Windowsログ」の「システム」、自分のブラウザーの履歴、自分のファイルのプロパティ。表示だけを行う</dd>
+              <dt>手順</dt><dd>①イベントビューアーで、今日の起動に関係する記録を一つ選び、「全般」の欄の日時を書く　②同じ記録の「詳細」の欄でXML表示を選び、TimeCreatedのSystemTimeの値を書く。末尾に「Z」が付いているか、①と何時間違うかを確かめる　③今日、自分が行った操作を三つ選び（Webのページを開いた、ファイルを保存したなど）、ブラウザーの履歴やファイルのプロパティで時刻を確かめる　④①〜③の出来事を、日本時間にそろえて、時刻、出来事、確かめた記録の三つの欄の表に並べる</dd>
+              <dt>確認すること</dt><dd>②の値と①の日時の違いを、時差で説明できたか（「Z」は協定世界時を表す）。表の行ごとに、どの記録で確かめたかを書けたか。自分の覚えていた時刻と、記録の時刻にずれはあったか。この課題では、記録を消したり、記録の設定を変えたりしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の店の調査で、記録票と報告書の要約を書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>Chain of Custodyの記録票と、確からしさの言葉を使った報告書の要約を書き、事実と解釈を分ける練習をする（25.3、25.10）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員6名の架空の喫茶店。次のことがわかっているとする。店長のノートパソコンで、金曜日の夜にウイルス対策ソフトの知らせが出た。土曜日の朝、店長が電源を入れたまま事務所の引き出しにしまい、鍵をかけた。月曜日に、調査を頼んだ専門家が引き取った。専門家の調べでは、予約の名簿のファイルが金曜日の夜に開かれていた。同じ時間帯に、外へ数メガバイトの通信があったが、何が送られたかはわからない</dd>
+              <dt>手順</dt><dd>①ノートパソコンの記録票を、表25-6の項目で書く（日時、人、封印袋の番号などは架空のものにする。引き出しにしまった間の扱いも書く）　②表25-26の言葉の決め方を、報告書の初めに書く　③「何が起きたか」「外に何が出たか」「わからないこと」を、それぞれ事実（何の記録で確かめたか）と判断に分けて、確からしさの言葉を付けて書く　④店長が予約のお客様に送るお知らせの一文を、③と同じ言葉で書く</dd>
+              <dt>確認すること</dt><dd>記録票に、引き出しにしまってから引き取るまでの間の、誰がいつ鍵を持っていたかが書けたか。「何が送られたかはわからない」ことを、「漏えいはない」とも「漏えいした」とも書き換えずに伝えられたか。この課題では、実在の店やサービス、実在の人の名前を使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第26章　マルウェア解析とリバースエンジニアリング</p>
+            <p>第25章では、マルウェアが見つかった端末で、実際に何が起きたかを、写しと記録から明らかにしました。25.9では、取り出したプログラムを解析の担当に渡し、何ができるかを教えてもらって、調査に戻しました。しかし、解析の担当が、検体を安全に調べ、能力と見分ける印を明らかにする方法そのものは、まだ学んでいません。</p>
+            <p>第26章では、静的解析と動的解析、安全な解析環境、ファイル形式の理解、文字列・ハッシュ・メタデータ、サンドボックス、プロセスと通信の観察、アセンブリ言語の基礎、デバッガーの基礎、難読化とパッキング、IOCの作成、検知ルールへの反映を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「Get-FileHash」（Microsoft Learn、2025年3月24日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash）：実践課題1で使うコマンド。初めの設定でSHA-256を使うこと。</li>
+            <li>「TimeCreated (SystemPropertiesType) Element」（Microsoft Learn、2020年12月11日更新、https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element）：実践課題2で見る、イベントの記録の時刻（SystemTime）。</li>
+            <li>「Date and Time on the Internet: Timestamps」（RFC 3339、2002年7月、https://www.rfc-editor.org/rfc/rfc3339）：時刻の末尾の「Z」が協定世界時を表すこと。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-11.html"><small>PREV</small>25.11 法務・警察との連携</a>
+          <a class="next" href="ch26-index.html"><small>NEXT</small>第26章 マルウェア解析とリバースエンジニアリング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

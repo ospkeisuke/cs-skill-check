@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22.7 フェイルセーフ設計 | 第22章 セキュリティアーキテクチャ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="失敗したときの振る舞いを設計で決める方法を学びます。フェイルセーフと、閉じる（fail closed）・開く（fail open）・機能を絞って続けるの三つの倒し方、NISTのSP 800-53の「既知の状態に倒す」、失敗の見分け方と戻し方と記録、あおば商事の守りの仕組みごとの止まったときの振る舞いの表を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch22-index.html">第22章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch22-index.html">第22章 セキュリティアーキテクチャ</a></li>
+          <li aria-current="page">22.7 フェイルセーフ設計</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第22章 セキュリティアーキテクチャ</span>
+          <span class="article-hero__no">SECTION 22.7</span>
+        </div>
+        <h1 class="article-hero__title">フェイルセーフ設計</h1>
+        <p class="article-hero__lead">15.12では、守りの仕組みが止まったときに、通信を止めて待つか、守りを外して通すかを「第22章で学ぶ」としました。20.7では、アプリの中で失敗したら閉じる原則を学びました。この節では、会社の守りの仕組みごとに、失敗したときの振る舞いを先に決める方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">失敗したときの振る舞いを、先に決める</a></li>
+            <li><a href="#two">閉じるか、開くか、絞って続けるか</a></li>
+            <li><a href="#design">設計で決めること</a></li>
+            <li><a href="#aoba">止まったときの振る舞いの表</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">失敗したときの振る舞いを、先に決める</h2></div>
+        <div class="article-content">
+          <p>守りの仕組みも止まります。判断する仕組みに問い合わせが届かない、証明書の期限が切れた、判断に使う情報が古い、機器が再起動を繰り返す、といった場面です。そのとき仕組みがどう振る舞うかは、<span class="marker">決めておかなければ、製品の初めの設定か、その場の人の判断で決まります</span>。</p>
+          <p>NISTのSP 800-53 Rev. 5の管理策SC-24「Fail in Known State」は、決めた種類の故障のときに、組織が決めた既知の状態に倒し、そのときの状態の情報を保つことを求めています。どの状態に倒すかは、その仕組みの役目と、使われる環境に合わせて組織が選ぶものとされています。工場の設備では、弁を閉じた状態で止めると冷却が止まるように、倒し方が業務や安全に大きく影響する例も挙げられています。</p>
+          <h3 class="article-h3">安全の側と、守りの側</h3>
+          <p><strong>フェイルセーフ</strong>は、失敗したときに、決めた安全な状態に倒す設計の考え方です。ただし、「安全」が何を指すかで、倒す向きが逆になります。</p>
+          <ul class="dot-list">
+          <li><b>人の安全を守る側</b>：停電や火災のときに非常口の扉が開き、人が逃げられる。業務を続けることや、人の命を守ることを優先する</li>
+          <li><b>守りを保つ側</b>：停電のときに金庫の扉が閉じたままになる。中のものを守ることを優先する</li>
+          </ul>
+          <figure class="figure figure--image" data-img="images/ch22/ch22-07-doors.png">
+          <figcaption><span>図22-6</span>停電のときに開く扉と、閉じたままの扉</figcaption>
+          <div class="figure__ph" role="img" aria-label="停電で照明が非常灯だけになった事務所の廊下。左側の非常口の扉は開いていて、社員たちが落ち着いて外へ出ていく。右側の金庫室の扉は、しっかりと閉じたまま、錠も掛かっている。どちらの扉の上にも、小さな非常灯がともっている。"><span class="en">IMAGE</span>画像準備中：ch22-07-doors.png</div>
+          <p class="figure__note">同じ停電でも、非常口は開き、金庫室は閉じたままです。何を守る仕組みかで、倒す向きを決めます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="two" aria-labelledby="h-two">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-two">閉じるか、開くか、絞って続けるか</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表22-14　失敗したときの三つの倒し方</caption>
+          <thead><tr><th scope="col">倒し方</th><th scope="col">起きること</th><th scope="col">向いている場面</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">閉じる<br>fail closed</th><td>守りは保たれ、その仕組みの先の業務は止まる</td><td>管理者の操作、お金や注文の確定、機密と限定のデータ</td><td>止まったときの業務の手順と、戻すまでの連絡を用意する</td></tr>
+          <tr><th scope="row">開く<br>fail open</th><td>業務は続き、その仕組みの守りが一時的に外れる</td><td>人の安全に関わるもの。止めると損害が大きく、ほかの層の守りが残るもの</td><td>代わりの守り、記録、期限、知らせを必ず付ける</td></tr>
+          <tr><th scope="row">機能を絞って続ける</th><td>読むだけにする、社内の宛先だけにするなど、一部の機能で続ける</td><td>閉じると業務が止まり、開くと危ないもの</td><td>絞った状態を、誰がいつ元に戻すかを決める</td></tr>
+          </tbody></table></div>
+          <p>20.7で学んだOWASPの「例外的な状況の扱いの誤り」（A10）の、失敗したときに通してしまう誤り（failing open）は、開くことを<b>決めずに</b>開いてしまう誤りです。開くこと自体が悪いのではなく、理由と代わりの守りのないまま開くことが問題です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>守りの仕組みが止まって業務が困ったら、とりあえず外して通せばいい。戻ったらまた付ければよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>外している間に何が通ったかの記録がなく、誰が外し、いつ戻すかも決まっていないと、外したまま忘れられることがあります。攻撃者が、わざと守りの仕組みを止めて、外れるのを待つこともあります。開くときは、先に決めた手順で、代わりの守りと期限と記録を付けます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">設計で決めること</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>何を失敗とみなすか</b><span>応答がない、時間切れ、証明書の期限切れ、判断に使う情報が届かないなど、失敗の形を書き出します。</span></div></li>
+          <li><div><b>どちらに倒すか</b><span>仕組みごとに、閉じる、開く、絞って続けるのどれかを決め、理由を残します。</span></div></li>
+          <li><div><b>開くときの代わりの守り</b><span>ほかの層で何が残るかを確かめ（22.4）、開いている間の記録と期限を決めます。</span></div></li>
+          <li><div><b>失敗を知らせる</b><span>倒れたことが、見る人に届くようにします。黙って倒れる仕組みが最も危険です。</span></div></li>
+          <li><div><b>誰が、いつ戻すか</b><span>自動で戻るのか、人が確かめてから戻すのかを決めます。</span></div></li>
+          <li><div><b>試す</b><span>机上の訓練や検証の環境で、実際に止めて、決めたとおりに倒れるかを確かめます。</span></div></li>
+          </ol>
+          <p>記録の仕組みは、例外の一つです。OWASPの「Logging Cheat Sheet」は、記録の仕組みの失敗で、アプリのほかの動きが止まったり、情報が漏れたりしないようにすることを求め、記録の失敗の場面を試すことも勧めています。記録が止まっても業務を続け、止まったことにはすぐ気付けるようにします（18.6）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">止まったときの振る舞いの表</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">決めていなかったことを、一枚にする</p>
+          <p>担当者は、相談先と導入業者に聞きながら、守りの仕組みごとに、止まったときに今どう振る舞うかを確かめました。半分ほどは、製品の初めの設定のままで、誰も決めていませんでした。担当者は、部長たちと業務への影響を確かめ、次の表にまとめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表22-15　あおば商事の止まったときの振る舞いの表</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">止まったとき</th><th scope="col">倒し方</th><th scope="col">代わりと戻し方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IdP</th><td>SaaSにログインできない</td><td>閉じる。別のログインの道を作らない</td><td>事業者の障害の情報を確かめて社員に連絡。管理の作業は緊急用のアカウント（17.5）</td></tr>
+          <tr><th scope="row">条件付きアクセスの端末の状態</th><td>端末が基準を満たすか確かめられない</td><td>閉じる</td><td>担当者が端末を確かめ、期限付きの例外を記録</td></tr>
+          <tr><th scope="row">クラウドのDNSフィルタリング</th><td>名前を調べられず、Webもメールも使えない</td><td>絞って続ける</td><td>担当者の判断で出入口の機器のDNSの宛先を予備に切り替える。Webのフィルタリング（15.6）とEDRは残る。相談先に知らせ、復旧したら戻す</td></tr>
+          <tr><th scope="row">出入口の機器のIPSの機能</th><td>IPSだけが働かない</td><td>インターネットとの間は開く。区画の間の規則は閉じたまま</td><td>EDRとDNSフィルタリングが残る。知らせを相談先に届け、導入業者が当日中に直す</td></tr>
+          <tr><th scope="row">CDNとWAF</th><td>Webサイトが表示されない</td><td>閉じる。CDNを外して直接公開しない</td><td>お知らせの文面と連絡先の一覧（11.4）。制作会社が事業者の障害を確かめる</td></tr>
+          <tr><th scope="row">マイページの権限の確かめ</th><td>判断の仕組みが時間切れ</td><td>閉じる（20.7）</td><td>注文は確定せず、「しばらくしてから」の画面を出す。時間切れの件数を制作会社が監視する</td></tr>
+          <tr><th scope="row">記録の転送</th><td>相談先に記録が届かない</td><td>業務は続け、手元にためて後で送る</td><td>届かなくなったら担当者と相談先に知らせる（18.6）</td></tr>
+          <tr><th scope="row">EDRのクラウドとの通信</th><td>端末が管理の仕組みに届かない</td><td>端末の中の守りは続く</td><td>端末の中で続く守りの範囲を相談先に確かめ、届かない端末を毎日確かめる</td></tr>
+          </tbody></table></div>
+          <p>IPSの機能を開く判断については、相談先から「攻撃者がわざとIPSを止める手口もある」と指摘がありました。担当者は、IPSが止まった知らせを最優先の知らせにし、開いている間は相談先が出入口の機器の通信の記録を重点的に見ることを、相談先との取り決めに加えました。</p>
+          <p>社長は表を承認し、半年に1回、机上の訓練で、表の一行ずつを確かめることにしました。新しい出入口の機器の提案依頼書には、「表22-15の倒し方を設定で選べること」を要件として加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>守りの仕組みも止まる。失敗したときの振る舞いは、決めておかなければ、製品の初めの設定かその場の判断で決まる</li>
+            <li>SP 800-53のSC-24は、決めた故障のときに、組織が決めた既知の状態に倒すことを求めている。倒す向きは、仕組みの役目と環境で選ぶ</li>
+            <li>倒し方には、閉じる、開く、機能を絞って続けるがある。開くときは、代わりの守り、記録、期限、知らせを必ず付ける</li>
+            <li>設計では、失敗の形、倒し方とその理由、代わりの守り、知らせ、戻す人と時期を決め、実際に止めて試す</li>
+            <li>記録の仕組みの失敗で業務を止めないようにし、記録が止まったことにはすぐ気付けるようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>フェイルセーフ<small>fail-safe</small></dt><dd>失敗したときに、決めた安全な状態に倒す設計の考え方。何を守るかで倒す向きが変わる。</dd></div>
+            <div class="terms__item"><dt>失敗したら閉じる<small>fail closed / fail secure</small></dt><dd>失敗したときに、通さない側に倒すこと。守りは保たれ、その先の業務は止まる。<span class="terms__ref">→ 20.7を参照</span></dd></div>
+            <div class="terms__item"><dt>失敗したら開く<small>fail open</small></dt><dd>失敗したときに、通す側に倒すこと。代わりの守り、記録、期限を付けて、決めたときだけ使う。</dd></div>
+            <div class="terms__item"><dt>既知の状態に倒す<small>fail in known state</small></dt><dd>故障のときに、組織が決めた状態に倒し、状態の情報を保つこと。SP 800-53のSC-24。<span class="terms__ref">→ 第43章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>機能を絞って続ける<small>degraded operation</small></dt><dd>読むだけにするなど、一部の機能だけで業務を続けること。縮退運転とも呼ばれる。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">失敗したら閉じる（fail closed）の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>失敗したときに、確かめを飛ばして通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>失敗したときに、通さない側に倒し、守りを保つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>失敗したときに、仕組みの電源を切って、すべての記録を消す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　守りは保たれ、その仕組みの先の業務は止まります。<a href="#two">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">失敗したときの振る舞いを決めておかないと、製品の初めの設定や、その場の人の判断で決まってしまう。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　先に決めて、理由を残し、試しておきます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">注文の確定の前に権限を確かめる仕組みへの問い合わせが、時間切れになりました。最も適切な振る舞いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>業務を止めないよう、確かめ済みとして注文を確定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>前の日に確かめた結果を使って、確定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>注文を確定させずに「しばらくしてから」と表示し、時間切れを記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　お金や注文の確定は、閉じる側に倒します（20.7）。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">守りの仕組みが止まったときに、開く（通す）ことを選ぶ場合に、必ず決めておくべきことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>代わりの守り、開いている間の記録、期限、知らせ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>開いたことを、誰にも知らせないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>開いたまま、次の更新まで戻さないこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　開くこと自体ではなく、理由と代わりの守りのないまま開くことが問題です。<a href="#two">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">停電のときに、非常口の扉は開き、金庫室の扉は閉じたままでした。この違いの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>どちらかの扉の設定が誤っている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>何を守る仕組みかによって、倒す向きを決めているため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>停電のときは、すべての扉を開くのが正しい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　非常口は人の安全を、金庫室は中のものを守ることを優先しています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アプリの中の失敗したら閉じる原則：第20章 20.7「エラー処理とログ」</li>
+              <li>止まったときの業務の続け方：第35章「事業継続と災害対策」</li>
+              <li>工場や設備での倒し方：第43章「IoT・OT・制御システムのセキュリティ」</li>
+            </ul>
+            <p>表22-15の多くの行で、「知らせる」「記録する」が出てきました。次の節では、何を、どこに、どれだけ記録するかを設計する方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST SP 800-53 Rev. 5の管理策SC-24「Fail in Known State」（NIST、https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final）：決めた故障のときに既知の状態に倒し、状態の情報を保つこと、倒す状態を組織が選ぶこと、工場の設備での弁の例。管理策の文は、CSF Toolsに掲載されたRelease 5.2.0の内容で確かめた（2026年12月9日確認、https://csf.tools/reference/nist-sp-800-53/r5/sc/sc-24/）</li>
+            <li>「Logging Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月9日確認、https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html）：記録の仕組みの失敗でアプリの動きを止めないこと、記録の失敗の場面を試すこと</li>
+            <li>「OWASP Top 10:2025」（OWASP、2025年）のA10 Mishandling of Exceptional Conditions：失敗したときに通してしまう誤り（20.7で参照）</li>
+            <li>表22-14、表22-15は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch22-06.html"><small>PREV</small>22.6 可用性と冗長化</a>
+          <a class="next" href="ch22-08.html"><small>NEXT</small>22.8 ログ設計</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

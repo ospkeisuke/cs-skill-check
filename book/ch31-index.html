@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクの特定、資産・脅威・脆弱性の評価、発生可能性と影響度、定性的評価と定量的評価、リスク回避・低減・移転・受容、リスク登録簿、残余リスク、リスク所有者、経営判断とのつなげ方、継続的なリスク評価を、会社のあちこちにある一覧を一つにまとめ、経営の判断として決めて見直し続ける視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+            <li aria-current="page">第31章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第8部 組織のセキュリティを管理する</span>
+          <span class="ch-hero__chapter">CHAPTER 31</span>
+        </div>
+        <h1 class="ch-hero__title">リスクマネジメント</h1>
+        <p class="ch-hero__lead">第30章までに、守りを作り、試し、すき間を直してきました。そのたびに「すぐには直せないもの」「費用が見合わないかもしれないもの」が、例外の一覧や改善の計画に残りました。この章から始まる第8部では、組織としてセキュリティを管理する方法を学びます。最初の第31章では、会社が抱えるリスクを見つけ、同じ物差しで見積もり、扱い方を選び、責任を持つ人を決め、経営の判断として受け入れ、変化に合わせて見直し続ける方法を学びます。リスクマネジメントは、リスクをゼロにする作業でも、点数の表を作る作業でもありません。限られた費用と人手を、事業の目的に照らしてどこに使うかを決める仕組みです。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「点数の高いものからつぶして、残りは保険に入ればいい」</h2>
+          <p>第30章の演習の後の四半期ごとの見直しで、担当者は「残すリスク」をまとめようとしました。ところが、残っているものは、脆弱性の例外の一覧（13.9）、表22-4のシナリオ、社長が署名した三つの残るリスク（22.12）、再発防止の対策の一覧（24.12）、診断の指摘の例外（28.8）、演習の改善の計画（30.9）に分かれていて、どれが会社の「リスクの一覧」なのか、誰にも答えられませんでした。同じころ、大口の取引先の年1回の質問票に「リスクアセスメントを年1回以上行い、経営者が結果を承認していますか」という問いが加わり、保険会社の代理店からはサイバー保険の案内が届いていました。</p>
+          <p>社長は言いました。「リスクなら、表22-4に六つ書いてあるじゃないか。点数を付けて、高いものから全部つぶせばいい。つぶしきれないものは保険に入れば、リスクは保険会社に移る。評価は担当者と相談先でやっておいてくれ。私は最後に判を押せばいいんだろう」。</p>
+          <p>担当者は、六つで足りているのか、点数をどう付ければ比べられるのか、保険で何が移って何が残るのか、誰が「受け入れる」と決めるのかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>限られた費用と人手の中で、会社が抱えるセキュリティのリスクを漏れなく見つけ、比べられる形で見積もり、どう扱うかを選び、誰が責任を持ち、経営の判断として受け入れ、変化に合わせて見直し続けるには、どうすればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>業務・資産・起きたこと・外の情報など複数の入口からリスクを見つけ、原因・出来事・影響を一文で書ける</li>
+            <li>資産の重さ、脅威、脆弱性と今の守りを確かめ、発生可能性と影響度を、会社で決めた物差しで見積もれる</li>
+            <li>定性的評価・半定量的評価・定量的評価の違いと限界を説明し、目的に合わせて使い分けられる</li>
+            <li>回避・低減・移転・受容から扱い方を選び、リスク登録簿に残余リスク、リスク所有者、受け入れの記録を書ける</li>
+            <li>リスクの受け入れの基準を経営層と決め、経営の判断につなげ、きっかけと間隔を決めて見直し続ける仕組みを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-02.html">第1章 1.2 守るべき情報資産</a></li>
+              <li><a href="ch01-04.html">第1章 1.4 脅威・脆弱性・リスクの違い</a></li>
+              <li><a href="ch01-06.html">第1章 1.6 セキュリティ対策の費用対効果</a></li>
+              <li><a href="ch13-10.html">第13章 13.10 脆弱性の優先順位付け</a></li>
+              <li><a href="ch19-01.html">第19章 19.1 データの分類</a></li>
+              <li><a href="ch22-02.html">第22章 22.2 リスクに基づく設計</a></li>
+              <li><a href="ch22-12.html">第22章 22.12 経営層への設計説明</a></li>
+              <li><a href="ch28-08.html">第28章 28.8 リスク評価</a></li>
+              <li><a href="ch30-09.html">第30章 30.9 改善計画への反映</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch31-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">リスクの特定</span><span class="lesson__desc">リスクマネジメントの流れ、業務・資産・起きたこと・外の情報からリスクを見つける方法、原因・出来事・影響で書くリスクの文を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">資産・脅威・脆弱性の評価</span><span class="lesson__desc">資産の重さを業務への影響で決める方法、脅威の見方、脆弱性と今の守りが本当に効いているかを根拠で確かめる方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">発生可能性と影響度</span><span class="lesson__desc">会社で決める発生可能性と影響度の物差し、リスクの大きさの表、見積もりの根拠と確かさの書き方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">定性的評価と定量的評価</span><span class="lesson__desc">言葉、点数、金額で表す三つのやり方の違い、損失を幅で見積もる方法、数字が正確に見えすぎる落とし穴を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">リスク回避・低減・移転・受容</span><span class="lesson__desc">四つの扱い方の選び方、保険や委託で移るものと残るもの、「何もしない」と受容の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">リスク登録簿</span><span class="lesson__desc">登録簿に書く項目、例外の一覧や改善の計画との関係、登録簿そのものの守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">残余リスク</span><span class="lesson__desc">固有のリスク・今のリスク・残余リスクの違い、残余リスクを根拠で確かめる方法、守りが弱まると残余リスクが増えることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">リスク所有者</span><span class="lesson__desc">リスク所有者の役割と、対策の持ち主・資産の管理責任者・情報システム担当者との違い、所有者の決め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">経営判断とのつなげ方</span><span class="lesson__desc">リスクをどこまで取るかの方針、受け入れの基準と権限、経営層への報告の一枚、会社のほかのリスクと並べる考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch31-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">継続的なリスク評価</span><span class="lesson__desc">見直すきっかけと間隔、リスクが大きくなる兆しの見方、ほかの一覧とのつなぎ方を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch31-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第31章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-summary.html"><small>PREV</small>第30章 章末</a>
+          <a class="next" href="ch31-01.html"><small>NEXT</small>31.1 リスクの特定</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

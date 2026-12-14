@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.7 MITRE ATT&amp;CKによる評価 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="演習の結果をMITRE ATT&amp;CKの技術に結び付けて評価する方法、技術ごとの状態の塗り分けと地図（レイヤー）の作り方、「カバー率」や「全部緑」を目標にしない理由、同じ技術でもやり方で結果が変わること、ATT&amp;CKの検知の戦略の使い方を学び、あおば商事の評価を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.7 MITRE ATT&amp;CKによる評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.7</span>
+        </div>
+        <h1 class="article-hero__title">MITRE ATT&amp;CKによる評価</h1>
+        <p class="article-hero__lead">演習の結果を手順ごとに見たら、次は会社全体で見ます。そのための共通の言葉が、MITRE ATT&amp;CKの技術です。この節では、演習の結果を技術に結び付けて地図にする方法と、その地図を読むときの注意を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#map">結果を、技術の地図にする</a></li>
+            <li><a href="#pitfalls">地図を読むときの注意</a></li>
+            <li><a href="#strategies">ATT&amp;CKの検知の戦略を手がかりにする</a></li>
+            <li><a href="#aoba">あおば商事の技術ごとの評価</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="map" aria-labelledby="h-map">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-map">結果を、技術の地図にする</h2></div>
+        <div class="article-content">
+          <p>9.9で学んだように、ATT&amp;CKは攻撃者の行動を、戦術（なぜ）と技術（どうやって）の表で表します。演習の手順は、シナリオを作るときに技術の番号を付けてあります（表30-11）。結果をその番号ごとにまとめると、会社の気付きの地図ができます。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-14　技術ごとの状態の塗り分けの例</caption>
+          <thead><tr><th scope="col">状態</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">知らせと対応</th><td>演習の手順で知らせが出て、決めた時間で見極めと対応ができた</td></tr>
+          <tr><th scope="row">知らせのみ</th><td>知らせは出たが、見極めか連絡にすき間があった</td></tr>
+          <tr><th scope="row">記録のみ</th><td>記録は残ったが、知らせは出なかった。後から探せば見つかる</td></tr>
+          <tr><th scope="row">記録なし</th><td>跡が残らなかった、またはSIEMに届かなかった</td></tr>
+          <tr><th scope="row">予防で止まった</th><td>守りが手順を止めた</td></tr>
+          <tr><th scope="row">未確認</th><td>演習で試していない。「知らせが出ない」ではなく「わからない」</td></tr>
+          </tbody></table></div>
+          <p>MITREが公開しているATT&amp;CK Navigatorは、ATT&amp;CKの表の上で、技術ごとに色を付けたり、注釈を書いたりできる道具です。守りの範囲、レッドとブルーの計画、検知した技術の数などを、一枚の表（レイヤー）に重ねて見られます。表計算ソフトで同じ形の表を作ることもできます。</p>
+          <figure class="figure figure--image" data-img="images/ch30/ch30-07-heatmap.png">
+          <figcaption><span>図30-3</span>演習の結果を、技術の地図に塗り分ける</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に並んだ縦の列が、攻撃の段階（戦術）を表す大きな表。各列の中に、小さな四角（技術）が縦に並んでいる。ほとんどの四角は薄い灰色の「未確認」で、いくつかの四角だけが色分けされている。濃い色は知らせと対応ができた技術、中くらいの色は知らせのみ、斜線は記録のみ、白抜きは記録なし、太い枠は予防で止まった技術を表す。表の横で、簡略な人物が、色の付いた四角だけでなく灰色の四角も指さしている。"><span class="en">IMAGE</span>画像準備中：ch30-07-heatmap.png</div>
+          <p class="figure__note">演習で確かめられるのは、表のごく一部です。灰色の「未確認」は、知らせが出ないという意味ではなく、まだわからないという意味です。色の付いた四角も、試したやり方での結果にすぎません。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="pitfalls" aria-labelledby="h-pitfalls">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pitfalls">地図を読むときの注意</h2></div>
+        <div class="article-content">
+          <p>技術の地図はわかりやすい反面、読み違えやすいものでもあります。9.9の注意（すべての技術を網羅しようとしない、一つの方法を見つけただけで対策済みとしない、表にない行動もある）は、演習の評価でも同じです。</p>
+          <ul class="dot-list">
+          <li><b>一つの技術にも、やり方はたくさんある</b>：同じT1046でも、速い探索は知らせになり、ゆっくりした探索はすり抜けることがあります（表30-13のS1-3）。<span class="marker">技術の四角に色が付いても、その技術のすべてのやり方に気付けるとは限りません</span></li>
+          <li><b>「カバー率」を目標にしない</b>：「全技術の何割に色が付いたか」は、自社に関係のない技術も分母に入り、大切な技術のすき間を薄めます。自社のシナリオに出てくる技術の中で、どこまで進めたかを見ます</li>
+          <li><b>「全部緑」は目指さない</b>：すべての四角を「知らせと対応」にすることは、費用と誤検知の面で現実的ではありません。予防で止める、記録だけ残して後から探す、リスクとして受け入れる、という選び方もあります（第31章）</li>
+          <li><b>時点の結果である</b>：構成、ルール、人の配置が変われば、結果も変わります。いつ、どのシナリオで確かめたかを地図に書き添えます</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="strategies" aria-labelledby="h-strategies">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-strategies">ATT&amp;CKの検知の戦略を手がかりにする</h2></div>
+        <div class="article-content">
+          <p>ATT&amp;CKには、技術ごとに、どの記録を、どう組み合わせて見れば気付けるかを整理した<strong>検知の戦略</strong>（Detection Strategies）が載っています。2025年10月の第18版で、技術ごとの検知の説明に代わって加えられたものです（23.7）。</p>
+          <p>演習で「記録のみ」や「ルールがない」になった技術は、検知の戦略を読むと、何の記録を、どんな形で結び付ければよいかの手がかりが得られます。ただし、載っているのは考え方の手がかりで、そのまま自社のルールになるわけではありません。自社の記録の項目と業務の予定に合わせて書き直し、検証環境とパープルの会で確かめます（23.7、30.4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の技術ごとの評価</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「全部緑にすれば完璧」ではなく、自社のシナリオの技術を見る</p>
+          <p>ホワイトチームは、表30-13の結果を、技術ごとにまとめ直しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-15　あおば商事の演習の結果を、ATT&amp;CKの技術で見る</caption>
+          <thead><tr><th scope="col">技術</th><th scope="col">試したやり方</th><th scope="col">状態</th><th scope="col">書き添えたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">T1053.005 Scheduled Task</th><td>利用者のフォルダーの下のプログラムを動かす登録（S1-1）</td><td>知らせのみ</td><td>知らせは出たが、見極めの範囲が狭かった</td></tr>
+          <tr><th scope="row">T1046 Network Service Discovery</th><td>同じ区画の中（S1-2）、区画の間をゆっくり（S1-3）</td><td>記録のみ</td><td>速い探索はAB-01で知らせになる（28.4で確かめ済み）。ゆっくりと同じ区画は気付けない</td></tr>
+          <tr><th scope="row">T1021 Remote Services</th><td>サーバーの区画、複合機の管理の画面（S1-3、S1-4）</td><td>予防で止まった</td><td>拒否の記録に、知らせは結び付いていない</td></tr>
+          <tr><th scope="row">T1555.003 Credentials from Web Browsers</th><td>ブラウザー以外のプログラムによる読み取り（S1-5）</td><td>知らせと対応</td><td>自動の隔離まで4分。AB-07の説明のとおり、記録に残らない読み方は試していない</td></tr>
+          <tr><th scope="row">T1078 Valid Accounts</th><td>セキュリティキーでの、クラウドの事業者のアドレスからのサインイン（S2-1）</td><td>記録のみ</td><td>危険の判定に頼る条件だった</td></tr>
+          <tr><th scope="row">T1564.008 Email Hiding Rules</th><td>「請求」「振込」を移す規則（S2-2）</td><td>知らせのみ</td><td>夜間の見極めと連絡にすき間</td></tr>
+          <tr><th scope="row">T1114.003 Email Forwarding Rule</th><td>社外への自動の転送（S2-3）</td><td>予防で止まった</td><td>16.9の設定が効いた</td></tr>
+          <tr><th scope="row">T1114 Email Collection</th><td>メールの中の検索（S2-4）</td><td>記録なし</td><td>検索の操作の記録を送っていない</td></tr>
+          <tr><th scope="row">T1486 Data Encrypted for Impact</th><td>（パープルの会で確かめる）</td><td>未確認</td><td>知らせない演習には入れていない</td></tr>
+          </tbody></table></div>
+          <p>担当者は、社長に表30-15を見せて説明しました。「ATT&amp;CKの表には数百の技術があります。今回確かめたのは、うちのシナリオに出てくる9つで、それも試したやり方での結果です。『全部緑』を目指すのではなく、うちで起きうる手順で、どこまで気付けるかを増やしていきます」。社長は、「表を全部緑にすれば完璧」と言ったことを取り下げ、次の演習でも、表22-4のシナリオから技術を選ぶことに同意しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>演習の手順に付けたATT&amp;CKの技術ごとに結果をまとめると、会社の気付きの地図ができる。ATT&amp;CK Navigatorなどで塗り分けられる</li>
+            <li>状態は、知らせと対応、知らせのみ、記録のみ、記録なし、予防で止まった、未確認に分ける。未確認は「わからない」の意味</li>
+            <li>一つの技術にもやり方はたくさんある。色が付いても、すべてのやり方に気付けるとは限らない</li>
+            <li>「カバー率」や「全部緑」を目標にせず、自社のシナリオの技術で、どこまで進めたかを見る。時点と条件を書き添える</li>
+            <li>ATT&amp;CKの検知の戦略は、何の記録をどう結び付けるかの手がかりになるが、自社に合わせて書き直して確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>技術の地図<small>technique coverage map</small></dt><dd>演習の結果を、ATT&amp;CKの技術ごとに塗り分けて、会社の気付きの状態を見る表。</dd></div>
+            <div class="terms__item"><dt>ATT&amp;CK Navigator<small>ATT&amp;CK Navigator</small></dt><dd>ATT&amp;CKの表の上で技術ごとに色や注釈を付け、レイヤーとして重ねて見られる、MITREの公開の道具。</dd></div>
+            <div class="terms__item"><dt>カバー率<small>coverage rate</small></dt><dd>全技術のうち色が付いた割合。自社に関係のない技術も分母に入るため、目標にすると大切なすき間が薄まる。</dd></div>
+            <div class="terms__item"><dt>検知の戦略<small>Detection Strategies</small></dt><dd>ATT&amp;CKで、技術ごとに、どの記録をどう組み合わせれば気付けるかを整理したもの。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">技術の地図で「未確認」の状態が表すものとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>その技術には、知らせが出ないことがわかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>その技術は、予防で止まった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>演習で試しておらず、気付けるかどうかがわからない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　未確認は「知らせが出ない」ではなく「わからない」の意味です。<a href="#map">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">演習で一つのやり方を試して知らせが出た技術は、その技術のどのやり方にも気付けると判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　同じ技術でも、速さや手口の違いで結果が変わります。<a href="#pitfalls">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習の評価で「全技術の何割に色が付いたか」を目標にしない理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>自社に関係のない技術も分母に入り、大切な技術のすき間が薄まるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ATT&amp;CKの表には技術が少なすぎるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>色を付ける道具が有料だから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自社のシナリオの技術で、どこまで進めたかを見ます。<a href="#pitfalls">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ATT&amp;CKの検知の戦略の使い方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>そのまま自社のルールとして有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>何の記録をどう結び付ければよいかの手がかりにし、自社の記録と業務に合わせて書き直して確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>演習の代わりに使い、演習は行わない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　考え方の手がかりで、自社に合わせて書き直す必要があります。<a href="#strategies">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の評価で、T1046の状態が「記録のみ」になった理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>探索の跡が、どこにも残らなかったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>探索の手順を試さなかったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>同じ区画の中と、ゆっくりした区画の間の探索は、記録は残ったが、ルールの条件に当たらなかったから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　速い探索はAB-01で知らせになりますが、試したやり方では気付けませんでした。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ATT&amp;CKの構造と、使うときの注意：<a href="ch09-09.html">9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li>検知ルールとATT&amp;CKの検知の戦略：<a href="ch23-07.html">23.7 検知ルール</a></li>
+              <li>振る舞いをATT&amp;CKの技術で書く：<a href="ch26-10.html">26.10 IOCの作成</a></li>
+              <li>リスクとして受け入れる判断：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>地図ができたら、結果を数で表し、次の演習と比べられるようにします。次の節では、演習結果の測定を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「MITRE ATT&amp;CK」（The MITRE Corporation、v20.1、https://attack.mitre.org/、「Version History」https://attack.mitre.org/resources/versions/、2026年12月10日確認）：v20.1が2026年10月13日からの最新版であること。表30-15の技術の番号と名前</li>
+            <li>「Detection Strategies」（MITRE ATT&amp;CK、https://attack.mitre.org/detectionstrategies/、2026年12月10日確認）：技術ごとの検知の戦略の一覧。2025年10月の第18版で加わったことは23.7で参照した「Updates - October 2025」による</li>
+            <li>「ATT&amp;CK Navigator」（MITRE、https://github.com/mitre-attack/attack-navigator、2026年12月10日確認）：ATT&amp;CKの表の上で色分けや注釈を付け、守りの範囲やレッドとブルーの計画をレイヤーとして見られること。機密の内容を含むレイヤーは自前で動かす版を勧めていること</li>
+            <li>「Get Started」（MITRE ATT&amp;CK、https://attack.mitre.org/resources/）：すべての技術を網羅しようとしないなどの使うときの注意（9.9で参照）</li>
+            <li>表30-14、表30-15は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-06.html"><small>PREV</small>30.6 検知ギャップの確認</a>
+          <a class="next" href="ch30-08.html"><small>NEXT</small>30.8 演習結果の測定</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

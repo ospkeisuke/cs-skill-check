@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 認証と認可の違い | 第5章 パスワードと認証 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ログインの裏で行われる識別、身元確認、認証、認可の違い、認可を操作のたびに確かめる理由、認証を登録から削除までのライフサイクルとして考える方法を、あおば商事の例とともに学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch05-index.html">第5章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch05-index.html">第5章 パスワードと認証</a></li>
+          <li aria-current="page">5.1 認証と認可の違い</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第5章 パスワードと認証</span>
+          <span class="article-hero__no">SECTION 5.1</span>
+        </div>
+        <h1 class="article-hero__title">認証と認可の違い</h1>
+        <p class="article-hero__lead">ログイン画面にIDとパスワードを入れると、サービスを使えるようになります。この短い操作の裏では、「誰か」「本人か」「何をしてよいか」という別々の確認が行われています。この節では、識別、身元確認、認証、認可を区別し、第5章全体で使う考え方の土台を作ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#four">四つの確認を区別する</a></li>
+            <li><a href="#authz">認可は、操作のたびに確かめる</a></li>
+            <li><a href="#identify">本人を確かめる仕組みは、どこにあるか</a></li>
+            <li><a href="#lifecycle">認証は、登録から削除までの流れで考える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">四つの確認を区別する</h2></div>
+        <div class="article-content">
+          <p>2.7では、ユーザーアカウントが「誰か」を区別するための登録であることを学びました。4.4では、ログインした後のリクエストがセッションIDで結びつけられ、操作のたびに許可が確かめられることを学びました。ここでは、アカウントにまつわる確認を四つに分けて整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表5-1　識別・身元確認・認証・認可の違い</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">答える問い</th><th scope="col">例</th><th scope="col">行われる時期</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">識別</th><td>あなたは誰だと名乗っているか</td><td>ユーザーIDやメールアドレスを入力する</td><td>ログインのたび</td></tr>
+          <tr><th scope="row">身元確認</th><td>その名乗りは、実在する本人のものか</td><td>入社手続きで本人を確かめてからアカウントを作る。銀行口座の開設で本人確認書類を確かめる</td><td>アカウントを作るとき、作り直すとき</td></tr>
+          <tr><th scope="row">認証</th><td>今ログインしようとしているのは、登録された本人か</td><td>パスワード、認証アプリ、パスキーなどで確かめる</td><td>ログインのたび</td></tr>
+          <tr><th scope="row">認可</th><td>この人に、この操作をしてよいか</td><td>営業部の社員には顧客情報の閲覧を認め、削除は認めない</td><td>操作のたび</td></tr>
+          </tbody></table></div>
+          <p><strong>識別</strong>は名乗ること、<strong>認証</strong>はその名乗りが正しいかを確かめることです。IDは名前のようなもので、知られても直ちに危険とはいえません。一方、認証に使う情報は、本人だけが持つものでなければ意味がありません。</p>
+          <p><strong>身元確認</strong>は、アカウントを作る段階で、名乗っている人が本当に実在するその人かを確かめることです。身元確認をせずに作ったアカウントは、どれほど強い認証を設定しても、「最初に登録した誰か」であることしか保証しません。</p>
+          <p>認証で確かめるときに使う、パスワードや認証アプリの入ったスマートフォン、パスキーなどを、まとめて<strong>認証器</strong>と呼びます。認証器の種類は、5.2から5.8で順に学びます。</p>
+          <h3 class="article-h3">ログインの流れの中の四つの確認</h3>
+          <ol class="steps">
+          <li><div><b>アカウントを作る（身元確認）</b><span>入社のときなどに、本人であることを確かめてからアカウントを作り、認証器を登録します。</span></div></li>
+          <li><div><b>IDを入力する（識別）</b><span>「私は、このアカウントの持ち主です」と名乗ります。</span></div></li>
+          <li><div><b>認証器で確かめる（認証）</b><span>登録された認証器を持っていること、または知っていることを示します。成功すると、セッションが始まります（4.4）。</span></div></li>
+          <li><div><b>操作のたびに許可を確かめる（認可）</b><span>画面を開く、データを書き換えるなどの操作ごとに、その人に許された操作かを確かめます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="authz" aria-labelledby="h-authz">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-authz">認可は、操作のたびに確かめる</h2></div>
+        <div class="article-content">
+          <p>認証に成功しても、その人が何でもできるわけではありません。何を許すかを決めるのが<strong>認可</strong>です。会社では、業務に必要な最小限の権限だけを与える<strong>最小権限</strong>の考え方で、認可を設定します（<a href="ch02-07.html#admin">2.7</a>）。</p>
+          <p>認可は、サービスの側で、操作のたびに確かめる必要があります。画面にボタンが表示されないことは、操作が禁止されていることを意味しません。ボタンを隠しても、サービスが要求の中身を確かめていなければ、ほかの方法で同じ要求を送られてしまうおそれがあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>管理画面へのリンクを一般の社員の画面に表示しなければ、一般の社員は管理の操作ができない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>表示しないことは、アクセス制御ではありません。サービスが、要求のたびに、その人に許された操作かを確かめて初めて、操作を止められます。この不備は、第12章「Webアプリケーション攻撃」で学びます。</p></div>
+          </div></div>
+          <p>認証と認可は、どちらか一方が強くても、もう一方が弱ければ守れません。強い認証で本人を確かめても、全員に管理者の権限を与えていれば、一人のアカウントが乗っ取られただけで全体に被害が広がります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="identify" aria-labelledby="h-identify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-identify">本人を確かめる仕組みは、どこにあるか</h2></div>
+        <div class="article-content">
+          <p>認証は、ログイン画面だけで行われるわけではありません。アカウントを使えるようにする入口は、いくつもあります。</p>
+          <ul class="dot-list">
+          <li><b>ログイン</b>：ふだん使う入口。パスワードや多要素認証で確かめる</li>
+          <li><b>パスワードの再設定</b>：「パスワードを忘れた場合」の入口。登録したメールアドレスや電話番号で確かめることが多い</li>
+          <li><b>問い合わせ窓口</b>：電話やメールで、担当者が本人かを判断してアカウントを戻す入口</li>
+          <li><b>ログインしたままの端末</b>：すでに始まっているセッション。認証を通らずに使える</li>
+          </ul>
+          <p>攻撃者は、いちばん弱い入口を探します。ログインを強くしても、パスワードの再設定や問い合わせ窓口で本人を十分に確かめなければ、そこから入られます。<span class="marker">認証の強さは、すべての入口のうち、最も弱いものの強さで決まる</span>と考えましょう。</p>
+          <p>共有アカウントでは、識別そのものができません。複数の人が一つのアカウントを使う問題は、<a href="ch02-07.html#shared">2.7</a>で学びました。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">電話一本で、パスワードを再設定してよいか</p>
+          <p>あおば商事の情報システム担当者のもとに、営業所の社員を名乗る人から電話がありました。「出張先でパスワードを忘れてしまった。急ぎなので、新しいパスワードを電話で教えてほしい」。担当者は、声に聞き覚えがなく、その場では対応せず、社員名簿に登録された本人の携帯電話にかけ直しました。本人は電話をしていませんでした。</p>
+          <p>担当者は、自分がたまたま気付いたことに頼らず、再設定の手順を決めることにしました。依頼を受けたら、名簿に登録された連絡先にかけ直すか、上長に本人であることを確かめてもらう。新しいパスワードは電話で伝えず、初回のログインで本人に変えてもらう。この手順を文書にし、営業所の担当者にも共有しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">認証は、登録から削除までの流れで考える</h2></div>
+        <div class="article-content">
+          <p>認証は、ログインの一瞬だけの問題ではありません。アカウントと認証器には、作ってから消すまでの流れがあります。これを<strong>ライフサイクル</strong>と呼びます。</p>
+          <div class="table-wrap"><table>
+          <caption>表5-2　アカウントと認証器のライフサイクル</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">行うこと</th><th scope="col">起きやすい問題</th><th scope="col">学ぶ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">登録</th><td>身元を確かめてアカウントを作り、認証器を登録する</td><td>初期パスワードが推測しやすい。本人以外が登録する</td><td>5.1、5.2</td></tr>
+          <tr><th scope="row">利用</th><td>ログインのたびに認証し、操作のたびに認可する</td><td>パスワードの使い回し。フィッシング</td><td>5.3〜5.9</td></tr>
+          <tr><th scope="row">復旧</th><td>認証器をなくしたり忘れたりしたときに、本人を確かめて使えるように戻す</td><td>確認が甘く、攻撃者が復旧の手続きで入り込む</td><td>5.1、5.5、5.10</td></tr>
+          <tr><th scope="row">失効</th><td>なくした認証器や、漏れたパスワードを使えなくする</td><td>古い認証器やセッションが残る</td><td>5.10、<a href="ch06-09.html#account">6.9</a></td></tr>
+          <tr><th scope="row">削除</th><td>退職や契約の終了で、アカウントを止め、消す</td><td>使われなくなったアカウントが残り、狙われる</td><td>第17章</td></tr>
+          </tbody></table></div>
+          <p>この章では、主に「登録」「利用」「復旧」「失効」を、個人と職場の両方の立場で学びます。組織としてアカウントを作り、権限を与え、退職や異動に合わせて止める管理は、第17章「IDとアクセス管理」で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>識別は名乗ること、身元確認は名乗った人が実在する本人かを確かめること、認証はログインしようとする人が登録された本人かを確かめること、認可は操作の許可である</li>
+            <li>認証に使うパスワードや認証アプリ、パスキーなどをまとめて認証器と呼ぶ</li>
+            <li>認可はサービスの側で操作のたびに確かめる。画面に表示しないことはアクセス制御ではない</li>
+            <li>アカウントの入口は、ログインのほかに、再設定、問い合わせ窓口、ログインしたままの端末がある。最も弱い入口が狙われる</li>
+            <li>認証は、登録、利用、復旧、失効、削除のライフサイクルとして考える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>識別</dt><dd>ユーザーIDなどで、自分が誰であるかを名乗ること。</dd></div>
+            <div class="terms__item"><dt>身元確認</dt><dd>アカウントを作るときに、名乗った人が実在するその本人かを確かめること。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>認証</dt><dd>ログインしようとしている人が、登録された本人かを確かめること。</dd></div>
+            <div class="terms__item"><dt>認可</dt><dd>認証された人に、その操作をしてよいかを、操作のたびに確かめること。<span class="terms__ref">→ 第12章・第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>認証器</dt><dd>パスワード、認証アプリ、パスキーなど、認証で本人であることを示すために使うもの。</dd></div>
+            <div class="terms__item"><dt>ライフサイクル</dt><dd>アカウントと認証器の、登録、利用、復旧、失効、削除までの流れ。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">ログイン画面でユーザーIDを入力し、「私はこのアカウントの持ち主です」と名乗ることを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>認可</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>識別</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　名乗ることが識別、その名乗りが正しいかを確かめることが認証です。<a href="#four">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の確認と、言葉の組み合わせとして正しいものはどれですか。<br>① 入社手続きで本人を確かめてからアカウントを作る　② 顧客情報の削除を、営業部の社員には認めない</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 身元確認　② 認可</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 認証　② 識別</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 認可　② 身元確認</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　身元確認はアカウントを作る段階の確認、認可は操作ごとの許可です。<a href="#four">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">一般の社員の画面に管理画面へのリンクを表示しなければ、一般の社員が管理の操作をすることは防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　表示しないことはアクセス制御ではありません。サービスが要求のたびに、許された操作かを確かめる必要があります。<a href="#authz">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員を名乗る人から「パスワードを忘れたので、新しいパスワードを電話で教えてほしい」と依頼されました。情報システム担当者の対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>急いでいるようなので、その場で新しいパスワードを伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>名簿に登録された本人の連絡先にかけ直すなど、決めた手順で本人であることを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員番号を言えれば本人とみなして、パスワードを伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パスワードの再設定や問い合わせ窓口も、アカウントの入口です。最も弱い入口が狙われます。<a href="#identify">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アカウントと認証器のライフサイクルのうち、「なくした認証器や漏れたパスワードを使えなくする」段階はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>登録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>復旧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>失効</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　失効の段階では、古い認証器やセッションが残らないようにします。<a href="#lifecycle">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>身元確認、アカウントの作成と削除、権限の管理：第17章「IDとアクセス管理」</li>
+              <li>認可の不備を突く攻撃：第12章「Webアプリケーション攻撃」</li>
+            </ul>
+            <p>次の節からは、認証器の一つめとして、最も広く使われているパスワードを学びます。安全なパスワードとは、どのようなものでしょうか。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-63-4「Digital Identity Guidelines」（米国国立標準技術研究所、2025年7月、https://csrc.nist.gov/pubs/sp/800/63/4/final）：身元確認、認証、ID連携の区別と、認証器の考え方</li>
+            <li>NIST Special Publication 800-63B-4「Digital Identity Guidelines: Authentication and Authenticator Management」（米国国立標準技術研究所、2025年7月、https://csrc.nist.gov/pubs/sp/800/63/b/4/final）：認証器の登録、復旧、失効などの管理</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch05-index.html"><small>PREV</small>第5章 パスワードと認証</a>
+          <a class="next" href="ch05-02.html"><small>NEXT</small>5.2 安全なパスワードの考え方</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

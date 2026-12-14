@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.7 シークレット管理 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="APIキー、アクセスキー、データベースのパスワードなどのシークレットの管理を学びます。シークレットが見つかる場所と漏れたときの危険、役割と一時的な認証情報で持たずに済ませる方法、保管庫に集めて権限と記録で守る方法、持ち主などの情報の記録、入れ替えと取り消しの考え方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.7 シークレット管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.7</span>
+        </div>
+        <h1 class="article-hero__title">シークレット管理</h1>
+        <p class="article-hero__lead">17.4では、人以外のIDに持ち主と期限を付け、APIキーやパスワードをプログラムに書かない管理を第18章で学ぶとしました。クラウドでは、プログラムがほかのサービスを使うたびに、何らかの「合言葉」が要ります。この節では、その合言葉であるシークレットを、できるだけ持たず、持つなら一か所で守り、漏れたらすぐに替える方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">シークレットは、どこに散らばるか</a></li>
+            <li><a href="#avoid">まず、持たずに済ませる</a></li>
+            <li><a href="#store">持つなら、保管庫に集める</a></li>
+            <li><a href="#rotate">入れ替えと、取り消し</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">シークレットは、どこに散らばるか</h2></div>
+        <div class="article-content">
+          <p><strong>シークレット</strong>は、プログラムや仕組みが、ほかのサービスに自分を証明したり、データを守ったりするために使う秘密の情報です。OWASPの手引きは、APIキー、データベースの認証情報、SSHの鍵、証明書などを例に挙げ、多くの組織で、ソースコードや設定ファイルの中に平文のまま書かれていると指摘しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-14　クラウドでよく使われるシークレット</caption>
+          <thead><tr><th scope="col">シークレット</th><th scope="col">使い道</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">クラウドのアクセスキー、サービスアカウントの鍵</th><td>プログラムやツールが、クラウドを操作する</td><td>18.2</td></tr>
+          <tr><th scope="row">APIキー、OAuthのクライアントの秘密</th><td>ほかのサービスのAPIを呼ぶ</td><td>12.12、17.8</td></tr>
+          <tr><th scope="row">データベースのパスワード</th><td>Webアプリがデータベースにつなぐ</td><td>18.4</td></tr>
+          <tr><th scope="row">秘密鍵、証明書</th><td>TLSやSSH、署名に使う</td><td>8.11</td></tr>
+          <tr><th scope="row">トークン、Webhookの宛先</th><td>連携や知らせの受け渡しに使う</td><td>4.5、17.8</td></tr>
+          </tbody></table></div>
+          <p>Google Cloudは、漏れたサービスアカウントの鍵が、漏れたパスワードより価値が高いことがあると説明しています。社員のアカウントなら多要素認証やログインの確認で止まることがありますが、サービスアカウントの鍵には、そうした追加の確認がないからです。攻撃者が鍵を探す場所として、公開されたソースコードの保管場所、公開された保存先、漏えいしたデータのほか、侵入した先のメールの受信箱、ファイル共有、バックアップ、一時的なフォルダーを挙げています。<span class="marker">シークレットは、作った場所から、コピーのたびに広がっていきます</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="avoid" aria-labelledby="h-avoid">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-avoid">まず、持たずに済ませる</h2></div>
+        <div class="article-content">
+          <p>いちばん安全なシークレットは、存在しないシークレットです。18.2で学んだように、クラウドの中で動くサーバーやプログラムには役割を付ければ、クラウドが期限のある一時的な認証情報を自動で配るため、長く使えるアクセスキーを持たせる必要がありません。人も、会社のIdPから入れば、クラウドの中にパスワードやアクセスキーを持たずに済みます。</p>
+          <p>クラウドの外にある仕組み（配備の仕組みや、ほかのクラウドなど）からクラウドを操作するときも、外の仕組みのIDを信頼して一時的な認証情報を渡す、ワークロードのID連携の方法があります。Google Cloudは、サービスアカウントの鍵を例外として扱うよう勧め、2024年5月3日以降に作られた組織では、鍵の作成と取り込みを禁止する組織のポリシーが初めから有効になっています。配備の仕組みでの使い方は、第21章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>非公開のソースコードの保管場所なら、アクセスキーを書いておいても安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>保管場所に入れる人は、全員がそのキーを使えます。保管場所のコピーは開発者のパソコンやバックアップにも広がり、後で公開に変わることもあります。Google Cloudは、鍵を保管場所に入れてしまったら、保管場所から消すだけでは足りず、鍵そのものをできるだけ早く削除するよう説明しています。多くの仕組みは変更の履歴を残し、すでに誰かが見たかもしれないからです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="store" aria-labelledby="h-store">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-store">持つなら、保管庫に集める</h2></div>
+        <div class="article-content">
+          <p>外のサービスのAPIキーのように、どうしても持たなければならないシークレットは、事業者の<strong>シークレットの保管庫</strong>（AWS Secrets Manager、Azure Key Vault、Google CloudのSecret Managerなど）に集めます。プログラムは、動くときに自分の役割の権限で保管庫から受け取り、設定ファイルやソースコードには書きません。OWASPの手引きは、次のような考え方を示しています。</p>
+          <ul class="dot-list">
+          <li><b>集めてそろえる</b>：保管場所を一か所に集め、使い方、名前の付け方、権限の付け方をそろえる</li>
+          <li><b>最小権限</b>：仕組みごとに、必要なシークレットだけを読めるようにする。保管庫を管理する役割と、読む役割を分ける</li>
+          <li><b>人が見ない</b>：シークレットは仕組みに直接届け、人が平文で見る場面を減らす。メールやSMSなどで送らない</li>
+          <li><b>記録する</b>：誰が、どのシークレットを読んだか、作ったか、入れ替えたかを記録する</li>
+          <li><b>情報を添える</b>：持ち主、連絡先、使っている仕組み、目的、作った日、最後に使った日、入れ替えの予定を記録する</li>
+          </ul>
+          <p>最後の点は、17.4で人以外のIDに付けた持ち主と期限と同じ考え方です。OWASPは、保管庫そのものの最上位の管理者の認証情報は、保管庫とは別の場所に保管するよう勧めています。保管庫に入れなくなったときに、保管庫の中の合鍵に頼れないからです。17.5の緊急用のアカウントと同じ問題です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rotate" aria-labelledby="h-rotate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rotate">入れ替えと、取り消し</h2></div>
+        <div class="article-content">
+          <p>シークレットは、漏れる可能性をゼロにできません。そこで、漏れても使える期間を短くするために、定期的に<strong>入れ替え</strong>（ローテーション）ます。AWS Secrets Managerのように、事業者のサービスとデータベースの両方のパスワードを、自動で入れ替えられる仕組みもあります。</p>
+          <p>OWASPの手引きは、入れ替えの頻度は、決まった暦で一律に決めるのではなく、権限の強さ、さらされる範囲、運用のリスクに合わせて決め、漏えいの疑いがあればすぐに入れ替えるよう勧めています。止めずに入れ替えるには、新しいシークレットを作って使う側を移し、古いものを取り消す順番にします。5.2で、人のパスワードの定期変更を一律に求めないと学びましたが、OWASPも、人が覚えるパスワードは定期変更を求めず、漏えいの証拠があるときに変えさせるとしています。<span class="marker">人のパスワードと、仕組みのシークレットでは、入れ替えの考え方が違う</span>のです。</p>
+          <ol class="steps">
+          <li><div><b>漏れた疑いがあれば、まず無効にする</b><span>保管場所から消すことより先に、シークレットそのものを無効にします。止められない仕組みがあるなら、新しいものに替えてから古いものを取り消します。</span></div></li>
+          <li><div><b>使われた跡を確かめる</b><span>そのシークレットで、いつ、どこから、何が行われたかを記録で確かめます（18.6、18.12）。</span></div></li>
+          <li><div><b>漏れた道を断つ</b><span>漏れた原因（保管場所、チャット、設定ファイル）を直し、同じ場所に書かれないようにします。ソースコードの中のシークレットを見つける仕組みは、第21章で学びます。</span></div></li>
+          </ol>
+          <p>Google Cloudには、公開された場所で見つかったサービスアカウントの鍵を、自動で無効にする組織のポリシーもあります。ただし、Google Cloudは、漏れた鍵を必ず見つけられるとは限らないとしています。事業者の機能は網の一つで、自社の管理の代わりにはなりません。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">設定ファイルの中の管理者の鍵</p>
+          <p>前のアカウントを確かめると、制作会社がWebサイトを配備する仕組みは、管理者の権限を持つIDの長く使えるアクセスキーを使っていました。そのキーは、制作会社の非公開のソースコードの保管場所の設定ファイルと、開発者のパソコンに書かれていました。データベースのパスワードと、受注管理のクラウドサービスのAPIキー（17.4）も、Webアプリの設定ファイルに書かれていました。制作会社とあおば商事の間で、パスワードが社内チャットで送られたこともありました。</p>
+          <p>新しいアカウントでは、配備の仕組みが、期限のある一時的な認証情報を受け取って、配備に必要な操作だけをする役割を引き受ける形にしてもらいました（詳しくは第21章）。前のアカウントのアクセスキーは、最後に使われた日時を確かめたうえで、移した日のうちに無効にし、後で削除しました。データベースのパスワードとAPIキーはシークレットの保管庫に移し、Webアプリのサーバーの役割だけが読めるようにしました。データベースのパスワードは90日ごとに自動で入れ替え、漏えいの疑いがあればすぐに替えることにしました。</p>
+          <p>12.12で作ったAPIと連携の一覧には、「保管場所」「読める仕組み」「最後に使った日」の欄を加えました。制作会社との取り決めに、シークレットをメールやチャットで送らないことと、ソースコードの保管場所でシークレットを見つける仕組みを有効にすることを加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>シークレットは、プログラムや仕組みが自分を証明したりデータを守ったりするための秘密で、コピーのたびに広がり、追加の確認なしに使われることが多い</li>
+            <li>まず、役割と一時的な認証情報、ワークロードのID連携で、長く使えるシークレットを持たずに済ませる</li>
+            <li>持つなら保管庫に集め、仕組みごとに最小限の権限で読ませ、人が平文で見る場面を減らし、記録と持ち主などの情報を残す</li>
+            <li>入れ替えの頻度は権限とさらされる範囲で決め、漏えいの疑いがあればすぐに替える。人のパスワードとは考え方が違う</li>
+            <li>漏れた疑いがあれば、保管場所から消すより先にシークレットを無効にし、使われた跡を確かめ、漏れた道を断つ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>シークレット<small>secret</small></dt><dd>APIキー、アクセスキー、データベースのパスワード、秘密鍵など、仕組みが自分を証明したりデータを守ったりするための秘密の情報。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アクセスキー<small>access key</small></dt><dd>プログラムやツールがクラウドを操作するための、長く使える認証情報。できるだけ使わない。</dd></div>
+            <div class="terms__item"><dt>シークレットの保管庫<small>secrets manager / vault</small></dt><dd>シークレットを集めて保管し、権限、記録、入れ替えを管理するサービス。</dd></div>
+            <div class="terms__item"><dt>ローテーション<small>rotation</small></dt><dd>シークレットを新しいものに入れ替え、古いものを取り消すこと。</dd></div>
+            <div class="terms__item"><dt>ワークロードのID連携<small>workload identity federation</small></dt><dd>クラウドの外の仕組みのIDを信頼して、一時的な認証情報を渡す方法。長く使える鍵を持たずに済む。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サービスアカウントの鍵が、漏れたパスワードより価値が高いことがある理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>鍵は、パスワードより文字数が少ないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>鍵は、ソースコードに書いても見えないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>鍵による認証には、多要素認証のような追加の確認がないことが多いから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社員のアカウントなら追加の確認で止まることがありますが、仕組みの鍵は、そのまま使われます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">クラウドの中で動くサーバーに役割を付ければ、長く使えるアクセスキーをサーバーの設定ファイルに書く必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　役割を付ければ、クラウドが期限のある一時的な認証情報を自動で配ります。<a href="#avoid">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">どうしても必要な外のサービスのAPIキーの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>Webアプリの設定ファイルに書き、開発者全員で共有する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>シークレットの保管庫に入れ、そのAPIを使う仕組みだけが読めるようにし、持ち主と入れ替えの予定を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>社内チャットで、必要な人にその都度送る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　保管庫に集め、最小限の権限で読ませ、持ち主などの情報を残します。メールやチャットで送りません。<a href="#store">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">委託先から、ソースコードの保管場所にクラウドのアクセスキーを書いてしまったと連絡がありました。最初に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>アクセスキーそのものをすぐに無効にし、使われた跡を記録で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ソースコードの保管場所から、そのファイルを削除するだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>非公開の保管場所なので、次の定期の入れ替えまで待つ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　変更の履歴が残り、誰かが見たかもしれないため、保管場所から消すだけでは足りません。<a href="#rotate">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>人以外のIDの持ち主と期限：<a href="ch17-04.html">17.4 最小権限の原則</a></li>
+              <li>シークレットをコードに書かない作り方：第20章「安全な設計と開発」</li>
+              <li>配備の仕組みの一時的な認証情報と、シークレットスキャン：第21章「DevSecOps」</li>
+            </ul>
+            <p>ここまでで、権限、公開、ネットワーク、鍵、記録、シークレットの守り方を学びました。これらの設定を、一つずつ人の目で確かめ続けるのは大変です。次の節では、クラウドの設定と動いているものを自動で確かめる、CSPM、CWPP、CNAPPを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Secrets Management Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月8日確認、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html）：シークレットの例と平文で書かれる問題、集めてそろえること、最小権限と管理と利用の役割の分離、自動の受け渡し、メールやSMSで送らないこと、記録、持ち主などの情報、保管庫の最上位の管理者の認証情報を別に保管すること、権限とさらされる範囲に合わせた入れ替えと漏えいの疑いのときの即時の入れ替え、人のパスワードの扱い</li>
+            <li>「Best practices for managing service account keys」（Google Cloud、2026年12月8日確認、https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys）：漏れた鍵がパスワードより価値が高いことがある理由、攻撃者が探す場所、鍵を例外として扱うこと、2024年5月3日以降の組織で鍵の作成と取り込みの禁止が初めから有効なこと、保管場所に入れたら鍵そのものを削除すること、漏れた鍵を自動で無効にするポリシーと、必ず見つけられるとは限らないこと</li>
+            <li>「Handling compromised Google Cloud credentials」（Google Cloud、2026年12月8日確認、https://docs.cloud.google.com/docs/security/compromised-credentials）：認証情報の種類と典型的な置き場所、ワークロードのID連携の一時的なトークン、新しいものを作って配ってから古いものを取り消す順番</li>
+            <li>「Rotate AWS Secrets Manager secrets」（AWS Secrets Manager User Guide、2026年12月8日確認、https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html）：保管庫とデータベースなどの両方の認証情報を入れ替える自動の入れ替え</li>
+            <li>「Security best practices in IAM」（AWS Identity and Access Management User Guide、2026年12月8日確認、https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html）：ワークロードに役割による一時的な認証情報を使わせること、長く使える認証情報が必要な場合のアクセスキーの更新</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-06.html"><small>PREV</small>18.6 ログと監視</a>
+          <a class="next" href="ch18-08.html"><small>NEXT</small>18.8 CSPM・CWPP・CNAPP</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

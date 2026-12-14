@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15.2 VLANとセグメンテーション | 第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="一台のスイッチの上でネットワークを分けるVLANの仕組み、タグとトランク、VLANの間の通信をファイアウォールで通す理由、区画の中を守るスイッチの機能（DHCPスヌーピング、ARPの検査、差し込み口の制限）、マイクロセグメンテーションの考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">15.2 VLANとセグメンテーション</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">SECTION 15.2</span>
+        </div>
+        <h1 class="article-hero__title">VLANとセグメンテーション</h1>
+        <p class="article-hero__lead">15.1で決めた区画を、機器を増やさずに作る方法がVLANです。3.11では、管理機能を持つスイッチがネットワークを論理的に区切れることを、11.1では、スイッチの機能で偽のDHCPサーバーやARPの偽の答えを止められることを学びました。この節では、その仕組みと、区画を作るときに気を付けることを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#vlan">VLANとは</a></li>
+            <li><a href="#tag">スイッチをまたぐVLAN</a></li>
+            <li><a href="#between">VLANの間の通信は、規則を通す</a></li>
+            <li><a href="#switch">区画の中を守るスイッチの機能</a></li>
+            <li><a href="#micro">もっと細かく分ける：マイクロセグメンテーション</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="vlan" aria-labelledby="h-vlan">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vlan">VLANとは</h2></div>
+        <div class="article-content">
+          <p><strong>VLAN</strong>（Virtual LAN）は、一台のスイッチの差し込み口（ポート）を、設定によっていくつかのグループに分け、グループごとに別のLANとして扱う仕組みです。同じスイッチにつながっていても、<span class="marker">違うVLANの機器どうしは、同じLANの中にいないものとして扱われます</span>。</p>
+          <p>3.5で学んだARPや、3.9で学んだDHCPの呼びかけのように、LANの中の全体に向けた通信は、同じVLANの中にしか届きません。そのため、VLANを分けると、11.1で学んだARPの偽の答えや偽のDHCPサーバーが届く範囲も、そのVLANの中に限られます。</p>
+          <p>VLANには、番号（VLAN ID）を付けて区別します。多くの会社では、VLANごとに別のサブネット（3.4）を割り当て、IPアドレスを見れば、どの区画の機器かがわかるようにします。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-4　区画とVLANの割り当ての例</caption>
+          <thead><tr><th scope="col">区画</th><th scope="col">VLAN ID（例）</th><th scope="col">サブネット（例）</th><th scope="col">つなぐもの</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">社員の端末</th><td>10</td><td>192.168.10.0/24</td><td>社員のパソコン（有線と社員用のWi-Fi）</td></tr>
+          <tr><th scope="row">サーバー</th><td>20</td><td>192.168.20.0/24</td><td>ファイルサーバー、バックアップの装置</td></tr>
+          <tr><th scope="row">機器</th><td>30</td><td>192.168.30.0/24</td><td>複合機、防犯カメラの録画機、ハンディターミナル</td></tr>
+          <tr><th scope="row">来客</th><td>40</td><td>192.168.40.0/24</td><td>来客用のWi-Fi</td></tr>
+          <tr><th scope="row">管理</th><td>90</td><td>192.168.90.0/24</td><td>スイッチ、アクセスポイント、出入口の機器の管理の画面</td></tr>
+          </tbody></table></div>
+          <p>表の番号とアドレスは説明のための例です。実際の番号の付け方は、会社ごとに決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="tag" aria-labelledby="h-tag">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tag">スイッチをまたぐVLAN</h2></div>
+        <div class="article-content">
+          <p>建物の階が違うなど、スイッチが何台もあるときは、スイッチどうしをつなぐケーブルに、複数のVLANの通信を一緒に流します。このとき、どの通信がどのVLANのものかを区別するために、通信に小さな印（<strong>タグ</strong>）を付けます。タグの付け方は、IEEE 802.1Qという規格で決められています。</p>
+          <ul class="dot-list">
+          <li><b>アクセスポート</b>：パソコンや複合機など、一つの機器をつなぐ差し込み口。一つのVLANだけに属し、機器はタグを意識しない</li>
+          <li><b>トランクポート</b>：スイッチどうしや、スイッチとファイアウォール、アクセスポイントをつなぐ差し込み口。タグを付けて、複数のVLANの通信を流す</li>
+          </ul>
+          <p>アクセスポイントでは、Wi-Fiの名前（SSID）ごとにVLANを割り当てられます。社員用のSSIDは社員の端末のVLANへ、来客用のSSIDは来客のVLANへ、という形です。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>VLANは設定で作る区切りです。使っていない差し込み口がトランクポートのまま残っていたり、初期の設定のVLAN（多くの機器でVLAN 1）に機器がつながったままだったりすると、意図しない区画に入れることがあります。使わない差し込み口は無効にし、機器ごとの初期の設定を見直し、設定を変えたら記録を残します（13.3）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="between" aria-labelledby="h-between">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-between">VLANの間の通信は、規則を通す</h2></div>
+        <div class="article-content">
+          <p>違うVLANの機器どうしが通信するには、VLANの間をつなぐ機器（ルーターや、ルーターの機能を持つスイッチ、ファイアウォール）を通ります。ここが、区画の間の扉にあたります。</p>
+          <p>VLANの間をつなぐ機器が、何の規則もなくすべての通信を通していると、15.1で学んだように、分けていないのと同じになります。<span class="marker">区画の間は、規則を書ける機器で、決めた通信だけを通す</span>ようにします。小さな会社では、出入口のファイアウォールに各VLANをつなぎ、VLANの間の通信もそこで確かめる形がよく使われます。規則の書き方は15.3で学びます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">セグメンテーションは「分ける」と「規則」の組み合わせ</p>
+          <p>ネットワークを区画に分けることを<strong>セグメンテーション</strong>と呼びます。VLANやサブネットで区画を作ることと、区画の間の規則を決めることは、二つで一組です。どちらか一方だけでは、届く範囲は絞れません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="switch" aria-labelledby="h-switch">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-switch">区画の中を守るスイッチの機能</h2></div>
+        <div class="article-content">
+          <p>VLANで区画を分けても、同じ区画の中では、機器どうしが直接通信できます。11.1で学んだ攻撃のうち、ARPの偽の答えと偽のDHCPサーバーは、同じ区画の中から行われます。管理機能を持つスイッチには、これを防ぐ機能があります。機能の名前は機器の提供元によって違うことがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-5　区画の中を守るスイッチの主な機能</caption>
+          <thead><tr><th scope="col">機能</th><th scope="col">働き</th><th scope="col">防ぐもの</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">DHCPスヌーピング</th><td>DHCPの答えを返してよい差し込み口を決め、それ以外からの答えを捨てる。貸し出しの記録も持つ</td><td>偽のDHCPサーバー、勝手につながれたルーター</td><td>3.9、11.1</td></tr>
+          <tr><th scope="row">ARPの検査</th><td>DHCPスヌーピングの記録と食い違うARPの答えを捨てる</td><td>ARPの偽の答え（ARPスプーフィング）</td><td>3.5、11.1</td></tr>
+          <tr><th scope="row">差し込み口の制限</th><td>差し込み口ごとに、つなげる機器の数やMACアドレスを決める。使わない差し込み口は無効にする</td><td>勝手な機器やハブの持ち込み</td><td>11.1、15.9</td></tr>
+          <tr><th scope="row">端末どうしの通信の制限</th><td>同じVLANの中でも、端末どうしの直接の通信を止め、出口とだけ通信させる。来客用のWi-Fiでよく使う</td><td>来客の端末どうしの攻撃や、のぞき見</td><td>6.8</td></tr>
+          <tr><th scope="row">管理の画面の制限</th><td>スイッチ自身の管理の画面に、管理のVLANからだけ入れるようにする</td><td>スイッチの設定の書き換え</td><td>3.11、15.12</td></tr>
+          </tbody></table></div>
+          <p>差し込み口をMACアドレスで制限する方法は、MACアドレスを偽れば通れてしまうため、それだけで十分な守りにはなりません（3.5）。誰がつないだのかを確かめる方法は、15.9で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="micro" aria-labelledby="h-micro">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-micro">もっと細かく分ける：マイクロセグメンテーション</h2></div>
+        <div class="article-content">
+          <p>VLANによる区画は、社員の端末、サーバーといった、まとまりの単位です。これをさらに細かくし、<b>機器やアプリごとに</b>、通してよい通信を決める考え方を<strong>マイクロセグメンテーション</strong>と呼びます。NISTのSP 800-215やSP 1800-35でも、ゼロトラストを実現する方法の一つとして扱われています。</p>
+          <ul class="dot-list">
+          <li>同じ社員の端末の区画の中でも、端末どうしのファイル共有やリモート接続を止める（11.10の表11-19）</li>
+          <li>サーバーごとに、そのサーバーを使うアプリと人の通信だけを通す</li>
+          <li>端末のファイアウォール（6.3）やEDR（14.3）の機能、クラウドの設定（第18章）で実現することもある</li>
+          </ul>
+          <p>細かく分けるほど届く範囲は狭くなりますが、規則の数が増え、管理の手間も増えます。<span class="marker">まず大きな区画で分け、守る大切さが高いところから細かくする</span>のが現実的な進め方です。ゼロトラストとの関係は15.11で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">週末の作業で、区画を作る</p>
+          <p>情報システム担当者が確かめると、本社のスイッチは管理機能を持つもので、11.1で会議室の差し込み口を無効にしたときと同じ画面から、VLANを設定できました。一方、二つの営業所のスイッチは、家庭用と同じ管理機能のないものでした。11.8で事業者向けにしたWi-Fiの機器に合わせて、営業所のスイッチも管理機能を持つものに入れ替えることにしました。</p>
+          <p>相談先と導入業者は、表15-4の形で区画とVLANを決め、各VLANを本社の出入口の機器につないで、VLANの間の通信をそこで確かめる構成にしました。作業は業務への影響を避けるため週末に行い、元に戻す手順と、月曜日の朝に各部で印刷とファイルサーバーを確かめる担当を決めておきました。</p>
+          <p>月曜日、営業部から「複合機でスキャンした書類が共有フォルダーに届かない」と連絡がありました。複合機を機器の区画に移したため、ファイルサーバーへの保存の通信が止まっていたのです。担当者は、複合機からファイルサーバーのスキャン用の共有フォルダーへの通信だけを通す規則を加え、規則の一覧に理由を書きました（15.3）。あわせて、本社のスイッチでDHCPスヌーピングとARPの検査を有効にし、スイッチの管理の画面には、管理のVLANからだけ入れるようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>VLANは、一台のスイッチの差し込み口を設定でグループに分け、別のLANとして扱う仕組みである</li>
+            <li>スイッチをまたぐときは、IEEE 802.1Qのタグで、どのVLANの通信かを区別する</li>
+            <li>VLANの間は、規則を書ける機器を通し、決めた通信だけを通す。分けることと規則は一組である</li>
+            <li>同じ区画の中の攻撃には、DHCPスヌーピング、ARPの検査、差し込み口の制限などのスイッチの機能で備える</li>
+            <li>マイクロセグメンテーションは機器やアプリごとに通信を決める考え方で、守る大切さが高いところから進める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>VLAN<small>Virtual LAN</small></dt><dd>一台のスイッチの差し込み口を設定でグループに分け、グループごとに別のLANとして扱う仕組み。</dd></div>
+            <div class="terms__item"><dt>セグメンテーション<small>segmentation</small></dt><dd>ネットワークを区画に分け、区画の間の通信を規則で決めること。<span class="terms__ref">→ 15.12・第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>タグ（IEEE 802.1Q）</dt><dd>スイッチどうしの間で、通信がどのVLANのものかを区別するために付ける印。</dd></div>
+            <div class="terms__item"><dt>DHCPスヌーピング<small>DHCP Snooping</small></dt><dd>DHCPの答えを返してよい差し込み口を決め、それ以外からの答えを捨てるスイッチの機能。</dd></div>
+            <div class="terms__item"><dt>マイクロセグメンテーション<small>microsegmentation</small></dt><dd>機器やアプリごとに、通してよい通信を細かく決める考え方。<span class="terms__ref">→ 15.11・第18章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">同じスイッチにつながっていても、違うVLANの機器どうしは、同じLANの中にいないものとして扱われる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　LAN全体に向けた呼びかけも、同じVLANの中にしか届きません。<a href="#vlan">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">スイッチどうしをつなぐケーブルに、複数のVLANの通信を流すときに使うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>アクセスポートと、VLANごとのケーブル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>端末のファイアウォール</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>IEEE 802.1Qのタグを付けるトランクポート</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　タグで、どの通信がどのVLANのものかを区別します。<a href="#tag">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">VLANで区画を分けたのに、届く範囲が絞れていない原因として、最も考えられるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>VLANの番号を小さくしすぎた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>VLANの間をつなぐ機器が、規則なくすべての通信を通している</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>各VLANに別のサブネットを割り当てた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　分けることと、区画の間の規則は一組です。<a href="#between">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">同じ区画の中で、許可していない差し込み口から返されるDHCPの答えを捨てるスイッチの機能はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>DHCPスヌーピング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>トランクポート</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>マイクロセグメンテーション</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　偽のDHCPサーバーや、勝手につながれたルーターが配る設定を防ぎます。<a href="#switch">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">複合機を機器の区画に移したら、スキャンした書類が共有フォルダーに届かなくなりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>区画をやめて、複合機を社員の端末の区画に戻す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>複合機からスキャン用の共有フォルダーへの通信だけを通す規則を加え、理由を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>機器の区画からサーバーの区画への通信を、すべて通すようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　必要な通信を、目的と範囲を絞って通し、理由を残します。<a href="#micro">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>規則を書ける機器としてのファイアウォール：15.3</li>
+              <li>つなぐ前に、誰の機器かを確かめる仕組み：15.9</li>
+              <li>クラウドの中のネットワークの区切り：第18章「クラウドセキュリティ」</li>
+            </ul>
+            <p>区画ができても、区画の間を何でも通していては意味がありません。次の節では、区画の間とインターネットとの間で、通してよい通信を決めるファイアウォールを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「IEEE 802.1Q-2022 Bridges and Bridged Networks」（IEEE、2022年版、https://standards.ieee.org/ieee/802.1Q/10323/）：VLANとタグの方式</li>
+            <li>「SP 800-215 Guide to a Secure Enterprise Network Landscape」（NIST、2022年11月、https://csrc.nist.gov/pubs/sp/800/215/final）：マイクロセグメンテーションを含む、企業ネットワークの守りの整理</li>
+            <li>「SP 1800-35 Implementing a Zero Trust Architecture: High-Level Document」（NIST、2025年6月、https://csrc.nist.gov/pubs/sp/1800/35/final）：ゼロトラストの実装の例と、マイクロセグメンテーション</li>
+            <li>スイッチの機能の名前は、機器の提供元によって違います。表15-4の番号とアドレスは説明のための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-01.html"><small>PREV</small>15.1 ネットワーク分離</a>
+          <a class="next" href="ch15-03.html"><small>NEXT</small>15.3 ファイアウォール</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

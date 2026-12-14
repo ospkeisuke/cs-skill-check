@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21.3 セキュリティテストの自動化 | 第21章 DevSecOps | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティテストの自動化を学びます。パイプラインの段階ごとに動かす検査の組み合わせ、結果で止めるものと知らせるものの決め方、OpenAPIの記述を使ったAPIの試験と一覧の自動化、結果を人が扱える量にする工夫を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch21-index.html">第21章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch21-index.html">第21章 DevSecOps</a></li>
+          <li aria-current="page">21.3 セキュリティテストの自動化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第21章 DevSecOps</span>
+          <span class="article-hero__no">SECTION 21.3</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティテストの自動化</h1>
+        <p class="article-hero__lead">20.10では、SAST・DAST・IASTなどの検査の種類と、結果を仕分ける方法を学びました。検査は、毎回動いて初めて役に立ちます。この節では、パイプラインのどの段階で何を動かし、結果で何を止めて何を知らせるかを決める方法と、APIの試験と一覧を自動にする方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">どの段階で、何を動かすか</a></li>
+            <li><a href="#gate">止めるか、知らせるか</a></li>
+            <li><a href="#api">APIの試験と一覧を、自動にする</a></li>
+            <li><a href="#noise">結果を、人が扱える量にする</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">どの段階で、何を動かすか</h2></div>
+        <div class="article-content">
+          <p>検査には、数秒で終わるものと、数時間かかるものがあります。すべての検査を変更のたびに待たせると、開発者は待ち時間を嫌って、検査を外す道を探します。<span class="marker">速い検査は早い段階で毎回、遅い検査は後の段階や定期に</span>、と分けて置きます。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-6　パイプラインの段階と、動かす検査の例</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">動かす検査</th><th scope="col">ねらい</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">開発者の手元</th><td>シークレットスキャン（21.8）、書きながらのSASTやIaCの検査</td><td>入れる前に、本人が気付く</td></tr>
+          <tr><th scope="row">変更の提案のたび</th><td>変更した部分のSAST、SCA（21.7）、シークレットスキャン、IaCの検査（21.4）、イメージの検査（21.5）、単体の試験と権限の表の試験（20.6）</td><td>新しく入る問題を、統合の前に止める</td></tr>
+          <tr><th scope="row">統合の後のビルド</th><td>SBOMの作成（20.11）、イメージの検査、署名（21.9）、来歴の作成（21.11）</td><td>出荷する物を記録し、確かめられる形にする</td></tr>
+          <tr><th scope="row">検証の環境への配備の後</th><td>短いDAST、APIの試験、IAST（20.10）</td><td>動かして初めてわかる問題を見つける</td></tr>
+          <tr><th scope="row">本番</th><td>設定の点検（18.8のCSPM）、動いている間の検知、配備の前の署名の確かめ</td><td>ずれと攻撃に気付き、確かめていない物を動かさない</td></tr>
+          <tr><th scope="row">定期（毎日・毎週）</th><td>全体のSASTとDAST、SBOMと新しい脆弱性の照合（20.11）</td><td>コードが変わらなくても、新しく公表された脆弱性に気付く</td></tr>
+          </tbody></table></div>
+          <p>最後の行に注意してください。変更がない日も、部品の新しい脆弱性は公表されます。変更のたびの検査だけでは、変更の少ないシステムほど確かめられないままになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="gate" aria-labelledby="h-gate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-gate">止めるか、知らせるか</h2></div>
+        <div class="article-content">
+          <p>パイプラインの中で、決めた条件に合わなければ次の段階に進ませない確かめを、<strong>セキュリティゲート</strong>と呼ぶことがあります。何で止めるかの基準は、道具ではなく、頼む側と作る側が決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-7　検査の結果の扱いの決まりの例</caption>
+          <thead><tr><th scope="col">結果</th><th scope="col">扱い</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">シークレットが見つかった</th><td>止める。誤検知と確かめたものだけ、理由を残して通す（21.8）</td></tr>
+          <tr><th scope="row">新しく入る、重大・高の脆弱性で、悪用が確認されたものや外から届くもの</th><td>止める（13.10の急ぐ順）</td></tr>
+          <tr><th scope="row">新しく入る、中以下の指摘</th><td>知らせて、次の作業の週（13.9）までに直す</td></tr>
+          <tr><th scope="row">前からあった指摘</th><td>止めずに、期限付きの一覧で管理する。件数を増やさない</td></tr>
+          <tr><th scope="row">IaCの検査の重大な外れ（誰でも読める保存先、管理のポートの開放、記録の停止）</th><td>止める（18.2のガードレールと同じ線）</td></tr>
+          <tr><th scope="row">署名や来歴のない配布物</th><td>配備を止める（21.9、21.11）</td></tr>
+          </tbody></table></div>
+          <p>表の考え方は、<b>止める基準は少なく、はっきりと、例外の道と一緒に決める</b>ことです。前からある指摘まで止める条件にすると、初日にすべての変更が止まり、検査そのものが外されます。新しく入るものを止め、前からあるものは期限を決めて減らします。例外で通すときは、理由、認めた人、期限を残します（20.10、13.9の例外の一覧）。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>検査で見つかったものは、どれも止める条件にするのが、いちばん安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>止めすぎると、例外の申請と検査の無効化が増え、本当に止めるべきものまで通るようになります。止めるのは、確かさが高く、急ぐものに絞り、残りは知らせと期限で扱います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="api" aria-labelledby="h-api">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-api">APIの試験と一覧を、自動にする</h2></div>
+        <div class="article-content">
+          <p>12.12では、公開しているAPIと版、連携先を把握するAPIの一覧を作り、古い版のAPIを公開しないことにしました。一覧を人の手で書き続けると、いずれ実際の作りとずれていきます。</p>
+          <p>APIの形を、道具で読める形で書く標準の一つが、<strong>OpenAPI Specification</strong>（確認時点の最新は3.2.1）です。HTTPのAPIについて、どの場所（パス）に、どの操作があり、何を受け取って何を返し、どの認証が要るかを、JSONかYAMLの形で書きます。この記述（OpenAPIの記述）を、コードから自動で作るようにすると、パイプラインの中で次のことができます。</p>
+          <ul class="dot-list">
+          <li><b>変更の前後を比べる</b>：新しい場所、認証の要らない操作、新しく返す項目が増えていないかを、変更の提案のたびに確かめる。増えていればレビューで理由を確かめる</li>
+          <li><b>APIの一覧を、記述から作る</b>：12.12の一覧を、配備した版の記述から作り直す</li>
+          <li><b>検査に使う</b>：DASTに記述を読ませ、すべての場所と操作を確かめさせる</li>
+          <li><b>権限の試験に使う</b>：20.6の権限の表と、二つの試験用の取引先のアカウントで、操作ごとに「できない」ことを確かめる試験を、変更のたびに動かす</li>
+          </ul>
+          <p>記述にない場所が、実際の環境で動いていないかも確かめます。記述は作る側が書くものなので、記述に載らない窓口は、記述だけを見ていても見つかりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="noise" aria-labelledby="h-noise">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-noise">結果を、人が扱える量にする</h2></div>
+        <div class="article-content">
+          <p>自動の検査は、放っておくと知らせを増やし続けます。次の工夫で、人が扱える量にします。</p>
+          <ul class="dot-list">
+          <li><b>まとめる</b>：同じ原因の指摘をまとめ、一度仕分けた結果を次の検査に引き継ぐ</li>
+          <li><b>直す人に届ける</b>：変更を出した人、部品を選んだ人に、変更の提案の画面で直接知らせる</li>
+          <li><b>除外に期限を付ける</b>：誤検知や受け入れた指摘の除外には、理由、判断した人、見直す日を付ける</li>
+          <li><b>数より、期限を見る</b>：指摘の総数より、期限を過ぎた重大な指摘の数を毎月の報告で見る（21.12）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">試験用の窓口が、本番の設定でも動いていた</p>
+          <p>20.10で、変更の反映の前にSAST・SCA・シークレットスキャンを動かし、毎週DASTを動かすことにしていました。この節の見直しでは、表21-6と表21-7をもとに、どの段階で何を動かし、何で止めるかを制作会社と書き出し、取り決めに加えました。権限の表（表20-16）の試験は、毎週ではなく変更のたびに動かすことにしました。</p>
+          <p>マイページの第2期のAPIは、コードからOpenAPIの記述を作り、変更の前後を比べる確かめを加えました。最初に比べたところ、検証で使う試験用のデータを初期の状態に戻す窓口が、記述に載らないまま、本番の設定でも有効になっていました。第2期はまだ公開前で、使われた跡はありませんでした。制作会社は、試験用の窓口を検証の環境のビルドだけに入れる作りに直し、「認証の要らない新しい場所が増えたら止める」を表21-7の止める条件に加えました。APIの一覧（12.12）は、配備した版の記述から作り直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>速い検査は早い段階で毎回、遅い検査は検証の環境への配備の後や定期に置く。変更がない日も、新しい脆弱性との照合は続ける</li>
+            <li>止める基準は少なく、はっきりと、例外の道と一緒に決める。新しく入る確かさの高い重大なものを止め、前からあるものは期限付きで減らす</li>
+            <li>止めすぎると例外と無効化が増え、本当に止めるべきものまで通るようになる</li>
+            <li>OpenAPIの記述をコードから作ると、変更の前後の比較、APIの一覧、DAST、権限の試験に使える。記述にない窓口が動いていないかも確かめる</li>
+            <li>結果をまとめ、直す人に届け、除外に期限を付け、期限を過ぎた重大な指摘の数を見る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティゲート<small>security gate</small></dt><dd>パイプラインの中で、決めた条件に合わなければ次の段階に進ませない確かめ。<span class="terms__ref">→ 21.12で詳しく</span></dd></div>
+            <div class="terms__item"><dt>OpenAPI Specification<small>OAS</small></dt><dd>HTTPのAPIの場所、操作、受け取る物と返す物、認証を、道具で読める形で書く標準。</dd></div>
+            <div class="terms__item"><dt>APIの記述<small>API description</small></dt><dd>OpenAPIなどで書いたAPIの形。変更の比較、一覧、検査、試験に使う。<span class="terms__ref">→ 12.12を参照</span></dd></div>
+            <div class="terms__item"><dt>権限の試験<small>authorization test</small></dt><dd>権限の表をもとに、利用者の種類ごとに「できない」操作が本当にできないことを確かめる試験。<span class="terms__ref">→ 20.6を参照・第28章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">動いているアプリに外から要求を送るDASTを、パイプラインで動かす段階として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>開発者の手元で、変更を保管場所に入れる前</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>検証の環境に配備した後</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>本番の環境で、利用者が使っている最中に、許可を決めずに</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　DASTは動いているアプリが要ります。許可した検証の環境に配備した後に動かします（20.10）。<a href="#where">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検査の結果で止めるのは、新しく入る確かさの高い重大なものに絞り、前からある指摘は期限付きの一覧で管理する方法がある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　前からある指摘まで止めると、初日にすべての変更が止まり、検査そのものが外されることがあります。<a href="#gate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">変更の提案に、クラウドのアクセスキーの形をした文字列が含まれているとシークレットスキャンが知らせました。最も適切な扱いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>知らせだけにして、統合は進める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>指摘を無効にする設定を加え、次回から知らせないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>統合を止めて確かめる。誤検知なら理由を残して通し、本物なら20.8の順で無効にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　シークレットは、止める条件の代表です。誤検知の除外には理由を残します。<a href="#gate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">APIの記述の変更の前後を比べたところ、認証の要らない新しい操作が増えていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>記述から、その操作を消して見えないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>新しい操作は便利なので、そのまま本番に出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>統合を止め、なぜ増えたか、本番に要るかを確かめる。要らなければ作りから外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　記述から消すだけでは、窓口は動き続けます。作りから外します。<a href="#api">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検査の種類と、結果の仕分け：第20章 20.10「SAST・DAST・IAST」</li>
+              <li>許可を得た脆弱性の診断：第28章「脆弱性診断」</li>
+              <li>指標と、知らせの扱い：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>次の節では、アプリだけでなく、サーバーやネットワークや権限の設定もコードで書き、同じように確かめる、Infrastructure as Codeを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OpenAPI Specification」（OpenAPI Initiative、Version 3.2.1、2026年12月9日確認、https://spec.openapis.org/oas/latest.html）：HTTPのAPIの言語に依存しない記述の標準、JSONとYAMLの形、文書生成や試験の道具での利用</li>
+            <li>「Secure use reference」（GitHub Docs、2026年12月9日確認、https://docs.github.com/en/actions/reference/security/secure-use）：パイプラインでのコードの検査のひな形</li>
+            <li>「Infrastructure as Code Security Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月9日確認、https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html）：CI/CDパイプラインでの検査の統合と、結果のまとめた報告</li>
+            <li>表21-6、表21-7は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-02.html"><small>PREV</small>21.2 CI/CDパイプライン</a>
+          <a class="next" href="ch21-04.html"><small>NEXT</small>21.4 Infrastructure as Code</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

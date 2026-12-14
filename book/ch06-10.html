@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.10 廃棄・譲渡時のデータ消去 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ごみ箱、通常の削除、初期化、上書き、暗号化消去、物理破壊の違いと、HDD、SSD、USBメモリ、スマートフォンなど媒体ごとの注意点、会社の資産を廃棄するときの手順を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.10 廃棄・譲渡時のデータ消去</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.10</span>
+        </div>
+        <h1 class="article-hero__title">廃棄・譲渡時のデータ消去</h1>
+        <p class="article-hero__lead">使わなくなった端末を捨てたり、売ったり、人に譲ったりするとき、中のデータが残っていると、次の持ち主に読まれるおそれがあります。この節では、「消したつもり」で残るデータの仕組みと、媒体に合った消去の方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#remain">消したつもりでも残る</a></li>
+            <li><a href="#methods">消去の方法の違い</a></li>
+            <li><a href="#media">媒体による違い</a></li>
+            <li><a href="#company">会社の資産を手放すとき</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="remain" aria-labelledby="h-remain">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-remain">消したつもりでも残る</h2></div>
+        <div class="article-content">
+          <p>パソコンでファイルを「削除」しても、多くの場合、データそのものがすぐに消えるわけではありません。ごみ箱に入れただけなら、ファイルはそのまま残っています。ごみ箱を空にしても、OSは「この場所は空いている」という印を付けるだけで、データの中身は、新しいデータで上書きされるまで残っていることがあります。</p>
+          <p>第2章で学んだファイルシステムは、どのデータがストレージのどこにあるかを管理しています。通常の削除は、この管理情報から記録を外す操作です。そのため、専用のソフトウェアを使えば、削除したはずのデータを読み出せることがあります。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>ごみ箱を空にするか、ストレージを初期化（フォーマット）すれば、データは完全に消える。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>簡易的な初期化は、管理情報を作り直すだけで、データの中身が残ることがあります。手放す前には、媒体に合った方法で消去します。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">消去の方法の違い</h2></div>
+        <div class="article-content">
+          <div class="table-wrap">
+            <table>
+              <caption>表6-22　データを消す方法と、データが残る可能性</caption>
+              <thead>
+                <tr><th scope="col">方法</th><th scope="col">何をするか</th><th scope="col">データが残る可能性</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ごみ箱に入れる</th><td>ファイルをごみ箱に移す</td><td>そのまま残る。元に戻せる</td></tr>
+                <tr><th scope="row">通常の削除</th><td>ファイルシステムの管理情報から記録を外す</td><td>上書きされるまで残ることがある</td></tr>
+                <tr><th scope="row">初期化</th><td>ストレージや端末を、買ったときの状態に戻す</td><td>方法によっては残る。暗号化されていれば残りにくい</td></tr>
+                <tr><th scope="row">上書き</th><td>データがあった場所に、別のデータを書き込む</td><td>HDDでは残りにくい。SSDなどでは残る場所がありうる</td></tr>
+                <tr><th scope="row">暗号化消去</th><td>暗号化されたデータを読むための鍵を消す</td><td>鍵がなければ読めないため、残っていても意味をなさない</td></tr>
+                <tr><th scope="row">物理破壊</th><td>ストレージを壊して、読み出せなくする</td><td>適切に壊せば読み出せない。再利用はできない</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">暗号化消去という考え方</h3>
+          <p>6.5で学んだストレージ暗号化を使っていると、データはストレージの中で暗号化された状態で保存されています。この場合、暗号化に使った鍵を確実に消せば、データが残っていても、誰にも読めません。これを<strong>暗号化消去</strong>と呼びます。</p>
+          <p>暗号化消去は、データを一つずつ上書きする必要がなく、短い時間で終わります。<span class="marker">日頃からストレージ暗号化を有効にしておくことは、手放すときの備えにもなる</span>のです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="media" aria-labelledby="h-media">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-media">媒体による違い</h2></div>
+        <div class="article-content">
+          <p>どの方法が有効かは、データを記録する媒体の種類によって変わります。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-8</span>データを記録する主な媒体</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-10-media-types.png" width="1600" height="900" alt="左から、円盤が見えるハードディスクドライブ、薄い板状のSSD、USBメモリ、SDカード、スマートフォンが横一列に並んだイメージ。ハードディスクドライブだけが磁気で記録する媒体、ほかはフラッシュメモリで記録する媒体として、二つのグループに分けて示している。">
+            <p class="figure__note">HDDは磁気で、SSD、USBメモリ、SDカード、スマートフォンはフラッシュメモリで記録します。記録の仕組みが違うため、有効な消去の方法も違います。</p>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-23　媒体ごとの消去の考え方</caption>
+              <thead>
+                <tr><th scope="col">媒体</th><th scope="col">特徴</th><th scope="col">消去の考え方</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">HDD</th><td>磁気で記録する。データを書いた場所を上書きできる</td><td>全体の上書き、または物理破壊</td></tr>
+                <tr><th scope="row">SSD</th><td>フラッシュメモリで記録する。寿命を延ばすため、書き込む場所を内部で分散させている</td><td>上書きだけでは残る場所がありうる。製品が備える消去機能、暗号化消去、または物理破壊</td></tr>
+                <tr><th scope="row">USBメモリ・SDカード</th><td>小さなフラッシュメモリ。消去機能を備えていないことが多い</td><td>機密性の高いデータが入っていたものは物理破壊を検討する</td></tr>
+                <tr><th scope="row">スマートフォン</th><td>多くの機種で、データが暗号化されて保存されている</td><td>OSの「初期化（すべてのデータを消去）」で、暗号化の鍵ごと消える仕組みが一般的</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">スマートフォンを手放す前の手順</h3>
+          <ol class="steps">
+            <li><div><b>バックアップを取る</b><span>新しい端末に移すデータを、6.7の方法で保存します。</span></div></li>
+            <li><div><b>認証器を移す</b><span>認証アプリやパスキーを、新しい端末に移すか、別の認証方法を登録します（第5章）。</span></div></li>
+            <li><div><b>アカウントからサインアウトし、端末を探す機能をオフにする</b><span>オフにしないと、次の持ち主が端末を使えないことがあります。</span></div></li>
+            <li><div><b>SIMカードとSDカードを取り出す</b><span>端末を初期化しても、取り外せるカードのデータは消えません。</span></div></li>
+            <li><div><b>OSの初期化機能で、すべてのデータを消去する</b><span>初期化の後、初期設定の画面が表示されることを確認します。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="company" aria-labelledby="h-company">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-company">会社の資産を手放すとき</h2></div>
+        <div class="article-content">
+          <p>会社が貸与したパソコンやスマートフォン、外部媒体は、会社の資産です。使わなくなっても、利用者が自分で捨てたり、売ったり、持ち帰ったりしてはいけません。<span class="marker">組織の廃棄手順に従い、記録を残す</span>ことが基本です。</p>
+          <ul class="dot-list">
+            <li>端末を返却する。どの端末を、いつ、誰が返したかを台帳に記録する</li>
+            <li>データの消去は、組織が決めた方法で行う。専門の業者に委託することもある</li>
+            <li>業者に委託する場合は、消去や破壊を行ったことを示す<strong>証明書</strong>を受け取り、保管する</li>
+            <li>リース契約の端末は、返却前の消去方法を契約で確認する</li>
+          </ul>
+          <p>組織での消去の進め方については、米国国立標準技術研究所（NIST）が、媒体の消去に関するガイドラインを公開しています。このガイドラインは、情報の機密度に応じて消去の方法を選び、組織として消去の仕組みを整える考え方を示しています。データの保管期限と廃棄は第19章、委託先との契約終了時のデータの扱いは第34章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">古いパソコンの処分</p>
+              <p>あおば商事では、入れ替えで使わなくなった古いパソコンが倉庫にたまっていました。総務部の社員が、リサイクル業者に引き取ってもらおうとしたところ、情報システム担当者が待ったをかけました。中には、顧客の情報が入ったままのパソコンがあるかもしれなかったからです。</p>
+              <p>担当者は、データの消去を契約に含み、消去証明書を発行する業者を選び直しました。あわせて、パソコンの管理番号と消去証明書を照らし合わせて記録する手順を作りました。</p>
+            </div>
+          </div>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>物理破壊は、けがや発火の危険を伴います。特に、スマートフォンやノートパソコンの電池を傷つけると、発火するおそれがあります。自分で壊そうとせず、専門の業者や自治体の回収方法を利用してください。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ごみ箱や通常の削除、簡易的な初期化では、データの中身が残ることがある</li>
+            <li>暗号化消去は、鍵を消すことで、残ったデータを読めなくする。日頃の暗号化が備えになる</li>
+            <li>HDDは上書きが有効だが、SSDやUSBメモリは上書きだけでは残る場所がありうる</li>
+            <li>スマートフォンは、サインアウト、探す機能のオフ、カードの取り出しをしてから初期化する</li>
+            <li>会社の資産は自分で処分せず、組織の手順に従い、消去証明書などの記録を残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>通常の削除</dt><dd>ファイルシステムの管理情報から記録を外す操作。データの中身は残ることがある。</dd></div>
+            <div class="terms__item"><dt>上書き</dt><dd>データがあった場所に別のデータを書き込んで消す方法。HDDでは有効。</dd></div>
+            <div class="terms__item"><dt>暗号化消去</dt><dd>暗号化されたデータの鍵を消して、データを読めなくする方法。</dd></div>
+            <div class="terms__item"><dt>物理破壊</dt><dd>ストレージを壊して読み出せなくする方法。自分で行わず、専門の業者などを利用する。</dd></div>
+            <div class="terms__item"><dt>消去証明書</dt><dd>業者が、データの消去や媒体の破壊を行ったことを示す書類。会社の資産の処分で受け取り、保管する。<span class="terms__ref">→ 第19章・第34章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パソコンのごみ箱を空にすれば、削除したファイルのデータは完全に消え、読み出せなくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　通常の削除は、管理情報から記録を外すだけです。データの中身は、上書きされるまで残ることがあります。<a href="#remain">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SSDのデータ消去について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>HDDと同じく、全体を一度上書きすれば確実に消える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>簡易的な初期化をすれば、データは残らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>書き込む場所が内部で分散されるため、上書きだけでは残る場所がありうる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　SSDでは、製品が備える消去機能、暗号化消去、物理破壊などを検討します。<a href="#media">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「暗号化されたデータを読むための鍵を消して、データを読めなくする方法」を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>暗号化消去</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>通常の削除</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>同期</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　暗号化消去は、データを一つずつ上書きする必要がなく、短い時間で終わります。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">私物のスマートフォンを売る前に、まず行うべきことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>SDカードを入れたまま、すぐに初期化する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>バックアップと認証器の移行をし、サインアウトしてカードを取り出してから初期化する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>写真だけを削除して、そのまま渡す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　初期化しても、取り外せるカードのデータは消えません。認証器を移さずに初期化すると、アカウントにログインできなくなることがあります。<a href="#media">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社から貸与されたノートパソコンが古くなり、新しいものに交換されました。古いパソコンの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自分で初期化して、中古品店に売る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>自宅に持ち帰り、私物として使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>組織の手順に従って返却し、消去や廃棄の記録を残してもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　会社の資産は、利用者が自分で処分しません。組織の廃棄手順に従い、消去証明書などの記録を残します。<a href="#company">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>データの保管期限と安全な廃棄：第19章「データセキュリティ」</li>
+              <li>委託先との契約終了時のデータの扱い：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>これで第6章の各節は終わりです。章末ページで、第6章全体を振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST, SP 800-88 Rev. 2「Guidelines for Media Sanitization」（2025年9月公開）<a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">https://csrc.nist.gov/pubs/sp/800/88/r2/final</a>。Rev. 1（2014年）は廃止されています。</li>
+            <li>スマートフォンの初期化の手順や表示名は、OSの版や機種によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-09.html"><small>PREV</small>6.9 紛失・盗難時の対応</a>
+          <a class="next" href="ch06-summary.html"><small>NEXT</small>第6章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

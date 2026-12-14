@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.8 URL検査 | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="メールの本文や添付ファイルのリンクを、届いたときとクリックしたときに確かめる仕組み、リンクを書き換える方式の利点と副作用、QRコードや正規のファイル共有のサービス、確認の画面を使って検査を避ける手口、DNSフィルタリングやパスキーなどほかの守りとの重ね方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.8 URL検査</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.8</span>
+        </div>
+        <h1 class="article-hero__title">URL検査</h1>
+        <p class="article-hero__lead">7.4では、リンクの表示と行き先が別に決められることを学び、行き先を自分で確かめる方法を練習しました。しかし、人の目で毎回確かめるのには限りがあります。この節では、会社のメールの仕組みの側で、リンクの行き先を確かめる方法を学びます。リンクは、届いた後に行き先の中身が変わることがある、という点が鍵になります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#when">いつ確かめるのか</a></li>
+            <li><a href="#rewrite">リンクを書き換える方式</a></li>
+            <li><a href="#hard">検査しにくいリンク</a></li>
+            <li><a href="#layers">ほかの守りと重ねる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="when" aria-labelledby="h-when">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-when">いつ確かめるのか</h2></div>
+        <div class="article-content">
+          <p>MITRE ATT&amp;CKは、メールのリンクから悪意のあるサイトやファイルに誘う手口を、「Spearphishing Link」（T1566.002）としています。メールの仕組みがリンクを確かめる時点には、二つあります。</p>
+          <ul class="dot-list">
+          <li><b>届いたとき</b>：受信箱に入れる前に、リンクの行き先が危険と知られたものでないかを調べる</li>
+          <li><b>クリックしたとき</b>：利用者がリンクを開いた瞬間に、もう一度行き先を調べる</li>
+          </ul>
+          <p>届いたときだけでは足りない理由があります。攻撃者は、<span class="marker">届いた時点では何もないページや無害なページにしておき、受け取った人が開くころに中身を偽のログイン画面やマルウェアに替える</span>ことができます。MicrosoftのDefender for Office 365の「Safe Links」の説明にも、届いたときには正当だったリンクが後から悪用され、届いたときだけ調べる設定では見つけられなかった例が挙げられています。</p>
+          <figure class="figure figure--image" data-img="images/ch16/ch16-08-click.png">
+          <figcaption><span>図16-4</span>届いたときと、開くときに確かめる</figcaption>
+          <div class="figure__ph" role="img" aria-label="左の場面では、建物の受付の係が、届いた案内状に書かれた行き先の部屋を確かめ、その時点では空の会議室だったため通している。右の場面では、後日、案内状を持った社員がその部屋の扉を開けようとしたとき、扉の前の係が中をもう一度確かめ、中身が入れ替わっていたため社員を止めている。"><span class="en">IMAGE</span>画像準備中：ch16-08-click.png</div>
+          <p class="figure__note">届いたときに安全だった行き先も、開くときには変わっていることがあります。開くときにもう一度確かめると、後から替えられた行き先にも気付けます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rewrite" aria-labelledby="h-rewrite">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rewrite">リンクを書き換える方式</h2></div>
+        <div class="article-content">
+          <p>クリックしたときに確かめる方法の一つが、メールの中のリンクを、検査の仕組みを通るURLに<b>書き換えておく</b>方式です。利用者がリンクを開くと、まず検査の仕組みにつながり、そこで行き先を調べてから、安全なら本来の行き先に送り、危険なら警告の画面を出します。書き換えずに、対応したメールのアプリがクリックの時点で検査の仕組みに問い合わせる方式もあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-18　リンクを書き換える方式の利点と副作用</caption>
+          <thead><tr><th scope="col">利点</th><th scope="col">副作用と注意</th></tr></thead>
+          <tbody>
+          <tr><td>どのアプリや端末で開いても、検査の仕組みを通る</td><td>本文のURLが検査の仕組みのものに変わり、本来の行き先のドメインを目で確かめにくくなる。社員への説明を変える必要がある</td></tr>
+          <tr><td>誰が、いつ、どのリンクを開いたかの記録が残り、後から危険とわかったリンクを開いた人を探せる</td><td>記録には社員の行動が残る。目的と見られる人を決めて説明する（15.6）</td></tr>
+          <tr><td>警告の画面から先に進めないように設定できる</td><td>先に進める設定にすると、急いでいる人は警告を読まずに進む。業務のリンクの誤検知には相談の窓口を用意する</td></tr>
+          <tr><td>—</td><td>書き換えるとDKIMの署名が合わなくなることがある（16.4）。転送や返信のときの扱いは製品によって違う</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>リンクが会社の検査の仕組みのURLに書き換わっているメールは、会社が安全を確かめたメールだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>書き換えは、開くときに確かめるための準備で、安全の保証ではありません。検査の仕組みも、まだ知られていない新しい偽サイトは見逃すことがあります。ログインや支払いを求められたら、7.1で学んだとおり、リンクを使わずに公式の経路から開きます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="hard" aria-labelledby="h-hard">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-hard">検査しにくいリンク</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、検査の仕組みを避ける形も使います。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-19　検査しにくいリンクの形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">検査しにくい理由</th><th scope="col">関係する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">画像の中のQRコード</th><td>本文に文字のリンクがない。読み取ったスマートフォンは、会社のパソコンの守りの外にあることが多い</td><td>7.5</td></tr>
+          <tr><th scope="row">添付ファイルの中のリンク</th><td>PDFや文書の中にリンクやQRコードを置く。添付ファイル自体には悪い動きがない</td><td>7.4、16.7</td></tr>
+          <tr><th scope="row">正規のサービスの上の偽ページ</th><td>ファイル共有やフォーム作成などの正規のサービスのドメインのため、ドメインの評判では止めにくい</td><td>7.4</td></tr>
+          <tr><th scope="row">転送を重ねたURL、短縮URL</th><td>いくつものURLを経由して、最後の行き先を隠す</td><td>7.4</td></tr>
+          <tr><th scope="row">確認の画面の後ろの偽ページ</th><td>「ロボットではありません」などの確認の画面を先に置き、検査の仕組みが中を見られないようにする。検査の仕組みと人とで、別の中身を見せることもある</td><td>7.6</td></tr>
+          </tbody></table></div>
+          <p>検査の仕組みによっては、画像の中のQRコードを読み取って調べたり、添付ファイルの中のリンクを調べたりできるものもあります。それでも、<span class="marker">メールの中だけで、すべてのリンクを見つけて確かめることはできない</span>と考えておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">ほかの守りと重ねる</h2></div>
+        <div class="article-content">
+          <p>リンクの検査をすり抜けた場合に備えて、開いた後の守りを重ねます。</p>
+          <ul class="dot-list">
+          <li><b>名前を調べる段階で止める</b>：DNSフィルタリング（15.7）は、メール以外から開いたリンクにも効く</li>
+          <li><b>ブラウザーとWebのフィルタリング</b>：ブラウザーの危険なサイトの警告、出入口の機器のWebのフィルタリング（15.6）</li>
+          <li><b>入力しても使えないログインにする</b>：パスキー（5.8）はフィッシング耐性を持ち、偽サイトでは使えない。パスワードマネージャーが自動入力しないことも合図になる（7.11）</li>
+          <li><b>報告してもらう</b>：社員が怪しいメールを報告する簡単な方法を用意する。報告を受けたら、同じメールがほかの社員に届いていないかを調べ、消す（16.10）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">リンクが変わって見える理由を説明する</p>
+          <p>16.7で契約したクラウドのメールサービスの追加の機能には、クリックしたときにリンクを確かめる機能も含まれていました。情報システム担当者は、社内どうしのメールを含めて有効にし、警告の画面から先に進めない設定にしました。警告の画面には、情報システム担当者の連絡先を表示しました。</p>
+          <p>有効にする前に、全社員に案内を出しました。「メールのリンクの表示が、会社の検査の仕組みのURLに変わって見えます。これは開くときにもう一度確かめるためで、安全の保証ではありません。ログインや支払いは、これまでどおり、リンクを使わずに会社のブックマークや公式のアプリから開いてください」。7.5のQRコードのメールの件を受けて、QRコードを含むメールも、これまでどおり報告の対象にしました。</p>
+          <p>メールの仕組みの、リンクを開いた記録と警告を出した記録は、DNSフィルタリングの記録（15.7）と同じく、相談先の監視に送ることにしました。記録の目的と見られる人は、社員への説明の文書に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>メールのリンクは、届いたときに加えて、クリックしたときにも確かめる。届いた後に行き先の中身を替えられるから</li>
+            <li>リンクを書き換える方式は、どこで開いても検査を通せるが、行き先を目で確かめにくくなる。書き換えは安全の保証ではない</li>
+            <li>画像の中のQRコード、添付ファイルの中のリンク、正規のサービスの上の偽ページ、確認の画面の後ろの偽ページは検査しにくい</li>
+            <li>リンクの検査をすり抜けた場合に備えて、DNSフィルタリング、ブラウザーの警告、パスキー、社員からの報告を重ねる</li>
+            <li>リンクを開いた記録は、後から危険とわかったリンクを開いた人を探すのに使える。目的と見られる人を決めて説明する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>URL検査</dt><dd>メールのリンクの行き先が危険でないかを、届いたときやクリックしたときに調べる仕組み。</dd></div>
+            <div class="terms__item"><dt>クリック時の確認<small>time-of-click protection</small></dt><dd>利用者がリンクを開いた時点で、行き先をもう一度調べること。</dd></div>
+            <div class="terms__item"><dt>URLの書き換え</dt><dd>メールのリンクを、検査の仕組みを通るURLに置き換えておく方式。</dd></div>
+            <div class="terms__item"><dt>Spearphishing Link<small>T1566.002</small></dt><dd>MITRE ATT&amp;CKで、メールのリンクから悪意のあるサイトやファイルに誘う手口。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">メールのリンクを、届いたときだけでなく、クリックしたときにも確かめる理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>クリックしたときのほうが、メールの本文が読みやすいから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>届いた時点では無害なページでも、開くころに中身を替えられることがあるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>届いたときに確かめると、メールが必ず届かなくなるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者は、届いた後に行き先の中身を偽のログイン画面などに替えることがあります。<a href="#when">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">メールのリンクが会社の検査の仕組みのURLに書き換わっていれば、そのリンクの先は安全だと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　書き換えは開くときに確かめるための準備で、安全の保証ではありません。ログインや支払いは公式の経路から開きます。<a href="#rewrite">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">メールの仕組みのリンクの検査で見つけにくい形として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>本文に文字で書かれた、危険と知られたドメインのURL</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社内の決まったWebサイトへのリンク</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>画像の中のQRコードや、確認の画面の後ろに置かれた偽ページ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　本文に文字のリンクがない形や、検査の仕組みに中を見せない形は、検査しにくくなります。<a href="#hard">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">リンクの検査をすり抜けた偽のログイン画面に、社員が気付かずにたどり着いた場合に備える仕組みとして、最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>DNSフィルタリングで危険なドメインの名前の解決を止め、パスキーなど偽サイトでは使えないログインにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社員に、URLを毎回よく見るよう注意するだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>リンクの検査を止めて、社員の判断に任せる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　リンクの検査だけに頼らず、開いた後の守りを重ねます。<a href="#layers">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、クリックしたときにリンクを確かめる機能を有効にします。社員への案内として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>「リンクが書き換わったので、これからはどのリンクも安心して開いてよい」と案内する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>案内せずに有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>リンクの表示が変わって見える理由を説明し、安全の保証ではないこと、ログインや支払いは公式の経路から開くことを伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　書き換えで行き先を目で確かめにくくなるため、社員への説明を変える必要があります。<a href="#rewrite">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フィッシング耐性のある認証：<a href="ch05-08.html">5.8 パスキー</a></li>
+              <li>記録の監視と分析：第23章「ログ管理とセキュリティ監視」</li>
+              <li>フィッシング訓練と報告しやすい文化：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>添付ファイルもリンクもない、文章だけのメールもあります。次の節では、差出人や取引の流れを偽るなりすましに、受け取る側と送る側の両方から備える方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Safe Links」（Microsoft Learn、2026年12月5日確認、https://learn.microsoft.com/en-us/defender-office-365/safe-links-about）：リンクを書き換えてクリックしたときに確かめる方式、書き換えずにクリック時に問い合わせる方式、届いたときには正当だったリンクが後から悪用された例、警告の画面から先に進めない設定、クリックの記録、組織の表示を入れた警告の画面。製品名は仕組みを理解するための例として挙げています</li>
+            <li>「Phishing: Spearphishing Link (T1566.002)」（MITRE ATT&amp;CK、v20.1、https://attack.mitre.org/techniques/T1566/002/）</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-07.html"><small>PREV</small>16.7 添付ファイル対策</a>
+          <a class="next" href="ch16-09.html"><small>NEXT</small>16.9 なりすまし対策</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

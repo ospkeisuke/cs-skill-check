@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.11 法務・警察との連携 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フォレンジックの結果と証拠を、法的な判断と手続きに生かすための、弁護士と警察との連携を学びます。いつ誰と連携するか、弁護士と進めること、警察への相談と証拠の渡し方、社員や取引先の情報を調べるときの配慮、インシデントの前に調査に備えておくことを確かめ、あおば商事が警察に証拠の写しを渡し、調査に備える一覧を作って章をまとめるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.11 法務・警察との連携</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.11</span>
+        </div>
+        <h1 class="article-hero__title">法務・警察との連携</h1>
+        <p class="article-hero__lead">フォレンジックで明らかにした事実は、個人情報保護委員会への報告、取引先との契約上の対応、警察の捜査、場合によっては裁判に使われます。そのとき、証拠の集め方と扱いの確かさが問われます。この節では、弁護士と警察との連携の進め方と、インシデントの前に調査に備えておくことを学び、章をまとめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#when">いつ、誰と連携するか</a></li>
+            <li><a href="#lawyer">弁護士と進める</a></li>
+            <li><a href="#police">警察に相談し、証拠を渡す</a></li>
+            <li><a href="#privacy">社員と取引先の情報を扱う</a></li>
+            <li><a href="#readiness">調査に備える</a></li>
+            <li><a href="#aoba">警察への証拠の写しと、調査に備える一覧</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="when" aria-labelledby="h-when">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-when">いつ、誰と連携するか</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-86は、フォレンジックの進め方を当てはめる前に、管理者と法務の担当に相談し、関係する法令に合っているかを確かめるよう勧めています。調査は、技術の担当だけで進めるものではありません。表25-28は、フォレンジックの調査で連携する主な相手です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-28　フォレンジックの調査で連携する主な相手</caption>
+          <thead><tr><th scope="col">相手</th><th scope="col">連携する場面</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">顧問の弁護士</th><td>報告や通知の要否、契約上の義務、社員を調べる範囲、警察への証拠の渡し方、報告書の書き方</td><td>24.9、この節</td></tr>
+          <tr><th scope="row">警察</th><td>不正アクセスやマルウェアなどの犯罪の被害の相談・通報。捜査への協力</td><td>24.9、この節</td></tr>
+          <tr><th scope="row">個人情報保護委員会</th><td>個人データの漏えい等の速報と確報</td><td>24.9</td></tr>
+          <tr><th scope="row">IPA</th><td>コンピューターウイルスや不正アクセスの届出</td><td>24.9</td></tr>
+          <tr><th scope="row">取引先</th><td>預かった情報や、取引先の担当者の情報に影響があるとき。契約で決めた報告</td><td>24.10、第34章</td></tr>
+          <tr><th scope="row">JPCERT/CCなどの専門の組織</th><td>攻撃の技術の情報の共有</td><td>24.11、25.9</td></tr>
+          </tbody></table></div>
+          <p>個人情報保護委員会のガイドラインは、サイバー攻撃で個人データの漏えいのおそれに当たり得る例として、データが盗まれた跡が見つかった場合や、<span class="marker">情報を盗む振る舞いがわかっているマルウェアの感染が確かめられた場合、マルウェアを操るサーバーとして知られた宛先への通信が確かめられた場合</span>などを挙げています。フォレンジックとマルウェア解析の結果は、こうした判断の材料そのものです。社員による持ち出しの事案についても、通常の業務で必要としないアクセスでデータが盗まれた跡が見つかった場合を、例に挙げています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lawyer" aria-labelledby="h-lawyer">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lawyer">弁護士と進める</h2></div>
+        <div class="article-content">
+          <p>弁護士には、結論が出てからではなく、<b>調査を始める時点</b>で相談します。早く相談すると、後から「その集め方では使えない」「その書き方では誤解される」と言われることを防げます。弁護士と確かめる主なことは、次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>調べる範囲</b>：社員の端末やメールボックスを、どの範囲まで、どの手続きで調べてよいか。就業規則や端末利用規程に何が書かれているか</li>
+          <li><b>報告と通知</b>：個人情報保護委員会への報告と本人への通知、取引先への契約上の報告の要否と期限（24.9、24.10）</li>
+          <li><b>警察への相談と証拠の渡し方</b>：何を、どの形で、誰が渡すか</li>
+          <li><b>報告書と外への説明</b>：事実と判断の書き分け、外に出す文書の表現（25.10）</li>
+          <li><b>争いへの備え</b>：取引先との争いや、攻撃者以外の人の責任が問われる場合に備えて、残すもの</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="police" aria-labelledby="h-police">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-police">警察に相談し、証拠を渡す</h2></div>
+        <div class="article-content">
+          <p>不正アクセスやマルウェアによる被害は、犯罪の被害でもあります。警察庁は、事業者がサイバー攻撃を受けたときの窓口として、都道府県警察の「法人専用相談・通報窓口 サイバー被害110番」を案内しています。警察庁のランサムウェアの被害の防止対策のページは、被害に遭ったら警察に通報・相談し、捜査に協力することを求め、調査に必要な記録が消えることがあるため、機器の電源を落とさないよう呼びかけています。</p>
+          <p>警察に証拠を渡す方法には、会社が任意に提出する方法と、裁判官の令状に基づく手続きがあります。2026年12月9日にe-Govで確かめた刑事訴訟法には、所有者などが任意に提出した物を、捜査機関が預かる（領置する）ことができる規定（第221条）や、令状による差押えと、電磁的記録を提供させる命令（電磁的記録提供命令）の規定があります。どの方法で求められているかを確かめ、弁護士と相談して応じます。</p>
+          <ol class="steps">
+          <li><div><b>求められているものを確かめる</b><span>どの機器、写し、記録を、どの期間について、何のために求めているか。任意の提出の依頼か、令状に基づくものか。</span></div></li>
+          <li><div><b>渡すものを決める</b><span>元の機器を渡すか、写しを渡すか。写しを渡すなら、保管用の写しから新しく写しを作り、ハッシュ値を確かめる（25.2）。会社の調査と復旧に要るものを手元に残せるかも相談する。</span></div></li>
+          <li><div><b>渡したことを記録する</b><span>記録票に、渡したもの、ハッシュ値、受け取った警察官の名前と所属、日時を書き、受け取りの書面をもらう（25.3）。</span></div></li>
+          <li><div><b>渡した後の連絡の窓口を決める</b><span>会社側の窓口（総務部長など）を一人に決め、追加の依頼や返却の連絡を受ける。</span></div></li>
+          </ol>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>攻撃者を自分たちで突き止めようとして、攻撃者のサーバーにつないだり、攻撃者に連絡したり、相手の機器に入り込んだりしないでください。それ自体が法令に触れるおそれがあり、捜査を妨げることもあります。攻撃者が誰かを明らかにするのは、捜査機関の仕事です（25.1）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="privacy" aria-labelledby="h-privacy">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-privacy">社員と取引先の情報を扱う</h2></div>
+        <div class="article-content">
+          <p>フォレンジックの証拠には、調べたいこと以外の情報も多く含まれます。会社の端末でも、社員の私的なWebの閲覧やメッセージが残っていることがあります。取引先の担当者の個人の情報や、取引先から預かった秘密の情報も含まれます。</p>
+          <ul class="dot-list">
+          <li><b>目的と範囲を決めて調べる</b>：調査の問いに関係する時間帯、フォルダー、記録に絞る。範囲を広げるときは、理由を記録して承認を得る</li>
+          <li><b>見る人を絞る</b>：証拠と作業用の写しを見られる人を、調査の担当に絞る（25.3）</li>
+          <li><b>本人に説明する</b>：社員の端末を調べたときは、何を、なぜ調べたかを、決めた人から本人に説明する</li>
+          <li><b>終わった後の扱いを決める</b>：保管する期間、返す、消す、警察に渡すを決め、記録する（19.9）</li>
+          </ul>
+          <p>社員による内部不正が疑われる調査では、なおさら慎重さが要ります。IPAの「組織における内部不正防止ガイドライン」（第5版、2022年4月公開、2026年11月10日最終更新）は、事後対策を対策の観点の一つとし、セキュリティの技術を当てはめるときの個人情報に配慮した運用のあり方も示しています。<span class="marker">社員を調べる範囲と手続きは、インシデントが起きる前に規程で決め、社員に知らせておく</span>ことが大切です。詳しい法令は、第33章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="readiness" aria-labelledby="h-readiness">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-readiness">調査に備える</h2></div>
+        <div class="article-content">
+          <p>この章で見てきたように、フォレンジックで答えられるかどうかは、インシデントが起きる前の備えで大きく変わります。記録が残っていなければ調べられず、鍵の取り出し方が決まっていなければ写しを読めず、頼む先が決まっていなければ取りかかれません。インシデントの前に、調査に必要なものをそろえておくことを、<b>フォレンジックへの備え</b>（フォレンジックレディネス）と呼びます。</p>
+          <ul class="dot-list">
+          <li><b>記録</b>：答えたい問いに答えられる記録が、十分な期間、機器の外に残るか（22.8、23.2）。時刻がそろっているか（23.4）</li>
+          <li><b>鍵と権限</b>：回復キー、端末ごとの管理者のパスワード、クラウドのスナップショットを作る権限を、夜間でも決めた人が取り出せるか（14.6、14.8、18.12）</li>
+          <li><b>頼む先</b>：フォレンジックを頼む先、連絡の方法、費用の決め方が決まっているか（25.1）</li>
+          <li><b>手順と道具</b>：記録票のひな形、封印袋、きれいな媒体、予備の端末が用意され、プレイブックに書かれているか（24.14）</li>
+          <li><b>決まり</b>：社員の端末を調べる範囲と手続き、弁護士と警察への連絡の順番が決まっているか</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">警察への証拠の写しと、調査に備える一覧</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「初期化していたら、取引先に何も言えなかった」</p>
+          <p>月曜日の午後、総務部長と担当者は、顧問の弁護士に電話で相談しました。弁護士の助言を受けて、警察の法人専用の窓口に相談し、IPAに届出をしました。木曜日には、ファイルサーバーから写された214件に取引先の担当者63人の情報が含まれていたことから、不正の目的をもって行われたおそれのある漏えい等に当たり得ると判断し、担当者が知った月曜日の深夜を起算点として、個人情報保護委員会に速報を出しました。確報は、調査報告書の版に合わせて60日以内に出す予定を、対応の記録に書きました。</p>
+          <p>警察からは、端末の写しと記録の提出を求められました。総務部長は、弁護士と相談して任意に提出することにし、相談先が保管用の写しから新しく作った写し（E-01、E-03、E-04、E-06）を、ハッシュ値を確かめて新しい媒体に入れ、記録票に書いたうえで、警察官に手渡して受け取りの書面をもらいました。元の写しとパソコンは、相談先の保管庫に残しました。</p>
+          <p>営業部長は、24.12で用意することにした通知の文のひな形をもとに、取引先27社に連絡し、63人への本人ごとの通知の文書を送りました。図面を預かっていた3社には、契約で決めた窓口に、わかったこととわからないことを分けて伝えました。社員には、総務部長が、パソコンのどの範囲を調べたか（金曜日の午後と月曜日の深夜の前後と、関係するフォルダーと記録だけ）を説明しました。</p>
+          <p>調査報告書 第1版を受け取った後、担当者は、相談先と、この調査で困ったことと助かったことを振り返り、表25-29の一覧を作りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-29　あおば商事の調査に備える一覧</caption>
+          <thead><tr><th scope="col">備え</th><th scope="col">今回わかったこと</th><th scope="col">決めたこと</th><th scope="col">持ち主と期限</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">記録</th><td>営業所のルーターの通信の記録は機器の中に3日だけ。拒否されたセッションによるログインの試みは知らせの対象外</td><td>営業所のルーターの記録を相談先のSIEMに送る。拒否されたセッションによるログインの試みを知らせる規則を加える</td><td>担当者と相談先、1か月</td></tr>
+          <tr><th scope="row">時刻</th><td>すべての機器の時計のずれが1秒未満で、そろえる手間がなかった（23.4）</td><td>今の取り決めを続ける</td><td>担当者、毎月</td></tr>
+          <tr><th scope="row">鍵と権限</th><td>回復キーと端末ごとの管理者のパスワードを決めた2人が取り出せ、記録も残った（14.6、14.8）</td><td>取り出しの手順に、相談先への手渡しの方法を加える</td><td>担当者、2週間</td></tr>
+          <tr><th scope="row">頼む先</th><td>相談先がフォレンジックまで行えたため、当日の午後に取りかかれた</td><td>フォレンジックの作業と費用の決め方を、相談先との取り決めの文書に書く</td><td>総務部長、1か月</td></tr>
+          <tr><th scope="row">手順と道具</th><td>記録票のひな形がなく、相談先のものを使った</td><td>記録票のひな形を「インシデント対応の手引き」に加え、PB-03に「写しを取る前に作り直さない」「機器の中だけの記録を最初に書き出す」を加える</td><td>担当者、2週間</td></tr>
+          <tr><th scope="row">決まり</th><td>社員の端末を調べる範囲の決まりがなく、その場で弁護士と決めた</td><td>会社の端末を調べる範囲と手続きを、端末利用規程の改定（14.11、17.11）に加える</td><td>総務部長、3か月</td></tr>
+          <tr><th scope="row">入口</th><td>全面的な許可リストが記録だけの段階で、止められるはずのプログラムが動いた。PDFをまとめる道具がなく、社員が無料のソフトを探した</td><td>許可リストを、業務に要るソフトを確かめてから強制に切り替える。PDFをまとめる道具を会社の配布の画面に置く</td><td>担当者と相談先、1か月。担当者、1週間</td></tr>
+          </tbody></table></div>
+          <p>社長は、一覧を読んで言いました。「あの朝、初期化していたら、取引先に何を伝えればいいかも、何を直せばいいかもわからなかったな」。社長は、一覧の決めたことと期限を承認し、調査に備える一覧を、13.11の四半期ごとの相談先との見直しの決まった項目にしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>調査は、技術の担当だけでなく、弁護士、警察、個人情報保護委員会、IPA、取引先、専門の組織と連携して進める。フォレンジックとマルウェア解析の結果は、漏えいのおそれの判断の材料になる</li>
+            <li>弁護士には調査を始める時点で相談し、調べる範囲、報告と通知、証拠の渡し方、報告書と外への説明、争いへの備えを確かめる</li>
+            <li>警察には被害を相談・通報し、捜査に協力する。証拠は、任意の提出か令状に基づくものかを確かめ、写しのハッシュ値を確かめて記録票に書き、受け取りの書面をもらう。自分たちで攻撃者を追わない</li>
+            <li>社員や取引先の情報は、目的と範囲を決めて調べ、見る人を絞り、本人に説明し、終わった後の扱いを決める。社員を調べる範囲と手続きは前もって規程で決める</li>
+            <li>記録、鍵と権限、頼む先、手順と道具、決まりを、インシデントの前にそろえておく（フォレンジックへの備え）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>任意の提出<small>voluntary submission</small></dt><dd>会社などが、求めに応じて証拠を自ら捜査機関に渡すこと。刑事訴訟法には、任意に提出した物を領置する規定がある。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>電磁的記録提供命令</dt><dd>刑事訴訟法に定められた、電磁的記録を提供させる命令。令状に基づいて行われる。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>フォレンジックへの備え<small>forensic readiness</small></dt><dd>調査に必要な記録、鍵と権限、頼む先、手順と道具、決まりを、インシデントの前にそろえておくこと。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>内部不正の調査</dt><dd>社員や委託先の人による決まりに反した持ち出しや削除を調べること。範囲と手続きを前もって規程で決める。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">弁護士に相談する時期として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>調査を始める時点で相談し、調べる範囲、報告と通知、証拠の渡し方などを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>調査報告書がすべてできあがってから、最後に一度だけ見てもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>裁判になったときだけ相談する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　早く相談すると、後から「その集め方では使えない」と言われることを防げます。<a href="#lawyer">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">警察から、調べた端末の写しの提出を求められました。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>求められた日のうちに、保管用の写しをそのまま渡し、手元には何も残さない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>弁護士に相談せず、担当者の判断で、元の機器だけを渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>任意の提出か令状に基づくものかを確かめ、弁護士と相談し、保管用の写しから作った写しのハッシュ値を確かめて記録票に書き、受け取りの書面をもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　渡したもの、ハッシュ値、受け取った人、日時を記録し、会社側の窓口を一人に決めます。<a href="#police">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">攻撃者のサーバーがわかったら、会社の担当者がそのサーバーにつないで、攻撃者が誰かを調べるべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　それ自体が法令に触れるおそれがあり、捜査を妨げることもあります。攻撃者を明らかにするのは捜査機関の仕事です。<a href="#police">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社員の会社のパソコンを調べるときの配慮として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>会社の端末なので、社員の私的な閲覧の記録も含めて、すべてを詳しく見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>調査の問いに関係する時間帯と記録に絞り、見る人を絞り、何をなぜ調べたかを本人に説明する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員に知られないよう、調べたことは本人に伝えない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　社員を調べる範囲と手続きは、インシデントの前に規程で決め、社員に知らせておきます。<a href="#privacy">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事は、調査の後に「調査に備える一覧」を作り、四半期ごとの見直しの項目にしました。この一覧の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>調査はもう終わったので、次のインシデントのときに必要なものをその場で考えればよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>一覧は相談先に任せ、会社では持たない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>フォレンジックで答えられるかは起きる前の備えで決まるため、記録、鍵と権限、頼む先、手順と道具、決まりを前もってそろえ、持ち主と期限を付けて確かめ続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社長は「初期化していたら、取引先に何を伝えればいいかもわからなかった」と振り返りました。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>経営層への報告と、個人情報保護委員会・警察・IPAへの報告と届け出：<a href="ch24-09.html">24.9 関係部署・経営層への報告</a></li>
+              <li>取引先への連絡：<a href="ch24-10.html">24.10 顧客・取引先への連絡</a></li>
+              <li>個人情報保護法、不正アクセス禁止法、刑事手続と証拠の法令：第33章「法令・規格・コンプライアンス」</li>
+              <li>調べる範囲を決める規程：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>この章では、インシデントで何が起きたのかを、変えずに残した証拠で明らかにし、伝える方法を学びました。章末のページで、章全体を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-86 Guide to Integrating Forensic Techniques into Incident Response」（NIST、2006年8月、https://csrc.nist.gov/pubs/sp/800/86/final）：管理者と法務の担当に相談してから当てはめること</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」（個人情報保護委員会、2026年12月9日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：サイバー攻撃で漏えいのおそれに当たり得る例（データが窃取された痕跡、情報を窃取する振る舞いが判明しているマルウェアの感染、C&Cサーバーとして知られたIPアドレス・FQDNへの通信など）、従業者による持ち出しの例、速報と確報の期限と起算点</li>
+            <li>「サイバー事案に関する相談・通報窓口」（警察庁、2026年12月9日確認、https://www.npa.go.jp/bureau/cyber/soudan.html）：事業者向けの法人専用相談・通報窓口 サイバー被害110番</li>
+            <li>「ランサムウェア被害防止対策」（警察庁、2026年12月9日確認、https://www.npa.go.jp/bureau/cyber/countermeasures/ransom.html）：ログの取得、電源を落とさないこと、警察への通報・相談と捜査への協力</li>
+            <li>「刑事訴訟法」（昭和23年法律第131号、e-Gov法令検索、2026年12月9日確認、https://laws.e-gov.go.jp/law/323AC0000000131）：第221条（任意に提出した物の領置）、第218条による差押えと電磁的記録提供命令（第222条の準用の規定で確認）。手続きの詳しい扱いは、弁護士と確かめる</li>
+            <li>「組織における内部不正防止ガイドライン」（IPA、第5版、2022年4月6日公開・2026年11月10日最終更新、https://www.ipa.go.jp/security/guide/insider.html）：10の観点（事後対策を含む）と33項目の対策、個人情報に配慮した運用</li>
+            <li>表25-28、表25-29は、この本での整理です。CASEは、説明のための架空の会社の例です。個人情報保護法の報告の要否の判断は、個別の事案ごとに行うもので、CASEの判断は説明のための例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-10.html"><small>PREV</small>25.10 調査報告書の作成</a>
+          <a class="next" href="ch25-summary.html"><small>NEXT</small>第25章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

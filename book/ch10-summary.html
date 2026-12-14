@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第10章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第10章「マルウェア」の内容を振り返り、章全体の重要用語、確認問題、自分の端末の表示を確かめるだけで安全に取り組める実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">CHAPTER 10 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第10章のまとめと確認</h1>
+        <p class="article-hero__lead">第10章では、マルウェアの広がり方、入った後にすること、隠れ方を整理し、感染の経路、兆候、初動、解析の考え方を学びました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch10-01.html"><span class="recap__no">10.1</span><span class="recap__title">マルウェアとは何か</span><span class="recap__text">マルウェアは、広がり方、すること、隠れ方の三つの軸で整理できる。届く、動く、居座る、つながる、目的を果たす、の段階ごとに、止める仕組みと気付く仕組みを置く。</span></a></li>
+            <li><a href="ch10-02.html"><span class="recap__no">10.2</span><span class="recap__title">ウイルスとワーム</span><span class="recap__text">ウイルスは宿主が実行されて動き、人の手で広がる。ワームはネットワークを伝って自分で広がる。ワームには、更新、不要なサービスの停止、ネットワークの区切りで備える。</span></a></li>
+            <li><a href="ch10-03.html"><span class="recap__no">10.3</span><span class="recap__title">トロイの木馬</span><span class="recap__text">役に立つふりをして、利用者自身に入れさせる。公式の入手先から入れ、普段は管理者権限を使わない。見知らぬ相手に言われた遠隔操作のソフトは入れない。</span></a></li>
+            <li><a href="ch10-04.html"><span class="recap__no">10.4</span><span class="recap__title">ランサムウェア</span><span class="recap__text">いまの被害の多くは、侵入して権限を奪い、盗んでから暗号化する侵入型。身代金を払っても復号の保証はない。書き換えられないバックアップとログで備える。</span></a></li>
+            <li><a href="ch10-05.html"><span class="recap__no">10.5</span><span class="recap__title">スパイウェア</span><span class="recap__text">気付かれずに情報を盗む。Cookieを盗まれると多要素認証を通らずに使われることがある。盗まれたら、パスワードの変更とセッションの終了の両方を行う。</span></a></li>
+            <li><a href="ch10-06.html"><span class="recap__no">10.6</span><span class="recap__title">キーロガー</span><span class="recap__text">入力を記録する仕組みは、端末の中、キーボードとの間、Webページの中に置かれる。パスキーは入力から盗まれる値がないが、端末を守る対策は別に必要。</span></a></li>
+            <li><a href="ch10-07.html"><span class="recap__no">10.7</span><span class="recap__title">ボットネット</span><span class="recap__text">乗っ取られた機器が、指令サーバーの指示で一斉に動く。IoT機器は感染に気付きにくい。初期のパスワードを変え、ファームウェアを更新し、つながる機器を把握する。</span></a></li>
+            <li><a href="ch10-08.html"><span class="recap__no">10.8</span><span class="recap__title">ルートキット</span><span class="recap__text">OSの深いところに入り込み、異常がないように見せかける。起動の段階で守り、見つかったら端末を再構築する。</span></a></li>
+            <li><a href="ch10-09.html"><span class="recap__no">10.9</span><span class="recap__title">ファイルレスマルウェア</span><span class="recap__text">正規の道具とメモリを使い、ファイルの検査に引っかかりにくくする。利用者に貼り付けさせる手口もある。ファイルではなく、動きを見る。</span></a></li>
+            <li><a href="ch10-10.html"><span class="recap__no">10.10</span><span class="recap__title">マルウェアの感染経路</span><span class="recap__text">利用者の操作がきっかけになる経路と、操作なしに届く経路がある。侵入型の攻撃では、攻撃者がマルウェアを自分の手で置く。</span></a></li>
+            <li><a href="ch10-11.html"><span class="recap__no">10.11</span><span class="recap__title">感染の兆候</span><span class="recap__text">手がかりの多くには別の原因もあり、兆候がないことは安全の証拠にならない。手がかりの重なりを見て、早く、気軽に伝える。</span></a></li>
+            <li><a href="ch10-12.html"><span class="recap__no">10.12</span><span class="recap__title">感染時の初動対応</span><span class="recap__text">切り離す。電源は切らない。触らずに報告する。担当者は範囲を確かめ、バックアップとアカウントを守り、原因を塞いでから作り直す。</span></a></li>
+            <li><a href="ch10-13.html"><span class="recap__no">10.13</span><span class="recap__title">マルウェア解析の概要</span><span class="recap__text">表層解析、動的解析、静的解析で、何をするものかを明らかにし、IOCで範囲を調べる。検査サービスに上げる前に、まずハッシュ値で調べる。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>マルウェアは、どのような道筋で入り込み、端末の中で何をするのでしょうか。感染に気付いたとき、何を確かめ、どう動けばよいのでしょうか。</p>
+          <p>マルウェアは、メールやWebサイト、偽のダウンロード、ネットワークを通じた侵入など、いくつもの経路から届きます（10.10）。届いた後は、動き、居座り、隠れ、攻撃者とつながってから、暗号化する、盗む、広がる、ほかを攻撃する、という目的を果たします（10.1〜10.9）。種類の名前は、この流れのどこかの特徴を表しているにすぎません。</p>
+          <p>答えは、<span class="marker">種類を見分けることより、マルウェアが通る段階のそれぞれに、止める仕組みと気付く仕組みを置き、気付いたら「検出して終わり」にせず、まだ動いているものがないかを確かめる</span>ことです。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表10-20　マルウェアの段階と、あおば商事が見直したこと</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">マルウェアがすること</th><th scope="col">あおば商事が見直したこと</th><th scope="col">学んだ節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">届く</th><td>共有リンクや請求書に見せかけて、ファイルをダウンロードさせる</td><td>共有リンクを開くときも行き先のドメイン名を確かめるよう、実物の画面で全社に知らせた。ショートカットのファイルが動かない設定を検討することにした</td><td>10.10</td></tr>
+                <tr><th scope="row">動く</th><td>利用者に入れさせる。更新されていない機器の脆弱性を突く</td><td>使ってよいソフトの一覧を作った。サポートの切れたパソコンを外し、つなぐ機器を台帳に載せる取り決めをした</td><td>10.2、10.3</td></tr>
+                <tr><th scope="row">居座る・隠れる</th><td>再起動しても動くように登録し、異常がないように見せる</td><td>「削除しました」の後も続く通信から調査を頼み、残っていた登録を見つけて、端末を再構築した</td><td>10.8、10.11、10.12</td></tr>
+                <tr><th scope="row">つながる</th><td>指令サーバーと通信し、指示を受け取る</td><td>ルーターの通信の記録で気付いた。業者が設置した録画機のパスワードとファームウェアを確かめ、一覧に加えた</td><td>10.7、10.11</td></tr>
+                <tr><th scope="row">目的を果たす</th><td>暗号化する。パスワードやCookieを盗む</td><td>バックアップの装置を専用のアカウントにし、取り外す世代を加えた。ブラウザーの私用のアカウントとパスワードの保存を使えないようにした</td><td>10.4、10.5</td></tr>
+                <tr><th scope="row">気付いた後</th><td>（守る側の行動）</td><td>「切り離す。電源は切らない。触らずに報告する」のカードを置いた。ファイルは上げずに、まずハッシュ値で調べる順番を手順書に加えた</td><td>10.12、10.13</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「削除できたのなら、もう終わりだよね」と言いました。しかし、ウイルス対策ソフトが削除したのは、最初に届いた部品だけでした。最初の部品は、別のプログラムを呼び込むための登録を、すでに残していました（10.12）。そして、「ウイルス対策ソフトを入れているのに、どうして入ってきたのか」という疑問には、6.2で学んだとおり、一つの層だけでは防ぎきれないから、と答えられます。だからこそ、経路の対策、動きを見る仕組み、記録、そして社員の早い報告を重ねます。</p>
+          <p>この出来事で被害を小さくできたのは、社員がすぐに報告し、担当者が警告の後の通信を確かめたからです。マルウェアへの守りは、製品を入れることで終わりではなく、<b>気付いた人が早く伝え、伝えられた人が確かめる</b>仕組みで完成します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルウェア</dt><dd>利用者や端末に害を与える目的で作られたソフトウェアやファームウェアの総称。<span class="terms__ref"><a href="ch10-01.html#what">10.1</a></span></dd></div>
+            <div class="terms__item"><dt>永続化</dt><dd>再起動しても動き続けるように、マルウェアが自分を登録すること。<span class="terms__ref"><a href="ch10-01.html#stages">10.1</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>ワーム</dt><dd>単独で動き、ネットワークを通じて、人の操作なしにほかのコンピューターへ広がるマルウェア。<span class="terms__ref"><a href="ch10-02.html#worm">10.2</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>トロイの木馬</dt><dd>役に立つふりをして利用者自身に入れさせ、隠れた悪い機能を実行するマルウェア。<span class="terms__ref"><a href="ch10-03.html#what">10.3</a> → 第14章</span></dd></div>
+            <div class="terms__item"><dt>RAT</dt><dd>攻撃者が離れた場所から端末を操作できるようにする、遠隔操作型のトロイの木馬。<span class="terms__ref"><a href="ch10-03.html#roles">10.3</a></span></dd></div>
+            <div class="terms__item"><dt>ランサムウェア</dt><dd>データを暗号化して使えなくし、元に戻す対価を求めるマルウェア。<span class="terms__ref"><a href="ch10-04.html#what">10.4</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>侵入型ランサムウェア攻撃</dt><dd>攻撃者がネットワークに侵入し、情報を盗んだうえで、ランサムウェアを実行する攻撃。<span class="terms__ref"><a href="ch10-04.html#flow">10.4</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>情報窃取型マルウェア</dt><dd>ブラウザーに保存されたパスワードやCookieなどを盗むマルウェア。<span class="terms__ref"><a href="ch10-05.html#stealer">10.5</a> → 第11章</span></dd></div>
+            <div class="terms__item"><dt>キーロガー</dt><dd>キーボードの入力を記録して攻撃者に送る仕組み。<span class="terms__ref"><a href="ch10-06.html#what">10.6</a></span></dd></div>
+            <div class="terms__item"><dt>ボットネット</dt><dd>攻撃者の指示で動く乗っ取られた機器（ボット）を、まとめて操れるようにしたもの。<span class="terms__ref"><a href="ch10-07.html#what">10.7</a> → 第11章</span></dd></div>
+            <div class="terms__item"><dt>指令サーバー</dt><dd>ボットやマルウェアに指示を送るために、攻撃者が用意するサーバー。C&amp;Cサーバー、C2サーバーとも呼ぶ。<span class="terms__ref"><a href="ch10-07.html#c2">10.7</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>ルートキット</dt><dd>攻撃者の活動を隠し、強い権限をひそかに保ち続けるための道具の集まり。<span class="terms__ref"><a href="ch10-08.html#what">10.8</a> → 第14章</span></dd></div>
+            <div class="terms__item"><dt>ファイルレスマルウェア</dt><dd>ストレージにマルウェアのファイルを置かず、メモリや正規の道具を使って動くマルウェア。<span class="terms__ref"><a href="ch10-09.html#what">10.9</a> → 第14章</span></dd></div>
+            <div class="terms__item"><dt>初動対応</dt><dd>感染や被害に気付いた直後に行う最初の対応。切り離す、電源は切らない、触らずに報告する。<span class="terms__ref"><a href="ch10-12.html#first">10.12</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>IOC</dt><dd>ハッシュ値や通信の宛先など、攻撃の痕跡を示す特徴。<span class="terms__ref"><a href="ch10-13.html#ioc">10.13</a> → 第26章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第10章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次のマルウェアと、その特徴の組み合わせとして、正しいものはどれですか。<br>① ワーム　② トロイの木馬　③ ルートキット</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 役に立つふりをして利用者に入れさせる　② 活動を隠し、強い権限を保つ　③ ネットワークを伝って自分で広がる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① ネットワークを伝って自分で広がる　② 役に立つふりをして利用者に入れさせる　③ 活動を隠し、強い権限を保つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 活動を隠し、強い権限を保つ　② ネットワークを伝って自分で広がる　③ 役に立つふりをして利用者に入れさせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ワームは広がり方、トロイの木馬は入り方、ルートキットは隠れ方による呼び名です。<a href="ch10-01.html#kinds">→ 10.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ログインした後のセッションIDを含むCookieを情報窃取型マルウェアに盗まれると、多要素認証を使っていても、本人として操作されることがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　多要素認証はログインの時点の確認です。盗まれたセッションは、セッションを終了させて無効にします。<a href="ch10-05.html#stealer">→ 10.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「ウイルス対策ソフトが『削除しました』と表示したのなら、もう終わりだよね」と言いました。第10章の考え方で、最も適切な返答はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>はい。削除されたので、これ以上確かめる必要はありません</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ウイルス対策ソフトは信用できないので、別の製品に替えれば解決します</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>最初の部品が、別のマルウェアを呼び込む登録を残していることがあるので、通信の記録などで、まだ動いているものがないかを確かめます</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検出と削除は、終わりではなく確かめる始まりです。<a href="ch10-11.html#report">→ 10.11</a>・<a href="ch10-12.html#after">10.12を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">会社のパソコンで感染が疑われるときに、社員がする行動の順番として、最も適切なものはどれですか。<br>① 別の端末や電話で報告する　② その端末での操作をやめる　③ 電源は入れたまま、ネットワークから切り離す</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　操作をやめ、電源は切らずに切り離し、感染が疑われる端末を使わずに報告します。会社が別の手順を決めている場合は、それに従います。<a href="ch10-12.html#first">→ 10.12を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ファイルレスマルウェアやルートキットへの備えの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ファイルの検査で何も見つからなければ、端末は安全だと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>疑わしいときは再起動すれば、どちらも消える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>動きを見る仕組み、記録、起動の段階の保護を組み合わせ、端末自身の答えだけに頼らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　どちらも、ファイルの検査や端末自身の答えだけでは見つけにくいものです。<a href="ch10-08.html#detect">→ 10.8</a>・<a href="ch10-09.html#defend">10.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">不審な添付ファイルの中身を調べたいと考えています。ファイルの名前には、取引先の担当者の名前が含まれています。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>無料のオンラインの検査サービスに、そのままファイルを上げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>ファイルは上げずにハッシュ値で調べ、必要なら組織の手順で専門家に渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>自分のパソコンで仮想マシンを作り、その中で開いてみる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　検査サービスに上げたファイルは共有されることがあります。仮想マシンも完全に安全な環境ではありません。<a href="ch10-13.html#safe">→ 10.13を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコンとスマートフォン</b>で行うことを前提にしています。どの課題も、表示を確かめて書き出すだけで、設定の変更、隔離したファイルの復元、プログラムや拡張機能の停止・削除は行いません。マルウェアや不審なファイルを入手したり、動かしたりする課題ではありません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社の端末で行う場合は、事前に情報システム担当者の許可を得てください。表示の途中で見覚えのないものが見つかっても、自分で止めたり消したりせず、会社の端末なら担当者に、個人の端末ならIPAの情報セキュリティ安心相談窓口などに相談してください。結果を人に見せるときは、端末の名前、アカウント名、ファイルの場所が写らないようにしましょう。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>ウイルス対策ソフトの状態と履歴を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自分の端末の守りが動いているか、これまでに何が見つかったかを知る（6.2、10.11）</dd>
+              <dt>対象</dt><dd>自分のパソコンのウイルス対策ソフト</dd>
+              <dt>手順</dt><dd>①Windowsでは「Windows セキュリティ」を開き、「ウイルスと脅威の防止」の画面で、保護が有効になっているかを確かめる　②同じ画面から「保護の履歴」を開き、これまでに検出や隔離の記録があるかを見る　③ほかの製品を使っている場合は、その製品の状態と履歴の画面で、同じことを確かめる</dd>
+              <dt>確認すること</dt><dd>保護の機能が止まっていないか。検出の記録があれば、日時と、そのころに自分が何をしていたかを思い出して書き出す。隔離されたファイルを元に戻す操作はしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>起動時に動くものと、ブラウザーの拡張機能を書き出す</h3></div>
+            <dl>
+              <dt>目的</dt><dd>マルウェアが居座るために使う場所の一つを、自分の端末で見ておく（10.1、10.3、10.11）</dd>
+              <dt>対象</dt><dd>自分のパソコンと、ふだん使うブラウザー</dd>
+              <dt>手順</dt><dd>①Windowsではタスクマネージャーを開き、「スタートアップ アプリ」の一覧を表示する。macOSでは「システム設定」の「一般」にあるログイン項目を表示する　②一覧の名前と発行元（表示される場合）を書き出す　③ブラウザーの拡張機能の一覧を表示し、名前と、入れた覚えがあるかを書き出す</dd>
+              <dt>確認すること</dt><dd>名前を知らないものは、2.4で学んだように、名前だけで判断せず、発行元や、入れたソフトとの関係を調べる項目として印を付ける。この課題では、無効にしたり削除したりしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>セキュアブートの状態を見て、自分の初動カードを作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>起動の段階の守りを確かめ、感染が疑われたときに慌てずに動けるようにする（10.8、10.12）</dd>
+              <dt>対象</dt><dd>自分のWindowsのパソコンと、自分のスマートフォン</dd>
+              <dt>手順</dt><dd>①Windowsで「システム情報」（<code>msinfo32</code>）を開き、「システムの要約」の「セキュア ブートの状態」の表示を書き出す　②パソコンとスマートフォンで、Wi-Fiを切る操作の場所を確かめる（実際に切らなくてよい）　③「切り離す。電源は切らない。触らずに報告する」に、自分の端末でのWi-Fiの切り方と、相談先（会社の窓口、IPAの情報セキュリティ安心相談窓口、警察の相談窓口）の連絡先を書き加えたカードを作る</dd>
+              <dt>確認すること</dt><dd>セキュアブートの状態が「有効」以外だった場合も、ファームウェアの設定は変えず、理由を調べる項目として書き出す。相談先の連絡先は、7.11で学んだとおり、それぞれの公式サイトで確かめたものを書く</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第11章　ネットワーク攻撃</p>
+            <p>第10章では、端末に入り込むマルウェアを学びました。10.4の侵入型ランサムウェア攻撃では、攻撃者がVPN装置などから入り込み、中で広がっていました。10.7のボットネットは、DDoS攻撃やパスワードの総当たりに使われていました。</p>
+            <p>第11章では、こうしたネットワークを通じた攻撃を学びます。盗聴と中間者攻撃、DNSを狙う攻撃、DoS・DDoS攻撃、パスワード攻撃、セッションハイジャック、VPNを狙う攻撃、そして侵入した後の横展開を、第3章で学んだ通信の仕組みと結びつけて見ていきます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-13.html"><small>PREV</small>10.13 マルウェア解析の概要</a>
+          <a class="next" href="ch11-index.html"><small>NEXT</small>第11章 ネットワーク攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

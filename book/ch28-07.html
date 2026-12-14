@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.7 誤検知の確認 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="診断の指摘で誤検知と見逃しが起きる理由、指摘を確かめて正しい指摘・誤検知・情報・判断できないものに分ける方法、確かめ方の種類、同じ原因の指摘をまとめる考え方、「見つからなかった」の意味を学び、あおば商事の指摘の一覧ができるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.7 誤検知の確認</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.7</span>
+        </div>
+        <h1 class="article-hero__title">誤検知の確認</h1>
+        <p class="article-hero__lead">28.5で、あおば商事のスキャナーは43件の指摘を出しました。これは、確かめる前の候補の数です。候補をそのまま報告書に載せると、直す側は、本当に直すべきものを見失います。反対に、確かめずに外すと、本物の弱点を残します。この節では、指摘を確かめて分ける方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#four">誤検知と見逃し</a></li>
+            <li><a href="#why">誤検知が起きる理由</a></li>
+            <li><a href="#verify">指摘を確かめて分ける</a></li>
+            <li><a href="#group">同じ原因をまとめる</a></li>
+            <li><a href="#notfound">「見つからなかった」の意味</a></li>
+            <li><a href="#aoba">あおば商事の指摘の一覧</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">誤検知と見逃し</h2></div>
+        <div class="article-content">
+          <p>23.8で、監視の知らせには、正しい知らせ、誤検知、見逃し、正しく何もないの四つがあると学びました。診断の指摘も同じです。</p>
+          <ul class="dot-list">
+          <li><b>誤検知</b>（false positive）：脆弱性がないのに、あると指摘すること。直す側の時間を使わせ、診断の結果への信頼を下げます</li>
+          <li><b>見逃し</b>（false negative）：脆弱性があるのに、指摘しないこと。報告書に載らないため、誰も直しません</li>
+          </ul>
+          <p>誤検知は、確かめれば外せます。見逃しは、報告書を読んでも見えません。だからこそ、28.5と28.6で学んだように、道具と人の手を組み合わせ、確かめた範囲と方法を報告書に書きます（28.11）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">誤検知が起きる理由</h2></div>
+        <div class="article-content">
+          <p>誤検知の多くは、道具が、限られた手がかりから判断することで起きます。</p>
+          <ul class="dot-list">
+          <li><b>版の表示だけで判断する</b>：Red Hatは、提供元が版の番号を変えずに古い版に修正を当てる（バックポート）ことがあるため、版の番号だけでは脆弱かどうかがわからず、版の番号だけで判断する道具は誤検知を出すと説明しています。機器の提供元も、修正した版の表示を変えないことがあります</li>
+          <li><b>応答の変化を読み違える</b>：応答の時間や内容の違いを、弱点の印と読むことがあります。実際には、検索の件数や負荷で時間が変わっただけ、ということがあります</li>
+          <li><b>決めた対策を知らない</b>：道具が確かめる対策の形が一つだけで、ほかの形で対策していると「対策なし」と出ることがあります</li>
+          <li><b>自社の決まりを知らない</b>：自社で理由を付けて認めた設定（例外の一覧、13.9）も、道具は指摘します。これは誤検知ではなく、確かめたうえで「認めたもの」として扱います</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="verify" aria-labelledby="h-verify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-verify">指摘を確かめて分ける</h2></div>
+        <div class="article-content">
+          <p>指摘は、まず診断事業者が確かめてから報告します。そのうえで、依頼した会社と作る側が、自社の条件で確かめます。確かめた結果は、次のように分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-19　指摘を確かめた結果の分け方</caption>
+          <thead><tr><th scope="col">分け方</th><th scope="col">意味</th><th scope="col">その後</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">正しい指摘</th><td>確かめた結果、弱点がある</td><td>28.8で急ぐ順を決め、直す</td></tr>
+          <tr><th scope="row">誤検知</th><td>確かめた結果、弱点はない</td><td>理由、確かめた方法、判断した人を記録して外す</td></tr>
+          <tr><th scope="row">情報</th><td>弱点ではないが、知っておくとよいこと（製品名の表示、自社で認めた設定など）</td><td>報告書に情報として残す。認めた設定は例外の一覧と照らす</td></tr>
+          <tr><th scope="row">判断できない</th><td>手がかりが足りず、どちらとも言えない</td><td>確かめる方法と担当と期限を決める。決まるまでは、正しい指摘として扱う</td></tr>
+          </tbody></table></div>
+          <p>確かめ方には、次のようなものがあります。どの方法も、範囲と許可の中で、対象を壊さない方法を選びます。</p>
+          <ul class="dot-list">
+          <li><b>提供元の確かめの方法を使う</b>：提供元の公開する、修正済みの版の見分け方や、確かめの道具を使う（13.5、13.8）</li>
+          <li><b>中を読む</b>：認証ありで、当たっている更新や設定の値を読む（28.5）</li>
+          <li><b>人の手で、害のない形で再現する</b>：診断員が、応答の違いが弱点によるものかを、別の値や別の方法で確かめる</li>
+          <li><b>作る側に確かめる</b>：ソースコードや設定を、作る側と一緒に見る（20.10）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>誤検知かどうかを確かめるために、インターネットで見つけたPoCや攻撃用のコードを、業務の端末や本番の機器で動かしてはいけません（13.8）。確かめは、提供元の方法か、範囲と許可の中で診断事業者が行います。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch28/ch28-07-sieve.png">
+          <figcaption><span>図28-3</span>道具の指摘を、ふるいにかけて確かめる</figcaption>
+          <div class="figure__ph" role="img" aria-label="作業台の上に、大きなふるいが置かれている。上から、たくさんの小石が入った箱の中身がふるいに注がれている。ふるいの下には、四つの浅い箱が並び、簡略な人物の確かめる人が、ふるいに残った石を一つずつ手に取って虫眼鏡で見ながら、四つの箱に分けている。作業台の端には、ふるいの網目より小さな砂粒が少しこぼれている。"><span class="en">IMAGE</span>画像準備中：ch28-07-sieve.png</div>
+          <p class="figure__note">道具の出した候補を、人が一つずつ確かめて、正しい指摘、誤検知、情報、判断できないものに分けます。網目より小さな砂粒のように、道具にも人にも引っかからなかった見逃しが残りうることを忘れません。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="group" aria-labelledby="h-group">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-group">同じ原因をまとめる</h2></div>
+        <div class="article-content">
+          <p>道具は、同じ原因の弱点を、画面ごと、機器ごと、ポートごとに別々に指摘します。報告書では、原因ごとにまとめ、どこに出ていたかを一覧にします。</p>
+          <ul class="dot-list">
+          <li>件数の多さが、危なさの大きさに見えなくなる</li>
+          <li>直す側は、原因を一つ直せば、多くの指摘が同時に消える</li>
+          <li>再診断（28.10）で、原因ごとに直ったことを確かめられる</li>
+          </ul>
+          <p>一方で、同じに見える指摘でも、原因が違うことがあります。たとえば、同じ「古い暗号を受け付ける」でも、設定で止められる機器と、機器のソフトウェアが対応しない機器では、直し方が違います。まとめるのは、原因と直し方が同じものだけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="notfound" aria-labelledby="h-notfound">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-notfound">「見つからなかった」の意味</h2></div>
+        <div class="article-content">
+          <p>確かめた結果、指摘が少ないことは、よい知らせです。しかし、それは安全の証明ではありません。IPAの「ウェブ健康診断仕様」は、危険度の高い脆弱性など13の診断項目の検出の型と判定の基準を示したものですが、検査の型を絞り込んだ診断であるため、脆弱性が見つからなくても安全の宣言にはつながらないとしています。</p>
+          <p>「見つからなかった」が意味するのは、次の条件の中で、という限定付きの事実です。</p>
+          <ul class="dot-list">
+          <li>決めた範囲の中で（範囲の外は確かめていない）</li>
+          <li>決めた方法と時間で（行わなかった確かめがある）</li>
+          <li>その日の情報で（その後に公表された脆弱性は含まない）</li>
+          <li>その日の状態で（その後の変更は含まない）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の指摘の一覧</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">66件の候補から、7件の指摘へ</p>
+          <p>道具の候補は、28.5の43件に、マイページの診断（A）の道具の23件を加えた66件でした。診断事業者が確かめ、同じ原因のものをまとめると18件になり、そのうち報告する指摘が5件、誤検知が6件、情報が7件でした。これに、人の手で見つけた2件（W-01、W-02）を加えた7件が、報告書の指摘になりました。誤検知のうち、次の三つは、確かめた方法とともに報告書に残しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-20　あおば商事の誤検知の例</caption>
+          <thead><tr><th scope="col">候補</th><th scope="col">確かめた方法</th><th scope="col">結果と理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">F-01：本社のVPN装置に、既知の脆弱性がある</th><td>導入業者が、提供元の公開する修正済みの版の見分け方と、管理の画面の版の情報で確かめた</td><td>誤検知。修正済みの版でも、外から見える版の表示が変わらない製品だった。導入業者と担当者が判断</td></tr>
+          <tr><th scope="row">F-02：マイページの一覧の並べ替えの項目に、SQLインジェクションの疑い</th><td>診断員が、別の値で応答の時間の違いを確かめ、制作会社がその処理のコードを見せた</td><td>誤検知。並べ替えの項目は許可した名前だけを受け付ける作り（20.10で直したもの）。時間の違いは一覧の件数によるもの</td></tr>
+          <tr><th scope="row">F-03：マイページに、枠に入れさせない対策がない</th><td>応答の見出しを確かめた</td><td>誤検知。道具は一つの見出しの形だけを確かめていた。CSPのframe-ancestorsで対策していた（20.4）</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表28-21　確かめた後の指摘の一覧</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">対象</th><th scope="col">指摘</th><th scope="col">診断事業者の危険度</th><th scope="col">見つけ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">W-01</th><td>マイページの第2期（検証用の環境）</td><td>まとめて承認するAPIで、取引先の担当者が注文を確定できる（機能の単位の認可の抜け）</td><td>高</td><td>人の手</td></tr>
+          <tr><th scope="row">W-02</th><td>同上</td><td>パスワードの再設定の画面で、メールアドレスが登録済みかがわかる</td><td>低</td><td>人の手</td></tr>
+          <tr><th scope="row">W-03</th><td>同上</td><td>一部のエラーの応答の見出しに、Webサーバーの製品名と版が出る</td><td>低</td><td>道具</td></tr>
+          <tr><th scope="row">P-01</th><td>営業所の出口のルーター（通信事業者が管理）</td><td>遠隔の保守のための管理の画面が、インターネットのどこからでも開ける</td><td>高</td><td>道具と人の手</td></tr>
+          <tr><th scope="row">P-02</th><td>営業所の防犯カメラの録画機</td><td>機器のソフトウェアが、提供元が修正を公開した中程度の脆弱性に当てはまる版。管理の画面が暗号化されていない</td><td>中</td><td>道具</td></tr>
+          <tr><th scope="row">P-03</th><td>本社の複合機と出入口の機器の規則</td><td>社員の端末の区画から管理の画面に届く。管理の画面がTLS 1.0を受け付ける</td><td>中</td><td>道具と人の手</td></tr>
+          <tr><th scope="row">P-04</th><td>社内ファイルサーバー</td><td>毎月の更新の一部が再起動を待つ状態のままで、効いていない。その中に、悪用が確認されている脆弱性（KEVに掲載）の修正が含まれる</td><td>高</td><td>道具（認証あり）</td></tr>
+          </tbody></table></div>
+          <p>担当者は、誤検知の6件と情報の7件を、判断した人と理由とともに一覧に残しました。社長は「誤検知は消してしまえばいい」と言いましたが、担当者は、「次の診断で同じ候補が出たときに、前に確かめたことがわかるように残します。製品の更新で状況が変われば、確かめ直します」と説明しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>誤検知は脆弱性がないのに指摘すること、見逃しは脆弱性があるのに指摘しないこと。見逃しは報告書を読んでも見えない</li>
+            <li>誤検知は、版の表示だけでの判断、応答の変化の読み違え、対策の形の違い、自社の決まりを知らないことなどで起きる</li>
+            <li>指摘は、正しい指摘、誤検知、情報、判断できないものに分け、判断できないものは決まるまで正しい指摘として扱う</li>
+            <li>同じ原因と直し方の指摘はまとめ、どこに出ていたかを一覧にする。外した指摘は、理由、方法、判断した人を残す</li>
+            <li>「見つからなかった」は、決めた範囲、方法、その日の情報と状態の中での、限定付きの事実で、安全の証明ではない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>誤検知<small>false positive</small></dt><dd>脆弱性がないのに、あると指摘すること。確かめた方法と理由と判断した人を記録して外す。<span class="terms__ref">→ 23.8を参照</span></dd></div>
+            <div class="terms__item"><dt>見逃し<small>false negative</small></dt><dd>脆弱性があるのに、指摘しないこと。報告書を読んでも見えないため、確かめた範囲と方法を報告書に書く。<span class="terms__ref">→ 23.8を参照</span></dd></div>
+            <div class="terms__item"><dt>バックポート<small>backporting</small></dt><dd>提供元が、新しい版の修正を、版の番号を変えずに古い版に当てること。版の表示だけで判断する道具の誤検知の原因になる。</dd></div>
+            <div class="terms__item"><dt>ウェブ健康診断仕様<small>IPA Web Health Check Specification</small></dt><dd>IPAの「安全なウェブサイトの作り方」の別冊。13の診断項目の検出の型と判定の基準を示す。見つからなくても安全の宣言にはならない。<span class="terms__ref">→ 第20章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">誤検知と見逃しの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>誤検知は報告書を読んでも見えないが、見逃しは確かめれば外せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤検知は確かめれば外せるが、見逃しは報告書を読んでも見えない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>誤検知と見逃しは、どちらも道具を使わなければ起きない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　見逃しは報告書に載らないため、確かめた範囲と方法を書くことが大切です。<a href="#four">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">版の表示だけで判断する道具は、提供元が版の番号を変えずに修正を当てた場合に、誤検知を出すことがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　版の番号だけでは、修正が当たっているかはわかりません。<a href="#why">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">確かめた結果、「手がかりが足りず、どちらとも言えない」指摘の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>誤検知として外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>報告書に載せずに、次の診断まで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>確かめる方法と担当と期限を決め、決まるまでは正しい指摘として扱う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　判断できないものを外すと、本物の弱点を残すことがあります。<a href="#verify">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">IPAの「ウェブ健康診断仕様」の13項目で脆弱性が見つからなければ、そのWebサイトは安全だと宣言できる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　検査の型を絞った診断で、見つからなくても安全の宣言にはつながりません。<a href="#notfound">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「誤検知は消してしまえばいい」と言いました。担当者が誤検知を一覧に残した理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>次の診断で同じ候補が出たときに前に確かめたことがわかり、製品の更新などで状況が変われば確かめ直せるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>誤検知も、すべて直す必要があるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>件数が多いほうが、診断の費用に見合うから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　外した指摘は、理由、方法、判断した人とともに残します。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>監視の知らせの誤検知と見逃し：<a href="ch23-08.html">23.8 誤検知と見逃し</a></li>
+              <li>PoCを動かさずに確かめる：<a href="ch13-08.html">13.8 PoCとエクスプロイト</a></li>
+              <li>道具の指摘の仕分け：<a href="ch20-10.html">20.10 SAST・DAST・IAST</a></li>
+              <li>指摘が実際に突けるかを、攻撃の手順で確かめる：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>確かめた指摘は7件になりました。次の節では、それぞれを、どの順に、いつまでに直すかを決めます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Security Backporting Practice」（Red Hat Customer Portal、https://access.redhat.com/security/updates/backporting、2026年12月10日確認）：版の番号だけでは脆弱かどうかがわからないこと、版の番号だけで判断する道具がバックポートした修正を考慮せず誤検知を出すこと</li>
+            <li>「安全なウェブサイトの作り方」（IPA セキュリティセンター、改訂第7版、最終更新日2021年3月31日、https://www.ipa.go.jp/security/vuln/websecurity/about.html、2026年12月10日確認）：別冊「ウェブ健康診断仕様」に、危険度の高い脆弱性など13の診断項目の検出パターンと判定基準が記載されていること、検査パターンを絞り込んだ診断のため、検出されなかった場合でも安全宣言につながらないこと</li>
+            <li>表28-19〜表28-21は、この本で整理したものです。CASEは、説明のための架空の会社の例で、件数、指摘の内容、製品の振る舞いは架空のものです。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-06.html"><small>PREV</small>28.6 Webアプリケーション診断</a>
+          <a class="next" href="ch28-08.html"><small>NEXT</small>28.8 リスク評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

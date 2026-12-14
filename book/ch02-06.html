@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.6 ファイルシステムとアクセス権 | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ファイルシステムの役割と種類、誰がどのファイルに何をしてよいかを決めるアクセス権の考え方、LinuxとWindowsのアクセス権の見方、よくある設定の誤りを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.6 ファイルシステムとアクセス権</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.6</span>
+        </div>
+        <h1 class="article-hero__title">ファイルシステムとアクセス権</h1>
+        <p class="article-hero__lead">ファイルを守る基本は、「誰が、どのファイルに、何をしてよいか」を決めておくことです。この仕組みをアクセス権と呼びます。この節では、ファイルを管理するファイルシステムと、アクセス権の見方、よくある設定の誤りを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#fs">ファイルシステムとは</a></li>
+            <li><a href="#rights">アクセス権の考え方</a></li>
+            <li><a href="#linux">LinuxとmacOSのアクセス権</a></li>
+            <li><a href="#windows">Windowsのアクセス権</a></li>
+            <li><a href="#mistakes">よくある設定の誤り</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="fs" aria-labelledby="h-fs">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-fs">ファイルシステムとは</h2></div>
+        <div class="article-content">
+          <p><strong>ファイルシステム</strong>は、ストレージの中で、どのファイルがどこに保存されているかを管理する仕組みです。ファイルの中身のほかに、名前、大きさ、作成や更新の日時、持ち主、アクセス権などの情報も管理しています。こうした「ファイルについての情報」を<strong>メタデータ</strong>と呼びます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-10　主なファイルシステムの例</caption>
+              <thead>
+                <tr><th scope="col">ファイルシステム</th><th scope="col">主に使われる場所</th><th scope="col">アクセス権の管理</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">NTFS</th><td>Windows</td><td>できる</td></tr>
+                <tr><th scope="row">APFS</th><td>macOS</td><td>できる</td></tr>
+                <tr><th scope="row">ext4</th><td>Linux</td><td>できる</td></tr>
+                <tr><th scope="row">FAT32、exFAT</th><td>USBメモリ、SDカード</td><td>できない</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>表の最後の行に注意してください。USBメモリなどでよく使われるファイルシステムは、アクセス権を管理できません。パソコンの中では見られる人を絞っていたファイルも、<span class="marker">USBメモリにコピーすると、その制限が外れます</span>。第6章で学んだ外部媒体の注意は、こうした仕組みとも関係しています。</p>
+          <p>また、作成や更新の日時は、何が起きたかを調べるときの手がかりになります。この使い方は第25章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rights" aria-labelledby="h-rights">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rights">アクセス権の考え方</h2></div>
+        <div class="article-content">
+          <p><strong>アクセス権</strong>は、「誰が」「どのファイルやディレクトリに」「何をしてよいか」を決めたものです。2.3で学んだように、OSはファイルが読み書きされるたびに、このアクセス権を確かめています。</p>
+          <ul class="dot-list">
+            <li><b>誰が</b>：ユーザー一人ひとり、またはユーザーをまとめたグループ（2.7）</li>
+            <li><b>何をしてよいか</b>：主に、読み取り（中身を見る）、書き込み（変更する、削除する）、実行（プログラムとして動かす）</li>
+          </ul>
+          <p>ファイルにはそれぞれ<strong>所有者</strong>がいます。多くの場合、ファイルを作ったユーザーが所有者になり、そのファイルのアクセス権を変えることができます。</p>
+          <p>アクセス権は、第1章で学んだ機密性（読み取りを制限する）と完全性（書き込みを制限する）を、ファイルの単位で守る仕組みです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="linux" aria-labelledby="h-linux">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-linux">LinuxとmacOSのアクセス権</h2></div>
+        <div class="article-content">
+          <p>LinuxやmacOSでは、ファイルごとに、三種類の相手に対して、三種類の操作を許可するかどうかを決めます。</p>
+          <ul class="dot-list">
+            <li>相手：<b>所有者</b>、所有者が属する<b>グループ</b>、<b>それ以外</b>の全員</li>
+            <li>操作：読み取り（<code>r</code>）、書き込み（<code>w</code>）、実行（<code>x</code>）</li>
+          </ul>
+          <p>コマンドラインで <code>ls -l</code> と入力すると、次のように表示されます（2.9）。</p>
+          <pre class="code"><code><span class="prompt">$ </span>ls -l mitsumori.txt
+<span class="out">-rw-r----- 1 aoba-sato eigyo 2048 Dec  4 10:00 mitsumori.txt</span></code></pre>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-11　「-rw-r-----」の読み方</caption>
+              <thead>
+                <tr><th scope="col">部分</th><th scope="col">対象</th><th scope="col">意味</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>-</code></th><td>種類</td><td>普通のファイル（ディレクトリなら <code>d</code>）</td></tr>
+                <tr><th scope="row"><code>rw-</code></th><td>所有者（aoba-sato）</td><td>読み取りと書き込みができる。実行はできない</td></tr>
+                <tr><th scope="row"><code>r--</code></th><td>グループ（eigyo）</td><td>読み取りだけができる</td></tr>
+                <tr><th scope="row"><code>---</code></th><td>それ以外</td><td>何もできない</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>この例では、作った本人は編集でき、営業部のグループの人は見るだけ、それ以外の人は見ることもできません。業務に必要な範囲に絞った設定です。</p>
+          <p>Linuxでは、Windowsのように拡張子でプログラムかどうかを決めるのではなく、実行（<code>x</code>）の権限が付いているかどうかで決まります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="windows" aria-labelledby="h-windows">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-windows">Windowsのアクセス権</h2></div>
+        <div class="article-content">
+          <p>Windowsでは、ファイルやフォルダーごとに、「どのユーザーやグループに、どの操作を許可するか」を並べた一覧で管理します。この一覧を<strong>アクセス制御リスト</strong>（ACL）と呼びます。ファイルを右クリックして「プロパティ」の「セキュリティ」のタブを開くと、確かめられます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-12　Windowsの主なアクセス許可</caption>
+              <thead>
+                <tr><th scope="col">許可</th><th scope="col">できること</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">フルコントロール</th><td>すべての操作。アクセス許可そのものの変更もできる</td></tr>
+                <tr><th scope="row">変更</th><td>読み取り、書き込み、削除</td></tr>
+                <tr><th scope="row">読み取りと実行</th><td>中身を見る、プログラムを動かす</td></tr>
+                <tr><th scope="row">読み取り</th><td>中身を見る</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">フォルダーの設定は、中身に引き継がれる</h3>
+          <p>多くの場合、フォルダーに設定したアクセス許可は、その中のファイルやフォルダーにも引き継がれます。これを<strong>継承</strong>と呼びます。便利な仕組みですが、上の階層のフォルダーの設定を広げると、意図しない多くのファイルまで見られるようになることがあります。</p>
+
+          <h3 class="article-h3">共有フォルダーの二つの設定</h3>
+          <p>ファイルサーバーの共有フォルダーでは、ネットワーク経由でつなぐときの「共有のアクセス許可」と、ファイルそのものの「アクセス許可」の両方が確かめられます。両方で許可されている操作だけができる、と覚えておきましょう。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="mistakes" aria-labelledby="h-mistakes">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mistakes">よくある設定の誤り</h2></div>
+        <div class="article-content">
+          <p>アクセス権は、正しく設定して初めて守りになります。よくある誤りを知っておきましょう。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-13　よくある設定の誤りと見直し方</caption>
+              <thead>
+                <tr><th scope="col">誤り</th><th scope="col">起こりうること</th><th scope="col">見直し方</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">全員に書き込みや削除を許可している</th><td>誤って、または悪意で書き換えや削除が起きる。ランサムウェアの被害が広がる</td><td>書き込みは担当者に絞り、ほかの人は読み取りだけにする</td></tr>
+                <tr><th scope="row">一人ひとりに直接許可を与えている</th><td>人が増えるたびに設定が複雑になり、確認しきれなくなる</td><td>部署などのグループに許可を与え、人はグループに入れる</td></tr>
+                <tr><th scope="row">異動や退職した人の許可が残っている</th><td>不要になった人が、引き続き情報を見られる</td><td>定期的に見直す（第17章）</td></tr>
+                <tr><th scope="row">上の階層の設定を広げてしまった</th><td>継承によって、多くのファイルが一度に見られるようになる</td><td>設定を変える前に、影響する範囲を確かめる</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>基本は、第1章で学んだ<strong>最小権限</strong>です。<span class="marker">業務に必要な人に、必要な操作だけを許可する</span>ことで、ミスや攻撃があったときの被害を小さくできます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">誰でも書き換えられた営業フォルダー</p>
+              <p>1.3の見積書の件をきっかけに、情報システム担当者はファイルサーバーのアクセス権を見直しました。営業部のフォルダーは、社員全員に「変更」が許可されていました。また、一部のフォルダーには、退職した社員のアカウントに直接許可が与えられたまま残っていました。</p>
+              <p>担当者は、営業部、総務部などの部署ごとのグループを作り、フォルダーごとに必要なグループだけに許可を与える形に整理しました。変更前には、どのファイルが影響を受けるかを確かめ、各部署の責任者に確認してもらいました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ファイルシステムは、ファイルの中身と、名前や日時、持ち主、アクセス権などのメタデータを管理する</li>
+            <li>USBメモリでよく使われるファイルシステムはアクセス権を管理できず、コピーすると制限が外れる</li>
+            <li>アクセス権は「誰が、どのファイルに、何をしてよいか」を決め、機密性と完全性を守る</li>
+            <li>LinuxとmacOSは所有者・グループ・それ以外にrwxを、Windowsはアクセス制御リストで許可を設定する</li>
+            <li>グループに許可を与え、業務に必要な人に必要な操作だけを許可し、定期的に見直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ファイルシステム</dt><dd>ストレージの中のファイルの保存場所やメタデータを管理する仕組み。</dd></div>
+            <div class="terms__item"><dt>メタデータ</dt><dd>名前、大きさ、日時、持ち主など、ファイルについての情報。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アクセス権</dt><dd>誰が、どのファイルやディレクトリに、何をしてよいかを決めたもの。</dd></div>
+            <div class="terms__item"><dt>所有者</dt><dd>ファイルの持ち主。多くの場合、作ったユーザーがなり、アクセス権を変えられる。</dd></div>
+            <div class="terms__item"><dt>アクセス制御リスト（ACL）</dt><dd>ユーザーやグループごとに許可する操作を並べた一覧。Windowsなどで使われる。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>継承</dt><dd>フォルダーに設定したアクセス許可が、中のファイルやフォルダーにも引き継がれること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">パソコンの中で見られる人を絞っていたファイルを、USBメモリにコピーしたときに起こりうることはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>アクセス権の設定が、そのまま引き継がれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>USBメモリのファイルシステムによっては、アクセス権の制限が外れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>自動的に暗号化される</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　FAT32やexFATは、アクセス権を管理できません。<a href="#fs">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Linuxで「<code>-rw-r-----</code>」と表示されたファイルについて、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>誰でも書き込める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>所有者はプログラムとして実行できる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>所有者は読み書きでき、グループは読み取りだけ、それ以外は何もできない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　所有者・グループ・それ以外の順に、rwxが並んでいます。<a href="#linux">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">フォルダーに設定したアクセス許可が、中のファイルにも引き継がれる仕組みを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>継承</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>同期</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>隔離</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　上の階層の設定を広げると、継承によって多くのファイルが一度に見られるようになることがあります。<a href="#windows">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ファイルサーバーの部署のフォルダーで、アクセス権を整理するときの方法として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>全員に「フルコントロール」を許可し、困ったときに対応する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>部署ごとのグループを作り、必要なグループに必要な操作だけを許可する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員一人ひとりに、思い付いた順に直接許可を与える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　グループに許可を与えると管理しやすく、最小権限の考え方にも合います。<a href="#mistakes">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アクセス制御の考え方（RBACとABAC）、アクセス権のレビュー：第17章「IDとアクセス管理」</li>
+              <li>データの分類とアクセス制御：第19章「データセキュリティ」</li>
+              <li>ファイルの日時を使った調査：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>アクセス権の「誰が」にあたるのが、ユーザーとグループです。次の節では、ユーザーアカウントと管理者権限の仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>表示の名前や設定画面は、OSの版によって異なります。<code>ls -l</code>の表示例は説明のためのものです。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-05.html"><small>PREV</small>2.5 ファイルとディレクトリ</a>
+          <a class="next" href="ch02-07.html"><small>NEXT</small>2.7 ユーザーと管理者権限</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

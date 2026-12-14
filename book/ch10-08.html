@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.8 ルートキット | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃者の活動を隠し、強い権限を保ち続けるためのルートキットの仕組み、動く層によるファームウェア・ブートキット・カーネル・ドライバー・利用者の層の違い、端末の中からは見つけにくい理由、セキュアブートなどの起動の保護と、見つかったときに再構築が必要になる理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.8 ルートキット</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.8</span>
+        </div>
+        <h1 class="article-hero__title">ルートキット</h1>
+        <p class="article-hero__lead">マルウェアにとって、見つかることは終わりを意味します。ルートキットは、見つからないための仕組みです。OSの深いところに入り込むほど、OSやセキュリティ製品に「異常はない」と答えさせることができます。この節では、ルートキットが動く層を整理し、端末自身の答えを信じられないときに、どう確かめ、どう直すのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">隠し、居座るための仕組み</a></li>
+            <li><a href="#layers">動く層による違い</a></li>
+            <li><a href="#detect">端末の答えを信じられないとき</a></li>
+            <li><a href="#recover">見つかったら、作り直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">隠し、居座るための仕組み</h2></div>
+        <div class="article-content">
+          <p><strong>ルートキット</strong>は、攻撃者が端末で強い権限を手に入れた後に、自分の活動を隠し、その権限をひそかに保ち続けるための道具の集まりです。名前は、LinuxなどのOSで最も強い権限を持つアカウント「root」（2.7）と、道具一式（kit）に由来します。</p>
+          <p>ルートキットが隠すものには、次のようなものがあります。</p>
+          <ul class="dot-list">
+          <li>マルウェアのファイルや、再起動しても動くための登録（永続化、10.1）</li>
+          <li>動いているプロセス（2.4）。タスクマネージャーなどの一覧に出さない</li>
+          <li>外部との通信</li>
+          </ul>
+          <p>ルートキットは、単独で何かを盗むというより、ほかのマルウェアと組み合わせて使われます。Microsoftは、ルートキットが、ログインを回避する、パスワードやキーの入力を記録する、ファイルを送り出すなどのマルウェア一式の一部であることが多いと説明しています。9.9で学んだATT&amp;CKでも、ルートキット（T1014）は、行動を隠す技術として載っています。10.7で見た、IoTのボットのプロセスの隠蔽も、同じ考え方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">動く層による違い</h2></div>
+        <div class="article-content">
+          <p>ルートキットは、端末のどの層で動くかによって、見つけにくさが変わります。下の層で動くものほど、OSより先に動き、OSに見せる姿を操れるため、見つけにくくなります。</p>
+          <div class="layers">
+          <div class="layer" style="--lv:5"><b>利用者の層</b><span>ふつうのアプリと同じ層で動き、OSの機能の結果を書き換えて、ファイルやプロセスを隠す。比較的見つけやすい</span></div>
+          <div class="layer" style="--lv:4"><b>ドライバー</b><span>OSが機器とやり取りするための、信頼されたドライバーのふりをして動く</span></div>
+          <div class="layer" style="--lv:3"><b>カーネル</b><span>OSの中心部（2.3）の一部を置き換え、OSと同じ強い権限で動く</span></div>
+          <div class="layer" style="--lv:2"><b>ブートキット</b><span>OSを起動する小さなプログラム（ブートローダー）を置き換え、OSより先に動く</span></div>
+          <div class="layer" style="--lv:1"><b>ファームウェア</b><span>機器のファームウェア（UEFIやBIOSなど）を書き換え、OSを入れ直しても残る</span></div>
+          </div>
+          <p>ドライバー、カーネル、ブートキット、ファームウェアの分け方は、Microsoftの説明によるものです。<span class="marker">下の層ほど強い権限で、早い時点から動く</span>ため、上の層で動くウイルス対策ソフトからは見えにくくなります。ただし、ファームウェアやブートの層に入り込むには高い技術が必要で、Microsoftは、こうした種類はまれで、多くの攻撃には実用的ではないとしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="detect" aria-labelledby="h-detect">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-detect">端末の答えを信じられないとき</h2></div>
+        <div class="article-content">
+          <p>ルートキットに入り込まれた端末では、OSに「このファイルはあるか」「どんなプロセスが動いているか」と尋ねても、ルートキットが書き換えた答えが返ってきます。Microsoftは、ルートキットに感染した端末は、ウイルス対策ソフトが動いていても、健全に見えることがあると説明しています。つまり、<span class="marker">端末の中から、端末自身に尋ねるだけでは確かめきれない</span>ことがあります。</p>
+          <h3 class="article-h3">起動の段階で守る</h3>
+          <p>そこで、OSが起動する前から、起動に使うプログラムが改ざんされていないかを確かめる仕組みが用意されています。Microsoftは、Windowsの起動を守る仕組みとして、次の四つを挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-12　Windowsの起動を守る主な仕組み</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">していること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">セキュアブート<br><small>Secure Boot</small></th><td>UEFIのファームウェアが、ブートローダーの電子署名を確かめ、信頼できるものだけを起動する</td></tr>
+          <tr><th scope="row">トラステッドブート<br><small>Trusted Boot</small></th><td>ブートローダーがOSの中心部の署名を確かめ、OSの中心部が起動に使うほかの部品を確かめる</td></tr>
+          <tr><th scope="row">ELAM<br><small>Early Launch Anti-Malware</small></th><td>ほかのドライバーより先に、マルウェア対策のドライバーを動かし、許されていないドライバーを読み込ませない</td></tr>
+          <tr><th scope="row">メジャードブート<br><small>Measured Boot</small></th><td>起動に使った部品の記録を、端末の中で鍵や記録を守る部品（TPM）に残し、ネットワーク上の別のサーバーが端末の健全性を確かめられるようにする</td></tr>
+          </tbody></table></div>
+          <p>セキュアブートは、8.6で学んだ電子署名を、起動の段階で使う仕組みです。メジャードブートは、端末自身ではなく、<b>外の別のサーバー</b>に確かめさせる点が大切です。macOSやLinuxにも、それぞれ起動を守る仕組みがあります。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>会社の端末で、セキュアブートなどのファームウェアの設定を、自分の判断で変えないでください。Microsoftは、セキュアブートを無効にするとブートキットから守られなくなると説明しています。設定の状態を確かめるだけなら、章末の実践課題で行う方法があります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="recover" aria-labelledby="h-recover">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recover">見つかったら、作り直す</h2></div>
+        <div class="article-content">
+          <p>ルートキットが見つかった端末は、マルウェアのファイルを一つ消しただけでは、きれいになったと言えません。何が隠されていたのかを、端末自身の答えから確かめることができないからです。そのため、多くの場合、<strong>再構築</strong>（OSを入れ直し、設定とデータを安全な状態から戻すこと）を行います。</p>
+          <p>ファームウェアの層に入り込んだものは、Microsoftの説明では、ディスクの初期化やOSの入れ直しをしても残ることがあります。その場合は、ファームウェアの入れ直しや、機器の交換まで検討します。どこまで作り直すかは、調査の結果をもとに、専門家と一緒に判断します（10.12、10.13）。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ウイルス対策ソフトで検査して「脅威は見つかりませんでした」と出れば、ルートキットはいない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ルートキットは、OSやセキュリティ製品に異常がないように見せかけます。ほかの手がかり（通信の記録など）で疑いがあるときは、端末の中の検査の結果だけで判断しません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ルートキットは、攻撃者の活動を隠し、強い権限を保ち続けるための道具の集まりで、ほかのマルウェアと組み合わせて使われる</li>
+            <li>利用者の層、ドライバー、カーネル、ブートキット、ファームウェアの順に、下の層ほど強い権限で早くから動き、見つけにくい</li>
+            <li>入り込まれた端末は、端末自身に尋ねても正しい答えが返らないことがある</li>
+            <li>セキュアブートなどの起動を守る仕組みと、外の別のサーバーによる確認が備えになる</li>
+            <li>ルートキットが見つかった端末は、ファイルの削除ではなく再構築を行う。ファームウェアの層では機器の交換も検討する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ルートキット<small>Rootkit</small></dt><dd>攻撃者の活動を隠し、強い権限をひそかに保ち続けるための道具の集まり。</dd></div>
+            <div class="terms__item"><dt>ブートキット<small>Bootkit</small></dt><dd>OSを起動するプログラムを置き換え、OSより先に動くルートキット。</dd></div>
+            <div class="terms__item"><dt>セキュアブート<small>Secure Boot</small></dt><dd>起動するプログラムの電子署名を確かめ、信頼できるものだけを起動するUEFIの仕組み。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>再構築</dt><dd>OSを入れ直し、設定とデータを安全な状態から戻すこと。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ルートキットの主な役割として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者の活動やマルウェアを隠し、強い権限を保ち続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>データを暗号化して身代金を求める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>メールに添付されて、取引先に広がる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ルートキットは、隠し、居座るための仕組みです。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">ルートキットが動く層を、より早い時点から動き、見つけにくい順に並べたものはどれですか。<br>① 利用者の層　② ファームウェア　③ カーネル</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ③ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　下の層ほど、OSより先に、強い権限で動きます。<a href="#layers">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ルートキットに入り込まれた端末でも、ウイルス対策ソフトの検査で「脅威はありません」と出れば、感染していないと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ルートキットは、OSやセキュリティ製品に異常がないように見せかけることがあります。<a href="#detect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュアブートがしていることとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>起動のたびに、ディスク全体を暗号化し直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ブートローダーの電子署名を確かめ、信頼できるものだけを起動する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>起動の後に、すべてのファイルをウイルス検査する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　セキュアブートは、電子署名を起動の段階で使う仕組みです。<a href="#detect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">調査の結果、ある端末でルートキットが見つかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>見つかったファイルを削除し、そのまま使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ウイルス対策ソフトを別の製品に替えて、もう一度検査する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>調査の結果をもとに、OSの入れ直しなどの再構築を行い、必要なら機器の交換も検討する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　何が隠されていたかを端末の答えから確かめられないため、作り直します。<a href="#recover">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の起動とストレージ暗号化の管理：第14章「エンドポイントセキュリティ」</li>
+              <li>端末の調査と証拠の扱い：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>ルートキットは、OSの深いところに入り込んで隠れました。次の節では反対に、OSにもともとある正規の道具やメモリを使って、ファイルを残さずに動くファイルレスマルウェアを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「rootkit」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/rootkit）：ルートキットの定義（CNSSI 4009-2022、NIST SP 800-83 Rev. 1）</li>
+            <li>「Secure the Windows boot process」（Microsoft Learn、2026年11月更新、https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process）：ルートキットの種類、セキュアブート、トラステッドブート、ELAM、メジャードブート、セキュアブートを無効にした場合</li>
+            <li>「Fileless threats」（Microsoft Learn、2026年4月更新、https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats）：ファームウェアに入り込んだものがOSの入れ直し後も残りうること、こうした種類がまれであること</li>
+            <li>「Rootkit（T1014）」（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1014/）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-07.html"><small>PREV</small>10.7 ボットネット</a>
+          <a class="next" href="ch10-09.html"><small>NEXT</small>10.9 ファイルレスマルウェア</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

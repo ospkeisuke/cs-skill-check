@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.4 パスワードマネージャー | 第5章 パスワードと認証 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パスワードマネージャーの役割と種類、自動入力が偽サイトに気付く助けになる理由、マスターパスワードと復旧の備え、一か所にまとめることのリスクの考え方、会社で使うときのルールを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch05-index.html">第5章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch05-index.html">第5章 パスワードと認証</a></li>
+          <li aria-current="page">5.4 パスワードマネージャー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第5章 パスワードと認証</span>
+          <span class="article-hero__no">SECTION 5.4</span>
+        </div>
+        <h1 class="article-hero__title">パスワードマネージャー</h1>
+        <p class="article-hero__lead">サービスごとに違う長いパスワードを使う。そのための現実的な方法が、パスワードマネージャーです。この節では、パスワードマネージャーにできることと、その「金庫の鍵」をどう守るかを学び、会社で使うときに決めておくことを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">パスワードマネージャーとは</a></li>
+            <li><a href="#phish">自動入力は、偽サイトに気付く助けになる</a></li>
+            <li><a href="#master">金庫の鍵を守る</a></li>
+            <li><a href="#notsame">パスキーや生体認証とは別のもの</a></li>
+            <li><a href="#work">会社で使うときに決めておくこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">パスワードマネージャーとは</h2></div>
+        <div class="article-content">
+          <p><strong>パスワードマネージャー</strong>は、IDとパスワードを暗号化して保存し、必要なときに取り出せるようにする道具です。多くは、次の機能を持っています。</p>
+          <ul class="dot-list">
+          <li><b>保存</b>：サービスごとのIDとパスワードを、暗号化して保存する</li>
+          <li><b>生成</b>：長く、ランダムなパスワードを作る</li>
+          <li><b>自動入力</b>：保存したサイトのログイン画面で、IDとパスワードを入力する</li>
+          <li><b>同期</b>：パソコンとスマートフォンなど、複数の端末で同じ内容を使えるようにする</li>
+          </ul>
+          <p>利用者が覚えるのは、パスワードマネージャーを開くための一つの鍵だけになります。ランダムに作ったパスワードを覚える必要はありません。NISTの指針は、サービスの側に、パスワードマネージャーや自動入力の利用を妨げないことを求めています。</p>
+          <div class="table-wrap"><table>
+          <caption>表5-8　パスワードマネージャーの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">特徴</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ブラウザーやOSに標準で付いているもの</th><td>追加の導入がいらない。そのブラウザーやOSのアカウントで同期することが多い</td><td>同期に使うアカウントの守り方。別のブラウザーやOSでも使えるか</td></tr>
+          <tr><th scope="row">専用のアプリ</th><td>OSやブラウザーをまたいで使える。共有などの機能が多い</td><td>提供元の信頼性、更新の状況、暗号化と復旧の仕組み</td></tr>
+          <tr><th scope="row">組織向けのサービス</th><td>会社が利用者を管理し、部署での共有や、退職時の引き継ぎができる</td><td>管理者の権限、記録の確認、契約</td></tr>
+          </tbody></table></div>
+          <p>特定の製品が唯一の正解というわけではありません。使い続けられること、更新されていること、自分の端末の組み合わせで使えることを基準に選びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="phish" aria-labelledby="h-phish">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-phish">自動入力は、偽サイトに気付く助けになる</h2></div>
+        <div class="article-content">
+          <p>パスワードマネージャーは、保存したときのWebサイトのドメイン名（4.3）とパスワードを結びつけて覚えています。そのため、本物そっくりの偽サイトでは、ドメイン名が違うので、自動入力が働きません。</p>
+          <p><span class="marker">いつもは自動入力されるのに、されないときは、偽サイトを疑う</span>合図になります。このとき、パスワードマネージャーからパスワードをコピーして、手で貼り付けてはいけません。ブックマークや公式のアプリから、サービスを開き直します。</p>
+          <p>ただし、本物のサービスが別のドメイン名のログイン画面を使っている場合にも、自動入力されないことがあります。自動入力は判断の助けであり、偽サイトをすべて見分けられるわけではありません。偽サイトの見分け方は、第7章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="master" aria-labelledby="h-master">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-master">金庫の鍵を守る</h2></div>
+        <div class="article-content">
+          <p>パスワードマネージャーには、すべてのパスワードが入っています。その鍵になるのが<strong>マスターパスワード</strong>です。端末によっては、指紋や顔などの生体認証で開けるようにもできます。</p>
+          <div class="table-wrap"><table>
+          <caption>表5-9　パスワードマネージャーを守るための備え</caption>
+          <thead><tr><th scope="col">備え</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">マスターパスワードを長く、ほかで使っていないものにする</th><td>すべてのパスワードの鍵になる。覚える必要があるので、パスフレーズにするとよい（5.2）</td></tr>
+          <tr><th scope="row">パスワードマネージャーのアカウントに多要素認証を設定する</th><td>マスターパスワードが漏れても、すぐには開けられないようにする（5.5）</td></tr>
+          <tr><th scope="row">使う端末に画面ロックを設定する</th><td>開いたままの端末を使われないようにする（<a href="ch06-05.html#lock">6.5</a>）</td></tr>
+          <tr><th scope="row">復旧の方法を事前に確かめる</th><td>マスターパスワードを忘れると、提供元でも中身を戻せない設計のものがある</td></tr>
+          <tr><th scope="row">端末をマルウェアから守る</th><td>パスワードマネージャーを開いている端末が乗っ取られると、中身を読まれるおそれがある（第6章）</td></tr>
+          </tbody></table></div>
+          <p>復旧のための情報（回復用のコードなど）を紙に書いて保管する場合は、パスワードマネージャーと同じ端末の中ではなく、鍵のかかる場所など別の場所に置きます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>すべてのパスワードを一か所にまとめるのは危険なので、パスワードマネージャーは使わない方がよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>一か所にまとめるリスクは確かにあります。しかし、使わない場合に起きやすい、短いパスワードや使い回しのリスクの方が、多くの人にとって大きいと考えられます。マスターパスワードと多要素認証で金庫の入口を固めたうえで使うことが、現実的な選択です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="notsame" aria-labelledby="h-notsame">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-notsame">パスキーや生体認証とは別のもの</h2></div>
+        <div class="article-content">
+          <p>パスワードマネージャーを、パスキーや生体認証と混同しないようにしましょう。パスワードマネージャーは、パスワードを<b>保管して入力する道具</b>です。サービスに送られるのは、あくまでパスワードです。そのため、偽サイトに手で入力してしまえば、だまし取られます。</p>
+          <p>一方、5.8で学ぶパスキーは、パスワードの代わりになる別の認証器です。パスワードマネージャーの中には、パスキーも保存できるものがありますが、保存できることと、同じ仕組みであることは別です。生体認証は、パスワードマネージャーやパスキーを開くときに、本人を確かめる方法の一つです。三つの違いは、5.8の表でまとめて確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="h-work">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-work">会社で使うときに決めておくこと</h2></div>
+        <div class="article-content">
+          <p>会社のアカウントのパスワードを、社員が個人で選んだパスワードマネージャーに保存すると、会社が把握できない場所に会社の認証情報が置かれます。会社で使うときは、次の点を決めておきます。</p>
+          <ul class="dot-list">
+          <li>会社のアカウントを保存してよいパスワードマネージャー（会社が用意したもの、または許可したもの）</li>
+          <li>部署で共有する必要があるアカウントの扱い。共有する場合も、口頭やメールではなく、共有の機能を使い、見られる人を絞る</li>
+          <li>退職や異動のときに、共有していたパスワードを変える手順</li>
+          <li>マスターパスワードを忘れたときの、会社での復旧の手順</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">モニターの付箋をなくすために</p>
+          <p>あおば商事の営業所では、取引先の発注システムに入るためのパスワードを、共用のパソコンのモニターに付箋で貼っていました。パスワードを変えると、営業所の全員に知らせる必要があり、変えられないまま何年も経っていました。</p>
+          <p>情報システム担当者は、付箋をはがすように呼びかけるだけでは、また別のメモが生まれると考えました。そこで、会社で契約したパスワードマネージャーを導入し、営業所の担当者だけが見られる共有の保管場所に、そのパスワードを移しました。あわせて、取引先に、担当者ごとのアカウントを発行できないかを相談しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>パスワードマネージャーは、パスワードを暗号化して保存し、生成、自動入力、同期を行う道具である</li>
+            <li>自動入力はドメイン名と結びついているため、自動入力されないときは偽サイトを疑う合図になる。手で貼り付けない</li>
+            <li>マスターパスワードを長く一意にし、多要素認証、画面ロック、復旧の備えで、金庫の入口を固める</li>
+            <li>パスワードマネージャーはパスワードを保管する道具であり、パスキーや生体認証とは別のものである</li>
+            <li>会社では、使ってよい製品、共有、退職時の変更、復旧の手順を決めておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>パスワードマネージャー</dt><dd>IDとパスワードを暗号化して保存し、生成や自動入力を行う道具。</dd></div>
+            <div class="terms__item"><dt>マスターパスワード</dt><dd>パスワードマネージャーを開くための鍵になるパスワード。</dd></div>
+            <div class="terms__item"><dt>自動入力</dt><dd>保存したサイトのログイン画面で、IDとパスワードを入力する機能。ドメイン名と結びついている。<span class="terms__ref">→ 第7章を参照</span></dd></div>
+            <div class="terms__item"><dt>パスワードの生成</dt><dd>長くランダムなパスワードを、道具に作らせること。</dd></div>
+            <div class="terms__item"><dt>共有の保管場所</dt><dd>組織向けのパスワードマネージャーで、決めた人だけがパスワードを見られるようにする場所。<span class="terms__ref">→ 第14章・第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">パスワードマネージャーの機能として、適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>サービスのパスワードの漏えいを、どんな場合でも完全に防ぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>長くランダムなパスワードを作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>保存したサイトのログイン画面で、IDとパスワードを入力する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　パスワードマネージャーは、保存、生成、自動入力、同期を行う道具です。サービスからの漏えいは防げません。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">いつもは自動入力されるログイン画面で、今日は自動入力されませんでした。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パスワードマネージャーからパスワードをコピーして、手で貼り付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>パスワードマネージャーが故障したと考え、削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>偽サイトの可能性を考え、ブックマークや公式のアプリからサービスを開き直す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自動入力はドメイン名と結びついています。手で貼り付けると、偽サイトにパスワードを渡してしまいます。<a href="#phish">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">パスワードマネージャーを守るための備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>マスターパスワードを、ほかのサービスと同じ覚えやすいものにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>マスターパスワードを長く一意にし、パスワードマネージャーのアカウントに多要素認証を設定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>回復用のコードを、パスワードマネージャーの中にだけ保存する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　マスターパスワードはすべての鍵になります。回復用の情報は、別の場所に保管します。<a href="#master">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パスワードマネージャーを使えば、サービスに送られるのはパスワードではなくなるので、偽サイトに手で入力しても安全である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　パスワードマネージャーは、パスワードを保管して入力する道具です。送られるのはパスワードなので、偽サイトに入力すればだまし取られます。<a href="#notsame">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の営業所では、取引先のシステムのパスワードを共用のパソコンに付箋で貼っていました。再発を防ぐ対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>付箋をはがすように、全員に注意するだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>会社のパスワードマネージャーの共有の保管場所に移し、見られる人を絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>パスワードを全員にメールで送り、各自で覚えてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　呼びかけだけでは別のメモが生まれます。道具と手順で、共有の仕方そのものを変えます。<a href="#work">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>偽サイトの見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>共有アカウントや管理者のパスワードの管理：第14章「エンドポイントセキュリティ」、第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>パスワードマネージャーで、パスワードの使い回しは減らせます。しかし、パスワードが漏れたり、だまし取られたりしたときには、パスワードだけでは守れません。次の節では、別の種類の確認を組み合わせる多要素認証を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-63B-4「Digital Identity Guidelines: Authentication and Authenticator Management」（米国国立標準技術研究所、2025年7月、https://pages.nist.gov/800-63-4/sp800-63b.html）：サービスの側がパスワードマネージャーと自動入力の利用を認めること、パスワードマネージャーが強いパスワードの利用を促すこと</li>
+            <li>「安全なパスワードの設定・管理」（総務省、国民のためのサイバーセキュリティサイト、https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/security/business/staff/06/）：パスワード管理ツールの利用と、マスターパスワードや端末のロックで守ること、企業の決まりを確かめること</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch05-03.html"><small>PREV</small>5.3 パスワードの使い回しが危険な理由</a>
+          <a class="next" href="ch05-05.html"><small>NEXT</small>5.5 多要素認証</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

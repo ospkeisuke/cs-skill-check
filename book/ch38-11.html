@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38.11 英語の技術文書を読む力 | 第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="規格、公的な指針、提供元の脆弱性情報、製品の文書など、一次情報の多くが英語で書かれている理由と、文書の種類ごとに最初に見るところ、MUSTやSHOULDなどの決まった言葉、deprecatedやfixed inなどよく出る言葉、翻訳の使い方を学びます。あおば商事の担当者が、英語の脆弱性情報を原文で読む場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch38-index.html">第38章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch38-index.html">第38章 プロに必要な技術力</a></li>
+          <li aria-current="page">38.11 英語の技術文書を読む力</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第38章 プロに必要な技術力</span>
+          <span class="article-hero__no">SECTION 38.11</span>
+        </div>
+        <h1 class="article-hero__title">英語の技術文書を読む力</h1>
+        <p class="article-hero__lead">本書の各節の参考資料には、英語の文書が多く並んでいます。RFC、NISTの文書、提供元の脆弱性情報、製品の説明書の多くは、まず英語で公開されます。この節では、英語が得意かどうかにかかわらず、専門職が英語の技術文書から、必要なことを正しく取り出すための読み方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">一次情報の多くは英語で出る</a></li>
+            <li><a href="#words">決まった言葉とよく出る言葉</a></li>
+            <li><a href="#how">読み方の手順</a></li>
+            <li><a href="#aoba">原文で、影響の範囲を確かめる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">一次情報の多くは英語で出る</h2></div>
+        <div class="article-content">
+          <p>脆弱性の情報や規格の改訂は、まず書いた人や提供元の言葉で公開され、その後に、各国の機関や記事が紹介します。日本語の情報源には、JVN、JPCERT/CC、IPAなど、頼りになるものが多くあります。それでも、日本語の紹介と元の文書は、同じとは限りません。</p>
+          <ul class="dot-list">
+          <li><b>日付がずれる</b>：JVNは、脆弱性レポートの読み方の説明で、同じ脆弱性でも、提供元などの公開と公開日が一致しないことがあり、必要に応じて提供元の情報を確かめるよう案内しています</li>
+          <li><b>翻訳は公式とは限らない</b>：NISTのSP 800-190には、IPAによる日本語訳があります。NISTは、この翻訳が米国政府やNISTの公式の訳ではなく、正式な文書は英語の原文だと注記しています</li>
+          <li><b>更新が追い付かない</b>：提供元が影響を受ける版や回避策を後から直したとき、紹介の記事は古いまま残ることがある</li>
+          </ul>
+          <p>専門職は、日本語の情報で全体をつかみ、判断に使う細部は原文で確かめる、という使い分けをします。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-24　英語の技術文書の種類と、最初に見るところ</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">最初に見るところ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">規格</th><td>RFC</td><td>種類（Standards Track、Informational、BCPなど）、公開の年月、置き換えた文書（Obsoletes）と更新した文書（Updates）</td></tr>
+          <tr><th scope="row">公的な指針</th><td>NISTのSP</td><td>版（Rev.）、公開日、案（Draft）か最終の版か、後継の版があるか</td></tr>
+          <tr><th scope="row">提供元の脆弱性情報</th><td>アドバイザリー</td><td>影響を受ける製品と版、直った版、回避策、悪用の状況、更新の履歴</td></tr>
+          <tr><th scope="row">製品の文書</th><td>説明書、手引き</td><td>更新日、どの製品のどの版の話か（たとえば、PowerShell 5.1か7か。38.1）</td></tr>
+          <tr><th scope="row">枠組みと知識の集まり</th><td>ATT&amp;CK、OWASP</td><td>版（ATT&amp;CKのv20.1、OWASP Top 10の2025年版など）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="words" aria-labelledby="h-words">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-words">決まった言葉とよく出る言葉</h2></div>
+        <div class="article-content">
+          <p>RFCの多くは、要求の強さを表す決まった言葉を使います。RFC 2119とRFC 8174（あわせてBCP 14）は、MUST、SHOULD、MAYなどの言葉の意味を定め、<span class="marker">これらの言葉が特別な意味を持つのは、すべて大文字で書かれたときだけ</span>だとしています。小文字のmustやshouldは、ふつうの英語の意味です。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-25　技術文書によく出る言葉</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col">読むときの注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">MUST、MUST NOT</th><td>必ずそうする、必ずそうしない</td><td>大文字のときに、BCP 14の意味になる</td></tr>
+          <tr><th scope="row">SHOULD、SHOULD NOT</th><td>そうすることが勧められる。理由があれば例外もある</td><td>例外にするときは、理由を残す</td></tr>
+          <tr><th scope="row">MAY</th><td>してもよい</td><td>しなくても、規格に外れない</td></tr>
+          <tr><th scope="row">deprecated</th><td>非推奨。今は動くが、新しい開発をやめ、いずれ外される</td><td>NTLMの例（38.4）。外される時期と代わりを確かめる</td></tr>
+          <tr><th scope="row">obsoletes、superseded</th><td>置き換えた、置き換えられた</td><td>古い文書を根拠にしていないかを確かめる</td></tr>
+          <tr><th scope="row">affected、fixed in</th><td>影響を受ける版、直った版</td><td>「〜まで」「〜以降」の範囲と、条件（機能を有効にしている場合など）を読む</td></tr>
+          <tr><th scope="row">workaround、mitigation</th><td>回避策、影響を和らげる対策</td><td>脆弱性そのものは直らない（13.5）。JVNも「解決策」と「回避策」を分けている</td></tr>
+          <tr><th scope="row">exploited in the wild</th><td>実際の攻撃での悪用が確認された</td><td>優先順位の判断に使う（13.10）</td></tr>
+          <tr><th scope="row">end of support、end of life</th><td>サポートの終了</td><td>日付と、どの版が対象かを読む（38.1）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">読み方の手順</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>日付、版、状態を見る</b><span>いつの、どの版の文書か。案か最終か。置き換えられていないか。</span></div></li>
+          <li><div><b>要約を読む</b><span>Abstract、Summary、Overviewで、何の文書かをつかむ。</span></div></li>
+          <li><div><b>自分に関係する部分を探す</b><span>製品と版、機能、条件。関係がなければ、その判断と理由を残す。</span></div></li>
+          <li><div><b>決まった言葉で強さを読む</b><span>MUSTかSHOULDか。affectedの範囲の「以前」「以降」。</span></div></li>
+          <li><div><b>翻訳は原文と照らす</b><span>翻訳の道具を使うときは、判断に使う文を原文と照らす。会社の非公開の情報を、許可されていない翻訳の道具に入れない（第42章）。</span></div></li>
+          <li><div><b>日本語で一行にまとめる</b><span>わかったことを、脆弱性の情報の確認票（表13-17）などの決まった形に書く。</span></div></li>
+          </ol>
+          <p>次の例は、架空の製品の脆弱性情報の形です。実際のアドバイザリーも、多くはこれに近い項目を持っています。</p>
+          <p class="code-label">脆弱性情報の例（製品、番号、版はすべて架空のもの）</p>
+          <pre class="code"><code>Security Advisory EG-2026-0042 (Version 1.1)
+Product:   ExampleGate OS
+Severity:  High (CVSS v4.0 base score 8.7)
+
+Affected:  ExampleGate OS 7.2.0 through 7.2.3,
+           only when the "Remote Access" feature is enabled.
+Not affected: ExampleGate OS 7.0.x and 7.1.x.
+Fixed in:  ExampleGate OS 7.2.4
+
+Workaround: If you cannot upgrade, you SHOULD disable "Remote Access".
+Exploitation: The vendor is not aware of exploitation in the wild.
+
+Revision history:
+  1.0  2026-12-01  Initial release
+  1.1  2026-12-03  Clarified that 7.0.x and 7.1.x are not affected</code></pre>
+          <figure class="figure figure--image" data-img="images/ch38/ch38-11-advisory.png">
+          <figcaption><span>図38-3</span>英語の脆弱性情報を、確認票と並べて読む</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい机の上で、一人の担当者が、ノートパソコンの画面と、手元の一枚の確認票を見比べている。画面には、項目ごとに区切られた文書のような帯が並び、そのうち二か所に淡い黄色の印が付いている。確認票には記入欄が縦に並び、担当者はペンで一つの欄に書き込もうとしている。机の端には、閉じた辞書のような本が一冊ある。"><span class="en">IMAGE</span>画像準備中：ch38-11-advisory.png</div>
+          <p class="figure__note">影響を受ける版、条件、直った版、回避策、悪用の状況、更新の履歴を、確認票の欄に一つずつ写します。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">原文で、影響の範囲を確かめる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「日本語の記事では『7系すべて』と書かれていた」</p>
+          <p>ある朝、営業部の社員から担当者に、「会社の出入口の機器と同じ会社の製品に、危ない脆弱性が出たとニュースの記事に出ています。『7系すべてが対象』だそうです」と知らせがありました。担当者は、提供元の配信（11.9）で、英語のアドバイザリーが届いていたことを確かめました。Section 03の例は、このときのアドバイザリーを、架空の名前に置き換えて形だけを残したものです。</p>
+          <p>担当者は、読み方の手順に沿って、まず版と更新の履歴を見ました。版は1.1で、2日後の更新で「7.0と7.1は影響を受けない」と書き加えられていました。記事は、最初の版をもとに書かれていたと考えられました。次に、影響を受ける条件を読み、7.2.0〜7.2.3で、リモートアクセスの機能を有効にしている場合だけだとわかりました。</p>
+          <p>担当者は、導入業者に、本社の出入口の機器の版を、管理の画面の表示で確かめてもらいました。版は7.1でした。担当者は、脆弱性の情報の確認票（表13-17）に、「該当なし。版は7.1で、アドバイザリーの1.1で影響を受けないと明記。導入業者が版を確認」と書き、使っていない製品の知らせと同じく「該当なし」の記録として残しました（13.7）。知らせてくれた営業部の社員には、お礼と結果を返しました（36.8）。</p>
+          <p>担当者は、推進役の会で、このアドバイザリーの形を使って、表38-25の言葉を紹介しました。技術の表の11行目には、「英語の文書：日付・版・状態を見て、影響の範囲と条件を原文で確かめ、確認票に一行で書く」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>規格、公的な指針、提供元の脆弱性情報、製品の文書の多くは、まず英語で公開される。日本語の情報で全体をつかみ、判断に使う細部は原文で確かめる</li>
+            <li>日本語の紹介は、公開日がずれたり、公式の訳でなかったり、元の文書の更新に追い付いていなかったりすることがある</li>
+            <li>RFCのMUST、SHOULD、MAYなどの言葉は、すべて大文字で書かれたときだけ、BCP 14の特別な意味を持つ</li>
+            <li>deprecated、affectedとfixed in、workaround、exploited in the wildなどの言葉は、範囲と条件まで読む</li>
+            <li>読むときは、日付・版・状態、要約、関係する部分、言葉の強さの順に確かめ、翻訳は原文と照らし、決まった形に日本語で一行にまとめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>一次情報<small>primary source</small></dt><dd>書いた人や提供元が自ら公開した、元の文書。判断に使う細部はここで確かめる。</dd></div>
+            <div class="terms__item"><dt>BCP 14</dt><dd>RFC 2119とRFC 8174。MUST、SHOULD、MAYなどの言葉の意味を定める。大文字のときだけ特別な意味を持つ。</dd></div>
+            <div class="terms__item"><dt>アドバイザリー<small>security advisory</small></dt><dd>提供元が公開する脆弱性の情報。影響を受ける版、直った版、回避策、悪用の状況、更新の履歴を持つ。</dd></div>
+            <div class="terms__item"><dt>deprecated</dt><dd>非推奨。今は動くが新しい開発をやめ、いずれ外される状態。</dd></div>
+            <div class="terms__item"><dt>回避策<small>workaround</small></dt><dd>脆弱性そのものは直さずに、悪用されたときの影響を和らげる手段。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">RFC 8174によると、RFCの中の小文字の「should」も、大文字の「SHOULD」と同じ特別な意味を持つ。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　特別な意味を持つのは、すべて大文字で書かれたときだけです。小文字はふつうの英語の意味です。<a href="#words">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「今は動くが、新しい開発をやめ、いずれ外される」状態を表す言葉はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>deprecated</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>fixed in</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>exploited in the wild</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　MicrosoftはNTLMを deprecated としています（38.4）。外される時期と代わりを確かめます。<a href="#words">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">日本語の紹介と元の英語の文書が食い違う理由として、本文で挙げていないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>公開日がずれることがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>翻訳が公式の訳ではないことがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>英語の文書は、一度公開されると二度と更新されない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　提供元が後から影響を受ける版や回避策を直すことがあり、紹介の記事が古いまま残ることがあります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">英語の技術文書の読み方として、本文の順番に並べたものはどれですか。①自分に関係する部分を探す　②日付、版、状態を見る　③日本語で一行にまとめる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>①→②→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>②→①→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③→①→②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　日付・版・状態、要約、関係する部分、言葉の強さの順に確かめ、最後に決まった形にまとめます。<a href="#how">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が、英語のアドバイザリーを原文で読んで「該当なし」と判断した根拠はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>更新の履歴の版1.1で7.0と7.1は影響を受けないと明記され、導入業者が確かめた機器の版が7.1だった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ニュースの記事に「7系すべて」と書かれていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>悪用が確認されていないので、どの版でも対応は要らないと考えた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　版と更新の履歴、影響を受ける条件を原文で確かめ、機器の版を確かめてから記録しました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性情報の読み方：<a href="ch13-06.html">13.6 CVE・CWE・CVSS</a>、<a href="ch13-07.html">13.7 脆弱性情報の読み方</a></li>
+              <li>回避策と優先順位：<a href="ch13-05.html">13.5 ゼロデイ脆弱性</a>、<a href="ch13-10.html">13.10 脆弱性の優先順位付け</a></li>
+              <li>AIの道具と翻訳への入力：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>次の節では、文書の版と技術が変わり続ける中で、学び続けるための力を学び、章全体をまとめます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「RFC 8174 Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words」（IETF、2017年5月、BCP 14、https://www.rfc-editor.org/rfc/rfc8174）：MUST、SHOULD、MAYなどの言葉が、すべて大文字のときだけ定めた意味を持ち、小文字はふつうの英語の意味であること（RFC 2119を更新）</li>
+            <li>「脆弱性レポートの読み方」（JVN、2026年12月11日確認、https://jvn.jp/nav/jvnhelp.html）：JVNの公開日が提供元などの公開と一致しないことがあり、必要に応じて提供元の情報を確かめること、「解決策」と「回避策」の違い</li>
+            <li>「SP 800-190 Application Container Security Guide」（NIST、2017年9月、https://csrc.nist.gov/pubs/sp/800/190/final）：IPAによる日本語訳があり、それが米国政府やNISTの公式の訳ではなく、正式な文書は原文であるとの注記（2020年9月4日）</li>
+            <li>「Deprecated features in the Windows client」（Microsoft Learn、2026年12月11日確認、https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features）：deprecatedの例（NTLM）</li>
+            <li>表38-24、表38-25は、この資料で整理したものです。言葉の日本語の意味は、この資料での説明です。脆弱性情報の例（ExampleGate OS、EG-2026-0042）は、説明のための架空のものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch38-10.html"><small>PREV</small>38.10 セキュリティ製品の運用</a>
+          <a class="next" href="ch38-12.html"><small>NEXT</small>38.12 継続的に学ぶ力</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

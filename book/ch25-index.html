@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="デジタルフォレンジックの目的と進め方、証拠の完全性、Chain of Custody、ディスクイメージとメモリの取得、ネットワークフォレンジック、ログ分析、タイムライン分析、マルウェア解析との連携、調査報告書、法務・警察との連携を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+            <li aria-current="page">第25章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第6部 監視・検知・インシデント対応</span>
+          <span class="ch-hero__chapter">CHAPTER 25</span>
+        </div>
+        <h1 class="ch-hero__title">デジタルフォレンジック</h1>
+        <p class="ch-hero__lead">第24章では、インシデントに気付いてから閉じるまでの流れを学び、その間に手がかりを変えずに残すことを続けました。この章では、残した手がかりから、何が起きたのかを、後から誰が確かめても同じ答えになる形で明らかにする方法を学びます。証拠を変えずに集めて扱う方法、ディスク、メモリ、通信、記録の調べ方、時刻の順に並べる方法、マルウェアの解析との連携、そして結果を報告書にまとめ、弁護士や警察と連携するまでを扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「初期化して、すぐ返せばいい」</h2>
+          <p>ある月曜日の午前2時過ぎ、あおば商事の情報システム担当者の携帯電話が鳴りました。相談先のセキュリティ会社からでした。営業所の社員のパソコンから、本社のサーバーの区画への接続が次々に試され、続けてEDRが、資格情報を盗もうとする動きを見つけてパソコンを自動で隔離したという連絡でした。パソコンは、金曜日の夕方から、営業所の席に置かれたまま電源が入っていました。</p>
+          <p>朝までに相談先が記録を調べると、その夜、社員のアカウントで、ファイルサーバーの営業所の案件のファイルが多数読まれ、その直後に、パソコンから社外の見慣れない宛先への通信が数分間続いていたことがわかりました。社員は、その時間、自宅で寝ていました。</p>
+          <p>朝8時30分の打ち合わせで、社長は言いました。「隔離したんだから、もう広がらないんだろう。パソコンは初期化して、社員にすぐ返せばいい。どのファイルを見られたかは、ファイルサーバーの記録でわかるじゃないか。何日もかけてパソコンの中まで調べて、何がわかるというんだ」。</p>
+          <p class="question"><small>この章の問い</small>インシデントで何が起きたのかを、後から誰が確かめても同じ答えになるように明らかにするには、何を、どの順で残し、どう扱い、どう調べ、どう伝えればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>デジタルフォレンジックの目的と、収集・検査・分析・報告の段階を説明し、決めることにつながる調査の問いを立てられる</li>
+            <li>証拠の完全性とChain of Custodyを、ハッシュ値、作業の記録、記録票で保つ方法を説明できる</li>
+            <li>ディスク、メモリ、通信、記録の証拠の取り方と、それぞれからわかること、わからないことを区別できる</li>
+            <li>出どころの違う記録を読み合わせてタイムラインを作り、マルウェアの解析の結果と組み合わせて範囲を確かめられる</li>
+            <li>確からしさの言葉を決めて調査報告書を書き、弁護士と警察と連携し、インシデントの前に調査に備えられる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch08-05.html">第8章 8.5 ハッシュ関数</a></li>
+              <li><a href="ch10-12.html">第10章 10.12 感染時の初動対応</a></li>
+              <li><a href="ch10-13.html">第10章 10.13 マルウェア解析の概要</a></li>
+              <li><a href="ch14-06.html">第14章 14.6 ハードディスク暗号化</a></li>
+              <li><a href="ch19-04.html">第19章 19.4 アクセス制御</a></li>
+              <li><a href="ch22-08.html">第22章 22.8 ログ設計</a></li>
+              <li><a href="ch23-04.html">第23章 23.4 タイムスタンプと時刻同期</a></li>
+              <li><a href="ch23-10.html">第23章 23.10 脅威インテリジェンス</a></li>
+              <li><a href="ch24-04.html">第24章 24.4 検知と分析</a></li>
+              <li><a href="ch24-08.html">第24章 24.8 証拠保全</a></li>
+              <li><a href="ch24-09.html">第24章 24.9 関係部署・経営層への報告</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch25-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">デジタルフォレンジックとは何か</span><span class="lesson__desc">フォレンジックの目的と使い道、収集・検査・分析・報告の四つの段階、調べる前に問いを決める理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">証拠の完全性</span><span class="lesson__desc">ハッシュ値、書き込みを防ぐ仕組み、写しで調べること、作業の記録で、証拠が元と同じで変わっていないことを示す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">Chain of Custody</span><span class="lesson__desc">証拠を誰が持ち、どこにあり、誰に渡したかを、記録票と封印で途切れなく書き残す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">ディスクイメージの取得</span><span class="lesson__desc">記憶装置の写しの取り方の種類と流れ、暗号化やSSD、クラウドで写しを取りにくくなる理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">メモリフォレンジック</span><span class="lesson__desc">電源を切ると消えるメモリから、動いていたプロセス、通信、入り込んだコードを調べる方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ネットワークフォレンジック</span><span class="lesson__desc">通信の記録の種類と、暗号化された通信でも見えること、送った量から持ち出しを考える方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ログ分析</span><span class="lesson__desc">調査の問いに答えるために、さまざまな仕組みの記録を読み合わせる進め方と、記録がないことの読み方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">タイムライン分析</span><span class="lesson__desc">時刻の種類と基準のそろえ方、出来事を一本に並べて空白と矛盾を読む方法、時刻の書き換えへの注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">マルウェア解析との連携</span><span class="lesson__desc">見つけたマルウェアの渡し方と尋ねること、解析の結果で全社を探して範囲を確かめ直す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">調査報告書の作成</span><span class="lesson__desc">読む人ごとの目的、報告書の構成、事実と解釈の書き分け、確からしさの言葉の決め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch25-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">法務・警察との連携</span><span class="lesson__desc">弁護士と警察との連携、証拠の渡し方、社員の情報を調べるときの配慮、調査に前もって備えることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch25-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第25章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-summary.html"><small>PREV</small>第24章 章末</a>
+          <a class="next" href="ch25-01.html"><small>NEXT</small>25.1 デジタルフォレンジックとは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティの専門職に共通して求められる12の技術（Windows、Linux、ネットワーク設計、Active DirectoryとID管理、クラウド、プログラミング、スクリプトによる自動化、データベース、ログ分析、セキュリティ製品の運用、英語の技術文書、学び続ける力）を、仕組み・記録・悪用・試す場所の四つの問いで学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+            <li aria-current="page">第38章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第9部 プロフェッショナルへの道</span>
+          <span class="ch-hero__chapter">CHAPTER 38</span>
+        </div>
+        <h1 class="ch-hero__title">プロに必要な技術力</h1>
+        <p class="ch-hero__lead">第37章では、12の専門職の仕事を見分けました。どの専門職も、担う仕事は違っても、守る対象がどう動き、どこに記録が残り、どこが攻撃者に使われるかを知る、共通の技術の上に立っています。この章では、専門職に共通して求められる12の技術を、製品の画面の操作ではなく、仕組み、記録、悪用、試す場所の四つの問いで学びます。第14章から第37章で「第38章で学ぶ」とした技術も、ここで扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「製品の使い方を覚えれば、専門家になれるんだろう？」</h2>
+          <p>37.12で、営業所の推進役の社員は、担当者に「この表のどれかを、仕事にしてみたいと思っています。何から学べばいいですか」と尋ねました。担当者は、どの専門職にも共通の技術から一緒に見ていこうと答え、推進役の会で、一つずつ紹介する準備を始めました。</p>
+          <p>準備の話を聞いた社長は、言いました。「技術は、相談先や導入業者や制作会社が持っている。うちの担当者は、管理の画面の見方と、業者への頼み方を知っていれば十分だろう。推進役の人も、セキュリティの製品の使い方を覚えれば、すぐに専門家になれるんだろう？」</p>
+          <p>担当者は、すぐには答えられませんでした。思い返すと、出入口の機器のIPSのライセンスが1年前に切れていたこと（15.5）、自分で書いたスクリプトにAPIキーを書いていたこと（20.8）、営業所のスイッチの時刻がずれていたこと（23.4）、営業所のルーターの記録が3日分しか残っていなかったこと（25.6）は、どれも管理の画面には目立つ形では出ていませんでした。相談先に言われて、初めて理由がわかったことばかりでした。</p>
+          <p>担当者は、製品の使い方と、技術の力の違いを、自分の言葉で説明できるようになりたいと思いました。</p>
+          <p class="question"><small>この章の問い</small>専門職に共通して求められる技術とは何で、製品の使い方を覚えることと何が違うのでしょうか。外に頼む会社の担当者にも技術が要るのはなぜで、変わり続ける技術を、どう学び続ければよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>専門職に共通の12の技術を、土台を知る、作って繰り返す、読んで保つ、学び続けるの四つのまとまりで説明できる</li>
+            <li>Windows、Linux、ネットワーク、ディレクトリ、クラウドの管理で知ることと、攻撃者に使われる場所を、四つの問いで説明できる</li>
+            <li>プログラミング、スクリプト、データベース、ログ分析を、読み取りから始め、記録を残し、検証環境で試す進め方で使える</li>
+            <li>セキュリティ製品を、入っていることではなく、動いていて効いていることを確かめながら運用する方法を説明できる</li>
+            <li>英語の一次情報から必要なことを取り出し、出どころ・版・確かめた日を残して学び続ける計画を立てられる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-07.html">第2章 2.7 ユーザーと管理者権限</a></li>
+              <li><a href="ch02-09.html">第2章 2.9 コマンドラインの基本</a></li>
+              <li><a href="ch03-14.html">第3章 3.14 ネットワーク構成図の読み方</a></li>
+              <li><a href="ch13-07.html">第13章 13.7 脆弱性情報の読み方</a></li>
+              <li><a href="ch14-07.html">第14章 14.7 最小権限</a></li>
+              <li><a href="ch15-12.html">第15章 15.12 安全なネットワーク設計</a></li>
+              <li><a href="ch17-01.html">第17章 17.1 IAMの基本</a></li>
+              <li><a href="ch18-01.html">第18章 18.1 クラウドにおける責任分界</a></li>
+              <li><a href="ch20-04.html">第20章 20.4 セキュアコーディング</a></li>
+              <li><a href="ch23-02.html">第23章 23.2 OS・ネットワーク・アプリのログ</a></li>
+              <li><a href="ch27-01.html">第27章 27.1 実験環境を分離する理由</a></li>
+              <li><a href="ch37-01.html">第37章 37.1 セキュリティエンジニア</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch38-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">Windowsの管理</span><span class="lesson__desc">12の技術の地図と四つの問いを確かめ、Windowsの管理で知ることと、記録を項目まで読む方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">Linuxの管理</span><span class="lesson__desc">rootとsudo、サービス、記録、SSHと鍵を、Windowsと対応づけて学び、仮想化とコンテナの土台を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ネットワーク設計</span><span class="lesson__desc">設計で決める八つのことと設計の文書、層の順に原因を絞る障害の切り分けを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">Active DirectoryとID管理</span><span class="lesson__desc">Active Directoryの仕組みと狙われる場所、管理を階層に分ける考え方、ディレクトリの運用を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">クラウドサービス</span><span class="lesson__desc">層ごとに知ること、画面・命令・コードの三つの操作、設計の原則の読み方、安全な学び方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">プログラミング</span><span class="lesson__desc">読む・書く・話すためのプログラミングと、共通の基礎、コードを読む六つの問いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">スクリプトによる自動化</span><span class="lesson__desc">自動化に向く作業と、読み取りから始める安全なスクリプトの八つの決まりを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">データベース</span><span class="lesson__desc">SQLの読み書き、権限の付け方、暗号化の限界、復元の試験の進め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">ログ分析</span><span class="lesson__desc">記録の形と時刻の表し方、問いから始める分析の進め方、仮説から探すハンティングの技術を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">セキュリティ製品の運用</span><span class="lesson__desc">製品の一生と運用の仕事、静かに止まる製品の確かめ方、製品そのものを守ることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">英語の技術文書を読む力</span><span class="lesson__desc">一次情報を原文で確かめる理由、文書の種類ごとに見るところ、決まった言葉と読み方の手順を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch38-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">継続的に学ぶ力</span><span class="lesson__desc">知識が古くなることへの備え、情報源の使い分け、学びの繰り返しを学び、章を「技術の棚卸し表」にまとめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch38-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第38章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-summary.html"><small>PREV</small>第37章 章末</a>
+          <a class="next" href="ch38-01.html"><small>NEXT</small>38.1 Windowsの管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

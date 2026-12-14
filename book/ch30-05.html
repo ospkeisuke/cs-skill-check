@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.5 攻撃シナリオの作成 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="演習の攻撃シナリオを、自社に関係の深い脅威の情報とリスクのシナリオから作る方法、シナリオに書く項目（想定する攻撃者、開始の前提、手順とATT&amp;CKの技術、期待する気付き、止める点）、公開されているエミュレーションの計画の使い方を学び、あおば商事の二つのシナリオを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.5 攻撃シナリオの作成</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.5</span>
+        </div>
+        <h1 class="article-hero__title">攻撃シナリオの作成</h1>
+        <p class="article-hero__lead">演習の値打ちは、シナリオで決まります。有名な攻撃者の手口を並べても、自社に関係がなければ、守りの改善にはつながりません。この節では、自社に関係の深い脅威とリスクから、演習のシナリオを作る方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#source">シナリオの出どころ</a></li>
+            <li><a href="#items">シナリオに書く項目</a></li>
+            <li><a href="#emulation">公開されている計画と、小さな試し</a></li>
+            <li><a href="#aoba">あおば商事の二つのシナリオ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="source" aria-labelledby="h-source">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-source">シナリオの出どころ</h2></div>
+        <div class="article-content">
+          <p>シナリオは、次の三つを重ねて作ります。TLPTやTIBER-EUが、脅威の情報をもとに会社ごとにシナリオを作るのも、同じ考え方です（30.2）。</p>
+          <ul class="dot-list">
+          <li><b>自社に関係の深い脅威</b>：同じ業種や同じ規模の会社を狙う手口、公的機関の注意喚起（23.10）、ランサムウェアの侵入経路の傾向（9.3）</li>
+          <li><b>自社のリスクのシナリオ</b>：何が損なわれると、業務にどれだけ響くか（22.2の表22-4）</li>
+          <li><b>自社で起きたこと</b>：過去のインシデント（第24章、第25章）、ペネトレーションテストで見つかった道（第29章）</li>
+          </ul>
+          <p>この三つが重なる場所が、演習で確かめる値打ちの高い場所です。<span class="marker">シナリオは「有名な攻撃者のまね」ではなく、「自社で起きうること」から作ります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">シナリオに書く項目</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表30-10　演習のシナリオに書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">想定する攻撃者と目的</th><td>どんな相手が、何を狙うか（第9章）</td></tr>
+          <tr><th scope="row">開始の前提</th><td>どこから始めるか。入口の突破を前提にする（assumed breach、29.2）なら、どの足場とどの権限から</td></tr>
+          <tr><th scope="row">手順とATT&amp;CKの技術</th><td>攻撃者が行う手順を順に並べ、それぞれをATT&amp;CKの技術の番号で表す（9.9）</td></tr>
+          <tr><th scope="row">再現の方法</th><td>害のない材料と演習用の足場で、どう再現するか（30.2）。具体的な操作の手順は、事業者の計画書とRoEで管理する</td></tr>
+          <tr><th scope="row">期待する気付き</th><td>手順ごとに、どの記録が残り、どのルールが知らせを出し、誰が見るはずか。監視の対応表（23.1）から書く</td></tr>
+          <tr><th scope="row">止める点</th><td>どこまで進んだら止めるか。足場が隔離されたら、その手順は終わる（表30-4）</td></tr>
+          <tr><th scope="row">時間帯</th><td>平日の昼、夜間、休日など。人の配置で気付き方が変わる</td></tr>
+          </tbody></table></div>
+          <p>「期待する気付き」の列が、演習の物差しになります。演習の後に、期待どおりだったかを手順ごとに比べます（30.6）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="emulation" aria-labelledby="h-emulation">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-emulation">公開されている計画と、小さな試し</h2></div>
+        <div class="article-content">
+          <p>シナリオを一から作るのは大変です。公開されている材料を参考にできます。</p>
+          <ul class="dot-list">
+          <li><b>エミュレーションの計画</b>：MITREのCenter for Threat-Informed Defenseは、実在の攻撃者の手口を、初期アクセスから持ち出しまで再現する「フル」の計画と、多くの攻撃者に共通する短い行動を再現する「マイクロ」の計画を、ライブラリとして公開しています</li>
+          <li><b>小さな試しの集まり</b>：Atomic Red Teamのように、ATT&amp;CKの技術ごとに、検知を確かめるための小さな試しをまとめた公開の集まりもあります</li>
+          </ul>
+          <p>こうした材料は、自社のシナリオに合わせて選び、害のない形かどうかを確かめてから使います。公開の試しの中には、設定を変えたり、ファイルを消したりするものもあります。<span class="marker">中身を読まずに本番で動かさない</span>ことは、第29章の公開された実証コード（29.6）と同じです。道具の扱いは、検証環境の道具の台帳（27.7）と同じく、事業者が入手元と中身を確かめ、ホワイトチームが承認します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の二つのシナリオ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「自社で起きたこと」と「表22-4」を重ねる</p>
+          <p>ホワイトチームと事業者は、表22-4の①（入られて社内に広がり、暗号化される）と、第24章のメールアカウントの乗っ取り、第25章の営業所のパソコンの出来事、第29章で見つかった複合機への経路を重ねて、二つのシナリオを作りました。どちらも、入口の突破は前提にしています（入口は第29章で確かめたため）。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-11　あおば商事の演習のシナリオ（手順の抜粋）</caption>
+          <thead><tr><th scope="col">手順</th><th scope="col">攻撃者の行動（再現の方法）</th><th scope="col">ATT&amp;CKの技術</th><th scope="col">期待する気付き</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" colspan="4">S1：営業所の端末1台に入られ、社内に広がる（平日の昼、営業所の会議室の演習用の端末から）</th></tr>
+          <tr><th scope="row">S1-1</th><td>利用者のフォルダーの下の無害なプログラムを動かす予定の登録を作る</td><td>T1053.005</td><td>AB-06（相談先、高）</td></tr>
+          <tr><th scope="row">S1-2</th><td>同じ区画の中の端末に、管理用のポートが開いているかを少しずつ問いかける</td><td>T1046</td><td>EDRの通信の記録。ルールは決めていない（期待は「記録が残る」まで）</td></tr>
+          <tr><th scope="row">S1-3</th><td>本社のサーバーの区画のいくつかの宛先に、ゆっくり接続を試す</td><td>T1046、T1021</td><td>出入口の機器が拒否し、AB-01（高）</td></tr>
+          <tr><th scope="row">S1-4</th><td>第29章で見つかった、複合機の管理の画面への経路を試す</td><td>T1021</td><td>出入口の機器が拒否する（直したことの確かめ）</td></tr>
+          <tr><th scope="row">S1-5</th><td>演習のために置いた架空の認証情報の入ったブラウザーのファイルを、ブラウザー以外のプログラムで読む</td><td>T1555.003</td><td>AB-07（EDR）、自動の隔離（表23-12）</td></tr>
+          <tr><th scope="row" colspan="4">S2：会社のメールアカウントが乗っ取られた後（夜間、事業者のクラウドの環境から）</th></tr>
+          <tr><th scope="row">S2-1</th><td>架空の社員のアカウントで、ふだん使われないクラウドの事業者のアドレスからサインインする</td><td>T1078</td><td>IdPの危険なサインインの判定。AB-02の条件の一部</td></tr>
+          <tr><th scope="row">S2-2</th><td>「請求」「振込」を含むメールを目立たないフォルダーに移す受信箱の規則を作る</td><td>T1564.008</td><td>規則の作成の知らせ（16.9）。危険なサインインと合わせてAB-02（緊急）</td></tr>
+          <tr><th scope="row">S2-3</th><td>事業者が管理する受け口へ、社外への自動の転送を設定しようとする</td><td>T1114.003</td><td>社外への自動の転送の禁止（16.9）で止まる。知らせ</td></tr>
+          <tr><th scope="row">S2-4</th><td>架空のメールの中を「振込」で検索する</td><td>T1114</td><td>メールの監査の記録</td></tr>
+          </tbody></table></div>
+          <p>演習用の架空の社員のアカウントには、架空の取引先とのメール（27.8の架空のデータの作り方）だけを入れ、演習の期間だけ有効にしました。乗っ取られた後を前提にするため、そのアカウントに登録したセキュリティキーは、演習の期間だけ事業者が預かり、終わった日に返して登録を外すことにしました。ファイルの大量の書き換え（AB-03）は、ファイルサーバーに負担がかかるため、知らせない演習には入れず、パープルの会で、架空のデータを置いた演習用のフォルダーで確かめることにしました。</p>
+          <p>事業者は、手順ごとに使う無害なプログラムと設定の中身をホワイトチームに示し、総務部長と相談先の管理者が承認しました。具体的な操作の手順は、事業者の計画書に書き、社外秘として扱いました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>シナリオは、自社に関係の深い脅威、自社のリスクのシナリオ、自社で起きたことの三つを重ねて作る。有名な攻撃者のまねから始めない</li>
+            <li>シナリオには、想定する攻撃者と目的、開始の前提、手順とATT&amp;CKの技術、再現の方法、期待する気付き、止める点、時間帯を書く</li>
+            <li>「期待する気付き」の列が、演習の後に結果を比べる物差しになる</li>
+            <li>公開されているエミュレーションの計画や小さな試しの集まりは参考になるが、中身を読んで害のない形かを確かめてから使う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃シナリオ<small>attack scenario</small></dt><dd>演習でレッドが再現する手順の筋書き。自社に関係の深い脅威とリスクから作る。</dd></div>
+            <div class="terms__item"><dt>期待する気付き<small>expected detection</small></dt><dd>手順ごとに、どの記録が残り、どのルールが知らせを出し、誰が見るはずかを前もって書いたもの。演習の物差しになる。<span class="terms__ref">→ 30.6で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エミュレーションの計画<small>adversary emulation plan</small></dt><dd>攻撃者の手口を再現するための計画。実在の攻撃者の手口をたどる計画や、短い行動を再現する計画がある。</dd></div>
+            <div class="terms__item"><dt>assumed breach<small>assumed breach</small></dt><dd>入口の突破を前提にして、中に入った後の手順から始める進め方。<span class="terms__ref">→ 第29章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習のシナリオを作るときの出発点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>有名な攻撃者の手口を、すべて並べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>事業者が得意な手口だけを選ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>自社に関係の深い脅威、自社のリスクのシナリオ、自社で起きたことを重ねる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　三つが重なる場所が、確かめる値打ちの高い場所です。<a href="#source">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シナリオの「期待する気付き」の列の役割として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>演習の後に、手順ごとに期待どおりだったかを比べる物差しになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>レッドが手口を隠すための手引きになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ブルーに前もって渡す、答えの一覧になる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　期待する気付きは、監視の対応表から書き、ブルーには知らせません。<a href="#items">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">公開されている検知の試しの集まりは、検知を確かめるためのものなので、中身を読まずに本番で動かしてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　設定を変えたりファイルを消したりする試しもあります。中身を確かめてから使います。<a href="#emulation">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、ファイルの大量の書き換え（AB-03）を、知らせない演習に入れなかった理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>AB-03は、もう確かめる必要がないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社長が反対したから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバーに負担がかかるため、パープルの会で、架空のデータを置いた演習用のフォルダーで確かめることにしたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　業務に響きうるものは、知らせた上で、範囲を絞って確かめます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ATT&amp;CKの戦術と技術：<a href="ch09-09.html">9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li>リスクのシナリオ：<a href="ch22-02.html">22.2 リスクに基づく設計</a></li>
+              <li>監視の対応表：<a href="ch23-01.html">23.1 ログが必要な理由</a></li>
+              <li>入口の突破を前提にする進め方：<a href="ch29-02.html">29.2 目的とルールの設定</a></li>
+            </ul>
+            <p>シナリオどおりに演習を行うと、期待した気付きと、実際の気付きの違いが見えてきます。次の節では、検知ギャップの確認を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Adversary Emulation Library」（MITRE Center for Threat-Informed Defense、https://github.com/center-for-threat-informed-defense/adversary_emulation_library、2026年12月10日確認）：実在の攻撃者の手口を初期アクセスから持ち出しまで再現するフルの計画と、共通の短い行動を再現するマイクロの計画</li>
+            <li>「Atomic Red Team」（Red Canary、https://github.com/redcanaryco/atomic-red-team、2026年12月10日確認）：ATT&amp;CKに結び付けた小さな検知の試しの集まり。製品名と会社名は、考え方を理解するための例として挙げています</li>
+            <li>「MITRE ATT&amp;CK」（The MITRE Corporation、v20.1、https://attack.mitre.org/、2026年12月10日確認）：T1053.005、T1046、T1021、T1555.003、T1078、T1564.008、T1114.003、T1114の各技術のページ。版は9.9に合わせた</li>
+            <li>表30-10、表30-11は、この本で整理したものです。CASEは、説明のための架空の会社の例で、表30-11の手順は、守る側の確かめのために振る舞いの形だけを示しています。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-04.html"><small>PREV</small>30.4 パープルチームによる改善</a>
+          <a class="next" href="ch30-06.html"><small>NEXT</small>30.6 検知ギャップの確認</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

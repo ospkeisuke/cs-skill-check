@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第16章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第16章「メールとドメインのセキュリティ」の内容を振り返り、章全体の重要用語、確認問題と、自分のメールのヘッダーで認証の結果を読む、自分のメールのアカウントの入口と転送の設定を確かめる、ドメインとメールの台帳を書く、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">CHAPTER 16 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第16章のまとめと確認</h1>
+        <p class="article-hero__lead">第16章では、メールとドメインの守りを、届く道・名乗り・中身・土台の四つの層で学びました。メールが届く仕組み、送る・受け取る出入口、SPF・DKIM・DMARC、暗号化、添付ファイルとURLの検査、なりすまし対策、メールゲートウェイ、DNSとドメインの管理、そしてレジストラとDNS事業者の守りです。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch16-01.html"><span class="recap__no">16.1</span><span class="recap__title">メール配送の仕組み</span><span class="recap__text">メールはサーバーを渡って届き、後で読みに行く。封筒にあたるエンベロープの差出人と、便箋にあたるヘッダーの差出人は別々に決められる。まず、自社のドメインで誰が送っているかを書き出す。</span></a></li>
+            <li><a href="ch16-02.html"><span class="recap__no">16.2</span><span class="recap__title">SMTP・POP・IMAP</span><span class="recap__text">送信の受け付けとサーバーどうしの中継は別の使われ方。パスワードだけで入れる古い受け取り口は多要素認証をすり抜ける。使わない入口は閉じる。</span></a></li>
+            <li><a href="ch16-03.html"><span class="recap__no">16.3</span><span class="recap__title">SPF</span><span class="recap__text">送ってよいサーバーの一覧をDNSで公開する。問い合わせは10まで、記録は一つ。確かめるのはエンベロープの差出人で、転送に弱い。</span></a></li>
+            <li><a href="ch16-04.html"><span class="recap__no">16.4</span><span class="recap__title">DKIM</span><span class="recap__text">メールに署名を付け、d=のドメインと書き換えのないことを確かめる。転送に強く、書き換えに弱い。鍵は送る仕組みごとに分け、入れ替え、使わなくなったら消す。</span></a></li>
+            <li><a href="ch16-05.html"><span class="recap__no">16.5</span><span class="recap__title">DMARC</span><span class="recap__text">合格したドメインと見える差出人のドメインの一致を確かめる。報告を読み、正しいメールを直してから扱いを強める。p=rejectはドメインの使い方を見て判断する。</span></a></li>
+            <li><a href="ch16-06.html"><span class="recap__no">16.6</span><span class="recap__title">メールの暗号化</span><span class="recap__text">利用者とサーバー、サーバーどうし、本文そのものの三つの区間に分ける。STARTTLSの弱さはMTA-STSで補う。機密のファイルは送った後も管理できる方法で渡す。</span></a></li>
+            <li><a href="ch16-07.html"><span class="recap__no">16.7</span><span class="recap__title">添付ファイル対策</span><span class="recap__text">形で止める、調べる、動かして調べる、作り直す、開いた後に守るを重ねる。パスワード付きの圧縮ファイルは調べられない。検疫したメールは別の経路で確かめてから取り出す。</span></a></li>
+            <li><a href="ch16-08.html"><span class="recap__no">16.8</span><span class="recap__title">URL検査</span><span class="recap__text">届いたときとクリックしたときに確かめる。書き換えは安全の保証ではない。QRコードや確認の画面の後ろの偽ページは検査しにくいため、ほかの守りを重ねる。</span></a></li>
+            <li><a href="ch16-09.html"><span class="recap__no">16.9</span><span class="recap__title">なりすまし対策</span><span class="recap__text">DMARCで見分けられるのは本物のドメインの詐称だけ。外部の印や表示名の警告で気付きやすくし、転送と受信のルールを管理し、別の経路で確かめる手順と組み合わせる。</span></a></li>
+            <li><a href="ch16-10.html"><span class="recap__no">16.10</span><span class="recap__title">メールゲートウェイ</span><span class="recap__text">置き方は、組み込みの機能、MXを向ける方式、APIでつなぐ方式。迂回の道を残さない。許可の一覧は例外として管理し、届いた後に消せるようにする。</span></a></li>
+            <li><a href="ch16-11.html"><span class="recap__no">16.11</span><span class="recap__title">DNSとドメインの安全な管理</span><span class="recap__text">レコードを目的と持ち主つきで一覧にし、使い終わった設定を残さない。DNSSEC、CAA、Certificate Transparencyを使い、送らないドメインも守る。</span></a></li>
+            <li><a href="ch16-12.html"><span class="recap__no">16.12</span><span class="recap__title">レジストラとDNS事業者の保護</span><span class="recap__text">管理画面のアカウントと連絡先がドメインの鍵。強い認証、最新の連絡先、自動更新、ロックを重ね、乗っ取りと停止に備える。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>自社のメールとドメインは、どこで偽られ、どこで狙われるのでしょうか。事業者に任せられることと、自社で決めて続けなければならないことは、何でしょうか。</p>
+          <p>メールでは、差出人も中身も、送る側が自由に書けます。偽りは、名乗り（差出人のドメイン）、中身（添付ファイル、リンク、文面）、流れ（乗っ取られた本物のアカウント）に現れます。そして、狙われる場所は、メールの出入口と、それを支えるドメインの登録とDNSです（16.1）。<span class="marker">守りは、届く道・名乗り・中身・土台の四つの層を重ね、どの層にも自社で決めて続けることが残ります</span>。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表16-28　四つの層と、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">層</th><th scope="col">事業者が担うこと</th><th scope="col">あおば商事が決めて続けること</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">届く道</th><td>送信と受信のサーバー、TLS、基本認証の停止</td><td>POPとIMAPを止め、複合機の送信を専用の設定に替えた。自社宛てのメールにMTA-STSを使い、機密のファイルはファイル共有のサービスで渡す</td><td>16.2、16.6</td></tr>
+                <tr><th scope="row">名乗り</th><td>SPF、DKIM、DMARCの確認と、署名の仕組み</td><td>送る仕組みの一覧を作り、SPFの記録を一つにまとめ、すべての仕組みで自社のドメインのDKIMを付けた。DMARCの報告を毎月読み、p=quarantineに強めた。p=rejectはメーリングリストへの影響を見て判断する</td><td>16.1、16.3〜16.5</td></tr>
+                <tr><th scope="row">中身</th><td>迷惑メールとマルウェアの検査、仮想環境の確認、クリック時の確認</td><td>止める形の一覧、暗号化された添付ファイルの検疫と取り出しの手順、外部の印と表示名の警告、社外への自動の転送の停止とルールの知らせ、許可の一覧の見直し、報告のボタン</td><td>16.7〜16.10</td></tr>
+                <tr><th scope="row">土台</th><td>DNSの署名、レジストリロックの取り次ぎ</td><td>レコードの一覧と使い終わった設定の削除、DNSSEC、CAA、証明書の見張り、展示会のドメインの守り、自動更新と会社の支払い、役割の連絡先、ロック、制作会社のアカウントの停止、メールとドメインの台帳の四半期ごとの見直し</td><td>16.11、16.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「メールはクラウドのサービスに任せているし、迷惑メールのフィルターもある。DMARCも設定した。ドメインも毎年更新している」と言いました。どれも間違いではありません。しかし、DMARCの報告は誰にも読まれず、自社のドメインで誰がメールを送っているかを誰も知らず、多要素認証の外の入口が開いたままで、ドメインの更新は一人の社員と一枚のカードに頼っていました。足りなかったのは、仕組みを入れることではなく、<b>自社のドメインで何を送るか、報告を誰が読むか、例外を誰が認めるか、ドメインの鍵を誰が持つか</b>を、自社で決めて続けることでした（16.12）。</p>
+          <p>事業者は、仕組みを用意し、動かしてくれます。しかし、仕組みの設定、例外、報告、アカウントの持ち主は、自社にしか決められません。4.9で学んだ共有責任モデルは、メールとドメインでも同じです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>エンベロープの差出人・ヘッダーの差出人</dt><dd>SMTPのやり取りで伝えられ、エラーメールが返る差出人（封筒）と、受け取った人に見えるFromの差出人（便箋）。別々に決められる。<span class="terms__ref"><a href="ch16-01.html#envelope">16.1</a></span></dd></div>
+            <div class="terms__item"><dt>基本認証</dt><dd>アプリがIDとパスワードをそのまま送ってログインする方式。多要素認証を求められず、すり抜けの入口になる。<span class="terms__ref"><a href="ch16-02.html#auth">16.2</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>SPF</dt><dd>ドメインのメールを送ってよいサーバーの一覧をDNSに公開し、エンベロープの差出人のドメインについて、送ってきたサーバーを確かめる仕組み。<span class="terms__ref"><a href="ch16-03.html#how">16.3</a></span></dd></div>
+            <div class="terms__item"><dt>DKIM</dt><dd>メールに電子署名を付け、署名したドメインと、書き換えられていないことを確かめる仕組み。<span class="terms__ref"><a href="ch16-04.html#how">16.4</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>DMARC</dt><dd>SPFやDKIMで合格したドメインと見える差出人のドメインの一致を確かめ、失敗したときの扱いの希望と報告の先を示す仕組み。2026年5月のRFC 9989で改訂された。<span class="terms__ref"><a href="ch16-05.html#align">16.5</a></span></dd></div>
+            <div class="terms__item"><dt>集計の報告</dt><dd>受け取る側が、送り元ごとのSPF・DKIM・DMARCの結果をまとめて、ドメインの持ち主に送る報告。正しいメールの設定の抜けにも気付ける。<span class="terms__ref"><a href="ch16-05.html#reports">16.5</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>MTA-STS</dt><dd>受け取る側のドメインが、正しい証明書のTLSでだけ送るよう求める方針を公開し、STARTTLSの弱さを補う仕組み。<span class="terms__ref"><a href="ch16-06.html#starttls">16.6</a></span></dd></div>
+            <div class="terms__item"><dt>S/MIME</dt><dd>証明書を使って、メールの本文を暗号化したり、送った人の電子署名を付けたりする仕組み。<span class="terms__ref"><a href="ch16-06.html#e2e">16.6</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>サンドボックス</dt><dd>添付ファイルなどを隔離された仮想環境で開いて動かし、怪しい動きをしないかを見る仕組み。<span class="terms__ref"><a href="ch16-07.html#sandbox">16.7</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>クリック時の確認</dt><dd>メールのリンクを、利用者が開いた時点でもう一度調べること。届いた後に替えられた行き先にも気付ける。<span class="terms__ref"><a href="ch16-08.html#when">16.8</a></span></dd></div>
+            <div class="terms__item"><dt>転送のルール</dt><dd>受信したメールを別の宛先に自動で送る設定。乗っ取りの後に仕掛けられ、パスワードの変更だけでは止まらない。<span class="terms__ref"><a href="ch16-09.html#account">16.9</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>メールゲートウェイ</dt><dd>組織とインターネットの間で、受け取るメールと送るメールの送り主と中身を確かめる仕組み。<span class="terms__ref"><a href="ch16-10.html#what">16.10</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>サブドメインテイクオーバー</dt><dd>向け先の実体がなくなったDNSのレコードを使い、第三者が自社のサブドメインの名前で内容を出すこと。<span class="terms__ref"><a href="ch16-11.html#dangling">16.11</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>DNSSEC</dt><dd>DNSの答えに電子署名を付け、偽の答えを見分けられるようにする仕組み。自社のドメインに署名するときは、DSレコードと署名のずれに注意する。<span class="terms__ref"><a href="ch16-11.html#dnssec">16.11</a></span></dd></div>
+            <div class="terms__item"><dt>レジストリロック</dt><dd>レジストリの側で、ドメインの登録の情報の変更や移転などの申請の受け付けを制限する仕組み。<span class="terms__ref"><a href="ch16-12.html#locks">16.12</a></span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第16章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の対策と、この章の四つの層の組み合わせとして、正しいものはどれですか。<br>① DMARCを公開して報告を読む　② 使わないPOPとIMAPを止める　③ レジストラの管理画面にパスキーを使い、移転のロックをかける</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 中身　② 土台　③ 名乗り</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 土台　② 名乗り　③ 届く道</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 名乗り　② 届く道　③ 土台</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　どの層も、ほかの層だけでは補えません。土台のドメインを奪われると、上の層の設定はすべて書き換えられます。<a href="ch16-01.html#map">→ 16.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SPFが確かめるのは、受け取った人に見えるヘッダーのFromのドメインである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　SPFが確かめるのは、エンベロープの差出人のドメインです。見える差出人と結びつけるのはDMARCです。<a href="ch16-01.html#envelope">→ 16.1</a>・<a href="ch16-03.html#cannot">16.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">DMARCをp=noneで公開しました。この後の進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>集計の報告を読み、失敗している自社の正しいメールを直してから、p=quarantineに強める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>公開すれば守りは完成なので、報告は受け取らない設定にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>翌日にp=rejectにして、なりすましを止める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　報告を読まずに扱いを強めると、自社の正しいメールまで届かなくなります。社員が使うドメインのp=rejectは、メーリングリストへの影響を見て判断します。<a href="ch16-05.html#steps">→ 16.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先を名乗るメールに、パスワード付きの圧縮ファイルが添付され、メールの仕組みで検疫されました。受け取った社員から取り出しを頼まれたときの対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>本文に書かれた電話番号に電話して確かめ、取り出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>以前から登録している取引先の連絡先で送ったかを確かめてから担当者が取り出し、記録を残す。今後の受け渡しはファイル共有のサービスを相談する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>中身を確かめるため、担当者の端末で開いてみる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パスワード付きの圧縮ファイルは、検査の仕組みが中身を調べられません。本文の連絡先は攻撃者が用意したものかもしれません。<a href="ch16-07.html#password">→ 16.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社員のメールのアカウントが乗っ取られ、パスワードを変更しました。この後に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>パスワードを変えたので、確かめることはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>DMARCの記録をp=rejectにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>転送の設定、受信のルール、POPやIMAPなどの入口、連携したアプリ、セッションを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　転送のルールは、パスワードを変えた後もメールを攻撃者に送り続けることがあります。乗っ取られた本物のアカウントからのメールは、DMARCに合格します。<a href="ch16-09.html#account">→ 16.9</a>・<a href="ch16-02.html#auth">16.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「ドメインは毎年更新しているし、DNSSECも有効にした。これでドメインの乗っ取りは防げるね」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>DNSSECは偽の答えを見分ける仕組みで、管理画面や連絡先のメールを乗っ取られて正しい手順で書き換えられると防げない。強い認証、役割の連絡先、自動更新、ロックを重ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>そのとおりで、DNSSECを有効にすれば、レジストラのアカウントの守りは要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>ドメインの乗っ取りは大企業だけの問題なので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ドメインの乗っ取りの道には、連絡先のメールの乗っ取り、窓口へのなりすまし、更新の抜け、管理画面の乗っ取りがあります。<a href="ch16-11.html#dnssec">→ 16.11</a>・<a href="ch16-12.html#hijack">16.12を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のメールのアカウントと、自分が持っているドメイン（持っていない場合は机上）</b>で行うことを前提にしています。どの課題も、設定や表示を確かめ、書き出すだけです。設定の変更、DNSのレコードの追加や削除、転送やルールの作成や削除は行いません。表示の名前や場所は、メールのサービス、アプリ、レジストラによって違うことがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のメールのアカウントや、会社のドメインの管理画面では行わず、会社の設定について確かめたいときは、情報システム担当者に相談してください。他人や他社のメールのアカウント、ドメインの管理画面にログインを試してはいけません。課題のために、不審なメールや迷惑メールのフォルダーのメールを開いたり、リンクや添付ファイルを開いたりしないでください。メールのヘッダーや書き出した結果には、IPアドレス、メールアドレス、利用しているサービスなど、自分の情報が含まれるため、人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のメールのヘッダーで、認証の結果を読む</h3></div>
+            <dl>
+              <dt>目的</dt><dd>二つの差出人の違いと、SPF・DKIM・DMARCの結果が、実際のメールのどこに書かれているかを確かめる（16.1、16.3〜16.5）</dd>
+              <dt>対象</dt><dd>自分の個人のメールのアカウントに届いた、送り主のわかっている正規のメール（自分が登録しているサービスのお知らせや、家族や知人からのメールなど）</dd>
+              <dt>手順</dt><dd>①メールのアプリやWebメールで、そのメールの「メッセージのソースを表示」「原文を表示」などの機能を開く　②「Authentication-Results」の行を探し、spf=、dkim=、dmarc= の結果を書き出す　③「From」のアドレスのドメインと、「Return-Path」のドメインと、「dkim=」の行の header.d= のドメインを書き出して比べる　④「Received」の行を下から上へ読み、いくつのサーバーを通ったかを数える</dd>
+              <dt>確認すること</dt><dd>FromとReturn-Pathのドメインは同じか、違うか。違う場合、DMARCは合格しているか。合格しているなら、SPFとDKIMのどちらが、見える差出人のドメインと一致しているか（表16-12）。この課題では、メールを転送したり、返信したりしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のメールのアカウントの、入口と転送の設定を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>多要素認証をすり抜ける入口や、知らない転送とルールが残っていないかを、自分のアカウントで確かめる（16.2、16.9）</dd>
+              <dt>対象</dt><dd>自分の個人のメールのアカウントの設定の画面（ブラウザーでログインして開く）</dd>
+              <dt>手順</dt><dd>①セキュリティの設定で、2段階認証や多要素認証が有効かを表示する　②POP、IMAPの設定の欄があれば、有効か無効かを表示する　③転送の設定と、受信したメールを自動で移したり消したりするルール（フィルター）の一覧を表示する　④アカウントにつないでいるアプリや連携の一覧と、最近のログインの記録や使っている端末の一覧を表示する</dd>
+              <dt>確認すること</dt><dd>自分で設定した覚えのない転送やルール、連携したアプリ、ログインがないか。使っていないPOPやIMAPが有効になっていないか。覚えのないものがあった場合は、この課題では消さずに書き出し、別の機会に、サービスの公式の案内を確かめてから自分の判断で対応する（5.10）</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>ドメインとメールの台帳を書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ドメインの鍵を誰が持ち、どのレコードが何のためにあるかを書き出し、乗っ取りや期限切れの危険に気付く（16.11、16.12）</dd>
+              <dt>対象</dt><dd>自分が持っているドメインがあれば、そのレジストラとDNSの管理画面。持っていなければ、机上の課題として、社員10名の架空の事務所（独自のドメインでメール、Webサイト、請求書の通知のクラウドサービスを使う）</dd>
+              <dt>手順</dt><dd>①自分のドメインの場合は、管理画面で、更新の期限と自動更新の設定、支払いの方法、登録の連絡先、移転のロック、管理画面の多要素認証を表示して書き出す。架空の事務所の場合は、これらをどう決めるかを書く　②DNSのレコードを一覧にし、レコードごとに目的、担当者、使い終わる予定日の欄を作る（表16-24）　③メールを送っている仕組みを書き出し、SPF、DKIMのセレクター、DMARCの設定がそろっているかの欄を作る（表16-5）　④ドメインの管理画面に入れなくなったときに連絡する先と、レコードの控えの置き場所を書く</dd>
+              <dt>確認すること</dt><dd>更新が一人の人や一枚のカードに頼っていないか。連絡先は、そのドメインが止まっても届くか。目的のわからないレコードや、使い終わったサービスを向いたレコードがないか。この課題では、レコードや設定を変えない。架空の事務所の課題では、実在の会社のドメインを書かない。他人や他社のドメインを調べる課題にしない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第17章　IDとアクセス管理</p>
+            <p>第16章では、メールとドメインの守りの多くが、アカウントの守りに行き着くことを見てきました。パスワードだけで入れるメールの入口、乗っ取られた後に仕掛けられる転送のルール、全社員のメールを探して消せる強い権限、制作会社に残っていたドメインの管理画面のアカウント。どれも、誰に、どの権限を、いつまで持たせるかの問題でした。</p>
+            <p>第17章では、IDとアクセス管理の基本、アカウントのライフサイクル、RBACとABAC、最小権限、特権アクセス管理、シングルサインオンとID連携、OAuth・OpenID Connect・SAML、条件付きアクセス、アクセス権のレビュー、退職者・異動者の権限管理、そしてIDを中心としたゼロトラストを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。メールのサービス、アプリ、レジストラによって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-12.html"><small>PREV</small>16.12 レジストラとDNS事業者の保護</a>
+          <a class="next" href="ch17-index.html"><small>NEXT</small>第17章 IDとアクセス管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

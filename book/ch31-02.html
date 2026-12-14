@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.2 資産・脅威・脆弱性の評価 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクを見積もる材料として、資産の重さを業務への影響とつながりで決める方法、脅威を能力・意図・機会と偶発・環境で見る方法、脆弱性とつけ込みやすくする条件、今の守りが「ある」「動いている」「効いている」を根拠で確かめる方法を学び、あおば商事の二つのリスクを評価します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.2 資産・脅威・脆弱性の評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.2</span>
+        </div>
+        <h1 class="article-hero__title">資産・脅威・脆弱性の評価</h1>
+        <p class="article-hero__lead">31.1で書き出したリスクの大きさは、何を守るのか、何が損害を与えうるのか、どこが弱いのか、今の守りがどれだけ効いているのかで決まります。この節では、その四つを確かめる方法を学びます。ここで集めた材料が、31.3の見積もりの根拠になります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#asset">資産の重さを、業務への影響で決める</a></li>
+            <li><a href="#threat">脅威を見る</a></li>
+            <li><a href="#vuln">脆弱性と、つけ込みやすくする条件</a></li>
+            <li><a href="#controls">今の守りが、効いているかを確かめる</a></li>
+            <li><a href="#aoba">あおば商事の二つの評価</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="asset" aria-labelledby="h-asset">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-asset">資産の重さを、業務への影響で決める</h2></div>
+        <div class="article-content">
+          <p>資産の重さは、「その資産に何か起きたら、どの業務が、どれだけ困るか」で決めます（1.2）。データは、19.1の分類（公開・社内・機密・限定）で漏れたときの重さが決まっています。機器やサービスは、止まったとき、書き換えられたときの業務への影響で考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-4　資産の重さを決める問い</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">考えること</th><th scope="col">材料</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">漏れたら</th><td>誰の情報か、どれだけの量か、法令や契約で決まった扱いがあるか</td><td>データの分類（19.1）、個人情報の一覧（19.2）</td></tr>
+          <tr><th scope="row">書き換えられたら</th><td>金額、振込先、注文の内容が変わったとき、気付けるか、戻せるか</td><td>業務の流れ（1.2）、承認の手順（7.2）</td></tr>
+          <tr><th scope="row">使えなくなったら</th><td>どの業務が、何日止まると困るか。代わりの方法があるか</td><td>止まったときの振る舞いの表（22.7）、バックアップと復元（19.7）</td></tr>
+          <tr><th scope="row">ほかの何を支えているか</th><td>その資産が止まる、乗っ取られると、ほかのどの資産に届くか</td><td>信頼境界の地図（22.3）、区画の間の許可の一覧（表15-26）</td></tr>
+          </tbody></table></div>
+          <p>最後の問いが、見落とされやすい点です。IdPの管理者のアカウントは、それ自体はデータを持ちませんが、すべてのSaaSへの入口を支えています（17.5）。複合機は業務の一部にすぎませんが、ファイルサーバーへの通り道を持っています。<span class="marker">資産の重さは、その資産だけでなく、そこからつながる先の重さで決まります。</span>止まったとき業務にどれだけ響くかを詳しく調べる方法（事業影響度分析）は、第35章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="threat" aria-labelledby="h-threat">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-threat">脅威を見る</h2></div>
+        <div class="article-content">
+          <p>1.4で学んだように、脅威には、意図的なもの、偶発的なもの、環境によるものがあります。リスクの見積もりでは、名前を並べるだけでなく、その脅威が自社に向かう理由と力を考えます。NISTのSP 800-30 Rev. 1（2012年9月）も、意図的な脅威の源について、能力、意図、狙いの付け方を見ることを示しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-5　脅威の見方</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">見ること</th><th scope="col">あおば商事の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">意図的なもの</th><td>能力（どんな手口を使えるか）、意図（何のためか）、機会（自社に届く入口があるか）</td><td>金銭目的のランサムウェアの集団は、会社の大きさに関係なく、見えている入口を探す（9.2、9.3）</td></tr>
+          <tr><th scope="row">偶発的なもの</th><td>どんな作業で、どれくらいの頻度で起きうるか</td><td>宛先の誤り、設定の誤り、更新の作業の失敗</td></tr>
+          <tr><th scope="row">環境によるもの</th><td>場所、季節、設備の状態</td><td>停電、水害、本社の出入口の機器の故障</td></tr>
+          <tr><th scope="row">人と組織の出来事</th><td>人がいなくなる、委託先が変わる、事業者が止まる</td><td>担当者の長い不在、委託先の担当の交代、SaaSの障害</td></tr>
+          </tbody></table></div>
+          <p>脅威の情報は、注意喚起や、相談先と共有している脅威インテリジェンス（23.10）から得ます。ただし、外の情報の順位や件数は、多くの組織の傾向です。自社に届く入口がなければ、話題の手口でも自社の発生可能性は低くなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="vuln" aria-labelledby="h-vuln">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vuln">脆弱性と、つけ込みやすくする条件</h2></div>
+        <div class="article-content">
+          <p>脆弱性は、ソフトウェアの欠陥だけではありません。設定の誤り（13.3）、手順の抜け、ルールがないこと、一人にしか分からないことも、脆弱性です（1.4）。SP 800-30 Rev. 1は、脆弱性とあわせて、<strong>つけ込みやすくする条件</strong>（predisposing condition）を見ることを示しています。一つずつは欠陥ではなくても、脅威が出来事を起こしやすくする組織や環境の状態です。</p>
+          <ul class="dot-list">
+          <li><b>外から見えている</b>：インターネットから届く入口があるか（28.4）</li>
+          <li><b>集まっている</b>：一つのアカウントや一台の機器に、多くの権限やデータが集まっているか（22.6）</li>
+          <li><b>古い</b>：サポートの切れた製品や、更新できない機器を使っているか（13.9）</li>
+          <li><b>人に頼っている</b>：手順が文書になっておらず、特定の人しか分からないか</li>
+          <li><b>外に頼っている</b>：委託先や事業者が止まると、自社では何もできないか（第34章）</li>
+          </ul>
+          <p>個々の製品の脆弱性は、13.1の一覧と13.10の優先順位の決まりで扱っています。リスクの評価では、それらを一つずつ並べ直すのではなく、筋書きの中で「どの弱みが、どの出来事を起こしやすくしているか」を見ます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="controls" aria-labelledby="h-controls">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-controls">今の守りが、効いているかを確かめる</h2></div>
+        <div class="article-content">
+          <p>同じ脅威と脆弱性でも、今の守りによって、発生可能性と影響度は変わります。ただし、<span class="marker">守りが「入れてある」ことと、「効いている」ことは違います</span>。定義の更新が止まったウイルス対策ソフト（14.2）、一時停止のままのストレージの暗号化（14.6）、誰も見ていないIPSの知らせ（15.5）のように、あるはずの守りが働いていなかった例を、これまでの章で何度も見てきました。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-6　今の守りを確かめる三つの段階</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">確かめること</th><th scope="col">根拠の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ある</th><td>守りが決まっていて、設定や手順が文書になっている</td><td>端末の設定の基準（14.9）、規則の一覧（15.3）、プレイブック（24.14）</td></tr>
+          <tr><th scope="row">動いている</th><td>決めたとおりに、対象のすべてで動いている</td><td>端末の基準を満たさない台数（14.9）、ルールの状態、毎月の確認の記録</td></tr>
+          <tr><th scope="row">効いている</th><td>実際の出来事や、それに近い試しで、止まった、気付けた</td><td>演習の結果（30.6）、診断と再診断（28.10）、復元の訓練（19.8）、机上の訓練（24.13）</td></tr>
+          </tbody></table></div>
+          <p>評価では、守りごとに、どの段階まで確かめたかを書き添えます。「ある」までしか確かめていない守りを、「効いている」として発生可能性を下げると、リスクを小さく見積もりすぎます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の二つの評価</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">R-09とR-11を、四つの材料で見る</p>
+          <p>担当者と相談先は、十二の候補のそれぞれについて、資産・脅威・脆弱性・今の守りを一枚に書きました。ここでは、技術のリスクのR-09と、人のリスクのR-11を見ます。</p>
+          <p><b>R-09（EDRの入っていない機器からの探索に気付けない）</b>　資産としての複合機と防犯カメラの録画機は、それ自体の重さは中くらいです。しかし、複合機は、スキャンの保存のためにファイルサーバーへの通り道を一つ持っています（表15-26）。脅威は、機器の脆弱性や初期のままの設定を探す外部の攻撃者で、録画機は入れ替えまで更新を受けられません（22.12）。今の守りは、機器の区画への分離（15.2）、MAC認証（15.9）、区画の間の許可の一覧と、拒否を知らせるAB-01です。演習では、複合機の管理の画面に向かう手順が区画の規則で止まりました（30.6）。つまり、区画の守りは「効いている」まで確かめられています。一方で、機器の区画の中での探索と、許された一つの通り道を使った動きは、EDRの記録がないため、誰も見ていませんでした。</p>
+          <p><b>R-11（情報システム担当者の長い不在）</b>　資産は、担当者の知識と、担当者だけが持つ権限です（1.2で学んだように、人の知識も資産です）。脅威は、病気、けが、家族の事情、退職といった偶発的な出来事です。つけ込みやすくする条件は、「人に頼っている」ことでした。今の守りとして、相談先の24時間の監視と夜間の隔離（14.3）、総務部長も取り出せる回復キーと管理者のパスワード（14.6、14.8）、金庫の緊急用のアカウント、プレイブック（24.14）があります。担当者が昨年1週間休んだ日の記録を見直すと、知らせの見極めと隔離は相談先が行えていました。しかし、委託先からの更新の報告の確認と、例外の承認の準備は、担当者が戻るまで止まっていました。守りは「動いている」ものの、1か月の不在で「効いている」かは、確かめられていませんでした。</p>
+          <p>担当者は、二つのリスクの今の守りの欄に、「ある・動いている・効いている」のどこまで確かめたかを書き添えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>資産の重さは、漏れる、書き換えられる、使えなくなるときの業務への影響に、そこからつながる先の重さを加えて決める</li>
+            <li>脅威は名前だけでなく、意図的なものは能力・意図・機会で、偶発・環境・人と組織の出来事は頻度と場面で見る。外の情報は自社の入口に照らして使う</li>
+            <li>脆弱性には、技術の欠陥のほか、設定、手順、ルール、人への依存が含まれる。外から見えている、集まっている、古い、人に頼る、外に頼るといった、つけ込みやすくする条件も見る</li>
+            <li>今の守りは「ある」「動いている」「効いている」の段階で確かめ、どこまで確かめたかを書き添える。確かめていない守りでリスクを小さく見積もらない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>資産の重さ<small>asset value</small></dt><dd>資産に何か起きたときの業務への影響に、そこからつながる先の重さを加えたもの。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>脅威の能力と意図<small>threat capability / intent</small></dt><dd>意図的な脅威が、どんな手口を使えるか、何のために狙うか。機会（届く入口）とあわせて見る。<span class="terms__ref">→ 第9章を参照</span></dd></div>
+            <div class="terms__item"><dt>つけ込みやすくする条件<small>predisposing condition</small></dt><dd>一つずつは欠陥ではないが、脅威が出来事を起こしやすくする組織や環境の状態。</dd></div>
+            <div class="terms__item"><dt>守りの有効性<small>control effectiveness</small></dt><dd>守りが決まっているだけでなく、対象のすべてで動き、実際に止めたり気付けたりすること。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">IdPの管理者のアカウントの重さを考えるときに、最も大切な問いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>そのアカウント自体に、どれだけのデータが保存されているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>そのアカウントが乗っ取られると、ほかのどの資産に届くか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>そのアカウントのパスワードが何文字か</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　資産の重さは、そこからつながる先の重さで決まります。IdPはすべてのSaaSへの入口を支えています。<a href="#asset">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">意図的な脅威を見るときの観点の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>能力、意図、機会（自社に届く入口があるか）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>名前、出身国、使う言語</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>報道の件数だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自社に届く入口がなければ、話題の手口でも発生可能性は低くなります。<a href="#threat">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">一つずつは欠陥ではないが、「手順が特定の人しか分からない」「インターネットから見えている」のように、脅威が出来事を起こしやすくする状態を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>固有のリスク</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>脅威インテリジェンス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>つけ込みやすくする条件</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　SP 800-30 Rev. 1は、脆弱性とあわせて、つけ込みやすくする条件を見ることを示しています。<a href="#vuln">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">端末の設定の基準に「暗号化を有効にする」と書いてありますが、全台の状態を確かめた記録はありません。リスクの評価での扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>守りは「ある」の段階まで確かめた、と書き添え、全台で動いているかを確かめるまで、発生可能性を下げすぎない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>基準に書いてあるので「効いている」として扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>確かめられないので、守りがないものとして評価をやめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「入れてある」と「効いている」は違います。14.6では一時停止のままの端末が見つかりました。<a href="#controls">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のR-09の評価で、区画の守りについてわかったこととして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>区画の守りは、文書があるだけで、試したことはなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>演習で複合機の管理の画面に向かう手順が区画の規則で止まり、「効いている」まで確かめられていたが、機器の区画の中の探索は誰も見ていなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>機器はEDRで監視されていた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　守りが効いている部分と、見えていない部分を分けて書きました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>資産とデータの分類：<a href="ch19-01.html">19.1 データの分類</a></li>
+              <li>攻撃者の目的と狙われる理由：<a href="ch09-02.html">9.2 攻撃者の目的</a></li>
+              <li>守りの重なり：<a href="ch22-04.html">22.4 多層防御</a></li>
+              <li>業務への影響の詳しい分析：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>材料がそろったら、次は、どれくらい起こりやすく、起きたらどれくらい困るかを、会社で決めた物差しで見積もります。次の節では、発生可能性と影響度を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-30 Rev. 1 Guide for Conducting Risk Assessments」（NIST、2012年9月、https://csrc.nist.gov/pubs/sp/800/30/r1/final）：脅威の源、脅威の出来事、脆弱性とつけ込みやすくする条件（predisposing conditions）、発生可能性、影響を要素とするリスクの見方。意図的な脅威の源の能力、意図、狙いの付け方</li>
+            <li>「risk assessment」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/risk_assessment）：リスクアセスメントの定義（SP 800-30 Rev. 1ほか）</li>
+            <li>表31-4〜表31-6は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-01.html"><small>PREV</small>31.1 リスクの特定</a>
+          <a class="next" href="ch31-03.html"><small>NEXT</small>31.3 発生可能性と影響度</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

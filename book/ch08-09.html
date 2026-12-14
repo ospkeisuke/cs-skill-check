@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.9 TLSとHTTPS | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="共通鍵暗号、公開鍵暗号、電子署名、証明書を組み合わせて通信を守るTLSの仕組み、接続の始まりに行われるやり取り、TLSの版と使うべきでない古い版、HTTPS以外での使われ方、サーバーを運用する側の設定の考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.9 TLSとHTTPS</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.9</span>
+        </div>
+        <h1 class="article-hero__title">TLSとHTTPS</h1>
+        <p class="article-hero__lead">3.10では、HTTPSが暗号化、改ざんの検出、接続先の確認という三つの働きを持つことを学びました。この節では、その三つを実現しているTLSの中身をのぞき、この章で学んだ部品が、接続の始まりのどこで使われているのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#tls">TLSは、部品の組み合わせ</a></li>
+            <li><a href="#handshake">接続の始まりに行うやり取り</a></li>
+            <li><a href="#versions">TLSの版と、使うべきでない古い版</a></li>
+            <li><a href="#beyond">HTTPSのほかでも使われるTLS</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="tls" aria-labelledby="h-tls">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tls">TLSは、部品の組み合わせ</h2></div>
+        <div class="article-content">
+          <p><strong>TLS</strong>（Transport Layer Security）は、通信する二者の間に、暗号化され、書き換えに気付け、相手を確かめた通り道を作る仕組みです。<strong>HTTPS</strong>は、HTTPのやり取りをTLSの通り道の中で行うもので、通常はポート番号443を使います（<a href="ch03-07.html#port">3.7</a>）。</p>
+          <p>TLSは、この章で学んだ部品を組み合わせて動いています。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-15　TLSで使われている部品</caption>
+          <thead><tr><th scope="col">部品</th><th scope="col">TLSでの役割</th><th scope="col">学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">公開鍵暗号による鍵の共有</th><td>その接続だけで使う共通鍵を、盗み見されても安全に共有する</td><td><a href="ch08-04.html#exchange">8.4</a></td></tr>
+          <tr><th scope="row">証明書と認証局</th><td>サーバーの公開鍵が、そのドメイン名の正当なサーバーのものであることを確かめる</td><td><a href="ch08-07.html#fields">8.7</a>、<a href="ch08-08.html#chain">8.8</a></td></tr>
+          <tr><th scope="row">電子署名</th><td>サーバーが、証明書と対になる秘密鍵を持っていることを示す</td><td><a href="ch08-06.html#how">8.6</a></td></tr>
+          <tr><th scope="row">ハッシュ関数</th><td>やり取りの記録が途中で書き換えられていないことを確かめ、鍵を作る</td><td><a href="ch08-05.html#props">8.5</a></td></tr>
+          <tr><th scope="row">共通鍵暗号（認証付き暗号）</th><td>データの本体を暗号化し、書き換えを検出する</td><td><a href="ch08-03.html#aead">8.3</a></td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="handshake" aria-labelledby="h-handshake">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-handshake">接続の始まりに行うやり取り</h2></div>
+        <div class="article-content">
+          <p>TLSでは、データを送る前に、使う方式を決め、相手を確かめ、鍵を共有するやり取りを行います。このやり取りを<strong>ハンドシェイク</strong>と呼びます。TLS 1.3のハンドシェイクを簡単にすると、次のようになります。</p>
+          <ol class="steps">
+          <li><div><b>ブラウザーが、使える方式を伝える</b><span>使えるTLSの版と暗号の方式の一覧に、鍵の共有に使う公開の値を添えて、サーバーに送ります。</span></div></li>
+          <li><div><b>サーバーが方式を選び、公開の値を返す</b><span>サーバーは方式を選び、自分の公開の値を返します。この時点で、両者は同じ共通鍵を計算でき、ここから先のやり取りは暗号化されます。</span></div></li>
+          <li><div><b>サーバーが、証明書と署名を送る</b><span>サーバーは証明書（中間証明書を含む）を送り、ここまでのやり取りに秘密鍵で署名して、証明書の持ち主であることを示します。</span></div></li>
+          <li><div><b>ブラウザーが、証明書と署名を確かめる</b><span>証明書のドメイン名、有効期間、信頼の連鎖、失効を確かめ、証明書の公開鍵で署名を確かめます。どれかに失敗すると、接続を止めて警告を出します（8.10）。</span></div></li>
+          <li><div><b>暗号化した通信を始める</b><span>互いに、やり取りが途中で書き換えられていないことを確かめたら、共有した共通鍵で、HTTPのデータを暗号化して送り合います。</span></div></li>
+          </ol>
+          <p>接続のたびに新しい共通鍵を作るため、ある接続の鍵がわかっても、ほかの接続は読めません。また、8.4で学んだように、後でサーバーの秘密鍵が漏れても、過去に記録された通信は読めないように作られています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="versions" aria-labelledby="h-versions">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-versions">TLSの版と、使うべきでない古い版</h2></div>
+        <div class="article-content">
+          <p>TLSは、弱点が見つかるたびに改良されてきました。古い名前のSSLは、TLSの前身です。今でも「SSL」という言葉が、TLSを含む意味で使われることがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-16　SSLとTLSの版</caption>
+          <thead><tr><th scope="col">版</th><th scope="col">現在の扱い</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">SSL 2.0、SSL 3.0</th><td>使用をやめるよう定められている</td></tr>
+          <tr><th scope="row">TLS 1.0、TLS 1.1</th><td>2021年に、使用をやめるよう定められた（RFC 8996）</td></tr>
+          <tr><th scope="row">TLS 1.2</th><td>現在も広く使われている。安全に使うには、方式の選び方に条件がある</td></tr>
+          <tr><th scope="row">TLS 1.3</th><td>最新の版。2018年のRFC 8446で定められ、2026年7月に改訂版のRFC 9846に置き換えられた。古く弱い方式を取り除き、ハンドシェイクを短くした</td></tr>
+          </tbody></table></div>
+          <p>古い版を使う機器は、新しいブラウザーとつながらないことがあります。Chromeでは、サーバーが古い版や方式にしか対応していない場合、「ERR_SSL_VERSION_OR_CIPHER_MISMATCH」などのエラーを表示し、接続を止めます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">管理画面が開けなくなった古い機器</p>
+          <p>あおば商事の営業所にある古いネットワーク機器の管理画面が、ブラウザーを更新した後に開けなくなりました。表示されたエラーを調べると、機器が古いTLSの版にしか対応していないことがわかりました。</p>
+          <p>営業所の社員から「ブラウザーの設定で、古い版を使えるようにできないか」と相談がありましたが、情報システム担当者は、守りを弱める設定は行わないと判断しました。メーカーのサポート情報で、新しい版に対応したファームウェアがあることを確かめて更新し、更新の提供が終わっている機器は、入れ替えの計画を立てました（<a href="ch06-01.html#eol">6.1</a>）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="beyond" aria-labelledby="h-beyond">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-beyond">HTTPSのほかでも使われるTLS</h2></div>
+        <div class="article-content">
+          <p>TLSは、Webの通信だけの仕組みではありません。</p>
+          <ul class="dot-list">
+          <li><b>メール</b>：メールソフトとメールサーバーの間や、メールサーバーどうしの配送の通信を暗号化する（第16章）</li>
+          <li><b>VPN</b>：TLSを使うVPNがある（<a href="ch03-12.html#types">3.12</a>）</li>
+          <li><b>アプリとAPI</b>：スマートフォンのアプリと、サービスのサーバーとの通信（<a href="ch04-05.html#webapi">4.5</a>）</li>
+          </ul>
+          <h3 class="article-h3">TLSで守れる範囲</h3>
+          <p>TLSが守るのは、二者の間の通り道です。HTTPSで守れないことは<a href="ch03-10.html#limits">3.10</a>で学んだとおりで、暗号化はサーバーに届いた時点で外れ、相手のサーバーの運営者が信頼できるかも保証しません。また、接続先のIPアドレスや通信の量は、途中の人にも見えます。</p>
+          <h3 class="article-h3">サーバーを運用する側の設定</h3>
+          <p>Webサイトを運用する側は、どの版と方式を使えるようにするかを設定します。IPAは、TLSサーバーの構築者や運営者向けに「TLS暗号設定ガイドライン」を公開しています。このガイドラインは、安全性と、古い端末とつながる必要性との兼ね合いで、三つの設定の基準を設けており、特別な事情がなければ「推奨セキュリティ型」を採用することを勧めています。サーバーの設定を委託先に任せる場合も、ガイドラインのチェックリストで、設定されたことを確かめられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>TLSは、鍵の共有、証明書、電子署名、ハッシュ関数、共通鍵暗号を組み合わせて通り道を守る</li>
+            <li>ハンドシェイクで、方式を決め、鍵を共有し、証明書と署名でサーバーを確かめてから、暗号化した通信を始める</li>
+            <li>SSLとTLS 1.0・1.1は使うべきでない。最新はTLS 1.3で、2026年7月にRFC 9846に改訂された</li>
+            <li>TLSは、HTTPSのほか、メール、VPN、アプリの通信にも使われる</li>
+            <li>サーバーを運用する側は、IPAのガイドラインなどを使って、版と方式を設定する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>TLS<small>Transport Layer Security</small></dt><dd>暗号化され、書き換えに気付け、相手を確かめた通り道を作る仕組み。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>HTTPS</dt><dd>HTTPのやり取りを、TLSの通り道の中で行うもの。通常はポート番号443を使う。</dd></div>
+            <div class="terms__item"><dt>ハンドシェイク</dt><dd>TLSで、データを送る前に、方式を決め、相手を確かめ、鍵を共有するやり取り。</dd></div>
+            <div class="terms__item"><dt>TLS 1.3</dt><dd>TLSの最新の版。2026年7月にRFC 9846に改訂された。</dd></div>
+            <div class="terms__item"><dt>TLS暗号設定ガイドライン</dt><dd>IPAが公開する、TLSサーバーの版と方式の設定の基準。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">TLSで使われる部品と、その役割の組み合わせとして、正しいものはどれですか。<br>① 証明書　② 共通鍵暗号　③ 鍵の共有</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① データの本体を暗号化する　② その接続の共通鍵を作る　③ サーバーの公開鍵が正当なものかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① その接続の共通鍵を作る　② サーバーの公開鍵が正当なものかを確かめる　③ データの本体を暗号化する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① サーバーの公開鍵が正当なものかを確かめる　② データの本体を暗号化する　③ その接続の共通鍵を作る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　TLSは、この章で学んだ部品の組み合わせです。それぞれが別の役割を受け持ちます。<a href="#tls">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">TLSのハンドシェイクでは、サーバーが証明書を送るだけで、秘密鍵を持っていることを示す必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　証明書は公開されているので、誰でも送れます。サーバーは、秘密鍵による署名で、証明書の持ち主であることを示します。<a href="#handshake">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">現在、使用をやめるよう定められているものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>TLS 1.0とTLS 1.1</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>TLS 1.2</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>TLS 1.3</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　TLS 1.0と1.1は、2021年のRFC 8996で使用をやめるよう定められました。<a href="#versions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">古い機器の管理画面が、ブラウザーの更新後に古いTLSの版のエラーで開けなくなりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ブラウザーの設定を変えて、古い版でもつながるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>新しい版に対応したファームウェアがあるかを確かめて更新し、なければ機器の入れ替えを計画する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>管理画面をHTTPで開けるように、機器の設定を変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　守りを弱めて古い版に合わせるのではなく、機器の側を新しい版に対応させます。<a href="#versions">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>メールの配送の暗号化：第16章「メールとドメインのセキュリティ」</li>
+              <li>安全なリモートアクセスとTLSを使うVPN：第15章「ネットワークセキュリティ」</li>
+              <li>盗聴と中間者攻撃の手口：第11章「ネットワーク攻撃」</li>
+            </ul>
+            <p>次の節では、ハンドシェイクの4番目の確認に失敗したときにブラウザーが表示する、証明書のエラーの読み方と、そのときの行動を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 9846「The Transport Layer Security (TLS) Protocol Version 1.3」（IETF、2026年7月、https://www.rfc-editor.org/rfc/rfc9846）：ハンドシェイクの流れ、サーバーの署名、RFC 8446とRFC 5246などを置き換えたこと、TLS 1.2の実装への追加の要求</li>
+            <li>RFC 8996「Deprecating TLS 1.0 and TLS 1.1」（IETF、2021年3月、https://www.rfc-editor.org/rfc/rfc8996）</li>
+            <li>RFC 6176「Prohibiting Secure Sockets Layer (SSL) Version 2.0」（IETF、2011年3月、https://www.rfc-editor.org/rfc/rfc6176）、RFC 7568「Deprecating Secure Sockets Layer Version 3.0」（IETF、2015年6月、https://www.rfc-editor.org/rfc/rfc7568）</li>
+            <li>「TLS暗号設定ガイドライン 安全なウェブサイトのために（暗号設定対策編）」（情報処理推進機構、第3.1.1版、2025年4月25日更新、https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html）：三つの設定基準と、「推奨セキュリティ型」の推奨、チェックリスト</li>
+            <li>「Chrome の一般的なエラー メッセージを解決する」（Google Chrome ヘルプ、https://support.google.com/chrome/answer/95669?hl=ja）：ERR_SSL_VERSION_OR_CIPHER_MISMATCH</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-08.html"><small>PREV</small>8.8 認証局</a>
+          <a class="next" href="ch08-10.html"><small>NEXT</small>8.10 証明書エラーの読み方</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

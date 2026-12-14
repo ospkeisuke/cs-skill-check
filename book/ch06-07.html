@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.7 バックアップの取り方 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="バックアップと同期の違い、何をどこにどれくらいの頻度で保存するか、ランサムウェアに備える保存先の考え方、復元を確認して初めてバックアップが有効になる理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.7 バックアップの取り方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.7</span>
+        </div>
+        <h1 class="article-hero__title">バックアップの取り方</h1>
+        <p class="article-hero__lead">ここまでの節は、主に被害を防ぐための対策でした。しかし、どれだけ備えても、故障、誤操作、ランサムウェアなどでデータを失う可能性はなくなりません。バックアップは、失ったデータを取り戻す「復旧」のための対策です。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#sync">バックアップと同期は違う</a></li>
+            <li><a href="#plan">何を、どこに、どれくらいの頻度で</a></li>
+            <li><a href="#ransomware">ランサムウェアに備える</a></li>
+            <li><a href="#restore">復元できて初めて有効になる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="sync" aria-labelledby="h-sync">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sync">バックアップと同期は違う</h2></div>
+        <div class="article-content">
+          <p><strong>バックアップ</strong>は、ある時点のデータの複製を、元のデータとは別の場所に保存しておくことです。元のデータが失われたり壊れたりしても、保存しておいた時点の状態に戻せます。</p>
+          <p>一方、クラウドストレージなどの<strong>同期</strong>は、複数の端末や保存先で、いつも同じ内容を保つ仕組みです。便利ですが、<span class="marker">元のデータへの変更が、そのまま同期先にも反映されます</span>。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-15　バックアップと同期の違い</caption>
+              <thead>
+                <tr><th scope="col">起きたこと</th><th scope="col">同期だけの場合</th><th scope="col">バックアップがある場合</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">誤ってファイルを削除した</th><td>同期先からも削除される</td><td>保存した時点のファイルを戻せる</td></tr>
+                <tr><th scope="row">間違った内容で上書き保存した</th><td>同期先も上書きされる</td><td>上書き前の状態を戻せる</td></tr>
+                <tr><th scope="row">ランサムウェアにファイルを暗号化された</th><td>暗号化されたファイルが同期される</td><td>暗号化される前の状態を戻せる（保存先が守られていれば）</td></tr>
+                <tr><th scope="row">端末が故障した</th><td>ほかの端末や同期先にデータが残る</td><td>保存先からデータを戻せる</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-6</span>同期とバックアップの違い</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-07-backup-vs-sync.png" width="1600" height="900" alt="上段は同期のイメージで、パソコンのファイルに付いた×印が、矢印でつながったクラウドのファイルにもそのまま付いている。下段はバックアップのイメージで、日付の違う複数の箱にファイルの複製が保管され、パソコンのファイルが壊れても箱から戻せる様子を示している。">
+            <p class="figure__note">同期は「今の状態をそろえる」仕組み、バックアップは「過去の状態を残しておく」仕組みです。</p>
+          </figure>
+
+          <p>クラウドストレージの中には、過去の版（バージョン）を一定期間残す機能を持つものがあります。この機能があれば、同期でも以前の状態に戻せる場合があります。ただし、残る期間や条件はサービスによって違うため、機能の内容を確認しておく必要があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="plan" aria-labelledby="h-plan">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-plan">何を、どこに、どれくらいの頻度で</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">何を残すか</h3>
+          <p>アプリやOSは、入れ直せば元に戻せることが多くあります。まず優先して残すのは、写真、自分で作った文書、連絡先など、<strong>二度と作り直せないデータ</strong>です。</p>
+
+          <h3 class="article-h3">どれくらいの頻度で取るか</h3>
+          <p>頻度は、「どこまでさかのぼって失っても困らないか」で決めます。毎日更新する仕事のファイルなら毎日、ほとんど変わらない写真の保存なら月に一度、といった考え方です。この考え方は、組織の事業継続では目標復旧時点（RPO）と呼ばれ、第35章で学びます。</p>
+
+          <h3 class="article-h3">どこに保存するか：3-2-1の考え方</h3>
+          <p>保存先の考え方としてよく知られているのが、<strong>3-2-1ルール</strong>です。</p>
+          <ul class="dot-list">
+            <li><b>3</b>：データを、元のデータを含めて3つ持つ</li>
+            <li><b>2</b>：保存先は、2種類以上の異なる媒体にする（例：外付けストレージとクラウド）</li>
+            <li><b>1</b>：そのうち1つは、離れた場所に置く</li>
+          </ul>
+          <p>3-2-1ルールは、絶対に守らなければならない決まりではなく、「一つの事故ですべてを失わないための代表的な考え方」です。大切なのは、<span class="marker">一つの故障や災害、攻撃で、元のデータとバックアップが同時に失われないようにする</span>ことです。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>同じパソコンの別のフォルダーにコピーしておけば、バックアップになる。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>パソコンが故障したり盗まれたりすると、元のデータとコピーが同時に失われます。バックアップは、元のデータとは別の場所や媒体に保存します。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ransomware" aria-labelledby="h-ransomware">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ransomware">ランサムウェアに備える</h2></div>
+        <div class="article-content">
+          <p><strong>ランサムウェア</strong>は、ファイルを暗号化して使えなくし、元に戻すことと引き換えに金銭を要求するマルウェアです。詳しくは第10章で学びます。</p>
+          <p>ランサムウェアは、感染した端末の中のファイルだけでなく、その端末から書き込めるほかの場所のファイルも暗号化しようとします。つまり、<span class="marker">端末からいつでも書き込める場所だけにバックアップを置くと、バックアップごと暗号化されるおそれがあります</span>。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表6-16　保存先と、ランサムウェアへの強さ</caption>
+              <thead>
+                <tr><th scope="col">保存先</th><th scope="col">ランサムウェアへの強さ</th><th scope="col">工夫</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">つないだままの外付けストレージ</th><td>弱い。端末から書き込めるため、一緒に暗号化されうる</td><td>バックアップが終わったら取り外す</td></tr>
+                <tr><th scope="row">同期だけのクラウドストレージ</th><td>弱い。暗号化されたファイルが同期される</td><td>過去の版を戻せる機能を確認しておく</td></tr>
+                <tr><th scope="row">取り外して保管する外付けストレージ</th><td>比較的強い。つないでいない間は書き込めない</td><td>保管場所を端末とは分ける</td></tr>
+                <tr><th scope="row">過去の版を残すバックアップサービス</th><td>比較的強い。暗号化される前の版に戻せる</td><td>残る期間と、戻す手順を確認しておく</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>会社では、書き込んだ後は一定期間変更できない保存先を使うなど、さらに強い方法をとることがあります。組織でのバックアップの設計は、第19章と第35章で学びます。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">バックアップの少なくとも一つは、端末から書き換えられない状態にしておく</p>
+              <p>取り外して保管する、過去の版を残す、といった方法を組み合わせます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="restore" aria-labelledby="h-restore">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-restore">復元できて初めて有効になる</h2></div>
+        <div class="article-content">
+          <p>バックアップを取っているつもりでも、いざというときに戻せないことがあります。設定の誤りで途中から保存されていなかった、戻す手順がわからなかった、保存先のパスワードを忘れていた、といった例です。</p>
+          <p>バックアップは、<span class="marker">実際にデータを戻せることを確認して初めて、有効な対策になります</span>。</p>
+
+          <h3 class="article-h3">復元の確認の手順</h3>
+          <ol class="steps">
+            <li><div><b>練習用のファイルを用意する</b><span>大切なファイルではなく、確認用に作った中身のないファイルを使います。</span></div></li>
+            <li><div><b>バックアップが取られた後、そのファイルを別の名前で戻してみる</b><span>元のファイルを上書きしないよう、戻す先や名前を変えます。</span></div></li>
+            <li><div><b>戻したファイルが開けるかを確かめる</b><span>開けない場合は、バックアップの設定を見直します。</span></div></li>
+            <li><div><b>確認した日と結果を記録する</b><span>数か月に一度など、定期的に繰り返します。</span></div></li>
+          </ol>
+
+          <h3 class="article-h3">スマートフォンのバックアップ</h3>
+          <p>スマートフォンは、OSの提供元のクラウドに、写真や設定をバックアップできることが多くあります。機種を変えたときやなくしたときに戻すには、そのクラウドのアカウントにログインできる必要があります。第5章で学んだように、認証アプリやパスキーなどの認証器も、機種変更のときの移し方を事前に確認しておきましょう。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">上書きされた見積書</p>
+              <p>営業部の社員が、取引先に送る見積書を、古い版で上書き保存してしまいました。ファイルはクラウドストレージで同期されていたため、同期先も古い内容になっていました。</p>
+              <p>情報システム担当者は、利用しているクラウドストレージに過去の版を残す機能があることを確認し、上書き前の版を戻しました。この経験から、担当者は過去の版の戻し方を社内向けの手順書にまとめ、全員が自分で試せるようにしました。</p>
+            </div>
+          </div>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のデータを、会社が認めていない個人のクラウドや私物の外付けストレージにバックアップしないでください。会社のデータのバックアップは、組織が仕組みを用意しています。どこに保存すればよいかわからないときは、情報システム担当者に確認しましょう。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>同期は今の状態をそろえる仕組みで、削除や上書き、暗号化もそのまま反映される</li>
+            <li>バックアップは、ある時点の複製を別の場所に残し、過去の状態に戻せるようにする</li>
+            <li>3-2-1ルールは代表的な考え方で、一つの事故ですべてを失わないことが目的である</li>
+            <li>端末から常に書き込める場所だけにバックアップを置くと、ランサムウェアで一緒に暗号化されるおそれがある</li>
+            <li>バックアップは、実際に復元できることを確認して初めて有効になる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>バックアップ</dt><dd>ある時点のデータの複製を、元とは別の場所に保存すること。過去の状態に戻せる。</dd></div>
+            <div class="terms__item"><dt>同期</dt><dd>複数の保存先で、いつも同じ内容を保つ仕組み。変更や削除もそのまま反映される。</dd></div>
+            <div class="terms__item"><dt>3-2-1ルール</dt><dd>3つのデータを、2種類の媒体に、1つは離れた場所に保存するという代表的な考え方。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ランサムウェア</dt><dd>ファイルを暗号化して使えなくし、金銭を要求するマルウェア。<span class="terms__ref">→ 第10章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>復元（リストア）</dt><dd>バックアップからデータを元に戻すこと。定期的に試して、戻せることを確認する。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドストレージの同期だけを使っているときに、誤ってファイルを削除しました。起こりうることとして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>同期先には、必ず削除前のファイルが残る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>同期先からも削除される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>同期が止まり、端末にだけファイルが残る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同期は、元のデータへの変更を同期先にも反映します。過去の版を残す機能があれば戻せる場合がありますが、機能の内容はサービスによって違います。<a href="#sync">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ランサムウェアへの備えとして、最も適切なバックアップの保存方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>外付けストレージを、パソコンにつないだままにしておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>同じパソコンの別のフォルダーにコピーする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>バックアップが終わったら外付けストレージを取り外し、別の場所に保管する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　つないだままの保存先は、端末から書き込めるため、ランサムウェアに一緒に暗号化されるおそれがあります。<a href="#ransomware">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">3-2-1ルールは、すべての人と組織が例外なく守らなければならない決まりである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　3-2-1ルールは代表的な考え方です。目的は、一つの事故で元のデータとバックアップが同時に失われないようにすることです。<a href="#plan">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">バックアップが本当に役立つかを確かめる方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>練習用のファイルを、実際にバックアップから戻して開いてみる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>バックアップの設定画面に「有効」と表示されていることだけを確認する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>大切なファイルを削除して、戻せるかを試す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　バックアップは、復元できることを確認して初めて有効になります。確認には、失っても困らない練習用のファイルを使います。<a href="#restore">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ランサムウェアの仕組みと感染時の対応：第10章「マルウェア」</li>
+              <li>ランサムウェアに強いバックアップの設計：第19章「データセキュリティ」</li>
+              <li>RTO・RPOと、組織のバックアップ戦略：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>次の節では、外出先でよく使う公衆Wi-Fiのリスクと、安全に使うための設定を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>クラウドストレージの過去の版を残す機能の有無、保存期間、条件は、サービスや契約によって異なります。利用しているサービスの公式情報で確認してください。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-06.html"><small>PREV</small>6.6 USBメモリなどの外部媒体</a>
+          <a class="next" href="ch06-08.html"><small>NEXT</small>6.8 公衆Wi-Fiを安全に利用する</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

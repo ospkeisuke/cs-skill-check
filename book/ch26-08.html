@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26.8 デバッガーの基礎 | 第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="プログラムを止めながら中の値を確かめるデバッガーの役割と、続行、一時停止、ステップ実行、ブレークポイント、レジスタとメモリの表示、メモリの書き出しなどの基本の操作、ソフトウェアのブレークポイント、プロセッサのブレークポイント、条件付きのブレークポイントの違い、デバッガーに気付く仕組みを学び、あおば商事の検体の設定が解かれた瞬間を確かめた例を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">26.8 デバッガーの基礎</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">SECTION 26.8</span>
+        </div>
+        <h1 class="article-hero__title">デバッガーの基礎</h1>
+        <p class="article-hero__lead">26.7では、命令を読んで、条件ごとの能力を確かめました。しかし、隠された値がどう解かれるか、実際にどちらの分かれ道に進むかは、読むだけではわかりにくいことがあります。デバッガーを使うと、検体を動かしながら、決めた場所で止め、その瞬間のレジスタとメモリの中身を確かめられます。この節では、デバッガーの基本を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">デバッガーとは</a></li>
+            <li><a href="#operations">基本の操作</a></li>
+            <li><a href="#breakpoints">ブレークポイントの種類</a></li>
+            <li><a href="#evasion">デバッガーに気付く仕組み</a></li>
+            <li><a href="#aoba">設定が解かれた瞬間で止める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">デバッガーとは</h2></div>
+        <div class="article-content">
+          <p><b>デバッガー</b>は、プログラムを動かしながら、好きな場所で止め、そのときのレジスタ、メモリ、スタックの中身を見たり、1命令ずつ進めたりするための道具です。もとは、開発者がプログラムの誤り（バグ）を探すための道具です。Windowsでは、MicrosoftのWinDbgや、オープンソースのx64dbgなどがあります。</p>
+          <p>マルウェア解析では、デバッガーは、動的解析と、命令を読む静的解析をつなぐ道具になります。命令を読んで当たりを付けた場所で止め、実際の値を確かめます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>デバッガーで検体を調べることは、検体を動かすことです。止めながら進めても、1命令でも進めれば、その命令は実際に動きます。誤って続行の操作をすれば、検体は最後まで動きます。デバッガーを使う解析は、26.2の条件を満たした解析の環境だけで行います。会社のパソコンに入っているデバッガーや開発の道具で、検体かもしれないファイルを開かないでください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="operations" aria-labelledby="h-operations">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-operations">基本の操作</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表26-25　デバッガーの基本の操作</caption>
+          <thead><tr><th scope="col">操作</th><th scope="col">すること</th><th scope="col">解析での使い道</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">続行</th><td>次に止まる場所まで、プログラムを動かす</td><td>ブレークポイントまで進める</td></tr>
+          <tr><th scope="row">一時停止</th><td>動いているプログラムを、その場で止める</td><td>待ち続けている検体の、今の状態を見る</td></tr>
+          <tr><th scope="row">ステップ実行</th><td>1命令ずつ進める。関数の呼び出しの中に入るか、呼び出しを一つの命令として通り過ぎるかを選べる</td><td>分かれ道で、どちらに進むかを確かめる</td></tr>
+          <tr><th scope="row">ブレークポイント</th><td>決めた場所や条件で止まるように印を付ける</td><td>関数を呼ぶ直前、隠された値を解いた直後で止める</td></tr>
+          <tr><th scope="row">レジスタ、メモリ、スタックの表示</th><td>その瞬間の値を表示する</td><td>関数に渡した値（26.7）、解かれた文字列や設定を読む</td></tr>
+          <tr><th scope="row">メモリの書き出し</th><td>メモリの一部をファイルに書き出す</td><td>隠す加工が解かれた中身を取り出す（26.9）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="breakpoints" aria-labelledby="h-breakpoints">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-breakpoints">ブレークポイントの種類</h2></div>
+        <div class="article-content">
+          <p>Microsoftのデバッガーの説明では、ブレークポイントは、アドレス、関数の名前と位置、ソースの行などで場所を決められ、特定のスレッドだけで止める、決めた回数通った後に止める、止まったときに決めた操作を自動で行う、といった使い方ができるとされています。ブレークポイントには、次のような種類があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-26　ブレークポイントの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">仕組みと特徴</th><th scope="col">使う場面の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ソフトウェアのブレークポイント</th><td>止めたい命令の場所に、デバッガーが止まるための印を書き込む。WinDbgでは利用者の側のプログラムに数の制限なく置ける</td><td>関数を呼ぶ場所、処理の入口</td></tr>
+          <tr><th scope="row">プロセッサのブレークポイント（データのブレークポイント）</th><td>CPUの機能を使い、メモリのある場所が読まれた、書かれた、命令として動いたときに止まる。置ける数はCPUの種類で決まる</td><td>隠された値が書き込まれる場所を見張る</td></tr>
+          <tr><th scope="row">条件付きのブレークポイント</th><td>決めた条件のときだけ止まる</td><td>特定の値を渡したときだけ止める</td></tr>
+          </tbody></table></div>
+          <p>ソフトウェアのブレークポイントは、プログラムの命令の場所に印を書き込むため、プログラムが自分の命令が変わっていないかを確かめていると、気付かれることがあります。解析の担当は、場面に合わせて種類を使い分けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="evasion" aria-labelledby="h-evasion">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-evasion">デバッガーに気付く仕組み</h2></div>
+        <div class="article-content">
+          <p>26.5で学んだサンドボックスの回避と同じく、デバッガーで調べられていることに気付くと、動きを変えるマルウェアがあります。MITRE ATT&amp;CKは、これを「デバッガーの回避」（T1622）としてまとめ、Windowsでは、デバッガーがつながっているかを返す関数（IsDebuggerPresentなど）を呼ぶ、プロセスの情報の中の「デバッグされている」という印を直接確かめる、処理の時間を測る、わざと例外を起こして反応を見る、といった方法を挙げています。</p>
+          <ul class="dot-list">
+          <li><b>気付いたときの動き</b>：本当の機能を見せずに終わる、偽の通信先を使う、別の処理に進む</li>
+          <li><b>解析の担当の対応</b>：命令を読んで、確かめる処理の場所を見つけ、その分かれ道でどちらに進むかを確かめながら進める。どこで確かめているかは、報告書に「調べられるのを邪魔する仕組み」（表26-1）として書く</li>
+          <li><b>守る側への意味</b>：デバッガーを確かめる関数を呼ぶことは、正規のソフトウェアでも行われます。その関数の呼び出しだけで、マルウェアと判断することはできません</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>デバッガーで止めながら調べているので、検体は何もできず、安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>止めている間は動きませんが、進めた分だけ、命令は本当に動きます。続行の操作を誤れば最後まで動き、デバッガーに気付いて動きを変える検体もあります。デバッガーは、隔離した解析の環境の中の道具です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">設定が解かれた瞬間で止める</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ドメインAとドメインB、そして約600秒</p>
+          <p>解析の担当は、3日目、26.7で読んだ、通信の前に設定を読み込む処理の場所を手がかりに、解析の環境のデバッガーで検体を動かしました。表26-27のように進めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-27　デバッガーで確かめたこと（抜粋）</caption>
+          <thead><tr><th scope="col">止めた場所</th><th scope="col">確かめたこと</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">起動の直後の、デバッガーがつながっているかを確かめる関数の呼び出しの後</th><td>結果によって、すぐに終わる道と、先に進む道に分かれていた</td><td>デバッガーの回避（T1622）。報告書の「邪魔する仕組み」に記載</td></tr>
+          <tr><th scope="row">通信の前に呼ばれる、設定を解く処理の戻り先</th><td>メモリの中に、ドメインA、ドメインB、600という数（秒）、間隔にずれを加える割合が並んでいた。ほかの通信先はなかった</td><td>25.5のメモリの写しで見つかった設定と一致。IOCの通信先は二つで足りる</td></tr>
+          <tr><th scope="row">最初の通信の前の待ち時間の処理</th><td>起動から約10分待ってから、最初の通信をする作りだった</td><td>サンドボックスの初めの5分間で何も起きなかった理由（26.5、T1497.003）</td></tr>
+          <tr><th scope="row">ドメインBへ送る処理の入口</th><td>送る前に、ファイルを決まった大きさに分けて送る作りだった</td><td>営業所のルーターの記録に残った、数分間続いた送信（25.6）と矛盾しない</td></tr>
+          </tbody></table></div>
+          <p>解析の担当は、デバッガーで確かめたことと、命令を読んでわかったことと、観察したことが、互いに矛盾しないことを確かめてから、報告書の「機能と動き」の欄を書きました。担当者は、報告書の「ほかの通信先はなかった」という一文で、止める一覧に加える通信先がドメインAとBの二つで足りることを確かめました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>デバッガーは、プログラムを動かしながら決めた場所で止め、レジスタ、メモリ、スタックの値を見たり、1命令ずつ進めたりする道具。動的解析と、命令を読む静的解析をつなぐ</li>
+            <li>基本の操作は、続行、一時停止、ステップ実行、ブレークポイント、値の表示、メモリの書き出し</li>
+            <li>ブレークポイントには、命令の場所に印を書き込むソフトウェアのもの、CPUの機能でメモリの読み書きや実行で止まるプロセッサのもの、条件付きのものがある</li>
+            <li>デバッガーに気付く仕組み（T1622）を持つマルウェアがある。確かめる関数の呼び出しだけでマルウェアとは判断できない</li>
+            <li>デバッガーで調べることは検体を動かすことで、進めた分だけ命令は本当に動く。隔離した解析の環境だけで使う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>デバッガー<small>debugger</small></dt><dd>プログラムを動かしながら、決めた場所で止め、レジスタやメモリの値を確かめる道具。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ブレークポイント<small>breakpoint</small></dt><dd>プログラムが決めた場所や条件に来たときに止まるように付ける印。</dd></div>
+            <div class="terms__item"><dt>ステップ実行<small>single step</small></dt><dd>プログラムを1命令ずつ進めること。分かれ道でどちらに進むかを確かめる。</dd></div>
+            <div class="terms__item"><dt>デバッガーの回避<small>debugger evasion</small></dt><dd>デバッガーで調べられていることに気付くと、動きを変える手口。MITRE ATT&amp;CKのT1622。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">デバッガーで止めながら調べていれば、検体の命令は本当には動かないため、会社のパソコンで調べてもよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　進めた分だけ、命令は本当に動きます。隔離した解析の環境だけで使います。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">メモリのある場所に値が書き込まれた瞬間に止めたいときに使うブレークポイントとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>プロセッサ（データ）のブレークポイント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>処理の入口に置くソフトウェアのブレークポイントだけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　CPUの機能で、メモリの読み書きや実行のときに止まります。置ける数はCPUの種類で決まります。<a href="#breakpoints">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">分かれ道で、プログラムが実際にどちらに進むかを確かめる操作として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>メモリの書き出し</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>続行して最後まで動かす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ステップ実行</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　1命令ずつ進め、条件で飛ぶ命令の後にどこへ進むかを確かめます。<a href="#operations">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">解析報告書に「検体は、デバッガーがつながっているかを確かめる関数を呼んでいた」と書かれていました。担当者の読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>この関数を呼ぶプログラムはすべてマルウェアなので、社内のすべてのプログラムを調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>調べられるのを邪魔する仕組みがあるという解析の情報で、関数の呼び出しだけではマルウェアとは判断できない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>報告書の誤りなので、無視する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　正規のソフトウェアも、同じ関数を呼ぶことがあります。<a href="#evasion">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の検体をデバッガーで調べて、止める一覧に加える通信先が二つで足りるとわかった理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>サンドボックスで二つの通信先だけが見えたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ファイルの中の文字列に、二つの通信先が書かれていたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>設定を解く処理の直後で止めて、メモリの中の設定にドメインAとドメインBのほかの通信先がないことを確かめたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　表層解析では通信先の文字列は見つからず、観察ではドメインBへの通信は起きていませんでした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>命令の読み方：<a href="ch26-07.html">26.7 アセンブリ言語の基礎</a></li>
+              <li>メモリの写しで見つかった設定：<a href="ch25-05.html">25.5 メモリフォレンジック</a></li>
+              <li>デバッガーと開発の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>デバッガーで確かめた設定は、検体のファイルの中では隠されていました。次の節では、中身を読みにくくする難読化と、プログラムを包み直すパッキングを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Methods of Controlling Breakpoints」（Microsoft Learn、Debugging Tools for Windows、2026年12月9日確認、https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/methods-of-controlling-breakpoints）：ブレークポイントの場所の決め方、スレッドや回数の指定、止まったときの操作、読み書きを見張るブレークポイント、利用者の側のソフトウェアのブレークポイントの数、プロセッサのブレークポイントの数がCPUで決まること、条件付きのブレークポイント</li>
+            <li>「Debugger Evasion（T1622）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1622/）：IsDebuggerPresentなどの関数、プロセスの情報の印、時間の測定、例外を使った確かめ</li>
+            <li>表26-25〜表26-27は、この本での整理です。道具の名前（WinDbg、x64dbg）は、仕組みを理解するための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-07.html"><small>PREV</small>26.7 アセンブリ言語の基礎</a>
+          <a class="next" href="ch26-09.html"><small>NEXT</small>26.9 難読化とパッキング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

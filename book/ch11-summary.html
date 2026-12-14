@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第11章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第11章「ネットワーク攻撃」の内容を振り返り、章全体の重要用語、確認問題、自分のルーターと端末、アカウントの表示を確かめるだけで安全に取り組める実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">CHAPTER 11 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第11章のまとめと確認</h1>
+        <p class="article-hero__lead">第11章では、通信の通り道を狙う攻撃、送り主や名前の答えを偽る攻撃、サービスを止める攻撃、入口を探して鍵を破る攻撃、ログインの後を横取りする攻撃、入った後に広がる攻撃を学びました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch11-01.html"><span class="recap__no">11.1</span><span class="recap__title">盗聴と中間者攻撃</span><span class="recap__text">攻撃者は、ARP、偽のDHCPサーバー、偽アクセスポイント、DNSなどで通信の間に入り込む。TLSと証明書の確認が最後の守りで、LANにつなげる機器を絞ることが最初の守りになる。</span></a></li>
+            <li><a href="ch11-02.html"><span class="recap__no">11.2</span><span class="recap__title">IPアドレスの偽装</span><span class="recap__text">送り主のアドレスは偽れるが、返事は攻撃者に届かないため、主に相手を止める攻撃に使われる。記録のIPアドレスは、攻撃者の居場所とは限らない。</span></a></li>
+            <li><a href="ch11-03.html"><span class="recap__no">11.3</span><span class="recap__title">DNSを狙う攻撃</span><span class="recap__text">端末やルーターの設定、キャッシュDNSサーバー、ドメインの管理が狙われる。ランダム化とDNSSECで偽の答えを防ぎ、利用者は証明書のエラーを手がかりにする。</span></a></li>
+            <li><a href="ch11-04.html"><span class="recap__no">11.4</span><span class="recap__title">DoS・DDoS攻撃</span><span class="recap__text">回線、機器の資源、アプリの処理を使い果たさせ、可用性を損なう。反射と増幅は第三者のサーバーを使う。すべては防げないため、止まることを前提に備え、攻撃に加担しない。</span></a></li>
+            <li><a href="ch11-05.html"><span class="recap__no">11.5</span><span class="recap__title">ポートスキャン</span><span class="recap__text">公開した機器は、会社の大きさに関係なく絶えず調べられている。入口を減らし、外からの見え方は許可を得て確かめる。社内でのスキャンは侵入の手がかりになる。</span></a></li>
+            <li><a href="ch11-06.html"><span class="recap__no">11.6</span><span class="recap__title">パスワード攻撃</span><span class="recap__text">総当たり、パスワードスプレー、パスワードリスト攻撃、手元での解析で、効く対策が違う。記録の傾向で見分け、多要素認証の例外を残さない。</span></a></li>
+            <li><a href="ch11-07.html"><span class="recap__no">11.7</span><span class="recap__title">セッションハイジャック</span><span class="recap__text">ログインした後のセッションIDを奪えば、多要素認証を通らずに操作できる。中継型のフィッシングにはパスキーが強い。セッションの期間を絞り、疑わしいときは終了させる。</span></a></li>
+            <li><a href="ch11-08.html"><span class="recap__no">11.8</span><span class="recap__title">無線LANへの攻撃</span><span class="recap__text">電波が届けば、ケーブルにつながなくても攻撃を始められる。WPA3とPMFを基本にし、来客用を分け、共有のパスワードを管理し、機器を更新する。</span></a></li>
+            <li><a href="ch11-09.html"><span class="recap__no">11.9</span><span class="recap__title">VPNを狙う攻撃</span><span class="recap__text">認証の前の脆弱性を突かれると、多要素認証は役に立たない。情報を受け取り、早く更新し、更新の後に侵害を確かめる。</span></a></li>
+            <li><a href="ch11-10.html"><span class="recap__no">11.10</span><span class="recap__title">ネットワーク侵入後の横展開</span><span class="recap__text">探索、認証情報の入手、移動、権限の拡大を繰り返して広がる。社内を区切り、管理者のパスワードを端末ごとに変え、ログインの記録で気付く。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>ネットワークを通じた攻撃は、通信の仕組みのどこを突き、何を手に入れようとするのでしょうか。入口で攻撃を止められたとき、ほかに何を確かめておけばよいのでしょうか。</p>
+          <p>ネットワークを通じた攻撃の多くは、第3章で学んだ仕組みの、<b>相手を確かめない部分</b>を突きます。ARPやDHCPは答えた相手が本物かを確かめず（11.1）、送り主のIPアドレスは送る側が書き込み（11.2）、DNSの答えはすり替えられることがあり（11.3）、無線LANの名前は誰でも付けられます（11.8）。攻撃者がそこから手に入れようとするのは、通信の中身、サービスを止める力、入口の鍵、ログインした後の通行証、そして社内のより奥への道です。</p>
+          <p>入口で止められたときに確かめることは、<span class="marker">同じ入口に、守りをすり抜ける別の道が残っていないか、そして入られたとしたらどこまで広がるか</span>です。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表11-20　攻撃が突く場所と、あおば商事が見直したこと</caption>
+              <thead>
+                <tr><th scope="col">攻撃が突く場所</th><th scope="col">主な攻撃</th><th scope="col">あおば商事が見直したこと</th><th scope="col">学んだ節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">通信の通り道</th><td>盗聴、中間者攻撃、DNSの書き換え、偽アクセスポイント</td><td>会議室の差し込み口を使えないようにした。営業所のルーターのDNSの設定を確かめ、毎月見ることにした。営業所のWi-FiをWPA3にし、来客用を分け、パスワードを変えた</td><td>11.1、11.3、11.8</td></tr>
+                <tr><th scope="row">送り主の名乗り</th><td>IPアドレスの偽装</td><td>記録の海外のIPアドレスを攻撃者の居場所と決めつけず、国外からのVPNの接続の制限を、出張時の申請と合わせて検討した</td><td>11.2</td></tr>
+                <tr><th scope="row">止まると困るもの</th><td>DoS・DDoS攻撃</td><td>Webサイトは数時間止まっても業務を続けられると判断し、お知らせの文面と連絡先の一覧を用意した。CDNは次の契約の更新で検討する</td><td>11.4</td></tr>
+                <tr><th scope="row">外に見えている入口</th><td>ポートスキャン、VPN装置の脆弱性</td><td>VPN装置の管理の画面を社内からだけ開けるようにした。脆弱性情報の配信に登録し、緊急の更新と侵害の確認の取り決めを導入業者と結んだ</td><td>11.5、11.9</td></tr>
+                <tr><th scope="row">入口の鍵</th><td>パスワードスプレー、多要素認証のすり抜け</td><td>多要素認証の対象から外れたテスト用のアカウントを削除した。失敗が続いたときにも通知が届くようにした</td><td>11.6</td></tr>
+                <tr><th scope="row">ログインした後</th><td>セッションハイジャック</td><td>顧客管理のクラウドサービスのログインしたままの期間を30日から7日にし、一括の書き出しの前に再認証を求めた</td><td>11.7</td></tr>
+                <tr><th scope="row">入られた後の社内</th><td>横展開</td><td>パソコンの管理者のパスワードを端末ごとに違うものにし、管理の作業用のアカウントを分けた。ネットワークの区切りとEDRは、相談先のセキュリティ会社と検討する</td><td>11.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「多要素認証があるから、入られなかったんだよね。それなら、何もしなくていいんじゃないかな」と言いました。確かに、週末の攻撃は多要素認証で止まりました。しかし、確かめてみると、多要素認証の対象から外れたテスト用のアカウント（11.6）と、インターネットから開ける管理の画面（11.5）が残っていました。そして、VPN装置そのものの脆弱性を突かれた場合には、多要素認証は役に立ちません（11.9）。入られた後には、同じ管理者のパスワードを使って、すべてのパソコンへ広がる道もありました（11.10）。</p>
+          <p>攻撃が止まったという記録は、何もしなくてよいという知らせではありません。<b>攻撃者が来ていたという事実を手がかりに、同じ入口の別の道と、入られた後の道を確かめる</b>ことで、次の攻撃に備えられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>盗聴</dt><dd>通信の途中で、流れているデータを読み取ること。本人は気付けない。<span class="terms__ref"><a href="ch11-01.html#sniff">11.1</a></span></dd></div>
+            <div class="terms__item"><dt>中間者攻撃</dt><dd>通信の間に入り込み、両者になりすまして中身を読んだり書き換えたりする攻撃。<span class="terms__ref"><a href="ch11-01.html#mitm">11.1</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>IPアドレスの偽装</dt><dd>通信の送り主の欄に、自分のものではないIPアドレスを書いて送ること。<span class="terms__ref"><a href="ch11-02.html#what">11.2</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>DNSキャッシュポイズニング</dt><dd>キャッシュDNSサーバーに偽の答えを覚え込ませ、利用者を偽のサーバーへ誘導する攻撃。<span class="terms__ref"><a href="ch11-03.html#poisoning">11.3</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>DNSSEC</dt><dd>DNSの答えに電子署名を付け、偽の答えを見分けられるようにする仕組み。<span class="terms__ref"><a href="ch11-03.html#poisoning">11.3</a> → 第16章</span></dd></div>
+            <div class="terms__item"><dt>DDoS攻撃</dt><dd>多くの機器から一斉に行い、サービスを使えなくする攻撃。可用性を損なう。<span class="terms__ref"><a href="ch11-04.html#what">11.4</a> → 第15章・第35章</span></dd></div>
+            <div class="terms__item"><dt>増幅攻撃</dt><dd>小さな問い合わせに大きな返事を返すサービスを使い、送り主を偽って、相手に大量の返事を送りつける攻撃。<span class="terms__ref"><a href="ch11-04.html#amplify">11.4</a></span></dd></div>
+            <div class="terms__item"><dt>ポートスキャン</dt><dd>相手の機器のどのポートが開いているかを、離れた場所から順に調べること。許可なく行わない。<span class="terms__ref"><a href="ch11-05.html#what">11.5</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>パスワードスプレー</dt><dd>よく使われるパスワードを少数だけ選び、多くのアカウントに少しずつ試す攻撃。<span class="terms__ref"><a href="ch11-06.html#kinds">11.6</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>セッションハイジャック</dt><dd>ログインした後のセッションを横取りし、本人になりすまして操作する攻撃。<span class="terms__ref"><a href="ch11-07.html#what">11.7</a> → 第12章</span></dd></div>
+            <div class="terms__item"><dt>偽アクセスポイント</dt><dd>本物と同じ名前を付けた攻撃者のアクセスポイント。つないだ端末の通信が攻撃者の機器を通る。<span class="terms__ref"><a href="ch11-08.html#attacks">11.8</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>WPA3</dt><dd>現在の無線LANの暗号化と認証の方式。管理用のやり取りを守るPMFが必須。<span class="terms__ref"><a href="ch11-08.html#methods">11.8</a></span></dd></div>
+            <div class="terms__item"><dt>ゼロデイ脆弱性</dt><dd>修正の方法が提供される前、または公表される前から悪用される脆弱性。<span class="terms__ref"><a href="ch11-09.html#vuln">11.9</a> → 第13章</span></dd></div>
+            <div class="terms__item"><dt>横展開</dt><dd>入り込んだ端末から、社内のほかの端末やサーバーへ移っていくこと。<span class="terms__ref"><a href="ch11-10.html#what">11.10</a> → 第29章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第11章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の攻撃と、攻撃者がいる必要のある場所の組み合わせとして、正しいものはどれですか。<br>① ARPの偽の答え　② 偽アクセスポイント　③ DDoS攻撃</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 電波が届く範囲　② 同じLANの中　③ インターネットのどこからでも</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 同じLANの中　② 電波が届く範囲　③ インターネットのどこからでも</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① インターネットのどこからでも　② 同じLANの中　③ 電波が届く範囲</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ARPは同じLANの中の仕組み、偽アクセスポイントは電波の届く範囲から使われます。DDoS攻撃は、ボットネットなどを使ってインターネットのどこからでも行われます。<a href="ch11-01.html#mitm">→ 11.1</a>・<a href="ch11-04.html#what">11.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">反射と増幅を使ったDDoS攻撃では、攻撃された相手に返事を送るサーバーの持ち主も、知らないうちに攻撃に使われている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　送り主を偽った問い合わせに、サーバーが何も知らずに返事を送ります。自社のサーバーをオープンリゾルバにしないことは、攻撃に加担しないための対策です。<a href="ch11-04.html#amplify">→ 11.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">VPN装置の記録に、多くのIPアドレスから、数百のアカウント名に数回ずつのログイン失敗が残っていました。この記録の読み方と、確かめることの組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>一つのアカウントへの総当たり攻撃なので、そのアカウントだけを止めればよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>送り主はすべて偽装されているので、記録には意味がない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>パスワードスプレーの傾向なので、成功したログインがないか、多要素認証の対象から外れたアカウントがないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　アカウントごとの失敗が少ないため、回数の制限には引っかかりにくい攻撃です。ログインはやり取りを続ける通信なので、送り主のアドレスは偽装されたものではありませんが、攻撃者の居場所とも限りません。<a href="ch11-06.html#online">→ 11.6</a>・<a href="ch11-02.html#log">11.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">中継型のフィッシングやマルウェアでセッションのCookieを盗まれると、多要素認証を使っていても本人として操作されることがあります。その理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>多要素認証はログインの時点の確認で、ログインした後はCookieを持っている人がログイン済みとして扱われるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>Cookieを盗まれると、多要素認証の設定が自動的に解除されるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>Cookieには、パスワードがそのまま書かれているから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　疑わしいときは、パスワードの変更に加えて、セッションを終了させます。<a href="ch11-07.html#what">→ 11.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「VPNへの攻撃は多要素認証で止まったのだから、何もしなくていいよね」と言いました。第11章の考え方で、最も適切な返答はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>はい。多要素認証があれば、VPN装置への攻撃はすべて防げます</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>多要素認証の例外や公開された管理の画面が残っていないか、装置の脆弱性への備えがあるか、入られた後にどこまで広がるかを確かめます</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>攻撃されたので、VPNの利用をすぐに全面的にやめます</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者が来ていたという事実を手がかりに、同じ入口の別の道と、入られた後の道を確かめます。<a href="ch11-09.html#routes">→ 11.9</a>・<a href="ch11-10.html#allow">11.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">侵入した攻撃者の横展開を難しくする対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>すべてのパソコンの管理者のパスワードを、長い同じものにそろえる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>管理の作業を楽にするため、普段の作業も管理者のアカウントで行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>社内のネットワークを区切り、管理者のパスワードを端末ごとに変え、ログインの記録を残す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　同じパスワードや、普段使いの管理者のアカウントは、一台から全体へ広がる道になります。<a href="ch11-10.html#allow">→ 11.10を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する家庭のWi-Fiルーター、個人のパソコン、自分のアカウント</b>で行うことを前提にしています。どの課題も、表示を確かめて書き出すだけで、設定の変更、接続の切断、セッションの終了、ほかの機器への接続の試みは行いません。ほかの人の機器やネットワークを調べる課題ではありません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社の端末やネットワーク、会社のアカウントで行う場合は、事前に情報システム担当者の許可を得てください。ほかの人の機器や、自分が管理していないネットワークに、ポートスキャンやログインの試みをしてはいけません（11.5、11.6）。結果を人に見せるときは、ルーターの管理パスワード、Wi-Fiのパスワード、IPアドレス、アカウント名、端末の名前が写らないようにしましょう。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自宅のWi-Fiルーターの設定を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ルーターの設定一つで、つながるすべての端末が影響を受けることを、自分の機器で確かめる（11.3、11.8）</dd>
+              <dt>対象</dt><dd>自分（または家族）が管理する家庭のWi-Fiルーター</dd>
+              <dt>手順</dt><dd>①ルーターの説明書や、製造元の公式サイトで、管理の画面の開き方を確かめて開く　②無線LANの暗号化の方式（WPA3、WPA2など）を見る　③DHCPで配っているDNSサーバーの設定を見る　④インターネット側から管理の画面に接続する機能が有効かどうかと、ファームウェアの版を見る</dd>
+              <dt>確認すること</dt><dd>暗号化がWEPや暗号化なしになっていないか。DNSサーバーが、契約している通信事業者の案内と違う見覚えのないものになっていないか。管理の画面が外から開ける設定になっていないか。気になる点は書き出し、変えるときは説明書を読んで、家族と相談してから別の機会に行う</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のパソコンの入口と、覚えているWi-Fiを書き出す</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自分の端末が外から届く入口を持っていないか、偽アクセスポイントに自動でつながる名前を覚えていないかを確かめる（11.5、11.8）</dd>
+              <dt>対象</dt><dd>自分のWindowsのパソコン</dd>
+              <dt>手順</dt><dd>①PowerShellで <code>Get-NetTCPConnection -State Listen</code> を実行し、待ち受けているポートの番号を書き出す（3.7と同じ操作）　②<code>netsh wlan show profiles</code> を実行し、パソコンが覚えているWi-Fiの名前の一覧を表示する　③「設定」のWi-Fiの画面で、それぞれのネットワークの「自動的に接続する」の状態を見る</dd>
+              <dt>確認すること</dt><dd>待ち受けているポートのうち、何のためのものかわからないものに印を付け、2.4で学んだように名前だけで判断せずに調べる。覚えているWi-Fiのうち、公衆Wi-Fiやもう使わない場所のものを書き出す。この課題では、ネットワークの削除や設定の変更はしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>自分のアカウントのログインの記録とセッションを見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ログインの失敗や、自分の知らないセッションに気付く手がかりが、どこで見られるかを知る（11.6、11.7）</dd>
+              <dt>対象</dt><dd>自分が個人で使っているメールなどのサービスのアカウント</dd>
+              <dt>手順</dt><dd>①ブックマークや公式アプリからサービスを開き、アカウントの設定にある、最近のログインの記録やセキュリティの通知の画面を探す　②ログインしている端末やセッションの一覧の画面を開く　③それぞれの端末の種類、場所、最後に使った日時を書き出す</dd>
+              <dt>確認すること</dt><dd>覚えのないログインや端末がないか。覚えのないものがあれば、5.10で学んだ順番（安全な端末からのパスワードの変更、ほかのセッションの終了、認証器と連携アプリの確認）で対応する。通知のメールのリンクからは開かない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第12章　Webアプリケーション攻撃</p>
+            <p>第11章では、通信の仕組みや、ネットワークの入口を狙う攻撃を学びました。11.7では、セッションIDが、Webアプリの不備によっても盗まれることに触れ、その詳しい仕組みを第12章へ回しました。</p>
+            <p>第12章では、Webアプリケーションそのものを狙う攻撃を学びます。入力された値の扱いの誤りを突くSQLインジェクションやクロスサイトスクリプティング、認証・認可やセッション管理の不備、APIへの攻撃などを、第4章で学んだWebの仕組みと結びつけて見ていきます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-10.html"><small>PREV</small>11.10 ネットワーク侵入後の横展開</a>
+          <a class="next" href="ch12-index.html"><small>NEXT</small>第12章 Webアプリケーション攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

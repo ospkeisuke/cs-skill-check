@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティに関係する法令、個人情報保護、不正アクセスに関する規制、著作権とライセンス、契約上のセキュリティ要件、ISO/IEC 27001とISMS、NIST CSF、CIS Controls、PCI DSS、業界別ガイドライン、監査への対応、海外拠点・国外データへの対応を、守らなければならないことと守り方の物差しを見分け、自社の仕組みに結び付けて示し続ける視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+            <li aria-current="page">第33章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第8部 組織のセキュリティを管理する</span>
+          <span class="ch-hero__chapter">CHAPTER 33</span>
+        </div>
+        <h1 class="ch-hero__title">法令・規格・コンプライアンス</h1>
+        <p class="ch-hero__lead">第32章では、会社の決まりを、基本方針から手順書までの一本の筋にまとめました。その決まりの外側には、会社が選べない法令と、会社が取引先と約束した契約があります。そして、守り方を考えるときに使う規格、フレームワーク、ガイドラインがあります。この章では、情報セキュリティに関係する法令、個人情報保護、不正アクセスに関する規制、著作権とライセンス、契約上の要件を学び、ISO/IEC 27001とISMS、NIST CSF、CIS Controls、PCI DSS、業界別のガイドラインの使い分けを確かめます。最後に、監査への対応と、国の外のデータへの対応を学びます。コンプライアンスは、認証を一つ取ることではありません。守らなければならないことを見分け、自社の仕組みに結び付け、守っていることを示し続ける取り組みです。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「ISMSの認証を取れば、全部守っていることになる」</h2>
+          <p>第32章の規程の体系を作った翌月、大口の取引先から、取引基本契約の更新の案と一緒に「取引先のセキュリティ要件書」の案が届きました。そこには、「ISO/IEC 27001の認証、またはこれと同等の第三者の評価を2年以内に受けること」「インシデントを知ってから24時間以内に連絡すること」「年1回の監査を受け入れること」「預けた情報を再委託するときは書面で承諾を得ること」「契約が終わったら預けた情報を返すか消し、消したことを示すこと」など、八つの項目が並んでいました。欧州にある取引先の子会社の担当者の連絡先を扱うときの取り決めについても、別に相談したいと書いてありました。</p>
+          <p>同じ週、営業部からは、小口の取引先がマイページでクレジットカードで支払えるようにしたいという提案が出ました。担当者が調べると、カードを扱う会社には法律で求められる対策があり、業界の基準もあることが分かりました。</p>
+          <p>担当者は、これまでの章で「法令は第33章で」と書き残したことが、20を超えていることにも気付きました。個人情報、社員の記録を調べること、不正アクセス、ライセンス、電子署名、監査、国の外のデータです。</p>
+          <p>社長は言いました。「ISMSという認証があるだろう。あれを取れば、取引先の要件にも、法律にも、全部答えられる。規格に合っていれば、法律も守っていることになる。一番早く取れるところに頼めばいい。カードの話も、認証があれば問題ないだろう？」</p>
+          <p>担当者は、認証が何を確かめるもので、何を確かめないのかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>会社が守らなければならない法令と契約、選んで使う規格やガイドラインを見分け、自社の仕組みと結び付けて守り、守っていることを確かめて示し、変化に合わせて保ち続けるには、どうすればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>法令、契約、規格とガイドライン、社内の決まりの違いを説明し、情報セキュリティに関係する主な法令の要点と、会社が守るべきことの一覧の作り方を説明できる</li>
+            <li>個人情報保護、不正アクセス、著作権とライセンス、契約の要件について、会社がしなければならないこと、してはならないこと、交渉できることを見分けられる</li>
+            <li>ISO/IEC 27001とISMS、NIST CSF、CIS Controls、PCI DSS、業界別のガイドラインの目的と性格の違いを説明し、自社の目的に合わせて使い分けられる</li>
+            <li>監査の種類と、証跡の準備、指摘への対応の進め方を説明できる</li>
+            <li>国の外のデータや拠点に関わるとき、どの国の法令が関わるかを確かめる手順を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch09-10.html">第9章 9.10 攻撃者視点で考える重要性</a></li>
+              <li><a href="ch19-02.html">第19章 19.2 個人情報と機密情報</a></li>
+              <li><a href="ch19-10.html">第19章 19.10 データ越境とクラウド利用</a></li>
+              <li><a href="ch20-12.html">第20章 20.12 オープンソースソフトウェアの管理</a></li>
+              <li><a href="ch24-09.html">第24章 24.9 関係部署・経営層への報告</a></li>
+              <li><a href="ch27-09.html">第27章 27.9 法的・倫理的な注意点</a></li>
+              <li><a href="ch31-07.html">第31章 31.7 残余リスク</a></li>
+              <li><a href="ch32-02.html">第32章 32.2 ポリシー・規程・手順書</a></li>
+              <li><a href="ch32-04.html">第32章 32.4 端末利用規程</a></li>
+              <li><a href="ch32-10.html">第32章 32.10 規程を形骸化させない方法</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch33-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">情報セキュリティに関係する法令</span><span class="lesson__desc">法令、契約、規格とガイドライン、社内の決まりの違い、主な法令の地図、会社の三つの立場、法令の変化の追い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">個人情報保護</span><span class="lesson__desc">個人情報の一生に沿った法律の求め、安全管理措置の中身、本人に示すこと、社員のモニタリングの留意点を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">不正アクセスに関する規制</span><span class="lesson__desc">不正アクセス禁止法の形、コンピューターに関わる刑法の罪、してはならない側・守る側・被害を受けた側ですることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">著作権とライセンス</span><span class="lesson__desc">プログラムの著作権と委託した開発の権利、ソフトウェアとサービスのライセンス、オープンソースのライセンスの種類を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">契約上のセキュリティ要件</span><span class="lesson__desc">契約の種類とセキュリティの条項、取引先から求められた要件の読み方と交渉、電子契約と電子署名法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ISO/IEC 27001とISMS</span><span class="lesson__desc">ISMSの考え方、規格の箇条と附属書A、適用宣言書、認証の仕組みと、認証が示すことと示さないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">NIST Cybersecurity Framework</span><span class="lesson__desc">CSF 2.0の六つの機能と分類、プロファイルとティア、自社の今と目標を比べる使い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">CIS Controls</span><span class="lesson__desc">18のコントロールと実装グループ、まず取り組むIG1の使い方、ほかの枠組みとの組み合わせ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">PCI DSS</span><span class="lesson__desc">カードの情報を守る基準の範囲と要件、日本の割賦販売法とクレジットカード・セキュリティガイドライン、カードの情報を持たない受け付け方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">業界別ガイドライン</span><span class="lesson__desc">国や業界のガイドラインの種類、医療・金融・自動車などの例、サプライチェーンの評価制度、物差しが重なるときの考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">監査への対応</span><span class="lesson__desc">内部監査と外部の監査の違い、監査する人の独立性、証跡の準備、指摘への対応と是正の進め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch33-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">海外拠点・国外データへの対応</span><span class="lesson__desc">国の外の法令が関わる場面、GDPRと日本の十分性認定、出張や国外のサービスの扱いを学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch33-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第33章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch32-summary.html"><small>PREV</small>第32章 章末</a>
+          <a class="next" href="ch33-01.html"><small>NEXT</small>33.1 情報セキュリティに関係する法令</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

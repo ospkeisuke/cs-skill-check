@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.4 ネットワーク設定 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドの中のネットワークの設定を学びます。仮想のネットワークとサブネット、インターネットから直接届く区画と届かない区画、セキュリティグループとネットワークACLの違い、管理の通り道を開けない方法、事業者のサービスへの閉じた接続、外へ出る通信の制限と通信の記録を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.4 ネットワーク設定</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.4</span>
+        </div>
+        <h1 class="article-hero__title">ネットワーク設定</h1>
+        <p class="article-hero__lead">第15章では、社内のネットワークを区画に分け、区画の間を出入口の機器で確かめました。クラウドの中にも、同じ考え方の仕組みがあります。違うのは、機器を買って配線するのではなく、画面やコードで設定することです。数回の操作で、世界中から届くサーバーを作れてしまいます。この節では、クラウドの中のネットワークの設定と、そのよくある誤りを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#vpc">クラウドの中の、仮想のネットワーク</a></li>
+            <li><a href="#rules">通信の許可の規則</a></li>
+            <li><a href="#admin">管理の通り道を開けない</a></li>
+            <li><a href="#egress">外へ出る通信と、通信の記録</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="vpc" aria-labelledby="h-vpc">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vpc">クラウドの中の、仮想のネットワーク</h2></div>
+        <div class="article-content">
+          <p>IaaSでは、利用者ごとに論理的に分けられた<strong>仮想のネットワーク</strong>を作り、その中に仮想サーバーやデータベースを置きます。AWSではVPC（Virtual Private Cloud）、AzureではVNet、Google CloudではVPCネットワークと呼びます。</p>
+          <p>仮想のネットワークは、IPアドレスの範囲ごとに<strong>サブネット</strong>（3.4）に分けます。サブネットごとに、通信の行き先を決める経路の表（3.11のルーターの役割）があり、インターネットへの出入口につながる経路を持つかどうかで、二つの性質に分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-7　インターネットから届く区画と、届かない区画</caption>
+          <thead><tr><th scope="col">区画</th><th scope="col">性質</th><th scope="col">置くものの例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パブリックサブネット</th><td>インターネットの出入口への経路があり、外向けのIPアドレスを持てば、インターネットから直接届く</td><td>外からの通信を受け付ける入口（ロードバランサーなど）</td></tr>
+          <tr><th scope="row">プライベートサブネット</th><td>インターネットから直接は届かない。外へ出るときは、外へ出るためだけの中継（NAT）を通す</td><td>Webアプリのサーバー、データベース</td></tr>
+          </tbody></table></div>
+          <p>AWSは、インターネットから直接届く必要のないサーバーはプライベートサブネットに置くこと、Web、アプリ、データベースの層をサブネットで分けること、仕事や組織ごとに仮想のネットワークを分けることを勧めています。15.1の「区切る」は、クラウドでも出発点です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">通信の許可の規則</h2></div>
+        <div class="article-content">
+          <p>クラウドの中の通信は、仮想のファイアウォールの規則で通したり止めたりします。AWSには、性質の違う二つの仕組みがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-8　セキュリティグループとネットワークACLの違い（AWSの例）</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">セキュリティグループ</th><th scope="col">ネットワークACL</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">どこに付けるか</th><td>サーバーなどのリソースごと</td><td>サブネットごと</td></tr>
+          <tr><th scope="row">書ける規則</th><td>許可だけ</td><td>許可と拒否</td></tr>
+          <tr><th scope="row">規則の当てはめ方</th><td>すべての規則を見て判断する</td><td>番号の小さい規則から順に当てはめる</td></tr>
+          <tr><th scope="row">戻りの通信</th><td>自動で通す（状態を覚える。15.3）</td><td>戻りの通信も規則で許可する必要がある</td></tr>
+          </tbody></table></div>
+          <p>AWSは、セキュリティグループを主な仕組みとして使い、ネットワークACLは、サブネット全体の大まかな歯止めや、重ねる守りとして使うことを勧めています。AzureやGoogle Cloudにも、同じ役割の規則（ネットワークセキュリティグループ、ファイアウォールのルールなど）があります。</p>
+          <p>よくある誤りは、規則の送り主に「どこからでも」を指定することです。AWSは、SSH（ポート22）やリモートデスクトップ（ポート3389）の受信を許すときは特定のアドレスの範囲だけにすること、送り主に0.0.0.0/0を指定すると、どこからでも誰でも届くようになることを注意しています。広いポートの範囲を開けないこと、規則を作ったり変えたりできる人を絞ることも勧めています。15.3の規則の一覧と同じく、<span class="marker">規則ごとに、理由、頼んだ人、作った日、見直す日を残す</span>ようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="admin" aria-labelledby="h-admin">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-admin">管理の通り道を開けない</h2></div>
+        <div class="article-content">
+          <p>サーバーの管理のためにSSHやリモートデスクトップのポートをインターネットに開けると、11.6のパスワード攻撃や、管理のソフトウェアの脆弱性（13.5）の入口になります。11.5で、VPN装置の管理の画面をインターネットから開けないようにしたのと同じ考え方で、クラウドでも、管理の通り道をインターネットに開けない方法を選びます。</p>
+          <ul class="dot-list">
+          <li><b>クラウドの管理の機能を使う</b>：たとえばAWSのSystems ManagerのSession Managerは、受信のポートを開けず、踏み台のサーバーやSSHの鍵を管理せずに、IAMの権限でサーバーを操作でき、接続の記録も残せると説明されています。権限の付け外しも、IAMの一か所で行えます</li>
+          <li><b>社内やVPNからだけにする</b>：どうしても管理のポートを使う場合は、送り主を会社の出入口のアドレスや、VPNの範囲に限ります（15.8）</li>
+          </ul>
+          <p>データベースのような事業者が運用するサービスにも、インターネットからの接続を許す設定があります。Webアプリからだけ使うなら、インターネットからの接続を無効にし、プライベートサブネットのWebアプリのサーバーからだけ届くようにします。事業者のサービス（保存先や鍵の管理など）を使うときも、インターネットを通らずに仮想のネットワークの中から届く接続の方法（AWSのPrivateLinkなど）を選べることがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="egress" aria-labelledby="h-egress">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-egress">外へ出る通信と、通信の記録</h2></div>
+        <div class="article-content">
+          <p>AWSのセキュリティグループは、初めは外へ出る通信をすべて許可しています。15.3で学んだように、外へ出る通信を必要な宛先だけに絞ると、乗っ取られたサーバーが外の攻撃者とつながったり、データを外へ送ったり、計算の資源を悪用されたりする（18.12）ことを難しくできます。12.11のSSRFで、サーバーに意図しない宛先へリクエストを送らせる攻撃への備えにもなります。</p>
+          <p>ただし、ネットワークの規則では止められない通信もあります。AWSは、セキュリティグループが、仮想サーバーのメタデータの窓口や、事業者のDNSなどへの通信を対象にしないと説明しています。<span class="marker">メタデータの窓口は、ネットワークの規則ではなく、トークンが必要な方式（12.11）と役割の権限の絞り込み（18.2）で守る</span>ことになります。</p>
+          <p>通った通信を確かめるために、仮想のネットワークの<strong>通信の記録</strong>（AWSのVPC Flow Logsなど）を有効にします。どこから、どこへ、どのポートで、許可されたか拒否されたかが残り、18.12の調査の手がかりになります。記録の集め方は18.6で学びます。</p>
+          <figure class="figure">
+          <figcaption><span>図18-4</span>見直した後のWebサイトの環境のネットワーク</figcaption>
+          <pre class="code"><code> Internet
+    |  443 only
+ [CDN / WAF] (15.4)
+    |  443, from CDN only
+ +--------------------- virtual network (production account) ----------------------+
+ |  [public subnet]   load balancer                                                  |
+ |        |  443                                                                     |
+ |  [private subnet]  web app servers  -- 5432 -->  [private subnet] database        |
+ |        |  outbound: order mgmt SaaS API, OS updates (via NAT) only                 |
+ |        +-- admin: cloud session tool (no inbound port), logged                     |
+ |  flow logs ----> log storage (18.6)                                               |
+ +----------------------------------------------------------------------------------+</code></pre>
+          <p class="figure__note">インターネットからはCDNを通る443番だけが届き、Webアプリのサーバーとデータベースはプライベートサブネットにあります。管理は受信のポートを開けないクラウドの機能で行い、外へ出る通信は必要な宛先だけです。</p>
+          </figure>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「在宅でも作業できるように」開けたSSH</p>
+          <p>前のアカウントのネットワークを相談先と確かめると、Webアプリのサーバーはパブリックサブネットにあり、SSHのポート22が送り主「どこからでも」で開いていました。制作会社の担当者が在宅でも作業できるように、開発のときに開けたものでした。データベースのサービスは、インターネットからの接続を許す設定のまま、パスワードだけで守られていました。外へ出る通信は、すべて許可されていました。</p>
+          <p>新しいアカウントでは、図18-4の形にしてもらいました。インターネットからはCDNを通る通信だけを受け付け（15.4）、Webアプリのサーバーとデータベースはプライベートサブネットに置き、データベースのインターネットからの接続は無効にして、Webアプリのサーバーからだけ届くようにしました。SSHのポートは閉じ、管理の作業は、受信のポートを開けないクラウドの管理の機能で、18.2の「運用」の役割の人だけが行い、接続の記録を残すことにしました。</p>
+          <p>外へ出る通信は、受注管理のクラウドサービスのAPIと、OSや部品の更新の配布元だけにし、仮想のネットワークの通信の記録を有効にしました。規則を変えられるのは「設定の変更」の役割だけにし、クラウドの規則も、15.3で作った規則の一覧に載せて、四半期ごとの相談先との見直しの対象にしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クラウドの中には、利用者ごとの仮想のネットワークを作り、サブネットに分ける。直接届く必要のないサーバーはプライベートサブネットに置く</li>
+            <li>通信は仮想のファイアウォールの規則で通す。送り主の「どこからでも」や広いポートの範囲を避け、規則ごとに理由と見直す日を残す</li>
+            <li>SSHやリモートデスクトップのポートをインターネットに開けず、受信のポートを開けない管理の機能や、社内とVPNからだけの接続を使う</li>
+            <li>事業者が運用するデータベースなどのインターネットからの接続を無効にし、必要な場所からだけ届くようにする</li>
+            <li>外へ出る通信を必要な宛先だけに絞り、通信の記録を残す。メタデータの窓口はネットワークの規則ではなく、方式と権限で守る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>仮想のネットワーク<small>VPC / VNet</small></dt><dd>IaaSで利用者ごとに論理的に分けられたネットワーク。サブネットに分けて、サーバーなどを置く。</dd></div>
+            <div class="terms__item"><dt>プライベートサブネット<small>private subnet</small></dt><dd>インターネットから直接は届かないサブネット。外へ出るときはNATを通す。</dd></div>
+            <div class="terms__item"><dt>セキュリティグループ<small>security group</small></dt><dd>サーバーなどのリソースごとに付ける、許可だけを書く仮想のファイアウォールの規則。戻りの通信は自動で通す。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ネットワークACL<small>network access control list</small></dt><dd>サブネットごとに付ける、許可と拒否を順に当てはめる規則。戻りの通信も規則で許可する。</dd></div>
+            <div class="terms__item"><dt>通信の記録<small>flow logs</small></dt><dd>仮想のネットワークの中で、どこからどこへ、どのポートの通信が許可または拒否されたかの記録。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データベースのサーバーを置く場所として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>インターネットから直接は届かないプライベートサブネット</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>インターネットから直接届くパブリックサブネット</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どの仮想のネットワークにも属さない場所</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　直接届く必要のないサーバーは、プライベートサブネットに置きます。<a href="#vpc">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">AWSのセキュリティグループは、ネットワークACLと同じく、拒否の規則を書け、戻りの通信も規則で許可する必要がある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　セキュリティグループは許可だけを書き、戻りの通信を自動で通します。拒否を書けて、戻りの通信も許可が必要なのはネットワークACLです。<a href="#rules">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">委託先の担当者が在宅で作業できるように、仮想サーバーのSSHのポートを送り主「どこからでも」で開けたいと相談されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>作業のためなので、そのまま開ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ポート番号を22から別の番号に変えて、どこからでも開ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>受信のポートを開けない管理の機能を使うか、送り主をVPNなど決めた範囲に限る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　管理の通り道をインターネットに開けると、パスワード攻撃や脆弱性の入口になります。<a href="#admin">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">仮想サーバーのメタデータの窓口を、SSRFなどから守る方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>セキュリティグループで、メタデータの窓口への通信を拒否する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>トークンが必要な方式だけを受け付け、仮想サーバーの役割の権限を絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>外へ出る通信をすべて許可する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　AWSのセキュリティグループは、メタデータの窓口への通信を対象にしません。方式と権限で守ります。<a href="#egress">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>社内のネットワークの区切りと、ファイアウォールの規則：<a href="ch15-03.html">15.3 ファイアウォール</a></li>
+              <li>ネットワークの設定をコードで書いて確かめる方法：第21章「DevSecOps」</li>
+              <li>通信の記録の分析：第23章「ログ管理とセキュリティ監視」、第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>届く範囲を絞っても、データそのものが読まれる道はなくなりません。次の節では、クラウドのデータの暗号化と、その鍵を誰が持つかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Infrastructure security in Amazon VPC」（Amazon VPC User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html）：仕事ごとのVPCの分離、層ごとのサブネットの分離、プライベートサブネット、セキュリティグループを主な仕組みにすること、セキュリティグループとネットワークACLの比較（表18-8）、PrivateLink、VPC Flow Logs</li>
+            <li>「Control traffic to your AWS resources using security groups」（Amazon VPC User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html）：状態を覚えること、メタデータの窓口や事業者のDNSなどへの通信を対象にしないこと、規則を変えられる人を絞ること、ポート22・3389と0.0.0.0/0の注意、広いポートの範囲を開けないこと、初めの規則で外へ出る通信がすべて許可されること</li>
+            <li>「AWS Systems Manager Session Manager」（AWS Systems Manager User Guide、2026年12月8日確認、https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html）：受信のポートを開けず、踏み台やSSHの鍵を管理せずに、IAMの権限で操作し、接続の記録を残せること</li>
+            <li>図18-4は、説明のための架空の構成です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-03.html"><small>PREV</small>18.3 ストレージの公開設定</a>
+          <a class="next" href="ch18-05.html"><small>NEXT</small>18.5 暗号化と鍵管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

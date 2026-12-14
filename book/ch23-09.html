@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.9 ベースラインと異常検知 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ふだんの状態（ベースライン）を知り、そこから外れたものに気付く異常検知を学びます。時刻・場所・量・相手・操作の頻度などの例、初めて見たもの・量の外れ・仲間との違いという見つけ方、NIST SP 800-94が示す学習の期間とふだんの変化の難しさ、業務の予定を伝える意味を確かめ、あおば商事がファイルサーバーの書き換えの量に気付く仕組みを作るまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.9 ベースラインと異常検知</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.9</span>
+        </div>
+        <h1 class="article-hero__title">ベースラインと異常検知</h1>
+        <p class="article-hero__lead">23.7の検知ルールの多くは、「こういう記録が出たら知らせる」と、探すものを先に決めていました。しかし、攻撃者は、見たことのない方法や、正規の道具と正しい認証情報を使います。この節では、会社のふだんの状態を知り、そこから外れたものに気付く方法を学びます。9.9から持ち越していた「ファイルサーバーの大量の変更に気付く仕組み」も、この節で扱います。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#baseline">ベースラインとは</a></li>
+            <li><a href="#anomaly">異常検知の見つけ方</a></li>
+            <li><a href="#limits">異常検知の難しさ</a></li>
+            <li><a href="#aoba">ファイルサーバーの書き換えの量と、業務の予定表</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="baseline" aria-labelledby="h-baseline">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-baseline">ベースラインとは</h2></div>
+        <div class="article-content">
+          <p><b>ベースライン</b>は、仕組みや利用者のふだんの状態を、記録から書き表したものです。14.9の「セキュリティベースライン」は守りの設定の基準でしたが、監視のベースラインは、<span class="marker">ふだん、何が、いつ、どれだけ起きているか</span>です。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-18　監視で使うベースラインの例</caption>
+          <thead><tr><th scope="col">見るもの</th><th scope="col">ふだんの状態の例</th><th scope="col">外れたときに疑うこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">時刻</th><td>社員のサインインは平日の8時から20時が多い</td><td>深夜や休日の、ふだん使わない人のサインイン</td></tr>
+          <tr><th scope="row">場所と端末</th><td>この利用者は、国内の二つの拠点と、登録した会社の端末から入る</td><td>初めての国、初めての端末、ありえない移動の速さ</td></tr>
+          <tr><th scope="row">量</th><td>営業部の書き出しは一人一日数件。ファイルサーバーの書き換えは1時間に数百件</td><td>急に桁が変わる書き出し、書き換え、外への送信</td></tr>
+          <tr><th scope="row">通信の相手</th><td>サーバーの区画から外へは、更新の配布元とバックアップの送り先だけ（15.3）</td><td>初めての宛先、夜間に続く小さな通信</td></tr>
+          <tr><th scope="row">操作の頻度</th><td>管理の操作は、作業の日に担当者が行う</td><td>作業の日でない日の管理の操作、初めて使われる管理の道具</td></tr>
+          <tr><th scope="row">プロセス</th><td>経理部のパソコンでは、決まった業務アプリが動く</td><td>文書のアプリからスクリプトが起動される（14.4）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="anomaly" aria-labelledby="h-anomaly">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-anomaly">異常検知の見つけ方</h2></div>
+        <div class="article-content">
+          <p>ふだんの状態と比べて、外れたものに気付く方法を<b>異常検知</b>と呼びます。主な見つけ方には、次のものがあります。</p>
+          <ul class="dot-list">
+          <li><b>初めて見たもの</b>：この利用者が初めて使う国、この端末で初めて動いたプログラム、この区画で初めての宛先。仕組みが単純で、理由を説明しやすい</li>
+          <li><b>量の外れ</b>：過去の一定の期間の量と比べて、大きく外れたもの。時間帯や曜日ごとに比べると、誤検知が減る</li>
+          <li><b>仲間との違い</b>：同じ部署や役割の人と比べて、一人だけ違う動きをしているもの。17.3の役割と権限の表が、仲間の分け方の材料になる</li>
+          </ul>
+          <p>利用者や端末の振る舞いの記録から、こうした違いを自動で見つける仕組みは、UEBA（User and Entity Behavior Analytics）と呼ばれることがあります。IdPの「危険なサインイン」の判断（17.9）も、事業者が多くの記録から作った、ふだんとの違いの見つけ方の一つです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">異常検知の難しさ</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-94（2007年2月）は、異常を見る検知では、一定の期間の記録からふだんの状態を作ることを説明したうえで、その難しさを挙げています。</p>
+          <ul class="dot-list">
+          <li><b>学ぶ期間に攻撃が紛れ込む</b>：ふだんの状態を作る期間に、すでに入られていると、攻撃の動きもふだんの一部になる</li>
+          <li><b>ふだんは変わる</b>：新しい仕組みの導入、組織の変更、季節の業務で、ふだんの状態は変わる。作り直さないと、正しい業務が外れとして知らせになる</li>
+          <li><b>理由がわかりにくい</b>：なぜ外れと判断したかが見る人にわからないと、確かめに時間がかかる</li>
+          </ul>
+          <p>とくに注意するのは、<b>業務の予定</b>です。月末の集計、展示会の後の名刺の取り込み、決算、年に一度の大量の削除（19.9の「消す日」）は、ふだんと大きく違う量を生みます。前もって監視をする人に伝えていなければ、正しい業務が緊急の知らせになり（23.8）、それが続けば、本当の外れも見られなくなります。<span class="marker">ふだんとの違いで気付く仕組みは、ふだんの予定を伝える仕組みとセットで働く</span>のです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>異常検知の仕組みは、自動で学ぶので、一度入れれば、未知の攻撃もすべて見つけてくれる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ふだんとの違いは、攻撃だけでなく、業務の変化でも生まれます。攻撃者が、ふだんの時間に、ふだんの量で動けば、違いは出ません。決まった特徴を探すルール（23.7）と重ね、業務の予定を伝え、ふだんの状態を作り直します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">ファイルサーバーの書き換えの量と、業務の予定表</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「消す日」が緊急の知らせにならないように</p>
+          <p>9.9で検討中にしていた「ファイルサーバーの大量の変更に気付く仕組み」は、14.3のEDRで一部を補っていました。23.7のAB-03を作るため、担当者と相談先は、19.4で相談先に送っていたファイルサーバーの記録から、曜日と時間帯ごとの1時間あたりの書き換えの数を、過去8週間分集めました。平日の昼は数百件、夜間と休日はほとんどゼロでした。ただし、月末の夜には経理部の取り込みの処理で数千件になる時間がありました。</p>
+          <p>AB-03は、曜日と時間帯ごとのふだんの最大の数を大きく超えたときに知らせることにし、経理部の取り込みの処理は、処理に使う専用のアカウントと時刻で、認められた作業として扱いました。8週間の間に入られていなかったことは、EDRの記録と照らして相談先が確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-19　あおば商事が相談先と共有する業務の予定表（抜粋）</caption>
+          <thead><tr><th scope="col">予定</th><th scope="col">時期</th><th scope="col">ふだんと違うこと</th><th scope="col">伝える人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">月末の集計</th><td>毎月の最終営業日の前後</td><td>顧客管理のサービスの書き出しが増える。経理部の夜間の取り込み</td><td>営業部長、経理部長</td></tr>
+          <tr><th scope="row">展示会</th><td>年2回と、その後の1週間</td><td>名刺の取り込み、社外での接続、メールの配信</td><td>営業部長</td></tr>
+          <tr><th scope="row">導入業者と制作会社の作業の日</th><td>そのつど</td><td>管理の操作、業者のアカウントの有効化（14.8、22.4）</td><td>担当者</td></tr>
+          <tr><th scope="row">更新の作業の週</th><td>毎月（13.9）</td><td>再起動、サービスの登録、ソフトウェアの配布</td><td>担当者</td></tr>
+          <tr><th scope="row">「消す日」</th><td>毎年4月の第1週（19.9）</td><td>ファイルサーバーとSaaSでの大量の削除</td><td>総務部長</td></tr>
+          </tbody></table></div>
+          <p>業務の予定表は、相談先が見られる共有の場所に置き、予定が決まった時点で伝える人が書き込むことにしました。展示会の前には、営業部長が担当者に一言伝えることを、展示会の準備の手順に加えました。ふだんの状態は、半年ごとと、大きな仕組みを入れ替えたときに作り直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ベースラインは、ふだん、何が、いつ、どれだけ起きているかを記録から書き表したもの。時刻、場所と端末、量、通信の相手、操作の頻度、プロセスなどを見る</li>
+            <li>異常検知には、初めて見たもの、量の外れ、仲間との違いという見つけ方がある。利用者や端末の振る舞いから見つける仕組みはUEBAと呼ばれることがある</li>
+            <li>学ぶ期間に攻撃が紛れ込むこと、ふだんが変わること、外れの理由がわかりにくいことが難しさである</li>
+            <li>業務の予定は、ふだんと違う量を生む。ふだんとの違いで気付く仕組みは、予定を伝える仕組みとセットで働く</li>
+            <li>異常検知は万能ではない。決まった特徴を探すルールと重ね、ふだんの状態を作り直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ベースライン（監視）<small>baseline</small></dt><dd>仕組みや利用者のふだんの状態を、記録から書き表したもの。14.9の設定の基準とは別のもの。</dd></div>
+            <div class="terms__item"><dt>異常検知<small>anomaly-based detection</small></dt><dd>ふだんの状態と比べて、外れたものに気付く方法。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>UEBA<small>User and Entity Behavior Analytics</small></dt><dd>利用者や端末の振る舞いの記録から、ふだんとの違いを自動で見つける仕組み。</dd></div>
+            <div class="terms__item"><dt>業務の予定表</dt><dd>月末の集計や作業の日など、ふだんと違う量を生む予定を、監視をする人と共有する表。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">監視の「ベースライン」の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>端末に当てる、守りの設定の基準</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>製品が初めから持っている検知ルールの一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>仕組みや利用者のふだんの状態を、記録から書き表したもの</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　14.9のセキュリティベースラインは設定の基準で、監視のベースラインはふだんの状態です。<a href="#baseline">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">異常検知の仕組みは自動で学ぶので、ふだんの状態を作る期間に入られていても、攻撃の動きは必ず外れとして見つかる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　学ぶ期間に攻撃が紛れ込むと、攻撃の動きもふだんの一部になります。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">毎年4月の第1週に、ファイルサーバーで大量の削除を行う予定です。異常検知の仕組みとの関係で、最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>業務の予定表に書いて、前もって監視をする人に伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>削除の量を見る規則を、1年中止めておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>知らせが出たら、そのまま無視する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　予定を伝えなければ、正しい業務が緊急の知らせになり、本当の外れも見られなくなります。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「初めて見たもの」で気付く見つけ方の例として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>毎日同じ時刻に動く、更新の配布の通信</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>この利用者が、これまで一度も使っていない国から、初めての端末でサインインした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>経理部のパソコンで、いつもの業務アプリが起動した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　初めての国、初めての端末、初めての宛先などは、仕組みが単純で理由を説明しやすい見つけ方です。<a href="#anomaly">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>守りの設定の基準としてのベースライン：第14章 14.9「セキュリティベースライン」</li>
+              <li>役割と権限の表を、仲間の分け方に使う：第17章 17.3「RBACとABAC」</li>
+              <li>ログ分析の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>ふだんの状態は自分の会社の記録から作りますが、攻撃者がどんな手口を使っているかは、外の情報から知る必要があります。次の節では、脅威インテリジェンスを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS)」（NIST、2007年2月、https://csrc.nist.gov/pubs/sp/800/94/final）：異常を見る検知で一定の期間からふだんの状態（プロファイル）を作ること、その期間に悪意のある活動が含まれる問題、ふだんの状態の変化と誤検知、判断の理由のわかりにくさ。2012年のRev. 1の案は取り下げ済み（2022年7月15日の計画の注記）</li>
+            <li>表23-18、表23-19は、この本での整理です。UEBAは一般的な呼び方として示しています。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-08.html"><small>PREV</small>23.8 誤検知と見逃し</a>
+          <a class="next" href="ch23-10.html"><small>NEXT</small>23.10 脅威インテリジェンス</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

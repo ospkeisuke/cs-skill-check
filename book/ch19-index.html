@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データを、生まれてから消えるまでの流れに沿って守る方法を学びます。データの分類、個人情報と機密情報、保存時・通信時・利用時の保護、アクセス制御、DLP、マスキングと匿名化、バックアップと復元、ランサムウェアに強いバックアップ、保管期限と安全な廃棄、データ越境とクラウド利用の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第19章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 19</span>
+        </div>
+        <h1 class="ch-hero__title">データセキュリティ</h1>
+        <p class="ch-hero__lead">第14章から第18章までで、端末、ネットワーク、メールとドメイン、ID、クラウドを守ってきました。それらが最後に守っているのは、データです。この章では、データそのものに目を向けます。どのデータがどれくらい大切かを決め、法令や契約が求めることを確かめ、置いているとき、送るとき、使うときに守り、持ち出しに気付き、消えても戻せるようにし、要らなくなったら確かに消し、国を越えるときに確かめることを学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「暗号化もバックアップもしている。それで十分だろう？」</h2>
+          <p>あおば商事では、13.11で決めた四半期ごとの相談先のセキュリティ会社との見直しで、今回はデータを取り上げました。18.10で、ファイルサーバーをクラウドに移すかどうかを、置いているデータの分類が終わってから判断することにしていたからです。同じころ、大口の取引先から届いた年に1回の質問票（9.5）にも、「データの分類」「保管期限」「バックアップの復元の訓練」についての問いが加わっていました。</p>
+          <p>相談先と一緒にファイルサーバーを開くと、「全社共有」のフォルダーに、社内の手順書と並んで、顧客の一覧の写し、退職した社員の個人フォルダー、10年以上前の見積書、そして総務部が一時的に置いたままの社員の健康診断の結果の一覧がありました。全社員が開ける設定でした。多数の氏名と連絡先が入った表が、メールの添付ファイルで毎週社外に送られていても、それが決まった送り方なのかを確かめる仕組みはありませんでした。バックアップは毎晩取られていましたが、ファイルサーバー全体を戻したことは一度もなく、クラウドに写したバックアップを消せるパスワードが、バックアップの装置の中に保存されていました。顧客管理のSaaSのデータは、会社としては何も残していませんでした。</p>
+          <p>担当者が報告すると、社長は言いました。「ファイルサーバーもパソコンも暗号化してあるし（14.6）、バックアップも毎晩取っている（10.4）。大事なデータは守れているはずだろう。クラウドに移せば、バックアップも事業者がやってくれるんだろう？」。</p>
+          <p class="question"><small>この章の問い</small>会社のデータを、何がどこにどれだけあるかを知ったうえで、漏れても、消されても、困らないようにするには、何を決めて、何を続ければよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>データを分類し、データの持ち主と分類ごとの扱いを決め、置き場所の地図を作れる</li>
+            <li>個人情報保護法の主な言葉と、営業秘密や預かった秘密の違い、個人データが漏れたときの報告と通知の考え方を説明できる</li>
+            <li>保存時・通信時・利用時の守り、データの側から見たアクセス制御、DLP、マスキングと匿名化の役割と限界を説明できる</li>
+            <li>戻せることを確かめたバックアップと、ランサムウェアに消されにくいバックアップの設計の要点を説明できる</li>
+            <li>保管期限と安全な廃棄、データが国を越えるときやクラウドを使うときに確かめることを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-02.html">第1章 1.2 守るべき情報資産</a></li>
+              <li><a href="ch01-03.html">第1章 1.3 機密性・完全性・可用性</a></li>
+              <li><a href="ch02-06.html">第2章 2.6 ファイルシステムとアクセス権</a></li>
+              <li><a href="ch06-07.html">第6章 6.7 バックアップの取り方</a></li>
+              <li><a href="ch06-10.html">第6章 6.10 廃棄・譲渡時のデータ消去</a></li>
+              <li><a href="ch08-11.html">第8章 8.11 暗号鍵の管理</a></li>
+              <li><a href="ch09-06.html">第9章 9.6 内部不正</a></li>
+              <li><a href="ch10-04.html">第10章 10.4 ランサムウェア</a></li>
+              <li><a href="ch14-06.html">第14章 14.6 ハードディスク暗号化</a></li>
+              <li><a href="ch17-03.html">第17章 17.3 RBACとABAC</a></li>
+              <li><a href="ch17-10.html">第17章 17.10 定期的なアクセス権レビュー</a></li>
+              <li><a href="ch18-03.html">第18章 18.3 ストレージの公開設定</a></li>
+              <li><a href="ch18-05.html">第18章 18.5 暗号化と鍵管理</a></li>
+              <li><a href="ch18-10.html">第18章 18.10 マルチクラウド環境</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch19-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">データの分類</span><span class="lesson__desc">分類を決める問い、段階の数と名前、データの持ち主、分類ごとの扱いの決まりとラベル、データの置き場所の地図を学び、章全体の出発点を作ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">個人情報と機密情報</span><span class="lesson__desc">個人情報保護法の言葉の区別と安全管理措置、営業秘密と預かった秘密、個人データが漏れたときの報告と通知の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">保存時・通信時・利用時の保護</span><span class="lesson__desc">データの三つの状態ごとの守りと限界、暗号化の層と鍵の置き場所、アプリ単位の管理とコンフィデンシャルコンピューティングを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">アクセス制御</span><span class="lesson__desc">データに届く道が重なること、分類に合わせた置き場所と権限の作り方、検索やAIで表に出る過剰な共有、届いた記録と見直しを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">DLP</span><span class="lesson__desc">データが外に出る経路とDLPの置き場所、CASB、中身の見分け方と誤検知、動作の段階と試行から始める進め方、DLPの限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">マスキングと匿名化</span><span class="lesson__desc">必要な分だけを渡す考え方、マスキング・トークン化・仮名化・集計・合成データの違い、再識別の危険、仮名加工情報と匿名加工情報を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">バックアップと復元</span><span class="lesson__desc">何をなぜ残すか、同期・冗長化・過去の版・スナップショットとの違い、SaaSで戻せる範囲、復元の確かめ方の段階とバックアップの一覧を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">ランサムウェアに強いバックアップ</span><span class="lesson__desc">攻撃者がバックアップを狙う道と備え、書き換えられない写しと切り離した写し、きれいな状態に戻す手順、バックアップでは防げないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">保管期限と安全な廃棄</span><span class="lesson__desc">持ち続けるリスクと消去の努力義務、保管期限の表と法的な保全、NIST SP 800-88 Rev. 2の消去の考え方、クラウドでの削除を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch19-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">データ越境とクラウド利用</span><span class="lesson__desc">データの場所と触れる人、外国にある第三者への提供と外的環境の把握、クラウドを選ぶときに確かめることを学び、データの一生に沿って章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch19-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第19章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-summary.html"><small>PREV</small>第18章 章末</a>
+          <a class="next" href="ch19-01.html"><small>NEXT</small>19.1 データの分類</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

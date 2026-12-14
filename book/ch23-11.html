@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.11 SOCの役割 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="知らせを見て判断する組織であるSOCの役割を学びます。SOCとCSIRTの違い、知らせの見極め・材料の付け加え・引き継ぎという分析の仕事、24時間の監視で決めること、外部のSOCに任せても自社に残る仕事、重さごとの連絡の決め方を確かめ、あおば商事が相談先との分担と連絡の表を作るまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.11 SOCの役割</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.11</span>
+        </div>
+        <h1 class="article-hero__title">SOCの役割</h1>
+        <p class="article-hero__lead">ここまでで、記録を集め、規則で知らせに変え、外の情報で補う方法を学びました。最後に知らせを受け取り、問題があるかを判断するのは人です。この節では、その仕事を担うSOCの役割を学び、専任の担当者がいない会社が、外部のSOCとどう分担すればよいかを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">SOCとCSIRT</a></li>
+            <li><a href="#analyst">知らせを見極める仕事</a></li>
+            <li><a href="#outsource">外部のSOCに任せても、自社に残る仕事</a></li>
+            <li><a href="#aoba">相談先との分担と、連絡の表</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">SOCとCSIRT</h2></div>
+        <div class="article-content">
+          <p><b>SOC</b>（Security Operation Center）は、記録と知らせを見張り、分析し、問題があるかを判断して、対応する人に伝える組織や役割です。<b>CSIRT</b>（Computer Security Incident Response Team）は、インシデントが起きたときに、会社の中と外の関係者をまとめて対応する組織や役割です。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-22　SOCとCSIRTの主な仕事</caption>
+          <thead><tr><th scope="col"></th><th scope="col">SOC</th><th scope="col">CSIRT</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">主な仕事</th><td>見張る、知らせを見極める、分析する、伝える。検知ルールを作り直す</td><td>インシデントの判断と対応の指揮、社内外への連絡、再発の防止</td></tr>
+          <tr><th scope="row">時間</th><td>ふだんから続けて（24時間のことも多い）</td><td>ふだんは準備、起きたときに集まって動く</td></tr>
+          <tr><th scope="row">関わる人</th><td>分析をする人、ルールを作る人</td><td>経営層、法務、広報、各部署、委託先、外部の機関</td></tr>
+          <tr><th scope="row">詳しく</th><td>この節、第37章</td><td>第24章、第37章</td></tr>
+          </tbody></table></div>
+          <p>日本セキュリティオペレーション事業者協議会（ISOG-J）の「セキュリティ対応組織の教科書」（第3.2.2版、2026年9月）は、SOCやCSIRTを含む組織を「セキュリティ対応組織」としてまとめ、ITU-Tの勧告X.1060の枠組みに合わせて、組織の作り方と運営を整理しています。小さな会社では、SOCとCSIRTを別の組織として持つのではなく、役割として、社内の担当者と外部の事業者で分けることが多くあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="analyst" aria-labelledby="h-analyst">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-analyst">知らせを見極める仕事</h2></div>
+        <div class="article-content">
+          <p>SOCの分析をする人は、知らせが届くと、次の流れで見極めます。</p>
+          <ol class="steps">
+          <li><div><b>見極める</b><span>この知らせは、正しい検知か、認められた作業か、誤検知か（23.8）。急ぐか。</span></div></li>
+          <li><div><b>材料を付け加える</b><span>利用者の役割、端末、ほかの知らせ、業務の予定（23.9）、脅威の情報（23.10）を集める。多くはSOARで自動にする（23.6）。</span></div></li>
+          <li><div><b>範囲を確かめる</b><span>同じ利用者、同じ端末、同じ宛先で、ほかに何が起きているかをSIEMで探す（23.5）。</span></div></li>
+          <li><div><b>伝えて引き継ぐ</b><span>決めた重さと連絡先で伝え、わかっていることと、わかっていないことを分けて書く。インシデントの疑いがあれば、CSIRTの役割の人に引き継ぐ（第24章）。</span></div></li>
+          <li><div><b>閉じて、戻す</b><span>閉じた理由を記録し、ルールの直しや記録の抜けを、ルールを作る人に伝える（23.7、23.8）。</span></div></li>
+          </ol>
+          <p>規模の大きいSOCでは、知らせの最初の見極め、詳しい分析、高度な調査とルール作りを、段階を分けて担当することがあります。知らせを待つだけでなく、脅威の情報や仮説をもとに、まだ知らせになっていない攻撃の跡を自分から探すこともあり、これを<b>脅威ハンティング</b>と呼びます（第30章、第38章）。</p>
+          <h3 class="article-h3">24時間の監視で決めること</h3>
+          <ul class="dot-list">
+          <li>夜間と休日に、誰が知らせを見て、誰に、どの方法で連絡するか。連絡がつかないときの次の人</li>
+          <li>夜間に、どこまで判断して対応してよいか（23.6の自動で行ってよい操作の表）</li>
+          <li>人が入れ替わるときの引き継ぎ：対応中の知らせと、確かめ待ちのこと</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="outsource" aria-labelledby="h-outsource">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outsource">外部のSOCに任せても、自社に残る仕事</h2></div>
+        <div class="article-content">
+          <p>外部のSOCは、記録と知らせを見て、分析し、伝えることを担います。しかし、<span class="marker">会社の業務と資産を知っていて、会社として決められるのは、会社の人だけ</span>です。外部のSOCに任せても、次の仕事は自社に残ります。</p>
+          <ul class="dot-list">
+          <li><b>知らせる情報</b>：資産と区画の一覧、利用者の役割、業務の予定、作業の日、新しく入れた仕組み</li>
+          <li><b>判断と承認</b>：アカウントの停止やサーバーの隔離など、業務を止める対応の承認（23.6）</li>
+          <li><b>本人への確かめ</b>：社員に、操作に覚えがあるかを確かめる</li>
+          <li><b>監視の中身を決める</b>：シナリオ、送る記録、会社に合わせたルール（23.3、23.7）</li>
+          <li><b>結果を確かめる</b>：報告を読み、件数と中身を見て、取り決めを見直す（23.12）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>外部のSOCと契約すれば、監視のことは全部任せられ、会社は電話を待つだけでよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>外部のSOCは、送られた記録と、知らされた情報の範囲でしか判断できません。業務の予定を知らなければ、正しい作業を緊急の知らせにし、資産の一覧になければ、大事なサーバーの知らせを低く見ます。会社の情報を渡し、判断と承認を引き受けて、初めて監視が働きます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">相談先との分担と、連絡の表</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">相談先はSOC、決めるのはあおば商事</p>
+          <p>担当者は、相談先の24時間の監視が、あおば商事にとってのSOCの役割だと整理しました。そのうえで、表23-23の分担を相談先と確かめ、取り決めの文書に加えました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-23　あおば商事と相談先の監視の分担</caption>
+          <thead><tr><th scope="col">仕事</th><th scope="col">相談先</th><th scope="col">あおば商事</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">見張る、見極める、分析する</th><td>行う（24時間）</td><td>相談先の画面で、知らせの一覧と経過を読む</td></tr>
+          <tr><th scope="row">会社の情報を渡す</th><td>受け取って使う</td><td>担当者が、資産と区画の一覧、役割と権限の表（17.3）、業務の予定表（表23-19）を最新に保つ</td></tr>
+          <tr><th scope="row">ルールを作り、直す</th><td>式を書いて動かす。直す案を出す</td><td>担当者が、シナリオと会社のルールの持ち主として決める</td></tr>
+          <tr><th scope="row">業務を止める対応</th><td>表23-12の範囲で行う</td><td>担当者か総務部長が承認する</td></tr>
+          <tr><th scope="row">本人への確かめ</th><td>確かめる内容を伝える</td><td>担当者か部長が、登録済みの連絡先で確かめる</td></tr>
+          <tr><th scope="row">報告と見直し</th><td>月次の報告、四半期ごとの見直し</td><td>報告を読み、社長に報告する（23.12）</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表23-24　知らせの重さと連絡</caption>
+          <thead><tr><th scope="col">重さ</th><th scope="col">例</th><th scope="col">連絡</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">緊急</th><td>AB-02、AB-03、AB-04、EDRの暗号化の動き</td><td>相談先から、時間を問わず電話。担当者、つながらなければ総務部長、その次に社長</td></tr>
+          <tr><th scope="row">高</th><td>AB-01、AB-05、IPSで止めた攻撃の後の通信</td><td>営業時間内は2時間以内に担当者へ。夜間は翌朝一番</td></tr>
+          <tr><th scope="row">中</th><td>危険度の中のサインイン（ほかの知らせなし）</td><td>翌営業日に、相談先の画面と週の要約で</td></tr>
+          <tr><th scope="row">低</th><td>止めた不審なメール、止めたサイトへのアクセス</td><td>月次の報告で件数と内訳</td></tr>
+          </tbody></table></div>
+          <p>担当者が休暇のときは、前もって相談先に伝え、総務部長が最初の連絡先になることにしました（22.6）。毎週月曜日には、14.2で決めた端末の確かめと一緒に、相談先と15分の電話で、先週の知らせと今週の予定を確かめることにしました。インシデントの疑いが出たときに、誰が集まり、どう動くかは、第24章の進め方で決めることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SOCは記録と知らせを見張り、見極め、分析し、伝える役割。CSIRTはインシデントのときに関係者をまとめて対応する役割である</li>
+            <li>分析をする人は、見極める、材料を付け加える、範囲を確かめる、伝えて引き継ぐ、閉じて戻すの流れで知らせを扱う。自分から跡を探す脅威ハンティングもある</li>
+            <li>24時間の監視では、夜間の連絡先と次の人、夜間に判断してよい範囲、人が入れ替わるときの引き継ぎを決める</li>
+            <li>外部のSOCに任せても、会社の情報を渡す、業務を止める対応を承認する、本人に確かめる、監視の中身を決める、結果を確かめる仕事は自社に残る</li>
+            <li>分担の表と、重さごとの連絡の表を作り、取り決めの文書に入れる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SOC<small>Security Operation Center</small></dt><dd>記録と知らせを見張り、見極め、分析し、問題があれば対応する人に伝える組織や役割。<span class="terms__ref">→ 第37章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CSIRT<small>Computer Security Incident Response Team</small></dt><dd>インシデントが起きたときに、社内外の関係者をまとめて対応する組織や役割。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>見極め<small>triage</small></dt><dd>知らせが正しい検知か、誤検知か、急ぐかを判断し、扱う順番を決めること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>脅威ハンティング<small>threat hunting</small></dt><dd>知らせを待たずに、脅威の情報や仮説をもとに、攻撃の跡を自分から探すこと。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エスカレーション<small>escalation</small></dt><dd>決めた重さと手順に従って、判断や対応を、上位の人や別の役割に引き継ぐこと。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">SOCとCSIRTの主な役割の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>SOC：ふだんから見張り、知らせを見極めて伝える　CSIRT：インシデントのときに関係者をまとめて対応する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>SOC：経営層への報告と広報だけを行う　CSIRT：記録を集める仕組みを作るだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>SOC：インシデントの公表を決める　CSIRT：知らせの見極めだけを行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　小さな会社では、二つを役割として、社内と外部で分けることが多くあります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">知らせを受けた分析をする人の流れとして、最も適切な順番はどれですか。<br>① 範囲を確かめる　② 見極める　③ 伝えて引き継ぐ　④ 材料を付け加える</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ③ → ② → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　最後に、閉じた理由を記録し、ルールの直しにつなげます。<a href="#analyst">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">外部のSOCと契約すれば、業務の予定や資産の一覧を伝えなくても、正しく判断してもらえる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　外部のSOCは、送られた記録と、知らされた情報の範囲でしか判断できません。<a href="#outsource">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">外部のSOCに任せても、自社に残る仕事として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>夜間の記録をすべて自分で読むこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>業務を止める対応の承認と、社員本人への確かめ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>検知ルールの式を、すべて自分で書くこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　会社として決められるのは、会社の人だけです。<a href="#outsource">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、相談先から夜中に「緊急」の知らせの電話が担当者にかかりましたが、つながりません。表23-24の決めごととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>翌朝まで待ってから、担当者にもう一度電話する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>相談先が、会社のすべてのアカウントを止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>次の連絡先の総務部長に電話し、つながらなければ社長に電話する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　連絡がつかないときの次の人を、前もって決めておきます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>夜間の隔離の取り決めと、外部の監視サービス：第14章 14.3「EPP・EDR・XDR」</li>
+              <li>対応の体制と役割分担：第24章「インシデントレスポンス」</li>
+              <li>SOCアナリストとCSIRT担当者の仕事：第37章「セキュリティ専門職を知る」</li>
+            </ul>
+            <p>監視の仕組みと役割がそろいました。最後に、その監視が本当に働いているかを、何で測り、どう報告するかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「セキュリティ対応組織の教科書 第3.2.2版」（日本セキュリティオペレーション事業者協議会（ISOG-J）、2026年9月1日公開、2026年12月9日確認、https://isog-j.org/output/2023/Textbook_soc-csirt_v3.html）：SOCやCSIRTを含むセキュリティ対応組織の構築と運営の整理、ITU-T勧告X.1060の枠組みに合わせた改版であること</li>
+            <li>表23-22〜表23-24、分析の流れは、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-10.html"><small>PREV</small>23.10 脅威インテリジェンス</a>
+          <a class="next" href="ch23-12.html"><small>NEXT</small>23.12 セキュリティ監視の評価指標</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

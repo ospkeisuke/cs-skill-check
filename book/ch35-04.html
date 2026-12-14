@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.4 RTOとRPO | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="目標復旧時間（RTO）、目標復旧時点（RPO）、目標復旧レベル、最大許容停止時間の関係を学びます。業務の目標とシステムの目標の違い、RTOに含まれる時間、攻撃のときに目標が届かなくなる理由、目標と費用のつり合いを確かめ、あおば商事が目標と今の実力の差を表にする場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.4 RTOとRPO</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.4</span>
+        </div>
+        <h1 class="article-hero__title">RTOとRPO</h1>
+        <p class="article-hero__lead">19.7では、データの持ち主と、どの時点まで戻せればよいか（RPO）と、どれだけの時間で戻すか（RTO）を決めました。この節では、BIAの結果をもとに、業務とシステムの目標を決める方法を学びます。目標を決めると、今の備えとの差が、数で見えるようになります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#terms">四つの目標</a></li>
+            <li><a href="#layers">業務の目標と、システムの目標</a></li>
+            <li><a href="#attack">攻撃のときは、目標が届かなくなる</a></li>
+            <li><a href="#cost">目標と費用のつり合い</a></li>
+            <li><a href="#aoba">あおば商事の目標と、今の実力</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="terms" aria-labelledby="h-terms">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-terms">四つの目標</h2></div>
+        <div class="article-content">
+          <p>BIAで業務ごとの最大許容停止時間（MTD）がわかったら、その中に収まるように、戻す目標を決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-8　事業継続の目標</caption>
+          <thead><tr><th scope="col">目標</th><th scope="col">意味</th><th scope="col">決める問い</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最大許容停止時間（MTD）</th><td>これを超えると取り返しのつかない影響になる停止の長さ（35.3）</td><td>いつまでに戻らなければ、会社が困るか</td></tr>
+          <tr><th scope="row">目標復旧時間（Recovery Time Objective：RTO）</th><td>止まってから、業務やシステムを戻すまでの目標の時間</td><td>どれだけの時間で戻すか</td></tr>
+          <tr><th scope="row">目標復旧時点（Recovery Point Objective：RPO）</th><td>戻したときに、どの時点のデータまであればよいか</td><td>どこまでのデータなら失ってもよいか</td></tr>
+          <tr><th scope="row">目標復旧レベル</th><td>戻したときに、ふだんのどれくらいの水準で業務を行うか</td><td>最初は何を、どれだけ行えればよいか</td></tr>
+          </tbody></table></div>
+          <p>NISTの用語集は、SP 800-34 Rev. 1をもとに、RTOを、情報システムの部品が業務に悪い影響を与える前に復旧の段階にいてよい時間の全体、RPOを、止まった後にデータを戻さなければならない時点と説明しています。内閣府の事業継続ガイドラインも、目標復旧時間と目標復旧レベルを、BCPで決める目標として扱っています。</p>
+          <p>目標の間には、次の関係があります。</p>
+          <ul class="dot-list">
+          <li>RTOは、MTDより短くする。MTDぎりぎりにすると、少しの遅れで取り返しがつかなくなる</li>
+          <li>RPOは、バックアップや写しを取る間隔で決まる。毎晩のバックアップなら、最悪で約1日分のデータを失う</li>
+          <li>目標復旧レベルを下げれば、RTOを短くしやすい。たとえば「最初の日は、大口の取引先の注文だけを受ける」</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">業務の目標と、システムの目標</h2></div>
+        <div class="article-content">
+          <p>RTOには、二つの段があります。</p>
+          <ul class="dot-list">
+          <li><b>業務のRTO</b>：業務を再開するまでの目標。紙や電話の<b>代わりの手順</b>で再開してもよい</li>
+          <li><b>システムのRTO</b>：システムを使える状態に戻すまでの目標。業務の側に代わりの手順があれば、長めにできる</li>
+          </ul>
+          <p>たとえば、受注のシステムが止まっても、紙の受注票と電話で半日のうちに受注を再開できれば、業務のRTOは半日です。システムのRTOは、代わりの手順を続けられる期間（たとえば2日）の中に収めればよくなります。代わりの手順を用意することは、システムを二重にするより安く済むことが多い備えです。</p>
+          <h3 class="article-h3">RTOに含まれる時間</h3>
+          <p>RTOは「データを戻す作業の時間」ではありません。止まってから戻るまでには、次の時間がかかります。</p>
+          <ol class="steps">
+          <li><div><b>気付く</b><span>止まったことに、誰かが気付くまで。夜間や休日は長くなる。</span></div></li>
+          <li><div><b>判断する</b><span>原因の見当を付け、計画を動かすか、誰が決めるかを決めるまで（24.2）。</span></div></li>
+          <li><div><b>準備する</b><span>人を集め、代わりの機器や場所、鍵と手順書を用意するまで。</span></div></li>
+          <li><div><b>戻す</b><span>システムとデータを戻す作業。19.7で測ったファイルサーバー全体の復元は14時間だった。</span></div></li>
+          <li><div><b>確かめる</b><span>データがそろっているか、業務で使えるか、攻撃のときは安全かを確かめるまで。</span></div></li>
+          </ol>
+          <p>目標は、この全体で考えます。戻す作業だけを速くしても、夜間に気付くまでに半日かかれば、目標には届きません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="attack" aria-labelledby="h-attack">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attack">攻撃のときは、目標が届かなくなる</h2></div>
+        <div class="article-content">
+          <p>ランサムウェアのときは、二つの理由で、ふだんの目標が届かなくなります。</p>
+          <ul class="dot-list">
+          <li><b>RTOが延びる</b>：入口と広がりを調べ、居座りの仕掛けを取り除き、切り離した場所で確かめてからでないと、本番に戻せない（19.8、24.7）。19.8の机上の訓練では、ファイルサーバーの見積もりが2日になった</li>
+          <li><b>失うデータが増える</b>：攻撃者が暗号化の何日も前から中にいたなら、戻す時点は侵入より前になる。毎晩のバックアップでも、失うデータは1日分では済まないことがある</li>
+          </ul>
+          <p>そのため、攻撃のときの目標を、ふだんの目標とは別に書いておきます。そして、その間を代わりの手順で続けられるかを、BIAで決めた最大許容停止時間と照らし合わせます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">目標と、実力を分けて書く</p>
+          <p>目標は「こうしたい」という約束で、実力は「訓練や試験で測った、今できること」です。二つを同じ表に並べ、差を書きます。<span class="marker">差があることは問題ではなく、差がわからないことが問題</span>です。差は、35.5〜35.7の戦略で埋めるか、経営者がリスクとして受け入れます（31.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="cost" aria-labelledby="h-cost">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cost">目標と費用のつり合い</h2></div>
+        <div class="article-content">
+          <p>RTOとRPOを短くするほど、費用は上がります。数分で戻すには、待機している代わりのシステムが要ります。数分前のデータまで戻すには、常に写し続ける仕組みが要ります。すべての業務に短い目標を付けると、費用が足りなくなります。</p>
+          <p>BIAで優先の高い業務には短い目標を、待てる業務には長い目標を付け、その差に合わせて備えを選びます。目標は、情報システム担当者ではなく、業務の持ち主と経営者が、費用と一緒に決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の目標と、今の実力</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「1営業日で戻る」は、目標だったのか</p>
+          <p>部長会で、担当者が19.7の14時間と19.8の2日の見積もりを説明すると、社長は「ファイルサーバーは1営業日で戻ると思っていた」と言いました。総務部長は、それは誰かが決めた目標ではなく、思い込みだったと整理しました。部長会は、表35-7のBIAをもとに、目標を表35-9のように決め、今の実力と並べました。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-9　あおば商事の目標と、今の実力（主なもの）</caption>
+          <thead><tr><th scope="col">業務・システム</th><th scope="col">RTO</th><th scope="col">RPO</th><th scope="col">目標復旧レベル</th><th scope="col">今の実力と差</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受注（業務）</th><td>半日（代わりの手順で再開）、3日以内にふだんの形</td><td>前の営業日の終わり</td><td>最初の日は、未出荷の注文の確かめと、大口の取引先からの注文の受け付け</td><td>代わりの手順がない。注文の確認書のひな形が本社のファイルサーバーにしかない</td></tr>
+          <tr><th scope="row">受注管理・顧客管理のサービス（システム）</th><td>2日</td><td>事業者の機能と、過去の時点に戻す追加の機能（19.7）</td><td>ふだんと同じ</td><td>事業者の障害のときは、事業者が戻すのを待つしかない。同時に止まる（34.10）</td></tr>
+          <tr><th scope="row">ファイルサーバー（システム）</th><td>ふだんは1営業日、攻撃のときは3営業日</td><td>前の夜</td><td>最初は、営業部と経理部のフォルダー</td><td>ふだんは14時間でぎりぎり。攻撃のときの見積もりは2日で目標の中</td></tr>
+          <tr><th scope="row">支払い（業務）</th><td>支払いの日の前は1日</td><td>銀行の記録</td><td>その日の支払いだけ</td><td>電子証明書が1台の端末だけ（35.3）</td></tr>
+          <tr><th scope="row">出荷（業務）</th><td>1日</td><td>前の営業日の出荷の指示</td><td>大口の取引先の分から</td><td>配送の委託先の代わりがない（34.10）</td></tr>
+          </tbody></table></div>
+          <p>受注の業務のRTOを半日にしたことで、ファイルサーバーのふだんのRTOは1営業日、攻撃のときは3営業日（受注の最大許容停止時間の3日の中）でよいことになりました。システムを二重にしなくても、代わりの手順で業務を続けられれば、目標に届きます。社長は「全部のシステムを二重にする必要はなかったんだな」と言い、差の大きい受注の代わりの手順と、出荷の代わりを、先に埋めることにしました。</p>
+          <p>営業部長は、「受注管理のサービスが止まったときは、何を見て未出荷の注文を確かめるのか」と尋ねました。その答えは、次の35.5のバックアップの戦略で決めることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>最大許容停止時間（MTD）の中に収まるように、目標復旧時間（RTO）、目標復旧時点（RPO）、目標復旧レベルを決める。RTOはMTDより短くする</li>
+            <li>業務のRTOは、紙や電話の代わりの手順で再開してもよい。代わりの手順があれば、システムのRTOを長めにでき、二重化より安く済むことが多い</li>
+            <li>RTOには、気付く、判断する、準備する、戻す、確かめるの時間がすべて含まれる</li>
+            <li>攻撃のときは、調査と確かめでRTOが延び、侵入より前に戻すため失うデータも増える。攻撃のときの目標を別に書く</li>
+            <li>目標と、訓練で測った実力を並べて差を書く。目標は業務の持ち主と経営者が費用と一緒に決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>目標復旧時間<small>Recovery Time Objective：RTO</small></dt><dd>止まってから、業務やシステムを戻すまでの目標の時間。気付く時間から確かめる時間までを含む。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>目標復旧時点<small>Recovery Point Objective：RPO</small></dt><dd>戻したときに、どの時点のデータまであればよいかの目標。バックアップの間隔で決まる。<span class="terms__ref">→ 35.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>目標復旧レベル<small>recovery level objective</small></dt><dd>戻したときに、ふだんのどれくらいの水準で業務を行うかの目標。</dd></div>
+            <div class="terms__item"><dt>代わりの手順<small>manual workaround</small></dt><dd>システムが使えない間、紙や電話などで業務を続ける手順。システムの目標を長めにできる。<span class="terms__ref">→ 35.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>目標と実力の差</dt><dd>決めた目標と、訓練や試験で測った今できることとの差。戦略で埋めるか、リスクとして受け入れる。<span class="terms__ref">→ 35.11で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の目標と意味の組み合わせとして、正しいものはどれですか。<br>① RTO　② RPO　③ 目標復旧レベル</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 戻すまでの目標の時間　② どの時点のデータまであればよいか　③ ふだんのどれくらいの水準で業務を行うか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① どの時点のデータまであればよいか　② 戻すまでの目標の時間　③ 止まっていられる最も長い時間</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 止まっていられる最も長い時間　② ふだんのどれくらいの水準で業務を行うか　③ 戻すまでの目標の時間</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　RTOはMTDより短くし、目標復旧レベルを下げるとRTOを短くしやすくなります。<a href="#terms">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">業務のRTOとシステムのRTOの関係として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>システムのRTOは、いつも業務のRTOと同じにしなければならない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>業務のRTOは、システムが戻らなければ決められない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>紙や電話の代わりの手順で業務を再開できれば、システムのRTOは代わりの手順を続けられる期間の中に収めればよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　代わりの手順は、システムを二重にするより安く済むことが多い備えです。<a href="#layers">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">RTOは、バックアップからデータを戻す作業にかかる時間だけを指す。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　気付く、判断する、準備する、戻す、確かめるの全体の時間で考えます。<a href="#layers">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ランサムウェアのとき、毎晩のバックアップがあっても、失うデータが1日分では済まないことがある理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>攻撃者が暗号化の何日も前から中にいたなら、侵入より前の時点に戻すため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>バックアップは、夜にしか読めないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>RPOは、攻撃のときには使えない言葉だから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　攻撃のときの目標を、ふだんの目標とは別に書いておきます。<a href="#attack">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、受注の業務のRTOを半日（代わりの手順で再開）にしたことで、わかったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すべてのシステムを二重にしなければならない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ファイルサーバーのRTOは、ふだんは1営業日、攻撃のときは3営業日でよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>バックアップは要らなくなった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　代わりの手順で業務を続けられれば、システムを二重にしなくても目標に届きます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>バックアップと復元の確かめ：<a href="ch19-07.html">19.7 バックアップと復元</a></li>
+              <li>侵入より前の時点に戻す：<a href="ch19-08.html">19.8 ランサムウェアに強いバックアップ</a></li>
+              <li>復旧の進め方：<a href="ch24-07.html">24.7 復旧</a></li>
+              <li>目標と指標を経営に説明する：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>目標と今の実力の差が見えました。次の節では、データごとのRPOとRTOに届くように、バックアップの戦略を組み立てます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Recovery Time Objective」「Recovery Point Objective」（NIST CSRC Glossary、出典はSP 800-34 Rev. 1、2026年12月11日確認、https://csrc.nist.gov/glossary/term/recovery_time_objective、https://csrc.nist.gov/glossary/term/recovery_point_objective）</li>
+            <li>「事業継続ガイドライン －あらゆる危機的事象を乗り越えるための戦略と対応－」（内閣府（防災担当）、令和5年3月、https://www.bousai.go.jp/kyoiku/kigyou/pdf/guideline202303.pdf）：目標復旧時間と目標復旧レベル。PDFの本文は確認の道具で開けなかったため、検索結果で用語を確かめた</li>
+            <li>表35-8、表35-9は、この本で整理したものです。CASEは、説明のための架空の会社の例で、時間の数は架空です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-03.html"><small>PREV</small>35.3 BIA</a>
+          <a class="next" href="ch35-05.html"><small>NEXT</small>35.5 バックアップ戦略</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

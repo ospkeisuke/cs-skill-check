@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.7 ログ分析 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="調査の問いに答えるために、端末、サーバー、IdP、EDR、ネットワークの記録を読み合わせるログ分析を学びます。監視のためのログ分析との違い、調査でよく使う記録と答えられる問い、出発点から手がかりを広げて絞る進め方、記録がないことの読み方と、消された跡の確かめ方、人の話を記録と照らすことを確かめ、あおば商事が記録から「何が読まれ、何が外へ出たか」を確かめるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.7 ログ分析</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.7</span>
+        </div>
+        <h1 class="article-hero__title">ログ分析</h1>
+        <p class="article-hero__lead">第23章では、記録を集めて知らせに変え、今起きていることに気付く仕組みを作りました。調査では、同じ記録を、後からさかのぼって読み、決めた問いに答えます。この節では、調査のためのログ分析の進め方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#purpose">調査のためのログ分析</a></li>
+            <li><a href="#records">調査でよく使う記録</a></li>
+            <li><a href="#method">進め方</a></li>
+            <li><a href="#absence">記録がないことを読む</a></li>
+            <li><a href="#people">人の話を記録と照らす</a></li>
+            <li><a href="#aoba">何が読まれ、何が外へ出たか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="purpose" aria-labelledby="h-purpose">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-purpose">調査のためのログ分析</h2></div>
+        <div class="article-content">
+          <p>第23章の監視でのログ分析は、届き続ける記録を規則に当て、<em>今</em>気付くべきことを知らせに変えるものでした。調査でのログ分析は、すでに起きたことについて、決めた問い（25.1）に答えるために、<em>過去</em>の記録をさかのぼって読み合わせるものです。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-16　監視と調査のログ分析の違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">監視（第23章）</th><th scope="col">調査（この節）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">出発点</th><td>決めておいたシナリオと検知ルール</td><td>見つかった一つの手がかりと、調査の問い</td></tr>
+          <tr><th scope="row">時間の向き</th><td>今から先</td><td>今からさかのぼる</td></tr>
+          <tr><th scope="row">使う記録</th><td>SIEMに集めた記録</td><td>SIEMの記録に加え、端末の写しの中の記録、機器の中だけの記録、事業者から取り寄せる記録</td></tr>
+          <tr><th scope="row">結果</th><td>知らせと、その見極め</td><td>問いへの答えと、その根拠と、わからないこと</td></tr>
+          </tbody></table></div>
+          <p>監視の仕組みを整えておくと、調査も速く、確かになります。逆に、監視のために集めていなかった記録は、調査のときにもないことが多くあります。<span class="marker">調査で足りなかった記録は、次の監視と記録の設計に返します</span>（22.8、23.2）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="records" aria-labelledby="h-records">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-records">調査でよく使う記録</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表25-17　調査でよく使う記録と、答えられる問い</caption>
+          <thead><tr><th scope="col">記録</th><th scope="col">答えられる問いの例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末のOSの記録（イベントログ）</th><td>いつ誰がログインしたか。どのプログラムが、どのコマンドで起動されたか</td><td>23.2</td></tr>
+          <tr><th scope="row">アプリケーション制御の記録</th><td>決まりに合わないプログラムが動いたか。強制していれば止められたか</td><td>14.4</td></tr>
+          <tr><th scope="row">EDRの記録</th><td>プロセスの親子関係、作られたファイル、通信の相手</td><td>14.3</td></tr>
+          <tr><th scope="row">ファイルサーバーやファイル共有のサービスの記録</th><td>どのアカウントが、どの端末から、どのファイルを開き、写し、消したか</td><td>19.4</td></tr>
+          <tr><th scope="row">IdPとSaaSの記録</th><td>どこから、どの端末で、ログインや操作が試され、成功し、拒否されたか</td><td>17.9、18.6</td></tr>
+          <tr><th scope="row">メールの記録</th><td>どのメールが、誰に届き、誰が開き、転送したか</td><td>16.9</td></tr>
+          <tr><th scope="row">通信の記録</th><td>どの端末が、どこと、どれだけやり取りしたか</td><td>25.6</td></tr>
+          </tbody></table></div>
+          <p>Windowsのプロセスの起動の記録（イベントID 4688）には、初めの設定ではコマンドラインが入りません。23.2で、あおば商事が「端末の設定の基準」第3版でコマンドラインの記録を有効にしたのは、こうした調査に備えるためでもありました。</p>
+          <p>アプリケーション制御の記録も、調査の手がかりになります。MicrosoftのApp Controlは、強制せずに記録だけの段階で動かしているとき、強制していれば止めたはずのファイルについて、イベントID 3076の記録を残します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="method" aria-labelledby="h-method">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-method">進め方</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>出発点を決める</b><span>見つかった一つの手がかり（知らせが出た端末、怪しいドメイン名、攻撃者が使ったアカウント）と、その時刻から始める。</span></div></li>
+          <li><div><b>手がかりを広げる</b><span>出発点の手がかりで、ほかの記録を探す。端末からアカウントへ、アカウントからファイルへ、ドメイン名からほかの端末へと、手がかりを変えながら広げる（24.4の痕跡をたどる）。</span></div></li>
+          <li><div><b>時間の範囲を広げる</b><span>最初の手がかりより前にさかのぼる。知らせが出る前から入られていないか、同じ手口が前にもなかったかを確かめる。</span></div></li>
+          <li><div><b>絞って数える</b><span>関係する記録を、アカウント、端末、時間帯で絞る。件数、量、種類を数え、ふだんの状態（23.9）と比べる。</span></div></li>
+          <li><div><b>別の記録で確かめる</b><span>一つの記録だけでわかったことは、別の仕組みの記録でも確かめる。違う仕組みの記録が同じことを示せば、確からしさが上がる。</span></div></li>
+          <li><div><b>調べた範囲を書く</b><span>どの記録の、どの期間を、どの条件で調べたか。見つからなかったことも、範囲と一緒に書く。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="absence" aria-labelledby="h-absence">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-absence">記録がないことを読む</h2></div>
+        <div class="article-content">
+          <p>24.4で学んだとおり、跡が見つからないことと、何もなかったことは違います。記録がないときは、その理由を分けて考えます。</p>
+          <ul class="dot-list">
+          <li><b>もともと記録しない</b>：その種類の出来事を記録する設定になっていなかった。初めの設定のままのことが多い（4688のコマンドラインなど）</li>
+          <li><b>保存期間が過ぎた</b>：記録したが、消えた（25.6のルーターの記録）</li>
+          <li><b>届いていない</b>：機器からSIEMに送られていなかった、途中で止まっていた。23.7の検知ルールAB-05（記録が届かない）は、これに気付くためのものです</li>
+          <li><b>消された、書き換えられた</b>：攻撃者が跡を消した</li>
+          </ul>
+          <p>MITRE ATT&amp;CKは、攻撃者が、目立つ記録やコマンドの履歴、ファイルの情報を選んで消したり書き換えたりして、ふだんの動きに紛れ込む手口を、Indicator Removal（T1070）として整理しています。同じ説明は、選んで消したり書き換えたりしたものも、深いフォレンジックの分析で取り戻せることがある一方、消されたり変えられたりしたことがタイムラインの組み立てを難しくすると述べています。<span class="marker">記録の時間の流れに、不自然な空白や、件数の急な減り方がないか</span>を確かめ、端末の外に送った記録と、端末の中の記録を比べます。外に送った記録は、端末の中の記録を消されても残ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="people" aria-labelledby="h-people">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-people">人の話を記録と照らす</h2></div>
+        <div class="article-content">
+          <p>社員の話も、調査の大切な手がかりです（24.8）。ただし、人の記憶は、時刻や順番がずれやすく、後から聞いた話と混ざります。社員の話は、早く聞いて書き留め、記録と照らします。</p>
+          <ul class="dot-list">
+          <li><b>責めずに聞く</b>：何をしたか、何を見たか、いつ頃か、そのとき何を考えたか。責められると思うと、本当のことが話されなくなる（24.12）</li>
+          <li><b>話と記録が違うときは、どちらも残す</b>：どちらかを消さず、違いがあることと、その理由の見込みを書く</li>
+          <li><b>話を聞く人と、記録を書く人を分ける</b>：聞く人が書くと、聞き漏らしや思い込みが入りやすい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">何が読まれ、何が外へ出たか</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">六つの仕組みの記録が、同じことを示した</p>
+          <p>相談先は、営業所のパソコンを出発点に、表25-18の記録を読み合わせました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-18　読み合わせた記録と、わかったこと（抜粋）</caption>
+          <thead><tr><th scope="col">記録</th><th scope="col">わかったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パソコンのイベントログ（ディスクの写しから）</th><td>金曜日16:23、社員の操作で、ダウンロードしたプログラムが起動された。月曜日の深夜、正規の名前のプロセスから、共有フォルダーの一覧を調べるコマンドと、ファイルを写して圧縮するコマンドが実行された（メモリの写しの結果と一致）</td></tr>
+          <tr><th scope="row">アプリケーション制御の記録</th><td>21.9で決めた発行元の署名を条件にした全面的な許可リストは、まだ記録だけの段階だった。金曜日16:23に、そのプログラムについて「強制していれば止めた」記録が残っていた</td></tr>
+          <tr><th scope="row">ファイルサーバーの記録（19.4）</th><td>月曜日01:41〜01:49、社員のアカウントで、そのパソコンのアドレスから、営業部のフォルダーの中の営業所の案件のフォルダーの214件のファイルが開かれ、写された。消された、書き換えられたファイルはなかった</td></tr>
+          <tr><th scope="row">EDRの記録</th><td>01:50、一時フォルダーに約46メガバイトの圧縮ファイルが作られ、01:59に消された。01:52〜01:58、ドメインBのアドレスとの通信</td></tr>
+          <tr><th scope="row">営業所のルーターの記録（25.6）</th><td>01:52〜01:58、ドメインBのアドレスへ約47メガバイトを送った</td></tr>
+          <tr><th scope="row">IdPの記録</th><td>土曜日10:12〜10:20、海外のアドレスから、社員のセッションを使ったとみられるログインが3回試され、国外を止める条件付きアクセスの規則（17.9）で拒否されていた。知らせの対象ではなかったため、誰も気付いていなかった</td></tr>
+          </tbody></table></div>
+          <p>社員の話は、総務部長が聞き、記録の係が書きました。社員は、金曜日の午後、取引先から届いた複数のPDFを一つにまとめるため、無料のソフトを検索して広告のサイトからダウンロードしたこと、動かしても何も起きなかったので、別の方法でまとめたことを話しました。月曜日の深夜は自宅で寝ていました。話は記録と合っていました。</p>
+          <p>EDRで社内のすべての端末を探し、DNSフィルタリングに残る1年分の記録を調べましたが、同じプログラム、ドメインA、ドメインBは、ほかの端末からは見つかりませんでした。ファイルサーバーの記録には、ほかのフォルダーが開かれた跡はありませんでした。パソコンのイベントログと、EDRとSIEMに送られた記録の間に、不自然な空白は見つかりませんでした。</p>
+          <p>相談先は、ファイルサーバーから写された214件、約46メガバイトの圧縮ファイル、ドメインBへの約47メガバイトという三つの仕組みの記録が、同じ時間帯に連なっていることから、<b>214件のファイルをまとめたものが外へ送られた可能性が高い</b>と判断しました。どの言葉でこの判断を伝えるかは、25.10で決めます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>調査のログ分析は、見つかった手がかりと調査の問いを出発点に、過去の記録をさかのぼって読み合わせ、答えと根拠とわからないことを示す。足りなかった記録は次の設計に返す</li>
+            <li>端末のOSの記録、アプリケーション制御、EDR、ファイルサーバー、IdPとSaaS、メール、通信の記録を組み合わせる。初めの設定では残らない記録がある</li>
+            <li>出発点を決め、手がかりを変えながら広げ、時間をさかのぼり、絞って数え、別の仕組みの記録で確かめ、調べた範囲を書く</li>
+            <li>記録がないときは、もともと記録しない、期間が過ぎた、届いていない、消されたを分けて考える。不自然な空白を確かめ、外に送った記録と比べる</li>
+            <li>社員の話は責めずに早く聞き、聞く人と書く人を分けて書き留め、記録と照らす。違いはどちらも残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ログ分析<small>log analysis</small></dt><dd>記録を読み合わせて、起きたことを確かめること。調査では、問いに答えるために過去の記録をさかのぼる。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>手がかりを広げる<small>pivoting</small></dt><dd>見つけた一つの手がかりで別の記録を探し、手がかりを変えながら調べる範囲を広げること。</dd></div>
+            <div class="terms__item"><dt>跡を消す手口<small>indicator removal</small></dt><dd>攻撃者が、記録やコマンドの履歴、ファイルの情報を選んで消したり書き換えたりすること。MITRE ATT&amp;CKのT1070。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>調べた範囲<small>scope of review</small></dt><dd>どの記録の、どの期間を、どの条件で調べたか。見つからなかったことと一緒に書く。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">監視のログ分析と比べた、調査のログ分析の特徴として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>決めておいた検知ルールに当てはまった記録だけを、今から先に向けて見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>SIEMに集めた記録だけを使い、ほかの記録は使わない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>見つかった手がかりと問いを出発点に、端末の写しの中の記録なども含めて、過去にさかのぼって読み合わせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　調査で足りなかった記録は、次の監視と記録の設計に返します。<a href="#purpose">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">調査のログ分析の進め方として、最も適切な順番はどれですか。<br>① 別の仕組みの記録で確かめる　② 出発点を決める　③ 手がかりを広げる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>③ → ② → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　一つの記録だけでわかったことは、別の仕組みの記録でも確かめると、確からしさが上がります。<a href="#method">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">調べた記録に攻撃者の操作の跡がなければ、操作はなかったと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　もともと記録しない、期間が過ぎた、届いていない、消されたのどれかかもしれません。<a href="#absence">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">感染したパソコンを使っていた社員に、話を聞くことになりました。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>不注意を指摘しながら聞き、反省を書いてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>責めずに早く聞き、聞く人と書く人を分けて書き留め、記録と照らす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>記録があるので、社員の話は聞かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　責められると思うと、本当のことが話されなくなります。<a href="#people">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の相談先は、214件のファイルをまとめたものが外へ送られた可能性が高いと判断しました。この判断の根拠として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社員が、そのファイルが送られたと話したから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>圧縮ファイルの中身を、記憶装置から取り戻して確かめたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバー、EDR、営業所のルーターという別々の仕組みの記録が、同じ時間帯に、写したファイル、作られた圧縮ファイル、外への同じくらいの量の通信として連なっていたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　違う仕組みの記録が同じことを示すと、確からしさが上がります。中身そのものは取り戻せていません。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録の集め方と、記録が届かない知らせ：<a href="ch23-02.html">23.2 OS・ネットワーク・アプリのログ</a>、<a href="ch23-07.html">23.7 検知ルール</a></li>
+              <li>ファイルサーバーの開いた・写した・消したの記録：<a href="ch19-04.html">19.4 アクセス制御</a></li>
+              <li>ログ分析とSIEMの運用の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>読み合わせた記録は、それぞれ違う時刻の書き方で残っています。それらを一本の時間の流れに並べると、まだ説明のつかない空白や矛盾が見えてきます。次の節では、タイムライン分析を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「4688(S): A new process has been created」（Microsoft Learn、2026年12月9日確認、https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688）：プロセスの起動の記録の項目と、コマンドラインの欄は初めの設定では空であること</li>
+            <li>「Understanding App Control event IDs」（Microsoft Learn、2026年11月17日更新、https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/event-id-explanations）：記録だけの段階で、強制していれば止めたファイルについて記録されるイベントID 3076</li>
+            <li>「Indicator Removal（T1070）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1070/）：記録やコマンドの履歴、ファイルの情報を選んで消したり書き換えたりすること、深い分析で取り戻せることがあること、タイムラインの組み立てを難しくすること</li>
+            <li>表25-16〜表25-18は、この本での整理です。CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-06.html"><small>PREV</small>25.6 ネットワークフォレンジック</a>
+          <a class="next" href="ch25-08.html"><small>NEXT</small>25.8 タイムライン分析</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

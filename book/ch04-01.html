@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.1 Webサイトが表示される仕組み | 第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="URLを入力してからWebページが表示されるまでの流れ、Webページを作る部品、静的なページと動的なページの違い、一つのページに多くの提供者が関わることのセキュリティ上の意味を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch04-index.html">第4章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch04-index.html">第4章 Webとクラウドの基礎</a></li>
+          <li aria-current="page">4.1 Webサイトが表示される仕組み</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第4章 Webとクラウドの基礎</span>
+          <span class="article-hero__no">SECTION 4.1</span>
+        </div>
+        <h1 class="article-hero__title">Webサイトが表示される仕組み</h1>
+        <p class="article-hero__lead">ブラウザーにURLを入力すると、一瞬でWebページが表示されます。その裏では、第3章で学んだDNS、TCP、HTTPSが順に働き、さらに多くの部品が、いくつものサーバーから集められています。この節では、ページが表示されるまでの流れをたどり、Webを守るときに知っておきたい全体像をつかみます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#flow">URLを入力してから表示されるまで</a></li>
+            <li><a href="#parts">Webページを作る部品</a></li>
+            <li><a href="#dynamic">静的なページと動的なページ</a></li>
+            <li><a href="#thirdparty">一つのページに、多くの提供者が関わる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">URLを入力してから表示されるまで</h2></div>
+        <div class="article-content">
+          <p>ブラウザーのアドレス欄に <code>https://www.example.com/</code> と入力したときに起きることを、順にたどります。</p>
+          <ol class="steps">
+          <li><div><b>名前を調べる</b><span>ブラウザーは、URLの中のドメイン名「www.example.com」のIPアドレスを、DNSで調べます（<a href="ch03-08.html#flow">3.8</a>）。</span></div></li>
+          <li><div><b>接続を始める</b><span>得られたIPアドレスの443番ポートに、TCPで接続します（<a href="ch03-06.html">3.6</a>、<a href="ch03-07.html#port">3.7</a>）。</span></div></li>
+          <li><div><b>暗号化の準備をする</b><span>TLSで、相手の証明書を確かめ、暗号化した通り道を作ります（<a href="ch03-10.html#https">3.10</a>）。</span></div></li>
+          <li><div><b>ページを要求する</b><span>HTTPの<strong>リクエスト</strong>で「このページをください」と頼みます。</span></div></li>
+          <li><div><b>ページの本体を受け取る</b><span>Webサーバーが、<strong>レスポンス</strong>としてHTMLという形式の文書を返します。</span></div></li>
+          <li><div><b>足りない部品を集める</b><span>ブラウザーはHTMLを読み、そこに書かれた画像、デザイン、プログラムなどの部品を、改めて要求します。部品ごとに、別のサーバーへ1から4を繰り返すこともあります。</span></div></li>
+          <li><div><b>組み立てて表示する</b><span>集めた部品を組み立てて画面に描き、ページの中のプログラムを動かします。</span></div></li>
+          </ol>
+          <p>手順4と5のリクエストとレスポンスの中身は4.2で、手順1で使うURLとドメイン名の関係は4.3で詳しく学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">Webページを作る部品</h2></div>
+        <div class="article-content">
+          <p>一つのWebページは、役割の違う複数のファイルからできています。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-1　Webページを作る主な部品</caption>
+          <thead><tr><th scope="col">部品</th><th scope="col">役割</th><th scope="col">たとえ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">HTML</th><td>見出し、文章、リンク、入力欄など、ページの骨組みと中身を書く</td><td>建物の骨組みと部屋</td></tr>
+          <tr><th scope="row">CSS</th><td>色、文字の大きさ、配置など、見た目を決める</td><td>内装</td></tr>
+          <tr><th scope="row">JavaScript</th><td>ブラウザーの中で動くプログラム。画面を動かしたり、サーバーと追加のやり取りをしたりする</td><td>建物の中で働く人</td></tr>
+          <tr><th scope="row">画像・動画・フォント</th><td>ページに表示する素材</td><td>家具や看板</td></tr>
+          </tbody></table></div>
+          <p>このうちJavaScriptは、<span class="marker">利用者のブラウザーの中で動くプログラム</span>です。ページを開いただけで動き、入力された内容を読んだり、別のサーバーへ送ったりできます。そのため、どこから来たJavaScriptが動いているかは、セキュリティ上の大切な関心事になります。</p>
+          <figure class="figure figure--image">
+          <figcaption><span>図4-1</span>一つのWebページは、複数のサーバーから集めた部品でできている</figcaption>
+          <img class="figure__img" src="images/ch04/ch04-01-page-parts.png" width="1600" height="900" alt="中央にブラウザーの画面があり、ページの骨組み、画像、デザイン、小さなプログラムの部品が、周りにある複数のサーバーからそれぞれ矢印で集められて、一つのページに組み立てられている様子。サーバーの一つは自社のもので、ほかは外部の事業者のもの。">
+          <p class="figure__note">アドレス欄に表示されるのは一つのドメイン名でも、部品は複数の提供者のサーバーから届いていることがあります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="dynamic" aria-labelledby="h-dynamic">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-dynamic">静的なページと動的なページ</h2></div>
+        <div class="article-content">
+          <p>Webページには、作り方の違う二つの種類があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-2　静的なページと動的なページ</caption>
+          <thead><tr><th scope="col"></th><th scope="col">静的なページ</th><th scope="col">動的なページ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">作り方</th><td>あらかじめ用意したファイルを、そのまま返す</td><td>リクエストを受けるたびに、サーバーのプログラムが中身を作って返す</td></tr>
+          <tr><th scope="row">例</th><td>会社案内、製品の説明ページ</td><td>ログイン後のマイページ、検索結果、ネットショップの買い物かご</td></tr>
+          <tr><th scope="row">利用者ごとの違い</th><td>誰が見ても同じ</td><td>利用者や入力によって変わる</td></tr>
+          <tr><th scope="row">裏側にあるもの</th><td>Webサーバーとファイル</td><td>Webサーバーに加え、プログラムとデータベース（4.6）</td></tr>
+          </tbody></table></div>
+          <p>動的なページを作る仕組みは、<strong>Webアプリケーション</strong>と呼ばれます。業務で使うクラウドサービスの多くも、ブラウザーで使うWebアプリケーションです。利用者の入力を受け取り、プログラムで処理し、データベースを読み書きするため、静的なページより守るべきところが多くなります。入力を悪用する攻撃は、第12章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="thirdparty" aria-labelledby="h-thirdparty">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-thirdparty">一つのページに、多くの提供者が関わる</h2></div>
+        <div class="article-content">
+          <p>多くのWebサイトは、すべての部品を自分で用意しているわけではありません。アクセスの集計、広告、地図、チャット、フォントなど、外部の事業者が提供する部品を読み込んで使っています。</p>
+          <p>外部の部品、特にJavaScriptを読み込むことは、<span class="marker">その提供者のプログラムを、自社のページの一部として動かすことを意味します</span>。提供者のサーバーが攻撃を受けて部品が書き換えられると、自社のページを開いた利用者の入力が盗まれるなど、自社のサイトの被害になります。取引先や外部の部品を通じた攻撃は、第9章と第34章で学びます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">使っている外部の部品を、把握しておく</p>
+          <p>自社のサイトが、どの事業者の部品を読み込んでいるかを一覧にし、使わなくなったものは外します。外部の部品も、1.2で学んだ情報資産と同じように管理の対象です。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">終わったキャンペーンの部品が、まだ動いていた</p>
+          <p>情報システム担当者は、自社のWebサイトを開き、ブラウザーの開発者ツール（4.2）で、どこから部品を読み込んでいるかを確かめました。すると、2年前のキャンペーンで使った外部のアンケートサービスのプログラムが、まだ全ページで読み込まれていました。</p>
+          <p>担当者は、制作会社に依頼してそのプログラムを外してもらいました。あわせて、外部の部品を追加するときは、目的、提供者、外す予定日を記録してもらうよう、制作会社との作業の決まりに加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Webページは、DNSで名前を調べ、TCPとTLSで接続し、HTTPでやり取りして表示される</li>
+            <li>Webページは、HTML、CSS、JavaScript、画像などの部品からできている</li>
+            <li>JavaScriptは、利用者のブラウザーの中で動くプログラムである</li>
+            <li>動的なページを作るWebアプリケーションは、入力を処理し、データベースを読み書きするため、守るところが多い</li>
+            <li>外部の部品を読み込むことは、その提供者のプログラムを自社のページで動かすことであり、管理の対象になる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>HTML<small>HyperText Markup Language</small></dt><dd>Webページの骨組みと中身を書くための形式。</dd></div>
+            <div class="terms__item"><dt>JavaScript</dt><dd>ブラウザーの中で動くプログラムの言語。入力を読んだり、サーバーとやり取りしたりできる。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Webアプリケーション</dt><dd>リクエストのたびにプログラムが中身を作る、動的なWebの仕組み。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>静的なページ</dt><dd>あらかじめ用意したファイルをそのまま返すページ。誰が見ても同じ内容になる。</dd></div>
+            <div class="terms__item"><dt>外部の部品</dt><dd>ほかの事業者のサーバーから読み込む、プログラムや画像などの部品。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">URLを入力してからページが表示されるまでの順番として、最も適切なものはどれですか。<br>① DNSで名前を調べる　② HTMLを受け取る　③ TCPで接続し、TLSで暗号化の準備をする　④ HTTPのリクエストを送る</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>③ → ① → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① → ③ → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① → ④ → ③ → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　相手のIPアドレスを調べてから接続し、暗号化の準備ができてから、ページを要求します。<a href="#flow">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">利用者のブラウザーの中で動くプログラムとして、ページを開いただけで入力内容を読んだり、別のサーバーへ送ったりできる部品はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>CSS</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>画像</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>JavaScript</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　JavaScriptは、ブラウザーの中で動くプログラムです。どこから来たものが動いているかが大切です。<a href="#parts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ログイン後のマイページのように、利用者ごとに内容が変わるページは、サーバーのプログラムがリクエストのたびに中身を作る動的なページである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　動的なページは、利用者や入力によって中身が変わります。その仕組みをWebアプリケーションと呼びます。<a href="#dynamic">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">自社のWebサイトが、外部の事業者のプログラムを読み込んでいることがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>アドレス欄に自社のドメイン名が表示されているので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>読み込んでいる外部の部品を一覧にし、使っていないものは外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>外部のプログラムは、自社のページの中では動かないので、何もしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　外部のJavaScriptは、自社のページの一部として動きます。提供者が攻撃されると、自社のサイトの被害になります。<a href="#thirdparty">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Webアプリケーションへの攻撃：第12章「Webアプリケーション攻撃」</li>
+              <li>外部の部品や取引先を通じた攻撃：第9章「攻撃者とサイバー攻撃」、第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>この節では、ページが表示されるまでの全体の流れを見ました。次の節では、その中心にあるブラウザーとWebサーバーが、何をやり取りしているのかを詳しく学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）</li>
+            <li><code>example.com</code> は、説明用に予約されたドメイン名（RFC 2606）です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-index.html"><small>PREV</small>第4章 Webとクラウドの基礎</a>
+          <a class="next" href="ch04-02.html"><small>NEXT</small>4.2 ブラウザーとWebサーバー</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

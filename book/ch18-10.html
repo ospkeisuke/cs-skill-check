@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.10 マルチクラウド環境 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="複数のクラウドや、クラウドとオンプレミスを組み合わせて使うときの難しさと、そろえ方を学びます。マルチクラウドとハイブリッドクラウドの違い、事業者ごとに違う名前と初めの設定、人の入口・基準・記録・点検・一覧をそろえる方法、やめ方と事業者が止まったときの備え、クラウドを増やす前に確かめることを整理します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.10 マルチクラウド環境</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.10</span>
+        </div>
+        <h1 class="article-hero__title">マルチクラウド環境</h1>
+        <p class="article-hero__lead">4.10では、多くの組織がオンプレミスと複数のクラウドを組み合わせて使っていること、それぞれの分担を一つの表で見渡せるようにすることを学びました。この章で見てきたように、権限、公開、記録の考え方は事業者が違っても似ていますが、名前と初めの設定は違います。この節では、複数のクラウドを使うときに、何がばらばらになり、何をそろえればよいのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">マルチクラウドと、ハイブリッドクラウド</a></li>
+            <li><a href="#diff">同じ考え方に、違う名前と違う初めの設定</a></li>
+            <li><a href="#align">そろえるもの</a></li>
+            <li><a href="#exit">やめ方と、事業者が止まったときの備え</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">マルチクラウドと、ハイブリッドクラウド</h2></div>
+        <div class="article-content">
+          <p>複数の事業者のクラウドを組み合わせて使う形を<strong>マルチクラウド</strong>、自社の設備（オンプレミスや自社専用のクラウド）と事業者のクラウドを組み合わせて使う形を<strong>ハイブリッドクラウド</strong>と呼びます。NSAとCISAの十の対策にも、この二つが持ち込む複雑さを扱う情報シートがあります。</p>
+          <p>マルチクラウドは、計画して選ぶこともありますが、多くの会社では、気付いたらそうなっていたという形で生まれます。</p>
+          <ul class="dot-list">
+          <li>業務ごとに、いちばん合うSaaSを選んだ結果、事業者が増えた</li>
+          <li>会社のメールとIDのサービスの事業者と、Webサイトを置くIaaSの事業者が違う</li>
+          <li>委託先が、得意なクラウドを選んだ</li>
+          <li>合併や取引先の求めで、別のクラウドを使うことになった</li>
+          <li>一つの事業者が止まったときに備えて、分けて置いた</li>
+          </ul>
+          <p>あおば商事も、すでにマルチクラウドで、ハイブリッドクラウドです。会社のメールとIdPの事業者、WebサイトのIaaSの事業者、六つのSaaSの事業者があり、本社にはオンプレミスのファイルサーバーがあります（図18-1）。<span class="marker">SaaSを含めれば、ほとんどの会社はマルチクラウド</span>だと考えて、そろえ方を考えるのが現実的です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="diff" aria-labelledby="h-diff">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-diff">同じ考え方に、違う名前と違う初めの設定</h2></div>
+        <div class="article-content">
+          <p>主なIaaSの事業者は、似た考え方の仕組みを、違う名前で用意しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-19　主な事業者の、似た仕組みの名前の例</caption>
+          <thead><tr><th scope="col">考え方</th><th scope="col">AWS</th><th scope="col">Microsoft Azure</th><th scope="col">Google Cloud</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">契約と権限の大きな区切り（18.1）</th><td>アカウント</td><td>サブスクリプション</td><td>プロジェクト</td></tr>
+          <tr><th scope="row">全体をまとめる上の階層（18.2）</th><td>Organizations</td><td>管理グループ</td><td>組織、フォルダー</td></tr>
+          <tr><th scope="row">サーバーなどの人以外のID（18.2）</th><td>IAMロール</td><td>マネージドID</td><td>サービスアカウント</td></tr>
+          <tr><th scope="row">仮想のネットワークと通信の規則（18.4）</th><td>VPC、セキュリティグループ</td><td>VNet、ネットワークセキュリティグループ</td><td>VPCネットワーク、ファイアウォールのルール</td></tr>
+          <tr><th scope="row">管理の操作の記録（18.6）</th><td>CloudTrail</td><td>Activity Log</td><td>Cloud Audit Logs</td></tr>
+          <tr><th scope="row">鍵とシークレット（18.5、18.7）</th><td>KMS、Secrets Manager</td><td>Key Vault</td><td>Cloud KMS、Secret Manager</td></tr>
+          </tbody></table></div>
+          <p>名前が違うだけなら、覚えれば済みます。難しいのは、<b>仕組みの細かな性質と、初めの設定が違う</b>ことです。18.6の表18-12で見たように、管理の操作の記録が何日残るか、データの読み取りの記録が初めから有効かは、事業者ごとに違います。権限の判断の順番や、上の階層の制限の効き方にも違いがあります。<span class="marker">一つのクラウドで当たり前だったことが、別のクラウドでは当たり前でない</span>ため、思い込みのすき間から設定の誤りが生まれます。人の技能も、事業者ごとに必要になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="align" aria-labelledby="h-align">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-align">そろえるもの</h2></div>
+        <div class="article-content">
+          <p>事業者ごとの違いをなくすことはできません。そこで、違いの上に、会社として共通にするものを決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-20　複数のクラウドで、そろえるもの</caption>
+          <thead><tr><th scope="col">そろえるもの</th><th scope="col">やり方</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">人の入口</th><td>どのクラウドにも、会社のIdPからシングルサインオンで入る。退職のときは、IdPで止めれば止まる</td><td>17.6、18.2</td></tr>
+          <tr><th scope="row">基準</th><td>会社の基準（公開しない、記録を残す、管理の通り道を開けないなど）を一つ決め、事業者ごとの設定に書き直す。CISのベンチマークは事業者ごとにある</td><td>18.8</td></tr>
+          <tr><th scope="row">記録</th><td>どのクラウドの記録も、一か所に集め、同じ時刻の表し方で突き合わせる</td><td>18.6、第23章</td></tr>
+          <tr><th scope="row">点検</th><td>複数のクラウドを一つの画面で確かめられるCSPMを使うか、事業者ごとの機能の結果を同じ一覧にまとめる</td><td>18.8</td></tr>
+          <tr><th scope="row">一覧と分担表</th><td>すべてのクラウドとSaaSを一つの一覧に載せ、三者の分担表を同じ形で作る</td><td>18.1</td></tr>
+          </tbody></table></div>
+          <p>CSPMの中には、複数の事業者のクラウドにつないで確かめられるものがあります。たとえばMicrosoftのDefender for Cloudは、エージェントを使わない方法でAWSやGoogle Cloudにもつなげ、基礎的なCSPMの機能の範囲で、複数のクラウドを確かめられると説明しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="exit" aria-labelledby="h-exit">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-exit">やめ方と、事業者が止まったときの備え</h2></div>
+        <div class="article-content">
+          <p>4.10で学んだベンダーロックインは、マルチクラウドを考えるきっかけの一つです。一方で、事業者を増やせば、それだけ守るものと確かめるものが増えます。<b>分けて置くことは、それ自体が安全を生むのではなく、そろえる仕組みがあって初めて意味を持ちます</b>。</p>
+          <ul class="dot-list">
+          <li><b>やめ方を先に決める</b>：データをどんな形で取り出せるか、取り出した後にどう消してもらうかを、使い始める前に確かめる（4.9の表4-27、第34章）</li>
+          <li><b>止まったときの業務を決める</b>：事業者が止まったとき、どの業務がどれだけ止まり、どれだけ待てるかを考える（第35章）。すべてを二重にするのではなく、止まると困るものから備える</li>
+          <li><b>依存を書き出す</b>：一つの事業者の障害が、IdP、メール、DNS（16.11）を通じて、ほかのサービスに広がらないかを確かめる</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>クラウドの事業者を複数に分けておけば、一つが攻撃されても大丈夫なので、それだけ安全になる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>事業者が増えると、権限の仕組み、記録、初めの設定がばらばらになり、確かめる手間とすき間が増えます。どのクラウドにも同じIdPから入っていれば、IdPが乗っ取られると、すべてに届きます。分けることの利点は、そろえる仕組みと、止まったときの計画があって初めて生まれます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">図面だけ、別のクラウドに置く提案</p>
+          <p>制作会社から、図面の保存先を、料金の安い別の事業者のストレージに移す提案がありました。担当者が相談先と表18-20で確かめると、移した場合は、そのクラウドにもIdPからの入口、事業者ごとの基準、記録の集約、CSPMの対象への追加、鍵の管理、三者の分担表が必要になり、18.3から18.6で整えた設定をもう一度作ることになりました。料金の差は、その手間に比べて小さいものでした。</p>
+          <p>担当者は、今は移さないことにし、「クラウドを増やす前に確かめること」として、業務上の必要、IdPからの入口、会社の基準の書き直しと点検の対象への追加、記録の集約、三者の分担表、やめ方の六つを、18.9の相談の1枚に加えました。社長が章の導入で話した「ファイルサーバーをクラウドに移すか」も、同じ六つで考えることにし、置いているデータの分類（第19章）が終わってから、すでに使っているファイル共有のサービスに移す案を中心に判断することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>複数の事業者のクラウドを使う形をマルチクラウド、自社の設備とクラウドを組み合わせる形をハイブリッドクラウドと呼ぶ。SaaSを含めれば、多くの会社はマルチクラウドである</li>
+            <li>主な事業者は、似た考え方の仕組みを違う名前で用意している。難しいのは、細かな性質と初めの設定が違い、思い込みのすき間が生まれること</li>
+            <li>人の入口、基準、記録、点検、一覧と分担表を、会社として共通にする</li>
+            <li>事業者を分けること自体が安全を生むのではない。やめ方、止まったときの業務、依存を先に考える</li>
+            <li>クラウドを増やす前に、必要性、入口、基準、記録、分担、やめ方を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルチクラウド<small>multi-cloud</small></dt><dd>複数の事業者のクラウドを組み合わせて使う形。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ハイブリッドクラウド<small>hybrid cloud</small></dt><dd>オンプレミスなどの自社の設備と、事業者のクラウドを組み合わせて使う形。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ベンダーロックイン<small>vendor lock-in</small></dt><dd>特定の事業者のサービスに頼りすぎて、ほかへ移ることが難しくなる状態。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>共通の基準<small>common baseline</small></dt><dd>事業者が違っても会社として守る設定の決まり。事業者ごとの設定に書き直して使う。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社のメールとIDは一つの事業者のSaaS、Webサイトは別の事業者のIaaS、ファイルサーバーは本社の機器という会社の使い方を表す言葉として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>マルチクラウドであり、ハイブリッドクラウドでもある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>どちらでもない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>オンプレミスだけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　複数の事業者のクラウドと、自社の設備を組み合わせています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">主なクラウドの事業者は、名前が違うだけで、記録の保存期間や初めの設定はすべて同じなので、一つのクラウドの知識をそのまま使ってよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　記録が残る期間や、データの読み取りの記録が初めから有効かなどは、事業者ごとに違います。<a href="#diff">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">複数のクラウドを使うときに、会社として共通にするものの組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>事業者ごとに別々の管理者のIDとパスワードを作り、記録はそれぞれの画面で見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>一つのクラウドの設定の画面の操作手順を、ほかのクラウドにもそのまま当てはめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>人の入口、会社の基準、記録の集め先、点検の仕組み、一覧と分担表</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　違いはなくせないため、違いの上に共通にするものを決めます。<a href="#align">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">委託先から、料金が少し安いという理由で、データの一部を別の事業者のクラウドに移す提案がありました。最も適切な判断の仕方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>料金が安いので、すぐに移す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>移した場合に必要になる入口、基準、記録、点検、分担、やめ方の手間と、料金の差を比べて判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>事業者を分ければ必ず安全になるので、すべてのデータを分けて置く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　事業者が増えると、確かめるものも増えます。そろえる仕組みの手間を含めて判断します。<a href="#exit">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>オンプレミスとクラウドの比較、ベンダーロックイン：<a href="ch04-10.html">4.10 オンプレミスとクラウドの違い</a></li>
+              <li>複数のクラウドを含む設計：第22章「セキュリティアーキテクチャ」</li>
+              <li>事業者の評価と契約終了時のデータ：第34章「サードパーティーとサプライチェーン」</li>
+              <li>事業者が止まったときの事業継続：第35章「事業継続と災害対策」</li>
+              <li>クラウドの技術を学ぶ：第38章「プロに必要な技術力」、第40章「資格と学習ロードマップ」</li>
+            </ul>
+            <p>ここまで、設定の誤りを防ぎ、見つける仕組みを学んできました。それでも、誤りはいつか起きます。次の節では、クラウドの設定の誤りが見つかったときに、何から、どの順番で対応するかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Account for Complexities Introduced by Hybrid Cloud and Multi-Cloud Environments」（NSA・CISA、2024年3月、https://media.defense.gov/2024/Mar/07/2003407865/-1/-1/0/CSI-CloudTop10-Hybrid-Multi-Cloud.PDF）</li>
+            <li>「Microsoft Defender for Cloud Overview」（Microsoft Learn、2026年8月10日更新、https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction）：エージェントを使わない方法でAWSとGoogle Cloudにつなぎ、基礎的なCSPMの範囲で複数のクラウドを確かめられること</li>
+            <li>「Understand scope for Azure RBAC」（Microsoft Learn、2026年11月26日更新、https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview）：管理グループ、サブスクリプション</li>
+            <li>「CIS Benchmarks」（Center for Internet Security、2026年12月8日確認、https://www.cisecurity.org/cis-benchmarks）：事業者ごとのクラウドの土台の基準</li>
+            <li>表18-19は、各事業者の公式の文書の名前をもとに、似た考え方の仕組みを並べたこの資料での整理です。仕組みの細かな性質は同じではありません。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-09.html"><small>PREV</small>18.9 SaaSのセキュリティ</a>
+          <a class="next" href="ch18-11.html"><small>NEXT</small>18.11 クラウド設定ミスへの対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

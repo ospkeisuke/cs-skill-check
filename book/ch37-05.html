@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37.5 ペネトレーションテスター | 第37章 セキュリティ専門職を知る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="決めた目的に、攻撃者がたどりうる道を通って届くかを、許可の中で確かめるペネトレーションテスターの仕事を、職業として学びます。脆弱性診断士・レッドチームとの違い、ルールの中で進める仕事の流れ、止める判断と記録と元に戻すこと、報告で伝えること、求められる力を確かめ、あおば商事の担当者が第29章のテストを担ったテスターに話を聞く場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch37-index.html">第37章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch37-index.html">第37章 セキュリティ専門職を知る</a></li>
+          <li aria-current="page">37.5 ペネトレーションテスター</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第37章 セキュリティ専門職を知る</span>
+          <span class="article-hero__no">SECTION 37.5</span>
+        </div>
+        <h1 class="article-hero__title">ペネトレーションテスター</h1>
+        <p class="article-hero__lead">第29章では、会社が目的を決めてペネトレーションテストを頼み、結果を守りと経営の判断に生かす方法を学びました。この節では、テストをする側のペネトレーションテスターの仕事を見ます。攻撃者と同じ手口を使いながら、攻撃者と違うのはどこでしょうか。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">ペネトレーションテスターとは</a></li>
+            <li><a href="#flow">ルールの中で進める</a></li>
+            <li><a href="#judgement">止める判断と、持ち出さないこと</a></li>
+            <li><a href="#skills">求められる力</a></li>
+            <li><a href="#aoba">テスターに話を聞く</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">ペネトレーションテスターとは</h2></div>
+        <div class="article-content">
+          <p><strong>ペネトレーションテスター</strong>は、頼んだ会社と決めた目的（たとえば「取引先の図面に届くか」）に向けて、攻撃者がたどりうる道を、許可の範囲の中で実際にたどり、守りをすり抜けて届くかを確かめる仕事です。経済産業省の「情報セキュリティサービス基準」は、ペネトレーションテストのサービスを、脆弱性診断のサービスのうち、攻撃者が実際に侵入などに使う手法と同じ手法で、セキュリティの機能を回避して攻撃の目的を達成できるかの観点から試験を行い、結果をもとに助言するサービスとし、脆弱性診断のサービスの追加のサービスと位置付けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-10　脆弱性診断士、ペネトレーションテスター、レッドチームの違い</caption>
+          <thead><tr><th scope="col"></th><th scope="col">脆弱性診断士</th><th scope="col">ペネトレーションテスター</th><th scope="col">レッドチーム</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">問い</th><td>この範囲に、どんな弱点がいくつあるか</td><td>決めた目的に、届く道があるか</td><td>守る側は、気付いて対応できるか</td></tr>
+          <tr><th scope="row">進め方</th><td>範囲を広く、漏れなく調べる</td><td>目的への道を選び、弱点をつないでたどる</td><td>自社に関係の深い手口を、知らせずに再現する</td></tr>
+          <tr><th scope="row">守る側への知らせ</th><td>知らせて行う</td><td>多くは知らせて行う</td><td>当番には知らせず、ホワイトチームが見守る</td></tr>
+          <tr><th scope="row">主な成果物</th><td>弱点の一覧と直し方</td><td>攻撃の道筋と、道を断つ改善</td><td>気付けなかったすき間と、改善の計画</td></tr>
+          <tr><th scope="row">本書の章</th><td>第28章</td><td>第29章</td><td>第30章</td></tr>
+          </tbody></table></div>
+          <p>三つは、同じ人が担当することもあります。違いは、使う道具よりも、<span class="marker">答えようとしている問いと、誰に知らせて行うか</span>にあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">ルールの中で進める</h2></div>
+        <div class="article-content">
+          <p>ペネトレーションテスターの仕事は、ルールを決めることから始まります。29.3で学んだRules of Engagement（RoE）には、目的、範囲、使ってよい手口と使わない手口、日時、止める条件、緊急の連絡先、データの扱いが書かれます。テスターは、RoEを、作業のたびに手元で確かめる道具として使います。</p>
+          <ol class="steps">
+          <li><div><b>目的とルールを確かめる</b><span>RoEと許可書を読み、範囲の外に出ないための目印（アドレス、アカウント、時間）を決める（29.2、29.3）。</span></div></li>
+          <li><div><b>情報を集め、道を考える</b><span>入口と弱点の候補を集め、目的への道の候補を描く（29.4、29.5）。</span></div></li>
+          <li><div><b>道をたどる</b><span>入口、権限の昇格、横への広がりを、決めた手口だけで、一歩ずつ確かめる（29.6〜29.8）。</span></div></li>
+          <li><div><b>記録を残す</b><span>いつ、どこから、何をして、何が起きたかを、後で守る側と照らし合わせられる形で書く（29.10）。</span></div></li>
+          <li><div><b>元に戻す</b><span>作ったアカウント、置いたファイル、変えた設定を、記録に沿って消して確かめる（29.11）。</span></div></li>
+          <li><div><b>伝える</b><span>道筋と、どこで断てば目的に届かなくなるかを、技術の担当者と経営層に分けて伝える（29.12）。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="judgement" aria-labelledby="h-judgement">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-judgement">止める判断と、持ち出さないこと</h2></div>
+        <div class="article-content">
+          <p>攻撃者とペネトレーションテスターの違いは、許可があることだけではありません。テスターは、目的に届くことよりも、<b>相手の業務を傷つけないこと</b>を優先します。</p>
+          <ul class="dot-list">
+          <li><b>止める</b>：業務の遅れや、範囲の外の機器の反応に気付いたら、作業を止めて緊急の連絡先に知らせる。続けるかは、頼んだ会社と決める</li>
+          <li><b>見たことを持ち出さない</b>：目的に届いたことは、ファイルの名前や画面の一部など、届いたとわかる最小限の証拠で示す。顧客の情報そのものは写さない</li>
+          <li><b>道具を管理する</b>：使う道具の入手元と版を記録し、作業の後に相手の環境に残さない（27.7）</li>
+          <li><b>結果を言い過ぎない</b>：届かなかった道は、「試した範囲では届かなかった」と書く。「侵入できない」とは書かない（29.12）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>ペネトレーションテストの手口は、許可と範囲を決めた契約の中で、決めた環境に対してだけ使うものです。学ぶための練習も、自分が管理する検証環境と、正規の演習環境だけで行ってください。「攻撃の練習」と称して他人のシステムや、勤め先のシステムを許可なく試すことは、不正アクセス禁止法などに触れるおそれがあります（第33章）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="skills" aria-labelledby="h-skills">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-skills">求められる力</h2></div>
+        <div class="article-content">
+          <p>ペネトレーションテスターには、OS、ディレクトリとID、ネットワーク、Web、クラウドにまたがる知識が求められます。目的への道は、一つの技術の中では完結しないことが多いからです。29.5で学んだように、一つずつは小さな弱点が、つながると目的に届く道になります。</p>
+          <p>技術と同じくらい大切なのが、書く力と話す力です。テスターの成果は、報告を読んだ会社が道を断ったときに、初めて役に立ちます。道筋を図にし、どこで断つのが費用に見合うかを、経営の言葉で示します（29.12）。必要な技術は第38章、報告と説明の力は第39章、資格と練習の場は第40章で学びます。</p>
+          <p>経験を積んだテスターは、手口を再現して守る側の気付きを確かめるレッドチームの仕事（第30章）や、守る側と一緒に検知を直すパープルの会の進め役に進むこともあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">テスターに話を聞く</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「いちばん緊張するのは、止めるかどうかを決めるときです」</p>
+          <p>担当者は、第29章のペネトレーションテストを担った診断事業者のテスターに、話を聞く時間をもらいました。担当者が「どこがいちばん難しいですか」と尋ねると、テスターは答えました。「道を見つけることより、止めるかどうかを決めるときです。シナリオ2で複合機の管理の画面に届く道が見つかったとき、その先で設定を変えられるかを試せば、印刷が止まるかもしれませんでした。だから、届いたことだけを記録して止め、御社に電話しました」</p>
+          <p>テスターは、続けて言いました。「あの日、御社の監視の当番に前もって知らせてもらっていたので、止めてほしいときにすぐ連絡がつきました。テストを頼む会社に一番してほしいのは、止める条件と、すぐ電話に出る人を決めておくことです」</p>
+          <p>担当者は、表37-2のペネトレーションテスターの行に、「診断事業者が担う。あおば商事に残るのは、目的とシナリオを決めること、RoEと許可を承認すること、止める連絡を受けること、道を断つ改善と経営の判断」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ペネトレーションテスターは、決めた目的に、攻撃者がたどりうる道を許可の範囲の中で実際にたどり、届くかを確かめる仕事である</li>
+            <li>脆弱性診断士、ペネトレーションテスター、レッドチームの違いは、道具よりも、答えようとする問いと、誰に知らせて行うかにある</li>
+            <li>RoEは、作業のたびに範囲の外に出ないことを確かめる道具で、仕事は記録を残し、元に戻し、伝えるまで続く</li>
+            <li>テスターは、目的に届くことより相手の業務を傷つけないことを優先し、止める、持ち出さない、道具を残さない、結果を言い過ぎない</li>
+            <li>成果は、報告を読んだ会社が道を断ったときに役に立つため、書く力と話す力が技術と同じくらい大切である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ペネトレーションテスター<small>penetration tester</small></dt><dd>決めた目的に向けて、攻撃者がたどりうる道を許可の範囲の中でたどり、届くかを確かめる仕事。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Rules of Engagement<small>RoE</small></dt><dd>ペネトレーションテストや演習の目的、範囲、使う手口と使わない手口、日時、止める条件、連絡先を決めた文書。</dd></div>
+            <div class="terms__item"><dt>止める条件</dt><dd>業務への影響や範囲の外の反応に気付いたときに、作業を止めて連絡する条件。前もって決めておく。</dd></div>
+            <div class="terms__item"><dt>最小限の証拠</dt><dd>目的に届いたことを示すのに要る、最小限の記録。顧客の情報そのものは写さない。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ペネトレーションテストが答えようとする問いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>この範囲に、どんな弱点がいくつあるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>守る側は、知らせなくても気付いて対応できるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>決めた目的に、守りをすり抜けて届く道があるか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　弱点の一覧は脆弱性診断、守る側の気付きはレッドチームの問いです。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">情報セキュリティサービス基準では、ペネトレーションテストのサービスは、脆弱性診断のサービスの追加のサービスと位置付けられている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　脆弱性診断のサービスの定義を満たすもののうち、セキュリティの機能を回避して目的を達成できるかの観点から試験するものです。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">ペネトレーションテスターの仕事の流れとして、適切な順番はどれですか。①道をたどる　②目的とルールを確かめる　③元に戻す</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>①→②→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>②→①→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③→②→①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　RoEを確かめてから道をたどり、記録に沿って元に戻します。<a href="#flow">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">テストの途中、範囲の中の機器の設定を変えれば目的に届きそうですが、変えると業務が止まるおそれがあります。テスターの行動として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>届いたことを記録して作業を止め、緊急の連絡先に知らせて、続けるかを頼んだ会社と決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>目的に届くことを優先して、設定を変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>何も記録せずに、次の道を試す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　目的に届くことより、相手の業務を傷つけないことを優先します。<a href="#judgement">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">テスターが、テストを頼む会社に一番してほしいこととして挙げたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>テストの結果を「侵入不可」として取引先に伝えること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>テストの日時を秘密にすること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>止める条件と、すぐ電話に出る人を決めておくこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　第29章では監視の当番に前もって知らせていたため、すぐに連絡がつきました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>会社がテストを頼む側の進め方：<a href="ch29-02.html">29.2 目的とルールの設定</a>、<a href="ch29-03.html">29.3 Rules of Engagement</a></li>
+              <li>経営層への報告：<a href="ch29-12.html">29.12 経営層向け報告</a></li>
+              <li>レッドチームの仕事：<a href="ch30-02.html">30.2 レッドチーム演習</a></li>
+            </ul>
+            <p>ここまでは、守りを試す仕事でした。次の節からは、起きたことを調べる仕事を学びます。最初は、記録を変えずに集め、事実を示すデジタルフォレンジック担当者です。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「情報セキュリティサービス台帳」（情報セキュリティサービス基準審査登録委員会、2026年12月11日確認、https://sss-erc.org/iss_book/）：経済産業省「情報セキュリティサービス基準」のペネトレーションテスト（侵入試験）サービスの定義と、脆弱性診断サービスのオプションであること</li>
+            <li>表37-10は、この資料で整理したものです。テストの進め方は第29章、演習は第30章の参考資料によります。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-04.html"><small>PREV</small>37.4 脆弱性診断士</a>
+          <a class="next" href="ch37-06.html"><small>NEXT</small>37.6 デジタルフォレンジック担当者</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.4 不要なアプリとサービスの削除 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="使っていないアプリ、ブラウザー拡張機能、サービス、管理者権限を減らす考え方と、セキュアな初期設定、設定変更の記録、削除するときの注意点を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.4 不要なアプリとサービスの削除</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.4</span>
+        </div>
+        <h1 class="article-hero__title">不要なアプリとサービスの削除</h1>
+        <p class="article-hero__lead">端末の中にあるソフトウェアや機能は、それぞれが攻撃の入口になる可能性を持っています。使っていないものを減らすことは、お金をかけずにできる効果的な対策です。この節では、何を見直し、どう減らすのか、そして減らすときに気を付けることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">減らすことが対策になる理由</a></li>
+            <li><a href="#targets">見直す対象</a></li>
+            <li><a href="#baseline">安全な初期設定と、変更の記録</a></li>
+            <li><a href="#careful">減らすときの注意</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">減らすことが対策になる理由</h2></div>
+        <div class="article-content">
+          <p>6.1で学んだように、ソフトウェアには脆弱性が見つかることがあります。端末に入っているソフトウェアが多いほど、脆弱性を抱える可能性のあるものが増え、更新しなければならないものも増えます。</p>
+          <p>攻撃者から見て、攻撃の入口になりうる場所の集まりを<strong>攻撃対象領域</strong>と呼びます。使っていないアプリや機能を減らすと、攻撃対象領域が小さくなります。攻撃対象領域の考え方は、第9章で詳しく学びます。</p>
+
+          <h3 class="article-h3">使っていないものほど、危ない</h3>
+          <p>毎日使うアプリは、異常があれば気付きやすく、更新の通知にも目が向きます。一方、昔入れたまま忘れているアプリは、更新されないまま放置されがちです。<span class="marker">使っていないものは、見落とされた入口になりやすい</span>のです。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">「入れる」より「減らす」ほうが、確実な場合がある</p>
+              <p>新しい対策ソフトを入れることだけが対策ではありません。使っていないものを減らせば、守るべきものそのものが減ります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="targets" aria-labelledby="h-targets">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-targets">見直す対象</h2></div>
+        <div class="article-content">
+          <p>見直す対象は、アプリだけではありません。端末の中には、目に見えにくいものも含めて、次のような対象があります。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-9　見直す対象と確認するポイント</caption>
+              <thead>
+                <tr><th scope="col">対象</th><th scope="col">確認するポイント</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">アプリ</th><td>しばらく使っていないもの、同じ役割のものが複数あるもの、提供元がわからないもの</td></tr>
+                <tr><th scope="row">ブラウザーの拡張機能</th><td>入れた覚えのないもの、更新が止まっているもの、必要以上に広い権限を求めるもの</td></tr>
+                <tr><th scope="row">サービス・機能</th><td>使っていないファイル共有、リモート接続、Bluetoothなど、外からの接続を受け付ける機能</td></tr>
+                <tr><th scope="row">スマートフォンのアクセス許可</th><td>位置情報、連絡先、カメラ、マイクなどを、そのアプリが本当に必要としているか</td></tr>
+                <tr><th scope="row">管理者権限</th><td>普段の作業を、管理者権限を持つアカウントで行っていないか</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">ブラウザーの拡張機能は特に注意する</h3>
+          <p>拡張機能の中には、「すべてのWebサイトのデータの読み取りと変更」のような広い権限を求めるものがあります。この権限を持つ拡張機能は、見ているページの内容を読んだり書き換えたりできます。便利そうに見えても、提供元が信頼できるか、本当に必要かを確かめてから入れましょう。</p>
+
+          <h3 class="article-h3">普段は、管理者権限を使わない</h3>
+          <p>第2章で学んだように、管理者権限を持つアカウントは、ソフトウェアの導入や設定の変更など、端末全体に関わる操作ができます。普段から管理者権限で作業していると、誤って開いたマルウェアも同じ強い権限で動いてしまいます。</p>
+          <p>そのため、日常の作業は<strong>標準ユーザー</strong>のアカウントで行い、管理者権限は必要なときだけ使うのが基本です。業務に必要な最小限の権限だけを持つという<strong>最小権限</strong>の考え方は、組織でのアカウント管理にもつながります（第17章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="baseline" aria-labelledby="h-baseline">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-baseline">安全な初期設定と、変更の記録</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">使い始める前に、初期設定を見直す</h3>
+          <p>買ったばかりの端末や、新しく入れたアプリの設定は、使いやすさを優先していることがあります。使い始める前に、次のような点を見直しておくと安全です。</p>
+          <ul class="dot-list">
+            <li>使わないファイル共有やリモート接続の機能が、有効になっていないか</li>
+            <li>画面ロックや自動更新が、有効になっているか（6.1、6.5）</li>
+            <li>アプリのアクセス許可が、必要な範囲にとどまっているか</li>
+          </ul>
+          <p>会社では、端末ごとに設定がばらばらにならないよう、組織として「この設定を基準にする」という一覧を決めることがあります。これを<strong>セキュリティベースライン</strong>と呼び、第14章で詳しく学びます。</p>
+
+          <h3 class="article-h3">設定を変えたら、記録する</h3>
+          <p>設定を変えたときは、「いつ」「何を」「なぜ」変えたのかを記録しておきます。記録があれば、不具合が起きたときに元に戻しやすく、変えた理由を後から確認できます。会社の端末では、組織の手順に従って変更を申請し、記録を残します。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">誰も覚えていない拡張機能</p>
+              <p>情報システム担当者が社員のブラウザーを調べたところ、業務に関係のない拡張機能が多くの端末に入っていました。その中には、すべてのWebサイトのデータを読み取れる権限を持つものもありました。社員に聞いても、いつ入れたのかを覚えている人はほとんどいませんでした。</p>
+              <p>担当者は、社員一人ひとりに注意するのではなく、業務で使ってよい拡張機能の一覧を作り、それ以外は入れられない設定にしました。必要な拡張機能があるときは、申請すれば一覧に加えられるようにしました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="careful" aria-labelledby="h-careful">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-careful">減らすときの注意</h2></div>
+        <div class="article-content">
+          <p>減らすことは大切ですが、何でも消せばよいわけではありません。OSの動作に必要なものや、会社が管理のために入れているものを消すと、端末が動かなくなったり、守りが弱くなったりします。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>名前を見てもわからないプログラムやプロセスは、マルウェアだから消したほうがよい。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>OSや正規のソフトウェアにも、名前だけでは役割がわからないプロセスが多くあります。名前だけで判断せず、会社の端末なら担当者に確認します。</p></div>
+            </div>
+          </div>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社の端末では、セキュリティ製品や管理用のソフトウェアを削除したり、停止したりしないでください。また、サービスの停止やシステムの設定変更は、端末が動かなくなる原因になることがあります。自分で判断せず、情報システム担当者に相談しましょう。</p>
+            </div>
+          </div>
+
+          <h3 class="article-h3">安全な減らし方</h3>
+          <ol class="steps">
+            <li><div><b>一覧を見て、使っていないものを書き出す</b><span>OSの設定画面やアプリストアで、入っているアプリや拡張機能を確認します。この段階では、まだ何も消しません。</span></div></li>
+            <li><div><b>役割がわからないものを調べる</b><span>提供元や役割を、公式の情報で確認します。会社の端末なら、担当者に一覧を見せて相談します。</span></div></li>
+            <li><div><b>OSやアプリストアの正規の手順で削除する</b><span>個人の端末では、設定画面の「アンインストール」などから削除します。</span></div></li>
+            <li><div><b>削除したものを記録する</b><span>後で必要になったときに、何を消したのかがわかるようにします。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>使っていないアプリや機能を減らすと、攻撃対象領域が小さくなり、更新の手間も減る</li>
+            <li>見直す対象は、アプリ、拡張機能、サービス、アクセス許可、管理者権限まで含む</li>
+            <li>普段の作業は標準ユーザーで行い、管理者権限は必要なときだけ使う</li>
+            <li>使い始める前に初期設定を見直し、設定を変えたら「いつ・何を・なぜ」を記録する</li>
+            <li>名前だけでマルウェアと決めつけない。会社の端末では、セキュリティ製品や管理用ソフトを消さない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃対象領域</dt><dd>攻撃者から見て、攻撃の入口になりうる場所の集まり。不要なものを減らすと小さくなる。<span class="terms__ref">→ 第9章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>拡張機能の権限</dt><dd>拡張機能が読み書きできる範囲。すべてのWebサイトのデータを扱える権限は特に注意が必要。</dd></div>
+            <div class="terms__item"><dt>標準ユーザー</dt><dd>端末全体に関わる操作が制限されたアカウント。日常の作業はこちらで行う。</dd></div>
+            <div class="terms__item"><dt>最小権限</dt><dd>業務に必要な最小限の権限だけを与える考え方。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>セキュリティベースライン</dt><dd>組織が決める、端末の設定の基準。端末ごとの設定のばらつきを防ぐ。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">使っていないアプリを削除することが対策になる主な理由はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>端末の画面が見やすくなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃の入口になりうるものが減り、更新の手間も減るから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ウイルス対策ソフトが不要になるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　使っていないものを減らすと攻撃対象領域が小さくなります。ほかの対策が不要になるわけではありません。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">普段の作業を管理者権限のアカウントで行うことの問題点はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>誤って開いたマルウェアも、強い権限で動いてしまう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>インターネットに接続できなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>OSの更新が届かなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　マルウェアは、実行したアカウントの権限で動きます。日常の作業は標準ユーザーで行い、管理者権限は必要なときだけ使います。<a href="#targets">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンで、名前を見ても何のためのものかわからないプロセスが動いていました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>マルウェアの可能性が高いので、すぐに強制終了する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>関連しそうなファイルを探して削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>名前だけで判断せず、情報システム担当者に確認する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　OSや正規のソフトウェアにも、名前だけでは役割がわからないプロセスが多くあります。止めたり消したりすると、端末が動かなくなることもあります。<a href="#careful">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">設定を変更したときは、元に戻せるように「いつ・何を・なぜ」変えたのかを記録しておくとよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　記録があれば、不具合が起きたときに元に戻しやすく、変えた理由を後から確認できます。<a href="#baseline">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>攻撃対象領域と攻撃者の視点：第9章「攻撃者とサイバー攻撃」</li>
+              <li>アプリケーション制御、セキュリティベースライン、特権アカウント管理：第14章「エンドポイントセキュリティ」</li>
+              <li>最小権限と、組織でのアカウント管理：第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>次の節では、端末が人の手に渡ったときに情報を守る、画面ロックと暗号化を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。拡張機能の権限の表示名は、ブラウザーによって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-03.html"><small>PREV</small>6.3 ファイアウォール</a>
+          <a class="next" href="ch06-05.html"><small>NEXT</small>6.5 画面ロックと端末の暗号化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

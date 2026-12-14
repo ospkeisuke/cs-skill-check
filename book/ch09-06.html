@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.6 内部不正 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="社員、委託先、退職者など内部の人が、正当な権限を使って情報を持ち出したり壊したりする内部不正の種類、不正が起きる「動機・機会・正当化」、IPAのガイドラインが示す五つの基本原則、退職や異動のときの備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.6 内部不正</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.6</span>
+        </div>
+        <h1 class="article-hero__title">内部不正</h1>
+        <p class="article-hero__lead">攻撃者は、外にいるとは限りません。社員や委託先の人は、仕事のためにシステムに正しくログインでき、どこに大切な情報があるかも知っています。この節では、内部の人による不正を、悪意のあるものと、悪意のないルール違反に分けて整理し、人を疑うことからではなく、不正が起きにくい仕組みから考える方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">内部不正とは</a></li>
+            <li><a href="#why">不正はなぜ起きるのか</a></li>
+            <li><a href="#principles">防ぐための五つの基本原則</a></li>
+            <li><a href="#leaver">退職・異動・契約終了のとき</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">内部不正とは</h2></div>
+        <div class="article-content">
+          <p><strong>内部不正</strong>は、組織の内部の人が、与えられた権限を使って、情報を不正に持ち出したり、データを書き換えたり、消したりすることです。ここでいう内部の人には、正社員だけでなく、契約社員、派遣社員、委託先の担当者、そして退職した人も含まれます。</p>
+          <p>1.5で学んだように、内部の人は正しい手順でログインできるため、外からの攻撃を止める仕組みが働きにくいという特徴があります。さらに、システムや業務をよく知っているため、不正に気付くのが遅れ、被害が大きくなるおそれがあります。IPAの「情報セキュリティ10大脅威 2026」の組織向けの脅威でも、「内部不正による情報漏えい等」が7位に選ばれ、2016年から毎年選ばれ続けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-10　内部の人が関わる情報の漏えいや破壊</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">主に扱う節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">悪意のある不正</th><td>顧客の情報を売る。転職先に技術情報を持ち込む。会社への不満からデータを消す</td><td>この節</td></tr>
+          <tr><th scope="row">悪意のないルール違反</th><td>家で仕事をするために、許可なく私物の媒体や個人のクラウドに業務のデータを移す</td><td>この節、<a href="ch06-06.html#risks">6.6</a></td></tr>
+          <tr><th scope="row">不注意によるミス</th><td>メールの誤送信、共有の設定の誤り</td><td><a href="ch01-05.html#mistake">1.5</a></td></tr>
+          <tr><th scope="row">乗っ取られた内部の人のアカウント</th><td>外部の攻撃者が、社員のアカウントを乗っ取って使う。記録の上では、内部の人の操作に見える</td><td>9.3、第5章</td></tr>
+          </tbody></table></div>
+          <p>NISTの用語集でも、内部の人による脅威を、権限を「わかっていて、またはわからずに」使って損害を与えるものとしています。悪意の有無にかかわらず、<span class="marker">正当な権限が、組織の外へ情報を出す道になりうる</span>ことに目を向けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">不正はなぜ起きるのか</h2></div>
+        <div class="article-content">
+          <p>不正が起きる仕組みは、<strong>不正のトライアングル</strong>と呼ばれる考え方で説明されることがよくあります。三つの要素がそろうと、不正が起きやすくなるという考え方です。</p>
+          <ul class="dot-list">
+          <li><b>動機</b>：お金に困っている、評価や待遇に不満がある、ノルマに追われている</li>
+          <li><b>機会</b>：誰にも見られずにできる、必要以上の権限を持っている、持ち出せる手段がある</li>
+          <li><b>正当化</b>：「自分が作った資料だから」「会社も悪い」「みんなやっている」と、自分を納得させる理由がある</li>
+          </ul>
+          <p>このうち、組織が仕組みで最も直接に減らせるのは<b>機会</b>です。動機と正当化は人の心の中のことですが、職場の環境やルールの示し方で、生まれにくくすることはできます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="principles" aria-labelledby="h-principles">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-principles">防ぐための五つの基本原則</h2></div>
+        <div class="article-content">
+          <p>IPAの「組織における内部不正防止ガイドライン」は、犯罪が起きる機会を減らして予防する「状況的犯罪予防」の考え方をもとに、内部不正を防ぐ五つの基本原則を示しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-11　内部不正防止の基本5原則と、対策の例</caption>
+          <thead><tr><th scope="col">原則</th><th scope="col">考え方</th><th scope="col">対策の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">犯行を難しくする</th><td>やりにくくする</td><td>業務に必要な最小限の権限にする。大量の書き出しを承認制にする。私物の媒体をつなげない設定にする（6.6）</td></tr>
+          <tr><th scope="row">捕まるリスクを高める</th><td>やると見つかる</td><td>操作の記録を残し、記録していることを社内に知らせる。記録を定期的に確かめる</td></tr>
+          <tr><th scope="row">犯行の見返りを減らす</th><td>割に合わない</td><td>重要なファイルを暗号化し、許可された環境の外では使えないようにする</td></tr>
+          <tr><th scope="row">犯行の誘因を減らす</th><td>その気にさせない</td><td>公平な評価、相談しやすい職場、無理のない業務量</td></tr>
+          <tr><th scope="row">犯罪の弁明をさせない</th><td>言い訳させない</td><td>ルールとその理由を示し、教育し、秘密を守る誓約を交わす</td></tr>
+          </tbody></table></div>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">記録は、社員を守るためにも使う</p>
+          <p>操作の記録は、不正を見つけるためだけのものではありません。何かが起きたとき、関わっていない社員の潔白を示す材料にもなります。記録を取るときは、目的と範囲を規程で示し、従業員のプライバシーに配慮して運用します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="leaver" aria-labelledby="h-leaver">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-leaver">退職・異動・契約終了のとき</h2></div>
+        <div class="article-content">
+          <p>内部不正が起きやすい時期の一つが、退職や異動、委託の契約が終わる前後です。退職の直前に情報をまとめて持ち出したり、退職後も残っていたアカウントでログインしたりする例があります。9.3のCASEで見たように、使われていないのに生きているアカウントは、外部の攻撃者の入口にもなります。</p>
+          <ol class="steps">
+          <li><div><b>止めるアカウントの一覧を用意する</b><span>メール、SaaS、VPN、共有フォルダーなど、その人が使っていたアカウントを、退職日や契約の終了日に止められるようにします。</span></div></li>
+          <li><div><b>貸与品を返してもらう</b><span>パソコン、スマートフォン、セキュリティキー、入館証などを返してもらいます。</span></div></li>
+          <li><div><b>秘密を守る約束を確かめる</b><span>退職後も秘密を守る義務があることを、書面で確かめます。</span></div></li>
+          <li><div><b>引き継ぎの方法を決めておく</b><span>データを個人で持ち出さなくても引き継げるよう、担当者の変更の手順を用意します。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">退職前の一括の書き出し</p>
+          <p>あおば商事の情報システム担当者に、顧客管理のSaaSから、「顧客の一覧が一括で書き出されました」という通知が届きました。書き出したのは、来月に退職する営業部の社員でした。</p>
+          <p>担当者は、すぐに不正と決めつけることはしませんでした。SaaSの操作の記録を保存したうえで、営業部長と一緒に本人に事情を聞くと、後任の社員に担当の顧客を引き継ぐ資料を作るためでした。書き出したファイルは、会社のパソコンの中にあり、外へは送られていませんでした。</p>
+          <p>担当者は、誰でも顧客の一覧を一括で書き出せる設定になっていたことと、引き継ぎの手順が決まっていなかったことを問題と考えました。そこで、一括の書き出しを部長の承認制にし、引き継ぎはSaaSの中で担当者を変更して行う手順を作りました。退職の手続きの一覧には、アカウントを止める日と、書き出しの記録を確かめる項目を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>内部不正は、社員、委託先、退職者など内部の人が、与えられた権限を使って情報を持ち出したり、壊したりすることである</li>
+            <li>悪意のある不正のほか、悪意のないルール違反や、乗っ取られた内部の人のアカウントも、同じ道を通る</li>
+            <li>不正は、動機・機会・正当化がそろうと起きやすい。組織が最も直接に減らせるのは機会である</li>
+            <li>IPAのガイドラインは、犯行を難しくする、捕まるリスクを高める、見返りを減らす、誘因を減らす、弁明をさせない、の五つの基本原則を示している</li>
+            <li>退職や異動のときは、アカウントの停止、貸与品の返却、秘密を守る約束、引き継ぎの方法を決めておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>内部不正</dt><dd>組織の内部の人が、与えられた権限を使って、情報を不正に持ち出したり、データを書き換えたり消したりすること。<span class="terms__ref">→ 第19章・第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>不正のトライアングル</dt><dd>動機、機会、正当化の三つがそろうと不正が起きやすいという考え方。</dd></div>
+            <div class="terms__item"><dt>内部不正防止の基本5原則</dt><dd>IPAのガイドラインが示す、犯行を難しくする、捕まるリスクを高める、見返りを減らす、誘因を減らす、弁明をさせない、の五つ。</dd></div>
+            <div class="terms__item"><dt>操作の記録</dt><dd>誰が、いつ、何をしたかの記録。不正に気付くためにも、潔白を示すためにも使う。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>退職者のアカウント</dt><dd>退職した人が使っていたアカウント。止め忘れると、本人や外部の攻撃者の入口になる。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">内部不正は、正当な権限を使って行われるため、外からの攻撃を止める仕組みだけでは防ぎにくい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　内部の人は正しい手順でログインできるため、権限の管理や記録の確認など、別の仕組みを組み合わせます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">不正のトライアングルの三つの要素の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>資産・脅威・脆弱性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>予防・検知・対応</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>動機・機会・正当化</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　三つがそろうと不正が起きやすくなります。組織が最も直接に減らせるのは機会です。<a href="#why">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">内部不正防止の基本5原則のうち、「捕まるリスクを高める」にあたる対策はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>公平な評価と、相談しやすい職場をつくる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>操作の記録を残し、記録していることを社内に知らせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>重要なファイルを暗号化し、許可された環境の外では使えなくする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　「やると見つかる」状態にする対策です。Aは誘因を減らす、Cは見返りを減らす対策です。<a href="#principles">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">退職を控えた社員が、顧客の一覧を一括で書き出したという通知が届きました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>記録を保存したうえで本人に事情を確かめ、書き出しの権限と退職のときの手順を見直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>すぐに不正と断定し、全社に名前を公表する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>退職する社員なので、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　決めつけずに事実を確かめ、仕組みの側の問題を直します。<a href="#leaver">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>情報の持ち出しを防ぐ仕組み（DLP）：第19章「データセキュリティ」</li>
+              <li>退職者・異動者の権限の管理：第17章「IDとアクセス管理」</li>
+              <li>規程と、報告しやすい文化：第32章「セキュリティポリシーと規程」、第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>ここまで、外の攻撃者、取引先や委託先、内部の人と、さまざまな相手が、さまざまな入口を使うことを見てきました。次の節では、攻撃者から見た入口の集まりである、攻撃対象領域を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「組織における内部不正防止ガイドライン」第5版（独立行政法人情報処理推進機構（IPA）、2022年4月、https://www.ipa.go.jp/security/guide/insider.html）：内部不正の考え方、状況的犯罪予防に基づく基本5原則、10の観点と33項目の対策、テレワークや雇用の流動化に伴うリスク、個人情報に配慮した運用</li>
+            <li>「組織における内部不正防止ガイドライン」（国家サイバー統括室（NCO）「サイバーセキュリティ普及啓発・人材育成ポータルサイト」、https://security-portal.cyber.go.jp/curriculum/torikumi/ipa_guidelinespif.html）：内部の者は業務を知っているため検知が遅れ、被害が大きくなるおそれがあること</li>
+            <li>「情報セキュリティ10大脅威 2026」（独立行政法人情報処理推進機構（IPA）、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：組織向けの脅威の7位「内部不正による情報漏えい等」</li>
+            <li>「insider threat」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/insider_threat）：内部の人による脅威の定義（NIST SP 800-53 Rev. 5 ほかによる）</li>
+            <li>不正のトライアングルは、米国の犯罪学者ドナルド・R・クレッシーの研究に由来するとされ、不正が起きる仕組みの説明として広く使われている考え方です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-05.html"><small>PREV</small>9.5 サプライチェーン攻撃</a>
+          <a class="next" href="ch09-07.html"><small>NEXT</small>9.7 攻撃対象領域</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

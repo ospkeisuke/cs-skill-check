@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.5 DMARC | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="SPFやDKIMで確かめたドメインと、受け取った人に見える差出人のドメインの一致を確かめるDMARCの仕組み、記録の主な項目（2026年5月のRFC 9989での変更を含む）、集計の報告の読み方、報告を見ながら扱いを段階的に強める進め方と、受け取りを拒否する設定の注意を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.5 DMARC</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.5</span>
+        </div>
+        <h1 class="article-hero__title">DMARC</h1>
+        <p class="article-hero__lead">16.3と16.4で、SPFもDKIMも、見える差出人のドメインまでは確かめないことを学びました。この節では、それを結びつけるDMARCを学びます。DMARCは、設定して終わりではなく、届く報告を読み、自社の正しいメールを直しながら、扱いを強めていく仕組みです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#align">DMARCが確かめる「一致」</a></li>
+            <li><a href="#record">DMARCの記録</a></li>
+            <li><a href="#reports">報告を読む</a></li>
+            <li><a href="#steps">扱いを段階的に強める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="align" aria-labelledby="h-align">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-align">DMARCが確かめる「一致」</h2></div>
+        <div class="article-content">
+          <p><strong>DMARC</strong>（Domain-based Message Authentication, Reporting, and Conformance）は、受け取った人に見える差出人、つまりヘッダーのFromのドメイン（16.1）を基準にします。DMARCの仕様は、2026年5月にRFC 9989として改訂され、それまでのRFC 7489と、試験的な仕様だったRFC 9091を置き換えました。報告の決まりは、RFC 9990（集計の報告）とRFC 9991（失敗の報告）に分けられています。</p>
+          <p>DMARCで合格（pass）になるには、次の二つがそろう必要があります。</p>
+          <ul class="dot-list">
+          <li>SPFかDKIMの少なくとも一つが合格している</li>
+          <li>合格したほうのドメインが、見える差出人のドメインと<b>一致</b>（アライメント）している</li>
+          </ul>
+          <p>一致には二つの方式があります。<b>緩やかな一致</b>（relaxed）は、二つのドメインが同じ組織のドメイン（<code>aoba-shoji.example</code>と<code>mail.aoba-shoji.example</code>など）であれば一致とします。<b>厳密な一致</b>（strict）は、まったく同じドメインのときだけ一致とします。初めの設定は緩やかな一致です。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-12　見える差出人が aoba-shoji.example のときの一致の例</caption>
+          <thead><tr><th scope="col">合格したもの</th><th scope="col">合格したドメイン</th><th scope="col">緩やかな一致</th><th scope="col">DMARC</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">DKIM</th><td>d=aoba-shoji.example</td><td>一致</td><td>合格</td></tr>
+          <tr><th scope="row">SPF</th><td>エンベロープの差出人が bounce.aoba-shoji.example</td><td>一致（同じ組織のドメイン）</td><td>合格</td></tr>
+          <tr><th scope="row">SPFとDKIM</th><td>どちらも order-cloud.example（16.1の例）</td><td>一致しない</td><td>失敗</td></tr>
+          <tr><th scope="row">なし</th><td>—（攻撃者が自社のアドレスを書いただけ）</td><td>—</td><td>失敗</td></tr>
+          </tbody></table></div>
+          <p>RFC 9989は、DMARCの合格は、そのメールで差出人のドメインが持ち主に認められて使われたことを示すだけで、メールの価値や安全を保証するものではないとしています。7.3で学んだとおり、似たドメインや乗っ取られた本物のアカウントからのメールは、DMARCに合格します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="record" aria-labelledby="h-record">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-record">DMARCの記録</h2></div>
+        <div class="article-content">
+          <p>DMARCの記録は、<code>_dmarc.</code>をドメインの前に付けた名前に、TXTレコードとして置きます。</p>
+          <pre class="code"><code><span class="cmt"># 報告を受け取るだけの段階（例）</span>
+_dmarc.aoba-shoji.example.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc-report@aoba-shoji.example"
+
+<span class="cmt"># 失敗したメールを迷惑メールとして扱うよう求める段階（例）</span>
+_dmarc.aoba-shoji.example.  TXT  "v=DMARC1; p=quarantine; np=reject; rua=mailto:dmarc-report@aoba-shoji.example"</code></pre>
+          <div class="table-wrap"><table>
+          <caption>表16-13　DMARCの記録の主な項目（RFC 9989）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><code>p=</code></th><td>失敗したメールの扱いについての、ドメインの持ち主の希望。<code>none</code>（扱いを変えない、報告だけ）、<code>quarantine</code>（疑わしいものとして扱う。迷惑メールのフォルダーなど）、<code>reject</code>（受け取りを拒否する）</td></tr>
+          <tr><th scope="row"><code>sp=</code>・<code>np=</code></th><td>サブドメインの扱い（sp）と、存在しないサブドメインの扱い（np）。npはRFC 9989で正式に加わった</td></tr>
+          <tr><th scope="row"><code>rua=</code></th><td>集計の報告を送ってほしい先</td></tr>
+          <tr><th scope="row"><code>ruf=</code></th><td>失敗したメールごとの報告を送ってほしい先。個人の情報を含むため、送らない受け取る側も多い</td></tr>
+          <tr><th scope="row"><code>adkim=</code>・<code>aspf=</code></th><td>DKIMとSPFの一致の方式。<code>r</code>（緩やか）か<code>s</code>（厳密）</td></tr>
+          <tr><th scope="row"><code>t=</code></th><td>試験中であることを示す（<code>y</code>）。RFC 9989で加わった。以前の、扱いを当てる割合を示す<code>pct=</code>は、正しく当てられないことが多かったため外された</td></tr>
+          </tbody></table></div>
+          <p>RFC 9989では、組織のドメインを決める方法も変わりました。以前は、公開されている接尾辞の一覧（Public Suffix List）を使っていましたが、DNSの階層を順にたどる方法（DNS Tree Walk）に替わりました。古い仕様に従う受け取る側とは結果が違う場合があるため、RFC 9989は、メールに使うドメインごとに記録を明示して置くことで、この違いを避けられるとしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reports" aria-labelledby="h-reports">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-reports">報告を読む</h2></div>
+        <div class="article-content">
+          <p>DMARCを使う受け取る側は、記録の<code>rua=</code>の先に、<strong>集計の報告</strong>を送ります。RFC 9989は、少なくとも24時間に1回送ることを勧めています。報告は機械で読むための形式（XML）で、主に次のことがわかります。</p>
+          <ul class="dot-list">
+          <li>自社のドメインを差出人にしたメールが、どのIPアドレスから、何通送られたか</li>
+          <li>それぞれのSPFとDKIMの結果、一致したかどうか、DMARCの結果</li>
+          <li>受け取る側が実際にどう扱ったか。扱いを変えた場合は、その理由</li>
+          </ul>
+          <p>報告からわかるのは、なりすましだけではありません。RFC 9989は、報告が、自社のドメインを偽って使うメールの送り元を見つけるだけでなく、自社の認証の設定の抜けを見つけて直すためにも役立つとしています。<span class="marker">報告を読まずに扱いを強めると、自社の正しいメールまで届かなくなります</span>。</p>
+          <p>報告は、取引先や顧客のメールのサーバーから毎日届き、そのままでは読みにくいため、集計して見せるサービスや道具を使うことが多くあります。大切なのは、<b>誰が、いつ、何を見て、見つけたことを誰が直すか</b>を決めておくことです。15.5のIPSの知らせと同じく、届いても誰も見なければ働きません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">扱いを段階的に強める</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>送る仕組みを書き出し、SPFとDKIMを整える</b><span>表16-5のすべての仕組みで、見える差出人と一致するドメインのSPFかDKIMが合格するようにします。両方そろえると、転送などで片方が失敗しても合格しやすくなります。</span></div></li>
+          <li><div><b>報告の受け取り先を用意し、p=noneで公開する</b><span>扱いを変えずに、報告だけを受け取ります。RFC 9989は、p=noneのとき受け取る側はメールの扱いを変えてはならないとしています。</span></div></li>
+          <li><div><b>報告を読み、失敗している正しいメールを直す</b><span>知らない送り主の中に、自社の部署が使っているサービスがないかを確かめます。</span></div></li>
+          <li><div><b>p=quarantineに強める</b><span>失敗したメールを、疑わしいものとして扱うよう求めます。報告を見続け、正しいメールへの影響がないかを確かめます。</span></div></li>
+          <li><div><b>p=rejectを検討する</b><span>次のPOINTの注意を踏まえ、ドメインの使い方に合わせて判断します。</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">p=rejectは、ドメインの使い方を見て判断する</p>
+          <p>RFC 9989は、社員がふだんのメールに使い、インターネット上のメーリングリストに投稿することがあるドメインは、p=rejectを公開すべきでないとしています。メーリングリストが中身を書き換えて配り直すと、DKIMもSPFも合わなくなり、正しい投稿が拒否されて、リストの運営や参加者に問題が起きるためです。それでもp=rejectにする場合は、少なくとも1か月はp=noneで報告を見て、次に同じくらいの期間p=quarantineにして結果を比べるよう求めています。一方で、メールを送らないドメインは、p=rejectにしても困る正しいメールがありません（16.11）。</p>
+          </div></div>
+          <p>最終的な扱いは、受け取る側が決めます。RFC 9989は、受け取る側に、p=rejectだけを理由に拒否せず、ほかの分析と合わせて判断するよう求めています。DMARCは、受け取る側の迷惑メールの判断の材料の一つとして使われます。</p>
+          <p>日本では、2023年2月に、経済産業省、警察庁、総務省が、クレジットカード会社などに、DMARCの導入をはじめとするフィッシング対策の強化を要請しました。迷惑メール対策推進協議会のDMARC導入ガイドラインも、p=noneから始めて報告で結果を確かめ、p=quarantine、p=rejectと強めていくことを勧めています。また、Googleは、個人のGmailへ1日に5,000通を超えて送る送り手に、SPF、DKIM、DMARC（p=noneでもよい）の設定を求めています。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">半年分、誰も開いていなかった報告</p>
+          <p>7.3でp=noneのDMARCを公開してから半年、集計の報告は専用のアドレスに届き続けていましたが、誰も開いていませんでした。情報システム担当者は、相談先のセキュリティ会社が提供する報告の集計の仕組みに報告を送る設定にし、月に1回、相談先と一緒に結果を見ることにしました。</p>
+          <p>集計すると、二つのことがわかりました。一つは、海外のいくつかのIPアドレスから、あおば商事のドメインを名乗るメールが毎日送られていたことです。もう一つは、受注管理のクラウドサービス、問い合わせフォームの自動の返信、営業部の配信サービスからの正しいメールが、失敗していたことです。後者は、16.3と16.4の作業で直しました。</p>
+          <p>直した後、1か月半、報告で失敗が残っていないことを確かめてから、p=quarantineに強め、存在しないサブドメインはnp=rejectにしました。p=rejectは、営業部の社員が業界団体のメーリングリストに投稿していることがわかったため、今は見送り、四半期ごとの相談先との見直しで報告を見て判断することにしました。新しくメールを送る仕組みを入れるときは、16.1で決めたとおり先に情報システム担当者に相談し、報告に新しい送り主が現れたら、どの部署の仕組みかを確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>DMARCは、SPFかDKIMの合格に加えて、合格したドメインと見える差出人のドメインが一致しているかを確かめる</li>
+            <li>記録は _dmarc.ドメイン のTXTレコードに置き、p=で失敗したときの扱いの希望、rua=で集計の報告の先を示す。2026年5月のRFC 9989で、t=とnp=が加わり、pct=が外された</li>
+            <li>集計の報告は、なりすましの送り元だけでなく、自社の正しいメールの設定の抜けを見つけるために読む。誰が読むかを決める</li>
+            <li>p=noneで報告を読み、正しいメールを直してから、p=quarantineへ強める。社員が使うドメインのp=rejectは、メーリングリストへの影響を見て判断する</li>
+            <li>合格は、差出人のドメインが持ち主に認められて使われたことだけを示し、メールの安全を保証しない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>DMARC<small>Domain-based Message Authentication, Reporting, and Conformance</small></dt><dd>SPFやDKIMで確かめたドメインと見える差出人のドメインの一致を確かめ、失敗したときの扱いの希望と報告の先を示す仕組み。RFC 9989で決められている。</dd></div>
+            <div class="terms__item"><dt>アライメント<small>Identifier Alignment</small></dt><dd>SPFやDKIMで合格したドメインと、見える差出人のドメインが一致していること。緩やかな一致と厳密な一致がある。</dd></div>
+            <div class="terms__item"><dt>組織のドメイン<small>Organizational Domain</small></dt><dd>DMARCで、同じ持ち主が管理するドメインの階層のいちばん上にあたるドメイン。緩やかな一致の判断に使う。</dd></div>
+            <div class="terms__item"><dt>集計の報告<small>aggregate report</small></dt><dd>受け取る側が、DMARCの記録のrua=の先に送る、送り元ごとの認証の結果をまとめた報告。RFC 9990で決められている。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>DMARCのポリシー<small>Domain Owner Assessment Policy</small></dt><dd>DMARCに失敗したメールをどう扱ってほしいかの、ドメインの持ち主の希望。none、quarantine、rejectがある。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">DMARCで合格になる条件として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>SPFとDKIMの両方が、どのドメインであれ合格していること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>SPFかDKIMの少なくとも一つが合格し、そのドメインが見える差出人のドメインと一致していること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>表示名が、見える差出人のドメインと同じ会社名であること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　SPFやDKIMが合格しても、合格したドメインが見える差出人のドメインと一致しなければ、DMARCは失敗です。<a href="#align">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">DMARCの記録の項目と意味の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>p=：集計の報告の先　rua=：失敗したときの扱いの希望</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>p=：一致の方式　rua=：存在しないサブドメインの扱い</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>p=：失敗したときの扱いの希望　rua=：集計の報告の先</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　p=はnone、quarantine、rejectで扱いの希望を示し、rua=は集計の報告を送ってほしい先を示します。<a href="#record">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">DMARCの集計の報告は、自社のドメインを偽って使うメールの送り元だけでなく、自社の正しいメールの認証の設定の抜けを見つけるためにも役立つ。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　報告を読まずに扱いを強めると、自社の正しいメールまで届かなくなります。<a href="#reports">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">DMARCをp=noneで公開したところ、自社の請求書の通知を送るクラウドサービスのメールが、DMARCに失敗していることがわかりました。次に行うこととして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>すぐにp=rejectにして、失敗するメールを止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>そのサービスで、自社のドメインと一致するDKIMの署名やSPFが合格するように設定を直し、報告で確かめてから扱いを強める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>報告を受け取るのをやめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　p=noneで報告を読み、正しいメールを直してから、p=quarantineへ強めます。<a href="#steps">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の営業部の社員が、業界団体のメーリングリストに投稿していることがわかりました。会社のドメインのDMARCの扱いの判断として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>メーリングリストが中身を書き換えると認証が合わなくなるため、p=rejectは見送り、p=quarantineで報告を見続けて判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>投稿しているかどうかに関係なく、すぐにp=rejectにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>メーリングリストに影響しないよう、DMARCの記録を消す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　RFC 9989は、メーリングリストに投稿する利用者がいるドメインはp=rejectを公開すべきでないとしています。<a href="#steps">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>報告や記録の集計と監視：第23章「ログ管理とセキュリティ監視」</li>
+              <li>メールを送らないドメインの守り：16.11「DNSとドメインの安全な管理」</li>
+            </ul>
+            <p>SPF、DKIM、DMARCは、差出人のドメインを確かめますが、途中の通信や本文を読めなくするものではありません。次の節では、メールの暗号化を、どの区間を守るのかに分けて学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)」（IETF、2026年5月、Standards Track、https://www.rfc-editor.org/rfc/rfc9989）：RFC 7489とRFC 9091を置き換えたこと、一致の方式（relaxed、strict）、記録の項目（p、sp、np、rua、ruf、adkim、aspf、t、psd）、pctの廃止（附属書A.6）、DNS Tree Walk、合格が安全を保証しないこと、p=noneでは扱いを変えないこと、集計の報告を24時間に1回以上送ることの推奨、p=rejectの注意（7.4節）、ドメインの持ち主の手順（5.1節）</li>
+            <li>「RFC 9990 DMARC Aggregate Reporting」「RFC 9991 DMARC Failure Reporting」（IETF、2026年5月、https://www.rfc-editor.org/info/rfc9990、https://www.rfc-editor.org/info/rfc9991）</li>
+            <li>「送信ドメイン認証技術「DMARC」の導入状況と必要性について」（フィッシング対策協議会 証明書普及促進ワーキンググループ、2025年1月30日、https://www.antiphishing.jp/report/wg/cert_explaindoc_20250130.html）：2023年2月の経済産業省・総務省・警察庁によるクレジットカード会社等への要請、迷惑メール対策推進協議会「送信ドメイン認証技術 DMARC導入ガイドライン」の段階的に強める推奨の紹介</li>
+            <li>「Email sender guidelines」（Google Workspace 管理者ヘルプ、2026年12月8日確認、https://support.google.com/a/answer/81126）：1日に5,000通を超えて送る送り手へのSPF、DKIM、DMARC（p=noneでもよい）の要件</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-04.html"><small>PREV</small>16.4 DKIM</a>
+          <a class="next" href="ch16-06.html"><small>NEXT</small>16.6 メールの暗号化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

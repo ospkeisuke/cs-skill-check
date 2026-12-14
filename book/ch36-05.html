@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>36.5 フィッシング訓練 | 第36章 セキュリティ教育と組織文化 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フィッシング訓練を学びます。疑似のメールと埋め込み型の訓練の形、効果についての大規模な研究の結果、英国NCSCが示す罰することの問題、NIST Phish Scaleによる難しさの記録、安全で意味のある訓練の設計と測るもの（報告の割合と速さ）を確かめ、あおば商事が1回めの訓練を行う場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch36-index.html">第36章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch36-index.html">第36章 セキュリティ教育と組織文化</a></li>
+          <li aria-current="page">36.5 フィッシング訓練</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第36章 セキュリティ教育と組織文化</span>
+          <span class="article-hero__no">SECTION 36.5</span>
+        </div>
+        <h1 class="article-hero__title">フィッシング訓練</h1>
+        <p class="article-hero__lead">社長の最初の案は、抜き打ちで偽のメールを送り、引っかかった者の名前を発表することでした。フィッシング訓練は多くの会社で行われていますが、やり方によっては、報告を減らし、社員と担当者の信頼を損ねます。この節では、何のために、どう行い、何を測るかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">フィッシング訓練とは</a></li>
+            <li><a href="#problems">罰する訓練の問題</a></li>
+            <li><a href="#design">訓練の前に決めること</a></li>
+            <li><a href="#measure">何を測るか</a></li>
+            <li><a href="#aoba">1回めの訓練</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">フィッシング訓練とは</h2></div>
+        <div class="article-content">
+          <p><strong>フィッシング訓練</strong>は、会社が用意した疑似のフィッシングのメールを社員に送り、社員がどう動くかを確かめ、学びにつなげる取り組みです。よく使われる形に、疑似のメールのリンクを開いた人に、その場で注意の画面や短い教材を見せる<strong>埋め込み型の訓練</strong>（embedded training）があります。</p>
+          <p>この形の効果については、大きな研究がいくつか出ています。</p>
+          <ul class="dot-list">
+          <li>Lainらの研究（IEEE S&amp;P 2022）は、ある会社の14,000人を超える社員に15か月にわたって疑似のメールを送りました。埋め込み型の訓練は社員をフィッシングに強くせず、かえって引っかかりやすくする思わぬ副作用がありうること、一方で、メールのアプリの報告のボタンで社員の報告を集めると、新しいフィッシングを早く見つけられ、社員も長く報告を続けたことを報告しています</li>
+          <li>Hoらの研究（IEEE S&amp;P 2025）は、米国の大学の医療機関の19,500人を超える職員を対象に、8か月、10種類の疑似のメールで比べ、年1回の義務の研修を最近受けたかどうかと引っかかりやすさに大きな関係はなく、埋め込み型の訓練の効果もごく小さかったとしています。多くの人が、埋め込みの教材をほとんど読んでいなかったことも理由に挙げています</li>
+          </ul>
+          <p>これらは特定の組織での結果で、どこでも同じとは限りません。それでも、<span class="marker">開いた人に教材を見せるだけの訓練で、引っかかる人を大きく減らすのは難しい</span>こと、<span class="marker">報告を集める仕組みには早く気付く効果がある</span>ことは、訓練の目的を考えるうえで大切な手がかりです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="problems" aria-labelledby="h-problems">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-problems">罰する訓練の問題</h2></div>
+        <div class="article-content">
+          <p>英国のNCSCの「Phishing attacks: defending your organisation」は、フィッシング訓練の問題を次のように整理しています。</p>
+          <ul class="dot-list">
+          <li>どんな教育や訓練でも、すべてのフィッシングを見分けられるようにはならない。届いたメールを一通ずつ深く調べるよう求めるのは、仕事の時間がなくなり、現実的でない</li>
+          <li>すべてを見分けることは誰にもできないので、会社が送ったメールを開いた人を罰することは、わなにかけることに近づく。訓練の前に人事の部署と確かめるべきである</li>
+          <li>開いたことを責めても効かない。人が開く理由には、性格や、忙しさなどその場の状況があり、罰で脅してもそれは変わらない</li>
+          <li>訓練は社員と担当者の信頼を損ねることがあり、職を失うことを恐れる社員は失敗を報告しない</li>
+          <li>指標は組織が何を大切にしているかを表す。開いた人の数だけでなく、報告した人の数のような成功も測る</li>
+          </ul>
+          <p>36.1で学んだように、よくできた偽のメールにだまされるのは、条件がそろった場面にいた人です。訓練の目的は、だまされた人を見つけることではなく、<b>報告の練習をし、会社の仕組みが報告を受け止められるかを確かめる</b>ことに置きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">訓練の前に決めること</h2></div>
+        <div class="article-content">
+          <p>訓練のメールは、社員をだます内容です。実施する前に、次のことを決めて記録します。</p>
+          <div class="table-wrap"><table>
+          <caption>表36-7　フィッシング訓練の前に決めること</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的</th><td>報告の練習、報告の流れと受け止める仕組みの確かめ。個人の選別には使わない</td></tr>
+          <tr><th scope="row">承認と相談</th><td>経営者の承認。人事・労務の担当、必要に応じて社会保険労務士や弁護士に確かめ、社員の代表に説明する</td></tr>
+          <tr><th scope="row">予告</th><td>訓練を行う期間があることを前もって全社員に知らせる（日時と内容は知らせない）</td></tr>
+          <tr><th scope="row">題材</th><td>実在の他社やサービスの名前とロゴを使わない。給与、賞与、健康、災害、家族など、不安や期待を強く揺さぶる題材を避ける</td></tr>
+          <tr><th scope="row">難しさ</th><td>見分ける手がかりの数と、仕事との近さを記録し、結果を難しさと一緒に読む</td></tr>
+          <tr><th scope="row">開いた後</th><td>パスワードなどの入力を受け取らない。責めない案内の画面で、訓練だったことと報告の方法を示す</td></tr>
+          <tr><th scope="row">結果の扱い</th><td>個人の結果は本人だけに返し、会社は部署ごとの集計で見る。評価や処分に使わない</td></tr>
+          <tr><th scope="row">技術の準備</th><td>配信のための許可の設定は、理由と期限を付けて訓練の後に戻す（16.10）。監視の相談先に期間を知らせる</td></tr>
+          <tr><th scope="row">本物への備え</th><td>訓練の期間中も本物の攻撃は届く。報告はすべて本物として受け付け、確かめる</td></tr>
+          </tbody></table></div>
+          <p>米国のNISTは、2023年11月に「TN 2276 NIST Phish Scale User Guide」を公開しました。疑似のメールに含まれる見分ける手がかりと、メールの内容が受け取る人の仕事にどれだけ合っているかから、そのメールを人が見分ける難しさを評価する方法です。仕事に合った内容ほど、見分けるのは難しくなります。開いた人の割合は、メールの難しさによって大きく変わるため、<span class="marker">難しさを記録しないまま、回ごとの割合を比べて良くなった、悪くなったと言わない</span>ようにします。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>フィッシング訓練は、自社が管理するメールアドレスと、承認した範囲の社員だけを対象にします。取引先や委託先の社員に送るときは、相手の会社の承認と範囲を文書で決めます。訓練の事業者に頼むときも、範囲と扱うデータを取り決めます。訓練の名目で、本物の認証情報や個人の情報を集めてはいけません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="measure" aria-labelledby="h-measure">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-measure">何を測るか</h2></div>
+        <div class="article-content">
+          <p>訓練で測るものは、開いた人の割合だけではありません。</p>
+          <ul class="dot-list">
+          <li><b>報告した人の割合</b>：疑似のメールを受け取った人のうち、報告した人</li>
+          <li><b>最初の報告までの時間</b>：配信から最初の報告が届くまで。本物のときに、担当者が同じメールをほかの人の受信箱から消せるかどうかを左右する（16.10）</li>
+          <li><b>報告を受けてからの動き</b>：報告を確かめ、ほかの人の受信箱から探して消し、報告した人に返事をするまでの時間</li>
+          <li><b>開いた人の割合</b>：難しさと一緒に記録する。開いた後に報告した人がいれば、それも数える</li>
+          </ul>
+          <p>Lainらの研究が示したように、多くの社員が報告すれば、一人が開いても、会社は早く気付けます。訓練は、<span class="marker">一人ひとりの見分ける力の試験ではなく、会社全体の気付く力の試験</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">1回めの訓練</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">開いた人より、報告が届かなかった営業所</p>
+          <p>総務部長と担当者は、表36-7に沿って計画を作り、社長の承認を受けました。総務部は社会保険労務士の事務所に確かめ、社員の過半数の代表者に、目的、個人の結果は本人だけに返すこと、評価に使わないことを説明しました。全社員には、「この先3か月の間に、訓練のメールを送ることがあります。おかしいと思ったら、報告のボタンで知らせてください。訓練かどうかは気にしなくてかまいません」と知らせました。</p>
+          <p>題材は、24章のインシデントと同じ「図面を共有しました」の形にし、訓練の事業者が用意した訓練用のドメインから送りました。実在の取引先の名前は使っていません。社長と部長も対象に入りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表36-8　1回めの訓練の結果（数は架空）</caption>
+          <thead><tr><th scope="col">測るもの</th><th scope="col">本社</th><th scope="col">営業所（二つの合計）</th><th scope="col">全体</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受け取った人</th><td>72人</td><td>46人</td><td>118人</td></tr>
+          <tr><th scope="row">報告した人</th><td>29人（40％）</td><td>7人（15％）</td><td>36人（31％）</td></tr>
+          <tr><th scope="row">案内の画面まで進んだ人</th><td>10人</td><td>7人</td><td>17人（14％）</td></tr>
+          <tr><th scope="row">進んだ後に報告した人</th><td>6人</td><td>1人</td><td>7人</td></tr>
+          <tr><th scope="row">最初の報告までの時間</th><td colspan="3">配信から6分</td></tr>
+          </tbody></table></div>
+          <p>担当者が営業所の社員に話を聞くと、外出の多い営業所の社員は会社のスマートフォンでメールを読むことが多く、スマートフォンのメールのアプリには、16.10で配った報告のボタンが表示されていなかったことがわかりました。報告したくても、方法がわからなかったのです。担当者は、端末管理の仕組みでスマートフォンにも報告の機能を配り、使い方を毎月の話題で示すことにしました。</p>
+          <p>社長は、案内の画面まで進んだ一人でした。社長は、その直後に自分で報告のボタンを押し、部長会で「私も開いた。すぐに報告した」と話しました。名前を発表する案は、社長自身が取り下げました。</p>
+          <figure class="figure figure--image" data-img="images/ch36/ch36-05-report.png">
+          <figcaption><span>図36-3</span>報告のボタンを押すと、お礼と結果が返ってくる</figcaption>
+          <div class="figure__ph" role="img" aria-label="左に、外出先の駅のホームで、スマートフォンの画面の小さなボタンを指で押す社員がいる。中央に、ボタンから伸びた線が、事務所の机でノートパソコンに向かう情報システム担当者につながっている。担当者の机の上には、届いた知らせを示す封筒の形の印がいくつか並んでいる。右に、担当者から伸びた線が戻り、駅のホームの社員のスマートフォンに、小さな感謝の印が届いている。社員は穏やかな表情でうなずいている。"><span class="en">IMAGE</span>画像準備中：ch36-05-report.png</div>
+          <p class="figure__note">報告の方法がその場で使えることと、報告した人に返事が届くことが、次の報告につながります。</p>
+          </figure>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>フィッシング訓練は、疑似のメールで社員の動きを確かめる取り組み。開いた人に教材を見せる埋め込み型の訓練の効果は、大規模な研究で小さいか、副作用がありうるとされている</li>
+            <li>一方、報告のボタンで社員の報告を集める仕組みには、新しいフィッシングに早く気付く効果が報告されている</li>
+            <li>NCSCは、開いた人を罰することはわなにかけることに近く、効かず、信頼を損ねて報告を減らすとし、報告した人の数のような成功も測るよう勧めている</li>
+            <li>訓練の前に、目的、承認と労務の確認、予告、題材、難しさ、開いた後の画面、結果の扱い、技術の準備、本物への備えを決める</li>
+            <li>報告の割合、最初の報告までの時間、報告を受けてからの動きを中心に測り、開いた人の割合は難しさと一緒に読む</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>フィッシング訓練<small>phishing simulation</small></dt><dd>会社が用意した疑似のフィッシングのメールで、社員の動きと報告の仕組みを確かめる取り組み。<span class="terms__ref">→ 第42章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>埋め込み型の訓練<small>embedded training</small></dt><dd>疑似のメールのリンクを開いた人に、その場で注意の画面や教材を見せる訓練の形。</dd></div>
+            <div class="terms__item"><dt>報告の割合</dt><dd>疑似のメールを受け取った人のうち報告した人の割合。会社全体の気付く力を表す指標の一つ。<span class="terms__ref">→ 36.9で詳しく</span></dd></div>
+            <div class="terms__item"><dt>NIST Phish Scale<small>NIST TN 2276</small></dt><dd>見分ける手がかりと仕事との近さから、フィッシングのメールを人が見分ける難しさを評価する方法。</dd></div>
+            <div class="terms__item"><dt>罰しない訓練</dt><dd>開いた人を処分や評価の対象にせず、報告の練習と仕組みの確かめを目的にする訓練の設計。<span class="terms__ref">→ 36.8で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本文で紹介した大規模な研究から読み取れることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>埋め込み型の訓練を続ければ、引っかかる人はほぼいなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>開いた人に教材を見せるだけで大きく減らすのは難しく、報告を集める仕組みには早く気付く効果がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>年1回の研修を受けた直後の人は、まず引っかからない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　研究は特定の組織での結果ですが、訓練の目的を考える手がかりになります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">NCSCは、会社が送った訓練のメールを開いた社員を罰することで、組織はフィッシングに強くなると勧めている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　NCSCは、罰することはわなにかけることに近く、効かず、報告を減らすと整理しています。<a href="#problems">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">訓練のメールの題材の案として「今年の賞与の支給額のお知らせ」が出ました。対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>開く人が多くなるので、そのまま使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>実在の銀行の名前とロゴを加えて、本物らしくする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>期待や不安を強く揺さぶる題材は避け、別の題材にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　給与、賞与、健康、災害、家族などの題材は避け、実在の他社やサービスの名前も使いません。<a href="#design">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">2回の訓練で、開いた人の割合が10％から20％に増えました。まず確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>2回のメールの難しさ（見分ける手がかりの数と、仕事との近さ）が同じだったか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>開いた社員が誰だったか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>開いた社員の部署の部長に、注意をしたか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　開いた人の割合はメールの難しさで大きく変わります。難しさを記録しないまま比べません。<a href="#design">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の1回めの訓練で、営業所の報告が少なかった理由として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>会社のスマートフォンのメールのアプリに、報告のボタンが表示されていなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>営業所の社員の注意が足りなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>営業所の社員だけ、訓練の予告を受けていなかった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　報告が少ない理由を社員の意識ではなく仕組みに探し、スマートフォンにも報告の機能を配りました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フィッシングの見分け方と報告：<a href="ch07-01.html">7.1 フィッシングメールの見分け方</a></li>
+              <li>報告のボタンと、届いた後に消す仕組み：<a href="ch16-10.html">16.10 メールゲートウェイ</a></li>
+              <li>人を試さない演習の範囲：<a href="ch30-02.html">30.2 レッドチーム演習</a></li>
+              <li>AIを利用したフィッシング：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>訓練で確かめたように、人が新しい場面に入るときは、間違いが起きやすくなります。次の節では、入社、異動、退職という節目の教育を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>D. Lain, K. Kostiainen, S. Čapkun「Phishing in Organizations: Findings from a Large-Scale and Long-Term Study」（IEEE Symposium on Security and Privacy 2022、arXiv:2112.07498、https://arxiv.org/abs/2112.07498）：15か月、14,000人を超える参加者、埋め込み型の訓練の副作用、報告のボタンによる社員の報告の集約の効果</li>
+            <li>G. Ho ほか「Understanding the Efficacy of Phishing Training in Practice」（IEEE Symposium on Security and Privacy 2025、https://people.cs.uchicago.edu/~grantho/papers/oakland2025_phishing-training.pdf）と、UC San Diego Today「Cybersecurity Training Programs Don't Prevent Employees from Falling for Phishing Scams」（2025年9月17日、https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams）：19,500人を超える職員、8か月、10種類のメール、年1回の研修と埋め込み型の訓練の効果</li>
+            <li>「Phishing attacks: defending your organisation」の「The problems with phishing simulations」（英国 National Cyber Security Centre、2026年12月11日確認、https://www.ncsc.gov.uk/guidance/phishing）</li>
+            <li>「TN 2276 NIST Phish Scale User Guide」（NIST、2023年11月、https://csrc.nist.gov/pubs/tn/2276/final）：見分ける難しさの評価の方法</li>
+            <li>表36-7、表36-8は、この本で整理したものです。表36-8の数は架空です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch36-04.html"><small>PREV</small>36.4 開発者向け教育</a>
+          <a class="next" href="ch36-06.html"><small>NEXT</small>36.6 入社・異動・退職時の教育</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

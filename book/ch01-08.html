@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.8 多層防御の考え方 | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="一つの対策に頼らず対策を重ねる多層防御の考え方、予防・検知・対応・復旧の四つの段階、層を重ねるときの注意点を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.8 多層防御の考え方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.8</span>
+        </div>
+        <h1 class="article-hero__title">多層防御の考え方</h1>
+        <p class="article-hero__lead">どんなに優れた対策にも、すり抜けられる隙はあります。そこで、性質の違う対策をいくつも重ね、一つが破られても次で止める、という考え方をとります。この節では、多層防御の考え方と、防ぐだけでなく気付き、対応し、元に戻すまでの流れを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#layers">一つの対策に頼らない</a></li>
+            <li><a href="#phases">予防・検知・対応・復旧</a></li>
+            <li><a href="#caution">層を重ねるときの注意</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">一つの対策に頼らない</h2></div>
+        <div class="article-content">
+          <p><strong>多層防御</strong>とは、性質の違う複数の対策を重ねて、一つの対策が破られても、次の対策で被害を防いだり小さくしたりする考え方です。</p>
+          <p>よく使われるのが、穴の開いたチーズを何枚も重ねるたとえです。1枚のチーズには穴がありますが、穴の位置が違うチーズを重ねると、すべての穴を貫く道はほとんどなくなります。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図1-5</span>穴の位置が違う層を重ねる</figcaption>
+            <img class="figure__img" src="images/ch01/ch01-08-layers.png" width="1600" height="900" alt="穴の開いた薄い板が5枚、間隔をあけて縦に並んでいる。左から飛んでくる矢印が、1枚目と2枚目の穴は通り抜けるが、3枚目の穴のない部分で止められている。">
+            <p class="figure__note">それぞれの層には隙（穴）があります。穴の位置が違う層を重ねることで、攻撃や事故が最後まで届くのを防ぎます。</p>
+          </figure>
+
+          <h3 class="article-h3">会社で重ねる層の例</h3>
+          <figure class="figure">
+            <figcaption><span>図1-6</span>会社で重ねる守りの層の例</figcaption>
+            <div class="layers">
+              <div class="layer" style="--lv:6"><b>人</b><span>偽のメールを見分ける知識、怪しいと思ったら相談する習慣</span></div>
+              <div class="layer" style="--lv:5"><b>入口</b><span>メールのフィルター、ネットワークの出入口のファイアウォール</span></div>
+              <div class="layer" style="--lv:4"><b>端末</b><span>ソフトウェアの更新、ウイルス対策、画面ロック</span></div>
+              <div class="layer" style="--lv:3"><b>ID</b><span>多要素認証、必要な人だけに権限を与えること</span></div>
+              <div class="layer" style="--lv:2"><b>データ</b><span>暗号化、ファイルを見られる人の制限</span></div>
+              <div class="layer" style="--lv:1"><b>気付きと備え</b><span>操作の記録（ログ）の確認、バックアップ</span></div>
+            </div>
+            <p class="figure__note">それぞれの層の詳しい内容は、第5章、第6章、第4部の各章で学びます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="phases" aria-labelledby="h-phases">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-phases">予防・検知・対応・復旧</h2></div>
+        <div class="article-content">
+          <p>多層防御の「層」は、防ぐための対策だけではありません。1.6で学んだように、リスクはゼロにできないため、事故が起きることを前提にした備えも必要です。対策は、次の四つの段階で考えます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-22　予防・検知・対応・復旧</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">目的</th><th scope="col">対策の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">予防</th><td>事故を起こさない</td><td>更新、多要素認証、教育、入退室の管理</td></tr>
+                <tr><th scope="row">検知</th><td>起きたことに早く気付く</td><td>ウイルス対策の警告、ログの確認、社員からの報告</td></tr>
+                <tr><th scope="row">対応</th><td>被害の広がりを止める</td><td>感染した端末の切り離し、パスワードの変更、関係者への連絡</td></tr>
+                <tr><th scope="row">復旧</th><td>元の状態に戻す</td><td>バックアップからの復元、システムの再構築</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>予防だけに力を入れると、予防をすり抜けたときに気付けず、被害が長く続きます。<span class="marker">四つの段階のどこかが欠けていないか</span>を確かめることが大切です。検知は第23章、対応と復旧は第24章と第35章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">一つ目の層をすり抜けたメール</p>
+              <p>ある日、クラウドサービスのログイン画面をまねた偽のメールが、メールのフィルターをすり抜けて社員に届きました。社員は偽の画面にパスワードを入力してしまいましたが、そのサービスには多要素認証が設定されていたため、攻撃者はログインできませんでした。</p>
+              <p>さらに、サービスの記録に、見慣れない場所からのログインの失敗が残っていました。情報システム担当者はそれに気付き、社員のパスワードを変更してもらいました。入口、ID、検知の層が重なっていたことで、被害を防げました。ただし、多要素認証も万能ではなく、すり抜ける手口があります。これは第5章で学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="caution" aria-labelledby="h-caution">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-caution">層を重ねるときの注意</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">層どうしが、同じ弱点を持たないようにする</h3>
+          <p>穴の位置が同じチーズを重ねても、効果はありません。たとえば、ファイルサーバーとクラウドサービスと管理者用の画面に、同じパスワードを使っていると、一つのパスワードが漏れただけで、すべての層が一度に破られます。<span class="marker">層どうしは、別々の仕組みで守る</span>ようにします。</p>
+
+          <h3 class="article-h3">製品を増やせばよいわけではない</h3>
+          <p>層を重ねることは、製品をたくさん買うことではありません。1.6で学んだように、製品には運用の手間がかかります。使いこなせない製品が増えると、警告が見落とされ、かえって守りが弱くなることもあります。</p>
+
+          <h3 class="article-h3">技術以外の層も含める</h3>
+          <p>1.5で学んだ人的・物理的・組織的な対策も、層の一つです。技術的な層だけを重ねても、人をだます攻撃や内部不正には弱いままです。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>多層防御とは、セキュリティ製品をできるだけ多く導入することだ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>大切なのは、性質の違う対策を重ね、予防・検知・対応・復旧の段階をそろえることです。製品の数ではありません。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>多層防御は、性質の違う対策を重ね、一つが破られても次で被害を防ぐ考え方である</li>
+            <li>対策は、予防・検知・対応・復旧の四つの段階で考え、どこかが欠けていないかを確かめる</li>
+            <li>層どうしが同じ弱点を持たないようにする。同じパスワードの使い回しはその典型である</li>
+            <li>製品の数ではなく、技術以外の層も含めて、性質の違う守りを重ねることが大切である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>多層防御</dt><dd>性質の違う複数の対策を重ね、一つが破られても次の対策で被害を防ぐ考え方。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>予防</dt><dd>事故を起こさないための対策。</dd></div>
+            <div class="terms__item"><dt>検知</dt><dd>起きたことに早く気付くための対策。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>対応</dt><dd>被害の広がりを止めるための対策。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>復旧</dt><dd>元の状態に戻すための対策。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">多層防御の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>性質の違う対策を重ね、一つが破られても次で被害を防ぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>最も優れた対策を一つだけ選び、そこに予算を集中する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>同じ種類の製品を、複数の会社から購入する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　どんな対策にも隙があるため、穴の位置が違う層を重ねます。<a href="#layers">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「バックアップからの復元」は、四つの段階のうちどれにあたりますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>予防</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>検知</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>復旧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　復旧は、事故の後に元の状態に戻すための段階です。<a href="#phases">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ある会社は、予防の対策には力を入れていますが、ログの確認や、事故のときの手順は用意していません。この会社の課題として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>予防の対策がまだ足りない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>予防をすり抜けたときに気付けず、被害の広がりを止められない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>課題はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　検知と対応の段階が欠けています。リスクはゼロにできないため、事故が起きる前提の備えも必要です。<a href="#phases">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">多層防御の効果を弱めてしまう例として、最も当てはまるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>複数のシステムの管理画面に、同じパスワードを使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>教育と技術的な対策を組み合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>バックアップとログの確認を両方行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　同じパスワードを使うと、層どうしが同じ弱点を持ち、一つ漏れただけで複数の層が破られます。<a href="#caution">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末、ネットワーク、ID、データの各層の守り方：第4部「防御技術を身につける」</li>
+              <li>多層防御を取り入れた設計：第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>次の節では、「社内のネットワークの中なら安全」と考えない、ゼロトラストの考え方を学びます。ゼロトラストは、多層防御と対立するものではありません。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>穴の開いたチーズのたとえは、事故の起き方を説明する考え方として、安全分野で広く使われているものを参考にしています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-07.html"><small>PREV</small>1.7 セキュリティと利便性のバランス</a>
+          <a class="next" href="ch01-09.html"><small>NEXT</small>1.9 ゼロトラストの基本</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

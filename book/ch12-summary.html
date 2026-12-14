@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第12章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第12章「Webアプリケーション攻撃」の内容を振り返り、章全体の重要用語、確認問題、自分のブラウザーとアカウントの表示を確かめるだけで安全に取り組める実践課題と、制作を頼むときの確認表を作る課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">CHAPTER 12 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第12章のまとめと確認</h1>
+        <p class="article-hero__lead">第12章では、Webアプリケーションの構造と信頼境界から始めて、外から届いた値の扱いの誤りを突く攻撃、本人のブラウザーやサーバーにリクエストを送らせる攻撃、本人や権限の確認の抜けを突く攻撃、APIへの攻撃を学び、それらを見渡すOWASP Top 10の使い方を確かめました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch12-01.html"><span class="recap__no">12.1</span><span class="recap__title">Webアプリケーションの構造</span><span class="recap__text">リクエストのすべてが外から届く値である。攻撃者は、部品と部品の間で値を受け渡すところと、信頼境界での確認の抜けを狙う。HTTPSは通り道を守るが、値の扱いは守らない。</span></a></li>
+            <li><a href="ch12-02.html"><span class="recap__no">12.2</span><span class="recap__title">入力値検証の重要性</span><span class="recap__text">サーバー側で、許可する形を決めて確かめる。危険な文字を消すやり方は見落としを生む。値を渡す先ごとの処理と組み合わせ、保険的な対策を根本的な対策の代わりにしない。</span></a></li>
+            <li><a href="ch12-03.html"><span class="recap__no">12.3</span><span class="recap__title">SQLインジェクション</span><span class="recap__text">値がデータベースへの命令の一部として働く。被害はデータベースのアカウントの権限で決まる。プレースホルダーで命令と値を分けて渡し、権限を絞る。</span></a></li>
+            <li><a href="ch12-04.html"><span class="recap__no">12.4</span><span class="recap__title">クロスサイトスクリプティング</span><span class="recap__text">値が狙われたサイトのページの中でスクリプトとして動く。格納型は管理画面の管理者も狙う。表示する場所に合わせてエスケープし、CSPとHttpOnly属性を重ねる。</span></a></li>
+            <li><a href="ch12-05.html"><span class="recap__no">12.5</span><span class="recap__title">クロスサイトリクエストフォージェリ</span><span class="recap__text">別のサイトから、本人のブラウザーに意図しないリクエストを送らせる。トークン、送り元の確認、SameSite属性、重要な操作の前の再認証を組み合わせる。</span></a></li>
+            <li><a href="ch12-06.html"><span class="recap__no">12.6</span><span class="recap__title">OSコマンドインジェクション</span><span class="recap__text">値がサーバーの別のコマンドとして動き、被害がサーバー全体に広がりうる。OSのコマンドを呼ばずに専用の機能を使い、Webアプリのアカウントの権限を絞る。</span></a></li>
+            <li><a href="ch12-07.html"><span class="recap__no">12.7</span><span class="recap__title">ディレクトリトラバーサル</span><span class="recap__text">外から届いた値で場所を組み立てる作りを突き、決めたフォルダーの外のファイルを読ませる。番号で一覧から選び、組み立てた後の場所を確かめる。</span></a></li>
+            <li><a href="ch12-08.html"><span class="recap__no">12.8</span><span class="recap__title">ファイルアップロードの悪用</span><span class="recap__text">サーバー、ほかの利用者、受け取った社員が狙われる。種類、名前、大きさ、置き場所、取り出し方、検査を重ね、届いたファイルの開き方まで決める。</span></a></li>
+            <li><a href="ch12-09.html"><span class="recap__no">12.9</span><span class="recap__title">認証・認可の不備</span><span class="recap__text">本人であることは確かめても、そのデータや機能を使ってよいかを確かめていない不備が多い。操作のたびにサーバーで持ち主と権限を確かめ、二つのアカウントで検証する。</span></a></li>
+            <li><a href="ch12-10.html"><span class="recap__no">12.10</span><span class="recap__title">セッション管理の不備</span><span class="recap__text">セッションIDの作り方、作り直し、渡し方、終わらせ方のどこでも不備が起こる。ログインのときに作り直し、ログアウトではサーバーで無効にする。</span></a></li>
+            <li><a href="ch12-11.html"><span class="recap__no">12.11</span><span class="recap__title">サーバーサイドリクエストフォージェリ</span><span class="recap__text">サーバーを中継役にして、社内やクラウドの内側に手を伸ばす。機能の必要性を見直し、宛先を許可したものに限り、メタデータの窓口と権限を守る。</span></a></li>
+            <li><a href="ch12-12.html"><span class="recap__no">12.12</span><span class="recap__title">APIに対する攻撃</span><span class="recap__text">APIはデータに近く、自動で大量に呼べ、古い版が残りやすい。データ、項目、機能の単位で権限を確かめ、量に上限を設け、一覧を作る。</span></a></li>
+            <li><a href="ch12-13.html"><span class="recap__no">12.13</span><span class="recap__title">OWASP Top 10の活用</span><span class="recap__text">主なリスクを見渡し、意識をそろえるための資料で、要件や検査の基準ではない。ASVSやIPAの資料と使い分け、頼む側も発注と受け入れで確かめる。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>Webアプリケーションへの攻撃は、Webアプリケーションのどこを突くのでしょうか。Webアプリケーションを自分では作らない会社は、何を確かめて受け取ればよいのでしょうか。</p>
+          <p>Webアプリケーションへの攻撃の多くは、<b>信頼境界を越えて届いたものの扱い</b>を突きます。一つは、外から届いた値が、渡した先で命令や場所として働いてしまう<b>値の扱いの誤り</b>です（12.2〜12.8、12.11）。もう一つは、境界を越えるときに、相手が誰で、何をしてよいのかを確かめていない<b>確認の抜け</b>です（12.5、12.9、12.10、12.12）。どちらも、画面の見た目からはわかりません。</p>
+          <p>作らない会社が確かめることは、<span class="marker">入口を書き出し、入口ごとの確認の項目を発注と受け入れに組み込み、許可と範囲を決めた診断で確かめ、公開した後も更新と記録を続ける</span>ことです。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表12-29　攻撃が突く場所と、あおば商事が確かめたこと</caption>
+              <thead>
+                <tr><th scope="col">攻撃が突く場所</th><th scope="col">主な攻撃</th><th scope="col">あおば商事が確かめたこと</th><th scope="col">学んだ節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">入口の全体</th><td>―</td><td>リニューアルの構成を部品に分けて描き、外から値が届く入口を書き出した。欄ごとに許可する形を決め、渡す先ごとに処理することを改修の確認項目に加えた</td><td>12.1、12.2</td></tr>
+                <tr><th scope="row">データベースへの命令</th><td>SQLインジェクション</td><td>製品検索に届いた試行に成功の跡がないことを確かめた。すべての問い合わせでプレースホルダーを使い、製品の表と問い合わせの表でアカウントを分けた</td><td>12.3</td></tr>
+                <tr><th scope="row">ページの表示</th><td>クロスサイトスクリプティング</td><td>問い合わせを表示する管理画面も含めて自動の置き換えを確かめ、CSPの設定のために外部の部品の一覧を作り直した</td><td>12.4</td></tr>
+                <tr><th scope="row">ブラウザーが送るリクエスト</th><td>CSRF</td><td>マイページの状態を変える操作でフレームワークの対策を有効にし、メールアドレスの変更の前にパスワードの再入力を求めた</td><td>12.5</td></tr>
+                <tr><th scope="row">サーバーのコマンドとファイル</th><td>OSコマンドインジェクション、ディレクトリトラバーサル、ファイルアップロードの悪用</td><td>変換はライブラリで行い、ファイル名はサーバーが作った名前にした。ダウンロードは番号で選ぶ作りにした。アップロードは種類と大きさを絞り、実行されない場所に置いて検査を通した</td><td>12.6〜12.8</td></tr>
+                <tr><th scope="row">本人と権限の確認</th><td>認証・認可の不備、セッション管理の不備</td><td>二つのテスト用のアカウントで、ほかの取引先の見積書が見えた不備を直した。ログインのときにセッションIDを作り直し、ログアウトでサーバーのセッションを無効にした</td><td>12.9、12.10</td></tr>
+                <tr><th scope="row">サーバーが送るリクエスト</th><td>SSRF</td><td>参考URLのプレビューの機能を作らないことにし、メタデータの窓口をトークンが必要な方式にする設定を依頼した</td><td>12.11</td></tr>
+                <tr><th scope="row">画面の裏の入口</th><td>APIへの攻撃</td><td>APIが返す項目を許可リストにし、古い版を公開しないことにした。APIと連携の一覧を作り、見積もり依頼に件数の上限を設けた</td><td>12.12</td></tr>
+                <tr><th scope="row">受け取り方と続け方</th><td>OWASP Top 10の全体</td><td>分類ごとの確認表を作り、許可と範囲を決めた診断を受けるため、公開を1か月遅らせた。WAFはCDNと合わせて次の契約の更新で検討する</td><td>12.13</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「マイページの画面には、ログインした取引先の見積もりしか出ないのだから、ほかの会社の見積もりが見られることはないよね」と言いました。確かに、一覧の画面にはその取引先の見積もりしか出ていませんでした。しかし、詳しい画面のURLの番号を書き換えると、ほかの取引先の見積書が表示されました（12.9）。画面の裏のAPIは、画面に表示していない社内向けのメモまで返していました（12.12）。</p>
+          <p><b>画面に出ないことと、見られないことは違います。</b>見た目と使いやすさの確認に加えて、外から届く値と、操作のたびの確認を、頼む側も項目として確かめることで、Webアプリケーションを安全に受け取れます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>信頼境界</dt><dd>管理する人や、信頼できる度合いが変わる境目。外から届いたものは、確かめるまで信頼しない。<span class="terms__ref"><a href="ch12-01.html#boundary">12.1</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>入力値検証</dt><dd>外から届いた値が受け付けてよい形かを、使う前にサーバー側で、許可する形を決めて確かめること。<span class="terms__ref"><a href="ch12-02.html#allowlist">12.2</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>SQLインジェクション</dt><dd>外から届いた値が、データベースへの命令の一部として働いてしまう問題を突く攻撃。<span class="terms__ref"><a href="ch12-03.html#how">12.3</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>プレースホルダー</dt><dd>命令の中の値を入れる場所の印。命令の形と値を分けて渡し、値が命令として働かないようにする。<span class="terms__ref"><a href="ch12-03.html#defend">12.3</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>クロスサイトスクリプティング</dt><dd>外から届いた値が、狙われたサイトのページの中でスクリプトとして動いてしまう問題を突く攻撃。<span class="terms__ref"><a href="ch12-04.html#how">12.4</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>クロスサイトリクエストフォージェリ</dt><dd>ログインした利用者のブラウザーに、別のサイトから本人の意図しないリクエストを送らせる攻撃。<span class="terms__ref"><a href="ch12-05.html#how">12.5</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>OSコマンドインジェクション</dt><dd>Webアプリが呼ぶOSのコマンドに入れた値が、別のコマンドとして動いてしまう問題を突く攻撃。<span class="terms__ref"><a href="ch12-06.html#how">12.6</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>ディレクトリトラバーサル</dt><dd>外から届いた値でファイルの場所を組み立てる作りを突き、決めたフォルダーの外のファイルを読み書きさせる攻撃。<span class="terms__ref"><a href="ch12-07.html#how">12.7</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>Webシェル</dt><dd>Webサーバーに置かれ、外から命令を受け付けて実行するプログラム。<span class="terms__ref"><a href="ch12-08.html#webshell">12.8</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>IDOR</dt><dd>利用者が指定した番号などで、ほかの人のデータに直接届いてしまう認可の不備。APIではBOLAとも呼ぶ。<span class="terms__ref"><a href="ch12-09.html#authz">12.9</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>セッション固定</dt><dd>ログインの前後でセッションIDが変わらない作りを突き、攻撃者が決めたIDで利用者にログインさせる攻撃。<span class="terms__ref"><a href="ch12-10.html#fixation">12.10</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>SSRF</dt><dd>Webアプリのサーバーに、攻撃者の代わりに社内やクラウドの内側などへリクエストを送らせる攻撃。<span class="terms__ref"><a href="ch12-11.html#how">12.11</a> → 第18章</span></dd></div>
+            <div class="terms__item"><dt>OWASP API Security Top 10</dt><dd>APIに特有の主なリスクの一覧。確認時点の最新は2023年版。<span class="terms__ref"><a href="ch12-12.html#top10">12.12</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>OWASP Top 10</dt><dd>Webアプリの最も重大なリスクをまとめた、意識を高めるための資料。確認時点の最新は2025年版。<span class="terms__ref"><a href="ch12-13.html#what">12.13</a> → 第20章・第28章</span></dd></div>
+            <div class="terms__item"><dt>ASVS</dt><dd>Webアプリのセキュリティの要件と検証の基準をまとめたOWASPの資料。確認時点の最新は5.0.0。<span class="terms__ref"><a href="ch12-13.html#use">12.13</a> → 第20章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第12章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の攻撃と、外から届いた値が渡される先の組み合わせとして、正しいものはどれですか。<br>① SQLインジェクション　② クロスサイトスクリプティング　③ OSコマンドインジェクション</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① HTMLのページ　② データベースへの命令　③ ファイルの場所</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① データベースへの命令　② HTMLのページ　③ サーバーのシェル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① サーバーのシェル　② 別のサーバーへのリクエスト　③ データベースへの命令</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　どれも、値が渡した先で命令として働いてしまうインジェクションです。渡す先が違うため、必要な処理も違います。<a href="ch12-02.html#output">→ 12.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">WAFを導入すれば、Webアプリケーションの作りの誤りを直さなくても、SQLインジェクションやクロスサイトスクリプティングは防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　WAFは被害を小さくする保険的な対策で、見落としがあります。根本的な対策は、命令と値を分けて渡すことや、表示する場所に合わせたエスケープです。<a href="ch12-02.html#layers">→ 12.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CSRFとSSRFの違いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>CSRFもSSRFも、攻撃者のスクリプトが、狙われたサイトのページの中で動く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>CSRFではサーバーが、SSRFでは利用者のブラウザーが、意図しないリクエストを送らされる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>CSRFでは利用者のブラウザーが、SSRFではWebアプリのサーバーが、意図しないリクエストを送らされる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　CSRFは本人のCookieが付くことを、SSRFはサーバーが内側に届くことを悪用します。<a href="ch12-05.html#how">→ 12.5</a>・<a href="ch12-11.html#how">12.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">マイページの見積書の一覧には自社の分だけが表示されますが、詳しい画面のURLの番号を書き換えると、ほかの取引先の見積書が表示されることが、検証用の環境でわかりました。最も適切な直し方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>見積書を扱うすべての画面とAPIで、共通の仕組みで、ログインしている取引先のものかを毎回確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>番号を推測しにくい長い値に変えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>画面のアドレスバーを表示しないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　番号を推測しにくくしても、認可の確認の代わりにはなりません。APIでも同じ確認が必要です。<a href="ch12-09.html#defend">→ 12.9</a>・<a href="ch12-12.html#top10">12.12を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の見積もり依頼のフォームでは、取引先が図面のファイルを送れます。届いたファイルは営業部の社員が開きます。対策の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>届いた名前のまま公開されるフォルダーに置き、社員には「怪しいファイルは開かないように」と伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>拡張子が「.pdf」であることだけを確かめ、ほかは確かめない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>種類と大きさを絞り、サーバーが作った名前で実行されない場所に置き、マルウェアの検査を通したファイルだけを社員が取り出せるようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　サーバー、ほかの利用者、受け取った社員のそれぞれを守るため、対策を重ねます。個人の注意だけに頼りません。<a href="ch12-08.html#defend">→ 12.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Webアプリケーションの制作を外部に頼む会社が、OWASP Top 10を使う方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>主なリスクを関係者で見渡す共通の言葉として使い、要件や検証にはASVSなどを使って、発注と受け入れの確認項目に組み込む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>10項目に当てはまらないことを制作会社に口頭で確かめれば、安全だと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>作るのは制作会社なので、頼む側は使わない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　Top 10は意識を高めるための資料で、要件や検査の基準ではありません。頼む側も、何を確かめて受け取るかを決めます。<a href="ch12-13.html#use">→ 12.13を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分の個人のパソコンのブラウザーと、自分が個人で使っているサービスのアカウント</b>で行うことを前提にしています。どの課題も、表示を確かめて書き出すだけです。値の書き換え、リクエストの送り直し、この章の攻撃に当たる入力の試み、設定の変更は行いません。ほかの人のアカウントやWebサイトを調べる課題ではありません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>自分が使っているサービスでも、URLやリクエストの番号や値を書き換えて送ったり、入力欄に攻撃に当たる文字を入れたりしてはいけません。許可なくほかの人のデータに触れたり、法律に触れたりするおそれがあります（12.1、12.9）。会社の端末やアカウントで行う場合は、事前に情報システム担当者の許可を得てください。開発者ツールの画面には、Cookieの値、セッションID、トークン、アカウントの番号が表示されます（<a href="ch04-04.html#risk">4.4</a>）。書き写したり、スクリーンショットを人に見せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のログインのCookieの属性を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>セッションIDを運ぶCookieに、どのような属性が付いているかを、自分のアカウントで確かめる（12.4、12.5、12.10）</dd>
+              <dt>対象</dt><dd>自分のパソコンのブラウザーと、自分が個人で使っている、ログインするサービス</dd>
+              <dt>手順</dt><dd>①ブックマークや公式アプリからサービスを開き、ログインする　②開発者ツール（F12キーなど）を開き、「アプリケーション」や「ストレージ」のタブで、そのサイトのCookieの一覧を表示する　③Cookieの名前と、Secure、HttpOnly、SameSiteの欄の表示を書き出す。値の欄は書き写さない</dd>
+              <dt>確認すること</dt><dd>名前から、ログインの状態を運んでいそうなCookieを探し、Secure、HttpOnly、SameSiteが付いているかを見る。SameSiteの欄が空のときは、ブラウザーによって扱いが違うことを思い出す（12.5）。Cookieの削除や値の編集はしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>画面の裏で呼ばれているAPIを見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>画面に表示されている内容と、画面の裏でAPIが返しているデータが別であることを、自分のアカウントで確かめる（12.9、12.12）</dd>
+              <dt>対象</dt><dd>自分が個人で使っているサービスの、自分のアカウントの設定や注文の履歴などの画面</dd>
+              <dt>手順</dt><dd>①開発者ツールの「ネットワーク」のタブを開き、表示の種類を「Fetch/XHR」などに絞る　②その画面を読み込み直す　③一覧のリクエストを一つ選び、URLの形と、「レスポンス」や「プレビュー」に表示される項目の名前を書き出す</dd>
+              <dt>確認すること</dt><dd>URLやレスポンスの中に、自分のアカウントや注文を指す番号があるか。レスポンスの項目のうち、画面には表示されていないものがあるか。サービスは、この番号が自分のものかを毎回サーバーで確かめる必要があることを考える。番号を書き換えて送ったり、リクエストを送り直したりはしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>Webサイトの制作を頼むときの確認表を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>Webアプリケーションを頼む側として、何を確かめて受け取るかを、自分の言葉でまとめる（12.13）</dd>
+              <dt>対象</dt><dd>机上の課題。自分が管理するWebサイトやブログがあれば、それを題材にする。なければ、架空の会社の「問い合わせフォームとログインのあるWebサイト」を題材にする</dd>
+              <dt>手順</dt><dd>①題材のサイトの部品と、外から値が届く入口を書き出す（表12-1）　②入口ごとに、確かめる項目を、表12-17、表12-21、表12-25から選ぶ　③表12-28の段階（企画、発注・契約、受け入れ、運用）に分けて並べる　④自分が管理するサイトがある場合は、その管理画面で、ソフトウェアと追加機能の更新の状態と、管理画面のアカウントの一覧を表示して書き出す</dd>
+              <dt>確認すること</dt><dd>確認表の項目が、画面の見た目ではなく、外から届く値と、操作のたびの確認についての項目になっているか。運用の段階の項目（更新、アカウントの棚卸し、記録と警告）が入っているか。管理画面では、表示を見るだけで、更新やアカウントの削除はこの課題では行わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第13章　脆弱性とエクスプロイト</p>
+            <p>第12章では、Webアプリケーションの作りの誤りが、どのように攻撃されるのかを学びました。この章で学んだ問題の多くは、CWE-22のような番号で種類が整理されています。また、あおば商事の管理画面のソフトウェアと追加機能のように、自分で作っていない部品にも、脆弱性が見つかります。</p>
+            <p>第13章では、脆弱性とは何かをあらためて整理し、設計と実装の欠陥、設定の誤り、ゼロデイ脆弱性、CVE・CWE・CVSSによる脆弱性の情報の読み方、PoCとエクスプロイト、パッチ管理と優先順位の付け方、脆弱性が悪用されるまでの流れを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-13.html"><small>PREV</small>12.13 OWASP Top 10の活用</a>
+          <a class="next" href="ch13-index.html"><small>NEXT</small>第13章 脆弱性とエクスプロイト</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

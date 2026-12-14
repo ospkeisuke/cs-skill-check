@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.10 継続的な演習体制 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="演習を一度で終わらせず続ける理由、知らせない演習・パープルの会・検知ルールの自動の確かめ（BASなど）・机上の訓練の組み合わせと頻度、構成の変更や新しい脅威で確かめ直す条件、人を育てる正規の演習の場、演習の決まりと委託先の選び方を学び、あおば商事の続け方と第30章の振り返りを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.10 継続的な演習体制</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.10</span>
+        </div>
+        <h1 class="article-hero__title">継続的な演習体制</h1>
+        <p class="article-hero__lead">演習で直した守りも、構成が変わり、ルールが書き換えられ、攻撃者のやり方が変われば、また気付けなくなります。演習は、一度の催しではなく、確かめ続ける仕組みにして初めて効きます。この節では、演習を続ける体制を学び、第30章を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ続けるのか</a></li>
+            <li><a href="#cadence">確かめ方を組み合わせる</a></li>
+            <li><a href="#triggers">確かめ直すきっかけ</a></li>
+            <li><a href="#people">人を育てる、決まりにする</a></li>
+            <li><a href="#aoba">あおば商事の続け方</a></li>
+            <li><a href="#review">章の振り返り：演習で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ続けるのか</h2></div>
+        <div class="article-content">
+          <p>気付きの力は、何もしなくても少しずつ落ちていきます。</p>
+          <ul class="dot-list">
+          <li><b>環境が変わる</b>：新しい機器、新しいクラウドサービス、ネットワークの区切りの変更で、記録の出どころとルールの前提が変わる</li>
+          <li><b>ルールが変わる</b>：誤検知を減らすための例外やしきい値の変更が、いつの間にか見逃しを生む（23.8）</li>
+          <li><b>人が変わる</b>：担当者やSOCの当番が替わると、手順の理解が薄れる</li>
+          <li><b>攻撃者が変わる</b>：新しい手口、新しく悪用される脆弱性が出る（13章、23.10）</li>
+          </ul>
+          <p>演習は、こうした変化の中で、<span class="marker">気付けるはずのことに、今も気付けるかを、繰り返し確かめる</span>ためのものです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="cadence" aria-labelledby="h-cadence">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cadence">確かめ方を組み合わせる</h2></div>
+        <div class="article-content">
+          <p>知らせない演習は手間がかかるため、何度も行うことはできません。手間の違う確かめ方を組み合わせて、続けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-20　続ける確かめ方の組み合わせの例</caption>
+          <thead><tr><th scope="col">確かめ方</th><th scope="col">確かめること</th><th scope="col">頻度の目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">知らせないレッドチーム演習</th><td>ふだんの体制で、気付き、対応できるか</td><td>年1回程度。体制や構成が大きく変わったとき</td></tr>
+          <tr><th scope="row">パープルの会</th><td>演習の手順や、新しい脅威の手順で、知らせが出るか。直したルールの確かめ直し</td><td>演習の後と、半年ごと</td></tr>
+          <tr><th scope="row">検知の自動の確かめ</th><td>決めた手順を自動で起こし、ルールが今も知らせを出すかを確かめる回帰の確かめ</td><td>月1回、ルールを変えたとき</td></tr>
+          <tr><th scope="row">脅威ハンティング</th><td>ルールをすり抜けたものがないか</td><td>四半期ごとに一つの仮説</td></tr>
+          <tr><th scope="row">机上の訓練と連絡網の訓練（24.13）</th><td>判断の決まりと連絡が働くか</td><td>年1回と半年に1回</td></tr>
+          </tbody></table></div>
+          <p>検知の自動の確かめには、攻撃の手順を安全に自動で再現して守りの効き目を測る製品やサービスがあり、<strong>BAS</strong>（Breach and Attack Simulation）と呼ばれます。MITREのCalderaのように、ATT&amp;CKに基づく自動のエミュレーションを公開の道具として提供しているものもあります。どれも、使う手順の中身と影響を確かめ、検証環境（第27章）で試してから本番で使います。製品を入れること自体が目的ではなく、<b>確かめる手順を決め、結果を見て、直す人がいること</b>が前提です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="triggers" aria-labelledby="h-triggers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-triggers">確かめ直すきっかけ</h2></div>
+        <div class="article-content">
+          <p>決まった頻度のほかに、次のようなときは、関係する手順を確かめ直します。</p>
+          <ul class="dot-list">
+          <li>ネットワークの構成、端末の設定の基準、記録の送り先を変えたとき（13.3の機器を入れるときの確認表に「関係する検知ルールの確かめ」を加える）</li>
+          <li>検知ルールの条件や例外を変えたとき</li>
+          <li>相談先の契約や当番の体制、SIEMやEDRの製品が替わったとき（第34章）</li>
+          <li>自社に関係の深い新しい手口の注意喚起が出たとき（23.10）</li>
+          <li>インシデントの振り返りで、気付きのすき間が見つかったとき（24.12）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="people" aria-labelledby="h-people">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-people">人を育てる、決まりにする</h2></div>
+        <div class="article-content">
+          <figure class="figure figure--image" data-img="images/ch30/ch30-10-cycle.png">
+          <figcaption><span>図30-4</span>演習を続ける輪</figcaption>
+          <div class="figure__ph" role="img" aria-label="円を描く矢印の輪に、四つの場面が順に並んでいる。一つめは、脅威の情報と会社のリスクの紙を見ながら、簡略な人物たちが筋書きを作っている場面。二つめは、赤い札の人物が手順を行い、青い札の人物が画面を見ている場面。三つめは、赤い札と青い札の人物が並んで座り、記録を一緒に見て書き込んでいる場面。四つめは、直した手順書を棚に戻し、次の予定を暦に書き込んでいる場面。輪の中央には、会社の建物の小さな模型がある。"><span class="en">IMAGE</span>画像準備中：ch30-10-cycle.png</div>
+          <p class="figure__note">シナリオを作り、演習で確かめ、パープルで直し、決まりと手順書に戻して、次の確かめの予定を立てる。この輪を回し続けることが、演習の体制です。</p>
+          </figure>
+          <p>演習は、守る人を育てる場でもあります。担当者やSOCのアナリストは、演習とパープルの会を通じて、手口と記録の結び付きを身に付けます。自社の環境のほかに、正規の演習の場で学ぶ方法もあります。たとえば、NICTが行うCYDERは、組織がサイバー攻撃を受けたときの一連の対応を、ロールプレイの形で体験できる演習です。参加の条件は、NICTのWebサイトで確かめます。競技の形で技術を学ぶCTFも、主催者が用意した環境の中だけで行う正規の学びの場です。</p>
+          <p>演習のルール（表30-4、表30-5）、ホワイトチームの決め方、事業者に求める条件は、会社の決まりとして文書にします。検証環境の決まり（27.9）や診断の取り決め（28.2）と並べて、規程の体系の中に位置付ける方法は第32章、演習を頼む事業者の選び方と契約は第34章、演習を担う専門職の仕事は第37章、演習の結果を経営の指標や成熟度に結び付ける方法は第41章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の続け方</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「一度攻めてもらって終わり」ではなく、輪を回す</p>
+          <p>総務部長と担当者は、表30-20をもとに、あおば商事の続け方を決め、社長の承認を得ました。</p>
+          <ul class="dot-list">
+          <li><b>知らせない演習</b>：年1回。次回は、社長をホワイトチームにし、表22-4の別のシナリオ（IdPの管理者のアカウントの乗っ取り）から手順を選ぶ。事業者は、手順の細部を毎回変える</li>
+          <li><b>パープルの会</b>：演習の後と、半年ごと。23.12の見逃しの確かめ（AB-01〜AB-09）をこの会で行う</li>
+          <li><b>検知の自動の確かめ</b>：BASの製品は今は入れない。相談先が、無害なテスト用の操作で毎月AB-06とAB-08の知らせを起こし、結果を月次の報告に載せる。製品の導入は、次のEDRの契約の更新のときに比べる</li>
+          <li><b>脅威ハンティング</b>：四半期ごとに一つの仮説（30.3）</li>
+          <li><b>確かめ直すきっかけ</b>：13.3の機器を入れるときの確認表と、規則の一覧の変更の手順に「関係する検知ルールの確かめ」を加える</li>
+          <li><b>人を育てる</b>：担当者が、正規の演習の場で、インシデント対応のロールプレイに参加する計画を立てる</li>
+          </ul>
+          <p>社長は、章の導入で言ったことを振り返りました。「相談先を負かせば勝ちで、表を全部緑にすれば完璧だと思っていた。でも、本当に知りたかったのは、うちが攻められたとき、誰がいつ気付いて、どう止められるかだった。それを、毎年確かめて、直し続けるんだな」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：演習で決めること</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表30-21　演習で決めることと、あおば商事が行ったこと</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">考え方</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">誰がどの役か</th><td>レッド、ブルー、ホワイトに分け、勝ち負けにしない</td><td>事業者がレッド、相談先と担当者がブルー、総務部長らがホワイト（表30-2）</td><td>30.1</td></tr>
+          <tr><th scope="row">何をどう確かめるか</th><td>気付きと対応を、本番で、無害に、知らせずに確かめる</td><td>演習用の足場と決めごと（表30-5）</td><td>30.2</td></tr>
+          <tr><th scope="row">ブルーの動き</th><td>記録・知らせ・見極め・伝える・止める。仮説から探すハンティング</td><td>初めてのハンティング（表30-7）</td><td>30.3</td></tr>
+          <tr><th scope="row">どう直すか</th><td>手順ごとに、行う・見る・直す・もう一度行う。手順に合わせすぎない</td><td>パープルの会の進め方（表30-9）</td><td>30.4</td></tr>
+          <tr><th scope="row">何を想定するか</th><td>自社に関係の深い脅威、リスクのシナリオ、自社で起きたことを重ねる</td><td>S1・S2の9手順（表30-11）</td><td>30.5</td></tr>
+          <tr><th scope="row">どこにすき間があるか</th><td>どの段で止まったかで表し、直す相手を決める</td><td>見極め、ルール、条件、記録のすき間（表30-13）</td><td>30.6</td></tr>
+          <tr><th scope="row">会社全体でどう見るか</th><td>ATT&amp;CKの技術の地図。全部緑やカバー率を目標にしない</td><td>9つの技術の評価（表30-15）</td><td>30.7</td></tr>
+          <tr><th scope="row">どう測るか</th><td>割合と時間と言葉。個人の成績にせず、条件を書き添える</td><td>演習の指標（表30-17）</td><td>30.8</td></tr>
+          <tr><th scope="row">どう改善につなげるか</th><td>持ち主・期限・確かめ方を決め、確かめ直し、決まりに戻す</td><td>AB-08・AB-09と手順書の改善、確かめ直し（表30-19）</td><td>30.9</td></tr>
+          <tr><th scope="row">どう続けるか</th><td>確かめ方を組み合わせ、きっかけで確かめ直し、人を育てる</td><td>年1回の演習、半年ごとのパープル、毎月の確かめ</td><td>30.10</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>環境、ルール、人、攻撃者が変わるため、気付きの力は何もしないと落ちていく。演習は確かめ続ける仕組みにして初めて効く</li>
+            <li>知らせない演習、パープルの会、検知の自動の確かめ、脅威ハンティング、机上の訓練を、手間に合わせて組み合わせる</li>
+            <li>BASなどの自動の確かめは、手順の中身と影響を確かめてから使い、結果を見て直す人がいることが前提</li>
+            <li>構成やルールの変更、契約や製品の交代、新しい手口の注意喚起、インシデントの振り返りを、確かめ直すきっかけにする</li>
+            <li>演習は人を育てる場でもある。正規の演習の場も使い、演習のルールは会社の決まりとして文書にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>継続的な演習体制<small>continuous exercise program</small></dt><dd>シナリオ作り、演習、パープルでの改善、決まりへの反映、次の予定を、繰り返し回す仕組み。</dd></div>
+            <div class="terms__item"><dt>BAS<small>Breach and Attack Simulation</small></dt><dd>攻撃の手順を安全に自動で再現し、守りの効き目を繰り返し測る製品やサービス。</dd></div>
+            <div class="terms__item"><dt>回帰の確かめ<small>regression testing</small></dt><dd>変更の後も、決めた手順で知らせが出るかを繰り返し確かめること。<span class="terms__ref">→ 第21章を参照</span></dd></div>
+            <div class="terms__item"><dt>正規の演習の場<small>authorized exercise environment</small></dt><dd>主催者が用意し、決めた環境の中だけで攻撃と対応を学ぶ場。インシデント対応の演習やCTFなど。<span class="terms__ref">→ 第40章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習を一度で終わらせず、続ける必要がある理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>演習の事業者との契約が年単位だから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>一度目の演習の結果は、必ず間違っているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>環境、ルール、人、攻撃者が変わり、気付けていたことに気付けなくなることがあるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　変化の中で、今も気付けるかを繰り返し確かめます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">手間の違う確かめ方を組み合わせる例として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>知らせない演習は年1回程度、パープルの会は演習の後と半年ごと、検知の自動の確かめは月1回</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>知らせない演習を毎週行い、ほかは行わない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>自動の確かめの製品を入れれば、演習も訓練も要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　それぞれ確かめられることが違うため、組み合わせます。<a href="#cadence">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">BASの製品を入れれば、手順を決めたり結果を見て直したりする人がいなくても、気付きの力は保たれる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　確かめる手順を決め、結果を見て、直す人がいることが前提です。<a href="#cadence">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">出入口の機器の規則を変えて、サーバーの区画への通信の許可を一つ加えました。演習の体制の面から、最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>次の年の知らせない演習まで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>関係する検知ルール（たとえばAB-01）が、今も知らせを出すかを確かめ直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>規則の変更は監視に関係しないので、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　構成やルールの変更は、確かめ直すきっかけです。<a href="#triggers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、次の知らせない演習について決めたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>同じシナリオと同じ手順を、毎年まったく同じに繰り返す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ホワイトチームを置かずに行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社長をホワイトチームにし、表22-4の別のシナリオから手順を選び、事業者は手順の細部を毎回変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　総務部長の判断も確かめられるようにし、手順に合わせすぎないようにします。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>机上の訓練と連絡網の訓練：<a href="ch24-13.html">24.13 インシデント対応訓練</a></li>
+              <li>検証環境の決まり：<a href="ch27-09.html">27.9 法的・倫理的な注意点</a></li>
+              <li>演習の決まりと規程の体系：第32章「セキュリティポリシーと規程」</li>
+              <li>演習を頼む事業者の選び方と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>レッドチーム、SOCアナリストの仕事：第37章「セキュリティ専門職を知る」</li>
+              <li>演習の結果と成熟度：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>これで、第30章の節はすべてです。章末ページで、第30章全体を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Caldera」（MITRE、https://caldera.mitre.org/、2026年12月10日確認）：ATT&amp;CKに基づく自動の攻撃者のエミュレーションの公開の道具であり、レッドチーム、パープルチーム、守りの効き目の確かめに使われること。MITREがApache Incubatorに提供したこと。製品名は、考え方を理解するための例として挙げています</li>
+            <li>「Purple Team Exercise Framework（PTEF）」（SCYTHE、v4、https://github.com/scythe-io/purple-team-exercise-framework、2026年12月10日確認）：続けて行うパープル、自動の回帰の確かめ、BASとの組み合わせ</li>
+            <li>「CYDER ナショナルサイバートレーニングセンター」（NICT、https://cyder.nict.go.jp/、2026年12月10日確認）：サイバー攻撃を受けたときの一連の対応をロールプレイの形で体験できる演習であること</li>
+            <li>「SP 800-84 Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities」（NIST、2006年9月、https://csrc.nist.gov/pubs/sp/800/84/final、24.13で参照）：試験、訓練、演習を計画的に続ける考え方</li>
+            <li>表30-20、表30-21は、この本で整理したものです。BASは、一般的に使われる呼び方として示しています。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-09.html"><small>PREV</small>30.9 改善計画への反映</a>
+          <a class="next" href="ch30-summary.html"><small>NEXT</small>第30章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

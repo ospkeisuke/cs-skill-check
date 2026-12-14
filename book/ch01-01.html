@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 情報セキュリティとサイバーセキュリティ | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティとサイバーセキュリティが、それぞれ何を守る考え方なのか、二つの重なりと違い、両方の視点が必要な理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.1 情報セキュリティとサイバーセキュリティ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.1</span>
+        </div>
+        <h1 class="article-hero__title">情報セキュリティとサイバーセキュリティ</h1>
+        <p class="article-hero__lead">「情報セキュリティ」と「サイバーセキュリティ」は、どちらもよく耳にする言葉です。二つはほとんど同じ意味で使われることもありますが、守る範囲の考え方に違いがあります。この節では、二つの言葉が指すものを整理し、この資料で扱う範囲を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#words">二つの言葉が指すもの</a></li>
+            <li><a href="#overlap">重なる部分と、違う部分</a></li>
+            <li><a href="#both">両方の視点が必要な理由</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="words" aria-labelledby="h-words">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-words">二つの言葉が指すもの</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">情報セキュリティ</h3>
+          <p><strong>情報セキュリティ</strong>は、情報を守ることそのものを指す言葉です。情報セキュリティの国際規格（ISO/IEC 27000シリーズ）では、情報の機密性、完全性、可用性を維持することと説明されています。この三つの性質は、1.3で詳しく学びます。</p>
+          <p>ここで大切なのは、守る対象が「情報」であり、その情報がどんな形で存在しているかは問わないという点です。パソコンの中のデータだけでなく、紙の書類、人が覚えている知識、会話で伝えられる内容も、守る対象に含まれます。</p>
+
+          <h3 class="article-h3">サイバーセキュリティ</h3>
+          <p><strong>サイバーセキュリティ</strong>は、コンピューターやネットワークでつながった空間（サイバー空間）を中心に、情報とシステムを守ることを指す言葉です。日本では、2014年に制定されたサイバーセキュリティ基本法が、電子的に記録・送受信される情報の安全を管理することや、情報システムと通信ネットワークの安全性と信頼性を確保することを、サイバーセキュリティの内容として定めています。</p>
+          <p>サイバーセキュリティでは、情報そのものに加えて、システムやネットワークが<span class="marker">止まらずに動き続けること</span>も重視されます。電力、交通、通信など、社会を支えるサービスの多くがネットワークに依存しているためです。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-2　二つの言葉の比べ方</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col">情報セキュリティ</th><th scope="col">サイバーセキュリティ</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">中心となる対象</th><td>情報（形を問わない）</td><td>サイバー空間の情報とシステム</td></tr>
+                <tr><th scope="row">含まれる例</th><td>紙の書類、会話、人の知識、電子データ</td><td>コンピューター、ネットワーク、クラウド、電子データ</td></tr>
+                <tr><th scope="row">よく使われる場面</th><td>社内の規程、情報の管理、規格への対応</td><td>サイバー攻撃への備え、国や社会のインフラの防御</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="overlap" aria-labelledby="h-overlap">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-overlap">重なる部分と、違う部分</h2></div>
+        <div class="article-content">
+          <p>二つの言葉は、別々のものではなく、大きく重なり合っています。現在の会社の情報の多くは電子データとして扱われるため、実際の対策の多くは両方に当てはまります。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図1-2</span>情報セキュリティとサイバーセキュリティの重なり</figcaption>
+            <img class="figure__img" src="images/ch01/ch01-01-overlap.png" width="1600" height="900" alt="二つの円が大きく重なっている図。左の円には紙の書類や会話をする人、右の円にはサーバーやネットワーク機器、重なった中央部分にはノートパソコンやクラウドのアイコンが描かれている。">
+            <p class="figure__note">重なった中央の部分が、電子データとしてやり取りされる情報です。現在の会社の対策の多くは、ここに含まれます。</p>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-3　出来事の例と、主に関わる考え方</caption>
+              <thead>
+                <tr><th scope="col">出来事の例</th><th scope="col">主に関わる考え方</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">顧客名簿を印刷した紙を、電車に置き忘れた</th><td>情報セキュリティ</td></tr>
+                <tr><th scope="row">取引先との会話を、飲食店で周りの人に聞かれた</th><td>情報セキュリティ</td></tr>
+                <tr><th scope="row">マルウェアに感染し、顧客データを盗まれた</th><td>両方</td></tr>
+                <tr><th scope="row">自社のWebサイトに大量の通信を送られ、表示できなくなった</th><td>両方（特にシステムが動き続けることの問題）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>セキュリティは、パソコンやネットワークの話だけだ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>紙の書類の置き忘れや、会話からの情報の漏れも、情報セキュリティの問題です。守る対象は「情報」であり、形を問いません。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="both" aria-labelledby="h-both">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-both">両方の視点が必要な理由</h2></div>
+        <div class="article-content">
+          <p>実際の攻撃や事故は、サイバー空間と現実の空間をまたいで起きることがあります。たとえば、攻撃者が取引先を名乗って電話をかけ、相手を信用させてからメールで偽のファイルを送る、という手口があります。電話という現実のやり取りと、メールというサイバー空間のやり取りが組み合わされています。</p>
+          <p>また、ノートパソコンの盗難は物理的な出来事ですが、被害は中のデータの漏えいという形で現れます。<span class="marker">どちらか一方の視点だけでは、見落としが生まれます</span>。</p>
+
+          <h3 class="article-h3">この資料で扱う範囲</h3>
+          <p>この資料の題名にある「ITセキュリティ」は、ITを使う場面を中心に、情報セキュリティとサイバーセキュリティの両方を扱う意味で使います。中心はコンピューター、ネットワーク、Web、クラウドの守り方ですが、紙の扱い、人の行動、組織のルール、経営の判断も含めて学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">「サイバー攻撃」だけを見ていると</p>
+              <p>社長から「サイバー攻撃に備えてほしい」と言われた情報システム担当者は、最初、パソコンとネットワークの対策だけを考えていました。しかし社内を見回すと、営業所では顧客の連絡先を書いた紙の一覧が机の上に置かれ、取引先とのやり取りにはファクスも使われていました。</p>
+              <p>担当者は、守るべきものは「サイバー空間の中のもの」だけではないと気付き、まず社内にどんな情報があるのかを洗い出すことにしました。この作業は、次の節で学ぶ「情報資産」の洗い出しにつながります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>情報セキュリティは、形を問わず情報を守ることを指し、機密性・完全性・可用性の維持として説明される</li>
+            <li>サイバーセキュリティは、サイバー空間の情報とシステムを守ることを指し、システムが動き続けることも重視する</li>
+            <li>二つは大きく重なり合っており、電子データに関わる対策の多くは両方に当てはまる</li>
+            <li>攻撃や事故は現実とサイバー空間をまたいで起きるため、両方の視点が必要である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>情報セキュリティ</dt><dd>形を問わず情報を守ること。情報の機密性・完全性・可用性を維持することとして説明される。<span class="terms__ref">→ 1.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サイバーセキュリティ</dt><dd>サイバー空間の情報と、情報システム・通信ネットワークの安全性と信頼性を確保すること。</dd></div>
+            <div class="terms__item"><dt>サイバー空間</dt><dd>コンピューターやネットワークでつながった、情報がやり取りされる空間。</dd></div>
+            <div class="terms__item"><dt>ISO/IEC 27000シリーズ</dt><dd>情報セキュリティの管理に関する国際規格の集まり。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サイバーセキュリティ基本法</dt><dd>2014年に制定された、日本のサイバーセキュリティの基本となる法律。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">紙の書類は電子データではないため、情報セキュリティの対象には含まれない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　情報セキュリティは、形を問わず情報を守ることです。紙の書類、会話、人の知識も含まれます。<a href="#words">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サイバーセキュリティで、情報そのものに加えて特に重視されることはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>紙の書類を鍵のかかる棚に保管すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>社員どうしの会話の内容を記録すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>システムやネットワークが止まらずに動き続けること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社会を支えるサービスの多くがネットワークに依存しているため、システムが動き続けることも重視されます。<a href="#words">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次の出来事のうち、主に情報セキュリティの問題で、サイバーセキュリティとの関わりが小さいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>顧客名簿を印刷した紙を、電車に置き忘れた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>マルウェアに感染し、顧客データを盗まれた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>Webサイトに大量の通信を送られ、表示できなくなった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　紙の置き忘れは、サイバー空間を通らない情報の漏えいです。BとCは両方に関わります。<a href="#overlap">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先を名乗る電話で信用させた後、メールで偽のファイルを送ってくる手口があります。この手口から言えることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>メールの対策だけをすれば、この手口は防げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>現実のやり取りとサイバー空間のやり取りの両方を見る必要がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>電話はセキュリティの対象外なので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃や事故は、現実とサイバー空間をまたいで起きることがあります。一方の視点だけでは見落としが生まれます。<a href="#both">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>機密性・完全性・可用性の意味：1.3「機密性・完全性・可用性」</li>
+              <li>ISO/IEC 27001、関係する法令：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>守る対象は「情報」です。次の節では、会社の中に、守るべき情報がどんな形で存在しているのかを洗い出します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>ISO/IEC 27000（情報セキュリティマネジメントシステム―用語）。日本ではJIS Q 27000として発行されています。</li>
+            <li>サイバーセキュリティ基本法（平成26年法律第104号）。定義の内容は、この資料の説明のために要約しています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-index.html"><small>PREV</small>第1章 ITセキュリティとは何か</a>
+          <a class="next" href="ch01-02.html"><small>NEXT</small>1.2 守るべき情報資産</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

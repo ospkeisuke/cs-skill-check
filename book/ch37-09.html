@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37.9 クラウドセキュリティ担当者 | 第37章 セキュリティ専門職を知る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドの権限、設定、記録を設計して保つクラウドセキュリティ担当者の仕事を、職業として学びます。利用する側と提供する側の違い、仕事の中身、設定がコードになる時代の働き方、変化の速さへの備えを確かめ、あおば商事の担当者が三者の分担表を、仕事の持ち場として読み直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch37-index.html">第37章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch37-index.html">第37章 セキュリティ専門職を知る</a></li>
+          <li aria-current="page">37.9 クラウドセキュリティ担当者</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第37章 セキュリティ専門職を知る</span>
+          <span class="article-hero__no">SECTION 37.9</span>
+        </div>
+        <h1 class="article-hero__title">クラウドセキュリティ担当者</h1>
+        <p class="article-hero__lead">第18章では、クラウドで利用者が決めて保つことを学び、第21章では、クラウドの環境をコードで管理する方法を学びました。この節では、その仕事を担うクラウドセキュリティ担当者を見ます。同じ「クラウドのセキュリティ」でも、事業者の側と利用者の側で、仕事はどう違うのでしょうか。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">クラウドセキュリティ担当者とは</a></li>
+            <li><a href="#work">利用する側の仕事の中身</a></li>
+            <li><a href="#code">設定がコードになる</a></li>
+            <li><a href="#speed">変化の速さに備える</a></li>
+            <li><a href="#aoba">三者の分担表を、仕事の持ち場として読み直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">クラウドセキュリティ担当者とは</h2></div>
+        <div class="article-content">
+          <p><strong>クラウドセキュリティ担当者</strong>は、クラウドのアカウントと権限、ネットワークの設定、データと鍵、記録と監視を、会社の決まりに沿って設計し、入れ、保つ仕事です。NICE Frameworkには、クラウドだけを名前にしたワークロールはありません（版2.2.0の一覧で確認）。仕事は、設計（Cybersecurity Architecture）、導入と運用（Systems Security Analysis など）、防御（Defensive Cybersecurity）にまたがり、37.1のエンジニアと37.8のアーキテクトの仕事を、クラウドの上で担うものと考えると捉えやすくなります。</p>
+          <p>18.1で学んだとおり、クラウドでは、事業者が守るのは土台で、誰がアカウントを持ち、誰が何をでき、どこまで届き、データと鍵を誰が持ち、何が記録されるかは利用者が決めて保ちます。この分かれ目が、クラウドセキュリティ担当者の働く場所を二つに分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-16　提供する側と利用する側のクラウドセキュリティの仕事</caption>
+          <thead><tr><th scope="col"></th><th scope="col">クラウドの事業者の側</th><th scope="col">利用する会社の側（開発会社や運用の委託先を含む）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">守る範囲</th><td>データセンター、土台の仕組み、サービスそのもの</td><td>自社のアカウント、権限、設定、データ、記録</td></tr>
+          <tr><th scope="row">主な仕事</th><td>土台の脆弱性への対応、安全な初めの設定と道具の提供、事業者としての監視</td><td>IAMの設計、ガードレール、ネットワークの設定、鍵、記録、設定の点検（CSPM）</td></tr>
+          <tr><th scope="row">相手</th><td>多くの利用者</td><td>自社の部署、開発会社、運用の委託先、事業者</td></tr>
+          <tr><th scope="row">本書の章</th><td>第18章（事業者が守ること）</td><td>第18章、第21章</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="work" aria-labelledby="h-work">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-work">利用する側の仕事の中身</h2></div>
+        <div class="article-content">
+          <p>利用する側のクラウドセキュリティ担当者の仕事は、第18章の各節の仕事そのものです。ふだんの仕事は、次の三つにまとめられます。</p>
+          <ul class="dot-list">
+          <li><b>線を引く</b>：組織の全体に、守らせたい決まり（公開の禁止、使わない地域、記録を止めさせない）をガードレールとして置く（18.2）。人と仕組みに、役割ごとの最小限の権限を設計する（18.2、18.7）</li>
+          <li><b>外れに気付く</b>：設定の点検（CSPM）の結果と、記録の知らせを見て、意図しない公開や広すぎる権限を見つける（18.6、18.8）。意図した外れは、理由と見直す日付きで例外にする</li>
+          <li><b>直し方を決めて回す</b>：誰が直すかを分担表で決め、直したことを確かめる。事故のときの初動の手順を用意して訓練する（18.11、18.12）</li>
+          </ul>
+          <p>SaaSでも、同じ考え方で、設定の基準を作り、外れを確かめます（18.9）。SaaSの設定は、IaaSよりも画面が多く、事業者ごとに名前も違うため、事業者の推奨や公的な基準を手がかりにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="code" aria-labelledby="h-code">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-code">設定がコードになる</h2></div>
+        <div class="article-content">
+          <p>クラウドの環境は、画面の操作だけでなく、コードでも作れます（21.4）。コードで管理すると、変更は「誰が、いつ、何を、なぜ変えたか」の記録として残り、レビューと自動の検査を通してから反映できます。クラウドセキュリティ担当者の仕事も、<span class="marker">画面で設定を確かめる仕事から、設定のコードを読み、検査のルールを書き、パイプラインで止める仕事へ</span>と広がっています（第21章）。</p>
+          <p>そのため、クラウドセキュリティ担当者には、クラウドのサービスの知識に加えて、IaCのコードを読む力、スクリプトで確かめを自動にする力（第38章）が求められます。一つのクラウドを深く知ることは大切ですが、事業者ごとに名前が違っても、権限、境界、鍵、記録という考え方は共通です（18.10）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="speed" aria-labelledby="h-speed">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-speed">変化の速さに備える</h2></div>
+        <div class="article-content">
+          <p>クラウドのサービスは、新しい機能が次々に加わり、初めの設定も変わります。18.3で見たように、保存先の公開を初めから許さない設定に変わるなど、利用者にとって安全な方向の変更もあります。一方で、新しい機能には新しい設定の項目があり、知らないうちに広い権限や公開の選択肢が増えることもあります。</p>
+          <ul class="dot-list">
+          <li>使っている事業者の更新の知らせを、決まった人が読み、自社の設定の基準に関係するかを確かめる</li>
+          <li>設定の点検の基準（CISのベンチマークなど）の新しい版が出たら、差を確かめる（18.8）</li>
+          <li>新しいサービスを使う前に、相談の一枚（18.9）と、クラウドを増やす前の確かめ（18.10）を通す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">三者の分担表を、仕事の持ち場として読み直す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「設定を直せる人と、直してよいと決める人は違う」</p>
+          <p>担当者は、18.1で作ったクラウドの事業者・制作会社・あおば商事の三者の分担表を、専門職の持ち場として読み直しました。制作会社には、IaCのコードを書き、配備の仕組みを保つクラウドのエンジニアがいて、相談先は、記録の知らせとCSPMの結果を見ていました。担当者は「閲覧」の役割で記録を見て、設定の変更を承認していました。</p>
+          <p>制作会社のクラウドのエンジニアは、担当者に言いました。「私たちは、設定を直すことはできます。でも、図面の保存先を誰に見せてよいか、どの地域を使ってよいかを、私たちが決めてはいけないと思っています。設定を直せる人と、直してよいと決める人は違います」</p>
+          <p>担当者は、表37-2のクラウドセキュリティ担当者の行に、「制作会社のクラウドのエンジニアと相談先が担う。あおば商事に残るのは、契約者と最上位の管理者であること、ガードレールと設定の基準を決めること、設定の変更を承認すること、三者の分担表の持ち主であること」と書きました。また、事業者の更新の知らせを誰が読むかが分担表に書かれていなかったため、制作会社が読み、あおば商事の設定の基準に関係するものを月次の報告で知らせることを、分担表に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クラウドセキュリティ担当者は、クラウドのアカウントと権限、ネットワーク、データと鍵、記録と監視を、会社の決まりに沿って設計し、入れ、保つ仕事である</li>
+            <li>NICE Frameworkにはクラウドだけのワークロールはなく、エンジニアとアーキテクトの仕事をクラウドの上で担うものと考えると捉えやすい</li>
+            <li>事業者の側は土台を守り、利用する側はアカウント、権限、設定、データ、記録を守る</li>
+            <li>利用する側の仕事は、線を引く、外れに気付く、直し方を決めて回すことで、設定がコードになると、コードを読み検査のルールを書く仕事へ広がる</li>
+            <li>クラウドの変化の速さに備え、更新の知らせを読む人を決め、基準の新しい版との差を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>クラウドセキュリティ担当者<small>cloud security engineer</small></dt><dd>クラウドの権限、設定、データと鍵、記録と監視を、会社の決まりに沿って設計し、入れ、保つ仕事。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ガードレール<small>guardrail</small></dt><dd>組織の全体に置く、守らせたい決まり。公開の禁止や記録を止めさせないことなど。</dd></div>
+            <div class="terms__item"><dt>CSPM<small>Cloud Security Posture Management</small></dt><dd>クラウドの設定を基準に照らして点検し、外れを見つける仕組み。</dd></div>
+            <div class="terms__item"><dt>三者の分担表</dt><dd>クラウドの事業者、委託先、自社のそれぞれが担う仕事を書いた表。持ち主は自社。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">NICE Frameworkの版2.2.0には、「Cloud Security」という名前のワークロールがあり、クラウドの仕事はそれ一つで表せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　クラウドだけを名前にしたワークロールはなく、仕事は複数のワークロールにまたがります。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドの利用する側のクラウドセキュリティ担当者の仕事として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>自社のアカウントの権限とガードレールを設計し、設定の外れに気付いて直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>事業者のデータセンターの入館を管理する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>事業者の土台の仕組みの脆弱性を直す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　土台は事業者が守り、アカウント、権限、設定、データ、記録は利用者が守ります。<a href="#work">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドの環境をコードで管理することの利点として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>権限の設計が要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>事業者が設定の責任を持つようになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>変更が記録として残り、レビューと自動の検査を通してから反映できる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　コードで管理しても、権限の設計と、利用者の責任はなくなりません。<a href="#code">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">使っているクラウドの事業者が、新しい機能を加えたと知らせてきました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>知らせは読まずに、問題が起きたら考える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>決まった人が読み、自社の設定の基準に関係するかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>新しい機能はすべて、すぐに全社で有効にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　新しい機能には、新しい設定の項目や選択肢が増えることがあります。<a href="#speed">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">制作会社のクラウドのエンジニアの話から、担当者が分担表に加えたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>制作会社が設定の基準を自由に決めること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>あおば商事が最上位の管理者を手放すこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>事業者の更新の知らせを制作会社が読み、関係するものを月次の報告で知らせること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　設定を直せる人と、直してよいと決める人は違うという考え方で、決める役割はあおば商事に残しました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>クラウドで利用者が決めて保つこと：<a href="ch18-01.html">18.1 クラウドにおける責任分界</a>、<a href="ch18-08.html">18.8 CSPM・CWPP・CNAPP</a></li>
+              <li>設定をコードで管理する：<a href="ch21-04.html">21.4 Infrastructure as Code</a></li>
+              <li>クラウドの技術と資格：第38章「プロに必要な技術力」、第40章「資格と学習ロードマップ」</li>
+            </ul>
+            <p>ここまでの専門職は、主に技術で守りを担う仕事でした。次の節では、決まり、リスク、法令と約束を管理し、守りが働いているかを確かめるGRC・監査担当者の仕事を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NICE Framework」のワークロールの一覧（CISA NICCS、2026年12月11日確認、https://niccs.cisa.gov/tools/nice-framework）：クラウドだけを名前にしたワークロールがないこと、Cybersecurity Architecture、Systems Security Analysis、Defensive Cybersecurity の説明</li>
+            <li>表37-16は、この資料で整理したものです。クラウドの責任の分かれ目と仕事の中身は第18章・第21章の参考資料によります。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-08.html"><small>PREV</small>37.8 セキュリティアーキテクト</a>
+          <a class="next" href="ch37-10.html"><small>NEXT</small>37.10 GRC・監査担当者</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

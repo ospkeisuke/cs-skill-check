@@ -1,0 +1,134 @@
+@chapter 38|プロに必要な技術力|9|第9部 プロフェッショナルへの道
+@no 38.4
+@file ch38-04.html
+@title Active DirectoryとID管理
+@desc 社内のアカウントと機器をまとめて管理するActive Directoryの仕組み（ドメインコントローラー、グループ、組織単位、グループポリシー、KerberosとNTLM）と、攻撃者に狙われる場所と守り、管理を階層に分ける考え方を学びます。あおば商事が、クラウドのIdPの端末の登録を台帳と突き合わせる場面を見ます。
+@lead 11.10では、侵入した攻撃者が、社内のアカウントと機器をまとめて管理する仕組みの管理者の権限を狙うことを学びました。その仕組みの代表が、Active Directoryです。この節では、Active Directoryの仕組みと、狙われる場所と守りを学び、第17章で学んだIDの管理を、ディレクトリを運用する技術としてとらえ直します。
+@prev ch38-03.html|38.3 ネットワーク設計
+@next ch38-05.html|38.5 クラウドサービス
+@checked 2026年12月11日
+
+== ad | Active Directoryの仕組み
+<p><strong>ディレクトリ</strong>は、ネットワークの上の利用者、コンピューター、グループ、プリンターなどの情報を、階層の形でまとめて持つ仕組みです。MicrosoftのActive Directory Domain Services（以下、Active Directory）は、Windows Serverの機能で、社内のアカウントと機器をまとめて管理するために広く使われています。ログオンの確認と、ディレクトリの中の情報へのアクセス制御も、Active Directoryが受け持ちます。</p>
+<div class="table-wrap"><table>
+<caption>表38-10　Active Directoryの主な要素</caption>
+<thead><tr><th scope="col">要素</th><th scope="col">働き</th><th scope="col">守る側が見ること</th></tr></thead>
+<tbody>
+<tr><th scope="row">ドメインとドメインコントローラー</th><td>ドメインは管理の単位。ドメインコントローラーは、ドメインのディレクトリの情報をすべて持ち、互いに複製し合うサーバー</td><td>一台でも乗っ取られると、ドメイン全体のアカウントと機器に影響する</td></tr>
+<tr><th scope="row">アカウントとグループ</th><td>利用者、コンピューター、サービスのアカウント。権限はグループで付ける</td><td>最も強い権限を持つ組み込みのグループ（Enterprise Admins、Domain Admins、Administrators）の人数</td></tr>
+<tr><th scope="row">組織単位（OU）</th><td>アカウントと機器を部署や役割で分ける入れ物。管理の委任と設定の配布の単位になる</td><td>誰に、どの入れ物の管理を任せているか</td></tr>
+<tr><th scope="row">グループポリシー</th><td>端末と利用者の設定を、入れ物ごとにまとめて配る仕組み（14.9）</td><td>書き換えられる人。書き換えると、多くの端末の設定が一度に変わる</td></tr>
+<tr><th scope="row">認証の方式</th><td>チケットを使うKerberosと、古い方式のNTLM</td><td>NTLMが使われている場所。Kerberosのサービスのアカウントのパスワードの強さ</td></tr>
+</tbody></table></div>
+<p>NTLMについて、Microsoftは2024年6月に、すべての版（LANMAN、NTLMv1、NTLMv2）を、新しい機能の開発をしない「非推奨」とし、Kerberosを先に試すNegotiateへの置き換えを勧めています。NTLMv1は、Windows 11の24H2とWindows Server 2025で取り除かれました。古い方式は、使っている業務の仕組みを調べてから、計画的に減らします。</p>
+
+== attack | 狙われる場所と守り
+<p>Active Directoryの強い権限を手に入れると、社内のほとんどの端末とサーバーを操作できます。そのため、侵入した攻撃者は、横展開（11.10）の行き先として、ここを目指します。Microsoftは、認証情報を盗む攻撃が、常に強い権限を持つアカウント、Active Directoryの強い権限に結び付いたアカウント、ドメインコントローラーなどを狙うと説明しています。</p>
+<div class="table-wrap"><table>
+<caption>表38-11　Active Directoryで狙われる場所と守り</caption>
+<thead><tr><th scope="col">狙われる場所</th><th scope="col">攻撃の形（ATT&amp;CKの例）</th><th scope="col">主な守り</th></tr></thead>
+<tbody>
+<tr><th scope="row">強い権限のグループ</th><td>メンバーのアカウントの認証情報を盗んで入る（T1078）</td><td>人数を絞る。ふだんの作業に使わない。メンバーの変化を記録して知らせる</td></tr>
+<tr><th scope="row">サービスのアカウント</th><td>サービスのチケットを取り出し、手元でパスワードを解く（T1558.003）</td><td>長く推測されにくいパスワードにし、自動で管理される仕組みを使う。権限を必要な分にする</td></tr>
+<tr><th scope="row">ドメインコントローラーの複製の権限</th><td>複製のふりをしてパスワードの情報を取り出す（T1003.006）</td><td>複製の権限を持つアカウントを確かめる。ドメインコントローラーへの管理の入口を絞る</td></tr>
+<tr><th scope="row">グループポリシー</th><td>設定を書き換え、多くの端末に不正な設定や予定の登録を配る（T1484.001）</td><td>書き換えられる人を絞る。変更を記録して確かめる</td></tr>
+<tr><th scope="row">管理の作業をする端末</th><td>ふだんの端末で強い権限のアカウントを使うと、その端末に認証情報が残り、盗まれる</td><td>管理の作業は、メールやWebの閲覧に使わない専用の端末から行う</td></tr>
+</tbody></table></div>
+<p>Microsoftは、危ない振る舞いとして、守りの弱いコンピューターで強い権限のアカウントにログオンすることと、強い権限のアカウントでインターネットを閲覧することを挙げています。また、危ない設定として、端末だけの管理者のアカウントを全台で同じ認証情報にすること（11.10、14.8）と、強い権限のグループに人を入れすぎることを挙げています。</p>
+<figure class="figure figure--image" data-img="images/ch38/ch38-04-admin-host.png">
+<figcaption><span>図38-2</span>管理の作業は、ふだんの端末とは別の、管理の専用の端末から行う</figcaption>
+<div class="figure__ph" role="img" aria-label="明るい事務室の机に、二台のノートパソコンが離して置かれている。左のふだんの端末には、メールと表計算の画面を思わせる色の帯が映っている。右の管理の専用の端末は、閉じた引き出しの近くに置かれ、鍵の付いた小さなケースが横にある。担当者は右の端末の前に座り、手元の手順書を見ながら作業している。左の端末とは、机の上の仕切りで分けられている。"><span class="en">IMAGE</span>画像準備中：ch38-04-admin-host.png</div>
+<p class="figure__note">管理の専用の端末では、メールとWebの閲覧を行いません。Microsoftは、信頼の低い端末から、信頼の高い仕組みを管理しないことを原則に挙げています。</p>
+</figure>
+<h3 class="article-h3">管理を階層に分ける</h3>
+<p>Microsoftは、Active Directoryの強い権限が下の階層から乗っ取られないように、管理を階層に分ける考え方（ティアモデル）を示してきました。今は、これを、オンプレミスと複数のクラウドを含む「エンタープライズアクセスモデル」に広げています。このモデルでは、次の三つの面を分け、<span class="marker">下の面から上の面を操作できないようにする</span>ことを求めています。</p>
+<ul class="dot-list">
+<li><b>コントロールプレーン</b>：アクセスの制御を受け持つ面。会社のIDの仕組み（Active DirectoryやクラウドのIdP）がここに入る</li>
+<li><b>管理プレーン</b>：会社全体のITを管理する面。端末管理の仕組みなど</li>
+<li><b>データとワークロードのプレーン</b>：業務のアプリとデータがある面</li>
+</ul>
+<p>このほか、社員や取引先が使う「利用者のアクセス」と、APIを通る「アプリのアクセス」の道も分けて考えます。17.5で学んだ強い権限の期限付きの付与や、22.3の管理に使う端末の条件は、この考え方につながります。</p>
+
+== cloud | 社内のディレクトリとクラウドのIdP
+<p>社内のActive Directoryを使う会社でも、多くはクラウドのIdP（17.1）とつないで使います。社内のアカウントをクラウドのIdPに写す同期の仕組みを置くと、その仕組みと、同期に使うアカウントも、コントロールプレーンの一部になります。ここが乗っ取られると、社内とクラウドの両方に影響します。</p>
+<p>あおば商事のように、クラウドのIdPだけを使う会社でも、ディレクトリを運用する仕事は同じです。第17章で学んだアカウントの一生、役割と権限、強い権限の管理、アクセス権のレビューは、社内のディレクトリにもクラウドのIdPにも当てはまります。</p>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>自分の会社はクラウドのIdPだけを使っているので、Active Directoryの知識は要らない。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>委託先、取引先、相談先が守る顧客、転職先など、専門職の仕事ではActive Directoryに出会う場面が多くあります。強いグループ、設定の配り方、管理の入口、階層の分け方という考え方は、クラウドのIdPを運用するときにもそのまま使えます。</p></div>
+</div></div>
+<div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+<p>表38-11の攻撃の形は、守る場所を知るための説明です。勤め先のActive Directoryで、チケットを取り出したり、強いグループを調べる道具を動かしたりしてはいけません。正規の管理の操作でも、攻撃と同じ記録が残り、監視の知らせが出ます。学ぶときは、自分で作った検証環境で行い、Active Directoryを使う検証環境は、複数の仮想マシンをまとめて同じ時点に戻すようにします（27.3）。</p>
+</div></div>
+
+== aoba | ディレクトリの棚卸しを毎月の確認にする
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">「返した端末の登録が、IdPに残っていた」</p>
+<p>あおば商事には、社内のActive Directoryはありません。推進役の会では、相談先のエンジニアに来てもらい、顧客の会社でよく見るActive Directoryの守りの話をしてもらいました。エンジニアは、「強いグループの人数と、管理の作業をする端末の二つは、どの会社でも最初に確かめます」と話しました。</p>
+<p>話を聞いた担当者は、あおば商事のクラウドのIdPを、ディレクトリとして見直しました。アカウントと強い役割は、17.5と17.10で毎月と四半期ごとに確かめていましたが、IdPに登録された<b>端末</b>は、誰も確かめていませんでした。担当者は、IdPの端末の一覧を書き出し、情報資産台帳（1.2）と突き合わせました。</p>
+<p>90日以上サインインのない端末の登録が9台分ありました。7台は、返却や廃棄（6.10）を済ませた端末で、端末の証明書は失効していましたが、IdPの登録だけが残っていました。2台は、金庫にしまってある予備の端末でした。担当者は、7台の登録を総務部長の確認の後に削除し、廃棄の手順に「IdPの端末の登録を消す」を加え、毎月の確認を表38-12の形にまとめました。</p>
+<div class="table-wrap"><table>
+<caption>表38-12　あおば商事のディレクトリの毎月の確認</caption>
+<thead><tr><th scope="col">確かめること</th><th scope="col">基準</th><th scope="col">これまで</th></tr></thead>
+<tbody>
+<tr><th scope="row">強い役割を持つアカウント</th><td>担当者と総務部長の資格だけ。緊急用は2つ</td><td>17.5で確認していた</td></tr>
+<tr><th scope="row">使われていないアカウント</th><td>表17-20の頻度（毎月）</td><td>17.10で確認していた</td></tr>
+<tr><th scope="row">使われていない端末の登録</th><td>90日以上サインインがないものを台帳と突き合わせる</td><td>今回加えた</td></tr>
+<tr><th scope="row">持ち主のないグループ</th><td>すべてのグループに持ち主がいる</td><td>今回加えた</td></tr>
+<tr><th scope="row">信頼と連携の設定の変更</th><td>変更の知らせ（17.7）と変更の記録が合っている</td><td>知らせだけを受けていた</td></tr>
+</tbody></table></div>
+<p>技術の表の4行目には、「ディレクトリ：強い権限、端末の登録、グループの持ち主を毎月確かめる。Active Directoryは検証環境で学ぶ（複数の仮想マシンは同じ時点に戻す）」と書きました。</p>
+</div></div>
+
+@summary
+- Active Directoryは、社内のアカウントと機器をまとめて管理するディレクトリ。ドメインコントローラー、グループ、組織単位、グループポリシー、KerberosとNTLMを知る
+- MicrosoftはNTLMのすべての版を2024年6月に非推奨とし、Kerberosを先に試すNegotiateへの置き換えを勧めている
+- 強い権限のグループ、サービスのアカウント、複製の権限、グループポリシー、管理の作業をする端末が狙われる。人数を絞り、管理は専用の端末から行う
+- エンタープライズアクセスモデルは、コントロールプレーン、管理プレーン、データとワークロードのプレーンを分け、下の面から上の面を操作できないようにする
+- クラウドのIdPだけを使う会社でも、ディレクトリを運用する仕事は同じ。アカウント、強い権限、端末の登録、グループの持ち主を確かめ続ける
+
+@keywords
+Active Directory|Active Directory Domain Services|社内の利用者、コンピューター、グループなどの情報をまとめて持ち、ログオンの確認とアクセス制御を受け持つWindows Serverの仕組み。|
+ドメインコントローラー|domain controller|ドメインのディレクトリの情報をすべて持ち、互いに複製し合うサーバー。乗っ取られるとドメイン全体に影響する。|
+グループポリシー|Group Policy|端末と利用者の設定を、入れ物ごとにまとめて配る仕組み。書き換えられる人を絞る。|
+Kerberos||チケットを使う認証の方式。Active Directoryの主な認証の方式で、NTLMの代わりに使う。|
+エンタープライズアクセスモデル|enterprise access model|アクセスを、コントロールプレーン、管理プレーン、データとワークロードのプレーンなどに分け、下から上を操作できないようにするMicrosoftの考え方。|→ 第41章で詳しく
+
+@quiz
+Q 選択 a | Active Directoryのドメインコントローラーについて、本文の説明に合うものはどれですか。
+- ドメインのディレクトリの情報をすべて持ち、互いに複製し合うため、一台でも乗っ取られるとドメイン全体に影響する
+- 利用者のパソコンの一台なので、乗っ取られても影響はその一台だけにとどまる
+- グループポリシーとは関係がない
+E #ad|Section 01|複製し合うため、一台の乗っ取りがドメイン全体に及びます。
+Q 正誤 b | Microsoftは、NTLMのうちNTLMv2だけを今後も新しい機能の開発を続ける方式として勧めている。
+- 正しい
+- 誤り
+E #ad|Section 01|MicrosoftはNTLMのすべての版を非推奨とし、Kerberosを先に試すNegotiateへの置き換えを勧めています。
+Q 組み合わせ c | 次の狙われる場所と、主な守りの組み合わせとして、適切なものはどれですか。①強い権限のグループ　②サービスのアカウント　③管理の作業をする端末
+- ① 専用の端末から管理する　② 人数を絞る　③ 長く推測されにくいパスワード
+- ① 長く推測されにくいパスワード　② 専用の端末から管理する　③ 人数を絞る
+- ① 人数を絞る　② 長く推測されにくいパスワード　③ 専用の端末から管理する
+E #attack|Section 02|強いグループは人数を、サービスのアカウントはパスワードの強さと自動の管理を、管理の端末はふだんの端末との分離を押さえます。
+Q 選択 b | エンタープライズアクセスモデルが求めることとして、本文の説明に合うものはどれですか。
+- すべての管理の作業を、利用者のふだんの端末から行う
+- 下の面から上の面を操作できないように、面を分ける
+- コントロールプレーンには、IDの仕組みを入れない
+E #attack|Section 02|会社のIDの仕組みはコントロールプレーンに入り、下の面から操作できないようにします。
+Q ケース a | あおば商事の担当者が、IdPをディレクトリとして見直して見つけたことはどれですか。
+- 返却や廃棄を済ませた端末の登録が、IdPに残っていた
+- 社内に、誰も知らないActive Directoryが動いていた
+- 強い役割を持つアカウントが10人に増えていた
+E #aoba|Section 04|端末の証明書は失効していましたが、IdPの登録だけが残っていました。廃棄の手順に登録の削除を加えました。
+
+@nextbox
+- 横展開と管理者の権限：<a href="ch11-10.html">11.10 ネットワーク侵入後の横展開</a>
+- IDの管理：<a href="ch17-01.html">17.1 IAMの基本</a>、<a href="ch17-05.html">17.5 特権アクセス管理</a>、<a href="ch17-10.html">17.10 定期的なアクセス権レビュー</a>
+- 管理に使う端末と信頼境界：<a href="ch22-03.html">22.3 信頼境界</a>
+次の節では、IDの仕組みと同じくコントロールプレーンを持つ、クラウドサービスの技術を学びます。
+
+@sources
+- 「Active Directory Domain Services overview」（Microsoft Learn、2026年2月16日更新、https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview）：ディレクトリとActive Directoryの働き、ドメインのすべてのドメインコントローラーが複製に加わり、ドメインのディレクトリの情報の完全な写しを持つこと
+- 「Best practices for securing Active Directory」（Microsoft Learn、2026年12月11日確認、https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory）：認証情報の窃取が狙うアカウント、危ない振る舞いと設定、最も強い三つの組み込みのグループ、信頼の低い端末から信頼の高い仕組みを管理しないこと、ドメインコントローラーの守り
+- 「Enterprise access model」（Microsoft Learn、2026年12月11日確認、https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model）：コントロールプレーン、管理プレーン、データとワークロードのプレーン、利用者のアクセスとアプリのアクセス、下の面から上の面の操作を防ぐこと、ADのティアモデルからの発展
+- 「Deprecated features in the Windows client」（Microsoft Learn、2026年12月11日確認、https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features）：NTLMのすべての版を2024年6月に非推奨としたこと、Negotiateへの置き換え、NTLMv1がWindows 11 24H2とWindows Server 2025で取り除かれたこと（2024年11月の更新）
+- 「MITRE ATT&amp;CK」（MITRE、2026年12月11日確認、https://attack.mitre.org/）：T1558.003 Kerberoasting、T1003.006 DCSync、T1484.001 Group Policy Modification、T1078 Valid Accounts
+- 表38-10〜表38-12は、この資料で整理したものです。プレーンの日本語の説明は、この資料での訳です。製品名（Microsoft、Active Directory、Windows Server）は、仕組みを理解するための例として扱っています。CASEは、説明のための架空の会社の例です。

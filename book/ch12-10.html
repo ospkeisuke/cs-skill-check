@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.10 セッション管理の不備 | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリのセッション管理の不備として、推測できるセッションID、ログインの前後で変わらないセッションID（セッション固定）、URLに入ったセッションID、サーバーで無効にしないログアウト、期限のないセッション、Cookieの属性の不足を取り上げ、作る側の対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.10 セッション管理の不備</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.10</span>
+        </div>
+        <h1 class="article-hero__title">セッション管理の不備</h1>
+        <p class="article-hero__lead">4.4では、セッションIDは「ログインした状態」そのもので、持っている人がログイン済みとして扱われることを学びました。11.7では、セッションIDが盗まれる経路を学び、Webアプリの不備による経路を第12章へ回しました。この節では、Webアプリの作りの中で、セッションIDの作り方、渡し方、終わらせ方を誤ると、どのように攻撃に使われるのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#lifecycle">セッションIDの一生</a></li>
+            <li><a href="#fixation">セッション固定：ログインの前に、IDを決められる</a></li>
+            <li><a href="#defend">作る側の対策</a></li>
+            <li><a href="#balance">期限は、業務に合わせて決める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">セッションIDの一生</h2></div>
+        <div class="article-content">
+          <p>セッションIDは、作られ、渡され、使われ、終わらされます。不備は、このどの段階でも起こります。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-20　セッション管理の段階と、主な不備</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">主な不備</th><th scope="col">突かれ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">作る</th><td>推測できるセッションID（連番、時刻、利用者の番号から作るなど）</td><td>ほかの人のセッションIDを推測して使われる</td></tr>
+          <tr><th scope="row">作り直す</th><td>ログインの前後で、セッションIDが変わらない</td><td>攻撃者が用意したセッションIDのまま、利用者にログインさせる（セッション固定）</td></tr>
+          <tr><th scope="row">渡す</th><td>セッションIDをURLに入れる。Cookieの属性が足りない</td><td>記録や共有されたURLから読まれる。暗号化されない通信や、スクリプトで読まれる</td></tr>
+          <tr><th scope="row">終わらせる</th><td>ログアウトしても、サーバーでセッションを無効にしない。期限がない</td><td>盗まれたセッションIDを、いつまでも使われる</td></tr>
+          </tbody></table></div>
+          <p>OWASP Top 10:2025の「認証の失敗」（A07 Authentication Failures）も、セッションIDをURLなどの読まれやすい場所に出すこと、ログインの後に同じセッションIDを使い続けること、ログアウトや無操作のときにセッションを正しく無効にしないことを挙げています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="fixation" aria-labelledby="h-fixation">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-fixation">セッション固定：ログインの前に、IDを決められる</h2></div>
+        <div class="article-content">
+          <p>Webアプリの中には、ログインする前の閲覧のときからセッションIDを発行し、ログインした後も同じIDを使い続けるものがあります。この作りでは、次のような攻撃が成り立つことがあります。</p>
+          <ol class="steps">
+          <li><div><b>攻撃者が、自分でセッションIDを手に入れる</b><span>ログインせずにサイトを開き、発行されたセッションIDを覚えておきます。</span></div></li>
+          <li><div><b>そのセッションIDを、利用者のブラウザーに使わせる</b><span>Webアプリの作りの不備（URLでセッションIDを受け付ける作り、クロスサイトスクリプティングなど）を使って、利用者のブラウザーにそのIDを持たせます。</span></div></li>
+          <li><div><b>利用者が、普段どおりにログインする</b><span>ログインに成功しても、セッションIDは変わりません。</span></div></li>
+          <li><div><b>攻撃者が、同じセッションIDで本人として操作する</b><span>攻撃者は最初からIDを知っているため、盗む必要がありません。</span></div></li>
+          </ol>
+          <p>これを<strong>セッション固定</strong>（Session Fixation）と呼びます。対策は、<span class="marker">ログインに成功したとき（権限が変わったとき）に、必ず新しいセッションIDを作り、古いIDを無効にする</span>ことです（<a href="ch11-07.html#defend">11.7</a>）。多くのフレームワークには、このための機能があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">作る側の対策</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表12-21　セッション管理で作る側が確かめること</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">セッションIDの作り方</th><td>自分で作らず、フレームワークなどの実績のある仕組みで、推測できない十分に長い値を作る</td></tr>
+          <tr><th scope="row">作り直し</th><td>ログインしたとき、権限が変わったときに、新しいセッションIDを作り、古いIDを無効にする</td></tr>
+          <tr><th scope="row">渡し方</th><td>セッションIDはCookieで渡し、URLに入れない。URLは、記録、ブラウザーの履歴、ほかのサイトへの参照元の情報、共有などから漏れやすい</td></tr>
+          <tr><th scope="row">Cookieの属性</th><td>Secure、HttpOnly、SameSiteを付ける（<a href="ch04-04.html#cookie">4.4</a>）。Domain属性を広く指定しない。指定すると、すべてのサブドメインにも送られる</td></tr>
+          <tr><th scope="row">終わらせ方</th><td>ログアウトのときは、ブラウザーのCookieを消すだけでなく、サーバーの側でセッションを無効にする</td></tr>
+          <tr><th scope="row">期限</th><td>操作がない時間で切れる期限と、操作していても切れる最長の期限を、業務に合わせて決める</td></tr>
+          <tr><th scope="row">管理の機能</th><td>パスワードの変更のときに、ほかのセッションを終了させられる。利用者や管理者が、ログイン中の端末を確かめて終了させられる（<a href="ch05-10.html">5.10</a>）</td></tr>
+          </tbody></table></div>
+          <p>サーバーにセッションの情報を持たず、署名した文字列（トークン）だけで本人を見分ける作りもあります。この作りでは、トークンの期限が来るまで、サーバーの側で無効にしにくいことがあるため、期限を短くしたり、無効にしたトークンの一覧を持ったりする工夫が必要です。トークンの仕組みは、第17章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ログアウトのボタンを押すとブラウザーからCookieが消えるので、セッションはもう使えない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>サーバーの側でセッションを無効にしていなければ、前に盗まれた同じセッションIDは、ほかのブラウザーからまだ使えます。ログアウトは、サーバーの側でセッションを終わらせて、初めて意味を持ちます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="balance" aria-labelledby="h-balance">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-balance">期限は、業務に合わせて決める</h2></div>
+        <div class="article-content">
+          <p>セッションの期限を短くするほど、盗まれたセッションIDを使われる時間は短くなります。一方で、作業の途中で何度もログインを求められると、利用者は不便になり、パスワードを簡単なものにしたり、ログインしたままにする工夫をしたりするかもしれません。<span class="marker">守る情報の重さと、使う人の作業の流れから、期限を決める</span>ことが大切です（<a href="ch01-07.html">1.7</a>）。</p>
+          <ul class="dot-list">
+          <li>扱う情報が重い機能や、管理者の機能では、期限を短くする</li>
+          <li>重要な操作の前だけ、もう一度本人の確認を求める（12.5、<a href="ch11-07.html#defend">11.7</a>）</li>
+          <li>期限で切れる前に知らせ、入力中の内容が消えないようにする</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ログインしても、ログアウトしても、同じID</p>
+          <p>情報システム担当者は、表12-21を受け入れの確認の項目に加え、制作会社に検証用の環境で確かめてもらいました。その結果、マイページでは、ログインの前に発行されたセッションIDが、ログインした後もそのまま使われていました。また、ログアウトのボタンはブラウザーのCookieを消すだけで、サーバーのセッションは残っていました。</p>
+          <p>制作会社は、フレームワークの機能を使って、ログインのときにセッションIDを作り直し、ログアウトのときにサーバーのセッションを無効にするよう直しました。Cookieには、Secure、HttpOnly、SameSiteを付け、Domain属性は指定しないことにしました。期限は、営業部と取引先の使い方を考えて、操作のない時間で30分、最長で8時間とし、見積書の受け取り先のメールアドレスの変更の前には、パスワードの再入力を求めることにしました（12.5）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セッション管理の不備は、セッションIDを作る、作り直す、渡す、終わらせるのどの段階でも起こる</li>
+            <li>セッション固定は、ログインの前後でセッションIDが変わらない作りを突く。ログインのときに必ず作り直す</li>
+            <li>セッションIDは実績のある仕組みで作り、Cookieで渡してURLに入れず、Secure、HttpOnly、SameSiteを付ける</li>
+            <li>ログアウトはサーバーの側でセッションを無効にし、無操作の期限と最長の期限を決める</li>
+            <li>期限は、守る情報の重さと業務の流れから決め、重要な操作の前に再認証を組み合わせる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セッション管理<small>Session Management</small></dt><dd>セッションIDを作り、渡し、確かめ、終わらせる仕組み全体。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>セッション固定<small>Session Fixation</small></dt><dd>ログインの前後でセッションIDが変わらない作りを突き、攻撃者が決めたIDで利用者にログインさせる攻撃。<span class="terms__ref">→ 第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>無操作の期限・最長の期限<small>Idle Timeout / Absolute Timeout</small></dt><dd>操作がない時間で切れる期限と、操作していても切れる最長の期限。</dd></div>
+            <div class="terms__item"><dt>トークン<small>Token</small></dt><dd>署名した文字列で本人を見分ける仕組み。期限まで無効にしにくいことがある。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">セッション固定の攻撃の流れとして、正しい順番はどれですか。<br>① 利用者が、普段どおりにログインする　② 攻撃者が、自分でセッションIDを手に入れる　③ 攻撃者が、同じセッションIDで本人として操作する　④ 攻撃者が、そのセッションIDを利用者のブラウザーに使わせる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ログインの前後でIDが変わらないため、攻撃者は最初から知っているIDで操作できます。<a href="#fixation">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セッション固定への対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ログインに成功したときに、新しいセッションIDを作り、古いIDを無効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ログイン画面のデザインを変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>セッションIDをURLに入れて渡す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　権限が変わったときにIDを作り直せば、攻撃者が用意したIDは使えなくなります。<a href="#fixation">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ログアウトのときにブラウザーのCookieを消していれば、サーバーの側でセッションを無効にしなくてもよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　サーバーにセッションが残っていると、盗まれた同じIDをほかのブラウザーから使われます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セッションIDの渡し方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>共有しやすいように、URLに入れて渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>Cookieで渡し、Secure、HttpOnly、SameSiteの属性を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>Cookieで渡し、Domain属性で会社のドメイン名全体を指定する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　URLは記録や共有から漏れやすく、Domain属性を広く指定すると、すべてのサブドメインに送られます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>トークンによる認証と、ID連携：第17章「IDとアクセス管理」</li>
+              <li>セッション管理の実装：第20章「安全な設計と開発」</li>
+              <li>許可を得た診断でのセッション管理の確かめ方：第28章「脆弱性診断」</li>
+            </ul>
+            <p>ここまでの攻撃は、利用者やブラウザーを通じて、Webアプリに届くものでした。次の節では、Webアプリのサーバー自身に、攻撃者の代わりにリクエストを送らせる攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Session Management Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html）：推測できないセッションID、権限が変わった後の作り直し、Cookieの属性とDomain属性、URLに入れないこと、無操作の期限と最長の期限、ログアウトでのサーバー側の無効化</li>
+            <li>「A07:2025 Authentication Failures」（OWASP Top 10:2025、2026年12月7日確認、https://top10.owasp.org/2025/A07_2025-Authentication_Failures/）：セッションIDをURLなどに出すこと、ログイン後の同じIDの再利用、ログアウトや無操作のときに無効にしないこと、CWE-384（セッション固定）、CWE-613（不十分なセッションの期限）</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版 1.4 セッション管理の不備（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：推測困難なセッションID、URLに埋め込まないこと、ログイン成功後のセッションの開始</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-09.html"><small>PREV</small>12.9 認証・認可の不備</a>
+          <a class="next" href="ch12-11.html"><small>NEXT</small>12.11 サーバーサイドリクエストフォージェリ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

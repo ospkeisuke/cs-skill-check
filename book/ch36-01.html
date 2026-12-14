@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>36.1 人はなぜ間違えるのか | 第36章 セキュリティ教育と組織文化 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="人の間違いを、うっかり（スリップ）、し忘れ（ラプス）、思い違い（ミステイク）、決まりの迂回（違反）に分け、間違いを起こしやすくする条件と、種類ごとに効く対策を学びます。教育が効く間違いと効かない間違いを見分け、あおば商事がこれまでの事例を分け直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch36-index.html">第36章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch36-index.html">第36章 セキュリティ教育と組織文化</a></li>
+          <li aria-current="page">36.1 人はなぜ間違えるのか</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第36章 セキュリティ教育と組織文化</span>
+          <span class="article-hero__no">SECTION 36.1</span>
+        </div>
+        <h1 class="article-hero__title">人はなぜ間違えるのか</h1>
+        <p class="article-hero__lead">第35章の訓練では、人が覚えておき、人が動くことで初めて計画が動くことが、いくつも見つかりました。社員の教育を考える前に、この節では、人がなぜ間違えるのかを学びます。間違いの種類によって、教育が効くものと、仕組みを直さなければ減らないものがあるからです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#kinds">間違いには種類がある</a></li>
+            <li><a href="#factors">間違いを起こしやすくする条件</a></li>
+            <li><a href="#place">教育はどこに効くのか</a></li>
+            <li><a href="#aoba">あおば商事の事例を分け直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">間違いには種類がある</h2></div>
+        <div class="article-content">
+          <p>1.5では、ミスの多くは本人の不注意だけでなく、ミスが起きやすい状況や仕組みから生まれることを学びました。この考え方をもう一歩進めるために、間違いを種類に分けます。</p>
+          <p>英国の安全衛生庁（Health and Safety Executive：HSE）は、人の失敗を、意図しない<strong>エラー</strong>と、決まりや手順から意図してそれる<strong>違反</strong>の二つに大きく分けています。エラーはさらに、やろうとしたことと違う動きをしてしまうもの（スリップとラプス）と、やろうとしたこと自体が間違っているもの（ミステイク）に分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表36-1　間違いの種類と、効く対策</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">どんな間違いか</th><th scope="col">セキュリティの例</th><th scope="col">効く対策</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">スリップ（うっかり）</th><td>慣れた作業で、思ったのと違う動きをしてしまう</td><td>宛先の候補の一つ下を選んで送る（1.5）</td><td>画面や手順の作りを直す。送信前の確認、取り消しの猶予</td></tr>
+          <tr><th scope="row">ラプス（し忘れ）</th><td>手順の一つを忘れる、抜かす</td><td>修理の後に暗号化を再開し忘れる（14.6）</td><td>確認表、自動の再開、忘れても気付ける知らせ</td></tr>
+          <tr><th scope="row">ミステイク（思い違い）</th><td>正しいと思ってしたことが間違っている。知らない、慣れない場面で起きやすい</td><td>個人の非商用に限る無料版を業務で使う（33.4）</td><td>よい手順にもとづく教育、迷ったときに聞ける道</td></tr>
+          <tr><th scope="row">違反（決まりの迂回）</th><td>決まりを知っていて、意図してそれる。多くは悪意ではなく、仕事を早く終えるための近道</td><td>私物のUSBメモリで見積書を受け渡す（14.5）</td><td>守れない決まりを直す、代わりの方法を用意する、見つかる仕組み</td></tr>
+          </tbody></table></div>
+          <p>HSEは、スリップやラプスは訓練を積んだ人の慣れた作業ほど起きやすく、<span class="marker">訓練ではなくせないが、作りを直せば起きにくくできる</span>と説明しています。一方、ミステイクを避ける鍵は、よい手順にもとづく訓練です。違反は、作業や道具の作りが悪いとき、守れない決まりがあるとき、周りがそうしているときに起きやすく、理由を知らなければ減らせないとしています。</p>
+          <p>悪意をもって情報を持ち出す内部不正（9.6）は、これらとは別に扱います。この章で「間違い」と呼ぶのは、悪意のないエラーと違反です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="factors" aria-labelledby="h-factors">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-factors">間違いを起こしやすくする条件</h2></div>
+        <div class="article-content">
+          <p>同じ人でも、間違えやすい日と、間違えにくい日があります。HSEは、間違いを起こしやすくしたり、起こしにくくしたりする条件の例として、作りの悪さ、気が散ること、時間の切迫、仕事の量、能力、士気、騒音、連絡の仕組みを挙げています。セキュリティの場面に置き換えると、次のようになります。</p>
+          <ul class="dot-list">
+          <li><b>時間の切迫</b>：締め切りの前、外出の直前に届いたメールは、確かめずに開きやすい</li>
+          <li><b>仕事の量</b>：一日に数百通のメールを処理していると、一通ずつ疑う余裕はない</li>
+          <li><b>作りの悪さ</b>：本物の通知と偽物の通知が同じ見た目、共有の設定の初期値が「全員」</li>
+          <li><b>慣れない場面</b>：異動した直後、新しいサービスを使い始めたとき、夜間や休日の一人の作業</li>
+          <li><b>連絡の仕組み</b>：誰に聞けばよいかわからない、聞くと時間がかかる、聞くと叱られる</li>
+          </ul>
+          <p>7.9で学んだように、攻撃者は、急がせる、権威を使う、いつもの仕事に似せるなど、こうした条件を自分で作り出します。<span class="marker">だまされるのは注意が足りない人ではなく、条件がそろった場面にいた人</span>です。24章のインシデントで、社員が偽のページにパスワードを入れたのも、取引先の本物のアドレスから、いつもの図面の話で届いたメールでした（24.12）。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>間違えた人には、もう一度教育を受けさせれば、同じ間違いはなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>教育で減らせるのは、主に知らないことから起きる思い違いです。うっかりとし忘れは、知っている人でも起きます。近道の違反は、決まりが守れない形になっていることが原因かもしれません。まず種類を見分け、仕組みで減らせるものは仕組みで減らします。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="place" aria-labelledby="h-place">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-place">教育はどこに効くのか</h2></div>
+        <div class="article-content">
+          <p>英国の国家サイバーセキュリティセンター（NCSC）のフィッシング対策の手引き「Phishing attacks: defending your organisation」は、利用者がフィッシングのメールを見分けることに頼りすぎる対策は、時間と費用をむだにしかねないとし、技術、手順、人の対策を組み合わせた四つの層を示しています。この考え方は、フィッシングに限らず、人の間違いの全体に当てはまります。</p>
+          <figure class="figure">
+          <figcaption><span>図36-1</span>人の間違いに備える四つの層と、教育の位置</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:4"><b>間違いが起きにくい作りにする</b><span>届く前に止める、初期値を安全にする、確認の画面、守れる決まり（技術と規程）</span></div>
+          <div class="layer" style="--lv:3"><b>気付いて、相談し、報告できるようにする</b><span>教育、相談の窓口、報告のボタン、報告しやすい雰囲気（この章の中心）</span></div>
+          <div class="layer" style="--lv:2"><b>気付けなくても、被害を小さくする</b><span>フィッシング耐性のある認証、最小権限、端末の条件、バックアップ</span></div>
+          <div class="layer" style="--lv:1"><b>起きたら、すぐに動く</b><span>インシデント対応の手引き、プレイブック、連絡網（第24章、第35章）</span></div>
+          </div>
+          <p class="figure__note">教育は二つめの層の柱ですが、一つの層だけに頼りません。NCSCは、すべての対策ができないときも、各層から少なくともいくつかを選ぶよう勧めています。</p>
+          </figure>
+          <p>この章で学ぶ教育、相談の経路、報告しやすい文化は、すべて二つめの層に入ります。教育の目的は、すべての間違いをなくすことではなく、<b>思い違いを減らし、間違いや異変に早く気付き、気付いたらすぐに言える人を増やす</b>ことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の事例を分け直す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「名前を発表すれば、次は気を付けるだろう」</p>
+          <p>第35章の後の四半期ごとの見直しで、社長は総務部長と情報システム担当者に、社員の教育の計画を作るよう指示しました。33.8のCIS Controlsの自己評価で、年間の教育の計画と受けた記録がないことがわかっていたからです。社長は「年に1回、全員に動画を見せてテストを受けさせればいい。それと、抜き打ちで偽のメールを送って、引っかかった者の名前を部長会で発表しよう。恥ずかしい思いをすれば、次は気を付けるだろう」と言いました。</p>
+          <p>担当者は、計画を作る前に、これまでに会社で起きたことを表36-1の種類で分け直しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表36-2　あおば商事のこれまでの事例と、間違いの種類</caption>
+          <thead><tr><th scope="col">事例</th><th scope="col">種類</th><th scope="col">そのとき直したこと</th><th scope="col">教育で減らせたか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">似た名前の取引先への見積書の誤送信（1.5）</th><td>スリップ</td><td>社外宛ての送信前の確認の画面</td><td>減らせない。作りで減らした</td></tr>
+          <tr><th scope="row">修理の後の暗号化の再開し忘れ（14.6）</th><td>ラプス</td><td>作業の記録に再開の確認の欄、毎月の確認</td><td>減らせない。確認表で減らした</td></tr>
+          <tr><th scope="row">私物のUSBメモリでの見積書の受け渡し（14.5）</th><td>違反</td><td>クラウドストレージの部署の共有フォルダー、登録した媒体だけ使える設定</td><td>一部。代わりの方法が先に要った</td></tr>
+          <tr><th scope="row">図面を見るソフトの個人向けの無料版の利用（33.4）</th><td>ミステイク</td><td>会社の契約の版に入れ替え、4ページの要点に例を追加</td><td>減らせる。知らないことが原因</td></tr>
+          <tr><th scope="row">偽のページへのパスワードの入力（24.12）</th><td>ミステイク（だまされた）</td><td>パスキーだけのログイン、会社のログインの画面から入る案内</td><td>一部。見分けにくい手口で、仕組みが先</td></tr>
+          <tr><th scope="row">夜間の報告の番号の未登録（32.10）</th><td>ラプス</td><td>端末管理の仕組みで連絡先を配った</td><td>減らせない。配ることで直した</td></tr>
+          </tbody></table></div>
+          <p>担当者は、部長会でこの表を見せて、「教育だけで減らせたのは、六つのうち一つか二つです。ほかは、仕組みを直したことで減りました。名前を発表しても、うっかりは減りません。報告が減るだけです」と説明しました。社長は、名前の発表の案をいったん保留にし、「では、教育で何を減らし、何を増やすのかを決めてから計画を作ってくれ」と頼みました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>人の失敗は、意図しないエラー（スリップ、ラプス、ミステイク）と、意図して決まりからそれる違反に分けられる。悪意のある内部不正は別に扱う</li>
+            <li>スリップとラプスは訓練ではなくせず、作りを直すと減る。ミステイクにはよい手順にもとづく教育が効く。違反は、守れない決まりや代わりの方法のなさを直す</li>
+            <li>時間の切迫、仕事の量、作りの悪さ、慣れない場面、連絡の仕組みが、間違いを起こしやすくする。攻撃者はこの条件を作り出す</li>
+            <li>教育は、間違いに備える四つの層のうち「気付いて、相談し、報告できるようにする」層の柱で、一つの層だけに頼らない</li>
+            <li>教育の目的は、思い違いを減らし、異変に早く気付き、すぐに言える人を増やすこと</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ヒューマンエラー<small>human error</small></dt><dd>意図しない行動や判断による失敗。スリップ、ラプス、ミステイクに分けられる。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>スリップとラプス<small>slip、lapse</small></dt><dd>慣れた作業で違う動きをする（スリップ）、手順を忘れる（ラプス）間違い。訓練ではなくせず、作りで減らす。</dd></div>
+            <div class="terms__item"><dt>ミステイク<small>mistake</small></dt><dd>正しいと思ってしたことが間違っている思い違い。よい手順にもとづく教育と、聞ける道が効く。</dd></div>
+            <div class="terms__item"><dt>違反（決まりの迂回）<small>violation</small></dt><dd>決まりから意図してそれること。多くは悪意のない近道で、守れない決まりや代わりのなさが原因になる。<span class="terms__ref">→ 32.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>間違いを起こしやすくする条件<small>Performance Influencing Factors：PIFs</small></dt><dd>時間の切迫、仕事の量、作りの悪さなど、人の間違いを起こしやすくしたり起こしにくくしたりする条件。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「慣れた作業の中で、手順の一つを忘れてしまう」間違いは、表36-1のどれにあたりますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ミステイク</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>違反</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ラプス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ラプスはし忘れで、訓練を積んだ人にも起きます。確認表や自動の仕組みで減らします。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">うっかりした間違い（スリップ）は、同じ人に繰り返し教育を受けさせれば、なくすことができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　HSEは、スリップやラプスは訓練ではなくせず、作りを直すと起きにくくできると説明しています。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">決まりを知っている社員が、私物のUSBメモリで見積書を受け渡していました。最初に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>その決まりが仕事の中で守れる形になっているか、代わりの方法があるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社員の名前を全社に知らせて、注意を促したか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>社員が決まりの文書に署名したか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　違反の多くは悪意のない近道です。理由を知り、守れない決まりや代わりのなさを直します。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">図36-1で、教育や報告のボタンが入る層はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>間違いが起きにくい作りにする層</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>気付いて、相談し、報告できるようにする層</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>起きたら、すぐに動く層</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　教育はこの層の柱ですが、ほかの層と組み合わせます。<a href="#place">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者が、表36-2を作って部長会で説明したことは何ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>これまでの事例は、すべて教育で減らせた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>名前を発表すれば、うっかりした間違いは減る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>教育だけで減らせたのは一部で、多くは仕組みを直したことで減った</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社長は名前の発表の案を保留し、教育で何を減らし何を増やすかを先に決めるよう頼みました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ミスを個人の責任だけにしない：<a href="ch01-05.html">1.5 技術だけでは防げない理由</a></li>
+              <li>狙われる心の動き：<a href="ch07-09.html">7.9 ソーシャルエンジニアリング</a></li>
+              <li>内部不正：<a href="ch09-06.html">9.6 内部不正</a></li>
+              <li>守れる決まりにする：<a href="ch32-10.html">32.10 規程を形骸化させない方法</a></li>
+              <li>インシデント時の冷静な判断：第39章「プロに必要な非技術的能力」</li>
+            </ul>
+            <p>間違いの種類がわかると、教育で狙うことがはっきりします。次の節では、全社員に向けた教育で、何を、いつ、どう伝えるかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Managing human failures: Overview」（英国 Health and Safety Executive、2026年12月11日確認、https://www.hse.gov.uk/humanfactors/topics/humanfail.htm）：エラーと違反、スリップ・ラプス・ミステイク、訓練と作りの直し方、間違いを起こしやすくする条件（PIFs）の例</li>
+            <li>「Phishing attacks: defending your organisation」（英国 National Cyber Security Centre、2026年12月11日確認、https://www.ncsc.gov.uk/guidance/phishing）：利用者の見分けに頼りすぎないこと、技術・手順・人の四つの層、各層から対策を選ぶこと</li>
+            <li>表36-1、表36-2、図36-1は、この本で整理したものです。種類の日本語の呼び方は、この本での訳です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch36-index.html"><small>PREV</small>第36章 セキュリティ教育と組織文化</a>
+          <a class="next" href="ch36-02.html"><small>NEXT</small>36.2 全社員向け教育</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

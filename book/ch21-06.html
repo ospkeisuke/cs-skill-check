@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21.6 Kubernetesセキュリティ | 第21章 DevSecOps | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Kubernetesセキュリティを学びます。クラスター、コントロールプレーン、ノード、Pod、名前空間の構成、管理の窓口とRBACの守り、Pod Security StandardsとPod Security Admission、初めはすべて通るPod同士の通信とNetworkPolicy、Secretの扱いと配備の時の確かめを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch21-index.html">第21章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch21-index.html">第21章 DevSecOps</a></li>
+          <li aria-current="page">21.6 Kubernetesセキュリティ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第21章 DevSecOps</span>
+          <span class="article-hero__no">SECTION 21.6</span>
+        </div>
+        <h1 class="article-hero__title">Kubernetesセキュリティ</h1>
+        <p class="article-hero__lead">コンテナが数個なら、一つずつ動かすこともできます。しかし、数十、数百のコンテナを、止まったら立ち上げ直し、負荷に合わせて増やし、新しい版に入れ替えるには、まとめて管理する仕組みが要ります。その代表がKubernetesです。この節では、Kubernetesの構成と、強い力を持つ管理の窓口、Pod、通信、Secretの守り方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">Kubernetesの構成</a></li>
+            <li><a href="#api">管理の窓口を守る：認証とRBAC</a></li>
+            <li><a href="#pods">Podの守り：Pod Security Standards</a></li>
+            <li><a href="#network">Pod同士の通信を絞る：NetworkPolicy</a></li>
+            <li><a href="#secrets">Secretと、記録と、動かす物の確かめ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">Kubernetesの構成</h2></div>
+        <div class="article-content">
+          <p><strong>Kubernetes</strong>は、多数のコンテナを、あるべき姿の定義に合わせて自動で配置し、動かし続ける仕組み（オーケストレーター）です。定義は、マニフェストと呼ばれるYAMLなどのファイルに書き、21.4のIaCと同じように扱えます。</p>
+          <figure class="figure">
+          <figcaption><span>図21-4</span>Kubernetesの主な構成</figcaption>
+          <pre class="code"><code> [Admin / CI/CD pipeline]
+          |  HTTPS + authentication + RBAC
+          v
+ +------------------ Control plane ------------------+
+ |  [API server] ---- [etcd: cluster data, Secrets]  |
+ |       |                                           |
+ |  [Scheduler / controllers]                        |
+ |  Admission control: Pod Security, image checks    |
+ +---------------------------------------------------+
+          |
+ +------- Node 1 ---------+   +------- Node 2 ---------+
+ | kubelet + runtime      |   | kubelet + runtime      |
+ | namespace: mypage      |   | namespace: mypage      |
+ |  [Pod: web] [Pod: web] |   |  [Pod: thumbnail]      |
+ +------------------------+   +------------------------+
+   NetworkPolicy: which Pods may talk to which</code></pre>
+          <p class="figure__note">管理の操作はすべてAPIサーバーを通ります。クラスターの情報とSecretはetcdに保存されます。</p>
+          </figure>
+          <ul class="dot-list">
+          <li><b>クラスター</b>：Kubernetesで管理する、コンピューターのまとまり全体</li>
+          <li><b>コントロールプレーン</b>：クラスターを管理する部分。中心は、すべての操作を受け付けるAPIサーバーと、クラスターの情報を保存するetcd</li>
+          <li><b>ノード</b>：コンテナが実際に動くコンピューター</li>
+          <li><b>Pod</b>：Kubernetesが動かす最小の単位。一つ以上のコンテナをまとめたもの</li>
+          <li><b>名前空間</b>（namespace）：クラスターの中を、アプリやチームごとに分ける区切り。権限や規則を名前空間ごとに付けられる</li>
+          </ul>
+          <p>クラウドの事業者が、コントロールプレーンを運用するサービスもあります。その場合も、誰に何を許すか、Podをどう動かすか、どの通信を通すか、どのイメージを使うかは、利用者が決めます（4.9の共有責任モデル）。この節の内容は、確認時点のKubernetesの文書（v1.37）によります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="api" aria-labelledby="h-api">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-api">管理の窓口を守る：認証とRBAC</h2></div>
+        <div class="article-content">
+          <p>Kubernetesの文書は、APIサーバーを守ることが、クラスターを守る鍵だとしています。APIサーバーに届く範囲を絞り、通信をTLSで守り、認証と認可を確かに行います。認可には、役割に権限をまとめて人やプログラムに結び付ける<strong>RBAC</strong>（17.3）を使います。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-12　KubernetesのRBACで気を付けること（文書のよい実践から）</caption>
+          <thead><tr><th scope="col">気を付けること</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">名前空間の単位で付ける</th><td>クラスター全体ではなく、できるだけ名前空間の中だけの権限にする</td></tr>
+          <tr><th scope="row">ワイルドカードを避ける</th><td>「すべてのリソース」の指定は、将来増える種類のリソースにまで権限を与える</td></tr>
+          <tr><th scope="row">最も強い役割を日常に使わない</th><td>クラスターの管理者（cluster-admin）は、本当に要るときだけ使う</td></tr>
+          <tr><th scope="row">特別なグループに入れない</th><td>system:mastersのグループの利用者は、RBACの確かめをすべて飛ばし、結び付けを消しても権限を取り消せない</td></tr>
+          <tr><th scope="row">Secretを読む権限に注意する</th><td>個別に読む権限だけでなく、一覧を取る権限や変化を見張る権限でも、中身がわかる</td></tr>
+          <tr><th scope="row">Podを作れる人は、Secretを読める</th><td>ある名前空間でPodを作れる人は、その名前空間のSecretを読める。Podを作る別の仕組み（Deploymentなど）を作れる場合も同じ</td></tr>
+          <tr><th scope="row">トークンを自動で渡さない</th><td>Kubernetesの権限が要らないPodには、サービスアカウント（Pod用のID）のトークンを自動で渡さない設定にする</td></tr>
+          <tr><th scope="row">定期的に見直す</th><td>要らない結び付けと、権限の昇格につながる権限がないかを確かめる（17.10）</td></tr>
+          </tbody></table></div>
+          <p>表の6行目は見落とされがちです。<span class="marker">「Secretは読めないが、Podは作れる」という権限は、実際にはSecretを読める権限</span>です。CI/CDパイプラインに渡す権限も、配備に要る名前空間の、要る操作だけにします（21.2）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pods" aria-labelledby="h-pods">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pods">Podの守り：Pod Security Standards</h2></div>
+        <div class="article-content">
+          <p>21.5で見た、特権のコンテナ、ホストとの共有、権限の追加などを、クラスターの側で止めるために、Kubernetesは<strong>Pod Security Standards</strong>という三つの段階の基準を定めています。段階は、ゆるいものから厳しいものへ積み重なっています。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-13　Pod Security Standardsの三つの段階</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">内容</th><th scope="col">向いているもの</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Privileged</th><td>制限なし。知られた権限の昇格も許す</td><td>信頼された管理者が扱う、システムや土台の部品</td></tr>
+          <tr><th scope="row">Baseline</th><td>知られた権限の昇格を防ぐ最小限の制限。ホストのネットワークやプロセスの共有、特権のコンテナ、決めた一覧を超える権限の追加、ホストのファイルの直接の利用などを止める</td><td>一般的なアプリ。導入しやすい</td></tr>
+          <tr><th scope="row">Restricted</th><td>今のPodの守りのよい実践に沿った、強い制限</td><td>守りを重視するアプリ</td></tr>
+          </tbody></table></div>
+          <p>この基準を当てる、組み込みの仕組みが<strong>Pod Security Admission</strong>です（v1.25から安定版）。名前空間に印（ラベル）を付けて、どの段階を、どの動き方で当てるかを決めます。</p>
+          <ul class="dot-list">
+          <li><b>enforce</b>：基準に合わないPodを拒否する</li>
+          <li><b>audit</b>：拒否せず、監査の記録に印を残す</li>
+          <li><b>warn</b>：拒否せず、利用者に警告を出す</li>
+          </ul>
+          <p>14.4でアプリの制御を記録だけの段階から始めたのと同じく、まずauditとwarnで当てて合わないPodを直し、それからenforceにします。文書は、例外を設けるときは一つずつ明示すること、Podを作る仕組みのサービスアカウントを例外にすると、その仕組みを使える利用者すべてを例外にするのと同じになることに注意を促しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="network" aria-labelledby="h-network">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-network">Pod同士の通信を絞る：NetworkPolicy</h2></div>
+        <div class="article-content">
+          <p>Kubernetesの初めの状態では、<b>Podは、入る通信も出る通信も制限されていません</b>。クラスターの中のどのPodからでも、ほかのPodに届きます。15.1で学んだ「入られたら、どこまで届くか」の問題が、クラスターの中でも起きます。</p>
+          <p>通信を絞るのが<strong>NetworkPolicy</strong>です。Podを選び、そのPodに入ってよい通信と、出てよい通信を書きます。あるPodに一つでも当てはまるNetworkPolicyがあると、そのPodは、許した通信だけを受け付ける（または送れる）状態になります。規則は足し合わされ、送る側の出る規則と、受ける側の入る規則の両方が許したときだけ、通信が成り立ちます。</p>
+          <p>注意点として、NetworkPolicyを実際に効かせるのは、クラスターのネットワークの部品（プラグイン）です。対応していない部品では、NetworkPolicyを作っても何も起きません。名前空間ごとに「すべて止める」規則を置き、要る通信だけを足していく形にし、効いているかを試験で確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="secrets" aria-labelledby="h-secrets">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-secrets">Secretと、記録と、動かす物の確かめ</h2></div>
+        <div class="article-content">
+          <p>Kubernetesでは、パスワードやトークンを<strong>Secret</strong>という仕組みでPodに渡せます。Kubernetesの文書は、注意として次のことを挙げています。</p>
+          <ul class="dot-list">
+          <li>Secretは、初めの状態では、etcdに<b>暗号化されないまま</b>保存される</li>
+          <li>APIに届く権限のある人、etcdに届く人は、Secretを取り出したり変えたりできる</li>
+          <li>名前空間でPodを作れる人は、その名前空間のSecretを読める（表21-12）</li>
+          </ul>
+          <p>そのため、保存時の暗号化を有効にし、Secretを読める権限をRBACで最小にし、Secretを渡すコンテナを絞り、外部のシークレットの保管庫（18.7）の利用を考えるよう勧めています。</p>
+          <p>あわせて、次のことも行います。</p>
+          <ul class="dot-list">
+          <li><b>操作の記録を残す</b>：APIサーバーの監査の記録を、18.6の記録だけのアカウントなどに送り、見張る（第23章）</li>
+          <li><b>動かす物を確かめる</b>：配備の時に、署名で確かめたイメージ（21.9）と、非公開の置き場所のイメージだけを動かせるようにする</li>
+          <li><b>ノードと部品を更新する</b>：Kubernetesそのもの、ノードのOS、コンテナの仕組みの更新を、13.9の取り決めに入れる</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「Kubernetesにしませんか」</p>
+          <p>21.5でサムネイルの処理をコンテナにするにあたり、制作会社は、マイページ全体も将来はコンテナにし、Kubernetesで動かすことを提案しました。情報システム担当者は、相談先と一緒に、IaaSの事業者のKubernetesのサービスと、事業者のコンテナを動かすサービスを比べました。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-14　あおば商事が比べた二つの動かし方</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">Kubernetesのサービス</th><th scope="col">コンテナを動かすサービス</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">向いている規模</th><td>多くのアプリと多数のコンテナ</td><td>少数のアプリ</td></tr>
+          <tr><th scope="row">自分で決めて保つ守り</th><td>RBAC、Podの基準、NetworkPolicy、Secret、追加の部品、版の更新</td><td>事業者の役割（18.2）、通信の規則（18.4）、動かす設定</td></tr>
+          <tr><th scope="row">運用できる人</th><td>制作会社にKubernetesの経験者が1人</td><td>制作会社の運用担当者が扱える</td></tr>
+          <tr><th scope="row">今の必要</th><td>今は、マイページとサムネイルの二つ</td><td>二つなら足りる</td></tr>
+          </tbody></table></div>
+          <p>あおば商事は、今はコンテナを動かすサービスを使い、コンテナで動かすアプリが増えたときや、二つめの委託先のアプリを同じ環境で動かすときに、もう一度比べることにしました。どちらを使っても、この節の考え方（管理者で動かさない、特権にしない、通信を要る宛先だけにする、秘密は保管庫から受け取る、署名で確かめたイメージだけを動かす、操作を記録する）は同じです。制作会社には、この考え方がコンテナを動かすサービスのどの設定にあたるかを表にしてもらい、IaCで書くことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Kubernetesは、多数のコンテナを定義に合わせて動かし続ける仕組みで、APIサーバーとetcdを持つコントロールプレーン、ノード、Pod、名前空間で構成される。事業者が運用するサービスでも、権限、Pod、通信、イメージは利用者が決める</li>
+            <li>APIサーバーを守り、RBACは名前空間の単位で、ワイルドカードと最も強い役割を避けて付ける。Podを作れる人はSecretを読めることに注意する</li>
+            <li>Pod Security Standardsは、Privileged、Baseline、Restrictedの三つの段階で、Pod Security Admissionが名前空間ごとにenforce、audit、warnで当てる。記録と警告から始める</li>
+            <li>初めはPod同士の通信がすべて通る。NetworkPolicyで要る通信だけを許すが、対応するネットワークの部品が要る</li>
+            <li>Secretは初めは暗号化されずに保存されるため、保存時の暗号化、最小のRBAC、外部の保管庫を使う。監査の記録、署名の確かめ、更新も行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>Kubernetes</dt><dd>多数のコンテナを、定義に合わせて自動で配置し、動かし続ける仕組み。</dd></div>
+            <div class="terms__item"><dt>名前空間<small>namespace</small></dt><dd>クラスターの中を、アプリやチームごとに分ける区切り。権限や規則を付ける単位。</dd></div>
+            <div class="terms__item"><dt>Pod Security Standards</dt><dd>Podの守りの基準。Privileged、Baseline、Restrictedの三つの段階がある。</dd></div>
+            <div class="terms__item"><dt>NetworkPolicy</dt><dd>Podごとに、入ってよい通信と出てよい通信を決める規則。対応するネットワークの部品が要る。<span class="terms__ref">→ 第15章を参照</span></dd></div>
+            <div class="terms__item"><dt>Secret（Kubernetes）</dt><dd>Podにパスワードやトークンを渡す仕組み。初めは暗号化されずに保存される。<span class="terms__ref">→ 18.7を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Kubernetesの初めの状態では、Pod同士の通信は止められており、必要な通信だけを許可する形になっている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　初めは、入る通信も出る通信も制限されていません。NetworkPolicyで絞ります。<a href="#network">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">KubernetesのSecretの初めの状態と、勧められる対策の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>初めから強く暗号化されているので、対策は要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>初めは暗号化されないが、Secretの名前を推測されにくくすれば十分である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>初めは暗号化されずに保存されるため、保存時の暗号化を有効にし、読める権限を最小にし、外部の保管庫の利用を考える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　APIやetcdに届く人は、Secretを取り出せます。<a href="#secrets">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ある名前空間で「Secretは読めないが、Podは作れる」権限を持つ利用者について、最も適切な説明はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>Podを作れば、その名前空間のSecretを読めるため、実際にはSecretを読める権限である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>Secretを読む権限がないので、Secretの中身は決してわからない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>Podを作る権限は、Secretとは関係がない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　文書は、Podを作れる人は、その名前空間のSecretを読めるとしています。<a href="#api">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">Pod Security Standardsの段階と説明の組み合わせとして、最も適切なものはどれですか。<br>① 制限なし　② 知られた権限の昇格を防ぐ最小限の制限　③ 今のよい実践に沿った強い制限</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>① Baseline　② Restricted　③ Privileged</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>① Privileged　② Baseline　③ Restricted</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>① Restricted　② Privileged　③ Baseline</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　段階は、ゆるいPrivilegedから、厳しいRestrictedへ積み重なっています。<a href="#pods">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">アプリが二つしかない小さな会社で、委託先がKubernetesの導入を提案しました。判断の進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>今の規模と、自分で決めて保つ守りの量と、運用できる人を比べて選び、どちらでも同じ守りの考え方を設定に写す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>最新の技術なので、運用できる人がいなくても、すぐに導入する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>コンテナは危ないので、どちらも使わない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　Kubernetesは強力ですが、自分で決めて保つ守りも多くなります。規模と運用する人で選びます。<a href="#secrets">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ネットワークの区切り：第15章「ネットワークセキュリティ」</li>
+              <li>役割と権限の設計：第17章 17.3「RBACとABAC」</li>
+              <li>監査の記録の収集と検知：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>次の節では、アプリの部品、イメージの土台、パイプラインの部品など、何層にもある依存から届く脆弱性の知らせを扱う方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Cloud Native Security and Kubernetes」（Kubernetes Documentation、2026年12月9日確認、https://kubernetes.io/docs/concepts/security/cloud-native-security/）：APIを守ることがクラスターを守る鍵であること、TLS、認証と認可、サービスアカウント、配備の時のイメージの暗号の身元の確かめ</li>
+            <li>「Role Based Access Control Good Practices」（Kubernetes Documentation、2026年12月9日確認、https://kubernetes.io/docs/concepts/security/rbac-good-practices/）：名前空間の単位の権限、ワイルドカードの回避、cluster-adminの限定、system:mastersの危険、Secretのlistとwatchで中身がわかること、サービスアカウントのトークンの自動の付与の停止、定期的な見直し</li>
+            <li>「Pod Security Standards」（Kubernetes Documentation、2026年12月9日確認、https://kubernetes.io/docs/concepts/security/pod-security-standards/）：Privileged、Baseline、Restrictedの三つの段階とBaselineで止める主な項目</li>
+            <li>「Pod Security Admission」（Kubernetes Documentation、v1.37の文書、2026年12月9日確認、https://kubernetes.io/docs/concepts/security/pod-security-admission/）：v1.25から安定版、名前空間の単位での適用、enforce・audit・warn、例外の明示とPodを作る仕組みのサービスアカウントを例外にする危険</li>
+            <li>「Network Policies」（Kubernetes Documentation、2026年12月9日確認、https://kubernetes.io/docs/concepts/services-networking/network-policies/）：初めは入る通信も出る通信も制限されないこと、規則の足し合わせ、送る側と受ける側の両方の許可、対応するネットワークの部品が要ること</li>
+            <li>「Secrets」（Kubernetes Documentation、2026年12月9日確認、https://kubernetes.io/docs/concepts/configuration/secret/）：初めはetcdに暗号化されずに保存されること、APIとetcdに届く人が取り出せること、Podを作れる人がSecretを読めること、保存時の暗号化・最小のRBAC・コンテナの限定・外部の保管庫</li>
+            <li>CASEは、説明のための架空の会社の例です。表21-14の観点は、この本での整理です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-05.html"><small>PREV</small>21.5 コンテナセキュリティ</a>
+          <a class="next" href="ch21-07.html"><small>NEXT</small>21.7 依存関係の脆弱性管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

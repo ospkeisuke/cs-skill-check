@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第18章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第18章「クラウドセキュリティ」の内容を振り返り、章全体の重要用語、確認問題と、自分のクラウドストレージの共有を確かめる、自分のアカウントの記録と端末の一覧を見る、架空の会社のクラウドの分担表と知らせの一覧を作る、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">CHAPTER 18 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第18章のまとめと確認</h1>
+        <p class="article-hero__lead">第18章では、クラウドで利用者が守るものを学びました。責任の分界とアカウントの持ち主、クラウドIAM、保存先の公開、ネットワーク、暗号化と鍵、記録と監視、シークレット、設定を自動で確かめる仕組み、SaaS、複数のクラウド、設定の誤りへの対応、そしてクラウドの事故への対応です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch18-01.html"><span class="recap__no">18.1</span><span class="recap__title">クラウドにおける責任分界</span><span class="recap__text">分界はサービスごとに違う。委託先が入れば三者で作業ごとに分ける。クラウドのアカウントの契約者は会社にし、最上位の管理者はふだん使わず強く守る。</span></a></li>
+            <li><a href="ch18-02.html"><span class="recap__no">18.2</span><span class="recap__title">クラウドIAM</span><span class="recap__text">誰が・何に・何をのポリシーで決め、拒否は許可に勝つ。上の階層にガードレールを置く。人もサーバーも、役割で一時的な認証情報を使う。</span></a></li>
+            <li><a href="ch18-03.html"><span class="recap__no">18.3</span><span class="recap__title">ストレージの公開設定</span><span class="recap__text">保存先の届く範囲はIAMと共有の設定で決まる。上の段階で公開を禁止する。署名付きのURLと共有のリンクは持つ人が使える。読み取りの記録は初めは無いことが多い。</span></a></li>
+            <li><a href="ch18-04.html"><span class="recap__no">18.4</span><span class="recap__title">ネットワーク設定</span><span class="recap__text">届く必要のないものはプライベートサブネットへ。「どこからでも」を避け、管理のポートを開けない。外へ出る通信を絞り、通信の記録を残す。</span></a></li>
+            <li><a href="ch18-05.html"><span class="recap__no">18.5</span><span class="recap__title">暗号化と鍵管理</span><span class="recap__text">保存時の暗号化は権限のある操作には透けて見える。鍵の持ち方はデータと体制で選ぶ。鍵を管理する人と使う人を分け、取り消せない削除に備える。</span></a></li>
+            <li><a href="ch18-06.html"><span class="recap__no">18.6</span><span class="recap__title">ログと監視</span><span class="recap__text">管理の操作とデータの操作の記録は別。初めから残る記録には限りがある。別の場所に消せない形で残し、危ない操作に知らせを出して誰かが見る。</span></a></li>
+            <li><a href="ch18-07.html"><span class="recap__no">18.7</span><span class="recap__title">シークレット管理</span><span class="recap__text">まず持たずに済ませる。持つなら保管庫に集め、最小権限で読ませ、持ち主を記録する。漏れたら、消すより先に無効にする。</span></a></li>
+            <li><a href="ch18-08.html"><span class="recap__no">18.8</span><span class="recap__title">CSPM・CWPP・CNAPP</span><span class="recap__text">CSPMは設定を基準と照らし、CWPPは動いているものを守り、CNAPPはまとめて道筋で順位を付ける。順位、直す人、例外の記録を決めて使う。</span></a></li>
+            <li><a href="ch18-09.html"><span class="recap__no">18.9</span><span class="recap__title">SaaSのセキュリティ</span><span class="recap__text">SaaSごとに設定の基準を作り、事業者の変更のたびに見直す。会社が知らないSaaSは理由を聞いて道を用意し、データを確実に消す。</span></a></li>
+            <li><a href="ch18-10.html"><span class="recap__no">18.10</span><span class="recap__title">マルチクラウド環境</span><span class="recap__text">名前と初めの設定が違い、思い込みのすき間が生まれる。入口、基準、記録、点検、一覧をそろえる。増やす前に、そろえる手間とやめ方を確かめる。</span></a></li>
+            <li><a href="ch18-11.html"><span class="recap__no">18.11</span><span class="recap__title">クラウド設定ミスへの対応</span><span class="recap__text">誤りの多くは確かめられない変更から生まれる。閉じる、残す、調べる、知らせる、直す、防ぐの順で対応し、すぐには消さない。</span></a></li>
+            <li><a href="ch18-12.html"><span class="recap__no">18.12</span><span class="recap__title">クラウドインシデント対応</span><span class="recap__text">クラウドの事故は権限をたどって広がる。事前に連絡先と夜間の取り決めを用意し、認証情報を止め、足された道とすべての地域を確かめる。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>クラウドで、利用者が守らなければならないものは何でしょうか。設定がすぐに変わり、いくつものサービスにまたがる中で、それをどう保ち、何かあったときにどう気付き、どう動けばよいのでしょうか。</p>
+          <p>事業者が守るのは、クラウドの土台です。その上で、<span class="marker">誰がアカウントを持ち、誰が何をでき、どこまで届き、データと鍵を誰が持ち、何が記録されるかは、利用者が決めて保つ</span>ものです（18.1）。章で学んだことは、表18-1の七つの問いに沿って、次のようにまとめられます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表18-25　クラウドで利用者が守るものと、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">問い</th><th scope="col">考え方</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">誰のものか</th><td>契約者は会社に。最上位の管理者はふだん使わず、強く守る。委託先とは作業ごとに分担する</td><td>あおば商事が契約者の新しいアカウントへの移行、役割のアドレスとセキュリティキー2本、三者の分担表、一覧への「契約者」「分担表」の欄</td><td>18.1</td></tr>
+                <tr><th scope="row">誰が何をできるか</th><td>拒否は許可に勝ち、上の階層に越えられない線を引く。人もサーバーも一時的な認証情報で</td><td>制作会社はIdPのゲストから「運用」と期限付きの「設定の変更」の役割で、サーバーの役割を必要な分だけに、三つのガードレール、管理者の鍵の廃止と保管庫</td><td>18.2、18.7</td></tr>
+                <tr><th scope="row">どこまで届くか</th><td>上の段階で公開を禁止し、リンクとURLに期限を。管理の通り道を開けない</td><td>アカウントの段階での公開の禁止、312件の共有の見直しと初めの共有の範囲、5分の署名付きのURL、プライベートサブネットと管理のポートの閉鎖</td><td>18.3、18.4</td></tr>
+                <tr><th scope="row">読まれても困らないか</th><td>保存時の暗号化は透けて見える。鍵の権限でもう一段絞り、削除の力を絞る</td><td>図面とデータベースに利用者が管理する鍵、鍵を使えるのはWebアプリとバックアップの役割だけ、削除の予約の知らせ</td><td>18.5</td></tr>
+                <tr><th scope="row">見えているか</th><td>事故の前に、長く、消せない形で残し、危ない操作に知らせを出す</td><td>記録だけのアカウントへの1年の保存、表18-13の知らせを相談先の24時間の監視へ、顧客管理のサービスのプランの切り替え</td><td>18.6</td></tr>
+                <tr><th scope="row">保ち続けられるか</th><td>自動で確かめ、例外を記録し、SaaSにも基準を作り、増やす前に確かめる</td><td>CSPMとCISのベンチマーク、Webアプリのサーバーへのサーバー向けのEDR、六つのSaaSの設定の基準、相談の1枚と「クラウドを増やす前に確かめること」</td><td>18.8〜18.10</td></tr>
+                <tr><th scope="row">起きたときに動けるか</th><td>閉じて、残して、調べる。権限をたどって止める。事前に試す</td><td>検証用の保存先への対応と取引先への連絡、検証のデータの決まり、相談先の「対応」の役割、クラウドの初動の手順の1枚</td><td>18.11、18.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「大手のクラウドなんだから、危ない設定になっていたら、事業者が止めるか、教えてくれるはずだ」と言いました。半分は正しい考えです。主な事業者は、保存先を初めは閉じて作り（18.3）、データを初めから暗号化し（18.5）、設定を確かめる基本の機能や、漏れた鍵を自動で無効にする仕組みも用意しています（18.7、18.8）。</p>
+          <p>しかし、事業者は、利用者が開けた扉が意図したものかどうかを知りません。検証用の保存先は、権限のある人が、試しのために開けたものでした。それを止める線も、気付く仕組みも、読まれたかを調べる記録もなかったため、4か月の間、誰も気付きませんでした（18.11）。18.12の訓練で攻撃者の操作を拒否したのも、事業者ではなく、あおば商事が置いたガードレールでした。<b>事業者が用意する安全な初めの設定と道具を使い、その上に、自社の線と、気付く仕組みと、動く手順を置く</b>ことが、利用者の側の仕事です。</p>
+          <p>「ファイルサーバーも全部クラウドに移せば安全になる」という考えも、同じです。移せば、機器と更新は事業者に任せられますが、共有、権限、記録、鍵、委託先との分担は、あおば商事に残ります（4.10）。何を移すかは、置いているデータの分類（第19章）が終わってから、18.10の六つの確かめることで判断します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>責任分界</dt><dd>事業者、委託先、利用者のそれぞれが、どこまでを担当するかの境目。サービスごとに違う。<span class="terms__ref"><a href="ch18-01.html#split">18.1</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>ルートユーザー（最上位の管理者）</dt><dd>クラウドのアカウントのすべての資源に完全に届く認証情報。ふだんは使わず、強い方式で守る。<span class="terms__ref"><a href="ch18-01.html#owner">18.1</a></span></dd></div>
+            <div class="terms__item"><dt>クラウドIAM</dt><dd>クラウドの中のリソースに、誰が何をできるかを、ポリシーで決める仕組み。明示的な拒否は許可に勝つ。<span class="terms__ref"><a href="ch18-02.html#elements">18.2</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>ガードレール</dt><dd>組織の全体などの上の階層に置く、下でどんな権限を付けても越えられない制限。<span class="terms__ref"><a href="ch18-02.html#hierarchy">18.2</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>役割（ロール）と一時的な認証情報</dt><dd>仕事ごとの権限をまとめた役割を、人やサーバーが引き受け、期限のある認証情報を受け取る仕組み。<span class="terms__ref"><a href="ch18-02.html#workload">18.2</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>パブリックアクセスのブロック</dt><dd>保存先ごとの設定より上の段階で、公開そのものを禁止する設定。<span class="terms__ref"><a href="ch18-03.html#defaults">18.3</a></span></dd></div>
+            <div class="terms__item"><dt>署名付きのURL</dt><dd>ファイル、操作、期限を含めて署名したURL。持っている人なら誰でも、期限まで使える。<span class="terms__ref"><a href="ch18-03.html#links">18.3</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>セキュリティグループ</dt><dd>リソースごとに付ける、許可だけを書く仮想のファイアウォールの規則。戻りの通信は自動で通す。<span class="terms__ref"><a href="ch18-04.html#rules">18.4</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>エンベロープ暗号化</dt><dd>データをデータキーで暗号化し、データキーを鍵管理サービスの鍵で暗号化するやり方。<span class="terms__ref"><a href="ch18-05.html#envelope">18.5</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>管理の操作の記録・データの操作の記録</dt><dd>リソースの作成や設定の変更の記録と、データの読み書きの記録。後者は初めは無効のことが多い。<span class="terms__ref"><a href="ch18-06.html#kinds">18.6</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>シークレットの保管庫</dt><dd>APIキーやパスワードなどのシークレットを集めて保管し、権限、記録、入れ替えを管理するサービス。<span class="terms__ref"><a href="ch18-07.html#store">18.7</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>CSPM</dt><dd>クラウドの設定を自動で読み取り、基準と照らし合わせて外れを知らせる仕組み。<span class="terms__ref"><a href="ch18-08.html#cspm">18.8</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>CWPP・CNAPP</dt><dd>動いているワークロードを守る仕組みと、CSPMやCWPPなどをまとめて攻撃の道筋で順位を付ける仕組み。<span class="terms__ref"><a href="ch18-08.html#cnapp">18.8</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>シャドーIT</dt><dd>会社が把握していないところで使われているIT機器やサービス。<span class="terms__ref"><a href="ch18-09.html#shadow">18.9</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>マルチクラウド</dt><dd>複数の事業者のクラウドを組み合わせて使う形。入口、基準、記録、点検、一覧をそろえる。<span class="terms__ref"><a href="ch18-10.html#align">18.10</a> → 第22章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第18章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の対策と、その名前の組み合わせとして、正しいものはどれですか。<br>① 組織の全体で、保存先を誰でも読める設定にさせない　② Webアプリのサーバーに役割を付け、期限のある認証情報を自動で受け取らせる　③ データキーを、鍵管理サービスの鍵で暗号化して保存する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① エンベロープ暗号化　② ガードレール　③ ワークロードの役割</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① ガードレール　② ワークロードの役割　③ エンベロープ暗号化</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① ワークロードの役割　② エンベロープ暗号化　③ ガードレール</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　上の階層に越えられない線を引き、サーバーには長く使える鍵ではなく役割を付け、データキーは別の鍵で包みます。<a href="ch18-02.html#hierarchy">→ 18.2</a>・<a href="ch18-05.html#envelope">18.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">クラウドで初めから残る管理の操作の記録には期間の限りがあり、保存先のファイルの読み取りなどのデータの操作の記録は、初めは取られていないことが多い。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　たとえばAWSのイベント履歴は過去90日の管理の操作で、データの操作は含みません。長く残す設定とデータの操作の記録は、事故の前に利用者が設定します。<a href="ch18-06.html#defaults">→ 18.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CSPMとCWPPの違いの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>CSPMはシークレットを保管し、CWPPは記録を保存する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>どちらもSaaSの設定だけを確かめる仕組みで、違いはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>CSPMはクラウドの設定を基準と照らし合わせ、CWPPは仮想サーバーやコンテナなど動いているものを脅威から守る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　設定が正しくても、サーバーの中の脆弱性から入られることはあるため、両方が必要です。<a href="ch18-08.html#cspm">→ 18.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">委託先から、クラウドを操作できるアクセスキーを、非公開のソースコードの保管場所に書いてしまったと連絡がありました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>非公開の保管場所なので、ファイルからキーの行を消すだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>キーそのものをすぐに無効にし、使われた跡と攻撃者が足した道を記録で確かめ、役割による一時的な認証情報に替える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>次の年1回の定期の入れ替えまで、そのまま使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　保管場所には変更の履歴が残り、誰かが見たかもしれません。まずキーを無効にし、使われていればインシデントとして扱います。<a href="ch18-07.html#rotate">→ 18.7</a>・<a href="ch18-12.html#contain">18.12を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「大手のクラウドなんだから、危ない設定になっていたら、事業者が止めてくれるだろう」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、事業者が利用者の設定をすべて確かめて、誤りがあれば止めてくれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>事業者は何も用意していないので、クラウドの利用をやめるしかない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>事業者は安全な初めの設定や点検の道具を用意しているが、利用者が開けた扉が意図したものかは知らない。自社でガードレール、記録、点検、手順を置く必要がある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　権限のある人は、初めは閉じている保存先も開けられます。事業者の道具の上に、自社の線と気付く仕組みを置きます。<a href="ch18-03.html#defaults">→ 18.3</a>・<a href="ch18-11.html#respond">18.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">クラウドの保存先が誰でも読める状態になっていたことがわかりました。対応の順番として、最も適切なものはどれですか。<br>① 公開を閉じる　② 設定と記録と入っていたものの一覧を残す　③ 影響を調べ、データの持ち主や関係者に知らせる　④ 原因を直し、再発を防ぐ仕組みを入れる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>④ → ① → ③ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>③ → ④ → ② → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　まず閉じて広がりを止め、記録が消える前に残し、影響を調べて知らせてから、原因と再発防止に進みます。保存先はすぐには消しません。<a href="ch18-11.html#respond">→ 18.11を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のアカウント</b>と、<b>机上の架空の会社</b>で行うことを前提にしています。どの課題も、設定や表示を確かめ、書き出すだけです。共有の解除、ファイルやアカウントの削除、設定の変更は行いません。料金がかかるクラウドのアカウントを新しく作る必要もありません。表示の名前や場所は、サービスによって違うことがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のアカウントや、会社のクラウドとSaaSの管理画面では行わず、会社の設定について確かめたいときは、情報システム担当者に相談してください。他人や他社の保存先、共有のリンク、管理画面を開いたり、アクセスを試したりしてはいけません。たまたま他人の公開されたファイルを見つけても、開いたり保存したりせず、持ち主や窓口に知らせるだけにします。書き出した結果には、ファイルの名前、共有の相手、ログインした場所や端末など、自分の情報が含まれるため、人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のクラウドストレージの共有を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>共有のリンクが、どの範囲で、いつまで残っているかを、自分のアカウントで確かめる（18.3、18.9）</dd>
+              <dt>対象</dt><dd>自分の個人のアカウントのクラウドストレージ（OSの提供元や大手のメールのサービスに付いているものなど）の、共有したファイルの一覧（ブラウザーでログインして開く）</dd>
+              <dt>手順</dt><dd>①「共有中」「共有したアイテム」などの一覧を表示する　②共有ごとに、ファイルやフォルダーの種類（名前は書かずに「写真」「書類」などの分類でよい）、共有の範囲（特定の人、リンクを知っている全員など）、期限の有無、共有した時期を書き出す　③「リンクを知っている全員」の共有の数を数える</dd>
+              <dt>確認すること</dt><dd>今は共有の必要がないもの、期限のない「リンクを知っている全員」の共有、自分しか見ないはずの書類の共有がないか。気になるものがあった場合は、この課題では解除せずに書き出し、別の機会に、サービスの公式の案内を確かめてから自分の判断で対応する</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のアカウントの記録と、ログインしている端末を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>クラウドのサービスが、利用者に何を、どのくらいの期間見せているかを確かめる（18.6、18.12）</dd>
+              <dt>対象</dt><dd>自分の個人のアカウント（大手のメールのサービスや、OSの提供元のアカウントなど）の、セキュリティの設定の画面にある「最近のアクティビティ」「ログインの履歴」「ログインしている端末」などの表示</dd>
+              <dt>手順</dt><dd>①ログインの履歴や最近のセキュリティの出来事の画面を表示する　②表示されている項目（日時、場所の目安、端末の種類、方式など）と、どれくらい前までさかのぼれるかを書き出す　③ログインしている端末の一覧を表示し、端末の数と種類を書き出す</dd>
+              <dt>確認すること</dt><dd>覚えのないログインや端末がないか。表示がどれくらい前までさかのぼれるかを書き出し、18.6の「初めから残る記録には期間の限りがある」と比べる。覚えのない項目があった場合は、この課題ではログアウトや設定の変更をせずに書き出し、サービスの公式の案内（5.10）を確かめてから対応する</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の会社の、クラウドの分担表と知らせの一覧を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>責任分界、届く範囲、記録、初動を、机上で組み立てる（18.1、18.6、18.11、18.12）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員30名の架空の会社（Webサイトは委託先が運用するIaaSの仮想サーバーと保存先で動き、会社のメール、顧客管理、ファイル共有はSaaS）</dd>
+              <dt>手順</dt><dd>①Webサイトの環境について、表18-1の七つの問いの行と、「クラウドの事業者」「委託先」「自社」の列を持つ分担表を作る　②表18-13を参考に、知らせを出す操作を五つ選び、知らせを受け取る人と、夜間の扱いを書く　③「保存先が誰でも読める状態になっていた」場面について、18.11の手順で、誰が何をするかを1枚に書く</dd>
+              <dt>確認すること</dt><dd>分担表に空いた欄がないか。委託先に任せた作業を、自社がどう確かめるかが書かれているか。知らせが夜間に誰にも届かない操作がないか。この課題では、実在の会社や人、サービスの名前を書かない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第19章　データセキュリティ</p>
+            <p>第18章では、クラウドの保存先、鍵、記録、共有の設定を整えました。その途中で、何度も「どのデータを置いているか」に行き着きました。検証用の保存先には本物の図面があり、ファイル共有には見積書のリンクが残り、ファイルサーバーを移すかどうかも、置いているデータの分類が終わるまで判断できませんでした（18.10、18.11）。</p>
+            <p>第19章では、データの分類、個人情報と機密情報、保存時・通信時・利用時の保護、アクセス制御、DLP、マスキングと匿名化、バックアップと復元、ランサムウェアに強いバックアップ、保管期限と安全な廃棄、データ越境とクラウド利用を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。サービスによって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-12.html"><small>PREV</small>18.12 クラウドインシデント対応</a>
+          <a class="next" href="ch19-index.html"><small>NEXT</small>第19章 データセキュリティ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

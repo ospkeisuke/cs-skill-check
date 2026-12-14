@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32.3 アカウント管理規程 | 第32章 セキュリティポリシーと規程 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="アカウント管理規程の対象（人、共用、テスト用、委託先、人以外、緊急用）、作る・変える・止めるの決まり、権限と特権、認証の決まり（長さ、使い回さない、定期変更を求めない、管理者のフィッシング耐性）と、規程に書くことと基準や手順書に回すことの分け方を学び、あおば商事が古い規程の条文を直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch32-index.html">第32章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch32-index.html">第32章 セキュリティポリシーと規程</a></li>
+          <li aria-current="page">32.3 アカウント管理規程</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第32章 セキュリティポリシーと規程</span>
+          <span class="article-hero__no">SECTION 32.3</span>
+        </div>
+        <h1 class="article-hero__title">アカウント管理規程</h1>
+        <p class="article-hero__lead">第17章では、アカウントの一生、役割と権限、特権、条件付きアクセス、見直しの仕組みを作りました。この節では、その仕組みを支える会社の決まりとして、アカウント管理規程に何を書くかを学びます。規程は、仕組みの設定の値を写すものではなく、仕組みが守るべき原則と、決める人を定めるものです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#scope">規程の対象と原則</a></li>
+            <li><a href="#lifecycle">作る・変える・止める</a></li>
+            <li><a href="#privilege">権限と特権</a></li>
+            <li><a href="#auth">認証の決まり</a></li>
+            <li><a href="#aoba">あおば商事の改定</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">規程の対象と原則</h2></div>
+        <div class="article-content">
+          <p><strong>アカウント管理規程</strong>は、会社のシステムやサービスのアカウントを、誰の判断で作り、どの権限を付け、どう認証し、いつ止めるかを定めた規程です。17.1で学んだように、アカウントには、社員のものだけでなく、さまざまな種類があります。規程の対象からこれらが抜けると、決まりの外のアカウントが残ります。</p>
+          <ul class="dot-list">
+          <li><b>社員のアカウント</b>：役員、社員、派遣社員など。人事の届けと結びつける</li>
+          <li><b>外部の利用者</b>：委託先や取引先の人。ゲストとして期限付きで招く（17.7）</li>
+          <li><b>共用のアカウント</b>：複数の人で使うもの。原則として作らず、作るときは例外の手続きで扱う</li>
+          <li><b>テスト用のアカウント</b>：導入や検証のためのもの。持ち主と期限を決める（17.2）</li>
+          <li><b>人以外のアカウント</b>：連携の仕組みやスクリプトが使うもの、APIキー。持ち主と入れ替えの時期を決める（17.4、18.7）</li>
+          <li><b>管理者と緊急用のアカウント</b>：強い権限を持つもの。期限付きの権限と、保管と確認の方法を決める（17.5）</li>
+          </ul>
+          <p>規程の最初には、すべての種類に共通する原則を書きます。たとえば、<span class="marker">一つのアカウントには必ず一人の持ち主がいること、アカウントを人と共有しないこと、権限は業務に必要な最小限にすること</span>です。持ち主のいないアカウントは、止める人も、使われ方を確かめる人もいなくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">作る・変える・止める</h2></div>
+        <div class="article-content">
+          <p>17.2と17.11で、人事の届けを出発点にアカウントを作り、止める仕組みを作りました。規程には、その仕組みが前提にしている決まりを書きます。</p>
+          <ul class="dot-list">
+          <li><b>作る</b>：アカウントは、総務部が人事の届けを登録した時点で作る。本人を確かめてから、初めてのログインの情報を渡す</li>
+          <li><b>変える</b>：権限は、人からのコピーではなく、役割で申請する。異動では、同じ日に前の役割を外す</li>
+          <li><b>止める</b>：退職者のアカウントは、最終の出勤日のうちに止める。急な退職では、本人に伝えるのと同じ時刻に止める</li>
+          <li><b>消す</b>：止めたアカウントと、そのデータを消す時期は、保管期限の表（19.9）に合わせる</li>
+          </ul>
+          <p>どの画面で、どの順に止めるかは、規程ではなく、手順書の「退職・異動の手順」に書きます。規程が決めるのは、<b>いつまでに</b>、<b>誰の届けで</b>、<b>誰が</b>行うか、です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="privilege" aria-labelledby="h-privilege">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-privilege">権限と特権</h2></div>
+        <div class="article-content">
+          <p>権限については、規程に次の決まりを書き、具体的な表は基準に回します。</p>
+          <div class="table-wrap"><table>
+          <caption>表32-8　アカウント管理規程に書くことと、基準や手順書に回すこと</caption>
+          <thead><tr><th scope="col">分野</th><th scope="col">規程に書く決まり</th><th scope="col">基準や手順書に回すこと</th><th scope="col">関係する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">原則と対象</th><td>持ち主が一人、共有しない、最小の権限、対象の種類</td><td>種類ごとの命名の決まり</td><td>17.1</td></tr>
+          <tr><th scope="row">作る・変える・止める</th><td>起点は人事の届け、止める期限、責任を持つ人</td><td>退職・異動の手順、SaaSごとの停止の操作</td><td>17.2、17.11</td></tr>
+          <tr><th scope="row">権限</th><td>役割で付ける。一緒に持たせない組み合わせがあること。持ち主の部長が承認する</td><td>役割と権限の表（表17-6）</td><td>17.3、17.4</td></tr>
+          <tr><th scope="row">特権</th><td>常に持たせず、期限付きで使う。使ったことを記録し、確かめる</td><td>特権の役割と有効時間、緊急用のアカウントの保管と確認</td><td>17.5、14.8</td></tr>
+          <tr><th scope="row">認証</th><td>認証の強さの原則、パスワードの考え方、管理者はフィッシング耐性のある方式</td><td>条件付きアクセスの規則（17.9）、サービスごとの設定の値</td><td>5.2、5.8、17.9</td></tr>
+          <tr><th scope="row">復旧</th><td>パスワードの再設定と認証器の登録のし直しは、本人を確かめてから行う</td><td>本人確認の手順</td><td>5.1、17.5</td></tr>
+          <tr><th scope="row">連携アプリ</th><td>社員が自分で許可できる範囲と、承認が要る範囲</td><td>許可の一覧</td><td>17.8</td></tr>
+          <tr><th scope="row">見直し</th><td>権限を定期的に見直し、持ち主の部長が確かめる</td><td>見直しの頻度の表（表17-20）</td><td>17.10</td></tr>
+          </tbody></table></div>
+          <p>一緒に持たせない組み合わせは、<b>職務の分離</b>と呼ばれます。17.3で、経理部の振込先の登録と承認を一人に持たせない組み合わせにしたのが、その例です。規程には「一緒に持たせない組み合わせを決め、その表を守る」と書き、どの組み合わせかは基準の表に書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="auth" aria-labelledby="h-auth">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-auth">認証の決まり</h2></div>
+        <div class="article-content">
+          <p>パスワードの決まりは、古い規程が今の考え方とずれやすいところです。5.2で学んだように、NISTのSP 800-63B-4（2025年7月）は、パスワードの安全さを、文字の種類の組み合わせではなく、長さ、ありふれた文字列や漏えいした文字列を避けること、使い回さないことで考えています。</p>
+          <ul class="dot-list">
+          <li><b>長さ</b>：パスワードだけで認証する場合は15文字以上、多要素認証の一部として使う場合は8文字以上を求める</li>
+          <li><b>組み合わせの規則</b>：文字の種類を混ぜることなど、ほかの組み合わせの規則は課さない</li>
+          <li><b>定期的な変更</b>：利用者に定期的な変更を求めない。ただし、漏れた証拠がある場合は変えさせる</li>
+          <li><b>ありふれた文字列</b>：よく使われるもの、予想しやすいもの、漏えいしたものの一覧に当たるパスワードは使わせない</li>
+          </ul>
+          <p>規程には、この考え方と、「会社のアカウントのパスワードを、ほかのサービスに使わない」「人に教えない」「漏れたかもしれないときは、すぐに報告する」という社員の決まりを書きます。何文字以上か、どの認証の方式を使うかの値は、仕組みの設定に合わせて基準に書きます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>規程で、英大文字・小文字・数字・記号を必ず混ぜることと、90日ごとの変更を求めておけば、いちばん安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>組み合わせの規則や定期的な変更は、覚えやすい規則的なパスワードや、少しだけ変えたパスワードを生みやすくします。長さ、使い回さないこと、漏えいした文字列を避けることを重視し、変えるのは漏れた証拠があるときにします。強い権限のアカウントには、パスワードに頼らない、フィッシング耐性のある方式を使います。</p></div>
+          </div></div>
+          <p>規程に設定の値を細かく書きすぎることにも、注意が必要です。規程を変えるには社長の承認が要るため、仕組みの設定を変えるたびに規程を直すことになり、やがて規程と設定がずれたままになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の改定</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">古い条文と、今の仕組みを突き合わせる</p>
+          <p>担当者は、古い端末利用規程の中にあったアカウントとパスワードの条文を、第17章で作った仕組みと一つずつ突き合わせました。条文のいくつかは、今の仕組みと食い違っていました。</p>
+          <div class="table-wrap"><table>
+          <caption>表32-9　あおば商事のアカウント管理規程で直したところ</caption>
+          <thead><tr><th scope="col">古い条文</th><th scope="col">新しい規程の決まり</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><td>英大文字・小文字・数字・記号を含む8文字以上とし、90日ごとに変更する</td><td>長さを重視し、使い回さない。定期的な変更は求めず、漏れたおそれがあるときは変える。値は基準に書く</td><td>5.2の考え方と食い違う。全社員をパスキーだけのログインに切り替える対策も進めた（24.12）</td></tr>
+          <tr><td>パスワードを忘れたときは、情報システム担当者に電話で伝える</td><td>再設定と認証器の登録のし直しは、本人確認の手順で行う</td><td>電話の声だけでは本人を確かめられない（5.1、17.5）</td></tr>
+          <tr><td>退職者のアカウントは、退職後すみやかに削除する</td><td>最終の出勤日のうちに止める。急な退職は伝えるのと同じ時刻に止める。消す時期は保管期限の表に合わせる</td><td>「すみやかに」では期限が分からない。止めることと消すことを分ける（17.11）</td></tr>
+          <tr><td>（定めなし）</td><td>共用、テスト用、人以外、緊急用のアカウントにも持ち主と期限を決める</td><td>17.1で持ち主不明のアカウントが見つかった</td></tr>
+          <tr><td>（定めなし）</td><td>強い権限は期限付きで使い、管理者はフィッシング耐性のある方式で認証する</td><td>R-02（IdPの管理者の乗っ取り）を減らす決まり</td></tr>
+          </tbody></table></div>
+          <p>新しい規程は、本文が2ページになりました。役割と権限の表、条件付きアクセスの規則、見直しの頻度の表は、基準として規程の下に置き、規程からは名前と番号で参照しました。総務部長は、「これなら、仕組みの設定を変えても、規程は直さなくてよいのですね」と確かめました。担当者は、規程の決まりの範囲を超えて変えるとき、たとえば管理者の認証の方式を弱めるときは、例外の申請（32.9）か規程の改定が要ると答えました。</p>
+          <p>営業所の受付には、17.1で見つかった共用のパソコンのアカウントがありました。担当者は、使う人と目的、記録の確かめ方を書いて、例外の一覧に載せ直しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>アカウント管理規程は、アカウントを誰の判断で作り、どの権限を付け、どう認証し、いつ止めるかを定める。対象には、共用、テスト用、委託先、人以外、緊急用のアカウントも含める</li>
+            <li>原則は、持ち主が一人、共有しない、業務に必要な最小限の権限</li>
+            <li>規程には期限、起点、責任を持つ人を書き、画面の操作は手順書に、役割と権限の表や設定の値は基準に回す</li>
+            <li>パスワードは長さ、使い回さないこと、漏えいした文字列を避けることを重視し、組み合わせの規則や定期的な変更は求めない。強い権限にはフィッシング耐性のある方式を使う</li>
+            <li>規程に設定の値を書きすぎると、規程と設定がずれる。規程の範囲を超える変更は、例外の申請か改定で扱う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>アカウント管理規程<small>account management rule</small></dt><dd>アカウントを作る、権限を付ける、認証する、止める決まりと、責任を持つ人を定めた規程。</dd></div>
+            <div class="terms__item"><dt>アカウントの持ち主<small>account owner</small></dt><dd>アカウントの使われ方と止める時期に責任を持つ一人の人。共用や人以外のアカウントにも決める。<span class="terms__ref">→ 17.1を参照</span></dd></div>
+            <div class="terms__item"><dt>職務の分離<small>separation of duties</small></dt><dd>不正や誤りを防ぐため、一人に一緒に持たせない役割や権限の組み合わせを決めること。<span class="terms__ref">→ 17.3を参照</span></dd></div>
+            <div class="terms__item"><dt>パスワードの決まり<small>password policy</small></dt><dd>長さ、使い回さないこと、漏えいした文字列を避けることを重視した、パスワードの扱いの決まり。<span class="terms__ref">→ 5.2を参照</span></dd></div>
+            <div class="terms__item"><dt>人以外のアカウント<small>non-human account</small></dt><dd>連携の仕組みやスクリプトが使うアカウントやAPIキー。持ち主と入れ替えの時期を決める。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アカウント管理規程の対象として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社員のアカウントに加え、外部の利用者、共用、テスト用、人以外、管理者と緊急用のアカウント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>正社員のアカウントだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パソコンにログインするアカウントだけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　対象から抜けた種類のアカウントは、決まりの外に残ります。<a href="#scope">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">アカウント管理規程で、パスワードに文字の種類の組み合わせと90日ごとの変更を求めることが、最も安全なやり方である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　長さ、使い回さないこと、漏えいした文字列を避けることを重視し、変えるのは漏れた証拠があるときにします。<a href="#auth">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アカウント管理規程の本文に書くものとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>各SaaSの管理画面で、アカウントを止めるときの操作の順番</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>条件付きアクセスの一つ一つの規則の設定の値</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>退職者のアカウントは最終の出勤日のうちに止めることと、その責任を持つ人</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　規程には期限、起点、責任を持つ人を書き、操作は手順書、設定の値は基準に回します。<a href="#lifecycle">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">営業所から、受付の端末で複数の社員が使う共用のアカウントが必要だと相談がありました。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>規程で共用を禁じているので、理由を聞かずに断る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>理由、使う人、期限、代わりの守り（記録の確かめ方など）を書いて例外として申請してもらい、持ち主を決めて扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>規程に触れないように、担当者のアカウントを貸す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　共用は原則として作らず、必要なときは例外の手続きで持ち主と期限を決めます。<a href="#scope">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、古い条文の「退職後すみやかに削除する」を直した内容として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>最終の出勤日のうちに止め、急な退職は伝えるのと同じ時刻に止め、消す時期は保管期限の表に合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>退職から1か月以内に、担当者の都合のよいときに消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>退職者のアカウントは、記録のために止めずに残す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「すみやかに」では期限が分かりません。止めることと消すことも分けました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アカウントの一生：<a href="ch17-02.html">17.2 アカウントのライフサイクル</a></li>
+              <li>役割と権限の表：<a href="ch17-03.html">17.3 RBACとABAC</a></li>
+              <li>パスワードの考え方：<a href="ch05-02.html">5.2 安全なパスワードの考え方</a></li>
+              <li>退職者・異動者の権限：<a href="ch17-11.html">17.11 退職者・異動者の権限管理</a></li>
+            </ul>
+            <p>アカウントは、会社の端末から使われます。次の節では、会社の端末と私物の端末の使い方、会社が端末で記録し調べることを決める、端末利用規程を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-63B-4「Digital Identity Guidelines: Authentication and Authenticator Management」（米国国立標準技術研究所、2025年7月、https://pages.nist.gov/800-63-4/sp800-63b.html）：パスワードだけの認証は15文字以上、多要素認証の一部は8文字以上、ほかの組み合わせの規則を課さないこと、定期的な変更を求めないことと漏えいの証拠があるときは変えさせること、ブロックリスト</li>
+            <li>表32-8、表32-9は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch32-02.html"><small>PREV</small>32.2 ポリシー・規程・手順書</a>
+          <a class="next" href="ch32-04.html"><small>NEXT</small>32.4 端末利用規程</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

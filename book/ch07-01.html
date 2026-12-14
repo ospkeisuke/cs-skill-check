@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 フィッシングメールの見分け方 | 第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="実在の組織を名乗るメールやSMSで偽サイトに誘導するフィッシングの経路と狙い、見分ける手がかりとその限界、怪しいと思ったときに公式の経路で確かめる行動と、報告の仕方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch07-index.html">第7章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch07-index.html">第7章 メール・Web・SNSの安全な利用</a></li>
+          <li aria-current="page">7.1 フィッシングメールの見分け方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第7章 メール・Web・SNSの安全な利用</span>
+          <span class="article-hero__no">SECTION 7.1</span>
+        </div>
+        <h1 class="article-hero__title">フィッシングメールの見分け方</h1>
+        <p class="article-hero__lead">「アカウントを停止しました」「お荷物をお届けできませんでした」。実在の会社を名乗るメールやSMSで偽サイトに誘い、パスワードやカード番号を入力させる手口がフィッシングです。この節では、フィッシングの経路と見分ける手がかりを学び、見た目だけでは見分けきれないことを前提に、どう行動すればよいかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">フィッシングとは</a></li>
+            <li><a href="#signs">見分ける手がかり</a></li>
+            <li><a href="#limits">見た目だけでは見分けきれない</a></li>
+            <li><a href="#action">怪しいと思ったら</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">フィッシングとは</h2></div>
+        <div class="article-content">
+          <p><strong>フィッシング</strong>（phishing）は、実在するサービスや企業を名乗るメールやメッセージで偽サイトに誘導し、IDやパスワード、カード番号などの情報を盗んだり、マルウェアを入れさせたりする手口です。1.5で学んだ、人をだます手口（ソーシャルエンジニアリング）の代表例です。</p>
+          <p>入口はメールだけではありません。携帯電話のSMSを使うものは<strong>スミッシング</strong>と呼ばれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-1　フィッシングの主な入口と狙い</caption>
+          <thead><tr><th scope="col">入口</th><th scope="col">よく使われる名目の例</th><th scope="col">狙うもの</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メール</th><td>不正なログインの検知、支払い方法の更新、アカウントの停止</td><td>ID、パスワード、カード番号</td></tr>
+          <tr><th scope="row">SMS</th><td>荷物の不在通知、料金の未払い、携帯電話会社からの重要なお知らせ</td><td>ID、パスワード、不正なアプリのインストール</td></tr>
+          <tr><th scope="row">SNSのメッセージ</th><td>当選、アカウントの規約違反、知人からの頼みごと</td><td>SNSのアカウント、金銭</td></tr>
+          <tr><th scope="row">検索結果やSNSの広告</th><td>サービス名で検索したときに上位に表示される広告</td><td>ログイン情報、偽の警告による電話（7.6）</td></tr>
+          </tbody></table></div>
+          <p>警察庁は、SMSで誘導されて荷物追跡のアプリを入れたところ、そのスマートフォンから大量のSMSが送られるようになった相談事例を紹介しています。だまされた人の端末が、次のフィッシングの発信源にされることもあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="signs" aria-labelledby="h-signs">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signs">見分ける手がかり</h2></div>
+        <div class="article-content">
+          <p>フィッシングのメールには、よく見られる特徴があります。一つでも当てはまれば、立ち止まる合図にします。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-2　フィッシングを疑う手がかり</caption>
+          <thead><tr><th scope="col">手がかり</th><th scope="col">例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">急がせる・脅す</th><td>「24時間以内に手続きしないと失効」「不正アクセスを検知」</td><td>7.9</td></tr>
+          <tr><th scope="row">心当たりがない</th><td>使っていないサービス、頼んでいない荷物、覚えのない請求</td><td>この節</td></tr>
+          <tr><th scope="row">差出人が不自然</th><td>表示名は有名な会社なのに、アドレスのドメイン名が違う</td><td>7.3</td></tr>
+          <tr><th scope="row">リンク先が不自然</th><td>表示された文字と実際のリンク先が違う。ドメイン名が本物と少し違う</td><td>7.4、4.3</td></tr>
+          <tr><th scope="row">求める情報が不自然</th><td>パスワード、暗証番号、ワンタイムパスワード、カードのセキュリティコード</td><td>5.6</td></tr>
+          </tbody></table></div>
+          <p>最後の行は特に大切です。警察庁は、金融機関がIDやパスワードをメールやSMSで問い合わせることはないと案内しています。<span class="marker">メールのリンクから開いた画面で秘密の情報を求められたら、それ自体が強い疑いの理由</span>になります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>日本語が自然で、会社のロゴも本物と同じなら、本物のメールだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ロゴや文面は、本物のメールから簡単に写せます。フィッシング対策協議会のガイドライン（2026年度版）は、生成AIで自然な文章が作られ、不自然な日本語を手がかりにした見分け方が難しくなっていると指摘しています。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">見た目だけでは見分けきれない</h2></div>
+        <div class="article-content">
+          <p>表7-2の手がかりは役に立ちますが、それだけに頼ることはできません。差出人のアドレスは偽れますし（7.3）、本物の会社から実際に「至急」の連絡が届くこともあります。手がかりがそろわない、よくできたフィッシングもあります。</p>
+          <p>そこで、見分ける力に頼るのではなく、<b>メールの中の道を使わない</b>という行動を習慣にします。本物の連絡であれば、メールのリンクを使わなくても、同じ情報にたどり着けるからです。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">メールやSMSのリンクではなく、自分の知っている道から確かめる</p>
+          <p>ブックマーク、公式のアプリ、以前から知っている公式サイトのアドレスから、サービスを開いて確かめます。本当に手続きが必要なら、そこにも同じ知らせが出ています。5.4で学んだパスワードマネージャーの自動入力が働かないときも、偽サイトを疑う合図です。</p>
+          </div></div>
+          <p>5.6で学んだように、ワンタイムパスワードを使っていても、偽サイトにその場で入力したコードは中継されます。フィッシングを仕組みで防ぐ方法として、フィッシング耐性のあるパスキー（5.8）も合わせて使います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="action" aria-labelledby="h-action">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-action">怪しいと思ったら</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>リンクを開かず、返信もしない</b><span>返信すると、そのアドレスが使われていることを相手に知らせてしまいます。添付ファイルも開きません（7.4）。</span></div></li>
+          <li><div><b>自分の知っている道から確かめる</b><span>公式のアプリやブックマークから開いて、知らせが本当にあるかを確かめます。</span></div></li>
+          <li><div><b>会社のメールなら報告する</b><span>会社が決めた窓口や報告の方法で知らせます。同じメールが、ほかの社員にも届いているかもしれません。</span></div></li>
+          <li><div><b>個人なら、報告先を使うこともできる</b><span>フィッシング対策協議会は、フィッシングと思われるメールやSMS、偽サイトの情報を受け付けています。迷惑メールのフォルダーに入ったメールは、すでに検知されているため報告の必要はないとしています。</span></div></li>
+          </ol>
+          <p>すでにリンクを開いたり、情報を入力したりしてしまった場合の行動は、7.11で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「念のため」の報告が届く仕組み</p>
+          <p>あおば商事では、不審なメールが届いても、社員は「自分で消せば済む」と考え、報告することはほとんどありませんでした。ある日、取引先から「御社の社員を名乗るメールが届いた」と連絡があり、調べると、同じようなメールが社内の数人にも届いていたことがわかりました。</p>
+          <p>情報システム担当者は、報告がないのは社員の意識の問題ではなく、報告の方法と報告先が決まっていないためだと考えました。そこで、不審なメールは決まった報告用のアドレスへ転送するという手順を決め、「間違いでもかまわない」と全社に伝えました。報告してくれた社員には、短いお礼と、本物か偽物かの結果を返すようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>フィッシングは、実在の組織を名乗るメールやSMSで偽サイトに誘導し、情報を盗んだり、不正なアプリを入れさせたりする手口である</li>
+            <li>急がせる、心当たりがない、差出人やリンク先が不自然、秘密の情報を求める、といった手がかりで立ち止まる</li>
+            <li>文面やロゴは写せるうえ、生成AIで文章も自然になっている。見た目だけでは見分けきれない</li>
+            <li>メールやSMSのリンクを使わず、ブックマークや公式のアプリから確かめる</li>
+            <li>会社では、不審なメールを決まった方法で報告する。報告は、ほかの人の被害を防ぐ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>フィッシング<small>phishing</small></dt><dd>実在の組織を名乗るメールやメッセージで偽サイトに誘導し、情報を盗んだり、マルウェアを入れさせたりする手口。<span class="terms__ref">→ 第16章・第36章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>スミッシング</dt><dd>SMSを使ったフィッシング。荷物の不在通知や料金の未払いを名目にすることが多い。</dd></div>
+            <div class="terms__item"><dt>偽サイト</dt><dd>本物のサービスに見せかけたWebサイト。ログイン画面や支払い画面をまねる。<span class="terms__ref">→ 7.6で詳しく</span></dd></div>
+            <div class="terms__item"><dt>公式の経路</dt><dd>ブックマーク、公式のアプリ、以前から知っている公式サイトのアドレスなど、メールの中のリンクに頼らない確かめ方。</dd></div>
+            <div class="terms__item"><dt>報告窓口</dt><dd>不審なメールを知らせる先。会社では社内の窓口、個人ではフィッシング対策協議会などがある。<span class="terms__ref">→ 7.11で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">フィッシングを疑う手がかりとして、最も強い理由になるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>メールに会社のロゴが入っている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>メールの日本語が丁寧である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>メールのリンクから開いた画面で、暗証番号やワンタイムパスワードを求められた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　金融機関などが、パスワードや暗証番号をメールやSMSで問い合わせることはありません。ロゴや丁寧な文面は、本物から写せます。<a href="#signs">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">文面の日本語が自然で誤字もなければ、そのメールはフィッシングではないと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　生成AIで自然な文章が作られるようになり、日本語の不自然さを手がかりにした見分け方は難しくなっています。<a href="#signs">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">利用している通販サイトから「支払い方法を更新しないと注文を取り消します」というメールが届きました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>メールのリンクは使わず、公式のアプリかブックマークから通販サイトを開いて、知らせがあるかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>取り消されると困るので、メールのリンクからすぐに更新する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>メールに返信して、本物かどうかを尋ねる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　本当に手続きが必要なら、公式の道から開いても同じ知らせが出ています。返信は、アドレスが使われていることを相手に知らせてしまいます。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社のメールに不審なメールが届きました。開かずに済みましたが、次に行うこととして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自分は被害に遭っていないので、黙って削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>会社が決めた方法で、窓口に報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>同僚に転送して、偽物かどうか意見を聞く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同じメールがほかの社員にも届いている可能性があります。報告が、組織全体の被害を防ぐ手がかりになります。<a href="#action">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フィッシングを防ぐメールの仕組み（送信ドメイン認証、URL検査）：第16章「メールとドメインのセキュリティ」</li>
+              <li>フィッシング訓練と教育の効果：第36章「セキュリティ教育と組織文化」</li>
+              <li>生成AIを使ったフィッシング：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>フィッシングは、多くの人に同じメールを送る手口でした。次の節では、特定の会社に狙いを定め、本物の取引のように見せてお金を振り込ませる、ビジネスメール詐欺を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「フィッシング対策」（警察庁、https://www.npa.go.jp/bureau/cyber/countermeasures/phishing.html）：フィッシングの定義、相談事例、金融機関がIDやパスワードをメールやSMSで問い合わせないこと</li>
+            <li>「フィッシング対策ガイドライン 2026年度版」（フィッシング対策協議会 技術・制度検討ワーキンググループ、https://www.antiphishing.jp/report/guideline/antiphishing_guideline2026.html）：生成AIによる文章の自然化と、不自然な日本語による判別の難しさ</li>
+            <li>「フィッシングの報告」（フィッシング対策協議会、https://www.antiphishing.jp/registration.html）：報告の受付と、迷惑メールのフォルダーに入ったメールの扱い</li>
+            <li>「情報セキュリティ10大脅威 2026」（情報処理推進機構、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：個人向けの脅威として「フィッシングによる個人情報等の詐取」が選ばれていること</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-index.html"><small>PREV</small>第7章 メール・Web・SNSの安全な利用</a>
+          <a class="next" href="ch07-02.html"><small>NEXT</small>7.2 ビジネスメール詐欺</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

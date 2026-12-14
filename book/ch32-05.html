@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32.5 クラウド利用規程 | 第32章 セキュリティポリシーと規程 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウド利用規程が要る理由、使ってよいサービスの三つの区分とデータの分類との関係、会社のアカウント、共有の設定、持ち主、やめるときなど使うときの決まり、生成AIのサービスの扱いを学び、あおば商事がクラウド利用規程を定め、生成AIに暫定の決まりを置く場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch32-index.html">第32章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch32-index.html">第32章 セキュリティポリシーと規程</a></li>
+          <li aria-current="page">32.5 クラウド利用規程</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第32章 セキュリティポリシーと規程</span>
+          <span class="article-hero__no">SECTION 32.5</span>
+        </div>
+        <h1 class="article-hero__title">クラウド利用規程</h1>
+        <p class="article-hero__lead">クラウドのサービスは、申し込めばすぐに使えます。便利さの反面、会社が知らないところで業務の情報が社外に置かれることがあります。この節では、第18章の守りの仕組みと15.10の一覧を、社員が守る決まりとしてまとめるクラウド利用規程を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">クラウドの決まりが要る理由</a></li>
+            <li><a href="#classes">使ってよいサービスの区分</a></li>
+            <li><a href="#rules">使うときの決まり</a></li>
+            <li><a href="#ai">生成AIのサービス</a></li>
+            <li><a href="#aoba">あおば商事のクラウド利用規程</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">クラウドの決まりが要る理由</h2></div>
+        <div class="article-content">
+          <p><strong>クラウド利用規程</strong>は、会社の業務でどのクラウドのサービスを使ってよいか、どの情報を置いてよいか、使うときに何を守るかを定めた規程です。ISO/IEC 27002:2022は、クラウドのサービスを使うときの情報セキュリティ（管理策5.23）を、2022年版で新しい管理策として加えています。</p>
+          <p>クラウドの決まりが要る理由は、三つあります。</p>
+          <ul class="dot-list">
+          <li><b>誰でも申し込める</b>：社員が自分のメールアドレスで申し込み、業務の情報を置けてしまう。会社が把握していないまま業務で使われるサービスを<b>シャドーIT</b>と呼ぶ（9.7、15.10）</li>
+          <li><b>利用者にも責任が残る</b>：4.9と18.1で学んだように、事業者が守る部分と、利用者が守る部分がある。誰が使い、どの設定で、どの情報を置くかは、利用者の責任</li>
+          <li><b>やめるときにも決まりが要る</b>：契約を終えるときに、データを取り出し、消し、アカウントを止めなければ、情報が社外に残る</li>
+          </ul>
+          <p>社員がシャドーITを使うのは、多くの場合、業務で困っているからです。15.10では、営業部の数人が大きな図面を受け取るために認めていないファイル共有のサービスを使っていました。規程は、禁止を書くだけでなく、<span class="marker">困ったときに、短い日数で認めてもらえる道</span>を一緒に書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="classes" aria-labelledby="h-classes">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-classes">使ってよいサービスの区分</h2></div>
+        <div class="article-content">
+          <p>サービスを三つに分け、データの分類（19.1）と組み合わせて、どこに何を置いてよいかを決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表32-12　クラウドのサービスの区分</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">内容</th><th scope="col">置いてよい情報</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">会社が認めたサービス</th><td>会社が契約し、会社のアカウントで使い、設定の基準があるもの。クラウドサービスの一覧に載せる</td><td>サービスごとに決めた分類まで（限定は、決めたサービスだけ）</td><td>顧客管理、受注管理、ファイル共有、メール</td></tr>
+          <tr><th scope="row">相談して認めるサービス</th><td>新しく使いたいもの。相談の窓口で確かめてから使う</td><td>認めるまでは、公開の情報だけ</td><td>部署で使いたい新しいSaaS、取引先が指定する共有のサービス</td></tr>
+          <tr><th scope="row">業務に使わないサービス</th><td>私用のアカウント、会社が確かめられない無料のサービス</td><td>業務の情報は置かない</td><td>私用のメールやクラウドストレージ、ファイル変換のWebサイト</td></tr>
+          </tbody></table></div>
+          <p>相談の窓口は、18.9で用意した「新しいクラウドサービスを使う前の相談」の一枚を使います。扱うデータ、会社のアカウントで使えるか、シングルサインオンにつなげるか、やめるときにデータを取り出して消せるか、といった数個の問いに答えてもらい、短い日数で返事をします。IPAは、「中小企業のためのクラウドサービス安全利用の手引き」を、「中小企業の情報セキュリティ対策ガイドライン」第4.0版の付録7として公開しています。事業者そのものの評価のやり方は、第34章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">使うときの決まり</h2></div>
+        <div class="article-content">
+          <p>会社が認めたサービスを使うときの決まりを、規程に書きます。</p>
+          <ul class="dot-list">
+          <li><b>会社のアカウントで使う</b>：会社のアカウントの仕組み（IdP）から、シングルサインオンで入る。つながらないサービスは、多要素認証と手作業の一覧で扱う（17.6）</li>
+          <li><b>持ち主を決める</b>：サービスごとに、業務の持ち主（部長）と、設定を管理する人を決める</li>
+          <li><b>設定の基準を守る</b>：共有の設定、管理者の数、記録の残し方は、サービスごとの設定の基準に従う（18.9）</li>
+          <li><b>社外との共有</b>：社外と共有するときは、相手を指定し、期限を付ける</li>
+          <li><b>置き場所の国と地域</b>：個人データを置くサービスは、国と地域を一覧に書く（19.10）</li>
+          <li><b>やめるとき</b>：データを取り出し、消したことを確かめ、アカウントと連携を止める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ai" aria-labelledby="h-ai">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ai">生成AIのサービス</h2></div>
+        <div class="article-content">
+          <p>文章の作成や要約に使う生成AIのサービスも、多くはクラウドのサービスです。入力した文章やファイルは、事業者のサーバーに送られます。サービスや契約によって、入力した内容を保存する期間や、サービスの改善に使うかどうか、管理者が設定できる範囲が違います。</p>
+          <p>そのため、生成AIのサービスも、規程の区分と分類の決まりに当てはめて扱います。社員が便利さから私用のアカウントで業務の文書を貼り付ければ、シャドーITと同じことが起きます。生成AIのサービスに特有のリスクと、評価と使い方の決め方は、第42章で学びます。評価が済むまでの間は、規程に<b>暫定の決まり</b>を置いておくと、社員が迷いません。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>クラウドの事業者が守ってくれるので、利用する会社の側に決まりは要らない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>事業者が守るのは、事業者が受け持つ部分です。誰に使わせるか、どの設定にするか、どの情報を置くか、誰と共有するかは、利用者の側で決めて守ります。規程は、その利用者の側の決まりです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のクラウド利用規程</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">禁止の一覧ではなく、道の地図にする</p>
+          <p>担当者は、第18章で作った六つのSaaSの設定の基準、新しいクラウドサービスを使う前の相談の一枚、15.10で欄を加えたクラウドサービスの一覧を並べ、クラウド利用規程の本文を書きました。本文には、表32-12の区分と、使うときの決まりを書き、サービスごとの細かな設定は基準に任せました。</p>
+          <p>社外との共有は、ファイル共有のサービスの設定の基準に合わせ、「指定した人だけ、最長30日」と規程に書きました。営業部長から「取引先から図面を受け取るときは、どうするのか」と尋ねられ、担当者は、15.10で用意した会社のクラウドストレージで受け取る手順を、規程の参照先に加えました。</p>
+          <p>生成AIのサービスについては、営業部と経理部から使いたいという声が出ていました。31.10では、生成AIのサービスの相談をリスク登録簿のR-13の候補にしています。担当者は、第42章の方法で評価が済むまでの暫定の決まりとして、次の三つを規程に置き、社長の承認を受けました。</p>
+          <ul class="dot-list">
+          <li>評価が済むまでは、会社が認めた生成AIのサービスはない。「社内」「機密」「限定」の情報を扱う業務には、生成AIのサービスを使わない</li>
+          <li>その間、業務で生成AIのサービスに入力してよいのは「公開」の分類の情報だけとする。私用のアカウントを使うときも同じ</li>
+          <li>使いたい業務があれば、相談の窓口に、業務の内容と入力したい情報の分類を書いて伝える。相談の内容は、R-13の評価の材料にする</li>
+          </ul>
+          <p>社長は「禁止ばかりだと、隠れて使われるだけではないか」と言いました。担当者は、暫定の決まりには見直しの日を付け、相談の窓口に届いた業務の声から、先に評価するサービスを選ぶと答えました。暫定の決まりの見直しの日は、次の四半期ごとの見直しに合わせました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クラウド利用規程は、使ってよいサービス、置いてよい情報、使うときの決まりを定める。誰でも申し込めること、利用者にも責任が残ること、やめるときの決まりが要ることが理由</li>
+            <li>サービスを、会社が認めたもの、相談して認めるもの、業務に使わないものの三つに分け、データの分類と組み合わせる</li>
+            <li>禁止だけでなく、短い日数で認めてもらえる相談の道を一緒に書く。シャドーITの多くは、業務の困りごとから生まれる</li>
+            <li>使うときは、会社のアカウント、持ち主、設定の基準、相手と期限を指定した共有、国と地域、やめるときの手順を守る</li>
+            <li>生成AIのサービスもクラウドのサービスとして区分と分類に当てはめる。評価が済むまでは、見直しの日を付けた暫定の決まりを置く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>クラウド利用規程<small>cloud services use rule</small></dt><dd>業務で使ってよいクラウドのサービス、置いてよい情報、使うときの決まりを定めた規程。</dd></div>
+            <div class="terms__item"><dt>シャドーIT<small>shadow IT</small></dt><dd>会社が把握や承認をしていないまま、業務で使われているクラウドのサービスや機器。<span class="terms__ref">→ 9.7を参照</span></dd></div>
+            <div class="terms__item"><dt>クラウドサービスの一覧</dt><dd>会社が認めたサービスと、持ち主、置く情報の分類、国と地域、止め方を書いた一覧。<span class="terms__ref">→ 15.10を参照</span></dd></div>
+            <div class="terms__item"><dt>暫定の決まり<small>interim rule</small></dt><dd>評価や検討が済むまでの間だけ使う決まり。見直しの日を付ける。</dd></div>
+            <div class="terms__item"><dt>生成AIのサービス<small>generative AI service</small></dt><dd>文章や画像を作る、クラウドで提供されるAIのサービス。入力した情報の扱いを確かめて使う。<span class="terms__ref">→ 第42章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シャドーITの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>会社が契約し、設定の基準を決めて使っているクラウドのサービス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>会社が把握や承認をしていないまま、業務で使われているクラウドのサービスなど</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>停電に備えて用意した予備のサーバー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　多くは、業務で困った社員が、会社の知らないサービスを使うことから生まれます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">クラウドの事業者が守ってくれるので、利用する会社がクラウドの利用の決まりを定める必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　誰に使わせ、どの設定で、どの情報を置き、誰と共有するかは、利用者の側で決めます。<a href="#ai">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">部署で新しいSaaSを使いたいとき、クラウド利用規程に沿った進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>相談の窓口で、扱うデータ、会社のアカウントで使えるか、やめるときにデータを取り出して消せるかなどを確かめてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>まず部署の誰かの私用のアカウントで使い始め、問題がなければ届け出る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>無料のプランなら、届け出なくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　認めるまでは公開の情報だけにし、相談の窓口で確かめてから使います。<a href="#classes">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">あおば商事の社員が、顧客の見積書の内容を要約するため、私用のアカウントの生成AIのサービスに貼り付けようとしています。規程に沿った行動として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>要約だけなので、そのまま貼り付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>顧客の名前だけを消せば、残りは貼り付けてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>評価が済むまで、入力してよいのは公開の情報だけなので貼り付けず、使いたい業務を相談の窓口に伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　暫定の決まりでは、公開の情報だけを入力してよいとし、使いたい業務は相談の窓口に伝えます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のクラウド利用規程で、社外とファイルを共有するときの決まりとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>リンクを知っている人なら誰でも、期限なしで見られる設定にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>相手を指定し、最長30日の期限を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先が指定するサービスなら、相談せずに何でも使ってよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ファイル共有のサービスの設定の基準に合わせて、規程に書きました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>共有責任：<a href="ch04-09.html">4.9 共有責任モデル</a></li>
+              <li>SaaSの設定の基準と相談の窓口：<a href="ch18-09.html">18.9 SaaSのセキュリティ</a></li>
+              <li>シャドーITの見つけ方：<a href="ch15-10.html">15.10 SASE・SSE</a></li>
+              <li>事業者の評価：第34章「サードパーティーとサプライチェーン」</li>
+              <li>生成AIのリスク：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>クラウドのサービスは、会社の外からも使われます。次の節では、自宅や外出先で働くときの決まりを定めるリモートワーク規程を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ISO/IEC 27002:2022 Information security, cybersecurity and privacy protection — Information security controls」（ISO/IEC、2022年2月、https://www.iso.org/standard/75652.html）：管理策5.23（クラウドサービスの利用における情報セキュリティ）が2022年版で新しく加わったこと。ISMS.onlineの管理策の一覧（https://www.isms.online/iso-27001/annex-a-2022/）で確認</li>
+            <li>「中小企業の情報セキュリティ対策ガイドライン」（IPA、第4.0版、最終更新日2026年9月30日、https://www.ipa.go.jp/security/guide/sme/about.html）：付録7「中小企業のためのクラウドサービス安全利用の手引き」</li>
+            <li>表32-12は、この本で整理したものです。CASEは、説明のための架空の会社の例です。生成AIのサービスの入力の扱いは、サービスと契約ごとに確かめる必要があり、この節では特定のサービスの仕様は扱っていません。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch32-04.html"><small>PREV</small>32.4 端末利用規程</a>
+          <a class="next" href="ch32-06.html"><small>NEXT</small>32.6 リモートワーク規程</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

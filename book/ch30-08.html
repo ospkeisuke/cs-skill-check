@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.8 演習結果の測定 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="演習の結果を数で表す指標（記録・知らせ・予防の割合、気付くまで・連絡まで・止めるまでの時間）と、数だけでは表せない手順と判断の確かめ、指標を監視の目安と比べる方法、個人の成績にしない理由と、次の演習と比べるための条件の書き方を学び、あおば商事の演習の指標を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.8 演習結果の測定</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.8</span>
+        </div>
+        <h1 class="article-hero__title">演習結果の測定</h1>
+        <p class="article-hero__lead">技術の地図は、どこにすき間があるかを示しました。次は、それを数で表し、目安と比べ、次の演習と比べられるようにします。ただし、数は改善のための物差しで、点数ではありません。この節では、演習で測るものと、測り方の注意を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#measures">演習で測るもの</a></li>
+            <li><a href="#quality">数だけでは表せないこと</a></li>
+            <li><a href="#cautions">測るときの注意</a></li>
+            <li><a href="#aoba">あおば商事の演習の指標</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="measures" aria-labelledby="h-measures">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-measures">演習で測るもの</h2></div>
+        <div class="article-content">
+          <p>演習の結果は、手順ごとの段階（30.6）と、時間で表せます。主な指標は、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-16　演習で測る主な指標</caption>
+          <thead><tr><th scope="col">指標</th><th scope="col">測り方</th><th scope="col">わかること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">記録が残った割合</th><td>手順のうち、SIEMに跡が届いた数</td><td>記録のすき間の大きさ</td></tr>
+          <tr><th scope="row">知らせが出た割合</th><td>手順のうち、ルールやEDRが知らせを出した数</td><td>ルールのすき間の大きさ</td></tr>
+          <tr><th scope="row">予防で止まった割合</th><td>手順のうち、守りが手順を止めた数</td><td>入れてきた守りの効き目</td></tr>
+          <tr><th scope="row">気付くまでの時間</th><td>手順の時刻から、知らせが出た時刻、人が見始めた時刻まで</td><td>機械と人の速さ</td></tr>
+          <tr><th scope="row">伝えるまでの時間</th><td>見極めを始めてから、決めた人に届くまで</td><td>重さと連絡の表（表23-24）が働くか</td></tr>
+          <tr><th scope="row">止めるまでの時間</th><td>知らせから、隔離、セッションの取り消し、アカウントの停止まで</td><td>広がりを止める速さ</td></tr>
+          </tbody></table></div>
+          <p>時間の指標は、第23章の監視の指標（表23-26）と、第24章の振り返りで測った対応の速さ（24.12）と同じ考え方です。演習では、レッドの記録があるため、<span class="marker">攻撃の手順が始まった時刻から測れる</span>ことが、ふだんの監視の指標と違う点です。ふだんの監視では、気付いた後の時刻しかわかりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="quality" aria-labelledby="h-quality">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-quality">数だけでは表せないこと</h2></div>
+        <div class="article-content">
+          <p>数は比べやすい反面、何が起きたかの中身を落とします。次のことは、言葉で記録します。</p>
+          <ul class="dot-list">
+          <li><b>手順書どおりに動けたか</b>：プレイブック（24.14）や手引き（24.3）の、どの手順で迷ったか。書いていないことは何だったか</li>
+          <li><b>判断は妥当だったか</b>：重さの判断、宣言、封じ込めの選び方は、その時点で手元にあった材料で妥当だったか</li>
+          <li><b>人と人の連絡</b>：相談先と担当者、担当者と対応チームの間で、伝わり方に食い違いはなかったか</li>
+          <li><b>業務への影響</b>：演習の対応で、業務に負担や混乱が出なかったか</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cautions" aria-labelledby="h-cautions">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cautions">測るときの注意</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>個人の成績にしない</b>：数をアナリストや担当者の評価に使うと、次の演習で知らせを過剰に上げたり、演習らしさを探したりするようになり、ふだんの力が測れなくなります。仕組みの指標として扱います（30.3）</li>
+          <li><b>条件を書き添える</b>：シナリオ、手順の数、時間帯、ルールの版、人の配置を書きます。条件が違う演習の数を、そのまま比べてはいけません</li>
+          <li><b>割合の分母を小さく見る</b>：手順が9つなら、1つの違いで割合は約11ポイント動きます。小さな演習の割合は、傾向の目安として読みます</li>
+          <li><b>目安と比べる</b>：「何割なら合格」ではなく、自社が決めた目安（表23-26の30分以内、2時間以内など）と比べ、届かなかったものの理由を書きます</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「知らせが出た割合が去年の33%から今年は67%に上がったので、守りは倍に強くなった」と言い切るのは、誤りです。シナリオと手順が変われば、割合は変わります。同じ手順で確かめ直した結果（30.9）と、新しい手順での結果を分けて書き、条件をそろえて比べます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の演習の指標</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">9つの手順を、数と言葉で表す</p>
+          <p>ホワイトチームは、表30-13から、次の指標をまとめました。条件は「S1・S2の9手順、平日の昼と夜間各1回、検知ルールはAB-01〜AB-07、相談先の当番は通常の配置」と書き添えました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-17　あおば商事の演習の指標</caption>
+          <thead><tr><th scope="col">指標</th><th scope="col">結果</th><th scope="col">目安との比べ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">記録が残った</th><td>9手順中8（S2-4だけ記録なし）</td><td>記録のすき間は1つ</td></tr>
+          <tr><th scope="row">知らせが出た</th><td>9手順中3（S1-1、S1-5、S2-2）</td><td>期待した知らせ（表30-11）は6手順。半分に届かなかった</td></tr>
+          <tr><th scope="row">予防で止まった</th><td>9手順中3（S1-3、S1-4、S2-3）</td><td>区切りと社外への自動の転送の禁止が効いた</td></tr>
+          <tr><th scope="row">気付きも止まりもなかった</th><td>9手順中3（S1-2、S2-1、S2-4）</td><td>次の改善の中心</td></tr>
+          <tr><th scope="row">S1：知らせから担当者への連絡</th><td>47分（13:03→13:50、高）</td><td>2時間以内の目安を満たす</td></tr>
+          <tr><th scope="row">S1：手順から自動の隔離</th><td>4分（14:55→14:59）</td><td>期待どおり</td></tr>
+          <tr><th scope="row">S2：最初の知らせから担当者が気付くまで</th><td>約9時間20分（23:21→翌8:40）</td><td>AB-02が出ていれば「緊急」で30分以内の電話の対象。条件のすき間が時間に表れた</td></tr>
+          <tr><th scope="row">S2：気付いてからアカウントの停止</th><td>25分（8:40→9:05）</td><td>気付いた後の対応はPB-02どおり</td></tr>
+          </tbody></table></div>
+          <p>言葉の記録には、「S1-1の見極めで、端末のほかの動きを見る手順が、相談先の手順書になかった」「担当者は、S1-5の後にPB-03を開いたが、営業所の端末を回収する手順が書かれておらず、総務部長に電話で確かめた」「夜間の当番は、規則の作成の知らせを単独で見たとき、担当者に電話してよいか迷った」と書きました。総務部長は、これらを個人の名前を入れずに、パープルの会と改善の計画に持ち込みました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>演習では、記録・知らせ・予防の割合と、気付く・伝える・止めるまでの時間を測る。レッドの記録があるため、手順が始まった時刻から測れる</li>
+            <li>手順書どおりに動けたか、判断は妥当だったか、連絡の食い違い、業務への影響は、言葉で記録する</li>
+            <li>数は個人の成績にせず、仕組みの指標として扱う。条件を書き添え、分母の小ささに注意し、自社の目安と比べる</li>
+            <li>シナリオと手順が変われば割合は変わる。同じ手順での確かめ直しと、新しい手順での結果を分けて比べる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>気付くまでの時間<small>time to detect</small></dt><dd>攻撃の手順が始まった時刻から、知らせが出た時刻や人が見始めた時刻までの時間。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+            <div class="terms__item"><dt>止めるまでの時間<small>time to contain</small></dt><dd>知らせから、隔離やアカウントの停止で広がりを止めるまでの時間。<span class="terms__ref">→ 第24章を参照</span></dd></div>
+            <div class="terms__item"><dt>演習の条件<small>exercise conditions</small></dt><dd>シナリオ、手順の数、時間帯、ルールの版、人の配置など、結果を比べるときに書き添える前提。</dd></div>
+            <div class="terms__item"><dt>仕組みの指標<small>system-level metrics</small></dt><dd>個人の成績ではなく、ルール、手順書、記録、体制の働きを表すものとして扱う指標。<span class="terms__ref">→ 第41章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習で測る時間の指標が、ふだんの監視の指標と違う点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>気付いた後の時刻しかわからない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>レッドの記録があるため、攻撃の手順が始まった時刻から測れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>時間は測らず、件数だけを測る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ふだんの監視では、攻撃が始まった時刻はわかりません。<a href="#measures">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">演習の指標は、アナリストや担当者の個人の成績として使うと、ふだんの力をより正しく測れる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　個人の成績にすると、知らせを過剰に上げるなど、ふだんと違う動きになります。<a href="#cautions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">手順の数が9つの演習で、知らせが出た割合を読むときの注意として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>1つの違いで割合が大きく動くため、傾向の目安として読み、条件を書き添える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>割合だけで、他社と比べて順位を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>割合が上がれば、守りが同じ割合で強くなったと言える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　小さな演習の割合は、条件とともに目安として読みます。<a href="#cautions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の演習で、S2の「最初の知らせから担当者が気付くまで」が約9時間20分になったことについて、ホワイトチームの読み方として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>夜間の当番の能力が低かったと評価した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>夜間の演習は無意味だったと判断した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>AB-02が出ていれば緊急の電話の対象になったはずで、ルールの条件のすき間が時間に表れたと読んだ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　時間の遅れの理由を、仕組みの言葉で読み解きます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>監視の指標：<a href="ch23-12.html">23.12 セキュリティ監視の評価指標</a></li>
+              <li>対応の速さの測り方：<a href="ch24-12.html">24.12 再発防止</a></li>
+              <li>KPI・KRIと、守りの効き目の説明：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>測った結果は、直して、確かめ直して、はじめて意味を持ちます。次の節では、改善計画への反映を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-55 Vol. 1 Measurement Guide for Information Security: Volume 1 — Identifying and Selecting Measures」（NIST、2024年12月、https://csrc.nist.gov/pubs/sp/800/55/v1/final、23.12で参照）：対策が十分かを確かめる指標の選び方、定量と定性の指標。この節の指標の考え方は23.12と同じです</li>
+            <li>「Purple Team Exercise Framework（PTEF）」（SCYTHE、v4、https://github.com/scythe-io/purple-team-exercise-framework、2026年12月10日確認）：演習で測るものと記録の様式（Metrics Guide）を用意していること</li>
+            <li>表30-16、表30-17は、この本で整理したものです。CASEは、説明のための架空の会社の例で、時刻と数は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-07.html"><small>PREV</small>30.7 MITRE ATT&amp;CKによる評価</a>
+          <a class="next" href="ch30-09.html"><small>NEXT</small>30.9 改善計画への反映</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.1 データの分類 | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データの分類を学びます。分類が必要な理由、分類を決めるときの問い、段階の数と名前、データの持ち主の役割、分類ごとの扱いの決まり、ラベルの付け方、データの置き場所の地図の作り方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.1 データの分類</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.1</span>
+        </div>
+        <h1 class="article-hero__title">データの分類</h1>
+        <p class="article-hero__lead">1.2では、情報資産を洗い出し、管理責任者と大切さを決めました。第18章では、何度も「その保存先には、どんなデータが入っているのか」という問いに行き着きました。データを守る仕組みは、どのデータがどれくらい大切かが決まっていなければ、強さを選べません。この節では、データを分類し、分類ごとの扱いを決める方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ、分類するのか</a></li>
+            <li><a href="#criteria">分類を決める問い</a></li>
+            <li><a href="#rules">分類ごとの扱いを決める</a></li>
+            <li><a href="#map">データの置き場所の地図</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ、分類するのか</h2></div>
+        <div class="article-content">
+          <p>1.2で学んだように、すべての情報資産を同じ強さで守る必要はありません。しかし、資産の一覧に「顧客情報は大切」と書いただけでは、毎日作られる見積書のファイルや、チャットに貼られた表を、誰がどう扱えばよいかは決まりません。そこで、データの大切さをいくつかの段階に分け、段階ごとの扱いを決めておきます。これを<strong>データの分類</strong>と呼びます。</p>
+          <p>分類がないと、二つの困ったことが起きます。一つは、すべてを弱く守ってしまうことです。もう一つは、すべてを強く守ろうとして、業務が回らなくなり、社員が決まりを避けて会社の知らない道を使い始めることです（1.7、18.9）。<span class="marker">分類は、守る強さを、データの大切さに合わせて選ぶための物差し</span>です。</p>
+          <p>分類には、もう一つの役割があります。分類を<b>ラベル</b>としてデータに付けておくと、暗号化（19.3）、アクセス制御（19.4）、持ち出しに気付く仕組み（19.5）、保管期限（19.9）を、ラベルに合わせて自動で当てられるようになります。米国国立標準技術研究所（NIST）のNCCoEは、2026年2月にデータの分類の実践の手引き（SP 1800-39）の案を公表し、守るべきデータを見つけ、見分け、ラベルを付けることを、ゼロトラストなどの新しい守りの準備にもなると説明しています。</p>
+          <p>データには、データベースやSaaSの決まった欄に入る<strong>構造化データ</strong>と、ファイル、メール、チャットなどの形の決まっていない<strong>非構造化データ</strong>があります。分類で手間がかかるのは、後者です。顧客管理のサービスの中の顧客情報は場所が決まっていますが、そこから書き出された表は、メールの添付ファイルやファイルサーバーのフォルダーに、形を変えて散らばります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>迷ったら、すべてのデータを「機密」にしておけば安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>すべてが機密なら、本当に大切なデータとの区別がなくなり、ラベルは誰にも気にされなくなります。決まりが厳しすぎると、社員は守れない決まりを避けるようになります。分類は、守る強さに差を付けるためのものです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="criteria" aria-labelledby="h-criteria">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-criteria">分類を決める問い</h2></div>
+        <div class="article-content">
+          <p>分類を決めるときは、1.3の機密性・完全性・可用性に、法令や契約、データの持ち主の問いを加えて考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-1　分類を決めるときの問い</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">考えること</th><th scope="col">主に関わる節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">漏れたら、どれくらい困るか</th><td>取引先や本人への影響、信用、競争上の不利</td><td>19.3〜19.6</td></tr>
+          <tr><th scope="row">書き換えられたら、どれくらい困るか</th><td>金額や振込先、契約の内容が変わったときの影響</td><td>19.4、19.7</td></tr>
+          <tr><th scope="row">使えなくなったら、どれくらい困るか</th><td>業務が止まる長さ、作り直せるかどうか</td><td>19.7、19.8</td></tr>
+          <tr><th scope="row">法令や契約で、扱いが決まっていないか</th><td>個人情報、営業秘密、取引先と結んだ秘密保持の契約、保存の義務</td><td>19.2、19.9、19.10</td></tr>
+          <tr><th scope="row">誰のデータか</th><td>自社のもの、取引先から預かったもの、本人の情報</td><td>19.2</td></tr>
+          </tbody></table></div>
+          <p>分類の段階は、主に「漏れたら困る度合い」（機密性）で付けるのが一般的です。「消えたら困る度合い」（可用性）は、同じ段階で表しきれないことがあります。たとえば、Webサイトに載せるカタログは誰に見られても困りませんが、消えると困ります。バックアップの強さ（19.7）は、分類とは別の欄で決めておくと混乱しません。</p>
+          <h3 class="article-h3">段階は、覚えられる数に</h3>
+          <p>段階は、三つから五つほどにすることが多くあります。社員がデータを作るたびに迷わず選べることが大切なため、名前は意味がすぐわかるものにし、それぞれに具体的な例を付けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-2　分類の段階の例（あおば商事）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">意味</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">公開</th><td>社外に出してよいと決めたもの</td><td>カタログ、Webサイトに載せた情報、公表した会社案内</td></tr>
+          <tr><th scope="row">社内</th><td>社員と、決めた委託先が見てよいもの。漏れても影響は小さい</td><td>社内の手順書、社内の連絡、会議の予定</td></tr>
+          <tr><th scope="row">機密</th><td>業務で必要な人だけが見てよいもの。漏れると取引先や本人、会社に影響がある</td><td>顧客の一覧、見積書、契約書、取引先から預かった図面</td></tr>
+          <tr><th scope="row">限定</th><td>名前を決めた少数の人だけが見てよいもの。漏れると影響が特に大きい</td><td>社員の健康診断の結果、人事の評価、給与、口座の情報、個人番号</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">分類を決めるのは、データの持ち主</h3>
+          <p>17.10で、誰がそのデータを使ってよいかを業務の立場で判断する人を<strong>データの持ち主</strong>と呼びました。分類を最終的に決めるのも、データの持ち主です。1.2の情報資産台帳の管理責任者が、多くの場合その役を担います。情報システム担当者は、分類の決まりと道具を用意し、決まった分類に合わせて設定する役です。日々のファイルは、作った人が分類を付け、データの持ち主が年に一度などの機会に確かめます。</p>
+          <p>分類は、変わることがあります。発表前の新製品の資料は機密でも、発表の後は公開になります。また、<b>一つずつなら影響が小さくても、集まると重くなる</b>データにも注意します。1枚の名刺は社内でも、展示会の来場者400人分の一覧（18.9）は機密として扱います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">分類ごとの扱いを決める</h2></div>
+        <div class="article-content">
+          <p>分類は、段階ごとの扱いの決まりとあわせて、初めて役に立ちます。社員が「この段階なら、どこに置き、誰に送ってよいか」を、表を見て判断できるようにします。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-3　分類ごとの扱いの決まりの例</caption>
+          <thead><tr><th scope="col">扱い</th><th scope="col">社内</th><th scope="col">機密</th><th scope="col">限定</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">置き場所</th><td>会社が認めた保存先</td><td>部署や案件ごとの、届く人を絞った保存先</td><td>名前を決めた人だけが届く保存先</td></tr>
+          <tr><th scope="row">社外への共有</th><td>必要なときだけ</td><td>相手を指定し、期限を付ける（18.3）</td><td>原則として行わない。行うときはデータの持ち主の承認</td></tr>
+          <tr><th scope="row">持ち出し</th><td>会社の端末で</td><td>会社の端末と、登録した暗号化付きの媒体だけ（14.5）</td><td>持ち出さない</td></tr>
+          <tr><th scope="row">印刷</th><td>制限なし</td><td>必要な分だけ。机に置いたままにしない</td><td>原則として行わない</td></tr>
+          <tr><th scope="row">廃棄</th><td>通常の方法</td><td>決めた方法で消去する（19.9）</td><td>決めた方法で消去し、記録を残す</td></tr>
+          </tbody></table></div>
+          <p>「公開」は、決めた人が公開してよいと判断した後の段階です。作りかけの資料は、公開の前は社内か機密として扱います。</p>
+          <h3 class="article-h3">分類を、データに付ける</h3>
+          <p>分類をデータに付ける方法には、フォルダーやファイルの名前で示す、文書の上下に表示する、文書の中に<strong>秘密度ラベル</strong>を付ける、といったものがあります。秘密度ラベルは、オフィスのアプリやファイル共有のサービスが読み取れる形の印です。たとえばMicrosoftの秘密度ラベルは、ラベルに合わせて内容を暗号化したり、透かしを入れたりでき、ラベルの付いたファイルがほかの場所に移っても、守りがファイルと一緒に移ると説明しています。</p>
+          <p>ラベルを社員が一つずつ付けるだけでは、付け忘れが起きます。保存先ごとに初めから付くラベルを決めておく、決まった形の番号（19.5）を含むファイルに付けるよう勧める、といった仕組みと組み合わせます。製品の名前は、仕組みを理解するための例です。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">分類は、道具より先に決める</p>
+          <p>ラベルや持ち出しを止める仕組みは、分類と扱いの決まりがあって初めて設定できます。まず、段階と例と扱いを表にし、データの持ち主と合意します。道具は、その表を当てはめるために使います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="map" aria-labelledby="h-map">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-map">データの置き場所の地図</h2></div>
+        <div class="article-content">
+          <p>分類を決めたら、どのデータがどこにあるかを書き出します。個人情報保護委員会も、事業者が扱うデータを全体で整理して取扱いの状況を見える形にすることを<strong>データマッピング</strong>と呼び、そのための手引き（データマッピング・ツールキット）を公表しています。1.2の業務の流れをたどる方法で、情報資産台帳に、分類、データの持ち主、置き場所、写しが作られる場所、保管期限（19.9）、バックアップ（19.7）、置かれている国（19.10）の欄を加えます。</p>
+          <p>見落としやすいのは、<b>写し</b>です。顧客管理のサービスから書き出した表、メールの添付ファイル、社員のパソコンのダウンロードのフォルダー、バックアップ、委託先に渡したデータ、紙の印刷物など、元のデータから生まれた写しは、元と同じ分類で扱います。</p>
+          <figure class="figure">
+          <figcaption><span>図19-1</span>あおば商事のデータの置き場所の地図（一部）</figcaption>
+          <pre class="code"><code> [Customer mgmt SaaS]  customers, contacts ........ Confidential  owner: Sales GM
+      | export (approval, 9.6)
+      v
+ [PC Downloads] -> [Mail attachment] -> [File server: dept folder] -> [Backup]
+                                                                         |
+ [Order mgmt SaaS]  orders, quotes ................ Confidential        [Cloud backup]
+ [File server: "All staff" shared folder]  ...... ??? (mixed)
+ [Business card SaaS]  cards, event visitors ...... Confidential
+ [Attendance SaaS] + [GA dept folder]  health checks, payroll ... Restricted  owner: GA GM
+ [Website (IaaS)]  drawings from clients ......... Confidential  (18.5)
+ [Paper]  contracts, application forms ........... Confidential / Restricted</code></pre>
+          <p class="figure__note">書き出しやメールを通るたびに、写しが別の場所に生まれます。「全社共有」のフォルダーには、分類の違うデータが混ざっていました。</p>
+          </figure>
+          <p>どこに何があるかわからない保存先には、守るべき番号や言葉を含むファイルを探す道具を使う方法もあります。ただし、道具が見つけられるのは形のわかるデータだけです。まず、部署ごとの聞き取りで、「どの業務で、何を、どこに置いているか」を確かめます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">分類を、部長たちと決める</p>
+          <p>18.10で、ファイルサーバーをクラウドに移すかどうかは、データの分類が終わってから判断することにしていました。情報システム担当者は、相談先のセキュリティ会社と一緒に、部長たちとの打ち合わせを開き、表19-2の四つの段階と例を決めました。データの持ち主は、1.2の台帳の管理責任者に合わせ、顧客と見積もりのデータは営業部長、人事と給与のデータは総務部長、経理のデータは経理部長としました。</p>
+          <p>次に、部署ごとに聞き取りをして、図19-1の地図を作りました。すると、ファイルサーバーの「全社共有」のフォルダーに、分類の違うデータが混ざっていることがわかりました。社内の手順書の横に、営業部の顧客の一覧の写し、退職した社員の個人フォルダー、10年以上前の見積書、そして総務部が2年前に一時的に置いた社員の健康診断の結果の一覧がありました。健康診断の結果は、表19-2の「限定」にあたるデータです。全社員が開ける状態になっていました。</p>
+          <p>担当者は、健康診断の結果の一覧を、その日のうちに総務部長だけが開けるフォルダーに移しました。どう扱うべきだったかは19.2で、フォルダーの権限の作り直しは19.4で確かめます。担当者は、表19-3の扱いの決まりの案を作り、各部の確認を経て、社長の承認で会社の決まりにすることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>データの分類は、守る強さをデータの大切さに合わせて選ぶための物差しで、ラベルとして付けると、暗号化やアクセス制御、持ち出しに気付く仕組みを自動で当てられる</li>
+            <li>分類は、機密性・完全性・可用性に、法令や契約、誰のデータかの問いを加えて考える。段階は主に機密性で付け、消えたら困る度合いは別に決める</li>
+            <li>段階は覚えられる数にし、名前と例を付ける。分類を決めるのはデータの持ち主で、集まると重くなるデータや、時間で変わる分類に注意する</li>
+            <li>分類ごとに、置き場所、共有、持ち出し、印刷、廃棄の扱いを決め、秘密度ラベルなどでデータに付ける</li>
+            <li>業務の流れをたどって、データの置き場所の地図を作る。書き出しや添付ファイル、バックアップなどの写しも、元と同じ分類で扱う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>データの分類<small>data classification</small></dt><dd>データの大切さをいくつかの段階に分け、段階ごとの扱いを決めること。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>データの持ち主<small>data owner</small></dt><dd>そのデータの分類と、誰が使ってよいかを、業務の立場で決める人や部署。<span class="terms__ref">→ 17.10を参照</span></dd></div>
+            <div class="terms__item"><dt>非構造化データ<small>unstructured data</small></dt><dd>ファイル、メール、チャットなど、決まった欄に入っていないデータ。写しが散らばりやすい。</dd></div>
+            <div class="terms__item"><dt>秘密度ラベル<small>sensitivity label</small></dt><dd>ファイルやメールに付ける分類の印。アプリが読み取り、暗号化や表示に使う。<span class="terms__ref">→ 19.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>データマッピング<small>data mapping</small></dt><dd>事業者が扱うデータを全体で整理し、置き場所や取扱いの状況を見える形にすること。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">迷ったときは、すべてのデータを最も高い段階に分類しておくのが、最も安全で効率のよい方法である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　すべてが同じ段階なら区別がなくなり、決まりが厳しすぎると、社員は決まりを避けるようになります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データの分類の段階を最終的に決める人として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>そのデータを保存しているサーバーの管理者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>分類の道具を提供する製品の事業者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>業務の立場でそのデータを使ってよい人を判断する、データの持ち主</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　情報システム担当者は決まりと道具を用意し、決まった分類に合わせて設定する役です。<a href="#criteria">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">1枚の名刺の情報は「社内」としている会社で、営業部が展示会の来場者400人分の名刺の一覧を作りました。この一覧の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>一つずつなら影響が小さくても、集まると影響が大きくなるため、より高い段階として扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>名刺1枚と同じ「社内」のままでよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>名刺は相手からもらったものなので、分類の対象から外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　集まると重くなるデータは、一覧として改めて分類します。<a href="#criteria">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データの置き場所の地図を作るときに、特に見落としやすいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>顧客管理のサービスの中の、顧客の欄</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>書き出した表、メールの添付ファイル、バックアップなど、元のデータから生まれた写し</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>Webサイトに載せたカタログ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　写しは形を変えて散らばります。元と同じ分類で扱い、地図に載せます。<a href="#map">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">秘密度ラベルについての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>アプリが読み取れる分類の印で、ラベルに合わせた暗号化や表示などの守りを当てるために使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ファイルの名前の先頭に付ける文字で、アプリは読み取らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>付けるだけでファイルが自動で削除される仕組みである</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　分類をラベルにすると、守りを仕組みで当てられます。付け忘れを防ぐ仕組みとも組み合わせます。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>情報資産台帳とリスクの評価：第31章「リスクマネジメント」</li>
+              <li>分類と扱いの決まりを規程にする：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>分類の表の「限定」には、社員の健康診断の結果や個人番号が入りました。次の節では、こうした個人情報と、取引先から預かった秘密などの機密情報が、法令や契約でどう扱われるかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 1800-39, Data Classification Practices」（NIST NCCoE、Initial Public Draft、2026年2月12日、https://csrc.nist.gov/pubs/sp/1800/39/ipd）：守るべき非構造化データを見つけ、見分け、ラベルを付ける実践、ゼロトラストなどへの準備になること（確認時点で案の段階）</li>
+            <li>「Learn about sensitivity labels」（Microsoft Learn、2026年11月2日更新、https://learn.microsoft.com/en-us/purview/sensitivity-labels）：秘密度ラベルによる暗号化と表示、ダウンロードされたファイルに守りが移ること</li>
+            <li>「データガバナンス（民間の自主的取組）」（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/independent_effort）：データマッピングの説明と、データマッピング・ツールキット</li>
+            <li>CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-index.html"><small>PREV</small>第19章 データセキュリティ</a>
+          <a class="next" href="ch19-02.html"><small>NEXT</small>19.2 個人情報と機密情報</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.9 法的・倫理的な注意点 | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="検証に関わる法令（不正アクセス禁止法、不正指令電磁的記録に関する罪、電子計算機損壊等業務妨害罪、通信の秘密）の要点、「自分たちが管理するもの」の範囲とクラウドの事業者の決まり、社内の承認の決まり、倫理の考え方を学び、あおば商事の「検証環境の決まり 第1版」と、章の振り返りを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.9 法的・倫理的な注意点</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.9</span>
+        </div>
+        <h1 class="article-hero__title">法的・倫理的な注意点</h1>
+        <p class="article-hero__lead">ここまで、検証環境を本番から分け、作り、戻し、記録し、道具とデータを管理する方法を学びました。最後に、検証環境を使ってよい範囲を決めるのは、技術ではなく、法令と許可と倫理です。この節では、検証に関わる法令の要点と、会社として決めておくことを学びます。法令の詳しい内容は、第33章で学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#law">検証に関わる法令の要点</a></li>
+            <li><a href="#scope">「自分たちが管理するもの」の範囲</a></li>
+            <li><a href="#rules">会社として決めておくこと</a></li>
+            <li><a href="#ethics">倫理の考え方</a></li>
+            <li><a href="#aoba">検証環境の決まり 第1版</a></li>
+            <li><a href="#review">章の振り返り：試す場所で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="law" aria-labelledby="h-law">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-law">検証に関わる法令の要点</h2></div>
+        <div class="article-content">
+          <p>次の表は、検証に関わる主な法令の要点を、条文から整理したものです。どのような行為が当たるかの判断は、法令の専門家の助言を受けて行います。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-19　検証に関わる主な法令の要点</caption>
+          <thead><tr><th scope="col">法令</th><th scope="col">要点</th><th scope="col">検証で気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">不正アクセス禁止法（不正アクセス行為の禁止等に関する法律）</th><td>アクセス制御機能のある電子計算機に、ネットワークを通じて他人の識別符号（IDとパスワードなど）や、制限を免れる情報や指令を入力して、制限された利用をできる状態にする行為を禁じる。アクセス管理者が自らする場合と、その承諾を得てする場合は除かれる</td><td>試してよいのは、管理する者の承諾がある範囲だけ。同じ会社の中でも、委託先やクラウドの事業者が管理するものは、その管理者の承諾が要る</td></tr>
+          <tr><th scope="row">刑法 不正指令電磁的記録に関する罪（第168条の2など）</th><td>正当な理由がないのに、人の電子計算機で実行させる目的で、使う人の意図に沿わない、または意図に反する動作をさせる不正な指令を与える電磁的記録を、作ったり、渡したり、実行される状態に置いたりすることなどを処罰する（10.1）</td><td>検体や攻撃用のコードを、業務の手順と許可なく、入手、保管、受け渡ししない（13.8、26.2）</td></tr>
+          <tr><th scope="row">刑法 電子計算機損壊等業務妨害（第234条の2）</th><td>人の業務に使う電子計算機や電磁的記録を壊したり、虚偽の情報や不正な指令を与えたりして、使う目的に沿う動作をさせず、または反する動作をさせ、業務を妨害することを処罰する</td><td>検証のつもりでも、業務に使うシステムを止めたり、重くしたりする試しを、管理する者と範囲と日時を決めずに行わない</td></tr>
+          <tr><th scope="row">電気通信事業法（第4条 秘密の保護）</th><td>電気通信事業者の取扱中に係る通信の秘密を、侵してはならない</td><td>通信を記録する試しは、自分が管理し、許された環境に限る（3.13）。他人の通信を記録しない</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>「自社を守るため」「善意で弱点を確かめるため」という目的があっても、許可のない相手に試してよいことにはなりません（9.10）。他社のシステムの弱点に気付いたときは、自分で確かめず、その会社の窓口や、IPAなどの届け出の窓口に知らせます（13.4）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">「自分たちが管理するもの」の範囲</h2></div>
+        <div class="article-content">
+          <p>この本では、ハンズオンや検証の対象を「本人が管理する環境」に限ってきました。会社で検証するときは、その範囲を具体的に確かめます。</p>
+          <ul class="dot-list">
+          <li><b>持ち主と管理する者が違うものがある</b>：自社のWebサイトでも、動いているサーバーを制作会社が契約し管理していれば、制作会社の承諾が要ります（20.10）。SaaSの画面は、その事業者が管理する設備の上にあります</li>
+          <li><b>クラウドの事業者の決まり</b>：クラウドの事業者は、利用者が自分の資源を試すときの決まりを定めています。たとえば、AWSの方針は、利用者が自分のAWSの資産の評価に道具を選ぶことを広く認める一方で、サービス妨害の攻撃やその模擬は、自分の資産に対してであっても禁じています。MicrosoftのMicrosoft Online Assetsの試験の決まり（Rules of Engagement）は、資源の持ち主にも同じように当てはまり、Microsoftが進行中の攻撃を止めることがあるとしています。試す前に、使うサービスの最新の決まりを読みます</li>
+          <li><b>共有されているもの</b>：クラウドの共有の設備、通信事業者の機器、ほかの利用者と共有しているネットワークは、自分たちのものではありません</li>
+          <li><b>無線の電波</b>：検証の機器が出す電波は、他社のWi-Fiに届きます。他人のWi-Fiにつないだり、試したりしてはいけません（27.4）</li>
+          </ul>
+          <p>範囲の決め方と、許可の文書の書き方は、第28章の対象範囲の決定と、第29章のRules of Engagementで詳しく学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">会社として決めておくこと</h2></div>
+        <div class="article-content">
+          <p>検証環境は、誰かの善意と注意だけで使うものではありません。使い方を、会社の決まりとして文書にします。</p>
+          <ul class="dot-list">
+          <li><b>使ってよい人</b>：検証環境を使ってよい人と、管理の作業をしてよい人</li>
+          <li><b>目的と対象</b>：何のために使い、何を対象にしてよいか。対象は、検証環境の中と、承諾を得た範囲だけ</li>
+          <li><b>承認</b>：検証ごとに、誰が承認するか。本番の中で試すときの承認と、前もって知らせる相手</li>
+          <li><b>持ち込んでよいもの、持ち込まないもの</b>：道具の台帳とデータの台帳。検体、PoC、本物のデータを持ち込まないこと</li>
+          <li><b>記録と見直し</b>：検証の記録票を残すこと。決まりと台帳を見直す頻度</li>
+          <li><b>やめ方</b>：本物のインシデントが起きたとき、思わぬ影響が出たときに、試しを止める合図と連絡先</li>
+          </ul>
+          <p>決まりは、会社の規程の一部として扱い、インシデント対応の規程やソフトウェアの利用の規程と並べて管理します。規程の作り方は、第32章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ethics" aria-labelledby="h-ethics">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ethics">倫理の考え方</h2></div>
+        <div class="article-content">
+          <p>法令に触れないことは、最低限の線です。検証に携わる人には、その上に、次のような考え方が求められます。</p>
+          <ul class="dot-list">
+          <li><b>許された範囲を、自分で広げない</b>：試しの途中で、範囲の外に届きそうだと気付いたら、手を止めて相談します</li>
+          <li><b>学んだことを、守るために使う</b>：検証環境で身に付けた手口の知識を、許可のない相手に使いません。人に教えるときも、相手と目的を考えます</li>
+          <li><b>見つけたことを、正しい相手に伝える</b>：検証で見つけた製品の脆弱性は、提供元や届け出の窓口に伝え、公表の前に広めません（13.4）</li>
+          <li><b>人を責めない</b>：検証で見つかった穴は、誰かの失敗ではなく、本番の前に直せる仕組みの穴として扱います（24.13）</li>
+          </ul>
+          <p>検証環境は、怖いものを扱う場所ではありません。<span class="marker">決まりの中で、本番の前に失敗し、その失敗から守りを直すための場所</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">検証環境の決まり 第1版</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">決まりを1枚にまとめ、社長が承認する</p>
+          <p>担当者は、この章で決めたことを、相談先と一緒に「検証環境の決まり 第1版」の1枚にまとめ、顧問の弁護士にも法令の書き方を確かめてもらいました。社長は、章の導入で「決まりを作るほどのことではない」と言っていましたが、表27-3を見直して、決まりを会社の規程として承認しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-20　あおば商事の「検証環境の決まり 第1版」（抜粋）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的</th><td>①検知ルールの条件と記録の出方を確かめる　②端末の設定の基準と更新を、各部の1台ずつで試す前に確かめる　③担当者が検体を使わずに学ぶ</td></tr>
+          <tr><th scope="row">使ってよい人</th><td>情報システム担当者。相談先の担当者は、担当者の立ち会いのもとで使える。承認は総務部長</td></tr>
+          <tr><th scope="row">対象</th><td>LAB-HOST01の中の仮想マシン（表27-6）だけ。本番の中で試すときは、表27-13のテスト用のアカウントと、記録だけの段階で行い、前もって業務の予定表と相談先に知らせる</td></tr>
+          <tr><th scope="row">ネットワーク</th><td>プライベートの仮想のスイッチだけ（図27-3）。ホストは試しの間はつながず、基準の更新のときだけ来客用のWi-Fiにつなぐ</td></tr>
+          <tr><th scope="row">持ち込まないもの</th><td>マルウェアの検体、PoCと攻撃用のコード、本物の顧客・取引先・社員の情報、本番のアカウントと秘密、台帳にない道具</td></tr>
+          <tr><th scope="row">記録</th><td>検証ごとに記録票（表27-15）。台帳（仮想マシン、道具、データ）は四半期ごとの相談先との見直しで確かめる</td></tr>
+          <tr><th scope="row">止める合図</th><td>本物のインシデントの宣言（表24-3）、範囲の外に届いた疑い、業務への影響。止めたら担当者が総務部長に電話する</td></tr>
+          <tr><th scope="row">外のシステムを試すとき</th><td>この検証環境では行わない。Webサイトとクラウドの診断は、第28章のとおり、管理する者の承諾と範囲と日時を文書で決め、診断事業者に頼む</td></tr>
+          </tbody></table></div>
+          <p>総務部長は、検証環境の決まりを、インシデント対応の手引き（24.3）と端末利用規程の改定（14.11）と並べて管理し、次の規程の見直し（第32章）で、規程の体系の中に位置付けることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：試す場所で決めること</h2></div>
+        <div class="article-content">
+          <p>第27章で学んだことを、検証環境で決めることの順に振り返ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-21　検証環境で決めることと、あおば商事が行ったこと</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">考え方</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何を分けるか</th><td>ネットワーク、アカウントと認証情報、データ、管理の四つ。試しを本番に出さず、本番の情報を入れない</td><td>本番の中にあった「検証用の環境」（表27-3）を作り直すことにした</td><td>27.1</td></tr>
+          <tr><th scope="row">何の上に作るか</th><td>検証の専用のホスト。役割を一つにした仮想マシン。共有の機能を止める</td><td>LAB-HOST01と3台の仮想マシン（表27-6）</td><td>27.2</td></tr>
+          <tr><th scope="row">どう戻すか</th><td>基準の状態から始め、記録を外に集めてから戻す。外へ出たものは戻らない</td><td>手で戻すのをやめ、表27-8の決まりにした</td><td>27.3</td></tr>
+          <tr><th scope="row">どこまで届くか</th><td>閉じた形から始め、本番と重ならない名前とアドレスにし、届かないことを確かめる</td><td>プライベートの仮想のスイッチ「LAB-NET」（図27-3）</td><td>27.4</td></tr>
+          <tr><th scope="row">何を相手にするか</th><td>自分たちが管理するものか、主催者が認めたもの。似せても、秘密は持ち込まない。無害な材料で試す</td><td>設定は文書から当て、TEST-AB02を試す日だけ有効にした</td><td>27.5</td></tr>
+          <tr><th scope="row">何を記録するか</th><td>外に集め、本番の監視と混ぜず、記録票に残す</td><td>LAB-LOG01でAB-06を確かめ直し、「検証の日」を予定表に加えた</td><td>27.6</td></tr>
+          <tr><th scope="row">何を持ち込むか</th><td>公式の入手元から、ハッシュ値と署名を確かめ、台帳で管理する道具。架空のデータ</td><td>入手元のわからない道具を入れ直さず、道具の台帳と架空の取引先のデータを作った</td><td>27.7、27.8</td></tr>
+          <tr><th scope="row">どんな決まりで使うか</th><td>法令、管理する者の承諾、クラウドの事業者の決まり、社内の承認、倫理</td><td>「検証環境の決まり 第1版」（表27-20）</td><td>27.9</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>不正アクセス禁止法は、管理する者が自らする場合と承諾を得た場合を除いて、他人の識別符号などを入力して制限された利用をできる状態にする行為を禁じる</li>
+            <li>不正指令電磁的記録に関する罪、電子計算機損壊等業務妨害、通信の秘密にも気を付け、判断は法令の専門家の助言を受ける</li>
+            <li>自社のものでも管理する者が違うものがある。クラウドの事業者は、利用者が自分の資源を試すときの決まりを定めている</li>
+            <li>使ってよい人、目的と対象、承認、持ち込むもの、記録と見直し、止める合図を、会社の決まりとして文書にする</li>
+            <li>許された範囲を自分で広げず、学んだことを守るために使い、見つけたことを正しい相手に伝え、人を責めない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>不正アクセス禁止法<small>Act on Prohibition of Unauthorized Computer Access</small></dt><dd>他人の識別符号の無断の入力などで、アクセス制御機能による制限を免れる行為などを禁じる法律。管理する者が自らする場合と承諾を得た場合は除かれる。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アクセス管理者の承諾<small>consent of the access administrator</small></dt><dd>試す対象を管理する者が、試すことを認めること。範囲、日時、方法を文書で決める。<span class="terms__ref">→ 第28章・第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>電子計算機損壊等業務妨害<small>obstruction of business by damaging a computer</small></dt><dd>業務に使う電子計算機に不正な指令を与えるなどして、使う目的に沿う動作をさせず、業務を妨害することを処罰する刑法の罪。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>検証環境の決まり<small>lab usage rules</small></dt><dd>検証環境を使ってよい人、目的と対象、承認、持ち込むもの、記録と見直し、止める合図を定めた会社の決まり。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">不正アクセス禁止法の不正アクセス行為の定義では、アクセス制御機能を付けたアクセス管理者が自らする場合と、その承諾を得てする場合が除かれている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　試してよいのは、管理する者の承諾がある範囲だけです。<a href="#law">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">自社のWebサイトが、制作会社が契約し管理するクラウドの仮想サーバーで動いています。担当者が、検証環境で学んだ方法でWebサイトの弱点を確かめたいと考えました。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>自社のWebサイトなので、担当者が自分の判断で試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>検証環境の中から送れば外からの攻撃にはならないので、検証環境から試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>管理する制作会社の承諾と、範囲と日時と方法を文書で決め、クラウドの事業者の決まりも確かめて、診断事業者に頼む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　持ち主と管理する者が違うものがあります。範囲と許可の決め方は第28章で学びます。<a href="#scope">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AWSの方針についての説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>利用者は、AWSの資産を試すことが一切できない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>利用者が自分の資産の評価に道具を選ぶことを広く認める一方で、サービス妨害の攻撃やその模擬は、自分の資産に対してであっても禁じている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>利用者の資産であれば、サービス妨害の試験を含め、どのような試しも制限なく行える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　試す前に、使うサービスの最新の決まりを読みます。<a href="#scope">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の「検証環境の決まり」に書く項目として、最も適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>検証で使う、本物の顧客の情報の置き場所</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>検証環境を使ってよい人と、承認する人</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本物のインシデントが起きたときに、試しを止める合図</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　本物の顧客の情報は、隔離した実験環境に持ち込みません（27.8）。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の「検証環境の決まり 第1版」で、外のシステム（Webサイトやクラウド）を試すことについて決めたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>検証環境から、Webサイトとクラウドを自由に試してよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>この検証環境では行わず、管理する者の承諾と範囲と日時を文書で決めて、診断事業者に頼む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>担当者が夜間に、短い時間だけ試してよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　外のシステムの診断は、第28章のとおりに進めます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>攻撃者の視点を安全に使う方法と法令：<a href="ch09-10.html">9.10 攻撃者視点で考える重要性</a></li>
+              <li>マルウェアと法律：<a href="ch10-01.html">10.1 マルウェアとは何か</a></li>
+              <li>脆弱性に気付いたとき：<a href="ch13-04.html">13.4 既知の脆弱性と未知の脆弱性</a></li>
+              <li>対象範囲の決定と許可：第28章「脆弱性診断」、第29章「ペネトレーションテスト」</li>
+              <li>規程の体系：第32章「セキュリティポリシーと規程」</li>
+              <li>法令の詳しい内容：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>この章で作った検証環境は、守りを試して確かめる第7部の土台になります。章末ページで、第27章全体を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「不正アクセス行為の禁止等に関する法律」（平成十一年法律第百二十八号、e-Gov法令検索、2026年12月9日確認、https://laws.e-gov.go.jp/law/411AC0000000128）：第2条第4項の不正アクセス行為の定義（アクセス管理者がするもの、アクセス管理者または利用権者の承諾を得てするものを除く）、第3条の禁止</li>
+            <li>「刑法」（明治四十年法律第四十五号、e-Gov法令検索、2026年12月9日確認、https://laws.e-gov.go.jp/law/140AC0000000045）：第168条の2（不正指令電磁的記録作成等。正当な理由がないのに、人の電子計算機における実行の用に供する目的で作成、提供、供用すること）、第234条の2（電子計算機損壊等業務妨害）</li>
+            <li>「電気通信事業法」（昭和五十九年法律第八十六号、e-Gov法令検索、2026年12月9日確認、https://laws.e-gov.go.jp/law/359AC0000000086）：第4条（秘密の保護）</li>
+            <li>「Penetration Testing」（AWS、2026年12月9日確認、https://aws.amazon.com/security/penetration-testing/）：利用者が自分のAWSの資産のセキュリティの評価に道具やサービスを選べること、自分の資産を含めてサービス妨害の攻撃とその模擬を禁じること、試験の活動による損害は利用者の責任であること</li>
+            <li>「Microsoft Security Testing Rules of Engagement」（Microsoft Security Response Center、2026年12月9日確認、https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement）：Microsoft Online Assetsへのすべての形の試験の決まりで、資源の持ち主とその代理の者にも同じように当てはまること、Microsoftが進行中の攻撃を止めることがあること</li>
+            <li>表27-19は、条文の要点をこの本で整理したもので、法的な助言ではありません。表27-20と表27-21は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-08.html"><small>PREV</small>27.8 実験データの取り扱い</a>
+          <a class="next" href="ch27-summary.html"><small>NEXT</small>第27章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

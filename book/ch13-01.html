@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.1 脆弱性とは何か | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ソフトウェア、機器、設定、運用の弱点である脆弱性の定義と、この章で扱う範囲、脆弱性がなくならない理由、脆弱性があるだけでは被害にならず、届く道、突く方法、突く者がそろって被害につながること、脆弱性の生まれてから直されるまでの流れを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.1 脆弱性とは何か</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.1</span>
+        </div>
+        <h1 class="article-hero__title">脆弱性とは何か</h1>
+        <p class="article-hero__lead">第10章から第12章では、マルウェア、ネットワーク、Webアプリへの攻撃を学びました。その多くは、どこかにある「弱点」を突いていました。この節では、その弱点である脆弱性とは何かをあらためて整理し、脆弱性がなくならない理由と、脆弱性が被害につながる条件を確かめます。この章全体の地図として、脆弱性が生まれてから直されるまでの流れも見ておきます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">脆弱性の定義と、この章で扱う範囲</a></li>
+            <li><a href="#why">脆弱性は、なぜなくならないのか</a></li>
+            <li><a href="#chain">脆弱性があるだけでは、被害にならない</a></li>
+            <li><a href="#lifecycle">脆弱性が生まれてから、直されるまで</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">脆弱性の定義と、この章で扱う範囲</h2></div>
+        <div class="article-content">
+          <p>1.4では、<strong>脆弱性</strong>を「脅威につけ込まれる弱点」と学び、技術だけでなく、人、物理、組織の弱点も含まれることを確かめました。NISTの用語集は、脆弱性を、情報システム、システムのセキュリティの手順、内部の管理の仕組み、または実装の弱点のうち、脅威の源によって突かれたり、引き起こされたりしうるもの、と定義しています。</p>
+          <p>IPAは、脆弱性関連情報の届出の案内で、脆弱性を、ソフトウェア製品やWebアプリなどのセキュリティ上の問題箇所で、不正アクセスやコンピュータウイルスなどに攻撃されることで、本来の機能や性能を損なう原因となりうるもの、と説明しています。Webサイトの運営者の不適切な運用で、セキュリティが保てなくなっている状態も含まれます。</p>
+          <p>この章では、このうち<b>ソフトウェア、機器、設定、運用の弱点</b>を中心に扱います。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-1　この章で扱う脆弱性と、ほかの章で扱う弱点</caption>
+          <thead><tr><th scope="col">弱点のある場所</th><th scope="col">例</th><th scope="col">扱う節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ソフトウェアの作り</th><td>OS、アプリ、Webアプリ、ライブラリの設計や実装の誤り</td><td>13.2、第12章、第20章</td></tr>
+          <tr><th scope="row">機器とファームウェア</th><td>VPN装置、ルーター、複合機、録画機などに組み込まれたソフトウェアの誤り</td><td>13.2、第43章</td></tr>
+          <tr><th scope="row">設定</th><td>初期のパスワードのまま、不要な機能が有効、権限が広すぎる</td><td>13.3、第14章、第18章</td></tr>
+          <tr><th scope="row">運用</th><td>更新が当たっていない、サポートの切れた製品を使い続ける</td><td>13.9、6.1</td></tr>
+          <tr><th scope="row">人と組織</th><td>確認の手順がない、責任者が決まっていない、相談先がない</td><td>1.4、第32章、第36章</td></tr>
+          </tbody></table></div>
+          <p>人と組織の弱点も脆弱性ですが、この章では、主に技術の弱点を扱います。ただし、技術の弱点を見つけて直すのは人と組織です。<span class="marker">技術の脆弱性が残り続ける原因は、多くの場合、運用と組織の側にあります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">脆弱性は、なぜなくならないのか</h2></div>
+        <div class="article-content">
+          <p>IPAの「情報セキュリティ10大脅威 2026」の組織向けの脅威では、「システムの脆弱性を悪用した攻撃」が4位に選ばれています。脆弱性は、特別な製品だけの問題ではありません。どんなソフトウェアにも生まれうるものです。</p>
+          <ul class="dot-list">
+          <li><b>ソフトウェアは大きく、人が作る</b>：OSやアプリは、膨大な数の命令の組み合わせです。作る人がどれほど注意しても、誤りを完全になくすことはできません</li>
+          <li><b>部品を組み合わせて作る</b>：多くのソフトウェアは、ほかの人が作ったライブラリや部品を使っています。部品に脆弱性が見つかると、それを使うすべての製品に影響します（9.5、第21章）</li>
+          <li><b>使われ方が変わる</b>：社内だけで使う前提で作った機能が、後からインターネットにつながれることがあります。作ったときには弱点ではなかったものが、使われ方の変化で弱点になります</li>
+          <li><b>攻撃の技術が進む</b>：新しい攻撃の方法が見つかると、それまで安全と考えられていた作りが、弱点になることがあります</li>
+          <li><b>直しても、当てなければ残る</b>：提供元が修正を出しても、利用者が当てるまで、脆弱性は利用者の環境に残ります（6.1）</li>
+          </ul>
+          <p>脆弱性をゼロにすることはできません。そのため、<span class="marker">脆弱性は「あるもの」として、見つけ、知り、判断し、直す仕組みを続けること</span>が大切になります。この取り組みを<strong>脆弱性管理</strong>と呼びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="chain" aria-labelledby="h-chain">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-chain">脆弱性があるだけでは、被害にならない</h2></div>
+        <div class="article-content">
+          <p>脆弱性がある製品を使っていても、それだけで被害が起きるわけではありません。被害につながるには、いくつかの条件がそろう必要があります。</p>
+          <figure class="figure">
+          <figcaption><span>図13-1</span>脆弱性が被害につながるまで</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:1"><b>脆弱性がある</b><span>製品の作り、設定、運用のどこかに弱点がある（13.2、13.3）</span></div>
+          <div class="layer" style="--lv:2"><b>攻撃者が届く</b><span>インターネットから、社内のネットワークから、届いたメールのファイルからなど、弱点のある場所まで攻撃者が手を伸ばせる（9.7）</span></div>
+          <div class="layer" style="--lv:3"><b>突く方法がある</b><span>弱点を突いて、作り手が意図しない動きをさせる手順やコード（エクスプロイト）がある（13.8）</span></div>
+          <div class="layer" style="--lv:4"><b>突く者がいる</b><span>その弱点を狙う理由と能力を持つ攻撃者がいる（第9章）</span></div>
+          <div class="layer" style="--lv:5"><b>被害が出る</b><span>機密性、完全性、可用性のどれかが損なわれる。被害の大きさは、突かれた場所の権限や、つながっている先で決まる（1.3）</span></div>
+          </div>
+          <p class="figure__note">守る側は、どの段でも条件を崩せます。脆弱性を直す、届かないようにする、突かれても広がらないようにする、突かれたことに気付く。どれか一つに頼らず、段ごとに手を打ちます。</p>
+          </figure>
+          <p>この図は、優先順位を考えるときにも使えます。同じ脆弱性でも、インターネットから届く機器にあるものと、社内の限られた端末からしか届かない機器にあるものでは、被害につながる見込みが違います。すでに突く方法が出回っていて、実際に突かれているものは、さらに急ぐ必要があります。この考え方は、13.10で詳しく学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>脆弱性が見つかった製品は危険なので、使ってはいけない。脆弱性が公表されない製品のほうが安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>脆弱性はどんな製品にも生まれます。大切なのは、見つかった脆弱性を提供元がきちんと知らせ、修正を出し、利用者が当てられることです。公表が少ないことは、脆弱性が少ないことを意味しません。脆弱性の情報を出し、修正を続けている提供元かどうかは、製品を選ぶときの判断の材料になります（第22章）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">脆弱性が生まれてから、直されるまで</h2></div>
+        <div class="article-content">
+          <p>一つの脆弱性は、次のような流れをたどります。この章の節は、この流れに沿って並んでいます。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-2　脆弱性の流れと、この章の節</caption>
+          <thead><tr><th scope="col">流れ</th><th scope="col">起きること</th><th scope="col">学ぶ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">生まれる</th><td>設計、実装、設定、運用のどこかで弱点が入り込む</td><td>13.2、13.3</td></tr>
+          <tr><th scope="row">見つかる</th><td>提供元、研究者、利用者、または攻撃者が弱点に気付く。誰が先に気付くかで、その後が変わる</td><td>13.4、13.5</td></tr>
+          <tr><th scope="row">知らされる</th><td>提供元に連絡され、番号が付けられ、修正とともに公表される</td><td>13.4、13.6、13.7</td></tr>
+          <tr><th scope="row">突く方法が出回る</th><td>弱点が実在することを示すコードや、攻撃に使えるコードが作られる</td><td>13.8</td></tr>
+          <tr><th scope="row">直される</th><td>利用者が、優先順位を決めて修正を当て、当たったことを確かめる</td><td>13.9、13.10</td></tr>
+          <tr><th scope="row">悪用される</th><td>直される前に、攻撃者が弱点を突いて入り込み、権限を広げる</td><td>13.11</td></tr>
+          </tbody></table></div>
+          <p>実際には、この順番どおりに進むとは限りません。攻撃者が最初に気付き、公表より前から悪用されることもあります（13.5、<a href="ch11-09.html#vuln">11.9</a>）。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「何を、どの版で使っているか」から始める</p>
+          <p>情報システム担当者は、届いた脆弱性の情報を読もうとして、最初の段階でつまずきました。情報には「この製品の、この版より前が影響を受ける」と書かれていますが、自社の機器やソフトウェアがどの版なのか、すぐには答えられなかったのです。</p>
+          <p>担当者は、情報資産の台帳（1.2）と攻撃対象領域の一覧（表9-13）、会社で使ってよいソフトの一覧（10.3）をもとに、脆弱性を管理するための一覧を作り直しました。製品ごとに、提供元、製品名、版、サポートの期限、インターネットから届くかどうか、脆弱性の情報の受け取り方、更新する人（自社か委託先か）を書きます。</p>
+          <p>書き出してみると、本社の複合機と、営業所の防犯カメラの録画機（10.7）の版は、誰も把握していませんでした。担当者は、それぞれの保守の業者に版とサポートの期限を問い合わせ、一覧に加えました。一覧は、機器やソフトウェアを入れ替えたり追加したりするたびに直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脆弱性は、システム、手順、管理の仕組み、実装の弱点のうち、脅威に突かれうるものである。この章では、ソフトウェア、機器、設定、運用の弱点を中心に扱う</li>
+            <li>脆弱性は、ソフトウェアの大きさ、部品の組み合わせ、使われ方や攻撃の技術の変化、修正の当て忘れによって、なくならない</li>
+            <li>脆弱性があるだけでは被害にならない。攻撃者が届き、突く方法があり、突く者がいて、被害につながる。守る側はどの段でも条件を崩せる</li>
+            <li>脆弱性は、生まれる、見つかる、知らされる、突く方法が出回る、直される、という流れをたどるが、公表より前に悪用されることもある</li>
+            <li>脆弱性管理は、何を、どの版で使っているかを知ることから始まる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脆弱性<small>vulnerability</small></dt><dd>システム、手順、管理の仕組み、実装の弱点のうち、脅威に突かれうるもの。<span class="terms__ref">→ 第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>脆弱性管理<small>vulnerability management</small></dt><dd>脆弱性を見つけ、知り、判断し、直し、直ったことを確かめる取り組みを続けること。<span class="terms__ref">→ 第28章・第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エクスプロイト<small>exploit</small></dt><dd>脆弱性を突いて、作り手が意図しない動きをさせるための手順やコード。<span class="terms__ref">→ 13.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サポートの期限</dt><dd>提供元が、修正の提供を続ける期限。過ぎると、新しく見つかった脆弱性は直されない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">この章で中心に扱う脆弱性の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社員の性格と、取引先の評判</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>地震や水害などの自然災害</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ソフトウェア、機器、設定、運用の弱点</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　人と組織の弱点も脆弱性ですが、この章では主に技術の弱点を扱います。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">十分に注意して作られたソフトウェアであれば、脆弱性はなくすことができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ソフトウェアの大きさ、部品の組み合わせ、使われ方や攻撃の技術の変化によって、脆弱性はなくなりません。<a href="#why">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">脆弱性のある製品が被害につながる条件として、図13-1に含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>製品の画面のデザインが古いこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が、弱点のある場所まで届くこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>弱点を突く方法があること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　脆弱性、届く道、突く方法、突く者がそろって、被害につながります。<a href="#chain">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">脆弱性の情報が届いたときに、最初に答えられる必要があることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>提供元の会社の売り上げ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社で、その製品を、どの版で、どこで使っているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>脆弱性を見つけた人の名前</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　情報には影響を受ける版が書かれています。自社の製品と版の一覧がないと、関係があるかを判断できません。<a href="#lifecycle">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性の診断と、脆弱性管理の進め方：第28章「脆弱性診断」</li>
+              <li>リスクの評価と、受け入れの判断：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>脆弱性は、作る過程のどこで入り込むのでしょうか。次の節では、設計の段階で入り込む欠陥と、作る段階で入り込む欠陥の違いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「vulnerability」（NIST Computer Security Resource Center Glossary、2026年12月7日確認、https://csrc.nist.gov/glossary/term/vulnerability）：脆弱性の定義（FIPS 200、NIST SP 800-37 Rev. 2 ほかによる）</li>
+            <li>「脆弱性関連情報の届出受付」（独立行政法人情報処理推進機構（IPA）、2026年12月7日確認、https://www.ipa.go.jp/security/vuln/report/index.html）：脆弱性の説明と、Webサイトの運営者の不適切な運用を含むこと</li>
+            <li>「情報セキュリティ10大脅威 2026」（独立行政法人情報処理推進機構（IPA）、2026年1月29日公開・2026年5月21日更新、https://www.ipa.go.jp/security/10threats/10threats2026.html）：組織向けの脅威の4位「システムの脆弱性を悪用した攻撃」</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-index.html"><small>PREV</small>第13章 脆弱性とエクスプロイト</a>
+          <a class="next" href="ch13-02.html"><small>NEXT</small>13.2 設計上の欠陥と実装上の欠陥</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

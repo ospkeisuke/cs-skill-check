@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.12 経営層向け報告 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ペネトレーションテストの経営層向け報告の書き方（ゴールに届いたか、どの道で、何を変えれば塞がるか）、再テストと改善、取引先への伝え方（侵入不可とは書かない）を学び、あおば商事の社長向けの1枚と、第29章の振り返りを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.12 経営層向け報告</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.12</span>
+        </div>
+        <h1 class="article-hero__title">経営層向け報告</h1>
+        <p class="article-hero__lead">テストの価値は、結果を読んだ人が、守りを直し、正しく判断できたときに生まれます。経営層に伝えるのは、弱点の一覧ではありません。重い想定で、ゴールに届いたか、どの道で、何を変えれば塞がるか。この節では、報告の書き方と、取引先への伝え方を学び、第29章を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">経営層向け報告に書くこと</a></li>
+            <li><a href="#retest">再テストと、改善につなげる</a></li>
+            <li><a href="#outside">取引先への伝え方</a></li>
+            <li><a href="#aoba">あおば商事の社長向けの1枚</a></li>
+            <li><a href="#review">章の振り返り：テストで決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">経営層向け報告に書くこと</h2></div>
+        <div class="article-content">
+          <p>ペネトレーションテストの報告は、第28章の診断報告書（28.11）と同じく、技術者向けの詳細と、経営層向けの要約を、一つの文書の中で伝えます。違うのは、経営層向けの要約を、弱点の件数ではなく、<span class="marker">ゴールに届いたか、どの道で、何を変えれば塞がるか</span>で書くことです。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-18　経営層向け報告に書くこと</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的と範囲</th><td>確かめたゴールと想定、範囲、期間。SaaSなど対象外にしたもの</td></tr>
+          <tr><th scope="row">結果</th><td>シナリオごとに、ゴールに届いたか・部分的に届いたか・止まったか。業務の言葉で（29.9）</td></tr>
+          <tr><th scope="row">効いた守り</th><td>どの関所が道を断ったか。これまでの投資が効いていることを、具体的に</td></tr>
+          <tr><th scope="row">見つかったほころび</th><td>すり抜けた道や、あと一歩で届きうる道。何を変えれば塞がるか</td></tr>
+          <tr><th scope="row">決めてほしいこと</th><td>直す計画の承認、再テストの時期、残すリスクの受け入れ</td></tr>
+          <tr><th scope="row">条件と限界</th><td>この想定で、この期間、試した道での結果であること。「侵入不可」ではないこと</td></tr>
+          </tbody></table></div>
+          <p>経営層にとって、ペネトレーションテストの報告は、「これまで入れてきた守りが、重い想定で実際に効くか」を知る材料です。効いた守りを具体的に伝えることは、次の投資の判断を助けます（第41章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="retest" aria-labelledby="h-retest">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-retest">再テストと、改善につなげる</h2></div>
+        <div class="article-content">
+          <p>見つかったほころびは、第28章と同じく、持ち主が、三つの層（その場所、同じ種類、仕組み。表28-26）で直します。直したら、同じ想定で再テストし、その道がふさがったことを確かめます。</p>
+          <ul class="dot-list">
+          <li><b>その場所</b>：見つかった経路そのものを直す</li>
+          <li><b>同じ種類</b>：同じ原因の経路が、ほかにないかを探して直す（29.8の、同じ書き方の規則がほかにないか）</li>
+          <li><b>仕組み</b>：その種類のほころびが、また生まれないようにする（規則の作り方の決まり、確認の手順）</li>
+          </ul>
+          <p>ペネトレーションテストは、一度で終わりではありません。守りを直し、構成が変わり、新しい弱点が出れば、また確かめる値打ちが生まれます。どのくらいの頻度で、どの想定を確かめ続けるかを、四半期ごとの見直し（13.11）に組み込みます。手口を無害に再現して検知を確かめ、守りを継続して改善する進め方は、第30章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="outside" aria-labelledby="h-outside">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outside">取引先への伝え方</h2></div>
+        <div class="article-content">
+          <p>取引先の質問票（9.5）で、ペネトレーションテストを受けているかを尋ねられることがあります。第28章の診断と同じく、報告書そのものは、自社の弱点と突き方の固まりなので渡しません。伝えるのは、事実の要約です。</p>
+          <ul class="dot-list">
+          <li>第三者の事業者による、目的を決めた検証（ペネトレーションテスト）を、いつ、どんな想定の範囲で受けたか</li>
+          <li>重い想定について、守りが効いたこと、見つかったほころびは直して再テストで確かめたこと</li>
+          <li>定期の確かめの進め方</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「ペネトレーションテスト済み、侵入不可」と取引先に伝えるのは、誤りです。テストは網羅ではなく、決めた想定の確かめです（29.9）。「侵入不可」と書くと、できないことを約束することになり、後で守れないときに、かえって信頼を損ねます。「この想定で確かめ、効いた守りと、直したほころびはこれ」と、事実で伝えます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の社長向けの1枚</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「侵入不可」ではなく、効いた守りと、直すほころびを伝える</p>
+          <p>担当者は、事業者の報告書をもとに、社長が四半期ごとの見直しで使う1枚の要約を作りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-19　社長向けの1枚の要約（抜粋）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめたこと</th><td>二つの重い想定。(1)インターネットから取引先の個人情報に届くか (2)営業所の端末1台に入られたとき、本社のサーバーや顧客管理の情報に広がれるか</td></tr>
+          <tr><th scope="row">結果</th><td>(1)はゴールに届かず止まった。(2)はゴールの手前で止まったが、複合機の管理の画面に届く想定外の経路が一本見つかった</td></tr>
+          <tr><th scope="row">効いた守り</th><td>マイページの認可の確かめ、パスキーと多要素認証、条件付きアクセス、ネットワークの区切り、端末ごとの管理者パスワード。これまで入れてきた守りが、重い想定で実際に道を断った</td></tr>
+          <tr><th scope="row">直すこと</th><td>複合機への経路のもとになった規則の書き方の誤りを直し、同じ書き方がほかにないかを点検し、規則の作り方の決まりに確認を加える（28.9で直した誤りと同じ種類）</td></tr>
+          <tr><th scope="row">決めてほしいこと</th><td>直す計画の承認。直した後の再テスト。次の段階として、知らせずに行う演習（第30章）を検討するか</td></tr>
+          <tr><th scope="row">条件</th><td>二つの想定で、この期間、試した道での結果。「侵入不可」ではない</td></tr>
+          </tbody></table></div>
+          <p>社長は、章の導入で言った「侵入不可を証明して」の代わりに、この書き方を受け入れました。直す計画を承認し、再テストの後に、大口の取引先の質問票には「第三者の事業者による目的を決めた検証を受け、重い想定について守りが効いたことを確かめ、見つかったほころびは直して再テストで確かめた。最新の実施は○年○月」と書くことにしました。報告書とRoEと許可書は、社外秘として扱いました（29.10）。次の段階として、知らせずに行い、気付きと対応まで確かめる演習を、第30章の進め方で検討することになりました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：テストで決めること</h2></div>
+        <div class="article-content">
+          <p>第29章で学んだことを、テストの流れの順に振り返ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-20　ペネトレーションテストで決めることと、あおば商事が行ったこと</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">考え方</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何を確かめるか</th><td>弱点の数ではなく、目的に届くかを深く確かめる</td><td>脆弱性診断の後に、重い二つの想定を選んだ（表29-5）</td><td>29.1</td></tr>
+          <tr><th scope="row">目的と想定</th><td>守る側の言葉でゴールを決め、攻撃者と開始の前提を決める</td><td>外部とassumed breachの二つのシナリオ</td><td>29.2</td></tr>
+          <tr><th scope="row">ルール</th><td>目的、手法、到達点、連絡、やめ方をRoEに書き、署名する</td><td>範囲の文書にテストの決めごとを足して署名（表29-6）</td><td>29.3</td></tr>
+          <tr><th scope="row">偵察</th><td>ゴールに向けて、絞って集める。自社と承諾の範囲で</td><td>ASMの一覧と答え合わせ</td><td>29.4</td></tr>
+          <tr><th scope="row">攻撃経路</th><td>入口からゴールの道を地図にし、関所を確かめる</td><td>二つのゴールの道の仮説（表29-10）</td><td>29.5</td></tr>
+          <tr><th scope="row">初期侵入</th><td>検証環境を優先し、経路があることを示したら止める</td><td>二つの入口が関所で止まった</td><td>29.6</td></tr>
+          <tr><th scope="row">権限昇格</th><td>最小権限と設定の基準が、上げる糸口を塞ぐかを確かめる</td><td>標準ユーザーから上げる道は見つからず</td><td>29.7</td></tr>
+          <tr><th scope="row">横展開</th><td>区切りが、届く範囲を設計のとおりに絞るかを確かめる</td><td>サーバーの区画への道は止まり、複合機への経路が一本残っていた</td><td>29.8</td></tr>
+          <tr><th scope="row">影響範囲</th><td>届いたかを業務の言葉で評価する。届かないは安全の証明ではない</td><td>外部は止まり、内部は手前で止まった（表29-15）</td><td>29.9</td></tr>
+          <tr><th scope="row">証拠</th><td>後から信じられる形で残す。データは件数だけ、記録は社外秘</td><td>到達は件数だけ、監視の記録と突き合わせる準備</td><td>29.10</td></tr>
+          <tr><th scope="row">復旧</th><td>作ったものを戻す。戻すことと直すことを分ける</td><td>検証環境はスナップショット、本番はチェックリスト</td><td>29.11</td></tr>
+          <tr><th scope="row">報告</th><td>ゴールに届いたか、効いた守り、直すほころびを、業務の言葉で</td><td>社長向けの1枚（表29-19）、取引先への書き方</td><td>29.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>経営層向け報告は、弱点の件数ではなく、ゴールに届いたか、どの道で、何を変えれば塞がるかを、業務の言葉で書く</li>
+            <li>効いた守りを具体的に伝えることは、これまでの投資が効いていることを示し、次の判断を助ける</li>
+            <li>見つかったほころびは、その場所・同じ種類・仕組みの三つの層で直し、同じ想定で再テストして、ふさがったことを確かめる</li>
+            <li>取引先には、報告書そのものではなく、いつ・どんな想定で受け、守りが効き、ほころびを直したかの事実の要約を伝える。「侵入不可」とは書かない</li>
+            <li>ペネトレーションテストは一度で終わらない。どの頻度で何を確かめ続けるかを、四半期ごとの見直しに組み込む</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>経営層向け報告<small>executive reporting</small></dt><dd>ゴールに届いたか、効いた守り、直すほころびを、業務の言葉で伝える報告。弱点の件数ではない。<span class="terms__ref">→ 第28章と比べて読む</span></dd></div>
+            <div class="terms__item"><dt>効いた守り<small>controls that held</small></dt><dd>テストで道を断った関所。これまでの投資が効いていることを示す材料になる。<span class="terms__ref">→ 第41章を参照</span></dd></div>
+            <div class="terms__item"><dt>再テスト<small>retest</small></dt><dd>直した後に、同じ想定で、その道がふさがったことを確かめること。</dd></div>
+            <div class="terms__item"><dt>取引先への伝え方<small>disclosure to partners</small></dt><dd>報告書ではなく、実施の時期・想定・効いた守り・直したほころびの事実の要約を伝えること。「侵入不可」とは書かない。<span class="terms__ref">→ 第34章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ペネトレーションテストの経営層向け報告に書くこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>見つけた弱点の件数と、使った道具の一覧だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ゴールに届いたか、どの道で、何を変えれば塞がるか、効いた守り、決めてほしいこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>攻撃の再現の手順を、できるだけ詳しく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　経営層向けは、件数ではなく、ゴールへの到達と業務の言葉で書きます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先の質問票には、「ペネトレーションテスト済み、侵入不可」と書くのが最も適切である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　「侵入不可」はできないことの約束になります。事実の要約を条件つきで伝えます。<a href="#outside">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">見つかったほころびを、三つの層で直すとき、「仕組み」の層に当たるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>見つかった経路そのものを直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>同じ原因の経路が、ほかにないかを探して直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>その種類のほころびが、また生まれないよう、規則の作り方の決まりや確認の手順を整える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　その場所、同じ種類、仕組みの三つの層で直します（表28-26）。<a href="#retest">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">経営層にとって、ペネトレーションテストの報告が役立つのは、主にどの点ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>これまで入れてきた守りが、重い想定で実際に効くかを知り、次の投資を判断できる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>弱点の件数を、去年と比べられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>攻撃の手順を覚えられる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　効いた守りを具体的に知ることが、次の判断を助けます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、再テストの後に取引先の質問票に書くことにした内容として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>第三者の事業者による目的を決めた検証を受け、重い想定について守りが効いたことを確かめ、見つかったほころびは直して再テストで確かめた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ペネトレーションテスト済みで、侵入不可であることが証明された</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>弱点は一つもなかった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　事実の要約を、条件つきで伝えます。「侵入不可」とは書きません。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>診断報告書と経営層向けの要約：<a href="ch28-11.html">28.11 診断報告書の作成</a></li>
+              <li>三つの層で直す改善：<a href="ch28-09.html">28.9 改善提案</a></li>
+              <li>投資効果の説明と、守りの効き目：第41章「セキュリティリーダーへの成長」</li>
+              <li>知らせずに行う演習と、気付き・対応の継続的な改善：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>これで、第29章の節はすべてです。章末ページで、第29章全体を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：報告の段階で、見つかったことと影響、対策を、読み手に合わせて伝えること。ある時点の評価であること</li>
+            <li>「OWASP Web Security Testing Guide」（OWASP Foundation、安定版4.2、「Reporting」、https://wstg.owasp.org/v4.2/5-Reporting/、2026年12月10日確認）：報告が理解されなければ意味がないこと、経営層向けの要約の書き方、報告書を守り暗号化すること（28.11と同じ考え方）</li>
+            <li>表29-18〜表29-20は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-11.html"><small>PREV</small>29.11 環境の復旧</a>
+          <a class="next" href="ch29-summary.html"><small>NEXT</small>第29章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

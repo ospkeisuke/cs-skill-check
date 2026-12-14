@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22.2 リスクに基づく設計 | 第22章 セキュリティアーキテクチャ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクに基づく設計を学びます。対策の一覧から始めず、守るものの重さと起こりやすさに合わせて守りの強さと費用を配る考え方、資産・脅威・入口・影響を並べたリスクのシナリオの書き方、回避・低減・移転・受容の設計での使い方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch22-index.html">第22章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch22-index.html">第22章 セキュリティアーキテクチャ</a></li>
+          <li aria-current="page">22.2 リスクに基づく設計</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第22章 セキュリティアーキテクチャ</span>
+          <span class="article-hero__no">SECTION 22.2</span>
+        </div>
+        <h1 class="article-hero__title">リスクに基づく設計</h1>
+        <p class="article-hero__lead">22.1で要件を並べると、すべてを同じ強さで守ることはできないとわかります。人手も予算も限られているからです。この節では、リスクのシナリオを書き出し、その重さに合わせて、守りの強さと費用をどこに配るかを決める設計の進め方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">対策の一覧から、始めない</a></li>
+            <li><a href="#scenario">シナリオで考える</a></li>
+            <li><a href="#options">設計の選択肢</a></li>
+            <li><a href="#invest">重さに合わせて、配る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">対策の一覧から、始めない</h2></div>
+        <div class="article-content">
+          <p>1.4では、資産、脅威、脆弱性、リスクの関係を学びました。設計でリスクを使わないと、守りの配り方は、次のどちらかに偏りがちです。</p>
+          <ul class="dot-list">
+          <li><b>どこにも同じだけ</b>：守るものの重さに関係なく、同じ製品と同じ設定を当てる。重いものには足りず、軽いものには多すぎる</li>
+          <li><b>目立つものに偏る</b>：話題の攻撃や、前に起きた故障ばかりに備え、別の重い出来事が残る</li>
+          </ul>
+          <p><strong>リスクに基づく設計</strong>は、守るものの重さと、出来事の起こりやすさに合わせて、守りの強さと費用を配る考え方です。NISTのSP 800-30 Rev. 1「Guide for Conducting Risk Assessments」（2012年9月）は、リスクの評価を、経営層がどの対応を取るかを決めるための情報を出すものと位置づけています。設計は、その決定を形にする作業です。</p>
+          <p>この節では、設計に使う範囲で、リスクの書き方と使い方を扱います。発生可能性と影響度の評価の方法、リスク登録簿、リスクの持ち主は、第31章で詳しく学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="scenario" aria-labelledby="h-scenario">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scenario">シナリオで考える</h2></div>
+        <div class="article-content">
+          <p>「ランサムウェアが心配」だけでは、どこに守りを置けばよいかが決まりません。リスクは、<span class="marker">誰が、どこから、何を突いて、何に、どんな影響を与えるか</span>という一つの筋書き（シナリオ）にして書きます。9.10で学んだ攻撃者の視点と、20.3の脅威モデリングを、システム一つではなく会社の全体に広げる作業です。</p>
+          <ul class="dot-list">
+          <li><b>脅威</b>：誰が、または何が起こすか（攻撃者、内部の人、故障、事業者の障害、設定の誤り）</li>
+          <li><b>入口と弱み</b>：どこから届き、何を突くか</li>
+          <li><b>資産</b>：何が損なわれるか（データ、仕組み、業務）</li>
+          <li><b>影響</b>：機密性、完全性、可用性のどれが、どの業務で、どれだけ損なわれるか（1.3）</li>
+          <li><b>今の守り</b>：どの段階で止まり、どこで気付けるか（22.4）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">六つのシナリオを書き出す</p>
+          <p>担当者と相談先は、これまでの章の出来事と、同業の事故の報道をもとに、会社全体のシナリオを書き出しました。重さは、この本での簡易な目安として三段階で書いています。</p>
+          <div class="table-wrap"><table>
+          <caption>表22-4　あおば商事の主なリスクのシナリオ</caption>
+          <thead><tr><th scope="col">シナリオ</th><th scope="col">主に損なわれるもの</th><th scope="col">影響</th><th scope="col">起こりやすさ</th><th scope="col">今の主な守り</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">① 境目の機器の脆弱性から入られ、社内に広がって暗号化される</th><td>ファイルサーバー、端末、受注以外の業務</td><td>大</td><td>中</td><td>更新の取り決め（13.9）、区画（15.2）、EDR（14.3）、消せないバックアップ（19.8）</td></tr>
+          <tr><th scope="row">② IdPの管理者のアカウントが乗っ取られる</th><td>すべてのSaaS、メール</td><td>大</td><td>低〜中</td><td>パスキー、期限付きの特権（17.5）</td></tr>
+          <tr><th scope="row">③ 委託先の端末が感染し、会社のクラウドの環境が操作される</th><td>WebサイトとIaaSのデータ</td><td>大</td><td>低〜中</td><td>期限付きの役割、ガードレール（18.2）、クラウドの初動の手順（18.12）</td></tr>
+          <tr><th scope="row">④ 取引先のマイページのアカウントが乗っ取られ、注文が確定される</th><td>受注、取引先の信頼</td><td>中</td><td>中</td><td>取引先の管理者のパスキーか多要素認証、確定の前の再認証（20.6）</td></tr>
+          <tr><th scope="row">⑤ 本社の出入口の機器が故障する</th><td>社内のファイル、印刷、テレワークの接続</td><td>中</td><td>低</td><td>翌営業日の交換の保守、設定の控え（15.12）</td></tr>
+          <tr><th scope="row">⑥ 社員が、個人の情報を含むファイルを誤って社外に送る</th><td>顧客や社員の個人情報</td><td>中</td><td>中</td><td>DLP（19.5）</td></tr>
+          </tbody></table></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="options" aria-labelledby="h-options">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-options">設計の選択肢</h2></div>
+        <div class="article-content">
+          <p>シナリオごとに、どう扱うかを選びます。対応の考え方は、大きく四つに分けられます（詳しくは第31章）。</p>
+          <div class="table-wrap"><table>
+          <caption>表22-5　リスクへの四つの対応と、設計での使い方</caption>
+          <thead><tr><th scope="col">対応</th><th scope="col">設計での例</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">回避</th><td>その機能を作らない、つながない、データを持たない（請求書の一括のダウンロードを作らない：20.1）</td><td>業務に要るものまで外していないか</td></tr>
+          <tr><th scope="row">低減</th><td>予防、検知、対応、復旧の守りを置いて、起こりやすさや影響を下げる</td><td>運用できる量か。止める守りが業務を止めないか（1.7）</td></tr>
+          <tr><th scope="row">移転</th><td>SaaSや外部の監視に任せる、保険を使う</td><td>任せても、利用者に残る責任がある（4.9）</td></tr>
+          <tr><th scope="row">受容</th><td>残るリスクを経営層が知ったうえで受け入れ、記録して見直す</td><td>担当者が黙って受け入れない（22.12）</td></tr>
+          </tbody></table></div>
+          <p>一つのシナリオに、いくつもの対応を組み合わせてかまいません。設計では、守りを置いた後に<strong>残るリスク</strong>（残留リスク）を書き出し、誰が受け入れたかを残します。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>よい設計とは、リスクをゼロにする設計である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>リスクはゼロになりません。守りを重ねるほど費用と手間が増え、使いにくくなります。よい設計は、重いリスクを業務が受け入れられる大きさまで下げ、残るリスクを経営層が知っている状態にします。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="invest" aria-labelledby="h-invest">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-invest">重さに合わせて、配る</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">壊れることばかり、心配していた</p>
+          <p>導入業者の2台の提案（22.1）は、表22-4の⑤の故障に備えるものでした。しかし、⑤の起こりやすさは低く、翌営業日に交換する保守の取り決めもありました。一方で、①は影響も起こりやすさも大きく、入口の多くはインターネットから見えているVPNの機能でした（11.9）。②と③は、一つのアカウントや一台の端末から、会社のクラウドの全体に届くシナリオでした。</p>
+          <p>担当者は、入れ替えの予算を、⑤の機器の二重化よりも、①の入口を外から見えにくくすること（22.5）、②③の管理の通り道の守り（22.3）、気付くための記録（22.8）に配る案を、相談先と作ることにしました。どの案にするかは、22.11で比べ、22.12で社長に決めてもらいます。</p>
+          <p>社長は、表を見て言いました。「機械が壊れることばかり心配していた。壊れるより、入られるほうが重いんだな」。</p>
+          </div></div>
+          <p>表22-4は一度作って終わりではありません。新しいSaaS、新しい委託先、新しい攻撃の報告があれば書き直し、四半期ごとの見直し（13.11）で確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>リスクに基づく設計は、守るものの重さと出来事の起こりやすさに合わせて、守りの強さと費用を配る考え方である</li>
+            <li>リスクは、脅威、入口と弱み、資産、影響、今の守りを並べたシナリオにして書くと、守りを置く場所を話し合える</li>
+            <li>対応は、回避、低減、移転、受容に分けられ、組み合わせて使う。移転しても利用者に残る責任がある</li>
+            <li>設計では残るリスクを書き出し、経営層が知ったうえで受け入れたことを記録する。リスクはゼロにならない</li>
+            <li>シナリオの表は、新しいSaaSや委託先、攻撃の報告に合わせて書き直し、定期的に見直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>リスクに基づく設計</dt><dd>守るものの重さと出来事の起こりやすさに合わせて、守りの強さと費用を配る設計の考え方。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスクのシナリオ</dt><dd>誰が、どこから、何を突いて、何に、どんな影響を与えるかを一つの筋書きにしたもの。<span class="terms__ref">→ 第30章・第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスク対応</dt><dd>リスクの扱い方。回避、低減、移転、受容に分けられる。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>残留リスク<small>residual risk</small></dt><dd>対策を置いた後にも残るリスク。経営層が知ったうえで受け入れ、見直す。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">リスクに基づく設計の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>すべての仕組みに、同じ製品と同じ設定を当てる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>守るものの重さと出来事の起こりやすさに合わせて、守りの強さと費用を配る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>最近話題になった攻撃にだけ、集中して備える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同じだけ配ると、重いものには足りず、軽いものには多すぎます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">残るリスクを経営層が知ったうえで受け入れ、記録して見直すことを、何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>受容</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>回避</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>移転</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　担当者が黙って受け入れるのではなく、経営層の判断として残します。<a href="#options">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">業務をSaaSに移せば、リスクと一緒に、守りの責任もすべて事業者に移る。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　移転しても、アカウント、権限、データの扱いなど、利用者に残る責任があります（4.9）。<a href="#options">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">出入口の機器の入れ替えの打ち合わせで、故障への備えだけが話し合われています。担当者がすべきことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>故障への備えを最も厚くし、ほかの話は後にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>予算が限られているので、何も決めずに今の機器を使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>会社全体のリスクのシナリオを書き出し、重さを比べてから、予算の配り方を決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　あおば商事では、故障より、入口から入られるシナリオのほうが重いことがわかりました。<a href="#invest">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">リスクのシナリオに、資産、脅威、入口、影響、今の守りを含めて書くと、守りを置く場所を話し合いやすい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　筋書きにすると、どの段階で止まり、どこで気付けるかを確かめられます。<a href="#scenario">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>資産・脅威・脆弱性とリスクの関係：第1章 1.4「脅威・脆弱性・リスクの違い」</li>
+              <li>脅威モデリング：第20章 20.3「脅威モデリング」</li>
+              <li>リスクの評価、登録簿、受容：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>シナリオの多くは、管理する人や信頼の度合いが変わる境目を越えて起きていました。次の節では、会社全体の信頼境界を地図にして、境目ごとに何を確かめるかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-30 Rev. 1 Guide for Conducting Risk Assessments」（NIST、2012年9月、https://csrc.nist.gov/pubs/sp/800/30/r1/final）：リスクの評価が、経営層が取るべき対応を決めるための情報を出すこと、残留リスク</li>
+            <li>表22-4の三段階の重さは、この本での簡易な目安です。表22-5は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch22-01.html"><small>PREV</small>22.1 セキュリティ要件の定義</a>
+          <a class="next" href="ch22-03.html"><small>NEXT</small>22.3 信頼境界</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

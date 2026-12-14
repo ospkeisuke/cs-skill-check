@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1 ネットワークとは何か | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ネットワークの役割、データが小さな単位に分けられて届くパケットの仕組み、通信の決まりごとであるプロトコル、ネットワークがセキュリティにとって大切な理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.1 ネットワークとは何か</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.1</span>
+        </div>
+        <h1 class="article-hero__title">ネットワークとは何か</h1>
+        <p class="article-hero__lead">コンピューターどうしをつないで、データをやり取りできるようにしたものがネットワークです。この節では、データがどのような形で相手に届くのか、そのために必要な「決まりごと」とは何かを学び、ネットワークがセキュリティの中心になる理由を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">ネットワークの役割</a></li>
+            <li><a href="#packet">データは小さな単位に分けて届く</a></li>
+            <li><a href="#protocol">通信の決まりごと「プロトコル」</a></li>
+            <li><a href="#security">ネットワークがセキュリティの中心になる理由</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">ネットワークの役割</h2></div>
+        <div class="article-content">
+          <p><strong>ネットワーク</strong>は、複数のコンピューターや機器を、ケーブルや電波でつないで、データをやり取りできるようにしたものです。メールを送る、Webサイトを見る、ファイルサーバーのファイルを開く、クラウドサービスを使う。こうした操作は、どれもネットワークを通じて行われています。</p>
+          <p>第2章で学んだように、コンピューターの中では、OSがプロセスやファイルを管理しています。ネットワークは、そのコンピューターどうしを結び、<span class="marker">一台では完結しない仕事を可能にする仕組み</span>です。</p>
+          <p>ネットワークにつながる機器には、パソコンやスマートフォンのほかに、サーバー、プリンター、ネットワーク機器、防犯カメラなどがあります。ネットワークの世界では、こうした機器をまとめて<strong>ノード</strong>や<strong>ホスト</strong>と呼ぶことがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="packet" aria-labelledby="h-packet">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-packet">データは小さな単位に分けて届く</h2></div>
+        <div class="article-content">
+          <p>ネットワークでは、大きなデータを一度に送るのではなく、小さな単位に分けて送ります。この単位を<strong>パケット</strong>と呼びます。</p>
+          <p>パケットは、荷物を小分けにして送る宅配便にたとえられます。それぞれの荷物には、宛先や送り主、何番目の荷物かを書いた伝票が付いています。パケットにも、データそのものに加えて、宛先や送り主などの情報が付いています。この情報の部分を<strong>ヘッダー</strong>と呼びます。</p>
+          <figure class="figure figure--image">
+          <figcaption><span>図3-1</span>データがパケットに分けられて届くイメージ</figcaption>
+          <img class="figure__img" src="images/ch03/ch03-01-packets.png" width="1600" height="900" alt="左のパソコンから、大きな書類が小さな封筒に分けられ、それぞれの封筒に伝票が貼られて、ネットワークの中を別々の道を通って右のパソコンへ運ばれ、右側で元の書類に組み立て直される様子。">
+          <p class="figure__note">データは小さなパケットに分けられ、それぞれにヘッダー（伝票）が付きます。受け取った側で、元のデータに組み立て直されます。</p>
+          </figure>
+          <p>分けて送ることで、一部のパケットが届かなくても、その部分だけを送り直せます。また、一本の通信路を多くの通信で分け合って使えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="protocol" aria-labelledby="h-protocol">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-protocol">通信の決まりごと「プロトコル」</h2></div>
+        <div class="article-content">
+          <p>異なるメーカーの機器や、異なるOSのコンピューターどうしが通信できるのは、データの形や送り方について、共通の決まりごとがあるからです。この決まりごとを<strong>プロトコル</strong>と呼びます。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-1　この章で学ぶ主なプロトコル</caption>
+          <thead><tr><th scope="col">プロトコル</th><th scope="col">役割</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IP</th><td>宛先のIPアドレスまで、パケットを届ける</td><td>3.4</td></tr>
+          <tr><th scope="row">ARP</th><td>同じネットワークの中で、IPアドレスから機器の番号（MACアドレス）を調べる</td><td>3.5</td></tr>
+          <tr><th scope="row">TCP、UDP</th><td>パケットを、相手のどのプログラムに渡すかを決め、届け方を管理する</td><td>3.6</td></tr>
+          <tr><th scope="row">DNS</th><td>名前からIPアドレスを調べる</td><td>3.8</td></tr>
+          <tr><th scope="row">DHCP</th><td>端末に、IPアドレスなどの設定を自動で配る</td><td>3.9</td></tr>
+          <tr><th scope="row">HTTP、HTTPS</th><td>Webページのやり取りをする</td><td>3.10</td></tr>
+          </tbody></table></div>
+          <p>プロトコルの多くは、インターネットが今ほど広く使われる前に作られました。そのため、もともとは<span class="marker">相手が名乗るとおりの相手であることを確かめる仕組みを持たないもの</span>もあります。後から暗号化や確認の仕組みが加えられてきましたが、古い仕組みの弱点を突く攻撃は今もあります。これは第11章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="security" aria-labelledby="h-security">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-security">ネットワークがセキュリティの中心になる理由</h2></div>
+        <div class="article-content">
+          <p>ネットワークにつながっているということは、離れた場所からも、そのコンピューターに働きかけられるということです。第2章で学んだ「外からの接続を待つサービス」は、ネットワークがあるからこそ攻撃の入口になります。</p>
+          <ul class="dot-list">
+          <li><b>攻撃はネットワークから来る</b>：不正アクセス、マルウェアの送り込み、大量の通信による妨害の多くは、ネットワークを通じて行われる</li>
+          <li><b>被害はネットワークで広がる</b>：一台に入り込んだ攻撃者は、ネットワークを通じてほかの機器に広がろうとする</li>
+          <li><b>ネットワークは気付く場所にもなる</b>：通信の記録を見ることで、異常に気付くことができる（第23章）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ネットワークの仕組みは技術者だけが知っていればよく、セキュリティの判断には関係ない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>公衆Wi-Fiの危険、VPNの限界、偽サイトの見分け方など、日常の判断の多くはネットワークの仕組みと結び付いています。仕組みを知ると、対策の理由がわかります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ネットワークは、コンピューターや機器をつないで、データをやり取りできるようにしたもの</li>
+            <li>データは小さなパケットに分けられ、宛先などを書いたヘッダーが付けられて届く</li>
+            <li>プロトコルは通信の決まりごとで、古いものには相手を確かめる仕組みを持たないものもある</li>
+            <li>ネットワークは攻撃の入口であり、被害が広がる道であり、異常に気付く場所でもある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ネットワーク</dt><dd>コンピューターや機器をつないで、データをやり取りできるようにしたもの。</dd></div>
+            <div class="terms__item"><dt>パケット</dt><dd>ネットワークでデータを送るときの小さな単位。宛先などを書いたヘッダーが付く。<span class="terms__ref">→ 3.13で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ヘッダー</dt><dd>パケットに付けられた、宛先や送り主などの情報の部分。</dd></div>
+            <div class="terms__item"><dt>プロトコル</dt><dd>通信の決まりごと。データの形や送り方を定める。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">ネットワークでデータを送るときに分けられる、小さな単位を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>プロトコル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>パケット</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ホスト</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パケットには、データそのものに加えて、宛先などを書いたヘッダーが付きます。<a href="#packet">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">異なるメーカーの機器どうしが通信できる理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>すべての機器が同じOSで動いているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>すべての機器が同じメーカーの部品を使っているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>データの形や送り方について、共通の決まりごと（プロトコル）があるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　プロトコルという共通の決まりごとに従うことで、異なる機器どうしでも通信できます。<a href="#protocol">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ネットワークの古いプロトコルは、どれも通信相手が本物かどうかを確かめる仕組みを最初から持っている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　もともと相手を確かめる仕組みを持たないプロトコルもあり、後から仕組みが加えられてきました。<a href="#protocol">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ネットワークとセキュリティの関係について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ネットワークは攻撃の入口になるだけでなく、異常に気付く場所にもなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ネットワークにつながっていれば、外からの攻撃は自動で止められる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>被害は一台のコンピューターの中だけにとどまり、ネットワークで広がることはない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　通信の記録を見ることで、異常に気付くことができます。一方で、被害はネットワークを通じて広がることもあります。<a href="#security">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>通信の記録を使った監視：第23章「ログ管理とセキュリティ監視」</li>
+              <li>プロトコルの弱点を突く攻撃：第11章「ネットワーク攻撃」</li>
+            </ul>
+            <p>次の節では、ネットワークを広さで分けたときの、LAN・WAN・インターネットの違いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-index.html"><small>PREV</small>第3章 ネットワークの基礎</a>
+          <a class="next" href="ch03-02.html"><small>NEXT</small>3.2 LAN・WAN・インターネット</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

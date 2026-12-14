@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.3 Chain of Custody | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="証拠を誰が、いつ、どこで集め、誰が持ち、どう保管し、いつ誰に渡したかを途切れなく書き残すChain of Custodyを学びます。記録票の項目、機器と媒体の封印と保管、電子の証拠とクラウドの記録の扱い、記録が途切れる場面を確かめ、あおば商事が営業所のパソコンを相談先に渡すまでの記録を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.3 Chain of Custody</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.3</span>
+        </div>
+        <h1 class="article-hero__title">Chain of Custody</h1>
+        <p class="article-hero__lead">写しのハッシュ値が一致しても、その写しを誰がいつ持っていたのかがわからなければ、「その間にすり替えられたのではないか」という疑いには答えられません。この節では、証拠の扱いを途切れなく書き残すChain of Custodyを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">Chain of Custodyとは</a></li>
+            <li><a href="#items">記録票に書くこと</a></li>
+            <li><a href="#physical">機器と媒体を封印して保管する</a></li>
+            <li><a href="#digital">電子の証拠とクラウドの記録</a></li>
+            <li><a href="#gaps">記録が途切れる場面</a></li>
+            <li><a href="#aoba">営業所から相談先へ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">Chain of Custodyとは</h2></div>
+        <div class="article-content">
+          <p><b>Chain of Custody</b>（証拠の保管の連続性）は、証拠を見つけて集めた時点から、保管し、調べ、渡し、最後に返したり処分したりするまで、<span class="marker">誰が持ち、どこにあり、誰が触れたかを、すき間なく書き残した記録</span>です。日本語では「証拠の保管の連続性」「管理の連鎖」などと訳され、略してCoCとも呼ばれます。</p>
+          <p>24.8で学んだように、RFC 3227は、Chain of Custodyとして、少なくとも次のことを説明できるようにすることを求めています。</p>
+          <ul class="dot-list">
+          <li>証拠を、どこで、いつ、誰が見つけて集めたか</li>
+          <li>どこで、いつ、誰が扱い、調べたか</li>
+          <li>どの期間、誰が持っていたか。どのように保管していたか</li>
+          <li>持つ人が変わったとき、いつ、どのように渡したか（送った場合は送り状の番号なども）</li>
+          </ul>
+          <p>Chain of Custodyは、25.2のハッシュ値と組み合わせて働きます。ハッシュ値は「中身が変わっていない」ことを、Chain of Custodyは「その間、誰の手元にあったか」を示します。どちらかが欠けると、証拠の信頼は大きく下がります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">記録票に書くこと</h2></div>
+        <div class="article-content">
+          <p>証拠ごとに一枚の<b>記録票</b>を作り、扱うたびに書き足していきます。デジタル・フォレンジック研究会の「証拠保全ガイドライン」第10版には、Chain of Custodyのシートの例が付録として載っています。表25-6は、記録票に書く主な項目です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-6　Chain of Custodyの記録票の主な項目</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">証拠の特定</th><td>証拠の番号、種類（機器、媒体、写しのファイル、記録の書き出し）、製造元と型番、製造番号、資産番号、写しのファイル名と大きさ、ハッシュ値</td></tr>
+          <tr><th scope="row">集めたとき</th><td>見つけた場所、日時、集めた人、立ち会った人、そのときの状態（電源、画面、つながっていたネットワーク、付いていた周辺機器）、写真の番号</td></tr>
+          <tr><th scope="row">封印</th><td>封印袋の番号、封をした人と日時。開けたときは、開けた人、日時、理由、新しい封印の番号</td></tr>
+          <tr><th scope="row">受け渡し</th><td>渡した人、受け取った人（どちらも署名）、日時、場所、運び方（手で持って運んだ、送った場合は送り状の番号）</td></tr>
+          <tr><th scope="row">保管</th><td>保管の場所、鍵や入室の記録を管理する人、保管していた期間</td></tr>
+          <tr><th scope="row">調べた記録</th><td>調べた人、日時、目的、作業用の写しを作ったか、ハッシュ値を計算し直した結果</td></tr>
+          <tr><th scope="row">終わり</th><td>持ち主に返した、警察に渡した、消去した、廃棄したなどの日時と、行った人、消去や廃棄の証明</td></tr>
+          </tbody></table></div>
+          <p>記録は、<span class="marker">その場で書き、後から書き直さない</span>ことが基本です。誤りを直すときは、元の記載を消さずに線を引き、直した人と日時を書きます。24.3の対応の記録と同じ考え方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="physical" aria-labelledby="h-physical">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-physical">機器と媒体を封印して保管する</h2></div>
+        <div class="article-content">
+          <p>パソコンや記憶装置などの機器は、写真を撮ってから、証拠の番号を書いた<b>封印袋</b>に入れ、封をします。封印袋は、一度開けると跡が残るように作られたもので、封を破らずに中身を取り出せないことを示します。電源アダプターなど、調べるときに要る付属品も一緒に記録します。</p>
+          <figure class="figure figure--image" data-img="images/ch25/ch25-03-handover.png">
+          <figcaption><span>図25-2</span>封をした証拠を、記録票に署名して渡す</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい事務所の机の上に、ノートパソコンが入った透明な封印袋が置かれている。袋の口には封のテープが貼られ、番号の札が付いている。机をはさんで二人が立ち、一人が袋を差し出し、もう一人が受け取ろうとしている。二人の間には記録票の挟まった板があり、受け取る人がペンで署名している。そばで、もう一人が立ち会っている。"><span class="en">IMAGE</span>画像準備中：ch25-03-handover.png</div>
+          <p class="figure__note">渡すたびに、渡した人と受け取った人が記録票に署名します。封が破られていないこと、番号が記録と同じであることを、受け取る人がその場で確かめます。</p>
+          </figure>
+          <p>保管の場所は、鍵がかかり、出入りした人を記録できる場所にします。会社が自分で保管する場合は、24.8の「インシデントの記録」と同じように、触れる人を絞ります。暑さ、湿気、磁気、落下から守ることも大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="digital" aria-labelledby="h-digital">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-digital">電子の証拠とクラウドの記録</h2></div>
+        <div class="article-content">
+          <p>メモリやディスクの写しのファイル、SIEMやSaaSから書き出した記録のように、形のない証拠も、同じ考え方で扱います。</p>
+          <ul class="dot-list">
+          <li><b>ファイルごとに番号とハッシュ値を付ける</b>：記録票に、ファイル名、大きさ、ハッシュ値を書く</li>
+          <li><b>保管の場所の触れる人を絞り、開いた記録を残す</b>：保管の場所そのものの記録が、Chain of Custodyの一部になる</li>
+          <li><b>写しを渡したら、渡した相手と目的を書く</b>：弁護士、警察、マルウェアの解析の担当など、誰にどの写しを渡したかを残す</li>
+          <li><b>書き出しの経路を記録する</b>：クラウドやSaaSの記録は、どのアカウントで、どの画面やAPIから、いつ書き出したかを書く</li>
+          </ul>
+          <p>クラウドやSaaSでは、元の記録は事業者の中にあり、会社は機器を押さえられません。事業者が残す記録の内容と保存期間（18.6）と、書き出した記録の扱いが、Chain of Custodyの出発点になります。「証拠保全ガイドライン」第10版も、クラウドのサービスでの役割分担と証拠の扱いを一つの章として扱っています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="gaps" aria-labelledby="h-gaps">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-gaps">記録が途切れる場面</h2></div>
+        <div class="article-content">
+          <p>Chain of Custodyは、どこか一か所でも途切れると、その前後のつながりを示せなくなります。途切れやすいのは、次のような場面です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-7　記録が途切れやすい場面と、防ぎ方</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">防ぎ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">見つけてから専門家が来るまで、機器が席に置かれたままになる</th><td>部屋に鍵をかける、見張る人を決める。いつ誰がそばにいたかを書く</td></tr>
+          <tr><th scope="row">慌てて、記録を書かずに機器を運ぶ</th><td>記録票のひな形を、インシデント対応の手引き（24.3）に入れておく</td></tr>
+          <tr><th scope="row">複数の人が、記録をせずに写しを配る</th><td>写しを配る人を決め、配った相手を記録票に書く</td></tr>
+          <tr><th scope="row">遠隔の操作で、機器の状態が変わる</th><td>隔離の解除、遠隔での消去、設定の配布などを止める。行ったときは時刻と内容を書く</td></tr>
+          <tr><th scope="row">調べ終わった後の扱いが決まっていない</th><td>返す、警察に渡す、消去する、廃棄するを決め、日時と証明を残す（19.9）</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>端末管理の仕組みやEDRの遠隔の操作は、離れた場所から機器の状態を変えられます。たとえば、Microsoftの説明では、同社のEDRの製品の隔離は、7日たつと自動で解除されます。紛失のときのための遠隔の消去（14.10）を、調べる前の機器に誤って送ると、証拠が失われます。調べる機器には、遠隔の操作を誰がいつ行ったかを書き、意図しない操作が起きないように、物理的にネットワークから外して保管します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">営業所から相談先へ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">パソコンが席を離れるまでと、離れた後の記録</p>
+          <p>相談先の担当者は、営業所に着くと、パソコンの画面と配線と製造番号のラベルを写真に撮り、記録票を書き始めました。立ち会ったのは、営業所の所長です。メモリとシステムのドライブの写しを取った後（25.4、25.5）、パソコンの電源を切り、EDRの隔離の自動の解除に左右されないよう、ネットワークから外したまま運ぶことにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-8　あおば商事の記録票（抜粋。証拠の番号E-03 営業所のノートパソコン）</caption>
+          <thead><tr><th scope="col">日時</th><th scope="col">内容</th><th scope="col">人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">月 02:06〜13:30</th><td>EDRによる自動の隔離の後、席に置かれたまま。所長が朝8時に部屋に鍵をかけ、鍵を保管</td><td>所長（電話で担当者に報告）</td></tr>
+          <tr><th scope="row">月 13:30</th><td>状態を確認（電源あり、画面はロック、有線のLANなし、Wi-Fiは隔離中）。写真12枚</td><td>相談先A（集めた人）、所長（立会人）</td></tr>
+          <tr><th scope="row">月 16:55</th><td>写しの取得の後、電源を切る。資産番号と製造番号を台帳と照らす</td><td>相談先A、所長</td></tr>
+          <tr><th scope="row">月 17:05</th><td>封印袋（番号S-0412）に入れて封をする。電源アダプターも同じ袋に入れる</td><td>相談先A、所長</td></tr>
+          <tr><th scope="row">月 17:10</th><td>相談先Bに渡す。手で持って運ぶ</td><td>相談先A（渡した人）、相談先B（受け取った人）</td></tr>
+          <tr><th scope="row">月 18:40</th><td>相談先の調査室の証拠の保管庫に入れる。封が破られていないことを確認</td><td>相談先B、保管庫の管理者</td></tr>
+          <tr><th scope="row">火 10:00</th><td>封を開け、書き込み防止の装置を通して記憶装置全体の写しを取る。ハッシュ値が一致。新しい封印（S-0418）</td><td>相談先B</td></tr>
+          </tbody></table></div>
+          <p>暗号化の回復キー（14.6）は、取り出せる2人のうち担当者が取り出し、取り出しの記録が残ることを確かめたうえで、封筒に入れて封をし、火曜日の朝、相談先の調査室に手で持って届けました。メールやチャットでは送りませんでした。回復キーの受け渡しも、記録票に書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Chain of Custodyは、証拠を集めてから返すか処分するまで、誰が持ち、どこにあり、誰が触れたかを、すき間なく書き残した記録である。ハッシュ値と組み合わせて証拠の信頼を支える</li>
+            <li>証拠ごとに記録票を作り、特定、集めたとき、封印、受け渡し、保管、調べた記録、終わりを書く。その場で書き、後から書き直さない</li>
+            <li>機器は写真を撮ってから封印袋に入れ、鍵と出入りの記録のある場所に保管する。渡すたびに双方が署名する</li>
+            <li>電子の証拠は、ファイルごとに番号とハッシュ値を付け、保管の場所の触れる人を絞り、写しを渡した相手と書き出しの経路を記録する</li>
+            <li>見つけてから専門家が来るまで、記録をせずに運ぶとき、遠隔の操作、調べた後の扱いで記録が途切れやすい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>Chain of Custody<small>chain of custody</small></dt><dd>証拠を誰が、いつ、どこで集め、誰が持ち、どう保管し、いつ誰に渡したかを、すき間なく書き残した記録。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>記録票</dt><dd>証拠ごとに作り、扱うたびに書き足すChain of Custodyの記録。</dd></div>
+            <div class="terms__item"><dt>封印袋<small>evidence bag</small></dt><dd>一度開けると跡が残る、証拠を入れて封をする袋。</dd></div>
+            <div class="terms__item"><dt>立会人</dt><dd>証拠を集めたり封をしたりする作業に立ち会い、その内容を確かめる人。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Chain of Custodyの記録で示すこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>証拠の中身が、元の記録と同じであること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>証拠の中に、マルウェアがあるかどうか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>証拠を集めてから、誰が持ち、どこにあり、誰が触れ、いつ誰に渡したか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　中身が変わっていないことはハッシュ値で、その間の手元はChain of Custodyで示します。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Chain of Custodyの記録票に誤りを見つけたら、元の記載を消して、正しい内容に書き直しておけばよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　元の記載を消さずに線を引き、直した人と日時を書きます。後から書き直さないことが基本です。<a href="#items">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">調べる前の会社のパソコンを保管するときの注意として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>遠隔での消去や隔離の解除などの遠隔の操作で状態が変わらないよう、物理的にネットワークから外し、行った操作は時刻と内容を書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>紛失に備えて、保管の前に遠隔での消去を送っておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>保管中もEDRの隔離が続くので、ネットワークにつないだままでよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　製品によっては、隔離が決まった期間で自動で解除されます。<a href="#gaps">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">SaaSの監査の記録を書き出して、調査に使うことにしました。Chain of Custodyの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>書き出したファイルは誰でも開けるフォルダーに置き、必要な人がそれぞれ写しを取る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>どのアカウントで、どの画面やAPIから、いつ書き出したかを書き、ファイルごとにハッシュ値を付け、写しを渡した相手を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>クラウドの記録は事業者が守っているので、記録票は要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　クラウドでは、事業者が残す記録と、書き出した記録の扱いが出発点になります。<a href="#digital">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者は、暗号化の回復キーを封筒に入れて封をし、相談先に手で持って届け、その受け渡しも記録票に書きました。この扱いの理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>回復キーは誰に知られてもよいので、記録だけ残せばよいから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>回復キーは、メールで送ると自動で暗号化されて読めなくなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>回復キーは記憶装置の中身を開ける鍵で、誰の手元にあったかを示せるようにし、読まれるおそれのある経路を使わないため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　回復キーを取り出せる人は2人に絞られ、取り出しの記録も残ります（14.6）。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>証拠保全と、保管期限による削除の対象からの除外：<a href="ch24-08.html">24.8 証拠保全</a>、<a href="ch19-09.html">19.9 保管期限と安全な廃棄</a></li>
+              <li>回復キーの取り出しの手順：<a href="ch14-06.html">14.6 ハードディスク暗号化</a></li>
+              <li>証拠の扱いと法令：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>証拠を扱う枠組みがそろったら、次は、記憶装置の写しを実際に取る方法です。次の節では、ディスクイメージの取得を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Guidelines for Evidence Collection and Archiving」（RFC 3227、BCP 55、2002年2月、https://www.rfc-editor.org/rfc/rfc3227）：Chain of Custodyとして説明できるようにすること（見つけて集めた場所・日時・人、扱った人、持っていた人と期間、保管の方法、渡したときの日時と方法と送り状の番号）</li>
+            <li>「証拠保全ガイドライン第10版」（特定非営利活動法人デジタル・フォレンジック研究会、2026年12月9日確認、https://digitalforensic.jp/home/act/products/df-guideline-10th/）：目次の「立会人等」「クラウドサービス」と、付録E「Chain of Custody（CoC）シート例」</li>
+            <li>「Take response actions on a device in Microsoft Defender for Endpoint」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts）：隔離した端末がEDRのサービスとの接続を保つこと、隔離が7日後に自動で解除されること</li>
+            <li>表25-6〜表25-8は、この本での整理です。CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-02.html"><small>PREV</small>25.2 証拠の完全性</a>
+          <a class="next" href="ch25-04.html"><small>NEXT</small>25.4 ディスクイメージの取得</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

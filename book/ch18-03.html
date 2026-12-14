@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.3 ストレージの公開設定 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドのストレージやSaaSの共有の設定が、誰でも読める状態になる道筋を学びます。匿名のアクセス、広すぎる指定、署名付きのURL、共有のリンクの違い、初めは閉じている設定と上の階層からの公開の禁止、読まれたかどうかが記録に残らないことがある理由を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.3 ストレージの公開設定</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.3</span>
+        </div>
+        <h1 class="article-hero__title">ストレージの公開設定</h1>
+        <p class="article-hero__lead">「クラウドの保存先が誰でも読める状態になっていて、情報が漏れた」という事故は、繰り返し報告されています。多くの場合、攻撃者が何かを破ったのではなく、扉が開いていました。この節では、保存先が開いてしまう道筋と、開かないようにする仕組み、開いていたときに困ることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#paths">保存先が、誰でも読めるようになる道</a></li>
+            <li><a href="#defaults">初めは閉じている。開けるのは利用者</a></li>
+            <li><a href="#links">署名付きのURLと、共有のリンク</a></li>
+            <li><a href="#logs">読まれたかどうかは、記録がなければわからない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="paths" aria-labelledby="h-paths">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-paths">保存先が、誰でも読めるようになる道</h2></div>
+        <div class="article-content">
+          <p>クラウドの<strong>オブジェクトストレージ</strong>は、ファイル（オブジェクト）を、バケットやコンテナと呼ばれる入れ物に入れて保存するサービスです。Webサイトの画像、アップロードされたファイル、バックアップ、記録、取引先とのデータの受け渡しなど、多くの用途で使われます。社内のファイルサーバーと違い、入れ物の一つひとつがインターネットからURLやAPIで届く場所にあり、<span class="marker">届くかどうかを決めるのは、ネットワークの壁ではなく、IAMと共有の設定</span>です。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-5　保存先やファイルが、意図せず誰でも読めるようになる主な道</caption>
+          <thead><tr><th scope="col">道</th><th scope="col">起きること</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">匿名のアクセスを許す</th><td>入れ物のポリシーやアクセスの設定で「誰でも」を許すと、ログインしなくても読める</td><td>この節、18.2</td></tr>
+          <tr><th scope="row">広すぎる指定</th><td>「認証された利用者すべて」のような指定が、自社の社員ではなく、その事業者のアカウントを持つ誰でもを意味することがある</td><td>この節</td></tr>
+          <tr><th scope="row">期限の長い署名付きのURL</th><td>URLを知っている人なら誰でも、期限まで読める</td><td>この節</td></tr>
+          <tr><th scope="row">SaaSの「リンクを知っている全員」の共有</th><td>リンクが転送されたり、文書に貼られたりすると、社外の誰でも開ける</td><td>この節、18.9</td></tr>
+          <tr><th scope="row">認証情報の漏えい</th><td>保存先を読める鍵が、プログラムや記録の中から漏れて使われる</td><td>18.7</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKは、クラウドのストレージからデータを集める技術（Data from Cloud Storage、T1530）の説明で、設定の誤りがよくある問題であること、意図せず認証のない利用者に公開してしまう事故が多数あったことを挙げています。対象には、IaaSのオブジェクトストレージだけでなく、SaaSの文書の保存場所も含まれます。</p>
+          <figure class="figure figure--image" data-img="images/ch18/ch18-03-warehouse.png">
+          <figcaption><span>図18-3</span>頑丈な貸し倉庫の、開いたままのロッカー</figcaption>
+          <div class="figure__ph" role="img" aria-label="大きな貸し倉庫の建物を、道路側から見た断面図。建物の門と外壁は頑丈で、警備の係が立っている。中には利用者ごとのロッカーが並び、ほとんどは扉が閉まっているが、一つのロッカーだけ、道路に面した窓口に向けて扉が開いたままになっていて、通りがかりの人が中の書類を手に取れる。別のロッカーの前では、利用者が番号の付いた引換券と砂時計を、来訪者に渡している。"><span class="en">IMAGE</span>画像準備中：ch18-03-warehouse.png</div>
+          <p class="figure__note">建物（クラウドの土台）は事業者が守りますが、ロッカー（保存先）の扉を誰に開くかは利用者が決めます。引換券（署名付きのURL）は、持っている人なら誰でも、期限まで使えます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defaults" aria-labelledby="h-defaults">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defaults">初めは閉じている。開けるのは利用者</h2></div>
+        <div class="article-content">
+          <p>事故が続いたこともあり、主な事業者は、保存先を初めは閉じた状態で作るようにしています。</p>
+          <ul class="dot-list">
+          <li>AWSは、新しいバケット、アクセスポイント、オブジェクトは、初めは公開を許さないと説明しています。ただし、利用者がポリシーや権限を変えれば公開できます</li>
+          <li>Azureは、Blob Storageのデータへの匿名のアクセスは、初めは常に禁止されていると説明しています。ストレージのアカウントの設定で匿名のアクセスを禁止すると、コンテナの設定にかかわらず、匿名の読み取りはすべて拒否されます</li>
+          </ul>
+          <p>初めの設定が安全でも、権限のある人は開けられます。そこで、<b>入れ物ごとの設定より上の段階で、公開そのものを禁止する</b>仕組みを使います。AWSのS3のパブリックアクセスのブロックは、組織、アカウント、バケット、アクセスポイントの段階で設定でき、段階ごとの設定が違うときは、最も厳しい組み合わせが当てはまります。AWSは、アカウントの段階で四つの設定をすべて有効にすることを勧めています。18.2のガードレールと同じ考え方です。</p>
+          <p>Webサイトの画像のように、本当に誰にでも見せたいファイルもあります。その場合も、保存先そのものを公開するのではなく、15.4のCDNを通したときだけ読めるようにし、保存先は閉じたままにする方法がよく使われます。<span class="marker">公開するものと公開しないものを、同じ入れ物に混ぜない</span>ことも大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="links" aria-labelledby="h-links">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-links">署名付きのURLと、共有のリンク</h2></div>
+        <div class="article-content">
+          <p>ログインしていない相手にファイルを渡す方法として、<strong>署名付きのURL</strong>があります。保存先の事業者が、ファイル、操作、期限を含めて署名したURLを作り、そのURLを持つ人は、期限までファイルを読めます（Azureでは共有アクセス署名、SASと呼びます）。便利ですが、<b>URLを持っている人なら誰でも使える</b>ことは、17.8のトークンと同じです。</p>
+          <ul class="dot-list">
+          <li>期限は、使い道に合わせて短くする。何か月も有効なURLは、公開に近い</li>
+          <li>ログインした利用者の権限を確かめた後に、その場で作る（12.7、12.9）</li>
+          <li>URLをメールで送ったり、文書に貼ったりすると、転送された先でも使える</li>
+          </ul>
+          <p>SaaSのファイル共有にも、同じ問題があります。共有の方法には、「社内の人だけ」「指定した社外の人だけ」「リンクを知っている全員」などがあり、最後のものは、署名付きのURLと同じく、リンクを持つ誰でも開けます。案件が終わった後も、担当者が退職した後も、リンクは残ります。会社として、初めの共有の範囲、社外に共有できるフォルダー、リンクの期限を決め、社外への共有を定期的に見直します（17.10）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="logs" aria-labelledby="h-logs">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-logs">読まれたかどうかは、記録がなければわからない</h2></div>
+        <div class="article-content">
+          <p>保存先が開いていたことがわかったとき、最初に知りたいのは「誰かに読まれたか」です。しかし、データの読み取りの記録は、初めは取られていないことが多くあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-6　保存先の読み取りの記録の、初めの状態の例</caption>
+          <thead><tr><th scope="col">事業者</th><th scope="col">初めの状態</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">AWS</th><td>アカウントに最初からある操作の履歴（CloudTrailのイベント履歴）は、管理の操作の過去90日分で、ファイルの読み書きなどのデータの操作は含まない。データの操作を残すには、別に記録を設定する（料金がかかる）</td></tr>
+          <tr><th scope="row">Google Cloud</th><td>データの読み取りの記録（Data Access audit logs）は、BigQueryを除いて初めは無効。誰でも読める設定のリソースへのアクセスは、記録が作られない</td></tr>
+          <tr><th scope="row">Azure</th><td>リソースの中の操作の記録（リソースログ）は、初めは集められず、診断の設定で有効にする</td></tr>
+          </tbody></table></div>
+          <p>つまり、<span class="marker">開いていた期間に読まれたかどうかを、後から確かめられないことがある</span>のです。確かめられなければ、読まれたかもしれないという前提で、データの持ち主や関係者に知らせることになります（18.11）。大切なデータを置く保存先は、使い始める前に読み取りの記録を有効にしておきます。記録の設計は18.6で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>保存先のURLやリンクは、知っている人しかいないので、誰でも読める設定でも見つからない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>保存先の名前は推測されたり、プログラムや文書、転送されたメールの中から見つかったりします。URLを知らないことは、アクセス制御ではありません。12.9で学んだように、画面に出ないことと、見られないことは違います。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">300を超える「リンクを知っている全員」</p>
+          <p>章の導入の見直しでは、Webサイトの環境の検証用の保存先が誰でも読める状態になっていたことがわかり、その日のうちに閉じました（対応は18.11）。担当者は、同じことがSaaSでも起きていないかを確かめるため、ファイル共有のクラウドサービスの共有の一覧を書き出しました。「リンクを知っている全員」の共有が312件あり、そのうち41件は見積書や図面で、最も古いものは3年前、退職した社員が作ったものもありました。</p>
+          <p>担当者は、部長たちに2週間の期限で共有の要否を確かめてもらい、要らない共有を外しました。ファイル共有の初めの共有の範囲を「社内の人だけ」にし、社外への共有は「指定した社外の人だけ」で最長30日の期限付きにしました。「リンクを知っている全員」は、カタログを置く広報のフォルダーだけで認め、社外への共有の一覧を、17.10の四半期ごとのレビューに加えました。</p>
+          <p>Webサイトの新しいアカウントでは、アカウントの段階で公開を禁止する設定をすべて有効にし、製品の画像はCDNを通したときだけ読める保存先に移しました。マイページの見積書と図面は、取引先の権限を確かめた後に、5分だけ有効な署名付きのURLで渡す作りにしてもらいました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クラウドのストレージは、ネットワークの壁ではなく、IAMと共有の設定で届く範囲が決まる</li>
+            <li>匿名のアクセス、広すぎる指定、期限の長い署名付きのURL、「リンクを知っている全員」の共有、認証情報の漏えいが、意図しない公開の主な道である</li>
+            <li>主な事業者は保存先を初めは閉じて作るが、権限のある人は開けられる。上の段階で公開そのものを禁止し、公開するものはCDNを通す</li>
+            <li>署名付きのURLや共有のリンクは、持っている人なら誰でも使える。期限を短くし、権限を確かめた後に作り、社外への共有を定期的に見直す</li>
+            <li>読み取りの記録は初めは取られていないことが多い。大切なデータの保存先は、使い始める前に記録を有効にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>オブジェクトストレージ<small>object storage</small></dt><dd>ファイルを、バケットやコンテナと呼ばれる入れ物に入れて保存するクラウドのサービス。URLやAPIで読み書きする。</dd></div>
+            <div class="terms__item"><dt>匿名のアクセス<small>anonymous access</small></dt><dd>ログインしていない誰でもが、保存先のデータを読めるようにする設定。</dd></div>
+            <div class="terms__item"><dt>パブリックアクセスのブロック<small>S3 Block Public Access</small></dt><dd>AWSのS3で、組織、アカウント、バケットなどの段階で、公開そのものを禁止する設定。</dd></div>
+            <div class="terms__item"><dt>署名付きのURL<small>presigned URL / SAS</small></dt><dd>ファイル、操作、期限を含めて署名したURL。持っている人は、期限まで使える。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>データの読み取りの記録<small>data access logs</small></dt><dd>保存先のファイルの読み書きなど、データの操作の記録。初めは無効のことが多い。<span class="terms__ref">→ 18.6で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドのオブジェクトストレージに、誰が届くかを主に決めるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社内のネットワークの出入口のファイアウォール</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>IAMのポリシーと、共有やアクセスの設定</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>保存先の名前の長さ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　入れ物の一つひとつがインターネットから届く場所にあり、届く範囲はIAMと共有の設定で決まります。<a href="#paths">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">新しく作る保存先は初めは公開されない設定になっているので、組織やアカウントの段階で公開を禁止する設定は要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　初めの設定が閉じていても、権限のある人は開けられます。上の段階で公開そのものを禁止します。<a href="#defaults">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社外の取引先に図面のファイルを渡すために、保存先の署名付きのURLを使うことにしました。最も適切な使い方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>期限を1年にして、取引先に一度メールで送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>期限のないURLを作り、社内のチャットに貼っておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>取引先の権限を確かめた後にその場で作り、期限を使い道に合わせて短くする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　署名付きのURLは、持っている人なら誰でも期限まで使えます。期限を短くし、権限を確かめてから作ります。<a href="#links">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">保存先が数か月間、誰でも読める状態になっていたことがわかりました。データの読み取りの記録は有効にしていませんでした。最も適切な考え方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>読まれたかどうかを確かめられないので、読まれたかもしれない前提で、データの持ち主や関係者に知らせることを考える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>記録がないので、誰にも読まれていないと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>URLを知っている人はいないはずなので、問題はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　記録がなければ、読まれたかどうかは確かめられません。大切な保存先は、使い始める前に記録を有効にします。<a href="#logs">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>公開設定の誤りが見つかったときの対応：18.11「クラウド設定ミスへの対応」</li>
+              <li>SaaSの共有の設定と社外の利用者：18.9「SaaSのセキュリティ」、<a href="ch17-07.html">17.7 ID連携</a></li>
+              <li>データの分類と、保存先ごとの守り方：第19章「データセキュリティ」</li>
+            </ul>
+            <p>保存先は、IAMと共有の設定で守られていました。一方、仮想サーバーやデータベースには、ネットワークの設定でも届く範囲が決まります。次の節では、クラウドの中のネットワークの区切りと、通信の許可の設定を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Data from Cloud Storage（T1530）」（MITRE ATT&amp;CK v20.1、2026年12月8日確認、https://attack.mitre.org/techniques/T1530/）：IaaSとSaaSのクラウドのストレージが対象になること、設定の誤りがよくある問題で、認証のない利用者への意図しない公開の事故が多数あったこと</li>
+            <li>「Blocking public access to your Amazon S3 storage」（Amazon S3 User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html）：新しいバケットなどが初めは公開を許さないこと、組織・アカウント・バケット・アクセスポイントの段階、最も厳しい組み合わせが当てはまること、アカウントで四つの設定を有効にする推奨</li>
+            <li>「Remediate anonymous read access to blob data」（Microsoft Learn、2026年11月24日更新、https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent）：匿名のアクセスが初めは禁止されていること、アカウントの設定がコンテナの設定に優先すること</li>
+            <li>「Working with CloudTrail event history」（AWS CloudTrail User Guide、2026年12月8日確認、https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html）：イベント履歴が過去90日の管理の操作で、データの操作を含まないこと</li>
+            <li>「Logging options for Amazon S3」（Amazon S3 User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/AmazonS3/latest/userguide/logging-with-S3.html）：サーバーアクセスログとCloudTrailの違い、データの操作の記録に料金がかかること</li>
+            <li>「Cloud Audit Logs overview」（Google Cloud、2026年12月8日確認、https://docs.cloud.google.com/logging/docs/audit）：Data Access audit logsがBigQueryを除き初めは無効であること、allUsersやallAuthenticatedUsersで公開されたリソースへのアクセスは記録が作られないこと</li>
+            <li>「Activity log in Azure Monitor」（Microsoft Learn、2026年11月11日更新、https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log）：リソースログは初めは集められず、診断の設定が必要なこと</li>
+            <li>CASEは、説明のための架空の会社の例です。件数は説明のための架空の数です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-02.html"><small>PREV</small>18.2 クラウドIAM</a>
+          <a class="next" href="ch18-04.html"><small>NEXT</small>18.4 ネットワーク設定</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.10 データ越境とクラウド利用 | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データが国を越える場面と、クラウドを使うときに確かめることを学びます。保存する地域、事業者の所在国、運用やサポートの所在、個人情報保護法の外国にある第三者への提供と外的環境の把握、クラウドの利用が提供に当たるかの考え方、公表する情報、章のまとめとしてデータの一生に沿った守りを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.10 データ越境とクラウド利用</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.10</span>
+        </div>
+        <h1 class="article-hero__title">データ越境とクラウド利用</h1>
+        <p class="article-hero__lead">4.10では、データが保存される国や地域を「データの場所」と呼び、法令や契約との関係で確かめる必要があるとしました。クラウドを使うと、データは、自社の建物の外の、ときには国の外の設備に置かれ、国の外の人に運用されることがあります。この節では、データが国を越えるときに何を確かめるかを学び、第19章のまとめとして、データの一生に沿った守りを振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">データは、どこにあり、誰が触れるのか</a></li>
+            <li><a href="#law">個人情報保護法で確かめること</a></li>
+            <li><a href="#cloud">クラウドを選ぶときに、確かめること</a></li>
+            <li><a href="#review">章のまとめ：データの一生に沿って守る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">データは、どこにあり、誰が触れるのか</h2></div>
+        <div class="article-content">
+          <p>「データがどこにあるか」は、サーバーの場所だけでは答えられません。クラウドでは、少なくとも次のことを分けて確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-25　データが国を越える主な場面</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">保存する地域</th><td>データを置く地域を選べるか。初めの設定はどこか</td></tr>
+          <tr><th scope="row">事業者の所在</th><td>契約する事業者が、どの国の会社か</td></tr>
+          <tr><th scope="row">運用とサポート</th><td>事業者の運用やサポートの担当者が、どの国から、どんな条件でデータに触れられるか</td></tr>
+          <tr><th scope="row">再委託先</th><td>事業者が、どの国の別の事業者に処理を任せているか</td></tr>
+          <tr><th scope="row">バックアップと障害時の地域</th><td>写しや、障害のときに切り替える先が、どの地域か</td></tr>
+          <tr><th scope="row">AIなどの追加の機能</th><td>処理がどの地域で行われるか</td></tr>
+          </tbody></table></div>
+          <p>最後の行は、見落としやすい例です。たとえばMicrosoftは、Microsoft 365のCopilotについて、大規模言語モデルへの呼び出しは地域の中の近いデータセンターに送られるが、利用が多いときにはほかの地域に送られることもあり、EUの外の利用者の問い合わせは、米国やEU、そのほかの地域で処理されることがあると説明しています。データの保存の地域を選んでいても、機能ごとに処理の場所が違うことがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="law" aria-labelledby="h-law">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-law">個人情報保護法で確かめること</h2></div>
+        <div class="article-content">
+          <p>個人データが国を越えるとき、個人情報保護法で確かめることは、大きく二つです。</p>
+          <h3 class="article-h3">外国にある第三者への提供</h3>
+          <p>個人データを<strong>外国にある第三者</strong>に提供するときは、原則として、あらかじめ本人の同意が必要です（第28条）。同意を得るときは、提供先の国の名前、その国の個人情報の保護の制度、提供先が講じる措置についての情報を、本人に提供しなければなりません。ただし、次の場合は、この同意は要りません。</p>
+          <ul class="dot-list">
+          <li>日本と同じ水準の制度があると委員会が認めた国にある場合（Q&amp;Aの時点で、EUと英国）</li>
+          <li>提供先が、日本の事業者が講じるべき措置に相当する措置を続けて講じる体制（契約などによる）を整えている場合。このときは、提供した側が、その実施の状況と相手の国の制度を、年に1回程度確かめるなどの措置を続ける</li>
+          <li>法令に基づく場合など、第27条第1項の例外に当たる場合</li>
+          </ul>
+          <p>外国の制度の情報には、事業者に政府の情報収集への広い協力の義務を課す制度や、本人の消去の請求に応えられなくなるおそれのある国内保存の義務の制度など、本人の権利利益に大きな影響を与えうる制度があるかどうかも含めます。ガイドラインは、政府による情報収集の制度の判断に、OECDの「民間部門が保有する個人データに対するガバメントアクセスに関する宣言」（2022年）を参照することを挙げています。委員会は、外国の制度の調査の報告書も公表しています。</p>
+          <h3 class="article-h3">クラウドの利用は、提供に当たるか</h3>
+          <p>委員会のQ&amp;Aは、クラウドの利用が提供に当たるかどうかは、保存しているデータに個人データが含まれるかではなく、<b>クラウドの事業者がその個人データを取り扱うことになっているか</b>で判断するとしています。契約で事業者がサーバーの個人データを取り扱わないと決められ、適切にアクセス制御を行っている場合などは、提供に当たらず、外国の事業者のサーバーでも、外国にある第三者への提供にはなりません。</p>
+          <p>ただし、それで何もしなくてよいわけではありません。自社が<b>外国で個人データを取り扱う</b>ことになるため、その国の制度を把握したうえで安全管理措置を講じる<strong>外的環境の把握</strong>が必要です。Q&amp;Aは、外国の事業者のクラウドで、サーバーが日本国内にある場合も同じだとしています。そして、本人の知りうる状態に置く「安全管理のために講じた措置」として、クラウドの事業者がある国の名前と、サーバーがある国の名前を明らかにし、その国の制度を把握したうえで講じた措置を示す必要があるとしています。サーバーの国を特定できないときは、その理由と、候補の国など本人の参考になる情報を示します。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-26　場面ごとの考え方（委員会のQ&amp;Aをもとにした要約）</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">外国にある第三者への提供</th><th scope="col">外的環境の把握</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">外国の事業者のクラウドに保存。事業者は個人データを取り扱わない契約とアクセス制御</th><td>当たらない</td><td>要る（事業者の国とサーバーの国）</td></tr>
+          <tr><th scope="row">外国の事業者が、保存された個人データを取り扱う</th><td>当たる（サーバーが国内でも）</td><td>要る</td></tr>
+          <tr><th scope="row">外国にある委託先に、個人データの取扱いを任せる</th><td>当たる。同意か体制の整備などが要る</td><td>要る（再委託先の国も）</td></tr>
+          <tr><th scope="row">外国に住んでテレワークする社員が、国内のサーバーの個人データを扱う</th><td>社内のため当たらない</td><td>要る場合がある。一時的な出張なら必ずしも要らない</td></tr>
+          </tbody></table></div>
+          <p>表は要約で、実際の判断は個別の事情によります。法律の詳しい内容と、海外の拠点や国外のデータの扱いは、第33章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cloud" aria-labelledby="h-cloud">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cloud">クラウドを選ぶときに、確かめること</h2></div>
+        <div class="article-content">
+          <p>データの場所は、18.9の「新しいクラウドサービスを使う前の相談」と、18.10の「クラウドを増やす前に確かめること」に加える項目です。</p>
+          <ol class="steps">
+          <li><div><b>置くデータの分類を決める</b><span>19.1の分類と、個人データかどうか（19.2）を先に決めます。公開のデータと限定のデータでは、確かめる深さが違います。</span></div></li>
+          <li><div><b>表19-25の場面を確かめる</b><span>事業者の公開資料と契約書で、保存の地域、事業者の国、運用とサポート、再委託先、写しの地域、追加の機能を確かめます。</span></div></li>
+          <li><div><b>契約での取扱いを確かめる</b><span>事業者が個人データを取り扱うのか、取り扱わないことが契約とアクセス制御で決まっているかを確かめます。</span></div></li>
+          <li><div><b>鍵の持ち方を選ぶ</b><span>18.5の利用者が管理する鍵などで、事業者の側から読める範囲を絞れるかを考えます。</span></div></li>
+          <li><div><b>一覧と公表の内容に書く</b><span>クラウドサービスの一覧に、国と地域の欄を加え、本人に示す安全管理措置の内容を直します。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>サーバーが日本国内にあるクラウドを選べば、国の外のことは何も考えなくてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>事業者が外国の会社なら、その国の制度の影響を受けることがあり、外的環境の把握も要ります。運用やサポート、再委託先、追加の機能の処理が国の外で行われることもあります。逆に、国の外に置くこと自体がいけないわけでもありません。どこで、誰が、どんな決まりのもとで触れるかを知り、本人や取引先に説明できることが大切です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章のまとめ：データの一生に沿って守る</h2></div>
+        <div class="article-content">
+          <p>この章では、データを、生まれてから消えるまでの流れに沿って守ってきました。表19-27は、その流れと、各節の守りの対応です。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-27　データの一生と、この章の守り</caption>
+          <thead><tr><th scope="col">データの一生</th><th scope="col">主な守り</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">作る・受け取る</th><td>分類を決め、ラベルを付け、持ち主を決める。法令や契約で守る理由を確かめる</td><td>19.1、19.2</td></tr>
+          <tr><th scope="row">置く</th><td>分類に合った置き場所と、保存時の暗号化</td><td>19.3、19.4</td></tr>
+          <tr><th scope="row">使う・共有する</th><td>知る必要性に沿ったアクセス制御と、利用時の守り。必要な分だけに変えて渡す</td><td>19.3、19.4、19.6</td></tr>
+          <tr><th scope="row">外に出る</th><td>通信時の暗号化と送り方の決まり、持ち出しに気付くDLP</td><td>19.3、19.5</td></tr>
+          <tr><th scope="row">残す</th><td>戻せることを確かめたバックアップと、消されにくい写し</td><td>19.7、19.8</td></tr>
+          <tr><th scope="row">捨てる</th><td>保管期限と、すべての写しの確かな消去</td><td>19.9</td></tr>
+          <tr><th scope="row">国を越える</th><td>場所と触れる人を知り、法令に沿って説明できるようにする</td><td>19.10</td></tr>
+          </tbody></table></div>
+          <p>どの段階でも、出発点は19.1の分類と地図です。<span class="marker">どのデータが、どこに、誰のために、いつまであるかがわかって初めて、守りの強さを選べます</span>。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">クラウドの一覧に、国と地域の欄を加える</p>
+          <p>情報システム担当者は、15.10、17.2、18.1で育ててきたクラウドサービスの一覧に、「事業者の国」「保存する地域」「運用とサポートの所在」「個人データの取扱い（契約）」の欄を加え、事業者の公開資料と契約書で埋めました。多くのサービスは、国内の地域を選んで保存していました。一方、名刺管理のサービスは国内の事業者でしたが、保存先は事業者が契約する国外のクラウドの地域でした。クラウドのバックアップのサービス（19.8）は、外国の事業者で、今の契約では保存する地域を選べませんでした。</p>
+          <p>総務部長は、担当者の一覧をもとに、Webサイトで公表している個人情報の扱いの「安全管理のために講じた措置」に、外的環境の把握の内容（事業者とサーバーのある国の名前と、その国の制度を確かめたうえで講じた措置）を加える改定を、顧問の弁護士に確かめてから行うことにしました。クラウドのバックアップのサービスは、国内の地域を選べる上位のプランとの費用を比べ、次の更新で判断します。メールサービスのAIのアシスタント（19.4）は、処理の地域も含めて、第42章の方法で検討します。</p>
+          <p>そして、18.10から持ち越していたファイルサーバーの移行について、分類と地図ができたことで、担当者は18.10の六つの問いで計画を作りました。「社内」と「機密」のデータを、すでに使っているファイル共有のサービスの国内の地域へ、部署ごとに移します。移す前に、表19-11の権限をグループで作り直し、19.5のDLPと19.8のバックアップの対象に加えます。「限定」の人事と給与のデータは、19.3のラベルの試行の結果を見てから判断します。社長は、この計画を承認しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>データの場所は、保存する地域、事業者の所在、運用とサポート、再委託先、写しの地域、追加の機能の処理の場所に分けて確かめる</li>
+            <li>個人データを外国にある第三者に提供するときは、原則として本人の同意が要る。同じ水準の制度の国（EUと英国）や、体制を整えた提供先などの例外がある</li>
+            <li>クラウドの事業者が個人データを取り扱わない契約とアクセス制御なら提供には当たらないが、外的環境の把握が要り、事業者とサーバーの国の名前などを本人に示す</li>
+            <li>クラウドを選ぶときは、分類、場所、契約での取扱い、鍵の持ち方を確かめ、一覧と公表の内容に書く。国内に置けば十分でも、国外がいけないわけでもない</li>
+            <li>データの一生（作る、置く、使う、外に出る、残す、捨てる、国を越える）のどこでも、出発点は分類と地図である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>外国にある第三者への提供</dt><dd>個人データを外国にある第三者に渡すこと。原則として、情報を示したうえで本人の同意が要る。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>外的環境の把握</dt><dd>外国で個人データを取り扱うときに、その国の制度を把握したうえで安全管理措置を講じること。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>データの所在<small>data residency</small></dt><dd>データが保存され、処理される国や地域。保存の地域と処理の地域が違うこともある。<span class="terms__ref">→ 4.10を参照</span></dd></div>
+            <div class="terms__item"><dt>ガバメントアクセス<small>government access</small></dt><dd>政府が、事業者の持つ個人データを集めたり、提出させたりすること。国ごとの制度を確かめる。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>十分性認定<small>adequacy decision</small></dt><dd>EUや英国が、ほかの国の個人データの保護の水準を十分と認める決定。日本は認定を受け、日本の委員会もEUと英国を同じ水準の制度の国と定めている。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドでデータの場所を確かめるときに、サーバーの場所のほかに確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>サーバーの機器の色</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>事業者の社員の人数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>事業者の所在国、運用やサポートの担当者がどこから触れられるか、再委託先、写しの地域、追加の機能の処理の場所</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　データの保存の地域を選んでいても、機能ごとに処理の場所が違うことがあります。<a href="#where">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">個人データを外国にある第三者に提供するときは、提供先がどこの国にあっても、本人の同意は要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　原則として、国の名前や制度などの情報を示したうえで、本人の同意が要ります。同じ水準の制度の国や、体制を整えた提供先などの例外があります。<a href="#law">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">外国の事業者のクラウドに、顧客の個人データを保存しています。契約で事業者は個人データを取り扱わないと決まっていて、アクセス制御も行われ、サーバーは日本国内にあります。この場合の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>外国にある第三者への提供には当たらないが、外的環境の把握が要り、事業者とサーバーの国の名前などを本人の知りうる状態に置く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>サーバーが日本国内にあるので、何も確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>外国の事業者なので、必ず本人の同意を取り直さなければならない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　委員会のQ&amp;Aは、外国の事業者のクラウドでは、サーバーが国内にある場合も外的環境の把握が要るとしています。<a href="#law">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">外国の制度の情報として本人に示す内容に含めるべきものとして、ガイドラインが例に挙げているものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>その国の観光地の情報</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>事業者に政府の情報収集への広い協力の義務を課す制度など、本人の権利利益に大きな影響を与えうる制度の有無</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>その国の通貨の為替の相場</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　政府による情報収集の制度の判断には、OECDのガバメントアクセスの宣言を参照できます。<a href="#law">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">この章で学んだデータの守りの出発点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>最も高価なDLPの製品を入れること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>すべてのデータを国内のサーバーに移すこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>どのデータが、どこに、誰のために、いつまであるかを、分類と地図で明らかにすること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　分類と地図がわかって初めて、暗号化、アクセス制御、DLP、バックアップ、保管期限の強さを選べます。<a href="#review">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>海外の拠点と国外のデータ、個人情報保護法の詳しい内容：第33章「法令・規格・コンプライアンス」</li>
+              <li>クラウドの事業者の評価と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>データの守りを含めたシステムの設計：第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>第4部では、端末、ネットワーク、メールとドメイン、ID、クラウド、データの守りを学びました。第5部では、守りを後から足すのではなく、システムを作るときから組み込む方法を学びます。章末のページで、第19章を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（外国にある第三者への提供編）」（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/）：本人に提供する外国の制度の情報（本人の権利利益に重大な影響を及ぼす可能性のある制度の例、OECDのガバメントアクセスに関する宣言（2022年））、基準に適合する体制で提供した場合の継続的な確認（年に1回程度）</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン」に関するQ&amp;A（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/faq/APPI_QA/）：Q7-53・Q7-54（クラウドの利用が提供に当たるかの判断の基準）、Q10-22〜Q10-25（外的環境の把握、外国のクラウドで国内のサーバーの場合も同様であること、本人に示す国の名前、外国に住む従業者と出張の場合）、Q12-1〜Q12-4（外国にある第三者への提供、EUと英国、外国のサーバーへの保存）</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」10-7（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：外的環境の把握</li>
+            <li>「Data, Privacy, and Security for Microsoft Copilot」（Microsoft Learn、2026年12月8日確認、https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy）：大規模言語モデルへの呼び出しの地域と、利用が多いときにほかの地域に送られることがあること、EUの外の利用者の問い合わせの処理の地域</li>
+            <li>「国際関係の調査等」（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/enforcement/infoprovision/Research/）：外国の個人情報の保護の制度の調査の報告書</li>
+            <li>CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-09.html"><small>PREV</small>19.9 保管期限と安全な廃棄</a>
+          <a class="next" href="ch19-summary.html"><small>NEXT</small>第19章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

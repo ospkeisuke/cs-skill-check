@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.6 パスワード攻撃 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ログイン画面で試す総当たり・辞書攻撃、パスワードスプレー、パスワードリスト攻撃と、盗んだハッシュを手元で解析する攻撃の違い、試行の回数の制限とその限界、記録から攻撃の種類を見分ける方法、通知の連打や中継型のフィッシングなど多要素認証をすり抜ける手口を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.6 パスワード攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.6</span>
+        </div>
+        <h1 class="article-hero__title">パスワード攻撃</h1>
+        <p class="article-hero__lead">第5章では、パスワードが「当てられる」ことと「盗まれる」ことを学び、長さと一意性、多要素認証で備えました。この節では、攻撃者の側から、パスワードを狙う攻撃の手口を整理します。手口によって、ログの見え方も、効く対策も違います。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#kinds">パスワード攻撃の種類</a></li>
+            <li><a href="#online">試行の回数の制限と、その限界</a></li>
+            <li><a href="#mfa">多要素認証をすり抜ける手口</a></li>
+            <li><a href="#names">アカウント名は、秘密ではない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">パスワード攻撃の種類</h2></div>
+        <div class="article-content">
+          <p>5.2の表5-3では、パスワードが破られる主な方法を整理しました。ここでは、そのうちの「当てる」攻撃と、漏れた情報を使う攻撃を、攻撃者がどこで、どう試すのかで分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-10　パスワードを狙う主な攻撃</caption>
+          <thead><tr><th scope="col">攻撃</th><th scope="col">試し方</th><th scope="col">効く対策</th><th scope="col">ATT&amp;CK</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">総当たり・辞書攻撃</th><td>一つのアカウントに、多くのパスワードの候補を、ログイン画面で次々に試す</td><td>十分に長いパスワード、試行の回数の制限、多要素認証</td><td>T1110.001</td></tr>
+          <tr><th scope="row">パスワードスプレー</th><td>よく使われるパスワードを一つか少数だけ選び、多くのアカウントに少しずつ試す</td><td>よく使われる文字列や漏えい済みの文字列を拒否する（5.2）、アカウントをまたいだ監視、多要素認証</td><td>T1110.003</td></tr>
+          <tr><th scope="row">パスワードリスト攻撃</th><td>ほかのサービスから漏れたIDとパスワードの組み合わせを、そのまま試す（5.3）</td><td>サービスごとに違うパスワード、多要素認証</td><td>T1110.004</td></tr>
+          <tr><th scope="row">手元での解析</th><td>サーバーから盗んだパスワードのハッシュ値（8.5）から、元のパスワードを手元のコンピューターで割り出す</td><td>十分に長いパスワード、サービス側の安全な保存の方法（第20章）、漏えい時の変更</td><td>T1110.002</td></tr>
+          </tbody></table></div>
+          <p>パスワードスプレーは、一つのアカウントあたりの試行が少ないため、<span class="marker">アカウントごとに失敗の回数を数える仕組みでは、引っかかりにくい</span>攻撃です。また、手元での解析は、ログイン画面を通らないため、試行の回数の制限が効きません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="online" aria-labelledby="h-online">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-online">試行の回数の制限と、その限界</h2></div>
+        <div class="article-content">
+          <p>ログイン画面で試す攻撃に対して、サービスの側が行う基本の対策が、試行の回数の制限です。NIST SP 800-63B-4は、一つのアカウントで、同じ認証器による連続した失敗の回数を、100回以下に制限することを求めています（3.2.2）。そのうえで、ロボットではないことの確認、失敗が続くたびに待ち時間を長くすること、いつもと違う場所からの試行の確認などを、合わせて使えるとしています。</p>
+          <p>回数の制限には、次のような限界もあります。</p>
+          <ul class="dot-list">
+          <li><b>パスワードスプレーには効きにくい</b>：アカウントごとの失敗は数回なので、制限の回数に達しません</li>
+          <li><b>パスワードリスト攻撃には効きにくい</b>：正しい組み合わせを試すため、一回目で成功することがあります</li>
+          <li><b>本人を締め出すおそれがある</b>：失敗が続くとアカウントを止める設定では、攻撃者がわざと失敗を重ねて、本人を使えなくすることができます</li>
+          </ul>
+          <p>そのため、回数の制限に加えて、<span class="marker">アカウントをまたいで、記録の傾向を見ること</span>が大切です。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-11　ログイン失敗の記録の傾向と、考えられる攻撃</caption>
+          <thead><tr><th scope="col">記録の傾向</th><th scope="col">考えられる攻撃</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">一つのアカウントに、短い時間で多くの失敗</th><td>総当たり・辞書攻撃</td><td>そのアカウントの本人の心当たり、制限が働いたか</td></tr>
+          <tr><th scope="row">多くのアカウントに、少しずつの失敗。送り主のIPアドレスも多い</th><td>パスワードスプレー</td><td>成功したログインがないか。存在しない名前や退職者の名前が含まれていないか</td></tr>
+          <tr><th scope="row">失敗が少ないのに、いつもと違う場所や時刻からの成功がある</th><td>パスワードリスト攻撃、漏れたパスワードの利用</td><td>本人への確認、パスワードの変更とセッションの終了（5.10）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="mfa" aria-labelledby="h-mfa">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mfa">多要素認証をすり抜ける手口</h2></div>
+        <div class="article-content">
+          <p>パスワードが当てられたり漏れたりしても、多要素認証があれば、多くの攻撃は止まります。そのため攻撃者は、多要素認証をすり抜ける手口も使います。これらは第5章で一つずつ学びました。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-12　多要素認証をすり抜ける主な手口</caption>
+          <thead><tr><th scope="col">手口</th><th scope="col">仕組み</th><th scope="col">効く対策</th><th scope="col">学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">通知の連打</th><td>パスワードを知った攻撃者がログインを繰り返し、利用者が根負けや間違いで承認するのを待つ（ATT&amp;CK T1621）</td><td>画面の数字を入力させる方式、身に覚えのない通知は拒否して報告</td><td>5.5</td></tr>
+          <tr><th scope="row">中継型のフィッシング</th><td>偽のログイン画面を間に置き、入力されたパスワードとコードをその場で本物に中継する</td><td>フィッシング耐性のある認証（パスキー）</td><td>5.6、5.8</td></tr>
+          <tr><th scope="row">SIMスワップ</th><td>携帯電話会社の手続きをだまし、SMSのコードを受け取る</td><td>SMS以外の方式への切り替え</td><td>5.6</td></tr>
+          <tr><th scope="row">多要素認証のない入口</th><td>多要素認証の対象から外れたアカウントや、古い接続方式を狙う</td><td>例外のアカウントや方式を残さない</td><td>5.5</td></tr>
+          </tbody></table></div>
+          <p>中継型のフィッシングは、11.1で学んだ中間者攻撃を、ログイン画面で行うものとも言えます。攻撃者がその場で手に入れるのは、パスワードとコードだけでなく、ログインした後のセッションです。この続きは、次の節で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="names" aria-labelledby="h-names">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-names">アカウント名は、秘密ではない</h2></div>
+        <div class="article-content">
+          <p>パスワードスプレーやパスワードリスト攻撃では、攻撃者はアカウント名の一覧を用意します。アカウント名は、メールアドレスの形式（名前の付け方に決まりがあれば、一人のアドレスから全員の分を推測できます）、Webサイトや名刺、SNS、過去に漏れた名簿などから集められます。</p>
+          <p><span class="marker">アカウント名が知られていることを前提に</span>、パスワードと多要素認証で守ります。アカウント名を隠すことに頼る守り方は、長続きしません。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>自分が管理していないサービスに、他人のアカウント名でログインを試すことは、不正アクセスにあたるおそれがあります（9.10）。パスワードの強さを確かめたいときも、他人のアカウントや、実在のサービスのログイン画面で試してはいけません。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">数百のアカウント名に、数回ずつ</p>
+          <p>情報システム担当者は、章の導入のログイン失敗の記録を、表11-11に当てはめてみました。失敗は数百種類のアカウント名に数回ずつで、送り主のIPアドレスも多く、パスワードスプレーの傾向でした。アカウント名には、社員のメールアドレスの@より前の部分と同じ形のものや、9.3で止めた退職者の名前が含まれていました。成功したログインはありませんでした。</p>
+          <p>社長は「多要素認証で止まったのなら、もう何もしなくていいよね」と言いました。しかし担当者がVPN装置の設定を確かめると、導入のときに業者が作ったテスト用のアカウントが一つ、多要素認証の対象から外れたまま残っていました。担当者は、このアカウントを削除し、すべてのVPNのアカウントが多要素認証の対象になっていることを一覧で確かめました。また、9.9で設定した通知を見直し、成功したログインだけでなく、短い時間に失敗が一定の数を超えたときにも、通知が届くようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>パスワード攻撃には、ログイン画面で試す総当たり・辞書攻撃、パスワードスプレー、パスワードリスト攻撃と、盗んだハッシュ値を手元で解析する攻撃がある</li>
+            <li>試行の回数の制限は基本の対策だが、パスワードスプレーやパスワードリスト攻撃、手元での解析には効きにくい</li>
+            <li>アカウントをまたいだ記録の傾向から、攻撃の種類を見分けられる</li>
+            <li>攻撃者は、通知の連打、中継型のフィッシング、SIMスワップ、多要素認証のない入口で、多要素認証をすり抜けようとする</li>
+            <li>アカウント名は知られている前提で守り、多要素認証の例外を残さない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>パスワードスプレー<small>Password Spraying</small></dt><dd>よく使われるパスワードを少数だけ選び、多くのアカウントに少しずつ試す攻撃。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パスワードリスト攻撃<small>クレデンシャルスタッフィング</small></dt><dd>ほかのサービスから漏れたIDとパスワードの組み合わせを、別のサービスで試す攻撃。</dd></div>
+            <div class="terms__item"><dt>試行の回数の制限<small>Rate Limiting</small></dt><dd>ログインの失敗が続いたときに、試行を止めたり遅らせたりする仕組み。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>手元での解析<small>Password Cracking</small></dt><dd>盗んだパスワードのハッシュ値から、元のパスワードを手元のコンピューターで割り出すこと。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>通知の連打<small>MFA Request Generation</small></dt><dd>パスワードを知った攻撃者が承認の通知を何度も送り、利用者の承認を待つ手口。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">よく使われるパスワードを一つか少数だけ選び、多くのアカウントに少しずつ試す攻撃を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>辞書攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>パスワードスプレー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パスワードリスト攻撃</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　一つのアカウントあたりの試行が少ないため、アカウントごとの回数の制限に引っかかりにくい攻撃です。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">アカウントごとに失敗の回数を制限していれば、パスワードスプレーもパスワードリスト攻撃も確実に防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　パスワードスプレーは回数の制限に達しにくく、パスワードリスト攻撃は正しい組み合わせで一回目から成功することがあります。<a href="#online">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">盗んだパスワードのハッシュ値を手元のコンピューターで解析する攻撃に、試行の回数の制限が効かない理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ログイン画面を通らずに試すため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ハッシュ値は暗号化されているため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>多要素認証が自動的に無効になるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　手元で試すため、サービスの側では試行を数えられません。十分な長さと、サービス側の安全な保存が対策になります。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">夜中に、ログインした覚えのない承認の通知が何度もスマートフォンに届きました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>通知を止めるために、一度だけ承認する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>何もせず、通知が止まるのを待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>承認せずに拒否し、パスワードが知られている可能性があるので報告する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　通知の連打の手口です。パスワードは攻撃者に知られていると考えて、報告し、変更します。<a href="#mfa">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">VPNのログイン失敗が多数あったものの、多要素認証で止まっていました。この後に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>止まったので、確かめることはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>多要素認証の対象から外れたアカウントや方式が残っていないかを確かめ、失敗の多さにも気付ける通知にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>失敗したアカウントの社員全員に、始末書を書いてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者は多要素認証のない入口を探します。例外を残さず、気付く仕組みを整えます。<a href="#names">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>パスワードの安全な保存の方法と、試行の制限の実装：第20章「安全な設計と開発」</li>
+              <li>条件付きアクセスと、多要素認証の運用：第17章「IDとアクセス管理」</li>
+              <li>ログインの記録からの検知：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>中継型のフィッシングで攻撃者が手に入れるのは、ログインした後のセッションでした。次の節では、セッションを横取りする攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Brute Force」（T1110）とサブ技術「Password Guessing」（T1110.001）、「Password Cracking」（T1110.002）、「Password Spraying」（T1110.003）、「Credential Stuffing」（T1110.004）、「Multi-Factor Authentication Request Generation」（T1621）（MITRE ATT&amp;CK v20.1、2026年10月13日〜、https://attack.mitre.org/techniques/T1110/）：パスワード攻撃と、通知の連打の分類</li>
+            <li>「NIST SP 800-63B-4 Digital Identity Guidelines: Authentication and Authenticator Management」（NIST、2025年7月、https://pages.nist.gov/800-63-4/sp800-63b.html）：3.2.2 連続した失敗の回数を100回以下に制限すること、待ち時間の延長などの補助の対策</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-05.html"><small>PREV</small>11.5 ポートスキャン</a>
+          <a class="next" href="ch11-07.html"><small>NEXT</small>11.7 セッションハイジャック</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

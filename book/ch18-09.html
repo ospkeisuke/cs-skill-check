@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.9 SaaSのセキュリティ | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="SaaSで利用者が決めて保つ設定を学びます。ID、管理者、共有、書き出し、連携、セッション、記録、データの保存と削除、事業者の変更の知らせの分野、SaaSごとの設定の基準とCISAのSCuBAの基準、設定を自動で確かめるSSPM、会社が知らないSaaSの見つけ方と向き合い方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.9 SaaSのセキュリティ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.9</span>
+        </div>
+        <h1 class="article-hero__title">SaaSのセキュリティ</h1>
+        <p class="article-hero__lead">あおば商事の顧客、受注、勤怠、ファイルは、ほとんどがSaaSの中にあります。SaaSでは、OSもアプリケーションも事業者が守ります。それでも、4.9で見たように、データ、アカウント、設定は利用者の責任です。第17章でSaaSの入口を整えたのに続いて、この節では、SaaSの中の設定をどう決め、どう保ち、会社が知らないSaaSにどう向き合うかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#areas">SaaSで、利用者が決める設定</a></li>
+            <li><a href="#baseline">SaaSごとに、設定の基準を作る</a></li>
+            <li><a href="#sspm">SaaSの設定を、自動で確かめる</a></li>
+            <li><a href="#shadow">会社が知らないSaaS</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="areas" aria-labelledby="h-areas">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-areas">SaaSで、利用者が決める設定</h2></div>
+        <div class="article-content">
+          <p>SaaSの管理画面には、たくさんの設定が並んでいます。サービスによって名前や場所は違いますが、セキュリティに関わる設定は、おおむね次の分野に分けられます。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-17　SaaSで利用者が決める主な設定</caption>
+          <thead><tr><th scope="col">分野</th><th scope="col">決めること</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IDと認証</th><td>会社のIdPからのシングルサインオン、元のパスワードでのログインの停止、多要素認証</td><td>17.6、17.9</td></tr>
+          <tr><th scope="row">管理者</th><td>管理者の人数、役割の分け方、緊急用の管理者</td><td>17.5</td></tr>
+          <tr><th scope="row">共有と社外の利用者</th><td>初めの共有の範囲、社外に共有できる範囲と期限、ゲストの招き方</td><td>18.3、17.7</td></tr>
+          <tr><th scope="row">書き出しとダウンロード</th><td>一括の書き出しの承認、ダウンロードできる端末</td><td>9.6、17.4</td></tr>
+          <tr><th scope="row">連携とAPI</th><td>社員が許可できる連携アプリ、APIキーの権限と保管</td><td>17.8、18.7</td></tr>
+          <tr><th scope="row">セッションと端末</th><td>ログインしたままの期間、重要な操作の前の再認証、会社の端末だけの利用</td><td>11.7、17.9</td></tr>
+          <tr><th scope="row">記録</th><td>監査の記録の種類と保存期間、取り出し方</td><td>18.6</td></tr>
+          <tr><th scope="row">データの保存と削除</th><td>削除したデータが戻せる期間、契約を終えるときの取り出しと消去</td><td>4.9、第19章</td></tr>
+          <tr><th scope="row">事業者の変更</th><td>機能や初めの設定の変更の知らせを、誰が受け取り、確かめるか</td><td>4.9</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKのクラウドのストレージからデータを集める技術（T1530）は、SaaSの文書の保存場所も対象にしています。攻撃者は、SaaSの画面ではなく、APIや裏側の保存先から直接データを集めることもあると説明しています。画面の上の操作だけでなく、APIや連携で何が取り出せるかも、設定の範囲に入ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="baseline" aria-labelledby="h-baseline">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-baseline">SaaSごとに、設定の基準を作る</h2></div>
+        <div class="article-content">
+          <p>14.9で端末の設定の基準を作ったように、SaaSにも、サービスごとに設定の基準を作ります。一から考える必要はありません。事業者が公開する推奨の設定や、公開された基準を出発点にします。</p>
+          <p>たとえば、米国のCISAは、SCuBA（Secure Cloud Business Applications）という取り組みで、主なクラウドの業務アプリの安全な設定の基準を公開しています。Microsoft 365については、Microsoft Entra ID、Exchange Online、SharePoint、Teams、Power Platform、Power BIなどの基準と、テナントの設定を基準と照らし合わせて結果を報告する、ScubaGearという確認の道具を公開しています。基準の項目は、NIST SP 800-53とMITRE ATT&amp;CKに対応付けられています。Google Workspaceについても、ScubaGogglesという確認の道具があります。</p>
+          <ol class="steps">
+          <li><div><b>出発点を選ぶ</b><span>事業者の推奨の設定や、公開された基準を選びます。基準がないSaaSでは、表18-17の分野ごとに確かめます。</span></div></li>
+          <li><div><b>自社の値を決める</b><span>業務に合わせて値を決め、基準と違う値は理由を書きます。ScubaGearも、基準から意図して外す設定を、理由とともに設定ファイルに記録する使い方を示しています。</span></div></li>
+          <li><div><b>今の設定と比べる</b><span>管理画面や確認の道具で、今の設定が基準どおりかを確かめます。</span></div></li>
+          <li><div><b>事業者の変更のたびに見直す</b><span>事業者の変更の知らせを受け取る人を決め、大きな変更のときと、年に1回は見直します。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sspm" aria-labelledby="h-sspm">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sspm">SaaSの設定を、自動で確かめる</h2></div>
+        <div class="article-content">
+          <p>SaaSの設定を、APIを通じて自動で読み取り、推奨の設定と比べて知らせる仕組みもあります。<strong>SSPM</strong>（SaaS Security Posture Management）と呼ばれ、18.8のCSPMのSaaS版にあたります。Microsoftは、Defender for Cloud Appsの柱の一つとしてSSPMを挙げ、SaaSのアプリのセキュリティの状態を詳しく見せ、改善の手引きを示すものと説明しています。</p>
+          <p>ただし、こうした仕組みが対応するのは、つなぎ方が用意された主なSaaSに限られることが多く、小さなSaaSや国内のサービスは対象外のことがあります。<span class="marker">自動で確かめられないSaaSは、一覧に「手で確かめる」と書き、決まった時期に人が確かめる</span>ようにします。17.2で、SCIMでつなげないSaaSを手作業の欄に分けたのと同じ考え方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="shadow" aria-labelledby="h-shadow">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-shadow">会社が知らないSaaS</h2></div>
+        <div class="article-content">
+          <p>SaaSは、ブラウザーとメールアドレスがあれば、誰でも数分で使い始められます。無料の試用も多くあります。そのため、会社が把握していないSaaSが業務で使われる<strong>シャドーIT</strong>が生まれやすくなります。15.10では、DNSの記録から、認めていないファイル共有のサービスの利用が見つかりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-18　会社が知らないSaaSを見つける手がかり</caption>
+          <thead><tr><th scope="col">手がかり</th><th scope="col">わかること</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">DNSやWebのフィルタリングの記録</th><td>会社の端末から、どのサービスに通信しているか</td><td>15.6、15.7</td></tr>
+          <tr><th scope="row">CASB</th><td>使われているクラウドサービスの一覧と、その危険度の目安</td><td>15.10</td></tr>
+          <tr><th scope="row">IdPと連携アプリの記録</th><td>会社のアカウントで「〇〇でログイン」したサービスや、許可した連携アプリ</td><td>5.9、17.8</td></tr>
+          <tr><th scope="row">経費とカードの明細</th><td>部署や個人が支払っているサービス</td><td>—</td></tr>
+          <tr><th scope="row">社員からの相談</th><td>使いたいサービスと、その理由</td><td>この節</td></tr>
+          </tbody></table></div>
+          <p>見つけたときに、使った人を責めるだけでは、次は見えないところで使われるようになります。1.5で学んだように、人の行動を個人の注意だけで扱わず、<b>なぜそのサービスが必要だったのか</b>を聞いて、会社が認めた方法で同じことができるようにします。そのうえで、データを移し、使っていたサービスからデータとアカウントを消し、消したことを確かめます。</p>
+          <p>新しいSaaSを使う前に相談できる、軽い窓口を用意することも大切です。扱うデータ、会社のアカウントで使えるか、シングルサインオンにつなげるか、やめるときにデータを取り出して消せるか、といった数個の問いに答えてもらい、短い日数で返事をします。IPAは、中小企業がクラウドサービスを選び、使うときの確かめる点をまとめた「中小企業のためのクラウドサービス安全利用の手引き」を、「中小企業の情報セキュリティ対策ガイドライン」第4.0版の付録7として公開しています。窓口の問いを作るときの参考になります。事業者の評価の詳しいやり方は第34章、クラウドの利用の規程は第32章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">展示会の名刺は、どこに入ったのか</p>
+          <p>章の導入で見つかった、営業部が試していたサービスは、無料の試用期間中のオンラインのフォームと表計算のサービスでした。展示会のブースで、タブレットから来場者の名刺の情報をすぐに入力するために、営業部の2人が私用のメールアドレスで登録し、約400人分の名前、会社名、連絡先が入っていました。会社が認めた名刺管理のサービスでは、ブースで使える入力の画面がないと思い込んでいたとのことでした。</p>
+          <p>担当者は、名刺管理のサービスの事業者に確かめ、タブレットで使える入力の機能があることを営業部に案内しました。試用のサービスのデータは、顧客管理のクラウドサービスに移した後、サービスの案内どおりにデータとアカウントを削除し、削除したことを確かめて記録しました。個人情報を、会社が確かめていない事業者に預けていたことは、総務部と記録に残し、第33章と第34章の観点で扱いを確かめることにしました。</p>
+          <p>あわせて、表18-17の分野ごとに、メールとIdP、顧客管理、受注管理、勤怠管理、ファイル共有、名刺管理の六つのSaaSの設定の基準を作りました。メールのサービスは、事業者の推奨の設定とCISAのSCuBAの基準を参考にし、名刺管理のサービスは手で確かめる欄にしました。「新しいクラウドサービスを使う前の相談」の1枚（五つの問いに答え、3営業日以内に返事）を作り、15.10と17.2のクラウドサービスの一覧に、相談の日付の欄を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SaaSでも、ID、管理者、共有、書き出し、連携、セッション、記録、データの保存と削除、事業者の変更の受け止めは、利用者が決めて保つ</li>
+            <li>SaaSごとに設定の基準を作る。事業者の推奨やCISAのSCuBAの基準を出発点にし、基準と違う値には理由を書き、事業者の変更のたびに見直す</li>
+            <li>SSPMは、SaaSの設定をAPIで読み取って推奨と比べる。対応しないSaaSは、一覧に「手で確かめる」と書いて人が確かめる</li>
+            <li>会社が知らないSaaSは、DNSの記録、CASB、IdPの記録、経費の明細、相談から見つける</li>
+            <li>見つけたら理由を聞いて認めた方法を用意し、データを移して消し、消したことを確かめる。使う前に相談できる軽い窓口を用意する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SaaSの設定の基準<small>SaaS security baseline</small></dt><dd>SaaSごとに、セキュリティに関わる設定の値を会社として決めたもの。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SCuBA<small>Secure Cloud Business Applications</small></dt><dd>CISAが進める、主なクラウドの業務アプリの安全な設定の基準と確認の道具の取り組み。</dd></div>
+            <div class="terms__item"><dt>SSPM<small>SaaS Security Posture Management</small></dt><dd>SaaSの設定をAPIで読み取り、推奨の設定と比べて知らせる仕組み。</dd></div>
+            <div class="terms__item"><dt>シャドーIT<small>shadow IT</small></dt><dd>会社が把握していないところで使われているIT機器やサービス。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CASB<small>Cloud Access Security Broker</small></dt><dd>クラウドサービスの利用を見える化し、使い方を決め、設定を確かめる仕組み。<span class="terms__ref">→ 第19章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SaaSで、利用者が決めて保つ必要がある設定として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>SaaSのサーバーのOSの更新</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>事業者のデータセンターの入退室の管理</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>社外への共有の範囲、一括の書き出しの承認、監査の記録の保存期間</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　OSやアプリケーションは事業者が守りますが、データ、アカウント、設定は利用者の責任です。<a href="#areas">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SaaSの設定の基準は、一度作れば、事業者が機能を変えても見直す必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　事業者は機能や初めの設定を変えることがあります。変更の知らせを受け取る人を決め、大きな変更のときと年に1回は見直します。<a href="#baseline">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SSPMが対応していない小さなSaaSの設定の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>一覧に「手で確かめる」と書き、決まった時期に人が確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>自動で確かめられないので、設定は確かめない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>自動で確かめられないSaaSは、すべて使用を禁止する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自動の仕組みの対象外になるものを一覧で分け、人が確かめます。<a href="#sspm">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">営業部の社員が、会社が認めていない無料のサービスに、展示会の来場者の名刺の情報を入れていたことがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>社員を処分し、ほかには何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>使った理由を聞いて会社が認めた方法を用意し、データを移してから、サービスのデータとアカウントを消し、消したことを確かめて記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>便利なので、そのまま使い続けてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　責めるだけでは見えないところで使われるようになります。理由を聞いて道を用意し、データを確実に消します。<a href="#shadow">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>SaaSの入口とID連携：第17章「IDとアクセス管理」</li>
+              <li>データの保存期間、バックアップ、安全な廃棄：第19章「データセキュリティ」</li>
+              <li>クラウド利用規程：第32章「セキュリティポリシーと規程」</li>
+              <li>SaaS・クラウドサービスの評価と、契約終了時のデータ：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>あおば商事は、一つのIaaSと、いくつものSaaSを使っています。事業者が増えるほど、設定の考え方と記録の形はばらばらになります。次の節では、複数のクラウドを使うときの難しさと、そろえ方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Data from Cloud Storage（T1530）」（MITRE ATT&amp;CK v20.1、2026年12月8日確認、https://attack.mitre.org/techniques/T1530/）：SaaSの文書の保存場所が対象になること、APIや裏側の保存先から直接データを集めることがあること</li>
+            <li>「ScubaGear」（CISA、GitHub、2026年12月8日確認、https://github.com/cisagov/ScubaGear）：SCuBAの安全な設定の基準とMicrosoft 365の対象（Microsoft Entra ID、Exchange Online、SharePoint、Teams、Power Platform、Power BIなど）、テナントの設定を基準と照らし合わせる確認の道具、NIST SP 800-53とMITRE ATT&amp;CKへの対応付け、意図した外れを設定ファイルに記録すること、ScubaGoggles</li>
+            <li>「SaaS Security Posture Management (SSPM) in Microsoft Defender for Cloud Apps」（Microsoft Learn、2026年12月8日確認、https://learn.microsoft.com/en-us/defender-cloud-apps/posture-overview）：SSPMがSaaSのアプリのセキュリティの状態を詳しく見せ、改善の手引きを示すこと</li>
+            <li>「中小企業のためのクラウドサービス安全利用の手引き」（IPA、「中小企業の情報セキュリティ対策ガイドライン」第4.0版 付録7、2026年9月30日最終更新、https://www.ipa.go.jp/security/guide/sme/about.html）</li>
+            <li>CASEは、説明のための架空の会社の例です。人数は説明のための架空の数です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-08.html"><small>PREV</small>18.8 CSPM・CWPP・CNAPP</a>
+          <a class="next" href="ch18-10.html"><small>NEXT</small>18.10 マルチクラウド環境</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

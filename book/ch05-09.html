@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.9 シングルサインオン | 第5章 パスワードと認証 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="一度のログインで複数のサービスを使えるシングルサインオンの仕組み、IdPとサービスの役割、パスワードの自動入力との違い、利便性と集中リスクの両面、「ほかのアカウントでログイン」を使うときの注意を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch05-index.html">第5章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch05-index.html">第5章 パスワードと認証</a></li>
+          <li aria-current="page">5.9 シングルサインオン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第5章 パスワードと認証</span>
+          <span class="article-hero__no">SECTION 5.9</span>
+        </div>
+        <h1 class="article-hero__title">シングルサインオン</h1>
+        <p class="article-hero__lead">会社で使うSaaSが増えるほど、社員のパスワードも、情報システム担当者の管理の手間も増えていきます。シングルサインオンは、ログインを一か所にまとめる仕組みです。この節では、その仕組みと利点を学ぶとともに、一か所にまとめることで生まれるリスクを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">シングルサインオンとは</a></li>
+            <li><a href="#flow">シングルサインオンの流れ</a></li>
+            <li><a href="#merit">利点と、集中のリスク</a></li>
+            <li><a href="#risk">集中のリスクに備える</a></li>
+            <li><a href="#social">「ほかのアカウントでログイン」の注意</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">シングルサインオンとは</h2></div>
+        <div class="article-content">
+          <p><strong>シングルサインオン</strong>（Single Sign-On：SSO）は、一度のログインで、複数のサービスを使えるようにする仕組みです。ログインの確認を一か所の専用の仕組みに任せ、各サービスはその結果を受け取って使います。</p>
+          <p>ログインの確認を引き受ける側を<strong>IdP</strong>（Identity Provider）と呼びます。会社では、社員のアカウントを管理するサービスがIdPになることが多くあります。各サービスは、IdPを信頼して、利用者を受け入れます。このように、別々に運営されている仕組みの間で、認証の結果を受け渡すことを<strong>ID連携</strong>（フェデレーション）と呼びます。</p>
+          <figure class="figure figure--image">
+          <figcaption><span>図5-5</span>シングルサインオンでは、入口を一つにまとめる</figcaption>
+          <img class="figure__img" src="images/ch05/ch05-09-sso.png" width="1600" height="900" alt="中央に一つの大きな門（IdP）があり、利用者がその門で一度だけ本人確認を受けている。門の奥には、顧客管理、受注管理、勤怠管理、ファイル共有を表す四つの建物が並び、門を通った利用者はどの建物にも入れる。門の脇には、ほかの建物への裏口が一つだけ描かれ、閉め忘れに注意を促している。">
+          <p class="figure__note">入口が一つになるため、守りを集中できます。その一方で、入口が破られたときや、裏口が残っているときの影響も大きくなります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">シングルサインオンの流れ</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>サービスを開く</b><span>社員が、顧客管理のSaaSを開きます。</span></div></li>
+          <li><div><b>IdPに案内される</b><span>SaaSは、自分でパスワードを確かめず、ブラウザーを会社のIdPのログイン画面に移します。</span></div></li>
+          <li><div><b>IdPで認証する</b><span>社員は、IdPで、パスワードと多要素認証、またはパスキーでログインします。</span></div></li>
+          <li><div><b>結果を受け渡す</b><span>IdPは、「この人を認証した」という、改ざんできない形の証明をSaaSに渡します。</span></div></li>
+          <li><div><b>サービスがセッションを始める</b><span>SaaSは証明を確かめ、セッションを始めます（4.4）。何を許すか（認可）は、SaaSの側の設定で決まります。</span></div></li>
+          </ol>
+          <p>IdPに一度ログインしていれば、別のSaaSを開いたときは、2と3の確認が省かれ、すぐに使えるようになります。この受け渡しには、SAMLやOpenID Connectなどの仕組みが使われます。その詳細は、第17章で学びます。</p>
+          <p>シングルサインオンは、パスワードマネージャーの自動入力（5.4）とは違います。自動入力は、サービスごとに別のパスワードを代わりに入力するだけで、各サービスはそれぞれパスワードを確かめています。また、すべてのサービスで同じパスワードを使うこととも違います。シングルサインオンでは、各サービスにはパスワードを渡しません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="merit" aria-labelledby="h-merit">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-merit">利点と、集中のリスク</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表5-18　シングルサインオンの利点と、集中のリスク</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">利点</th><th scope="col">集中のリスク</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">利用者</th><td>覚えるパスワードが減る。ログインの手間が減る</td><td>IdPのアカウントを乗っ取られると、つながるすべてのサービスに入られる</td></tr>
+          <tr><th scope="row">守り</th><td>多要素認証やパスキーを、IdPの一か所で求められる</td><td>IdPの管理者のアカウントが乗っ取られると、全員のアカウントを操作される</td></tr>
+          <tr><th scope="row">アカウントの管理</th><td>退職のときに、IdPで止めれば、つながるサービスにログインできなくなる</td><td>シングルサインオンにつないでいないサービスは、別に止める必要がある</td></tr>
+          <tr><th scope="row">記録</th><td>ログインの記録を一か所で確かめられる</td><td>記録を確かめる人がいなければ、気付けない</td></tr>
+          <tr><th scope="row">可用性</th><td>—</td><td>IdPが止まると、つながるすべてのサービスにログインできなくなる</td></tr>
+          </tbody></table></div>
+          <p>シングルサインオンは、<span class="marker">守りを一か所に集める代わりに、その一か所の重要さを大きくする</span>仕組みです。1.8で学んだ多層防御の考え方で、IdPのまわりの守りを厚くします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="risk" aria-labelledby="h-risk">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risk">集中のリスクに備える</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>IdPのログインを強くする</b>：社員全員に多要素認証を求め、管理者のアカウントには、フィッシング耐性のあるパスキーやセキュリティキーを使う（5.8）</li>
+          <li><b>管理者の権限を分ける</b>：ふだんの業務用のアカウントと、管理の作業用のアカウントを分け、管理者の人数を絞る</li>
+          <li><b>裏口を確かめる</b>：シングルサインオンにつないだ後も、各サービスに、パスワードだけで入れる別の入口が残っていないかを確かめる</li>
+          <li><b>セッションの長さを確かめる</b>：IdPでアカウントを止めても、各サービスで始まっているセッションがすぐには切れない場合がある</li>
+          <li><b>止まったときの手順を決める</b>：IdPが使えないときに、どの業務をどう続けるか、誰が緊急用のアカウントを使えるかを決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="social" aria-labelledby="h-social">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-social">「ほかのアカウントでログイン」の注意</h2></div>
+        <div class="article-content">
+          <p>個人向けのサービスでも、「〇〇のアカウントでログイン」というボタンを見かけます。これも、大手のサービスをIdPとして使うシングルサインオンの一種です。</p>
+          <ul class="dot-list">
+          <li>新しいパスワードを作らなくてよく、そのサービスにパスワードを預けずに済む</li>
+          <li>一方で、IdPにしたアカウントを乗っ取られたり、使えなくなったりすると、つながるサービスすべてに影響する。そのアカウントは、特に強く守る（5.3）</li>
+          <li>ログインのときに、名前やメールアドレスなど、どの情報をサービスに渡すかが表示される。必要以上の情報や権限を求められていないかを確かめる</li>
+          <li>IdPのアカウントの設定画面で、つながっているサービスの一覧を確かめ、使わなくなったものは解除する（<a href="ch04-05.html#auth">4.5</a>）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">SaaSをまとめる前に、一覧を作る</p>
+          <p>あおば商事では、顧客管理、受注管理、勤怠管理、ファイル共有など、複数のSaaSを使っています。社員から「パスワードが多すぎる」という声があり、情報システム担当者は、シングルサインオンの導入を検討しました。</p>
+          <p>担当者は、まず、使っているSaaSの一覧を作り、それぞれがシングルサインオンにつなげられるか、つないだ後もパスワードだけで入れる入口が残るかを書き出しました。そのうえで、IdPには全員に多要素認証を求め、管理者のアカウントはセキュリティキーで守り、管理者を二人に絞る案をまとめました。退職のときにIdPでアカウントを止める手順と、つながっていないSaaSを別に止める手順も、一つのチェックリストにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>シングルサインオンは、ログインの確認をIdPに任せ、一度のログインで複数のサービスを使えるようにする仕組みである</li>
+            <li>各サービスは、IdPから改ざんできない形の証明を受け取ってセッションを始める。認可は各サービスの設定で決まる</li>
+            <li>パスワードの自動入力や、同じパスワードの使い回しとは違い、各サービスにパスワードを渡さない</li>
+            <li>利点は、パスワードの削減、多要素認証の一元化、退職時の一括停止。リスクは、IdPの乗っ取りや停止の影響が大きくなること</li>
+            <li>IdPと管理者のアカウントを特に強く守り、裏口、セッションの長さ、止まったときの手順を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>シングルサインオン<small>Single Sign-On：SSO</small></dt><dd>一度のログインで、複数のサービスを使えるようにする仕組み。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>IdP<small>Identity Provider</small></dt><dd>ログインの確認を引き受け、その結果をほかのサービスに渡す仕組み。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ID連携<small>フェデレーション</small></dt><dd>別々に運営されている仕組みの間で、認証の結果を受け渡すこと。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>集中のリスク</dt><dd>入口を一つにまとめることで、そこが破られたり止まったりしたときの影響が大きくなること。</dd></div>
+            <div class="terms__item"><dt>裏口</dt><dd>シングルサインオンにつないだ後も各サービスに残る、パスワードだけで入れる別の入口。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シングルサインオンの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>すべてのサービスで、同じパスワードを使うこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ログインの確認をIdPに任せ、各サービスはその結果を受け取って利用者を受け入れること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パスワードマネージャーが、サービスごとのパスワードを自動で入力すること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　シングルサインオンでは、各サービスにパスワードを渡しません。<a href="#flow">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">シングルサインオンでIdPにログインすれば、各サービスで何をしてよいかも、すべてIdPで自動的に決まる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　IdPが受け渡すのは認証の結果です。何を許すか（認可）は、各サービスの側の設定で決まります。<a href="#flow">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シングルサインオンの集中のリスクとして、適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>退職のときに、IdPでアカウントを止められること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ログインの記録を一か所で確かめられること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>IdPのアカウントを乗っ取られると、つながるすべてのサービスに入られること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　守りを一か所に集める代わりに、その一か所の重要さが大きくなります。<a href="#merit">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のSaaSをシングルサインオンにつなぎました。導入後に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>各SaaSに、パスワードだけで入れる別の入口が残っていないか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>各SaaSのパスワードを、すべて同じものにそろえたか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>IdPの多要素認証を外して、ログインを楽にしたか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　裏口が残っていると、IdPの守りを通らずに入られます。<a href="#risk">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">個人のサービスで「〇〇のアカウントでログイン」を使うときの注意として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>新しいパスワードを作らなくてよいので、IdPにしたアカウントの守りは弱くてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>どの情報をサービスに渡すかの表示は、確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>IdPにしたアカウントを特に強く守り、つながっているサービスの一覧を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　IdPにしたアカウントを乗っ取られると、つながるサービスすべてに影響します。<a href="#social">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>SAML、OpenID Connect、OAuthなどの仕組みと、条件付きアクセス：第17章「IDとアクセス管理」</li>
+              <li>管理者のアカウントなど、強い権限の管理：第14章「エンドポイントセキュリティ」、第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>ここまで、アカウントを守る方法を学んできました。それでも、乗っ取られることはありえます。次の節では、アカウントが乗っ取られたときに、何をどの順番で行えばよいかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-63C-4「Digital Identity Guidelines: Federation and Assertions」（米国国立標準技術研究所、2025年7月、https://pages.nist.gov/800-63-4/sp800-63c.html）：IdPと、サービス（RP）の役割、ID連携と、それがシングルサインオンとも呼ばれること、認証の結果を証明（アサーション）として受け渡すこと</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch05-08.html"><small>PREV</small>5.8 パスキー</a>
+          <a class="next" href="ch05-10.html"><small>NEXT</small>5.10 アカウントが乗っ取られたときの対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

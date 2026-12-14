@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.4 検知と分析 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントに気付くきっかけと、気付いた後の分析を学びます。監視の知らせ、社員の報告、社外からの連絡の受け方、見極めから宣言までの流れ、入口・時期・操作・広がり・影響の範囲を確かめる問い、痕跡をたどる調べ方とタイムライン、事実と推測とわからないことを分ける書き方を確かめ、あおば商事が火曜日の夜の出来事を記録からたどるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.4 検知と分析</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.4</span>
+        </div>
+        <h1 class="article-hero__title">検知と分析</h1>
+        <p class="article-hero__lead">知らせが届いた時点では、何が起きているのかはまだわかりません。わからないまま止めすぎれば業務が止まり、止めなさすぎれば被害が広がります。この節では、気付いてから、何が起きたのか、どこまで広がったのかを確かめる分析の進め方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#trigger">気付くきっかけ</a></li>
+            <li><a href="#triage">見極めから宣言まで</a></li>
+            <li><a href="#scope">範囲を確かめる</a></li>
+            <li><a href="#facts">事実と推測を分ける</a></li>
+            <li><a href="#aoba">火曜日の夜をたどる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="trigger" aria-labelledby="h-trigger">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-trigger">気付くきっかけ</h2></div>
+        <div class="article-content">
+          <p>インシデントに気付くきっかけは、監視の知らせだけではありません。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-11　インシデントに気付く主なきっかけ</caption>
+          <thead><tr><th scope="col">きっかけ</th><th scope="col">例</th><th scope="col">受けるときの注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">監視の知らせ</th><td>SOCからの連絡、EDRやIdPの知らせ（第23章）</td><td>知らせの根拠と、すでに自動で行われた対応を確かめる</td></tr>
+          <tr><th scope="row">社員の報告</th><td>「変な画面が出た」「送った覚えのないメールに返信が来た」（7.11、10.11）</td><td>報告した人を責めない。見たこと、したこと、時刻を聞く</td></tr>
+          <tr><th scope="row">社外からの連絡</th><td>取引先からの「御社から変なメールが来た」、警察やJPCERT/CC、事業者からの連絡（10.11）</td><td>相手の名前と連絡先を控える。名乗った相手が本物か、登録済みの連絡先にかけ直して確かめる</td></tr>
+          <tr><th scope="row">自分で探して見つける</th><td>注意喚起のIOCを過去の記録と照らす（23.10）、修正を当てた後の侵害の確認（11.9、13.11）</td><td>見つからなかったことも、調べた範囲と一緒に記録する</td></tr>
+          </tbody></table></div>
+          <p>社外からの連絡は、攻撃者が「セキュリティの調査です」と名乗って、情報を聞き出したり、偽の手順に誘ったりする手口にも使われます（7.9）。<span class="marker">連絡の中身は大切に受け止め、相手が本物かは別の経路で確かめます</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="triage" aria-labelledby="h-triage">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-triage">見極めから宣言まで</h2></div>
+        <div class="article-content">
+          <p>23.11で学んだ分析の流れ（見極める、材料を付け加える、範囲を確かめる、伝えて引き継ぐ）の最後で、SOCはインシデントの疑いを、CSIRTの役割の人に引き継ぎます。引き継ぎを受けた指揮をする人は、最初に次の三つを短い時間で確かめ、宣言するかを決めます。</p>
+          <ol class="steps">
+          <li><div><b>本当に起きているか</b><span>知らせの根拠となる記録を確かめる。認められた作業や業務の予定（23.9）に当たらないか。本人に覚えがあるかを、登録済みの連絡先で聞く。</span></div></li>
+          <li><div><b>今も続いているか</b><span>攻撃者の操作、マルウェアの通信、データの持ち出しが続いているか。続いているなら、分析を待たずに封じ込めの判断に進む（24.5）。</span></div></li>
+          <li><div><b>何に届くか</b><span>使われたアカウントや端末から、どの情報、どのシステム、どの取引先に届くか。重さの段階（24.1）を仮に決める。</span></div></li>
+          </ol>
+          <p>宣言の時点では、すべてはわかっていません。重さは仮に決め、わかったことに応じて上げ下げします。宣言したら、記録の係が対応の記録を書き始め（24.3）、証拠を残す作業も始めます（24.8）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">範囲を確かめる</h2></div>
+        <div class="article-content">
+          <p>宣言の後の分析では、次の問いに、記録で答えていきます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-12　分析で確かめる主な問い</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">調べるものの例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">入口はどこか</th><td>最初のメール、最初の不審なログイン、脆弱性のある機器、持ち込まれた媒体</td></tr>
+          <tr><th scope="row">いつからか</th><td>最初の痕跡の時刻。知らせが出る前から入られていなかったか</td></tr>
+          <tr><th scope="row">何をしたか</th><td>攻撃者の操作の記録：作った規則やアカウント、開いたデータ、送ったメール、動かしたプログラム</td></tr>
+          <tr><th scope="row">どこまで広がったか</th><td>同じ手口、同じ送り主、同じ通信先、同じアドレスからのログインが、ほかの社員や端末にないか</td></tr>
+          <tr><th scope="row">誰に影響したか</th><td>漏れた、または見られたおそれがある情報と、その持ち主。偽のメールを受け取った社外の人</td></tr>
+          <tr><th scope="row">今も続いているか</th><td>攻撃者が残した道（居座りの仕掛け）が残っていないか（24.6）</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">痕跡をたどる</h3>
+          <p>分析では、見つけた痕跡を手がかりに、ほかの記録を探していきます。たとえば、攻撃者のログインの送り元のアドレスがわかったら、そのアドレスから、ほかの社員のアカウントにログインがないかを探します。偽のメールの送り主や件名がわかったら、同じメールを受け取った社員を探します。23.10で学んだIOCの照らし合わせを、自社の中で起きたことに使う作業です。見つけた操作を、MITRE ATT&amp;CKの技術に当てはめると（9.9）、攻撃者が次に何をしそうか、まだ調べていない段階がどこかを考えやすくなります。</p>
+          <h3 class="article-h3">タイムラインを作る</h3>
+          <p>わかった出来事を、時刻の順に一つの表に並べたものを<b>タイムライン</b>と呼びます。出どころの違う記録を並べるため、時刻の基準と時間帯の差をそろえます（23.4）。タイムラインを作ると、まだ説明のつかない空白の時間や、順番の矛盾が見えてきます。詳しい作り方は、第25章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="facts" aria-labelledby="h-facts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-facts">事実と推測を分ける</h2></div>
+        <div class="article-content">
+          <p>分析の途中では、経営層や取引先から「何件漏れたのか」「もう大丈夫なのか」と聞かれます。答えを急ぐと、確かめていないことを言い切ってしまいます。報告や記録では、次の三つを分けて書きます。</p>
+          <ul class="dot-list">
+          <li><b>確かめた事実</b>：記録で確かめたこと。何の記録で確かめたかも書く</li>
+          <li><b>推測</b>：事実から考えられるが、まだ確かめていないこと。確かめる方法と見込みの時期を書く</li>
+          <li><b>わからないこと</b>：記録がなく、確かめられないこと。わからない理由も書く</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>記録に持ち出しの跡が見つからなかったので、「情報は漏れていない」と報告してよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>跡が見つからないことと、漏れていないことは違います。記録の種類と期間が足りなければ、跡は残りません（18.11）。「調べた記録と期間の範囲では、持ち出しの跡は見つからなかった」と、範囲と一緒に書きます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">火曜日の夜をたどる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">記録でたどった、28分間</p>
+          <p>水曜日の朝、担当者と相談先は、IdP、メールの監査の記録、DNSフィルタリング、EDRの記録を、相談先のSIEMで並べ、表24-13のタイムラインを作りました。時刻は日本時間にそろえました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-13　火曜日の夜のタイムライン（日本時間）</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">出来事</th><th scope="col">確かめた記録</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">21:40</th><td>営業部の社員に、取引先の担当者の本物のアドレスから「図面を共有しました」のメールが届く。同じメールが、ほかの社員4人にも届いていた</td><td>メールの記録</td></tr>
+          <tr><th scope="row">21:51</th><td>社員が会社のパソコンでリンクを開き、偽のページにパスワードを入れ、認証アプリの承認を押す。クリック時のURLの確認（16.8）とDNSフィルタリングは、作られたばかりのページを危険と判定していなかった</td><td>DNSの記録、IdPの記録</td></tr>
+          <tr><th scope="row">21:52</th><td>国内のクラウドの事業者のアドレスから、社員のセッションでメールに入る。IdPは危険度を「中」と判定</td><td>IdPの記録</td></tr>
+          <tr><th scope="row">21:55</th><td>同じアドレスから顧客管理とファイル共有のサービスに入ろうとし、会社の端末でないため拒否される（17.9）</td><td>IdPの記録</td></tr>
+          <tr><th scope="row">21:58</th><td>「請求」「振込」「セキュリティ」などを含むメールを、目立たないフォルダーに移して既読にする受信箱の規則を作る</td><td>メールの監査の記録</td></tr>
+          <tr><th scope="row">22:00〜22:03</th><td>社員の名前で、取引先26人に偽の共有のメールを送る。受信箱を「見積」で検索し、41通のメールを開く</td><td>メールの記録、監査の記録</td></tr>
+          <tr><th scope="row">22:05</th><td>検知ルールAB-02の知らせが相談先に届く</td><td>SIEM</td></tr>
+          <tr><th scope="row">22:14〜22:20</th><td>相談先が担当者に電話。担当者の承認でセッションを取り消し、再認証を求める</td><td>相談先の記録、IdPの記録</td></tr>
+          <tr><th scope="row">22:31</th><td>攻撃者がパスワードで再びログインを試み、社員の認証アプリに承認の通知が届く。社員は押さなかった</td><td>IdPの記録</td></tr>
+          <tr><th scope="row">22:35〜22:40</th><td>担当者が社員に電話して状況を聞き、アカウントを停止する</td><td>対応のメモ、IdPの記録</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表24-14　水曜日の朝の時点の、わかったことと、わからないこと</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめた事実</th><td>入口は取引先のアドレスからのフィッシングのメール。攻撃者がメールを使えたのは21:52〜22:20。受信箱の規則を1つ作った。取引先26人にメールを送った。41通のメールを開き、うち12通の添付ファイルの見積書には取引先9社の担当者18人の氏名、部署、電話番号、メールアドレスがあった。顧客管理とファイル共有には入れなかった。同じアドレスから、ほかの社員のアカウントへのログインはなかった。メールを受け取ったほかの4人のうち1人はリンクを開いたが、何も入力していなかった</td></tr>
+          <tr><th scope="row">推測</th><td>取引先の担当者のメールアカウントが乗っ取られている。攻撃者の目的は、取引先への広がりと、請求や振込のやり取りへの割り込み（7.2）</td></tr>
+          <tr><th scope="row">わからないこと</th><td>偽のメールを受け取った26人のうち、何人がリンクを開いて入力したか（取引先の側の記録のため）。開いた41通の中身を攻撃者が保存したか（メールの監査の記録には、開いたことは残るが、写しを保存したかは残らない）</td></tr>
+          </tbody></table></div>
+          <p>担当者は、表24-14を社長への最初の報告に使うことにしました（24.9）。同じメールを受け取った4人の受信箱からメールを隔離したか、偽のページへの通信を止めたかは、封じ込めの判断として次に決めることにしました（24.5）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>気付くきっかけには、監視の知らせ、社員の報告、社外からの連絡、自分で探して見つけることがある。社外からの連絡は、登録済みの連絡先で相手を確かめる</li>
+            <li>引き継ぎを受けたら、本当に起きているか、今も続いているか、何に届くかを短い時間で確かめて宣言する。重さは仮に決めて上げ下げする</li>
+            <li>入口、いつから、何をしたか、どこまで広がったか、誰に影響したか、今も続いているかを、痕跡をたどって記録で確かめる</li>
+            <li>出来事を時刻の順に並べたタイムラインで、空白と矛盾を見つける</li>
+            <li>報告と記録では、確かめた事実、推測、わからないことを分け、調べた範囲も書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>検知と分析<small>detection and analysis</small></dt><dd>インシデントに気付き、何が起きたか、どこまで広がったかを記録で確かめる段階。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>社外からの通知<small>external notification</small></dt><dd>取引先、警察、専門の機関、事業者などから、被害のおそれを知らされること。</dd></div>
+            <div class="terms__item"><dt>範囲の特定<small>scoping</small></dt><dd>影響を受けたアカウント、端末、情報、相手の範囲を、痕跡をたどって確かめること。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>タイムライン<small>timeline</small></dt><dd>わかった出来事を、時刻の基準をそろえて時刻の順に並べたもの。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>事実と推測の区別</dt><dd>報告や記録で、確かめた事実、まだ確かめていない推測、わからないことを分けて書くこと。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">「御社のサーバーから攻撃の通信が来ている」という電話が、知らない番号からかかってきました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>相手の名前と連絡先を控え、名乗った組織の登録済みの連絡先にかけ直して確かめてから、内容を調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>電話の相手の指示どおりに、すぐにサーバーの設定を変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>知らない番号なので、内容を記録せずに無視する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　連絡の中身は大切に受け止め、相手が本物かは別の経路で確かめます。<a href="#trigger">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">引き継ぎを受けた指揮をする人が、宣言の前に確かめる順番として、最も適切なものはどれですか。<br>① 何に届くか　② 本当に起きているか　③ 今も続いているか</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　続いているとわかったら、分析を待たずに封じ込めの判断に進みます。<a href="#triage">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">分析で「どこまで広がったか」を確かめる方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>知らせが出た一つのアカウントだけを調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社員全員に、被害に遭ったかを口頭で聞くだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>見つけた送り元のアドレスや偽のメールの送り主を手がかりに、ほかの社員のアカウントや受信箱を記録で探す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　見つけた痕跡を手がかりに、ほかの記録を探していきます。<a href="#scope">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">調べた記録に持ち出しの跡が見つからなかった場合は、「情報は漏れていない」と言い切って報告してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　記録の種類と期間が足りなければ跡は残りません。調べた範囲と一緒に書きます。<a href="#facts">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の分析で、メールの監査の記録から、攻撃者が41通のメールを開いたことはわかりましたが、写しを保存したかはわかりませんでした。報告の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>開いたことは確かめた事実、保存したかはわからないこととして、わからない理由と一緒に書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>保存した跡がないので、保存していないと書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>わからないことは書かずに、報告から外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　わからないことも、理由と一緒に書くと、その後の判断（24.9、24.10）の材料になります。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>知らせの見極めと引き継ぎ：<a href="ch23-11.html">23.11 SOCの役割</a></li>
+              <li>時刻のそろえ方：<a href="ch23-04.html">23.4 タイムスタンプと時刻同期</a></li>
+              <li>タイムライン分析とログ分析：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>何が起きているかがわかってきたら、次は、被害がこれ以上広がらないように止める段階です。次の節では、封じ込めを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Steal Web Session Cookie（T1539）」（MITRE ATT&amp;CK v20.1、2026年12月9日確認、https://attack.mitre.org/techniques/T1539/）：セッションのCookieで認証済みの利用者として入れること、悪意のある中継の仕組みによる収集、一部の多要素認証の回避</li>
+            <li>「Hide Artifacts: Email Hiding Rules（T1564.008）」（MITRE ATT&amp;CK v20.1、2026年12月9日確認、https://attack.mitre.org/techniques/T1564/008/）：乗っ取ったメールボックスで、規則を使ってメールを目立たないフォルダーに移したり消したりすること</li>
+            <li>「Respond to a compromised email account in Microsoft 365」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account）：乗っ取られたメールアカウントの兆候（不審な受信箱の規則、送信済みの不審なメールなど）</li>
+            <li>表24-11〜表24-14は、この本での整理です。CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-03.html"><small>PREV</small>24.3 準備</a>
+          <a class="next" href="ch24-05.html"><small>NEXT</small>24.5 封じ込め</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.5 MACアドレスとARP | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="同じネットワークの中で機器を区別するMACアドレス、IPアドレスとの違い、IPアドレスからMACアドレスを調べるARPの仕組みと、その弱点を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.5 MACアドレスとARP</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.5</span>
+        </div>
+        <h1 class="article-hero__title">MACアドレスとARP</h1>
+        <p class="article-hero__lead">IPアドレスがネットワークをまたいだ住所だとすると、MACアドレスは、同じネットワークの中で隣の機器を区別するための番号です。この節では、二つの番号の違いと、それを結び付けるARPという仕組みを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#mac">MACアドレスとは</a></li>
+            <li><a href="#diff">IPアドレス・MACアドレス・ポート番号の違い</a></li>
+            <li><a href="#arp">ARP：IPアドレスからMACアドレスを調べる</a></li>
+            <li><a href="#weak">ARPの弱点</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="mac" aria-labelledby="h-mac">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mac">MACアドレスとは</h2></div>
+        <div class="article-content">
+          <p><strong>MACアドレス</strong>は、ネットワークにつなぐための部品（ネットワークアダプター）ごとに付けられた番号です。3.3で学んだOSI参照モデルの第2層（データリンク層）で使われ、同じLANの中で、どの機器にデータを渡すかを決めるのに使います。</p>
+          <pre class="code"><code>00:1A:2B:3C:4D:5E</code></pre>
+          <p>MACアドレスは48ビットで、上のように16進数を六つ並べて書きます。前半の部分は、多くの場合、部品を作ったメーカーを表します。</p>
+          <h3 class="article-h3">MACアドレスは変えられる</h3>
+          <p>MACアドレスは部品に付けられた番号ですが、OSの設定で別の値を名乗らせることもできます。最近のスマートフォンやパソコンには、つなぐWi-Fiごとに異なるMACアドレスを使う機能があります。どの場所に出入りしているかを、MACアドレスから追跡されにくくするためです。</p>
+          <p>このため、<span class="marker">MACアドレスだけで機器を確実に見分けたり、通信を許可したりすることはできません</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="diff" aria-labelledby="h-diff">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-diff">IPアドレス・MACアドレス・ポート番号の違い</h2></div>
+        <div class="article-content">
+          <p>この章では、三つの番号が登場します。どれも「相手を示す番号」ですが、示すものが違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-7　三つの番号の違い</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">示すもの</th><th scope="col">使われる範囲</th><th scope="col">層</th><th scope="col">たとえ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">MACアドレス</th><td>ネットワークにつなぐ部品</td><td>同じLANの中</td><td>第2層</td><td>隣の家までの配達で使う、家の表札</td></tr>
+          <tr><th scope="row">IPアドレス</th><td>ネットワークの中の機器</td><td>ネットワークをまたいで</td><td>第3層</td><td>郵便の住所</td></tr>
+          <tr><th scope="row">ポート番号</th><td>機器の中のサービス</td><td>機器の中</td><td>第4層</td><td>建物の中の部屋番号（3.7）</td></tr>
+          </tbody></table></div>
+          <p>パケットが遠くのネットワークまで届けられるとき、宛先のIPアドレスは最後まで変わりません。一方、MACアドレスは、ルーターを一つ越えるたびに、次に渡す相手のものに書き換えられます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>インターネットの向こうのWebサーバーにも、自分のパソコンのMACアドレスがそのまま届いている。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>MACアドレスは、同じLANの中だけで使われます。ルーターを越えると書き換えられるため、遠くのサーバーには通常届きません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="arp" aria-labelledby="h-arp">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-arp">ARP：IPアドレスからMACアドレスを調べる</h2></div>
+        <div class="article-content">
+          <p>同じLANの中の相手に送るとき、パソコンは相手のIPアドレスは知っていても、MACアドレスを知らないことがあります。そこで使うのが<strong>ARP</strong>です。</p>
+          <ol class="steps">
+          <li><div><b>LANの全員に問い合わせる</b><span>「IPアドレスが<code>192.168.10.20</code>の機器は、MACアドレスを教えてください」と、LANの全員に一斉に送ります。</span></div></li>
+          <li><div><b>該当する機器が答える</b><span>そのIPアドレスを持つ機器が、自分のMACアドレスを返します。</span></div></li>
+          <li><div><b>答えをしばらく覚えておく</b><span>パソコンは、IPアドレスとMACアドレスの対応表（ARPテーブル）に記録し、しばらくの間はそれを使います。</span></div></li>
+          </ol>
+          <p>インターネットの相手と通信するときは、相手そのものではなく、LANの出口にあるルーター（3.11）のMACアドレスを調べて、そこにパケットを渡します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="weak" aria-labelledby="h-weak">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-weak">ARPの弱点</h2></div>
+        <div class="article-content">
+          <p>ARPには、<span class="marker">答えてきた相手が本物かどうかを確かめる仕組みがありません</span>。3.1で学んだ、相手を確かめる仕組みを持たない古いプロトコルの一つです。</p>
+          <p>そのため、同じLANの中に悪意のある機器があると、「その IPアドレスは自分だ」と偽の答えを返し、本来ほかの機器に向かうはずの通信を、自分のところへ流れるようにできてしまいます。これにより、通信を盗み見たり書き換えたりする攻撃が成り立ちます。攻撃の仕組みと対策は、第11章で学びます。</p>
+          <p>この弱点は、LANの中に入り込まれたときに問題になります。3.2で学んだように、LANの中だからといって安全とは限らない理由の一つです。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">来客用のWi-Fiを分ける</p>
+          <p>本社では、取引先が打ち合わせに来たとき、社員と同じWi-Fiに来客のパソコンをつないでもらっていました。情報システム担当者は、ARPの弱点を知り、来客の端末が社員の端末と同じLANにいることの危険に気付きました。</p>
+          <p>担当者は、来客用のWi-Fiを別に用意し、社内のLANとはつながらないように分けました。来客用のWi-Fiからはインターネットだけが使えます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>MACアドレスはネットワークにつなぐ部品ごとの番号で、同じLANの中で使われる</li>
+            <li>MACアドレスは変えられるため、それだけで機器を確実に見分けたり許可したりできない</li>
+            <li>MACアドレスは第2層、IPアドレスは第3層、ポート番号は第4層で、示すものが違う</li>
+            <li>ARPは、IPアドレスからMACアドレスを調べる仕組みで、答えた相手を確かめる仕組みがない</li>
+            <li>ARPの弱点は、LANの中に悪意のある機器が入り込んだときに問題になる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>MACアドレス</dt><dd>ネットワークにつなぐ部品ごとに付けられた番号。同じLANの中で使われる。</dd></div>
+            <div class="terms__item"><dt>ネットワークアダプター</dt><dd>機器をネットワークにつなぐための部品。有線と無線がある。</dd></div>
+            <div class="terms__item"><dt>ARP</dt><dd>同じLANの中で、IPアドレスからMACアドレスを調べる仕組み。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ARPテーブル</dt><dd>IPアドレスとMACアドレスの対応を、しばらく記録しておく表。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">番号と、示すものの組み合わせとして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>MACアドレス：ネットワークにつなぐ部品　IPアドレス：ネットワークの中の機器　ポート番号：機器の中のサービス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>MACアドレス：機器の中のサービス　IPアドレス：ネットワークにつなぐ部品　ポート番号：ネットワークの中の機器</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>MACアドレス：ネットワークの中の機器　IPアドレス：機器の中のサービス　ポート番号：ネットワークにつなぐ部品</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　三つの番号は、示すものと使われる範囲が違います。<a href="#diff">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">MACアドレスは部品に付けられた番号なので、変えることはできず、機器を確実に見分けるのに使える。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　MACアドレスはOSの設定で変えられ、Wi-Fiごとに異なる値を使う機能もあります。<a href="#mac">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ARPの弱点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>インターネットの向こうの相手には使えない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>一度に一台にしか問い合わせられない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>答えてきた相手が本物かどうかを確かめる仕組みがない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　偽の答えを返されると、通信が悪意のある機器へ流れるようにされてしまうことがあります。<a href="#weak">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">社員と同じWi-Fiに、来客のパソコンをつないでもらっています。ARPの弱点を踏まえた対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>来客には、つなぐ前に口頭で注意する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>来客用のWi-Fiを別に用意し、社内のLANとつながらないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>来客のパソコンのMACアドレスを記録しておけば安全である</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同じLANに入れないように分けることで、LANの中からの攻撃を防げます。<a href="#weak">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ARPの弱点を突く攻撃と対策：第11章「ネットワーク攻撃」</li>
+              <li>ネットワークの区切り方：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>ここまでで、機器にパケットを届ける仕組みを学びました。次の節では、届いたデータを、相手のプログラムにどう受け渡すかを決めるTCPとUDPを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>MACアドレスを接続先ごとに変える機能の有無や名前は、OSの版や機種によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-04.html"><small>PREV</small>3.4 IPアドレスとサブネット</a>
+          <a class="next" href="ch03-06.html"><small>NEXT</small>3.6 TCPとUDP</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

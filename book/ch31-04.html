@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.4 定性的評価と定量的評価 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクを言葉で表す定性的評価、点数で表す半定量的評価、回数と金額で表す定量的評価の違いと使い分け、点数の掛け算やリスクの大きさの表の落とし穴、年あたりの回数と1回あたりの損失を幅で見積もる方法を学び、あおば商事がランサムウェアのリスクを金額の幅で見積もる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.4 定性的評価と定量的評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.4</span>
+        </div>
+        <h1 class="article-hero__title">定性的評価と定量的評価</h1>
+        <p class="article-hero__lead">31.3では、発生可能性と影響度を4段階の物差しで見積もりました。これは言葉と数字を組み合わせた見積もりです。対策や保険の費用と比べたいときは、リスクをお金で表したくなります。この節では、リスクを表す三つのやり方と、それぞれの限界を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">三つのやり方</a></li>
+            <li><a href="#semi">点数の扱いに気を付ける</a></li>
+            <li><a href="#money">お金で見積もる</a></li>
+            <li><a href="#compare">比べて、判断に使う</a></li>
+            <li><a href="#aoba">あおば商事の金額の見積もり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">三つのやり方</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-30 Rev. 1は、リスクの評価のやり方を、<strong>定性的評価</strong>、<strong>半定量的評価</strong>、<strong>定量的評価</strong>の三つに分けて説明しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-11　リスクを表す三つのやり方</caption>
+          <thead><tr><th scope="col">やり方</th><th scope="col">表し方</th><th scope="col">よいところ</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">定性的評価</th><td>「高い」「大きい」などの言葉と、その意味を書いた物差し</td><td>早くでき、業務の責任者とも話し合いやすい。数字にしにくい信用なども扱える</td><td>同じ段の中の差がわからない。物差しがないと人によって意味が変わる</td></tr>
+          <tr><th scope="row">半定量的評価</th><td>段階に点数（1〜4など）を付ける</td><td>並べ替えや集計がしやすい。31.3の表はこの形</td><td>点数は順番を表すだけで、2点が1点の2倍の重さとは限らない</td></tr>
+          <tr><th scope="row">定量的評価</th><td>年あたりの回数と、1回あたりの損失の金額</td><td>対策や保険の費用と、同じ単位で比べられる</td><td>材料をそろえる手間が大きい。数字が正確に見えすぎる</td></tr>
+          </tbody></table></div>
+          <p>どれか一つが正しいわけではありません。会社全体の十数のリスクを並べるには定性的評価や半定量的評価で十分で、費用の大きな判断が要る上位のリスクにだけ、定量的評価を加える、という使い分けがよく行われます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="semi" aria-labelledby="h-semi">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-semi">点数の扱いに気を付ける</h2></div>
+        <div class="article-content">
+          <p>半定量的評価の点数は便利ですが、扱いを誤ると、判断を誤らせます。</p>
+          <ul class="dot-list">
+          <li><b>掛け算で同じ点になる</b>：発生可能性4×影響度2も、2×4も、8点です。しかし、毎年のように起きる中くらいの損失と、数年に一度の会社を揺るがす損失は、扱い方が違います。31.3で、掛け算ではなく表で大きさを決めたのはこのためです</li>
+          <li><b>点数を足し合わせる</b>：小さなリスクの点数を足して「合計100点」とすると、意味のない数字が生まれます</li>
+          <li><b>同じ段の中の差が消える</b>：表の同じ「高」に入ったリスクでも、実際の重さには差があります。上位のリスクは、段だけでなく根拠の文を読んで比べます</li>
+          <li><b>境目で動く</b>：根拠が少し変わるだけで段が上下するリスクは、確かさが低いと書き添えます（31.3）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>リスクを点数にすれば、客観的になる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>点数は、人が決めた段階に付けた番号です。点数にしても、判断した人の見方は残ります。客観に近づけるのは、点数そのものではなく、物差しの言葉、根拠の事実、数人での見比べです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="money" aria-labelledby="h-money">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-money">お金で見積もる</h2></div>
+        <div class="article-content">
+          <p>定量的評価の基本の考え方は、<span class="marker">年あたりに出来事が起きる回数と、1回あたりの損失の大きさを見積もり、掛け合わせて、年あたりの損失の見込みを出す</span>ことです。損失の中身は、1.6の表1-17のように、直接の費用、業務の停止、対外的な対応、信用の低下に分けて考えます。日本ネットワークセキュリティ協会（JNSA）の「インシデント損害額調査レポート」（第2版、2024年2月）のように、事故で生じる費用の種類を整理した資料も、項目の抜けを防ぐ材料になります。</p>
+          <p>見積もりは、一つの値ではなく、<b>幅</b>で行います。最も少ない場合、最もありそうな場合、最も多い場合の三つを書き、それぞれの前提を残します。一つの値で書くと、「1,234万円」のように、実際より確かに見えてしまうからです。</p>
+          <p>情報のリスクを金額で見積もる方法の例として、The Open Groupの「Open FAIR」の標準（リスクの分類の標準O-RT 3.1と、分析の標準O-RA 2.1。2025年5月）があります。損失が起きる頻度と、損失の大きさに分け、それぞれをさらに細かい要素に分けて、幅のある見積もりを組み立てる考え方です。このような方法を使うかどうかは、判断に要る確かさと、かけられる手間で決めます。方法の名前は、考え方を理解するための例です。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>報道や調査の平均の被害額を、そのまま自社の損失として使わないでください。会社の大きさ、業種、守り、事故の種類で、損失は大きく違います。外の数字は、項目の抜けを確かめる材料として使い、自社の損失は、自社の業務の止まり方と費用から見積もります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="compare" aria-labelledby="h-compare">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-compare">比べて、判断に使う</h2></div>
+        <div class="article-content">
+          <p>お金で見積もると、次のような比べ方ができます。</p>
+          <ul class="dot-list">
+          <li><b>対策の費用と比べる</b>：対策で年あたりの損失の見込みがどれだけ下がるかと、対策の導入と運用の費用（1.6）を比べる</li>
+          <li><b>保険の支払いの限度と比べる</b>：1回あたりの損失の多い場合に、保険の支払いの限度額が足りるかを見る（31.5）</li>
+          <li><b>手元の資金と比べる</b>：1回の損失の多い場合に、会社が耐えられるかを見る（31.9）</li>
+          </ul>
+          <p>ただし、年あたりの損失の見込みが小さいからといって、影響の非常に大きいリスクを放置してよいとは限りません。10年に1回でも、起きた年に会社が立ち行かなくなるなら、それは経営の判断の対象です。定量的評価の数字は、判断の材料の一つで、判断そのものではありません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の金額の見積もり</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">R-01を、金額の幅で見積もる</p>
+          <p>社長は、表31-10を見て「高が三つか。で、R-01が起きたら、いくらかかるんだ」と尋ねました。担当者は、相談先、経理部長と一緒に、R-01だけを金額の幅で見積もりました。業務の停止の金額は、経理部長が、止まる業務と1日あたりの粗利、遅れた出荷の扱いから見積もりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-12　R-01の1回あたりの損失の見積もり（説明のための架空の値）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">前提</th><th scope="col">少ない場合</th><th scope="col">最もありそう</th><th scope="col">多い場合</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">調査と復旧の支援</th><td>相談先の緊急の対応と調査（第25章）</td><td>300万円</td><td>500万円</td><td>800万円</td></tr>
+          <tr><th scope="row">社内の作業</th><td>復元、端末の入れ直し、残業</td><td>100万円</td><td>150万円</td><td>300万円</td></tr>
+          <tr><th scope="row">業務の停止</th><td>受注はSaaSで続くが、ファイルの業務が3〜7日止まり、出荷が遅れ、一部の注文を失う</td><td>200万円</td><td>400万円</td><td>900万円</td></tr>
+          <tr><th scope="row">取引先と顧客への対応</th><td>連絡、問い合わせの窓口、法律の相談（24.10）</td><td>50万円</td><td>150万円</td><td>300万円</td></tr>
+          <tr><th scope="row">合計</th><td></td><td>650万円</td><td>1,200万円</td><td>2,300万円</td></tr>
+          </tbody></table></div>
+          <p>発生可能性は、31.3の「2 中くらい」（3〜10年に1回）なので、年あたり0.1〜0.33回です。最もありそうな1回の損失に掛けると、年あたりの損失の見込みは、おおよそ120万〜400万円になりました。担当者は、表に入れていないものも書き添えました。取引先の信頼の低下と、大口の取引先との取引の停止です。金額にできないため、影響度が「4」になった理由はこちらでした。</p>
+          <p>社長は言いました。「1回で多ければ2,000万円を超えるのか。年に割ると数百万円でも、起きた年にこれが来るわけだ」。担当者は、この見積もりを、22.12で承認された出入口の入れ替えの進め方と、次の節で扱う保険の検討に使うことにしました。前提は、復元の訓練の結果や、業務の止まり方がわかるたびに直します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>リスクの評価には、言葉で表す定性的評価、段階に点数を付ける半定量的評価、回数と金額で表す定量的評価がある。全体の比較には前の二つ、費用の大きな判断には定量的評価を加える</li>
+            <li>点数は順番を表すだけで、掛け算や足し算で意味のない数字が生まれる。同じ段の中の差や、境目で動くリスクに気を付ける</li>
+            <li>定量的評価の基本は、年あたりの回数と1回あたりの損失を幅で見積もり、前提を残すことである。外の平均の被害額は、項目の抜けを確かめる材料として使う</li>
+            <li>金額の見積もりは、対策の費用、保険の限度額、手元の資金と比べる材料になる。年あたりの見込みが小さくても、影響の非常に大きいリスクは経営の判断の対象である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>定性的評価<small>qualitative assessment</small></dt><dd>リスクを、意味を決めた言葉の段階で表す評価。</dd></div>
+            <div class="terms__item"><dt>半定量的評価<small>semi-quantitative assessment</small></dt><dd>段階に点数を付けて表す評価。点数は順番を表すだけで、倍の重さを意味しない。</dd></div>
+            <div class="terms__item"><dt>定量的評価<small>quantitative assessment</small></dt><dd>リスクを、年あたりの回数と1回あたりの損失の金額で表す評価。幅と前提を書く。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>年あたりの損失の見込み<small>expected annual loss</small></dt><dd>年あたりの回数と1回あたりの損失を掛け合わせた見込み。対策や保険の費用と比べる材料になる。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">リスクの段階に「1〜4」の点数を付けて並べ替えや集計をする評価を、何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>定量的評価</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>半定量的評価</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>定性的評価</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　点数は順番を表すだけで、2点が1点の2倍の重さとは限りません。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">発生可能性と影響度の点数の掛け算だけでリスクの大きさを決めることの問題として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>計算に時間がかかりすぎる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>点数が大きくなりすぎる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>毎年起きる中くらいの損失と、数年に一度の会社を揺るがす損失が、同じ点になる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　扱い方の違うリスクが同じ点になるため、31.3では会社で決めた表で大きさを決めました。<a href="#semi">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">定量的評価で損失を見積もるときの書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>少ない場合、最もありそうな場合、多い場合の幅で書き、それぞれの前提を残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>一円単位まで、一つの値で書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>報道で見た平均の被害額を、そのまま書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　一つの値で書くと、実際より確かに見えてしまいます。<a href="#money">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">年あたりの損失の見込みが小さいリスクは、1回の損失が会社の存続に関わる大きさであっても、経営の判断の対象にしなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　起きた年に会社が立ち行かなくなるなら、経営の判断の対象です。数字は判断の材料の一つです。<a href="#compare">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事がR-01の金額の見積もりで、表に入れずに書き添えたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>相談先の調査の費用</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>端末の入れ直しの残業</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先の信頼の低下と、大口の取引先との取引の停止</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　金額にできない影響を書き添えました。影響度が「4」になった理由でした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>対策の費用の種類：<a href="ch01-06.html">1.6 セキュリティ対策の費用対効果</a></li>
+              <li>調査と報告：<a href="ch25-10.html">25.10 調査報告書の作成</a></li>
+              <li>投資の効果の説明：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>見積もったリスクを、どう扱うのでしょうか。減らすだけが選択肢ではありません。次の節では、リスクの回避・低減・移転・受容を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-30 Rev. 1 Guide for Conducting Risk Assessments」（NIST、2012年9月、https://csrc.nist.gov/pubs/sp/800/30/r1/final）：評価のやり方としての定量的評価、定性的評価、半定量的評価</li>
+            <li>「Exciting Updates for the Open FAIR Body of Knowledge and Certification Program」（The Open Group Blog、2025年5月22日、https://blog.opengroup.org/2025/05/22/exciting-updates-for-the-open-fair-body-of-knowledge-and-certification-program/）：Risk Analysis（O-RA）Version 2.1とRisk Taxonomy（O-RT）Version 3.1の公開と、変更がNIST CSF 2.0の統治の機能に合わせたものに限られること。損失が起きる頻度と損失の大きさに分ける考え方は、The Open Groupの標準の案内と解説の検索結果で確認</li>
+            <li>「インシデント被害調査WG 報告書・成果物」（日本ネットワークセキュリティ協会、https://www.jnsa.org/result/incidentdamage/）：「インシデント損害額調査レポート第2版」（2024年2月9日公開）</li>
+            <li>表31-11は、この本で整理したものです。表31-12の金額と回数は、説明のための架空の値です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-03.html"><small>PREV</small>31.3 発生可能性と影響度</a>
+          <a class="next" href="ch31-05.html"><small>NEXT</small>31.5 リスク回避・低減・移転・受容</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

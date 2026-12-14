@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="記録を残すだけでなく、攻撃や誤りに気付けるようにする方法を学びます。ログが必要な理由、OS・ネットワーク・アプリのログ、ログの収集と一元管理、タイムスタンプと時刻同期、SIEM、SOAR、検知ルール、誤検知と見逃し、ベースラインと異常検知、脅威インテリジェンス、SOCの役割、セキュリティ監視の評価指標の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+            <li aria-current="page">第23章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第6部 監視・検知・インシデント対応</span>
+          <span class="ch-hero__chapter">CHAPTER 23</span>
+        </div>
+        <h1 class="ch-hero__title">ログ管理とセキュリティ監視</h1>
+        <p class="ch-hero__lead">第22章では、記録を目的から設計し、何を、どこに、どれだけ残すかを決めました。しかし、記録が残っているだけでは、攻撃が起きている間に気付くことはできません。第6部の最初のこの章では、記録を集め、時刻と項目をそろえ、検知ルールと、ふだんとの違いと、外の脅威の情報で知らせに変え、人が見極めて判断する仕組みを学びます。SIEMとSOARの働きと限界、誤検知と見逃しとの付き合い方、外部のSOCとの分担、監視が働いているかを測る指標までを扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「全部のログを送れば、見逃さないんじゃないか？」</h2>
+          <p>あおば商事は、第22章で「記録の設計表」を作り、守りの仕組みの記録を1年残すことを会社の決まりにしました。14.3からは、相談先のセキュリティ会社が24時間の監視を行っています。13.11の四半期ごとの相談先との見直しで、担当者は「見る」側を取り上げ、相談先から「記録があることと、気付けることは違います。いくつかの場面で、誰がいつ気付くかをたどってみましょう」と勧められました。</p>
+          <p>机上でたどると、感染した営業所のパソコンがほかの端末に接続を試みても、区画の間で拒否された記録は機器の中で数日で消えていました。社員のログインのセッションが盗まれて転送の規則が作られる場面では、三つの知らせが別々の場所に届き、一つの出来事としてつながりませんでした。ファイルサーバーの大量の書き換えに気付けるかは、EDRだけにかかっていました。担当者と総務部長に届く役割のアドレスには3か月で約1,900件の知らせが届き、ほとんどが開かれていませんでした。相談先の月次の報告には「知らせ約1,200件、うち連絡3件」とだけありました。</p>
+          <p>担当者が報告すると、社長は言いました。「相談先が24時間見てくれているし、記録も1年残すことにした。足りないなら、全部のログを相談先に送ればいいだろう。量が多ければ多いほど、見逃さないんじゃないか」。</p>
+          <p class="question"><small>この章の問い</small>記録を残すだけでなく、攻撃や誤りに気付けるようにするには、何を集め、どうそろえ、どんな規則で知らせに変え、誰が見て判断し、その監視が働いていることをどう確かめればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>記録・知らせ・インシデントを区別し、シナリオごとに「どの記録で、誰が、いつ気付くか」をたどれる</li>
+            <li>OS、ネットワーク、アプリとクラウドの記録の種類を説明し、目的から集める記録を選び、時刻と項目をそろえられる</li>
+            <li>SIEMとSOARの働きと限界を説明し、自動にする作業と人が決める作業を分けられる</li>
+            <li>検知ルールの型と書き方、誤検知と見逃し、ベースラインと異常検知、脅威インテリジェンスの使い方を説明できる</li>
+            <li>SOCの役割と外部に任せても自社に残る仕事を整理し、監視が働いているかを指標で確かめて報告できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch03-09.html">第3章 3.9 DHCPの仕組み</a></li>
+              <li><a href="ch09-09.html">第9章 9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li><a href="ch10-13.html">第10章 10.13 マルウェア解析の概要</a></li>
+              <li><a href="ch11-06.html">第11章 11.6 パスワード攻撃</a></li>
+              <li><a href="ch13-07.html">第13章 13.7 脆弱性情報の読み方</a></li>
+              <li><a href="ch14-03.html">第14章 14.3 EPP・EDR・XDR</a></li>
+              <li><a href="ch15-05.html">第15章 15.5 IDS・IPS</a></li>
+              <li><a href="ch15-07.html">第15章 15.7 DNSフィルタリング</a></li>
+              <li><a href="ch18-06.html">第18章 18.6 ログと監視</a></li>
+              <li><a href="ch20-07.html">第20章 20.7 エラー処理とログ</a></li>
+              <li><a href="ch22-07.html">第22章 22.7 フェイルセーフ設計</a></li>
+              <li><a href="ch22-08.html">第22章 22.8 ログ設計</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch23-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">ログが必要な理由</span><span class="lesson__desc">記録を残すことと気付くことの違い、記録・知らせ・インシデントの区別、監視の流れ、各国の機関の指針が示す四つの要素を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">OS・ネットワーク・アプリのログ</span><span class="lesson__desc">WindowsとLinuxの記録、ネットワークの機器の記録、IdP・SaaS・クラウド・EDRの記録と、初めの設定では残らないものを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ログの収集と一元管理</span><span class="lesson__desc">エージェント、syslogの転送、APIでの取り込み、項目をそろえる正規化、届かなくなったことに気付く仕組み、量と費用の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">タイムスタンプと時刻同期</span><span class="lesson__desc">時刻のずれの影響、NTPの階層と公開NTPサービス、UTCと日本時間と時間帯の差を含む書き方、出来事の時刻と受け取った時刻を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">SIEM</span><span class="lesson__desc">SIEMの働きと相関、置くだけでは働かない理由、外部の監視サービスのSIEMを使うときに確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">SOAR</span><span class="lesson__desc">つなぐ・自動化する・対応するという働きとプレイブック、自動にする作業と人が決める作業、自動の対応の危険を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">検知ルール</span><span class="lesson__desc">ルールの型と書く項目、共有の形式Sigma、ATT&amp;CKの検知の戦略との結び付け、安全な確かめ方と直し方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">誤検知と見逃し</span><span class="lesson__desc">知らせの四つの結果、しきい値と二つの間違いの関係、まれな攻撃を探す難しさ、アラート疲れと調整の仕方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">ベースラインと異常検知</span><span class="lesson__desc">ふだんの状態の書き表し方、初めて見たもの・量の外れ・仲間との違いという見つけ方、異常検知の難しさと業務の予定の伝え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">脅威インテリジェンス</span><span class="lesson__desc">脅威の情報の範囲、IOCとTTPの違い、STIX・TAXIIとTLP、過去の記録との照らし合わせと期限、安全な扱い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">SOCの役割</span><span class="lesson__desc">SOCとCSIRTの違い、知らせを見極める仕事、24時間の監視で決めること、外部のSOCに任せても自社に残る仕事を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch23-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">セキュリティ監視の評価指標</span><span class="lesson__desc">気付くまでの時間、届いている記録、シナリオの覆い方、閉じた理由、見逃しの確かめと、報告の仕方を学び、章全体を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch23-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第23章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch22-summary.html"><small>PREV</small>第22章 章末</a>
+          <a class="next" href="ch23-01.html"><small>NEXT</small>23.1 ログが必要な理由</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

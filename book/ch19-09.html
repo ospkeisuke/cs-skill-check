@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.9 保管期限と安全な廃棄 | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データの保管期限と、安全な廃棄を学びます。データを持ち続けるリスク、個人情報保護法の消去の努力義務、法令・契約・業務から保管期限を決める方法、すべての写しに当てること、消去を止める場合、NIST SP 800-88 Rev. 2の消去の考え方、クラウドとSaaSでの削除と暗号化消去を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.9 保管期限と安全な廃棄</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.9</span>
+        </div>
+        <h1 class="article-hero__title">保管期限と安全な廃棄</h1>
+        <p class="article-hero__lead">6.10では、端末を手放すときに、媒体に合った方法でデータを消すことを学びました。19.8では、誰にも消せないバックアップの保存期間を決めました。データは、いつまでも持っていれば安全というわけではありません。この節では、データをいつまで持つかを決め、要らなくなったデータを、すべての写しを含めて確かに消す方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">持ち続けることにも、リスクがある</a></li>
+            <li><a href="#schedule">保管期限を決める</a></li>
+            <li><a href="#dispose">確かに消す</a></li>
+            <li><a href="#cloud">クラウドとSaaSでの削除</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">持ち続けることにも、リスクがある</h2></div>
+        <div class="article-content">
+          <p>「いつか使うかもしれない」と残したデータは、漏れれば被害になり、バックアップの容量と費用を増やし、探すときの手間にもなります。19.1で見つかった10年以上前の見積書や退職した社員の個人フォルダーは、業務では誰も使っていないのに、ランサムウェアの攻撃者が盗めば脅しの材料になります。<span class="marker">持っていないデータは、漏れません</span>。</p>
+          <p>個人情報保護法も、事業者に、個人データを利用する必要がなくなったときは、遅滞なく消去するよう努めることを求めています（第22条）。ガイドラインは、利用の目的を果たして持つ合理的な理由がなくなった場合などを例に挙げ、ここでいう消去には、データを消すことのほか、特定の個人を識別できないようにすること（19.6）も含むとしています。法令で保存の期間が決められている場合は、その期間は持ち続けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="schedule" aria-labelledby="h-schedule">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-schedule">保管期限を決める</h2></div>
+        <div class="article-content">
+          <p>データの種類ごとに、いつまで持つかを決めたものを<strong>保管期限</strong>と呼び、一覧にしたものを<strong>保管期限の表</strong>と呼びます。保管期限は、次の順で考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-22　保管期限を決めるときに確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">法令で、保存の期間が決まっているか</th><td>法人税では、帳簿と取引の書類を、確定申告書の提出期限の翌日から7年間（欠損金が生じた事業年度などは10年間）保存する。労働基準法では、労働者名簿、賃金台帳などの重要な書類を5年間保存する（当分の間は3年間）</td></tr>
+          <tr><th scope="row">契約で、返却や消去の時期が決まっているか</th><td>取引先との秘密保持の契約で、取引が終わったら図面を返却または消去すると決めている（19.2）</td></tr>
+          <tr><th scope="row">業務で、いつまで要るか</th><td>見積もりから成約しなかった取引の資料、展示会の来場者の情報</td></tr>
+          <tr><th scope="row">本人に伝えた使い道に合っているか</th><td>採用の選考のために受け取った応募書類は、選考が終わった後にいつまで持つか</td></tr>
+          </tbody></table></div>
+          <p>法令の期間は、ここでは例として挙げています。期間の数え始めや対象の書類の範囲は、法令によって細かく決められているため、実際に決めるときは所管の機関の資料や専門家で確かめます。法令の期間は「少なくともこの期間は持つ」という下限で、それを過ぎたら消してよいかは、契約や業務で決めます。</p>
+          <h3 class="article-h3">すべての写しに当てる</h3>
+          <p>保管期限は、元のデータだけでなく、19.1の地図に載せた写しにも当てます。顧客管理のサービスから消しても、書き出した表がファイルサーバーやメールに残っていれば、消したことになりません。バックアップの中の写しは、19.8で決めた世代の期間が過ぎたときに消えます。バックアップの保存期間が保管期限より長い場合は、その間はバックアップに残ることを一覧に書いておきます。委託先に渡したデータは、委託先に消去を依頼し、消したことを確かめます（第34章）。</p>
+          <h3 class="article-h3">消してはいけないときもある</h3>
+          <p>訴訟や行政の調査、インシデントの調査が始まったときは、保管期限を過ぎていても、関係するデータを消さずに残す必要があります。これを<strong>法的な保全</strong>（リーガルホールド）と呼びます。18.11で、公開されていた保存先をすぐに消さずに残したのも、調べるためでした。保管期限の表には、保全を求められたときに自動の削除を止める手順と、止めてよい人を書いておきます。証拠の残し方は第25章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="dispose" aria-labelledby="h-dispose">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-dispose">確かに消す</h2></div>
+        <div class="article-content">
+          <p>6.10の表6-22と表6-23で、消去の方法と、媒体による違いを学びました。組織で消去を進めるときの手引きとして、NISTが媒体の消去のガイドライン（SP 800-88）を公開しています。2025年9月に公開された第2版（Rev. 2）は、2014年の第1版（Rev. 1）を置き換えました。第2版は、一つひとつの作業の手順よりも、組織として消去の仕組み（プログラム）を持つことに重点を移し、媒体ごとの具体的な技法は、IEEE 2883などの規格や組織が認めた基準に従うよう勧めています。暗号化消去については、使える鍵の種類や鍵の消し方の指針を加えています。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-23　媒体の消去の三つの段階（NIST SP 800-88の考え方）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">内容</th><th scope="col">あおば商事での使い分けの例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">消去（Clear）</th><td>利用者が触れられる場所のデータを、ふつうの方法では読み出せないようにする</td><td>「社内」のデータだけが入っていた媒体を、社内で使い回すとき</td></tr>
+          <tr><th scope="row">完全消去（Purge）</th><td>研究所のような技術を使っても、読み出すことが現実的でないようにする。暗号化消去や、製品が備える消去の命令など</td><td>「機密」のデータが入っていた端末や媒体を、手放すとき</td></tr>
+          <tr><th scope="row">破壊（Destroy）</th><td>媒体を物理的に壊し、読み出せず、再び使えないようにする</td><td>「限定」のデータが入っていた媒体や、完全消去を確かめられない媒体</td></tr>
+          </tbody></table></div>
+          <p>段階の日本語の名前は、この資料での訳です。どの段階を選ぶかは、媒体の種類より先に、入っていた<b>データの分類</b>で決めます。そのうえで、媒体に合った技法を選び（6.10）、消去を行ったことの<b>確認</b>と、消去が効いたことの<b>検証</b>を分けて考えます。業者に頼むときは、端末の管理番号と照らし合わせた消去証明書（6.10）を受け取り、保管します。</p>
+          <p>紙の書類も、同じ考え方で扱います。機密以上の書類は、細かく裁断するシュレッダーや、業者の溶解処理を使い、業者に頼んだときは証明の書類を受け取ります。リースで借りた複合機やパソコンは、返す前の消去の方法を契約で確かめます。<b>複合機の記憶装置には、スキャンやコピーした書類の画像が残っていることがあります</b>（13.3）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="cloud" aria-labelledby="h-cloud">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cloud">クラウドとSaaSでの削除</h2></div>
+        <div class="article-content">
+          <p>クラウドやSaaSでは、利用者が記憶装置を取り出して壊すことはできません。利用者にできるのは、決めた手順で削除し、事業者が削除をどう行うかを確かめることです。</p>
+          <p>たとえば、MicrosoftのSharePointの説明では、利用者がごみ箱から完全に削除すると、その内容を暗号化していた鍵も削除し、記憶装置の場所は再び使える状態になります。ただし、すべての内容の写しを、実際の削除から14日間保持するとしています。このように、多くのクラウドの削除は<b>暗号化消去</b>の考え方で行われ、事業者の写しが消えるまでには一定の時間がかかります。18.5で学んだように、利用者が管理する鍵を削除すれば、その鍵で暗号化したデータは読めなくなります。これも、クラウドで利用者が行える暗号化消去です。</p>
+          <p>SaaSの契約を終えるときは、データを取り出す期間、事業者が消す時期と方法、消したことを示す書類が出るかを、契約の前に確かめておきます（18.10のやめ方）。契約の終わりのデータの扱いは、第34章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">保管期限の表と、年に一度の「消す日」</p>
+          <p>情報システム担当者は、データの持ち主の部長たちと、保管期限の表を作りました。法令で保存の期間が決まっている経理と人事の書類は、経理部長と総務部長が、顧問の税理士と社会保険労務士に確かめてから期限を書きました。そのほかの主な行は、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-24　あおば商事の保管期限の表（一部）</caption>
+          <thead><tr><th scope="col">データ</th><th scope="col">持ち主</th><th scope="col">保管期限</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">成約しなかった見積もりの資料</th><td>営業部長</td><td>見積もりの日から3年</td><td>同じ取引先からの再度の見積もりの参考にするため</td></tr>
+          <tr><th scope="row">展示会の来場者の名刺の情報</th><td>営業部長</td><td>最後の連絡から2年</td><td>来場時に伝えた案内の目的を超えないため</td></tr>
+          <tr><th scope="row">採用で不採用になった方の応募書類</th><td>総務部長</td><td>選考の終了から6か月</td><td>問い合わせへの対応のため。応募の案内で本人に伝える</td></tr>
+          <tr><th scope="row">退職した社員の個人フォルダー</th><td>各部長</td><td>退職から3か月</td><td>引き継ぎを確かめる期間</td></tr>
+          <tr><th scope="row">取引先から預かった図面</th><td>営業部長</td><td>契約で決めた時期</td><td>秘密保持の契約で返却か消去を決めているため</td></tr>
+          </tbody></table></div>
+          <p>毎年4月の第1週を「消す日」とし、データの持ち主が、表に従って消す対象を確かめ、担当者と一緒に消して記録を残すことにしました。顧客管理のサービスと名刺管理のサービスでは、期限を過ぎた記録を一覧で書き出す手順を作りました。バックアップには、19.8の1年の世代が終わるまで残ることを、表の注に書きました。調査や訴訟で保全を求められたときは、総務部長が「消す日」の対象から外すことにしました。</p>
+          <p>媒体の消去は、表19-23の使い分けを決まりにし、6.10で選び直した業者の消去証明書を、管理番号と照らし合わせて保管する手順を続けます。リースで借りている本社の複合機は、次の入れ替えの前に、記憶装置の消去の方法と証明書の発行を、保守の業者に確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>持ち続けるデータは、漏えい、費用、手間のもとになる。個人情報保護法は、使う必要がなくなった個人データを遅滞なく消去するよう努めることを求め、識別できないようにすることも消去に含む</li>
+            <li>保管期限は、法令、契約、業務、本人に伝えた使い道の順で確かめて決め、保管期限の表にする。法令の期間は下限で、詳しくは所管の機関や専門家で確かめる</li>
+            <li>保管期限は、書き出した表、メール、バックアップ、委託先のデータなど、すべての写しに当てる。訴訟や調査では、法的な保全で削除を止める</li>
+            <li>NIST SP 800-88 Rev. 2は、組織の消去の仕組みに重点を置き、消去・完全消去・破壊の段階を、データの分類で選び、技法は規格に従う考え方を示している</li>
+            <li>クラウドやSaaSの削除は、多くが暗号化消去の考え方で行われ、事業者の写しが消えるまで時間がかかる。契約を終えるときの消去の方法を、契約の前に確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>保管期限の表<small>retention schedule</small></dt><dd>データの種類ごとに、持ち主、保管期限、理由をまとめた一覧。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>法的な保全<small>legal hold</small></dt><dd>訴訟や調査のために、保管期限を過ぎても関係するデータを消さずに残すこと。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>媒体の消去<small>media sanitization</small></dt><dd>媒体の中のデータを、決めた努力の水準では読み出せないようにすること。消去・完全消去・破壊の段階がある。<span class="terms__ref">→ 6.10を参照</span></dd></div>
+            <div class="terms__item"><dt>暗号化消去<small>cryptographic erase</small></dt><dd>データを暗号化している鍵を確かに消して、データを読めなくする方法。クラウドの削除でも使われる。<span class="terms__ref">→ 6.10を参照</span></dd></div>
+            <div class="terms__item"><dt>消去証明書</dt><dd>業者が、データの消去や媒体の破壊を行ったことを示す書類。管理番号と照らし合わせて保管する。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">データは、いつか使うかもしれないので、保管期限を決めずにできるだけ長く持ち続けるのが最も安全である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　持っていないデータは漏れません。持ち続けるほど、漏えいや費用、手間のもとになります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">保管期限についての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>法令の保存の期間は下限で、それを過ぎてから消すかは、契約や業務で決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>法令の保存の期間を過ぎたら、その日のうちに必ず消さなければならない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>法令で決まっていないデータは、保管期限を決める必要がない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　法令、契約、業務、本人に伝えた使い道の順で確かめて決めます。<a href="#schedule">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">顧客管理のサービスから、保管期限を過ぎた顧客の記録を消しました。ほかに確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>何もない。元のサービスから消したので、完了である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>消した記録を、念のため社員のパソコンに書き出しておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>書き出した表やメールの添付ファイル、委託先に渡したデータなどの写しを確かめ、バックアップに残る期間を記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　保管期限は、すべての写しに当てます。バックアップは世代の期間が過ぎたときに消えます。<a href="#schedule">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NIST SP 800-88の考え方で、媒体の消去の段階を選ぶときに、まず基準にするものとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>媒体の色と大きさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>媒体に入っていたデータの分類（機密性）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>消去にかかる時間の短さだけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　段階はデータの分類で決め、そのうえで媒体に合った技法を選びます。<a href="#dispose">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドやSaaSでの削除についての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>多くは暗号化の鍵を消す考え方で行われ、事業者の写しが消えるまで一定の時間がかかることがあるため、契約の前に削除の方法を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>利用者がごみ箱から消せば、その瞬間に事業者のすべての写しも消える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>クラウドのデータは、利用者が記憶装置を取り出して壊すことができる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　SharePointの例では、完全に削除した後も、すべての内容の写しを14日間保持しています。<a href="#cloud">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>データの保管と廃棄の規程：第32章「セキュリティポリシーと規程」</li>
+              <li>証拠の保全：第25章「デジタルフォレンジック」</li>
+              <li>契約を終えるときのデータの返却と消去：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>保管期限の表には、データの持ち主と期限に加えて、データがどこにあるかも欠かせませんでした。次の節では、データが国の外の事業者やサーバーに置かれるときに確かめることを学び、この章を締めくくります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-4-1（個人情報保護委員会、2026年12月8日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：利用する必要がなくなった個人データを遅滞なく消去する努力義務（第22条）、利用する必要がなくなったときの例、消去に識別できないようにすることを含むこと、法令で保存の期間が決まっている場合</li>
+            <li>「No.5930 帳簿書類等の保存期間」（国税庁 タックスアンサー、令和8年4月1日現在法令等、https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm）：法人の帳簿と書類を確定申告書の提出期限の翌日から7年間保存すること、欠損金額が生じた事業年度などは10年間</li>
+            <li>労働基準法 第109条・第143条（e-Gov法令検索、2026年12月8日確認、https://laws.e-gov.go.jp/law/322AC0000000049）：労働者名簿、賃金台帳などの重要な書類の5年間の保存と、当分の間は3年間とする経過措置</li>
+            <li>「SP 800-88 Rev. 2, Guidelines for Media Sanitization」（NIST、2025年9月、https://csrc.nist.gov/pubs/sp/800/88/r2/final）と「Guidelines for Media Sanitization, Rev. 2」（NIST CSRC、https://csrc.nist.gov/news/2025/guidelines-for-media-sanitization-rev-2）：Rev. 1（2014年12月）を置き換えたこと、消去の仕組み（プログラム）への重点の移動、暗号化消去以外の技法はIEEE 2883などに従うこと、暗号化消去の指針の拡充、消去（Clear）と完全消去（Purge）の考え方</li>
+            <li>「Microsoft 365 SharePoint Data Deletion」（Microsoft Learn、2026年8月31日更新、https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion）：完全な削除で暗号化の鍵も削除すること、実際の削除から14日間の写しの保持</li>
+            <li>CASEは、説明のための架空の会社の例です。保管期限の表の期限は、架空の会社の業務上の判断の例で、法令の期間ではありません。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-08.html"><small>PREV</small>19.8 ランサムウェアに強いバックアップ</a>
+          <a class="next" href="ch19-10.html"><small>NEXT</small>19.10 データ越境とクラウド利用</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

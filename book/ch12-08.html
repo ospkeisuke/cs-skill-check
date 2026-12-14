@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.8 ファイルアップロードの悪用 | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリのファイルのアップロード機能が、サーバーで命令を動かす仕掛け（Webシェル）の設置、ほかの利用者への攻撃、受け取った社員の端末へのマルウェアの持ち込み、容量の使い果たしに使われる仕組みと、種類・名前・大きさ・置き場所・検査を組み合わせた対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.8 ファイルアップロードの悪用</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.8</span>
+        </div>
+        <h1 class="article-hero__title">ファイルアップロードの悪用</h1>
+        <p class="article-hero__lead">プロフィールの写真、履歴書、図面、請求書。多くのWebアプリには、利用者からファイルを受け取る機能があります。12.1では、アップロードされたファイルの名前や種類の表示、中身も、外から届いた値であることを学びました。この節では、ファイルを受け取る機能がどのように悪用されるのかを、サーバー、ほかの利用者、受け取った社員の三つの立場から整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#threats">アップロードで起こること</a></li>
+            <li><a href="#webshell">サーバーで動くファイルを置かれる</a></li>
+            <li><a href="#defend">受け取り方を決める</a></li>
+            <li><a href="#receive">受け取った後の扱い</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="threats" aria-labelledby="h-threats">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-threats">アップロードで起こること</h2></div>
+        <div class="article-content">
+          <p>ファイルのアップロードは、外から届いたものを、そのままサーバーに置く機能です。OWASPのファイルのアップロードの手引きは、悪意のあるファイルによって起こることを、いくつかに分けて示しています。この節では、被害を受ける立場ごとに整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-16　ファイルのアップロードの悪用で起こりうること</caption>
+          <thead><tr><th scope="col">被害を受ける立場</th><th scope="col">起こりうること</th><th scope="col">関係する節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">サーバー</th><td>サーバーで動くプログラムのファイルを置かれ、それを開かれて、外からいつでも命令を送れる仕掛けにされる</td><td>この節、12.6</td></tr>
+          <tr><th scope="row">サーバー</th><td>ファイルを読み込む処理（画像の変換、文書の解析など）の弱点を突かれる。既存のファイルを上書きされる</td><td>12.6、12.7、第13章</td></tr>
+          <tr><th scope="row">サーバー</th><td>非常に大きなファイルや、展開すると大きくなる圧縮ファイルで、容量や処理を使い果たされる</td><td><a href="ch11-04.html">11.4</a></td></tr>
+          <tr><th scope="row">ほかの利用者</th><td>公開されるファイルに、ページとして開くとスクリプトが動く中身を入れられる</td><td>12.4</td></tr>
+          <tr><th scope="row">受け取った社員</th><td>マルウェアを入れた文書や、圧縮ファイルの中のショートカットファイルを置かれ、社員が開いて感染する</td><td><a href="ch10-10.html#routes">10.10</a>、第16章</td></tr>
+          </tbody></table></div>
+          <p>三つ目の立場は見落とされがちです。<span class="marker">フォームから届いたファイルは、メールの添付ファイルと同じく、外から届いたファイル</span>です。メールの添付ファイルには検査の仕組みを用意していても、Webサイトのフォームから届いたファイルは、検査されずに社員の端末で開かれていることがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="webshell" aria-labelledby="h-webshell">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-webshell">サーバーで動くファイルを置かれる</h2></div>
+        <div class="article-content">
+          <p>Webサーバーの多くは、決められた種類のファイルを、そのまま返すのではなく、プログラムとして実行して結果を返します。アップロードされたファイルが、公開されるフォルダーに、そのまま実行される種類の名前で置かれると、攻撃者はそのファイルのURLを開くだけで、サーバーで命令を動かせます。</p>
+          <p>このように、Webサーバーに置かれ、外から命令を受け付けて実行するプログラムを<strong>Webシェル</strong>と呼びます。MITRE ATT&amp;CKでは「Server Software Component: Web Shell」（T1505.003）として、侵入した後にサーバーに居座る（永続化の）技術に分類されています。Webシェルは、アップロードの機能のほか、12.6のOSコマンドインジェクションや、管理画面のソフトウェアの脆弱性などからも置かれます。</p>
+          <p>Webシェルは、普通のWebのリクエストで操作されるため、通信だけを見ても見分けにくいことがあります。<span class="marker">公開されるフォルダーに、作った覚えのないファイルが増えていないか</span>を確かめることが、気付く手がかりになります。ファイルの変更の確かめ方は第23章、見つかったときの対応は第24章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">受け取り方を決める</h2></div>
+        <div class="article-content">
+          <p>OWASP Top 10:2025では、危険な種類のファイルを制限なく受け付けること（CWE-434）は、安全でない設計（A06 Insecure Design）の分類に入っています。誰から、何を、どう受け取るかを、作り始める前の設計の段階で決める問題だという見方です。OWASPの手引きは、一つの対策で十分なものはなく、いくつもの対策を重ねることが大切だとしています。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-17　ファイルのアップロードで確かめること</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">誰が送れるか</th><td>送れる人を、業務に必要な人に限る。ログインした人だけにできないかを検討する。CSRFへの対策をする（12.5）</td></tr>
+          <tr><th scope="row">種類</th><td>受け付ける種類（拡張子）を、業務に必要なものだけの許可リストにする。ファイルの種類の表示（Content-Type）は送る側が決められるため、それだけを信じず、中身からも確かめる</td></tr>
+          <tr><th scope="row">名前</th><td>届いた名前をそのまま使わず、サーバーが作った名前で保存する（12.6、12.7）。元の名前は、表示用の値として別に保存する</td></tr>
+          <tr><th scope="row">大きさ</th><td>ファイルの大きさと、一度に送れる数を制限する</td></tr>
+          <tr><th scope="row">置き場所</th><td>公開されるフォルダーの外か、別のサーバーやストレージに置く。置き場所では、ファイルをプログラムとして実行しない設定にする</td></tr>
+          <tr><th scope="row">取り出し方</th><td>番号から一覧のファイルを選んで返す（12.7）。取り出すたびに、その人が見てよいかを確かめる（12.9）</td></tr>
+          <tr><th scope="row">中身の検査</th><td>マルウェアの検査を行う。文書の中の動く部分を取り除いて作り直す仕組み（CDR）を使える場合もある</td></tr>
+          <tr><th scope="row">処理する部品</th><td>画像の変換や文書の解析に使う部品を、最新に保つ（第13章、第21章）</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>拡張子が「.pdf」のファイルだけを受け付けているので、届くのはPDFだけだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>名前の末尾は、送る側が自由に付けられます。名前の途中にもう一つ拡張子を入れたり、大文字と小文字を混ぜたりして、確認をすり抜ける手口もあります。名前は許可リストで確かめたうえで、サーバーが作った名前に置き換え、中身も確かめ、実行されない場所に置きます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="receive" aria-labelledby="h-receive">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-receive">受け取った後の扱い</h2></div>
+        <div class="article-content">
+          <p>アップロードの機能を守ることは、サーバーを守ることにとどまりません。届いたファイルを社員が開く業務では、<span class="marker">誰が、どの端末で、どう開くかまで決めておく</span>必要があります。</p>
+          <ul class="dot-list">
+          <li>届いたファイルは、検査の仕組みを通してから、社員に渡す</li>
+          <li>文書のマクロや、圧縮ファイルの中の実行できるファイルを開かない決まりを、端末の設定でも支える（<a href="ch10-10.html#routes">10.10</a>、第14章）</li>
+          <li>「図面が開けないので、このソフトで開いてください」といった、送り主からの別の連絡に従ってソフトを入れない（<a href="ch10-03.html">10.3</a>）</li>
+          <li>受け付けた日時、送った人、ファイルの名前と大きさ、検査の結果を記録に残す</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">図面は、誰の端末で開かれるのか</p>
+          <p>新しい見積もり依頼のフォームでは、取引先が図面や仕様書のファイルを付けて送れます。情報システム担当者は、表12-17を使って制作会社と仕様を確かめました。受け付ける種類はPDFと画像の一部だけにし、大きさは1件20MBまでとしました。届いたファイルは、サーバーが作った名前に置き換えて、公開されるフォルダーの外のストレージに置き、プログラムとして実行されない設定にしました。</p>
+          <p>担当者はさらに、受け取った後の流れを営業部と確かめました。これまでは、メールで届いた図面は会社のメールの検査を通っていましたが、フォームから届いたファイルを検査する仕組みはありませんでした。そこで、保存するときにマルウェアの検査を行い、検査を通ったファイルだけを管理画面から取り出せるようにしました。フォームは、マイページにログインした取引先だけが使えるようにし、初めての問い合わせは、ファイルを付けない問い合わせフォームで受け付けることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ファイルのアップロードは、外から届いたものをサーバーに置く機能で、サーバー、ほかの利用者、受け取った社員のそれぞれが狙われる</li>
+            <li>実行される種類のファイルを公開されるフォルダーに置かれると、Webシェルとして外から命令を送られる</li>
+            <li>送れる人、種類、名前、大きさ、置き場所、取り出し方、中身の検査、処理する部品の更新を重ねて守る</li>
+            <li>拡張子やファイルの種類の表示は送る側が決められるため、それだけを信じない</li>
+            <li>フォームから届いたファイルも外から届いたファイルとして、検査し、開き方を決めて、記録に残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ファイルのアップロード<small>File Upload</small></dt><dd>利用者からファイルを受け取り、サーバーに保存する機能。<span class="terms__ref">→ 第20章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Webシェル<small>Web Shell</small></dt><dd>Webサーバーに置かれ、外から命令を受け付けて実行するプログラム（T1505.003）。<span class="terms__ref">→ 第24章・第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>拡張子</dt><dd>ファイル名の末尾の、種類を表す部分。送る側が自由に付けられる。</dd></div>
+            <div class="terms__item"><dt>CDR<small>Content Disarm and Reconstruction</small></dt><dd>文書の中の動く部分を取り除き、ファイルを作り直す仕組み。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アップロードされたファイルで被害を受ける立場として、見落とされやすいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>Webサイトを制作した会社の営業担当者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>インターネットの回線の事業者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>届いたファイルを業務で開く社員</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　フォームから届いたファイルも、メールの添付ファイルと同じく、外から届いたファイルです。<a href="#threats">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">Webサーバーに置かれ、外から命令を受け付けて実行するプログラムを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>Webシェル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>Webhook</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>WAF</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　Webシェルは、アップロードの機能や、OSコマンドインジェクション、管理画面のソフトウェアの脆弱性などから置かれます。<a href="#webshell">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">受け付ける拡張子を「.pdf」だけにしていれば、ファイルの中身や置き場所を確かめる必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　名前は送る側が自由に付けられます。中身の確認、サーバーが作った名前、実行されない置き場所を重ねます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アップロードされたファイルの置き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>届いた名前のまま、公開されるフォルダーに置く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サーバーが作った名前に置き換え、公開されるフォルダーの外の、プログラムとして実行されない場所に置く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>届いた名前のまま、Webアプリの設定ファイルと同じフォルダーに置く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　公開されるフォルダーで実行されると、Webシェルになります。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">フォームから届いた図面を、営業部の社員が自分のパソコンで開いています。最も適切な見直しはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>保存するときにマルウェアの検査を行い、検査を通ったファイルだけを取り出せるようにし、開き方の決まりを端末の設定でも支える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>取引先からのファイルなので、検査は必要ない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社員に「怪しいファイルは開かないように」と伝えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　個人の注意だけに頼らず、検査と端末の設定の仕組みで支えます。<a href="#receive">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フォームから届いたファイルと、メールの添付ファイルの検査：第16章「メールとドメインのセキュリティ」</li>
+              <li>Webシェルが見つかったときの対応：第24章「インシデントレスポンス」</li>
+              <li>文書のマクロなどを動かさない端末の設定：第14章「エンドポイントセキュリティ」</li>
+            </ul>
+            <p>ここまでは、外から届いた値やファイルの扱いの誤りを見てきました。次の節からは、相手が誰で、何をしてよいのかの確認の抜けを突く攻撃を学びます。まずは、認証と認可の不備です。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「File Upload Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html）：悪意のあるファイルで起こること、拡張子の許可リスト、Content-Typeを信じないこと、名前の置き換え、大きさの制限、送れる人の限定、公開するフォルダーの外への保存、番号による取り出し、マルウェアの検査とCDR、部品の更新、CSRFへの対策、対策を重ねること、二重の拡張子や大文字小文字によるすり抜け</li>
+            <li>「Server Software Component: Web Shell」（T1505.003）（MITRE ATT&amp;CK v20.1、2026年10月13日〜、https://attack.mitre.org/techniques/T1505/003/）</li>
+            <li>「A06:2025 Insecure Design」（OWASP Top 10:2025、https://top10.owasp.org/2025/A06_2025-Insecure_Design/）：CWE-434（危険な種類のファイルの無制限のアップロード）がA06に含まれること</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-07.html"><small>PREV</small>12.7 ディレクトリトラバーサル</a>
+          <a class="next" href="ch12-09.html"><small>NEXT</small>12.9 認証・認可の不備</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37.8 セキュリティアーキテクト | 第37章 セキュリティ専門職を知る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="会社やシステムの全体の守りを、要件とリスクから設計し、判断を記録するセキュリティアーキテクトの仕事を、職業として学びます。エンジニアとの違い、要件から始める仕事の流れ、トレードオフを決めて記録すること、レビューで設計を守ること、求められる力を確かめ、あおば商事の担当者が第22章の設計を振り返る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch37-index.html">第37章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch37-index.html">第37章 セキュリティ専門職を知る</a></li>
+          <li aria-current="page">37.8 セキュリティアーキテクト</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第37章 セキュリティ専門職を知る</span>
+          <span class="article-hero__no">SECTION 37.8</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティアーキテクト</h1>
+        <p class="article-hero__lead">第22章では、あおば商事が、出入口の機器の入れ替えの提案書をきっかけに、会社全体の守りを要件から設計し直しました。この節では、その仕事を専門にするセキュリティアーキテクトを見ます。仕組みを入れるエンジニアと、設計するアーキテクトは、何が違うのでしょうか。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">セキュリティアーキテクトとは</a></li>
+            <li><a href="#flow">要件から始める</a></li>
+            <li><a href="#tradeoff">トレードオフを決め、記録する</a></li>
+            <li><a href="#review">レビューで設計を守る</a></li>
+            <li><a href="#aoba">第22章の設計を振り返る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">セキュリティアーキテクトとは</h2></div>
+        <div class="article-content">
+          <p><strong>セキュリティアーキテクト</strong>は、会社やシステムの全体を見て、守るべきことを要件にし、リスクに基づいて、どこに、どの守りを、どう重ねるかを設計し、その判断を記録して保つ仕事です。NICE Frameworkでは、設計と開発の分類の「Cybersecurity Architecture」（企業の構成のあらゆる面で、セキュリティの要件が十分に扱われるようにする役割）が近いワークロールです。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-15　セキュリティエンジニアとセキュリティアーキテクトの違い</caption>
+          <thead><tr><th scope="col"></th><th scope="col">セキュリティエンジニア（37.1）</th><th scope="col">セキュリティアーキテクト</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">主な問い</th><td>この仕組みを、どう入れて、どう保つか</td><td>どこに、どの守りを、なぜ置くか</td></tr>
+          <tr><th scope="row">見る範囲</th><td>一つの層や製品</td><td>会社やシステムの全体と、層の間のつながり</td></tr>
+          <tr><th scope="row">始まり</th><td>決まった設計と、製品の手順</td><td>守るべきことと、リスク（22.1、22.2）</td></tr>
+          <tr><th scope="row">主な成果物</th><td>設定の基準、規則の一覧、変更の記録</td><td>要件、構成と信頼境界の図、設計の判断の記録</td></tr>
+          <tr><th scope="row">時間の幅</th><td>今週と今月</td><td>数年先の入れ替えと、事業の変化</td></tr>
+          </tbody></table></div>
+          <p>二つは、上下ではなく持ち場の違いです。アーキテクトの設計は、エンジニアが入れて保てる形でなければ動きません。多くのアーキテクトは、エンジニアの経験を積んでから、全体の設計に進みます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">要件から始める</h2></div>
+        <div class="article-content">
+          <p>製品の提案書は、製品から始まります。アーキテクトは、<span class="marker">守るべきことから始め、製品は最後に選びます</span>。第22章の流れは、アーキテクトの仕事の流れでもあります。</p>
+          <ol class="steps">
+          <li><div><b>守るべきことを要件にする</b><span>事業の目的、法令と約束、リスクから、満たすべき要件を書く（22.1）。</span></div></li>
+          <li><div><b>リスクと境界を描く</b><span>シナリオを描き、信頼の境界と、境界を越える流れを地図にする（22.2、22.3）。</span></div></li>
+          <li><div><b>守りを重ねる</b><span>一つが破られても次で止まる重ね方と、止まったときの振る舞いを決める（22.4、22.7）。</span></div></li>
+          <li><div><b>記録と鍵を設計する</b><span>後で調べられる記録と、鍵と証明書の持ち方を決める（22.8、22.9）。</span></div></li>
+          <li><div><b>製品を選ぶ</b><span>要件に照らして、製品と事業者を比べる（22.11）。</span></div></li>
+          <li><div><b>経営層に説明し、決めてもらう</b><span>費用、効果、残るリスクを一枚にして、受け入れるリスクを決めてもらう（22.12）。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tradeoff" aria-labelledby="h-tradeoff">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tradeoff">トレードオフを決め、記録する</h2></div>
+        <div class="article-content">
+          <p>設計には、どれかを取ればどれかが減る選択がつきものです。守りを強めれば使いにくくなり、二重にすれば費用が増え、一つの仕組みにまとめれば管理は楽になる一方で集中のリスクが生まれます（17.6）。アーキテクトの仕事の中心は、こうした<b>トレードオフ</b>を、会社の目的に照らして決めることです。</p>
+          <p>決めたことは、理由と一緒に記録します。第22章であおば商事が作った「設計の判断の記録」は、何を、どの案と比べて、なぜ選び、どのリスクを残したかを書いたものでした。記録があれば、数年後に担当者が替わっても、設計の意図を失わずに見直せます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">「なぜ、こうしなかったのか」も残す</p>
+          <p>設計の判断の記録には、選んだ案だけでなく、<span class="marker">選ばなかった案と、選ばなかった理由</span>を残します。後から「なぜ二重にしなかったのか」と問われたとき、費用と残るリスクを比べて決めたことを示せます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">レビューで設計を守る</h2></div>
+        <div class="article-content">
+          <p>設計は、作った後の変更で崩れていきます。新しいサービスを入れる、つなぎ方を変える、例外を足すたびに、最初の意図から少しずつ離れます。アーキテクトは、<strong>セキュリティレビュー</strong>（22.10）で、新しい案件や大きな変更が要件と境界に合っているかを、作る前に確かめます。</p>
+          <ul class="dot-list">
+          <li>どの要件に関わるか。満たせない要件はあるか</li>
+          <li>どの信頼境界を越えるか。新しい境界ができるか</li>
+          <li>止まったときにどう振る舞うか。記録は残るか</li>
+          <li>残るリスクは何か。誰が受け入れるか</li>
+          </ul>
+          <p>アーキテクトには、ネットワーク、ID、クラウド、アプリケーションにまたがる広い知識（第38章）と、技術のわからない経営層と現場の両方に説明する力（第39章）が要ります。経験を積んだアーキテクトは、会社全体のセキュリティを率いる仕事（37.11、第41章）に進むこともあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">第22章の設計を振り返る</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「提案書は製品から始まり、設計は要件から始まる」</p>
+          <p>担当者は、第22章で作った「あおば商事のセキュリティ要件 第1版」（SR-01〜SR-08）と「設計の判断の記録」を読み返し、そのときに誰がアーキテクトの仕事をしていたかを確かめました。要件と信頼境界の地図を描いたのは担当者と相談先で、導入業者は、決まった案Bに沿って機器の構成と設定を考えるエンジニアの仕事をしていました。</p>
+          <p>相談先の設計の担当者は、担当者に言いました。「導入業者の最初の提案書は、機種と速さと値段から始まっていました。それは、製品を売る会社としては自然なことです。でも、何を守るための機器かを決めるのは、製品を売る会社ではありません。要件の持ち主が御社であることが、いちばん大事です」</p>
+          <p>担当者は、表37-2のセキュリティアーキテクトの行に、「担当者が相談先の助言を受けて担う。あおば商事に残るのは、要件と設計の判断の記録の持ち主であること、新しい案件のレビューを行うこと、残るリスクを社長に決めてもらうこと」と書きました。そして、マイページで計画しているカードの支払い（33.9）について、公開を判断する前に、要件と信頼境界の地図に照らしたレビューを行う予定を、四半期ごとの見直しの議題に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティアーキテクトは、全体を見て、守るべきことを要件にし、リスクに基づいて守りの置き方を設計し、判断を記録して保つ仕事である</li>
+            <li>エンジニアとアーキテクトは上下ではなく持ち場の違いで、問い、見る範囲、始まり、成果物、時間の幅が違う</li>
+            <li>アーキテクトは、守るべきことから始め、製品は最後に選ぶ</li>
+            <li>設計の中心はトレードオフを決めることで、選ばなかった案と理由も含めて記録する</li>
+            <li>設計は変更で崩れていくため、セキュリティレビューで新しい案件や大きな変更を作る前に確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティアーキテクト<small>security architect</small></dt><dd>全体を見て、守るべきことを要件にし、リスクに基づいて守りの置き方を設計し、判断を記録して保つ仕事。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>トレードオフ<small>trade-off</small></dt><dd>どれかを取ればどれかが減る選択。守りの強さ、使いやすさ、費用、集中のリスクなどの間で生じる。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>設計の判断の記録</dt><dd>何を、どの案と比べて、なぜ選び、どのリスクを残したかを書いた記録。</dd></div>
+            <div class="terms__item"><dt>セキュリティレビュー<small>security review</small></dt><dd>新しい案件や大きな変更が、要件と信頼境界に合っているかを、作る前に確かめること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュリティアーキテクトの主な問いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>この製品の設定画面のどこを押せばよいか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>今週、どの端末の更新が止まっているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どこに、どの守りを、なぜ置くか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　設定の手順や、今週の状態を保つことは、主にエンジニアの持ち場です。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">セキュリティアーキテクトは、まず製品を選び、その製品に合わせて守るべきことを決める。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　守るべきことを要件にすることから始め、製品は最後に、要件に照らして選びます。<a href="#flow">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">設計の判断の記録に、選んだ案だけでなく残しておくとよいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>選ばなかった案と、選ばなかった理由</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>提案した事業者の担当者の感想</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>社員全員の名前</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　後から「なぜこうしなかったのか」と問われたときに、比べて決めたことを示せます。<a href="#tradeoff">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">営業部が、新しいクラウドサービスを使って取引先と図面をやりとりしたいと言ってきました。アーキテクトの役割の人が、契約の前に行うこととして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>便利そうなので、すぐに契約してもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>要件と信頼境界に照らしたセキュリティレビューを行い、残るリスクと受け入れる人を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>契約して使い始めてから、問題が起きたら考える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　設計は変更で崩れていくため、作る前、入れる前に確かめます。<a href="#review">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">相談先の設計の担当者が「いちばん大事」と言ったことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>導入業者の提案書の機種を必ず選ぶこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>機器の値段をできるだけ下げること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>要件の持ち主が、あおば商事であること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　何を守るための機器かを決めるのは、製品を売る会社ではありません。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>要件から始める設計：<a href="ch22-01.html">22.1 セキュリティ要件の定義</a>、<a href="ch22-10.html">22.10 セキュリティレビュー</a></li>
+              <li>経営層への説明：<a href="ch22-12.html">22.12 経営層への設計説明</a></li>
+              <li>ネットワーク設計の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>次の節では、設計とエンジニアの仕事の両方を、クラウドの上で担うクラウドセキュリティ担当者の仕事を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NICE Framework」のワークロールの一覧（CISA NICCS、2026年12月11日確認、https://niccs.cisa.gov/tools/nice-framework）：Cybersecurity Architecture、Enterprise Architecture の説明</li>
+            <li>表37-15は、この資料で整理したものです。設計の進め方は第22章の参考資料によります。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-07.html"><small>PREV</small>37.7 マルウェアアナリスト</a>
+          <a class="next" href="ch37-09.html"><small>NEXT</small>37.9 クラウドセキュリティ担当者</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

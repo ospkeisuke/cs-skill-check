@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.4 既知の脆弱性と未知の脆弱性 | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="公表されて修正や回避策がある既知の脆弱性と、まだ見つかっていない、または一部の人しか知らない未知の脆弱性の違い、見つかった脆弱性が提供元と調整されて公表されるまでの流れ、日本の情報セキュリティ早期警戒パートナーシップ、脆弱性に気付いたときの届け出と、Webサイトの運営者が連絡の窓口を用意する方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.4 既知の脆弱性と未知の脆弱性</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.4</span>
+        </div>
+        <h1 class="article-hero__title">既知の脆弱性と未知の脆弱性</h1>
+        <p class="article-hero__lead">脆弱性には、すでに知られていて、修正の方法もわかっているものと、まだ誰にも知られていないものがあります。どちらなのかによって、守る側にできることが変わります。この節では、二つの違いを整理し、見つかった脆弱性が、どのような流れで提供元に伝えられ、利用者に知らされるのかを学びます。あなたが脆弱性に気付いたときの行動も確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#known">既知の脆弱性</a></li>
+            <li><a href="#unknown">未知の脆弱性</a></li>
+            <li><a href="#disclosure">見つかった脆弱性が、公表されるまで</a></li>
+            <li><a href="#report">脆弱性に気付いたとき、知らせを受けるとき</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="known" aria-labelledby="h-known">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-known">既知の脆弱性</h2></div>
+        <div class="article-content">
+          <p><strong>既知の脆弱性</strong>は、すでに公表されている脆弱性です。多くの場合、提供元から修正の版や回避策が出ています。修正が出た後に悪用される脆弱性は、修正から何日目かという意味で、<b>Nデイ脆弱性</b>と呼ばれることがあります。</p>
+          <p>既知の脆弱性は、守る側が手を打てる脆弱性です。しかし、攻撃者にとっても都合のよい点があります。公表された情報と修正の中身から、どこに弱点があるのかがわかり、修正を当てていない相手を探せば済むからです（6.1）。</p>
+          <p>Mandiant（Google Cloud）が、2023年に公表され、実際に悪用された138件の脆弱性を分析した報告では、修正の後に初めて悪用された41件のうち、56%は修正の公開から1か月以内に悪用されていました。<span class="marker">修正が出たら、当てるまでの日数が、そのまま狙われる期間になります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="unknown" aria-labelledby="h-unknown">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-unknown">未知の脆弱性</h2></div>
+        <div class="article-content">
+          <p><strong>未知の脆弱性</strong>は、まだ公表されていない脆弱性です。誰が知っているかによって、いくつかの状態に分けられます。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-6　脆弱性を誰が知っているかと、守る側にできること</caption>
+          <thead><tr><th scope="col">状態</th><th scope="col">知っている人</th><th scope="col">守る側にできること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">まだ見つかっていない</th><td>誰も知らない</td><td>攻撃対象領域を減らす、権限を絞る、記録を残すなど、特定の脆弱性によらない守り</td></tr>
+          <tr><th scope="row">発見者と提供元が調整中</th><td>発見者、提供元、調整機関</td><td>同上。公表と修正に備えて、情報の受け取り方と更新の手順を整えておく</td></tr>
+          <tr><th scope="row">攻撃者が先に知り、悪用している</th><td>攻撃者（提供元は知らないこともある）</td><td>同上。いつもと違う動きに気付く仕組み。これがゼロデイ脆弱性の状態（13.5）</td></tr>
+          <tr><th scope="row">公表された（既知になった）</th><td>誰でも</td><td>修正や回避策を当てる。当てる前に入られていないかを確かめる（13.9、13.10）</td></tr>
+          </tbody></table></div>
+          <p>未知の脆弱性は、個別に直すことができません。そのため、<span class="marker">特定の脆弱性によらない守り</span>を重ねておくことが、未知の脆弱性への備えになります。攻撃対象領域を減らすこと（9.7）、入られても広がらないようにすること（1.8、第14章、第15章）、いつもと違う動きに気付くこと（第23章）がそれにあたります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="disclosure" aria-labelledby="h-disclosure">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-disclosure">見つかった脆弱性が、公表されるまで</h2></div>
+        <div class="article-content">
+          <p>脆弱性を見つけた人が、すぐにインターネットで公表すると、修正が出る前に攻撃者に使われるおそれがあります。そこで、発見者が提供元に知らせ、修正の準備ができてから公表する、という進め方が広く取られています。これを<strong>調整された開示</strong>（coordinated vulnerability disclosure）と呼びます。</p>
+          <p>日本では、経済産業省の告示「ソフトウエア製品等の脆弱性関連情報に関する取扱規程」（平成29年経済産業省告示第19号、最終改正は令和6年）に基づく<strong>情報セキュリティ早期警戒パートナーシップ</strong>という仕組みがあります。届け出の受付機関はIPA、製品の開発者との調整機関はJPCERT/CCです。関係者が守る手順は、「情報セキュリティ早期警戒パートナーシップガイドライン」にまとめられており、2026年10月に2026年版が公開されました。</p>
+          <ol class="steps">
+          <li><div><b>発見者が届け出る</b><span>ソフトウェア製品の脆弱性も、Webサイトで動くWebアプリの脆弱性も、IPAに届け出られます。</span></div></li>
+          <li><div><b>調整機関が開発者に連絡する</b><span>ソフトウェア製品の場合は、JPCERT/CCが製品の開発者に連絡し、公表の日程などを調整します。Webサイトの場合は、IPAが運営者に連絡します。</span></div></li>
+          <li><div><b>開発者や運営者が対策を準備する</b><span>脆弱性を確かめ、修正の版や回避策を準備します。</span></div></li>
+          <li><div><b>対策とともに公表する</b><span>ソフトウェア製品の脆弱性は、対策の情報とともに、JVN（13.7）などで公表されます。</span></div></li>
+          <li><div><b>利用者が対策を当てる</b><span>利用者は、公表された情報をもとに、自社が影響を受けるかを判断し、対策を当てます（13.9）。</span></div></li>
+          </ol>
+          <p>経済産業省、IPA、JPCERT/CC、国家サイバー統括室は、2025年9月、脆弱性を見つけた人に、IPAへ届け出ること、正当な理由がない限り<b>脆弱性関連情報</b>を第三者に開示しないことを、あらためて呼びかけました。ここでいう脆弱性関連情報には、脆弱性の性質や特徴だけでなく、検証の方法や攻撃の方法も含まれます。報道機関やSNSでの発信にも、公表前の情報を慎重に扱うよう求めています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">脆弱性に気付いたとき、知らせを受けるとき</h2></div>
+        <div class="article-content">
+          <p>日常の業務の中で、ほかの会社のWebサイトや、使っている製品の不備に気付くことがあります。9.10と12.9で学んだとおり、<span class="marker">自分で確かめようとせず、知らせる</span>ことが原則です。</p>
+          <ul class="dot-list">
+          <li>それ以上、操作したり、値を書き換えて試したりしない。見えてしまったほかの人の情報を、保存したり人に見せたりしない</li>
+          <li>会社の業務の中で気付いたときは、まず情報システム担当者に伝える</li>
+          <li>提供元や運営者に連絡の窓口があれば、そこに知らせる。わからない場合や、連絡がつかない場合は、IPAの届け出の窓口に届け出る</li>
+          <li>公表前の情報を、SNSや社外の人に話さない</li>
+          </ul>
+          <p>逆に、自社がWebサイトの運営者として、外から知らせを受ける側になることもあります。Webサイトに、脆弱性の連絡の窓口を示しておくと、気付いた人が知らせやすくなります。そのための書き方の一つに、RFC 9116（2022年4月）が定める<b>security.txt</b>があります。Webサイトの決まった場所（/.well-known/security.txt）に、連絡先と、情報の有効期限などを書いたファイルを置きます。RFC 9116は、このファイルを置いても、診断や試験を許したことにはならないと明記しています。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>「脆弱性を見つけて知らせるため」「善意で確かめるため」という目的でも、許可なくほかの人のシステムを調べたり、他人のIDとパスワードでログインしたりすることは許されません。不正アクセス禁止法などの法律に触れるおそれがあります（<a href="ch09-10.html">9.10</a>、第33章）。気付いた時点で手を止めて、知らせます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">知らせを受ける窓口を用意する</p>
+          <p>情報システム担当者は、リニューアルしたWebサイトについて、外から不備を知らされたときの受け取り方が決まっていないことに気付きました。お問い合わせのフォームに届いても、営業部が見積もりの問い合わせと一緒に処理してしまうおそれがあります。</p>
+          <p>担当者は、制作会社と相談して、Webサイトに脆弱性の連絡の窓口のページとsecurity.txtを置き、届いた知らせは情報システム担当者と制作会社の両方に届くようにしました。受け取ったら3営業日以内に受け取ったことを返事し、制作会社と内容を確かめることにしました。IPAから連絡があった場合も、同じ手順で対応します。</p>
+          <p>社内には、「ほかの会社のサービスで不備に気付いても、自分で試さずに、情報システム担当者に伝える」という決まりを、社内の相談の窓口の案内に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>既知の脆弱性は、公表され、修正や回避策が出ていることが多い。修正の後は、当てていない相手が狙われるため、当てるまでの日数が狙われる期間になる</li>
+            <li>未知の脆弱性は、誰が知っているかで状態が分かれる。個別に直せないため、特定の脆弱性によらない守りを重ねて備える</li>
+            <li>見つかった脆弱性は、発見者が提供元に知らせ、修正の準備ができてから公表する、調整された開示で扱われる</li>
+            <li>日本では、IPAが届け出を受け付け、JPCERT/CCが開発者と調整する、情報セキュリティ早期警戒パートナーシップの仕組みがある</li>
+            <li>脆弱性に気付いたら、自分で確かめずに知らせる。運営者の側は、連絡の窓口を用意して、知らせを受け取れるようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>既知の脆弱性</dt><dd>すでに公表され、多くの場合は修正や回避策が出ている脆弱性。修正の後に悪用されるものはNデイ脆弱性とも呼ぶ。</dd></div>
+            <div class="terms__item"><dt>未知の脆弱性</dt><dd>まだ公表されていない脆弱性。誰にも見つかっていないもの、調整中のもの、攻撃者だけが知るものがある。<span class="terms__ref">→ 13.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>調整された開示<small>coordinated vulnerability disclosure</small></dt><dd>発見者が提供元に知らせ、修正の準備ができてから公表する進め方。</dd></div>
+            <div class="terms__item"><dt>情報セキュリティ早期警戒パートナーシップ</dt><dd>経済産業省の告示に基づき、IPAが届け出を受け付け、JPCERT/CCが開発者と調整する日本の仕組み。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>security.txt</dt><dd>Webサイトの決まった場所に置き、脆弱性の連絡先などを示すファイル。RFC 9116で定められている。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">既知の脆弱性について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>修正が公開された後、修正を当てていない相手が狙われやすくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>公表されているので、攻撃者はもう使わない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>修正が出ていないものだけを指す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　公表された情報と修正の中身から、弱点の場所が推測できるため、当てるまでの期間が狙われます。<a href="#known">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">まだ見つかっていない脆弱性への備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>脆弱性が公表されるまで、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>公表された脆弱性の修正だけを当てる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>攻撃対象領域を減らし、権限を絞り、いつもと違う動きに気付けるようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　個別に直せないため、特定の脆弱性によらない守りを重ねます。<a href="#unknown">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">情報セキュリティ早期警戒パートナーシップでの役割の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>届け出の受付：JPCERT/CC　開発者との調整：警察庁</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>届け出の受付：IPA　開発者との調整：JPCERT/CC</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>届け出の受付：製品の販売店　開発者との調整：IPA</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　経済産業省の告示で、受付機関はIPA、調整機関はJPCERT/CCと定められています。<a href="#disclosure">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先のWebサイトで、URLの番号を変えると別の会社の情報が見えそうだと気付きました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>本当に見えるかを、番号をいくつか変えて確かめてから知らせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>見つけたことをSNSで知らせて、注意を呼びかける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>それ以上試さず、社内の情報システム担当者に伝え、運営者の窓口かIPAに知らせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　善意でも、許可なく確かめることは許されません。公表前の情報を人に広めることも控えます。<a href="#report">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性の届け出と法律：第33章「法令・規格・コンプライアンス」</li>
+              <li>許可を得た脆弱性の診断：第28章「脆弱性診断」</li>
+            </ul>
+            <p>未知の脆弱性の中で、最も守りにくいのは、攻撃者が先に知り、修正が出る前から悪用しているものです。次の節では、このゼロデイ脆弱性を詳しく学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「How Low Can You Go? An Analysis of 2023 Time-to-Exploit Trends」日本語版「どこまで短くなるのか？2023 年の脆弱性悪用までの時間の傾向分析」（Mandiant、Google Cloud ブログ、2024年10月16日、https://cloud.google.com/blog/ja/topics/threat-intelligence/time-to-exploit-trends-2023）：138件の分析、Nデイ脆弱性の定義、修正の後に悪用された41件のうち56%が1か月以内</li>
+            <li>「脆弱性関連情報の届出受付」（独立行政法人情報処理推進機構（IPA）、2026年12月7日確認、https://www.ipa.go.jp/security/vuln/report/index.html）：届け出の対象、受付機関と調整機関、取扱規程（平成29年経済産業省告示第19号、最終改正令和6年経済産業省告示第93号）、運営者に直接届け出られること</li>
+            <li>「Weekly Report 2026-10-07号」（JPCERT/CC、JPCERT-WR-2026-1007、2026年10月7日、https://www.jpcert.or.jp/wr/2026/wr261007.html）：「情報セキュリティ早期警戒パートナーシップガイドライン」2026年版の公開</li>
+            <li>「国内における脆弱性関連情報を取り扱う全ての皆様へ – 情報セキュリティ早期警戒パートナーシップガイドラインに則した対応に関するお願い –」（経済産業省、IPA、JPCERT/CC、国家サイバー統括室、2025年9月9日、https://www.jpcert.or.jp/press/2025/PR20250909_notice1.html）：脆弱性関連情報の定義、IPAへの届け出と第三者に開示しないことのお願い</li>
+            <li>「RFC 9116: A File Format to Aid in Security Vulnerability Disclosure」（IETF、2022年4月、https://www.rfc-editor.org/rfc/rfc9116.html）：security.txtの形式と置き場所、試験を許したことにはならないこと（5.5）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-03.html"><small>PREV</small>13.3 設定ミス</a>
+          <a class="next" href="ch13-05.html"><small>NEXT</small>13.5 ゼロデイ脆弱性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

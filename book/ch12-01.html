@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.1 Webアプリケーションの構造 | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリケーションを、ブラウザー、Webサーバー、アプリケーション、データベース、ファイルの置き場所、外部のサービスに分けて見直し、外から値が届く入口と信頼境界、攻撃者が狙う場所と、作らない会社が確かめることを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.1 Webアプリケーションの構造</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.1</span>
+        </div>
+        <h1 class="article-hero__title">Webアプリケーションの構造</h1>
+        <p class="article-hero__lead">4.1と4.2では、Webアプリケーションが利用者の入力を受け取り、プログラムで処理し、データベースを読み書きする仕組みであることを学びました。第12章では、この仕組みそのものを狙う攻撃を学びます。最初の節では、攻撃を学ぶための地図として、Webアプリケーションの部品と、外から値が届く入口、信頼の境目を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#parts">Webアプリケーションを作る部品</a></li>
+            <li><a href="#inputs">外から値が届く入口</a></li>
+            <li><a href="#boundary">信頼境界という考え方</a></li>
+            <li><a href="#targets">攻撃者は何を狙うのか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">Webアプリケーションを作る部品</h2></div>
+        <div class="article-content">
+          <p><strong>Webアプリケーション</strong>は、リクエストのたびにプログラムが中身を作る、動的なWebの仕組みです（<a href="ch04-01.html#dynamic">4.1</a>）。この章では、以下「Webアプリ」と呼びます。顧客管理のクラウドサービス、ネットショップ、会社のWebサイトの問い合わせフォームや管理画面も、Webアプリです。</p>
+          <p>4.2の図4-2では、Webアプリを四つの層で表しました。攻撃を考えるときは、これに、ファイルの置き場所と、外部のサービスを加えて見ます。</p>
+          <figure class="figure">
+          <figcaption><span>図12-1</span>Webアプリの部品と、信頼境界</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:1"><b>ブラウザー（利用者の端末）</b><span>画面を表示し、JavaScriptを動かす。利用者が自由に操作でき、送るリクエストも作り変えられる</span></div>
+          <div class="layer" style="--lv:2"><b>Webサーバー</b><span>インターネットからのリクエストを受け付ける窓口。ここが外と内の境目になる</span></div>
+          <div class="layer" style="--lv:3"><b>アプリケーション</b><span>リクエストの値を受け取り、データベースやファイル、OSの機能、外部のサービスに頼んで、結果を作る</span></div>
+          <div class="layer" style="--lv:4"><b>データベース・ファイルの置き場所</b><span>顧客や注文のデータ、アップロードされたファイル、設定ファイル</span></div>
+          <div class="layer" style="--lv:5"><b>外部のサービス・内部の仕組み</b><span>APIでつながるクラウドサービス、メールの送信、クラウドの管理用の窓口など</span></div>
+          </div>
+          <p class="figure__note">1と2の間が、利用者が操作できる側と、作る側が管理する側の境目です。アプリケーションは、境目の外から届いた値を使って、4と5に頼みごとをします。</p>
+          </figure>
+          <p>どの部品も、作り方や設定を誤ると攻撃の入口になります。<span class="marker">攻撃者が狙うのは、部品そのものより、部品と部品の間の受け渡し</span>です。アプリケーションが、外から届いた値を、データベースへの命令、HTMLのページ、OSのコマンド、ファイルの場所、別のサーバーへのリクエストに入れるとき、その値の扱いを誤ると、攻撃者の意図どおりに動いてしまいます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="inputs" aria-labelledby="h-inputs">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-inputs">外から値が届く入口</h2></div>
+        <div class="article-content">
+          <p>Webアプリへの入力は、画面の入力欄だけではありません。4.2で学んだように、リクエストは利用者が自由に作り変えられます。そのため、<span class="marker">リクエストの中のすべての部分が、外から届く値</span>です。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-1　Webアプリに外から届く値</caption>
+          <thead><tr><th scope="col">届く場所</th><th scope="col">例</th><th scope="col">見落とされやすい理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">URLのパスとパラメーター</th><td><code>/products?keyword=pen</code>、<code>/mypage/quotes/1043</code></td><td>画面の入力欄ではないため、利用者が変えないと思われやすい</td></tr>
+          <tr><th scope="row">フォームの値</th><td>入力欄、選択肢、画面に表示されない隠しの値</td><td>選択肢や隠しの値は、画面の操作では変えられないが、リクエストでは変えられる</td></tr>
+          <tr><th scope="row">ヘッダーとCookie</th><td>ブラウザーの種類、参照元、Cookieの値（<a href="ch04-04.html#cookie">4.4</a>）</td><td>ブラウザーが自動で付けるため、利用者が書けないと思われやすい</td></tr>
+          <tr><th scope="row">アップロードされたファイル</th><td>ファイルの名前、種類の表示、中身</td><td>名前や種類の表示も、送る側が決められる</td></tr>
+          <tr><th scope="row">APIのリクエスト</th><td>JSONの項目と値（<a href="ch04-05.html#webapi">4.5</a>）</td><td>画面からは使われない項目も、送れば届く</td></tr>
+          <tr><th scope="row">外部のサービスから受け取るデータ</th><td>連携しているサービスのAPIの返事、Webhookの知らせ</td><td>相手を信頼して、確かめずに使いやすい（12.12）</td></tr>
+          </tbody></table></div>
+          <p>一度データベースに保存された値も、もとは外から届いた値です。保存した後に別の画面で表示するときも、外から届いた値として扱います（12.4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="boundary" aria-labelledby="h-boundary">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-boundary">信頼境界という考え方</h2></div>
+        <div class="article-content">
+          <p>管理する人や、信頼できる度合いが変わる境目を、<strong>信頼境界</strong>と呼びます。図12-1では、ブラウザーとWebサーバーの間が、最もわかりやすい信頼境界です。境界の外から届いたものは、確かめるまでは信頼しません。</p>
+          <p>信頼境界は、一つだけではありません。アプリケーションとデータベースの間、自社のWebアプリと連携先のクラウドサービスの間、一般の利用者の機能と管理者の機能の間にもあります。この章の攻撃の多くは、次のどちらかの形で、境界の確認の抜けを突きます。</p>
+          <ul class="dot-list">
+          <li><b>値の扱いの誤り</b>：境界の外から届いた値が、内側では命令や場所として働いてしまう（12.2〜12.8、12.11）</li>
+          <li><b>確認の抜け</b>：境界を越えるときに、相手が誰で、何をしてよいのかを確かめていない（12.5、12.9、12.10、12.12）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>HTTPSで暗号化しているWebサイトなら、Webアプリへの攻撃は防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>HTTPSが守るのは、ブラウザーとサーバーの間の通り道です（<a href="ch08-09.html">8.9</a>）。攻撃者の送ったリクエストも、HTTPSで暗号化されて正しく届きます。届いた値をどう扱うかは、Webアプリの作り方の問題です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="targets" aria-labelledby="h-targets">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-targets">攻撃者は何を狙うのか</h2></div>
+        <div class="article-content">
+          <p>Webアプリへの攻撃は、9.2で学んだ攻撃者の目的に結びつきます。MITRE ATT&amp;CKでは、インターネットに公開されたWebアプリなどの弱点を突いて入り込むことを「Exploit Public-Facing Application」（T1190、戦術は初期アクセス）と呼んでいます。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-2　Webアプリへの攻撃で起こりうること</caption>
+          <thead><tr><th scope="col">狙い</th><th scope="col">起こりうること</th><th scope="col">損なわれる性質</th><th scope="col">主に扱う節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">データを読む</th><td>顧客の名簿や、ほかの利用者の情報を抜き取る</td><td>機密性</td><td>12.3、12.7、12.9、12.12</td></tr>
+          <tr><th scope="row">利用者になりすます</th><td>ログインした利用者として、本人の意図しない操作をさせる</td><td>機密性、完全性</td><td>12.4、12.5、12.10</td></tr>
+          <tr><th scope="row">中身を書き換える</th><td>Webサイトを改ざんし、偽サイトへの転送や、入力を盗む命令を仕込む（<a href="ch07-06.html">7.6</a>、<a href="ch10-06.html">10.6</a>）</td><td>完全性</td><td>12.4、12.8</td></tr>
+          <tr><th scope="row">サーバーを足場にする</th><td>サーバーで命令を動かし、社内やクラウドの内側へ進む</td><td>すべて</td><td>12.6、12.8、12.11</td></tr>
+          <tr><th scope="row">止める・使い込む</th><td>重い処理を大量に頼み、サービスを止めたり、利用料を増やしたりする（<a href="ch11-04.html">11.4</a>）</td><td>可用性</td><td>12.12</td></tr>
+          </tbody></table></div>
+          <p>攻撃は、人が一つずつ試すとは限りません。公開されているWebサイトには、よく知られた弱点を自動で探すリクエストが、会社の規模に関係なく届きます（<a href="ch11-05.html">11.5</a>）。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>この章では、攻撃の仕組みを、守るための範囲で説明します。自分が管理していない、または許可を得ていないWebサイトに、この章の攻撃に当たる入力を試してはいけません。法律に触れるおそれがあります（第33章）。自社のWebサイトでも、委託先が運用している場合は、契約と許可の範囲を確かめます。確かめる方法は、第27章と第28章で学びます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">リニューアルの構成を、図に描いてみる</p>
+          <p>あおば商事は、制作会社の提案で、Webサイトのリニューアルを進めています。新しいサイトでは、取引先がログインして見積もり依頼の履歴と見積書を見られるマイページ、図面や仕様書のファイルを付けて送れる見積もり依頼のフォーム、受注管理のクラウドサービスとAPIでつないだ注文の状況の表示が加わります。</p>
+          <p>情報システム担当者は、提案書の画面のイメージだけでは何を確かめればよいかわからないため、図12-1の形で構成を描き直しました。すると、今のサイトにはなかった、ログインする利用者、アップロードされたファイルの置き場所、外部のサービスとのつなぎ目が増えることがわかりました。担当者は、表12-1を使って入口を書き出し、それぞれをこの章の節で確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Webアプリは、ブラウザー、Webサーバー、アプリケーション、データベースとファイルの置き場所、外部のサービスで構成される</li>
+            <li>攻撃者が狙うのは、部品と部品の間で、外から届いた値を受け渡すところである</li>
+            <li>URL、フォーム、ヘッダー、Cookie、ファイル、APIの項目など、リクエストのすべてが外から届く値である</li>
+            <li>信頼境界を越えるときに、値の扱いを誤るか、相手と権限の確認が抜けると、攻撃が成り立つ</li>
+            <li>HTTPSは通り道を守るが、届いた値の扱いは守らない。許可のないWebサイトに攻撃の入力を試さない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>Webアプリケーション</dt><dd>リクエストのたびにプログラムが中身を作る、動的なWebの仕組み。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>信頼境界<small>Trust Boundary</small></dt><dd>管理する人や、信頼できる度合いが変わる境目。外から届いたものは、確かめるまで信頼しない。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>外から届く値</dt><dd>URL、フォーム、ヘッダー、Cookie、ファイル、APIの項目など、利用者が作り変えられるリクエストの中身。</dd></div>
+            <div class="terms__item"><dt>Exploit Public-Facing Application</dt><dd>MITRE ATT&amp;CKで、公開されたWebアプリなどの弱点を突いて入り込む技術（T1190）。<span class="terms__ref">→ 第13章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Webアプリに外から届く値として、利用者が作り変えられないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>URLのパラメーター</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>サーバーの中で、アプリケーションが自分で作った値</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>Cookieとヘッダー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　URL、フォーム、ヘッダー、Cookie、ファイル、APIの項目は、どれも利用者が作り変えられます。<a href="#inputs">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">HTTPSで通信を暗号化しているWebサイトでは、届いた入力の扱いを誤っても、攻撃は成り立たない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　HTTPSが守るのは通り道です。攻撃者のリクエストも暗号化されて正しく届きます。<a href="#boundary">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">管理する人や信頼できる度合いが変わる境目で、外から届いたものを確かめるまで信頼しない場所を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>信頼境界</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>攻撃対象領域</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>同一オリジンポリシー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ブラウザーとWebサーバーの間のほか、アプリとデータベース、自社と連携先の間にもあります。<a href="#boundary">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Webアプリへの攻撃と、損なわれる性質の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>Webサイトの改ざん：可用性だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>顧客の名簿の抜き取り：完全性だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>重い処理を大量に頼んでサービスを止める：可用性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　名簿の抜き取りは機密性、改ざんは完全性を損ないます。<a href="#targets">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のWebサイトに、ログインするマイページ、ファイルのアップロード、外部サービスとのAPIの連携が加わります。リニューアルの確認として、最初に行うこととして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>構成を部品に分けて描き、外から値が届く入口とつなぎ目を書き出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>画面のデザインを確かめれば、セキュリティも確かめたことになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>制作会社が作るので、あおば商事は何も確かめない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　新しい機能が加わると、入口とつなぎ目が増えます。入口を書き出すと、確かめることがわかります。<a href="#targets">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Webアプリの設計と、信頼境界の考え方：第20章「安全な設計と開発」、第22章「セキュリティアーキテクチャ」</li>
+              <li>公開されたWebアプリの弱点と、脆弱性の情報：第13章「脆弱性とエクスプロイト」</li>
+              <li>許可を得てWebアプリを確かめる方法：第28章「脆弱性診断」</li>
+            </ul>
+            <p>攻撃の多くは、外から届いた値の扱いの誤りから始まります。次の節では、届いた値を確かめる入力値検証と、その役割の範囲を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Exploit Public-Facing Application」（T1190）（MITRE ATT&amp;CK v20.1、2026年10月13日〜、https://attack.mitre.org/techniques/T1190/）：公開されたアプリの弱点を突く初期アクセスの技術</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：ウェブアプリケーションの脆弱性の種類</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-index.html"><small>PREV</small>第12章 Webアプリケーション攻撃</a>
+          <a class="next" href="ch12-02.html"><small>NEXT</small>12.2 入力値検証の重要性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

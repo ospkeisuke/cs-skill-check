@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20.2 セキュア開発ライフサイクル | 第20章 安全な設計と開発 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュア開発ライフサイクルを学びます。開発の段階ごとのセキュリティの活動、NISTのSSDFの四つのグループ、短い周期で作り直す開発での進め方、頼む側が発注と契約に段階ごとの活動と成果物を書き込む方法を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch20-index.html">第20章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch20-index.html">第20章 安全な設計と開発</a></li>
+          <li aria-current="page">20.2 セキュア開発ライフサイクル</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第20章 安全な設計と開発</span>
+          <span class="article-hero__no">SECTION 20.2</span>
+        </div>
+        <h1 class="article-hero__title">セキュア開発ライフサイクル</h1>
+        <p class="article-hero__lead">20.1では、守りを設計に入れることを学びました。しかし、設計だけを正しくしても、書き方の誤り、部品の弱さ、運用の間に見つかる脆弱性は残ります。この節では、企画から運用までの段階ごとに、セキュリティの活動を決めておく考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">段階ごとに、守りの活動を置く</a></li>
+            <li><a href="#ssdf">NISTのSSDF</a></li>
+            <li><a href="#agile">短い周期の開発で回す</a></li>
+            <li><a href="#contract">頼む側が、契約に書くこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">段階ごとに、守りの活動を置く</h2></div>
+        <div class="article-content">
+          <p>ソフトウェアは、企画、要件の定義、設計、実装、試験、公開、運用という段階を通って作られ、使われます。この流れを<strong>ソフトウェア開発ライフサイクル</strong>（Software Development Life Cycle：SDLC）と呼びます。<strong>セキュア開発ライフサイクル</strong>は、その段階ごとに、セキュリティの活動と、誰がそれを行うかを決めておく考え方です。</p>
+          <p>NISTの安全な開発の枠組み（SSDF）は、多くの開発の進め方は、セキュリティを詳しく扱っていないため、安全な開発の実践を、それぞれの進め方に加える必要があると説明しています。<span class="marker">特定の進め方を置き換えるのではなく、今の進め方に活動を組み込む</span>という考え方です。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-3　開発の段階と、セキュリティの主な活動</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">主な活動</th><th scope="col">この章の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">企画・要件</th><td>扱うデータと重さ、誰が何をしてよいかの表、守りの要件（ASVSの項目など）、作らないものを決める</td><td>20.1</td></tr>
+          <tr><th scope="row">設計</th><td>データの流れと信頼境界を描き、脅威を洗い出して対応を決める。共通の仕組み（認証、認可、記録）の作りを決める</td><td>20.3、20.6、20.7</td></tr>
+          <tr><th scope="row">実装</th><td>安全な書き方の決まりに沿って書く。シークレットをコードに書かない。部品を選ぶ</td><td>20.4、20.5、20.8、20.12</td></tr>
+          <tr><th scope="row">確かめる</th><td>書いた人以外のレビュー、自動の検査、権限の表に沿った試験</td><td>20.9、20.10</td></tr>
+          <tr><th scope="row">公開</th><td>部品の一覧（SBOM）を作る。初めの設定を確かめる。許可と範囲を決めた診断を受ける</td><td>20.11、第28章</td></tr>
+          <tr><th scope="row">運用</th><td>脆弱性の情報を受け取り、部品を更新する。記録を見る。見つかった不備を、設計と決まりに戻す</td><td>20.12、第13章、第23章</td></tr>
+          </tbody></table></div>
+          <p>最後の段階の「戻す」が大切です。運用で見つかった不備を、その場で直して終わりにせず、同じ種類の不備を作らないように、設計の確認項目や書き方の決まりに戻します。こうして段階が輪になって回ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ssdf" aria-labelledby="h-ssdf">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ssdf">NISTのSSDF</h2></div>
+        <div class="article-content">
+          <p><strong>SSDF</strong>（Secure Software Development Framework）は、NISTが公開しているSP 800-218で示された、安全な開発の実践の枠組みです。確認時点の最新の確定版は、2022年2月の第1.1版です。2025年12月17日には、新しい実践などを加えた第1.2版の案（SP 800-218 Rev. 1）が公開されています。SSDFは、作る側が出荷するソフトウェアの脆弱性を減らし、見逃した脆弱性が悪用されたときの影響を小さくし、原因を断って再発を防ぐことを目的にしています。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-4　SSDFの四つのグループ（第1.1版）</caption>
+          <thead><tr><th scope="col">グループ</th><th scope="col">英語の名前</th><th scope="col">内容の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">PO 組織の準備</th><td>Prepare the Organization</td><td>開発のセキュリティの要件と役割を決める。教育する。道具と開発の環境を整える</td></tr>
+          <tr><th scope="row">PS ソフトウェアの保護</th><td>Protect the Software</td><td>コードを許可のない変更から守る。出荷するものを確かめられるようにする。版ごとに残す</td></tr>
+          <tr><th scope="row">PW よく守られたソフトウェアを作る</th><td>Produce Well-Secured Software</td><td>リスクに合わせた設計、設計の見直し、部品の選定、安全な書き方、レビューと検査、安全な初めの設定</td></tr>
+          <tr><th scope="row">RV 脆弱性への対応</th><td>Respond to Vulnerabilities</td><td>脆弱性を見つけて受け付ける。評価して直す。根本の原因を分析して、同じ種類を防ぐ</td></tr>
+          </tbody></table></div>
+          <p>グループの日本語の名前は、この本での訳です。SSDFは、作る側と頼む側の<b>共通の言葉</b>として使えることも目的に挙げています。頼む側は、調達や契約の話し合いで、「この実践をどう行っているか」を作る側に尋ねる手がかりにできます。</p>
+          <p>ほかにも、MicrosoftのSDL（Security Development Lifecycle）は、設計、コード、ビルドと配備、運用の各段階でリスクが生じるとして、十の主な実践を示しています。英国の国家サイバーセキュリティセンター（NCSC）の安全な開発と配備の手引きは、自社の開発だけでなく、委託先の開発の成熟度を測るためにも使える八つの原則を示しています。資料によって分け方は違いますが、段階ごとに活動を置く考え方は共通しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="agile" aria-labelledby="h-agile">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-agile">短い周期の開発で回す</h2></div>
+        <div class="article-content">
+          <p>多くのWebアプリは、一度に全部を作るのではなく、数週間ごとに小さく作って公開し、作り直していきます。こうした進め方では、最初に一度だけ大きな設計の見直しをしても、すぐに古くなります。</p>
+          <ul class="dot-list">
+          <li><b>変更ごとに小さく</b>：新しい機能や大きな変更のたびに、その部分だけの脅威の洗い出し（20.3）を短い時間で行う</li>
+          <li><b>終わりの条件に入れる</b>：「レビューを通った」「自動の検査で重大なものがない」「権限の表の試験が通った」を、機能が終わったと言える条件に加える</li>
+          <li><b>自動にできるものは自動に</b>：検査や部品の確認は、変更のたびに動く仕組みに組み込む（20.10、第21章）</li>
+          <li><b>人の判断が要るものは残す</b>：設計の見直し、権限の表の変更、例外の承認は、自動にせず人が決める</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>セキュリティの活動を加えると開発が遅くなるので、公開の直前にまとめて行うのがいちばん速い。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>直前にまとめると、見つかった不備の直しが公開の日を押し出します。あおば商事の第1期では、公開が1か月遅れました（12.13）。段階ごとの小さな確かめに分けると、一回ごとの手間は小さく、作り直しも少なくなります。開発の速さと守りの両立は、第21章で詳しく学びます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="contract" aria-labelledby="h-contract">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-contract">頼む側が、契約に書くこと</h2></div>
+        <div class="article-content">
+          <p>作る側に段階ごとの活動を求めるなら、頼む側は、それを発注と契約に書き、成果物として受け取る形にします。口頭の約束や「配慮すること」の一行では、終わったかどうかを誰も確かめられません。</p>
+          <ol class="steps">
+          <li><div><b>要件を、番号の付いた項目で書く</b><span>OWASPのASVS（12.13）は、要件ごとに番号が付き、契約で求める要件の基準として使えます。たとえば「v5.0.0-1.2.5」は、5.0.0の版のOSコマンドインジェクションの対策の要件を指します。版を付けて書くと、後で番号が変わっても指すものがずれません。</span></div></li>
+          <li><div><b>段階ごとの成果物を決める</b><span>脅威の洗い出しの結果、権限の表と試験の結果、自動の検査の結果と対応、部品の一覧などを、いつ受け取るかを決めます。</span></div></li>
+          <li><div><b>変えるときの手順を決める</b><span>要件を満たせないときや、例外を作るときに、誰が承認するかを決めます。</span></div></li>
+          <li><div><b>公開の後の分担を決める</b><span>部品の更新、脆弱性の知らせを受けたときの返事の期限、事故のときの連絡を決めます（13.7、第34章）。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">第2期の発注に、段階ごとの約束を書く</p>
+          <p>情報システム担当者は、相談先のセキュリティ会社と制作会社と3社で打ち合わせを開き、第2期の発注書に付ける「開発のセキュリティの取り決め」の案を作りました。制作会社は、自社の進め方を変えずに、表20-5の活動を組み込めることを確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-5　あおば商事の第2期の、段階ごとの取り決め</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">制作会社が行うこと</th><th scope="col">あおば商事が受け取るもの</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">企画・要件</th><td>あおば商事と、データの分類と権限の表を確かめる。ASVSのレベル1の項目と、表12-28の確認項目から、当てる要件を選ぶ</td><td>要件の一覧（版を付けた項目の番号）</td></tr>
+          <tr><th scope="row">設計</th><td>3社で脅威の洗い出しを行う（20.3）</td><td>脅威と対応の一覧</td></tr>
+          <tr><th scope="row">実装・確かめる</th><td>書いた人以外がレビューして反映する。自動の検査を変更のたびに動かす。権限の表に沿った試験を作る</td><td>検査の結果と、重大なものへの対応の記録。権限の試験の結果</td></tr>
+          <tr><th scope="row">公開</th><td>部品の一覧を作る。初めの設定を確かめる。診断事業者の診断を受け、見つかったものを直す</td><td>部品の一覧、診断の報告書と直した記録</td></tr>
+          <tr><th scope="row">運用</th><td>部品の脆弱性の知らせに、使っているかどうかを2営業日以内に返事する。毎月の更新と記録を報告する</td><td>月次の報告（13.7の確認票の項目）</td></tr>
+          </tbody></table></div>
+          <p>公開の前の診断は、第1期と同じく続けます。社長には、「最後の診断」を、段階ごとの確かめの最後の一つにすると説明しました。取り決めの費用は、第1期で公開を遅らせた1か月の影響と比べて判断してもらうことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュア開発ライフサイクルは、企画から運用までの段階ごとに、セキュリティの活動と担う人を決め、今の開発の進め方に組み込む考え方である</li>
+            <li>運用で見つかった不備は、その場で直すだけでなく、設計の確認項目や書き方の決まりに戻し、段階を輪にして回す</li>
+            <li>NISTのSSDF（SP 800-218、確定版は第1.1版、第1.2版は案）は、組織の準備、ソフトウェアの保護、よく守られたソフトウェアを作る、脆弱性への対応の四つのグループで実践を示し、作る側と頼む側の共通の言葉にもなる</li>
+            <li>短い周期の開発では、変更ごとに小さく確かめ、終わりの条件に入れ、自動にできるものは自動にし、人の判断が要るものは残す</li>
+            <li>頼む側は、番号と版の付いた要件、段階ごとの成果物、変えるときの手順、公開の後の分担を、発注と契約に書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュア開発ライフサイクル<small>Secure Development Lifecycle</small></dt><dd>開発の段階ごとに、セキュリティの活動と担う人を決めておく考え方。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SSDF<small>Secure Software Development Framework</small></dt><dd>NISTのSP 800-218で示された、安全な開発の実践の枠組み。四つのグループで実践を示す。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SDL<small>Security Development Lifecycle</small></dt><dd>Microsoftが示す、開発の各段階にセキュリティの実践を組み込む進め方。</dd></div>
+            <div class="terms__item"><dt>ASVS<small>Application Security Verification Standard</small></dt><dd>Webアプリのセキュリティの要件と検証の基準を番号付きでまとめたOWASPの資料。版を付けて要件を指す。<span class="terms__ref">→ 12.13を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュア開発ライフサイクルの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>今の開発の進め方を生かし、段階ごとにセキュリティの活動と担う人を組み込む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>今の開発の進め方をすべてやめ、セキュリティのための別の進め方に置き換える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>公開の直前に、セキュリティの確認をまとめて一度だけ行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　SSDFも、特定の進め方を置き換えるのではなく、それぞれの進め方に実践を加えると説明しています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">SSDFのグループと内容の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>PO：脆弱性を受け付けて直す　RV：教育と道具を整える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>PS：リスクに合わせた設計と安全な書き方　PW：コードを許可のない変更から守る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>PW：リスクに合わせた設計と安全な書き方　RV：脆弱性を受け付けて直し、根本の原因を断つ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　POは組織の準備、PSはソフトウェアの保護、PWはよく守られたソフトウェアを作る、RVは脆弱性への対応です。<a href="#ssdf">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">数週間ごとに作り直す開発では、最初に一度だけ大きな設計の見直しをすれば、その後は確かめなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　変更ごとに小さく確かめ、終わりの条件に入れます。最初の見直しは、すぐに古くなります。<a href="#agile">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">契約でASVSの要件を指すときに、「v5.0.0-1.2.5」のように版を付けて書く理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>版を付けないと、ASVSを使う許可が得られないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>版によって要件の番号が変わることがあり、版を付けると指すものがずれないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>版を付けると、要件を満たさなくてもよくなるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　OWASPは、番号は版の間で変わることがあるため、版を付けた形で参照するよう勧めています。<a href="#contract">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">社長が「最後に診断すれば十分だ」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>診断は役に立たないので、やめて開発の途中の確認だけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>診断で見つかったものは、公開の後に時間をかけて直せばよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>診断は続けるが、段階ごとの確かめの最後の一つとし、企画、設計、実装の段階でも成果物を受け取る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　診断で見つかるのは作り終えた後です。段階ごとに確かめると、作り直しが少なくなります。<a href="#contract">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>開発と運用をつなぐ自動の仕組み：第21章「DevSecOps」</li>
+              <li>委託先の評価と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>開発者向けの教育：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>段階の中で、最も早く、最も効き目が大きいのが設計の段階の確かめです。次の節では、作る前に攻撃の道筋を洗い出す脅威モデリングを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-218, Secure Software Development Framework (SSDF) Version 1.1」（NIST、2022年2月、https://csrc.nist.gov/pubs/sp/800/218/final）：多くの開発の進め方がセキュリティを詳しく扱っていないこと、実践を各進め方に組み込むこと、目的、調達での共通の言葉</li>
+            <li>「SP 800-218 Rev. 1 (Draft), Secure Software Development Framework (SSDF) Version 1.2」（NIST、2025年12月17日公開の案、https://csrc.nist.gov/pubs/sp/800/218/r1/ipd）：新しい実践などを加えた案（確認時点で案の段階）</li>
+            <li>「Microsoft Security Development Lifecycle Practices」（Microsoft、2026年12月8日確認、https://www.microsoft.com/en-us/securityengineering/sdl/practices）：十の主な実践、設計・コード・ビルドと配備・運用の各段階</li>
+            <li>「Secure development and deployment guidance」（英国 National Cyber Security Centre、2026年12月8日確認、https://www.ncsc.gov.uk/collection/developers-collection）：自社と委託先の開発を評価するための八つの原則</li>
+            <li>「OWASP Application Security Verification Standard」（OWASP Foundation、ASVS 5.0.0、2025年5月30日公開、https://asvs.owasp.org/）：要件の番号の形式、版を付けた参照の形（v5.0.0-1.2.5の例）、契約での利用</li>
+            <li>グループの日本語の名前は、この本での訳です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch20-01.html"><small>PREV</small>20.1 セキュリティ・バイ・デザイン</a>
+          <a class="next" href="ch20-03.html"><small>NEXT</small>20.3 脅威モデリング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

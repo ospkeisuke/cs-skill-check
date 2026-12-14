@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="実験環境を本番から分ける理由、仮想マシンの構築、スナップショット、検証用ネットワーク、攻撃対象環境とログ収集環境の準備、安全なツール管理、実験データの取り扱い、法的・倫理的な注意点を、守りを安全に試して確かめる視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+            <li aria-current="page">第27章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第7部 実践的なセキュリティテスト</span>
+          <span class="ch-hero__chapter">CHAPTER 27</span>
+        </div>
+        <h1 class="ch-hero__title">セキュリティ検証環境の構築</h1>
+        <p class="ch-hero__lead">第26章までに、検知ルールは検証用の環境で確かめてから有効にし、訓練でシステムを動かすときは検証の場所を使い、PoCや検体は業務の端末で扱わないと、何度も学びました。第27章から始まる第7部では、守りを実際に試して確かめる方法を学びます。その最初のこの章では、試す場所そのものを作ります。本番から何を分けるか、仮想マシンとスナップショットをどう使うか、通信がどこまで届くようにするか、試す相手と記録を集める仕組みをどう用意するか、道具とデータをどう管理するか、そして、法令と許可と倫理の範囲の中でどう使うかを学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「仮想マシンなら、消せば元通りだ」</h2>
+          <p>第26章の解析報告書の振り返りから次の四半期、あおば商事の相談先との見直しの議題は「これから何を、どこで試すか」でした。相談先は、次の段階として、Webサイトと社内の機器の脆弱性診断（第28章）と、手口を再現して検知と対応を確かめる演習（第30章）を提案していました。その前に、担当者は、検知ルールの確かめや更新の試しに使う検証環境を、きちんと作りたいと考えていました。表26-7でも、担当者は「検体を使わない検証の環境で学ぶ」と決めていました。</p>
+          <p>担当者が検証環境の案を話し始めると、社長は言いました。「余っているパソコンに仮想マシンを入れれば、今日にでもできるだろう。仮想マシンなら、中で何をしても、消せば元通りだ。わざわざ決まりを作るほどのことではない」。</p>
+          <p>担当者は、これまでAB-06などの確かめに使ってきた「検証用の環境」が、実際には何につながり、誰のアカウントで動き、何が入っているのかを、説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>本番の業務と第三者に影響を与えず、確かめた結果を信じられるように、守りや手口を試す場所を作るには、何をどう分け、何の上にどう作り、どう元に戻し、どこまでつなぎ、何を記録し、何を持ち込み、どんな決まりのもとで使えばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>試す場所の三つの種類と、ネットワーク・アカウント・データ・管理の四つを本番から分ける理由を説明できる</li>
+            <li>検証の専用のホストに、役割を一つにした仮想マシンを作り、共有の機能を絞り、スナップショットで戻せることと戻せないことを区別できる</li>
+            <li>閉じた検証用のネットワークを設計し、届かないことを、自分たちが管理する範囲だけで確かめられる</li>
+            <li>試す相手と記録を集める仕組みを、本番の秘密と本物のデータを持ち込まずに用意し、本番の監視と混ぜずに記録を残せる</li>
+            <li>道具とデータを台帳で管理し、法令、管理する者の承諾、クラウドの事業者の決まり、社内の承認、倫理の範囲で検証環境を使える</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-08.html">第2章 2.8 仮想化とコンテナ</a></li>
+              <li><a href="ch09-10.html">第9章 9.10 攻撃者視点で考える重要性</a></li>
+              <li><a href="ch13-08.html">第13章 13.8 PoCとエクスプロイト</a></li>
+              <li><a href="ch15-01.html">第15章 15.1 ネットワーク分離</a></li>
+              <li><a href="ch19-06.html">第19章 19.6 マスキングと匿名化</a></li>
+              <li><a href="ch23-02.html">第23章 23.2 OS・ネットワーク・アプリのログ</a></li>
+              <li><a href="ch23-07.html">第23章 23.7 検知ルール</a></li>
+              <li><a href="ch24-13.html">第24章 24.13 インシデント対応訓練</a></li>
+              <li><a href="ch26-02.html">第26章 26.2 安全な解析環境</a></li>
+              <li><a href="ch26-11.html">第26章 26.11 検知ルールへの反映</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch27-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">実験環境を分離する理由</span><span class="lesson__desc">試す場所が要る理由、隔離した実験環境・ステージング・本番の中で範囲を絞った試しの違い、本番から分ける四つのものを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">仮想マシンの構築</span><span class="lesson__desc">検証の専用のホストの条件、ハイパーバイザーの置き方、仮想マシンを作る手順と台帳、共有の機能を絞る理由、評価版とライセンスを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">スナップショット</span><span class="lesson__desc">基準の状態から試して戻す使い方、メモリを含むものと含まないものの違い、バックアップにならない理由と、戻せないものを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">検証用ネットワーク</span><span class="lesson__desc">仮想のスイッチの種類と届く範囲、閉じた形からの設計、インターネットにつなぐときの決め方、届かないことの確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">攻撃対象環境の準備</span><span class="lesson__desc">試す相手の種類、本番に似せるものと持ち込まないもの、練習用の脆弱なアプリの注意、無害な試しの材料、テスト用のアカウントを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ログ収集環境の準備</span><span class="lesson__desc">検証で集める記録、Sysmonの機能と限界、記録を外に集めて本番の監視と混ぜない理由、検証の記録票を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">安全なツール管理</span><span class="lesson__desc">道具そのもののリスク、公式の入手元とハッシュ値と署名の確かめ、道具の台帳、置き場所と受け渡しと廃棄を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">実験データの取り扱い</span><span class="lesson__desc">データを選ぶ順番、架空のデータの作り方、検証の結果に含まれる情報の扱い、持ち込みから廃棄までの流れを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch27-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">法的・倫理的な注意点</span><span class="lesson__desc">検証に関わる法令の要点、「自分たちが管理するもの」の範囲とクラウドの事業者の決まり、会社の決まり、倫理の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch27-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第27章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-summary.html"><small>PREV</small>第26章 章末</a>
+          <a class="next" href="ch27-01.html"><small>NEXT</small>27.1 実験環境を分離する理由</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

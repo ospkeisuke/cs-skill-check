@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.10 定期的なアクセス権レビュー | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="決めた権限が今も正しいかを定期的に確かめるアクセス権のレビューを学びます。権限がずれていく理由、何を、誰が、どの頻度で確かめるか、形だけの承認にしない進め方と手順、結果の記録の残し方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.10 定期的なアクセス権レビュー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.10</span>
+        </div>
+        <h1 class="article-hero__title">定期的なアクセス権レビュー</h1>
+        <p class="article-hero__lead">17.2から17.9で、アカウントの作り方、権限の決め方、強い権限の扱い、入口の条件を整えました。しかし、会社は毎月動いています。異動、新しいSaaS、急ぎの例外、新しい連携アプリ。決めたときに正しかった権限も、時間とともにずれていきます。この節では、そのずれを見つけて直す、定期的なアクセス権のレビューを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">権限は、放っておくとずれる</a></li>
+            <li><a href="#what">何を、誰が、どの頻度で</a></li>
+            <li><a href="#howto">形だけの承認にしない</a></li>
+            <li><a href="#record">結果から、手順を直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">権限は、放っておくとずれる</h2></div>
+        <div class="article-content">
+          <p><strong>アクセス権のレビュー</strong>（access review）は、誰が、何に、どの権限を持っているかの一覧を、決めた人が定期的に確かめ、要らなくなったものを外す取り組みです。棚卸しとも呼ばれます。2.6では異動や退職した人の許可が残る問題を、14.7では端末の上の権限の膨張を、それぞれ定期的に見直すことを学びました。</p>
+          <p>手順をどれほど整えても、ずれは生まれます。</p>
+          <ul class="dot-list">
+          <li>異動のときに、前の役割の権限を外し忘れる（17.4）</li>
+          <li>期限を付けずに付けた例外が残る</li>
+          <li>外部の利用者の契約が終わっても、知らせが届かない（17.7）</li>
+          <li>社員が許可した連携アプリが増える（17.8）</li>
+          <li>役割の中身そのものが、仕事の変化に合わなくなる（17.3）</li>
+          </ul>
+          <p>NISTのSP 800-53 Rev. 5は、アカウントの管理（AC-2）の中で、アカウントが決めた要件に合っているかを決めた頻度で見直すことを、最小権限（AC-6）の強化策（AC-6(7)）として、役割に付けた権限を決めた頻度で見直し、必要なら付け直したり外したりすることを挙げています。<span class="marker">レビューは、手順の抜けを後から拾う、最後の網</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">何を、誰が、どの頻度で</h2></div>
+        <div class="article-content">
+          <p>すべての権限を同じ頻度で確かめる必要はありません。影響の大きいものほど、短い間隔で確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-20　レビューの対象と、確かめる人、頻度の例</caption>
+          <thead><tr><th scope="col">対象</th><th scope="col">確かめる人</th><th scope="col">頻度の例</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">特権の資格と、緊急用のアカウント（17.5）</th><td>総務部長と相談先</td><td>四半期ごと</td><td>資格を持つ人が今も必要か。有効にした記録に、理由のないものがないか。緊急用のアカウントが使えるか</td></tr>
+          <tr><th scope="row">顧客の情報を持つSaaSの権限</th><td>各部の部長</td><td>半年ごと</td><td>部下の役割が、表17-6のとおりか。異動した人の古い役割が残っていないか</td></tr>
+          <tr><th scope="row">ファイルサーバーと共有のフォルダー</th><td>フォルダーの持ち主の部署</td><td>半年ごと</td><td>見られる人が、今の部署の人だけか</td></tr>
+          <tr><th scope="row">外部の利用者</th><td>招いた社員</td><td>四半期ごとと、契約の終了のとき</td><td>今も作業をしているか。期限は契約に合っているか</td></tr>
+          <tr><th scope="row">連携アプリと人以外のID</th><td>情報システム担当者と、それぞれの持ち主</td><td>四半期ごと</td><td>使われているか。範囲は使い道に見合うか。持ち主がわかるか</td></tr>
+          <tr><th scope="row">使われていないアカウント</th><td>情報システム担当者</td><td>毎月</td><td>最後のログインから決めた期間（たとえば60日）を超えたものがないか</td></tr>
+          </tbody></table></div>
+          <p>ここで大切なのは、<b>確かめる人</b>です。情報システム担当者は、どの社員がどの顧客を担当し、どのフォルダーが要るかを知りません。業務を知る上長やデータの持ち主が確かめ、情報システム担当者は一覧を用意して、結果のとおりに外す役割を担います。17.1で見たように、IAMは、業務の決定をシステムに写し続ける仕組みです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="howto" aria-labelledby="h-howto">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-howto">形だけの承認にしない</h2></div>
+        <div class="article-content">
+          <p>レビューでよく起きるのが、確かめる人が、一覧を見ずに「すべて承認」を押してしまうことです。数百行の一覧を渡されれば、無理もありません。形だけの承認を防ぐには、確かめる人の負担を減らす工夫が必要です。</p>
+          <ul class="dot-list">
+          <li><b>前回からの違いを示す</b>：全部ではなく、前回から増えた権限、例外、異動した人を先に示す</li>
+          <li><b>使われ方を添える</b>：最後に使った日を並べる。長く使われていない権限は、外す候補として示す</li>
+          <li><b>判断を小さくする</b>：役割の単位で示し、「この人は、この役割で正しいか」を問う（17.3）</li>
+          <li><b>返事がないときの扱いを決める</b>：期限までに返事のない権限をどうするか（外す、上の人に回す）を、あらかじめ決めておく</li>
+          </ul>
+          <p>IDの仕組みには、レビューを助ける機能があるものもあります。たとえば、MicrosoftのMicrosoft Entra IDのアクセスレビューは、グループやアプリへの割り当て、管理者の役割を対象に、毎週、毎月、四半期ごと、毎年などの間隔で、確かめる人に知らせを送って承認や拒否を求められると説明しています。製品がなくても、一覧を表計算のファイルで配り、返事を記録する方法で始められます。</p>
+          <ol class="steps">
+          <li><div><b>一覧を出す</b><span>IDの仕組みと各SaaSから、利用者、役割、最後に使った日を書き出し、前回との違いを付けます。</span></div></li>
+          <li><div><b>確かめる人に渡す</b><span>部署やフォルダーの持ち主ごとに分け、期限を付けて渡します。</span></div></li>
+          <li><div><b>判断を受け取る</b><span>「必要」「外す」「わからない」で返してもらい、「外す」の理由と、「必要」のうち例外の理由を残します。</span></div></li>
+          <li><div><b>外して、確かめる</b><span>情報システム担当者が外し、外したことを一覧で確かめます。</span></div></li>
+          <li><div><b>記録を残す</b><span>誰が、いつ、何を確かめ、何を外したかを残します。監査や取引先からの質問票（9.5）にも使えます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="record" aria-labelledby="h-record">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-record">結果から、手順を直す</h2></div>
+        <div class="article-content">
+          <p>レビューで外した権限は、どこかの手順の抜けを示しています。外すだけで終わらせず、<span class="marker">なぜ残っていたかを分類し、手順を直す</span>と、次のレビューの量が減ります。異動で残っていたなら17.11の手順を、例外で残っていたなら期限の付け方を、新しいSaaSで抜けていたなら17.2の使い始めの手続きを見直します。</p>
+          <p>レビューの記録は、権限が正しく管理されていることを示す証拠にもなります。監査や法令への対応での使い方は、第33章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>アクセス権のレビューは、情報システム担当者が一人で一覧を見て行えばよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>情報システム担当者には、その権限が業務に必要かどうかがわかりません。業務を知る上長やデータの持ち主が判断し、情報システム担当者は一覧の用意と、結果に沿った変更、記録を担います。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">初めてのレビューで外れた権限</p>
+          <p>情報システム担当者は、15.11で表15-24の「まだ足りないこと」に書いた「権限の定期的な見直し」を、まず顧客管理のクラウドサービスとファイルサーバーで始めました。部長ごとに、部下の名前、役割、最後に使った日の一覧を表計算のファイルで配り、2週間の期限で返事をもらいました。</p>
+          <p>返事をもとに、顧客管理のサービスで9件、ファイルサーバーで14件の権限を外しました。多くは、異動した社員の前の部署のフォルダーと、急ぎの案件のために付けたまま残っていた例外でした。担当者は、残っていた理由を「異動」「例外」「新しいSaaS」「わからない」に分けて社長に報告し、異動の手順（17.11）と、例外に期限を付ける手順を直しました。営業所の部長からは、最初は「全部要る」と返事がありましたが、最後に使った日を並べて相談すると、半年以上使われていない権限を外すことに同意してくれました。</p>
+          <p>レビューは、表17-20の頻度で予定に入れ、特権と連携アプリと外部の利用者は、13.11で決めた四半期ごとの相談先との見直しで一緒に確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>アクセス権のレビューは、誰が何にどの権限を持つかを、決めた人が定期的に確かめ、要らなくなったものを外す取り組みで、手順の抜けを拾う最後の網である</li>
+            <li>影響の大きいもの（特権、外部の利用者、連携アプリ）ほど短い間隔で確かめる</li>
+            <li>確かめるのは業務を知る上長やデータの持ち主。情報システム担当者は一覧の用意、変更、記録を担う</li>
+            <li>前回からの違い、最後に使った日、役割の単位で示し、返事がないときの扱いを決めて、形だけの承認を防ぐ</li>
+            <li>外した権限が残っていた理由を分類し、手順を直す。記録は監査や質問票の証拠にもなる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>アクセス権のレビュー<small>access review</small></dt><dd>誰が何にどの権限を持つかを、決めた人が定期的に確かめ、要らなくなったものを外す取り組み。棚卸しとも呼ぶ。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>形だけの承認<small>rubber-stamping</small></dt><dd>確かめる人が、一覧を確かめずにすべてを承認してしまうこと。</dd></div>
+            <div class="terms__item"><dt>データの持ち主<small>data owner</small></dt><dd>そのデータを誰が使ってよいかを、業務の立場で判断する責任を持つ人や部署。<span class="terms__ref">→ 第19章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>最後に使った日<small>last used</small></dt><dd>アカウントや権限が最後に使われた日。外す候補を見つける手がかりになる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">入社、異動、退職の手順を整えれば、定期的なアクセス権のレビューは要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　手順を整えても、例外や知らせの遅れでずれは生まれます。レビューは、手順の抜けを拾う最後の網です。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">営業部の社員の顧客管理のSaaSの権限が今も必要かを判断する人として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>社員本人</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>情報システム担当者だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>業務を知る営業部の部長</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　業務を知る上長やデータの持ち主が判断し、情報システム担当者は一覧の用意と変更を担います。<a href="#what">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">形だけの承認を防ぐ工夫として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>前回から増えた権限と、最後に使った日を添えて渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>数百行の一覧を、そのまま期限なしで渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>返事がない権限は、すべて承認されたものとして扱う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　確かめる人の負担を減らし、判断しやすくします。返事がないときの扱いもあらかじめ決めます。<a href="#howto">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の初めてのレビューで、23件の権限を外しました。次に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>外したので、次のレビューまで何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>残っていた理由を分類し、異動や例外の手順を直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>外した社員の名前を社内に掲示する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　外した権限は手順の抜けを示しています。理由を分類して手順を直すと、次のレビューの量が減ります。<a href="#record">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>データの持ち主とデータの分類：第19章「データセキュリティ」</li>
+              <li>監査への対応：第33章「法令・規格・コンプライアンス」</li>
+              <li>アカウント管理規程：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>レビューで最も多く見つかったのは、異動した人の権限でした。次の節では、この章の手順をまとめて、退職者と異動者の権限を確実に管理する方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations」（NIST、2020年9月、2020年12月10日の更新を含む、https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final）：アカウントの管理（AC-2）でのアカウントの定期的な見直し、最小権限の強化策（AC-6(7) Review of User Privileges）での権限の見直し</li>
+            <li>「What are access reviews?」（Microsoft Learn、2026年4月9日更新、https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview）：グループ、アプリへの割り当て、管理者の役割のレビュー、毎週・毎月・四半期ごと・毎年などの定期的なレビューと確かめる人への知らせ。製品名は仕組みを理解するための例として挙げています</li>
+            <li>CASEは、説明のための架空の会社の例です。外した権限の件数は説明のための架空の数です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-09.html"><small>PREV</small>17.9 条件付きアクセス</a>
+          <a class="next" href="ch17-11.html"><small>NEXT</small>17.11 退職者・異動者の権限管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

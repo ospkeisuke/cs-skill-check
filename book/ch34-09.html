@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34.9 契約終了時のデータ処理 | 第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="委託先やクラウドサービスとの契約を終えるときに、やめ方を始める前に決める理由、やめ方の計画の項目、データの取り出しと確かめ、アカウントと接続とDNSの記録の片付け、委託先と事業者の手元の写しの消去と、消したことの確かめ方と限界を学び、あおば商事が名刺管理のサービスを終える場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">34.9 契約終了時のデータ処理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">SECTION 34.9</span>
+        </div>
+        <h1 class="article-hero__title">契約終了時のデータ処理</h1>
+        <p class="article-hero__lead">関係の終わりは、データが外に残りやすい時です。担当者の関心は新しい相手に移り、古い相手の手元の写しや、使わなくなったアカウントは忘れられます。34.7では、渡し方を変えた後も、相手の手元に前の写しが残っていました。この節では、契約を終えるときに、預けたデータとつながりを片付ける方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#plan">やめ方は、始める前に決める</a></li>
+            <li><a href="#steps">契約を終える手順</a></li>
+            <li><a href="#erase">消したことを、どう確かめるか</a></li>
+            <li><a href="#aoba">名刺管理のサービスを終える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="plan" aria-labelledby="h-plan">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-plan">やめ方は、始める前に決める</h2></div>
+        <div class="article-content">
+          <p>18.10では、新しいクラウドを使う前に、やめ方を先に決めることを学びました。データをどんな形で取り出せるか、取り出した後にどう消してもらうかは、契約を結ぶ前でなければ交渉できません。NIST CSF 2.0も、サプライチェーンのリスクの管理の計画に、関係が終わった後の活動を含めることを挙げています（GV.SC-10）。ISO/IEC 27001:2022の附属書Aの5.23（Information security for use of cloud services）も、クラウドサービスの取得、利用、管理に加えて、やめるときの手順を求めています。</p>
+          <p>やめ方が決まっていないと、別のサービスへ移れなくなることもあります。4.10で学んだベンダーロックインです。やめ方を決めておくことは、データを守るためだけでなく、相手を選び直せる状態を保つためでもあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-21　やめ方の計画の項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">きっかけ</th><td>契約の期間の満了、相手の事故、相手の事業の終了、自社の方針の変更など、やめるときの条件</td></tr>
+          <tr><th scope="row">取り出し</th><td>取り出せるデータの範囲と形式、取り出せる期間、取り出しの費用</td></tr>
+          <tr><th scope="row">移り先</th><td>データと業務をどこへ移すか。並べて使う期間</td></tr>
+          <tr><th scope="row">片付け</th><td>止めるアカウント、接続、APIキー、連携、DNSの記録、証明書、鍵、支払い</td></tr>
+          <tr><th scope="row">消去</th><td>相手が消すもの（本番、バックアップ、再委託先、印刷物）、消す時期、消したことを示す書類</td></tr>
+          <tr><th scope="row">引き渡し</th><td>プログラム、設定、記録、手順書など、相手から受け取るもの（33.4、23.5）</td></tr>
+          <tr><th scope="row">続く義務</th><td>契約が終わった後も続く秘密を守る義務と、その期間</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">契約を終える手順</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>計画を確かめる</b><span>台帳の行と表34-21の計画を読み、業務の持ち主と事務局、終える日、移り先を決める</span></div></li>
+          <li><div><b>データを取り出す</b><span>決めた形式で取り出し、件数、文字の化け、添付のファイルを確かめる</span></div></li>
+          <li><div><b>移り先で確かめる</b><span>移り先に入れて、業務で使えるかを並べて確かめる。保管期限（19.9）を過ぎたデータは、移さずに消す</span></div></li>
+          <li><div><b>つながりを片付ける</b><span>アカウント、ゲスト、APIキー、連携、DNSの記録（16.11）、退職・異動の手順の手作業の欄、支払いを止める</span></div></li>
+          <li><div><b>取り出したファイルを消す</b><span>移す途中で作った書き出しのファイルも写しの一つ。移し終えたら消す</span></div></li>
+          <li><div><b>相手に消去を頼む</b><span>本番、バックアップ、再委託先、印刷物まで、消す対象と時期を伝える</span></div></li>
+          <li><div><b>消したことを受け取る</b><span>何を、いつ、どの写しまで消したかを書いた書類を受け取る</span></div></li>
+          <li><div><b>台帳を閉じる</b><span>行を「終了」にし、残る写しの期限と、続く義務の期限を書いて、記録を残す</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="erase" aria-labelledby="h-erase">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-erase">消したことを、どう確かめるか</h2></div>
+        <div class="article-content">
+          <p>委託先や事業者の手元で消したかどうかを、自社が直接見ることはできません。確かめられることと、確かめられないことを分けます。</p>
+          <ul class="dot-list">
+          <li><b>自社で確かめられる</b>：自社のアカウントでログインできなくなったこと、管理の画面からデータが見えなくなったこと、自社の側の書き出しのファイルを消したこと、つながりを止めたこと</li>
+          <li><b>相手の書類で確かめる</b>：本番のデータとバックアップを消した日、再委託先での消去、媒体を消したことを示す消去証明書（19.9）</li>
+          <li><b>相手の仕様で受け入れる</b>：SaaSでは、バックアップの写しが一定の期間で上書きされる、といった仕様が公開の資料に書かれていることが多い。その期間を台帳に書き、期間が過ぎるまでは写しが残ることを受け入れる</li>
+          </ul>
+          <p>個人データの取扱いを委託した場合、委託先が委託された業務の外で個人データを扱うことはできません（34.1）。契約が終われば、委託先の手元に残る理由はなくなります。契約の別紙には、終了から何日以内に、どの写しまで消し、どの書類を出すかを書いておきます（34.3）。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p><span class="marker">契約が終わっても、写しが残る期間と、秘密を守る義務の期間は続きます。</span>台帳の行を消さずに「終了」とし、その二つの期限を書いておけば、後から問い合わせがあったときにも答えられます。19.9で、バックアップに残る期間を一覧に書いたのと同じ考え方です。</p>
+          </div></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>解約の手続きをすれば、事業者の手元のデータはすぐにすべて消える。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>多くのサービスでは、解約の後にデータを取り出せる期間があり、本番のデータを消した後も、バックアップの写しは決まった期間だけ残ります。いつ、どの写しが消えるかを、事業者の資料と書面で確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">名刺管理のサービスを終える</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">移し終えた後に、片付けが残る</p>
+          <p>34.4で、名刺の情報を顧客管理のクラウドサービスに移し、名刺管理のサービスを次の更新の日で終えると決めました。営業部長を業務の持ち主、担当者を事務局にして、更新の日の2か月前から進めました。</p>
+          <figure class="figure figure--image" data-img="images/ch34/ch34-09-exit.png">
+          <figcaption><span>図34-3</span>契約を終えるときの片付け</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい事務所の受付の前で、二つの会社の簡略な人物が向かい合っている。手前の人物は、書類の箱を受け取り、横の台車には中身を移し終えた空の箱が重ねてある。もう一人の人物は、鍵の束と一枚の書類を手渡している。机の上には、項目に印を付けていく確認表と、ノートパソコンがある。壁の棚の一段には、背に丸い印の付いた綴りが一冊、閉じて立てられている。"><span class="en">IMAGE</span>画像準備中：ch34-09-exit.png</div>
+          <p class="figure__note">データを取り出して移し、つながりを止め、相手の手元の写しを消してもらい、消したことを受け取ります。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表34-22　名刺管理のサービスを終えた記録（要約）</caption>
+          <thead><tr><th scope="col">手順</th><th scope="col">行ったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">取り出し</th><td>約2,300件の名刺の情報と名刺の画像を、事業者の書き出しの機能で取り出し、件数と文字の化けを確かめた</td></tr>
+          <tr><th scope="row">移し先</th><td>最後の連絡から2年を過ぎた約400件は、保管期限（19.9）にもとづき営業部長の判断で移さず、残りを顧客管理のサービスに取り込んで、2週間並べて使った</td></tr>
+          <tr><th scope="row">つながり</th><td>利用者18人のアカウントを消し、営業部のタブレットのアプリを端末管理の仕組みで外した。退職・異動の手順の手作業の欄から行を外し、支払いを止めた。サービスの所有の確かめに使っていたDNSのTXTの記録を、16.11の手順で消した</td></tr>
+          <tr><th scope="row">書き出しのファイル</th><td>取り込みの後、担当者のフォルダーに置いていた書き出しのファイルを消し、ごみ箱からも消した</td></tr>
+          <tr><th scope="row">消去</th><td>事業者の資料では、解約から30日で本番のデータを消し、バックアップは最長90日で上書きされる。消去証明書は出ない仕様のため、消す予定の日を書いた書面をメールで受け取った</td></tr>
+          <tr><th scope="row">台帳</th><td>行を「終了」にし、バックアップが消える最後の日と、秘密を守る義務の期限を書いた。19.10の国外の地域の欄も、その日まで残した</td></tr>
+          </tbody></table></div>
+          <p>取り出しの途中で、営業部の一人が、自分のパソコンにも書き出しのファイルを保存していたことが分かりました。展示会の前に、名刺の一覧を手元で見られるようにしたかったそうです。担当者は、顧客管理のサービスの会社のスマートフォンのアプリで同じ一覧を見られることを案内し、ファイルを一緒に消しました。</p>
+          <p>総務部長は、34.7の教訓とあわせて、委託先管理の基準に「終えるとき、渡し方を変えるときは、相手の手元と自社の側の書き出しの写しを消し、消したことを確かめる」を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>やめ方は、始める前に決める。取り出しの形式と期間、消す時期と書類は、契約を結ぶ前でなければ交渉できない。やめ方を決めておくことは、相手を選び直せる状態を保つことでもある</li>
+            <li>やめ方の計画には、きっかけ、取り出し、移り先、片付け、消去、引き渡し、続く義務を書く</li>
+            <li>契約を終える手順は、計画の確かめ、取り出し、移り先での確かめ、つながりの片付け、書き出しのファイルの消去、相手への消去の依頼、消したことの受け取り、台帳を閉じることの順に進める</li>
+            <li>相手の手元の消去は直接見られない。自社で確かめられること、相手の書類で確かめること、相手の仕様で受け入れることを分ける</li>
+            <li>台帳の行は消さずに「終了」とし、写しが残る期間と、秘密を守る義務の期間を書いておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>やめ方の計画<small>exit plan</small></dt><dd>契約を終えるときの、取り出し、移り先、片付け、消去、引き渡し、続く義務を前もって決めたもの。<span class="terms__ref">→ 18.10を参照</span></dd></div>
+            <div class="terms__item"><dt>ベンダーロックイン<small>vendor lock-in</small></dt><dd>特定の事業者のサービスに頼りすぎて、ほかへ移ることが難しくなる状態。<span class="terms__ref">→ 4.10を参照</span></dd></div>
+            <div class="terms__item"><dt>消去証明書<small>certificate of data destruction</small></dt><dd>業者や事業者が、データの消去や媒体の破壊を行ったことを示す書類。<span class="terms__ref">→ 19.9を参照</span></dd></div>
+            <div class="terms__item"><dt>続く義務<small>surviving obligations</small></dt><dd>契約が終わった後も続く、秘密を守る義務などの約束。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">データの取り出しの形式や、事業者が消す時期を確かめる時期として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>解約の手続きをした後</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>契約を結ぶ前</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>事故が起きた後</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　結ぶ前でなければ、やめ方を交渉できません。<a href="#plan">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">契約を終える手順の正しい順番はどれですか。<br>① 相手に消去を頼む　② データを取り出す　③ 台帳を「終了」にして期限を書く　④ つながりを片付ける</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>③ → ② → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　取り出して移し先で確かめてから、つながりを片付け、消去を頼み、最後に台帳を閉じます。<a href="#steps">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">移り先にデータを取り込み終えれば、移す途中で作った書き出しのファイルは、データの写しには当たらない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　書き出しのファイルも写しの一つです。移し終えたら消します。<a href="#steps">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">解約したSaaSの事業者の資料に、バックアップは最長90日で上書きされると書かれていました。台帳の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>行を「終了」にし、バックアップが消える最後の日を書いておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>解約したので、行をすぐに消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>バックアップは見えないので、何も書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　写しが残る期間と、秘密を守る義務の期間を書いておけば、後の問い合わせにも答えられます。<a href="#erase">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">名刺管理のサービスを終えるときに分かったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>事業者が、解約した日にバックアップを含めてすべて消した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>移す途中の書き出しのファイルは、どこにも残っていなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>営業部の一人が、自分のパソコンにも書き出しのファイルを保存していたため、同じ一覧を会社のスマートフォンのアプリで見られることを案内して、一緒に消した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　移し終えた後にも、思わぬところに写しが残ります。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>保管期限と安全な廃棄：<a href="ch19-09.html">19.9 保管期限と安全な廃棄</a></li>
+              <li>やめ方を先に決める：<a href="ch18-10.html">18.10 マルチクラウド環境</a></li>
+              <li>DNSの記録の片付け：<a href="ch16-11.html">16.11 DNSとドメインの安全な管理</a></li>
+              <li>相手が突然止まったときの備え：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>一つひとつの相手を管理できるようになったら、最後に、つながり全体を見渡します。次の節では、サプライチェーン全体を地図にする方法を学び、章を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NIST Cybersecurity Framework 2.0」GV.SC-10（細分類の文はCSF Toolsの掲載で2026年12月10日確認、https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-sc/）</li>
+            <li>「ISO/IEC 27001 Annex A supplier controls: what 5.19-5.23 actually require」（Rescana、2026年12月10日確認、https://www.rescana.com/learn/compliance/iso-27001-supplier-controls/）：附属書A 5.23がクラウドサービスの取得、利用、管理、やめることの手順を求めることの要約</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-6-3（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：委託先は委託された業務の範囲内でのみ個人データを取り扱えること</li>
+            <li>表34-21と表34-22は、この本で整理したものです。CASEは、説明のための架空の会社の例で、件数、日数、事業者の仕様は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-08.html"><small>PREV</small>34.8 継続的なモニタリング</a>
+          <a class="next" href="ch34-10.html"><small>NEXT</small>34.10 サプライチェーン全体の可視化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

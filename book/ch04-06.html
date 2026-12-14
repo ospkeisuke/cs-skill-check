@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.6 データベースの基礎 | 第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データベースとDBMSの役割、表でデータを管理するリレーショナルデータベース、SQLの基本、NoSQLを含むデータベースの種類、データベースを守るための置き場所、権限、入力の扱いの考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch04-index.html">第4章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch04-index.html">第4章 Webとクラウドの基礎</a></li>
+          <li aria-current="page">4.6 データベースの基礎</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第4章 Webとクラウドの基礎</span>
+          <span class="article-hero__no">SECTION 4.6</span>
+        </div>
+        <h1 class="article-hero__title">データベースの基礎</h1>
+        <p class="article-hero__lead">顧客の名簿、注文の履歴、在庫の数など、業務のデータの多くはデータベースに保存されています。Webアプリケーションやクラウドサービスの裏側にも、ほぼ必ずデータベースがあります。この節では、データベースの仕組みの基本と、守るときに押さえておきたい考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">データベースとは</a></li>
+            <li><a href="#rdb">表で管理するリレーショナルデータベース</a></li>
+            <li><a href="#kinds">いろいろなデータベース</a></li>
+            <li><a href="#protect">データベースを守る考え方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">データベースとは</h2></div>
+        <div class="article-content">
+          <p><strong>データベース</strong>は、たくさんのデータを、探したり更新したりしやすいように整理して保存したものです。データベースを管理し、データの読み書きを受け付けるソフトウェアを、<strong>DBMS</strong>（Database Management System）と呼びます。</p>
+          <p>表計算ソフトのファイルでもデータは管理できますが、DBMSには、業務のシステムを支えるための機能があります。</p>
+          <ul class="dot-list">
+          <li><b>同時に使える</b>：多くの利用者やプログラムが同時に読み書きしても、データが食い違わないようにする</li>
+          <li><b>データの決まりを守る</b>：同じ番号の顧客が二重に登録されないようにするなど、決めた規則に合わないデータを受け付けない</li>
+          <li><b>権限で分ける</b>：アカウントごとに、読めるデータや、できる操作を分ける</li>
+          <li><b>記録と復旧</b>：誰が何をしたかを記録したり、障害の後に元の状態に戻したりできる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rdb" aria-labelledby="h-rdb">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rdb">表で管理するリレーショナルデータベース</h2></div>
+        <div class="article-content">
+          <p>業務のシステムで広く使われているのが、データを<strong>表</strong>（テーブル）の形で管理する<strong>リレーショナルデータベース</strong>です。表の横の一行を<strong>レコード</strong>（行）、縦の一列を<strong>カラム</strong>（列）と呼びます。次の表は、架空の顧客と注文のデータです。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-15　顧客の表（customers）</caption>
+          <thead><tr><th scope="col">customer_id</th><th scope="col">company</th><th scope="col">contact</th><th scope="col">phone</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1024</th><td>架空商事</td><td>山田</td><td>000-0000-0000</td></tr>
+          <tr><th scope="row">1025</th><td>見本工業</td><td>佐藤</td><td>000-0000-0001</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表4-16　注文の表（orders）</caption>
+          <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">item</th><th scope="col">quantity</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">5001</th><td>1024</td><td>ボールペン</td><td>200</td></tr>
+          <tr><th scope="row">5002</th><td>1025</td><td>コピー用紙</td><td>50</td></tr>
+          </tbody></table></div>
+          <p>表4-15の <code>customer_id</code> のように、レコードを一つに決められる列を<strong>主キー</strong>と呼びます。注文の表は、顧客の番号を持つことで、顧客の表と結びついています。このように、表どうしの関係（リレーション）でデータを整理するのが、リレーショナルデータベースの特徴です。</p>
+          <h3 class="article-h3">SQLで、データベースに頼む</h3>
+          <p>リレーショナルデータベースへの読み書きには、<strong>SQL</strong>という言語を使います。SQLは国際規格（ISO/IEC 9075）として定められていますが、製品ごとに細かな違いがあります。</p>
+          <pre class="code"><code><span class="cmt"># 顧客番号1024の、会社名と電話番号を取り出す</span>
+SELECT company, phone FROM customers WHERE customer_id = 1024;</code></pre>
+          <p>Webアプリケーションは、利用者のリクエストを受けると、このようなSQLを組み立ててDBMSに送り、結果をページやAPIのレスポンスにして返します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">いろいろなデータベース</h2></div>
+        <div class="article-content">
+          <p>表で管理しない種類のデータベースもあり、まとめて<strong>NoSQL</strong>と呼ばれます。扱うデータや使い方に応じて、使い分けられています。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-17　データベースの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">データの持ち方</th><th scope="col">向いている使い方の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">リレーショナル</th><td>表と、表どうしの関係</td><td>顧客、注文、会計など、正確さが求められる業務のデータ</td></tr>
+          <tr><th scope="row">キー・バリュー型</th><td>名前（キー）と値の組</td><td>セッション（4.4）の情報など、すばやく読み書きしたいデータ</td></tr>
+          <tr><th scope="row">ドキュメント型</th><td>JSON（4.5）のような、まとまった文書</td><td>項目が利用者ごとに違うデータ</td></tr>
+          <tr><th scope="row">そのほか</th><td>つながり（グラフ型）、時刻の並び（時系列型）など</td><td>人や機器のつながりの分析、センサーやログの記録</td></tr>
+          </tbody></table></div>
+          <p>種類が違っても、データを保存し、権限で分け、外からの読み書きを受け付けるという点は同じです。次に学ぶ守り方の考え方は、どの種類にも当てはまります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="protect" aria-labelledby="h-protect">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-protect">データベースを守る考え方</h2></div>
+        <div class="article-content">
+          <p>データベースには、組織にとって価値の高いデータがまとまっています。1.3で学んだ三つの性質で、起こりうる被害を整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-18　データベースで起こりうる被害</caption>
+          <thead><tr><th scope="col">性質</th><th scope="col">起こりうる被害</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">機密性</th><td>顧客の名簿がまとめて抜き取られる</td></tr>
+          <tr><th scope="row">完全性</th><td>金額や在庫の数が書き換えられる</td></tr>
+          <tr><th scope="row">可用性</th><td>データを消されたり暗号化されたりして、業務が止まる</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">三つの基本</h3>
+          <ol class="steps">
+          <li><div><b>置き場所：インターネットから直接届かないようにする</b><span>データベースは、Webサーバーやアプリケーションの後ろに置き、そのアプリケーションからだけ接続できるようにします（図4-2）。クラウドのデータベースでは、外から接続できる設定になっていないかを確かめます（4.9）。</span></div></li>
+          <li><div><b>権限：業務に必要な最小限にする</b><span>アプリケーションが使うデータベースのアカウントには、必要な表の、必要な操作だけを許します。読むだけでよいなら、書き換えや削除の権限は与えません。管理用のアカウントは別にします（<a href="ch02-07.html">2.7</a>）。</span></div></li>
+          <li><div><b>入力：SQLの一部として扱わない</b><span>利用者の入力をそのままつなげてSQLを組み立てると、入力した文字がSQLの命令として働いてしまうことがあります。これを<strong>SQLインジェクション</strong>と呼び、第12章で学びます。入力を値として安全に渡す書き方は、第20章で学びます。</span></div></li>
+          </ol>
+          <p>このほか、データの暗号化、バックアップ、操作の記録も大切です。データの保護は第19章、ログは第23章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">データベースの外に出た顧客名簿</p>
+          <p>あおば商事の顧客管理のクラウドサービスでは、営業部の社員ごとに、担当する顧客だけを見られるように権限を分けています。ところが、情報システム担当者が操作の記録を確かめると、多くの社員が、表計算ソフトで集計するために、顧客の一覧をファイルに書き出して、自分のパソコンに保存していました。</p>
+          <p>ファイルに書き出したデータには、データベースの権限も記録も働きません。担当者は、社員を責めるのではなく、よく使われていた集計をクラウドサービスの中で見られるように設定しました。そのうえで、一覧を書き出す権限を必要な役割の人に限り、書き出しの記録を定期的に確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>データベースは整理して保存したデータで、DBMSが同時利用、データの決まり、権限、記録と復旧を担う</li>
+            <li>リレーショナルデータベースは、表と表どうしの関係でデータを管理し、SQLで読み書きする</li>
+            <li>表で管理しないNoSQLのデータベースもあり、用途によって使い分けられる</li>
+            <li>データベースは、インターネットから直接届かない場所に置き、アカウントの権限を最小限にする</li>
+            <li>利用者の入力をSQLの一部として扱わない。書き出したデータには、データベースの守りが働かない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>データベース・DBMS<small>Database Management System</small></dt><dd>整理して保存したデータと、それを管理して読み書きを受け付けるソフトウェア。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リレーショナルデータベース</dt><dd>データを表と、表どうしの関係で管理するデータベース。</dd></div>
+            <div class="terms__item"><dt>SQL</dt><dd>リレーショナルデータベースに、データの読み書きを頼むための言語。</dd></div>
+            <div class="terms__item"><dt>主キー</dt><dd>表の中で、レコードを一つに決められる列。</dd></div>
+            <div class="terms__item"><dt>NoSQL</dt><dd>表で管理しない種類のデータベースの総称。キー・バリュー型、ドキュメント型など。</dd></div>
+            <div class="terms__item"><dt>SQLインジェクション</dt><dd>入力した文字がSQLの命令として働いてしまう問題を悪用する攻撃。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">リレーショナルデータベースで、表の中のレコードを一つに決められる列を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>カラム</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>クエリ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>主キー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　表4-15では、customer_id が主キーです。<a href="#rdb">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、表で管理しない種類のデータベースの総称はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>NoSQL</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>SQL</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>DBMS</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　SQLは言語、DBMSは管理するソフトウェアです。NoSQLには、キー・バリュー型やドキュメント型などがあります。<a href="#kinds">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webアプリケーションは、顧客の情報を読むだけです。このアプリケーションが使うデータベースのアカウントの権限として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>設定の手間を省くため、管理者と同じすべての権限を与える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>必要な表を読む権限だけを与え、書き換えや削除の権限は与えない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>権限を与えず、パスワードだけを長くする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　業務に必要な最小限の権限にすると、アプリケーションが悪用されたときの被害を小さくできます。<a href="#protect">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">データベースで社員ごとに権限を分けていれば、社員がデータをファイルに書き出した後も、そのファイルは同じ権限で守られる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　書き出したファイルには、データベースの権限も記録も働きません。書き出しの権限と記録を管理します。<a href="#protect">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>SQLインジェクション：第12章「Webアプリケーション攻撃」</li>
+              <li>入力を値として安全に渡す書き方：第20章「安全な設計と開発」</li>
+              <li>データの分類、暗号化、バックアップ：第19章「データセキュリティ」</li>
+              <li>データベースの管理の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>ここまでで、Webアプリケーションを作る部品がそろいました。次の節からは、これらの部品を自社で持たずに、インターネットを通じて借りて使うクラウドサービスを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>ISO/IEC 9075-1:2023「Information technology — Database languages SQL — Part 1: Framework (SQL/Framework)」（ISO/IEC、第6版、2023年、https://www.iso.org/standard/76583.html）</li>
+            <li>表のデータは、説明のための架空のものです。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-05.html"><small>PREV</small>4.5 APIの仕組み</a>
+          <a class="next" href="ch04-07.html"><small>NEXT</small>4.7 クラウドサービスとは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

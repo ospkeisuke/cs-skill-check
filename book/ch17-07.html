@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.7 ID連携 | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="別々に運営される仕組みの間で認証の結果を受け渡すID連携を、IdP、サービスの側（RP）、信頼の取り決めの三つで学びます。SP 800-63C-4のFALとアサーションの守り方、委託先や取引先との連携の形、署名の鍵や信頼の設定を奪われたときの影響と、連携そのものを守る方法を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.7 ID連携</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.7</span>
+        </div>
+        <h1 class="article-hero__title">ID連携</h1>
+        <p class="article-hero__lead">5.9では、シングルサインオンの裏で、IdPと各サービスの間で認証の結果を受け渡すことをID連携（フェデレーション）と呼ぶと学びました。17.6では、会社のIdPに自社が使うSaaSをつなぎました。この節では、その受け渡しを支える「信頼」の中身と、社外の人や会社との連携、そして信頼そのものが狙われる危険を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#parts">ID連携の登場人物</a></li>
+            <li><a href="#external">社外の人との連携</a></li>
+            <li><a href="#trust">信頼そのものが狙われる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">ID連携の登場人物</h2></div>
+        <div class="article-content">
+          <p><strong>ID連携</strong>（federation）は、ある組織が確かめた利用者の認証の結果や属性を、別に運営されている組織やサービスが信頼して受け入れる仕組みです。NISTのSP 800-63C-4（2025年7月）は、IdPが認証の結果を<b>アサーション</b>（証明）として作り、サービスの側（RP：Relying Party）に渡すと説明しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-13　ID連携の登場人物</caption>
+          <thead><tr><th scope="col">登場人物</th><th scope="col">役割</th><th scope="col">あおば商事の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">利用者</th><td>サービスを使おうとする人</td><td>営業部の社員</td></tr>
+          <tr><th scope="row">IdP</th><td>利用者を認証し、アサーションを作って渡す</td><td>会社のアカウントの仕組み</td></tr>
+          <tr><th scope="row">RP（サービスの側）</th><td>アサーションを確かめて受け入れ、自分の設定で何を許すかを決める。SAMLではSP（Service Provider）とも呼ぶ</td><td>顧客管理のクラウドサービス</td></tr>
+          <tr><th scope="row">信頼の取り決め</th><td>どのIdPのアサーションを、どの鍵で確かめて受け入れるかの設定と約束</td><td>顧客管理のサービスに登録した、会社のIdPの情報と署名の証明書</td></tr>
+          </tbody></table></div>
+          <p>ID連携の確かさは、<span class="marker">RPが「本物のIdPが、自分宛てに、今作った証明か」を確かめられること</span>にかかっています。SP 800-63C-4は、最も基本の段階（FAL1）でも、IdPがアサーションに署名し、RPが期待するIdPの鍵で署名を確かめること、アサーションの宛先を特定のRPに限り、同じアサーションを二度受け入れないようにすることを求めています。上の段階では、盗んだアサーションを別の場所に差し込まれる攻撃への備えや、アサーションと利用者の持つ鍵を結びつけることが加わります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="external" aria-labelledby="h-external">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-external">社外の人との連携</h2></div>
+        <div class="article-content">
+          <p>ID連携は、自社のSaaSの入口をまとめるだけでなく、委託先や取引先の担当者に、自社のシステムを使ってもらうときにも使われます。主な形は二つです。</p>
+          <ul class="dot-list">
+          <li><b>自社のIdPに、外部の利用者として招く</b>：相手の担当者のアカウントを、自社のIDの仕組みにゲストとして登録する。自社で期限や条件を付けられるが、相手の会社で退職しても、自社には伝わらない</li>
+          <li><b>相手の会社のIdPを信頼する</b>：相手の会社のIdPで認証した結果を、自社のサービスが受け入れる。相手の会社で退職すれば、相手のIdPで止まる。そのかわり、相手の会社の認証の強さと管理に頼ることになる</li>
+          </ul>
+          <p>どちらの形でも、外部の利用者には、<b>担当者本人のアカウント</b>、<b>期限</b>、<b>自社の担当者（招いた人）</b>を決めます。9.5で見た、制作会社の退職した担当者のアカウントが残っていた問題は、外部の利用者が自社の人事の情報に載らないことから起きました。期限と、招いた人による見直し（17.10）で防ぎます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="trust" aria-labelledby="h-trust">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-trust">信頼そのものが狙われる</h2></div>
+        <div class="article-content">
+          <p>ID連携では、RPは、IdPの署名のあるアサーションを信頼します。そのため、<b>署名の鍵</b>や<b>信頼の設定</b>を奪われると、攻撃者は、パスワードも多要素認証も通らずに、誰にでもなりすませます。</p>
+          <p>MITRE ATT&amp;CKは、SAMLのトークンの署名の証明書を手に入れた攻撃者が、任意の権限と期限を書いたSAMLのトークンを作れる手口を「Forge Web Credentials: SAML Tokens」（T1606.002）としています。強い権限のアカウントを名乗るトークンを作れば、多要素認証などの守りを迂回できることがあると説明しています。また、組織やテナントの間の信頼の設定を変えて、攻撃者が管理するIdPを新しく信頼させたり、署名の証明書を加えたりする手口を「Trust Modification」（T1484.002）としています。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-14　ID連携で守るもの</caption>
+          <thead><tr><th scope="col">守るもの</th><th scope="col">奪われたときの影響</th><th scope="col">備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IdPの署名の鍵と証明書</th><td>誰にでもなりすますアサーションを作られる</td><td>鍵をIdPの外に出さない。証明書の期限と入れ替えを、鍵と証明書の一覧で管理する（8.11）</td></tr>
+          <tr><th scope="row">連携の設定（信頼するIdPの一覧）</th><td>攻撃者のIdPを信頼させられる</td><td>設定を変えられる権限を絞り、期限付きにする（17.5）。変更されたら知らせが届くようにする</td></tr>
+          <tr><th scope="row">RPの側の設定</th><td>署名を確かめない、宛先を確かめないなどの誤りで、偽のアサーションを受け入れる</td><td>実績のあるIdPとSaaSの標準の機能を使い、独自の作りを避ける（12.9）</td></tr>
+          <tr><th scope="row">外部の利用者と外部のIdP</th><td>相手の会社で乗っ取られたアカウントが、自社に入る</td><td>期限と見直し、相手にも多要素認証を求める条件（17.9）</td></tr>
+          </tbody></table></div>
+          <p>16.12で学んだドメインの管理画面と同じく、<span class="marker">IdPの連携の設定は、会社のすべての入口の鍵を作り直せる場所</span>です。ここを変えられる人を少なくし、変わったことにすぐ気付けるようにします。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>ID連携の設定の画面には、証明書の書き出しや、信頼するIdPの追加など、会社全体に影響する操作が並んでいます。試しに設定を変えたり、検証のための設定を本番のIDの仕組みに加えたりしないでください。連携の仕組みを試すときは、本番とは別の、検証用の環境を使います（第27章）。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">外部の利用者に、期限と招いた人を</p>
+          <p>あおば商事では、制作会社の担当者が、Webサイトの改修の打ち合わせのためにファイル共有のクラウドサービスを使い、相談先のセキュリティ会社の担当者が、EDRの管理の画面（14.3）を使っていました。どちらも、サービスごとに個別に作ったアカウントでした。</p>
+          <p>情報システム担当者は、ファイル共有のクラウドサービスの外部の利用者を、会社のアカウントの仕組みのゲストとして招く形にそろえました。ゲストには、担当者本人の名前、招いた社員、契約の終了日に合わせた期限を登録し、多要素認証を求める条件を付けました。制作会社とは、9.5の担当者の交代を知らせてもらう取り決めに、ゲストのアカウントの見直しを加えました。</p>
+          <p>会社のアカウントの仕組みの署名の証明書は、8.11で作った会社の鍵と証明書の一覧に加え、期限の60日前に入れ替えの作業を予定に入れました。信頼するIdPの追加や、連携の設定の変更があったときは、担当者と総務部長と相談先に知らせが届くようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ID連携は、IdPが作ったアサーションを、別に運営されるRPが信頼の取り決めに沿って受け入れる仕組みである</li>
+            <li>RPは、本物のIdPが、自分宛てに、今作った証明かを確かめる。SP 800-63C-4は、署名、宛先の限定、二度使いの防止を基本の段階でも求める</li>
+            <li>社外の人には、自社のIdPに招く形と、相手のIdPを信頼する形がある。どちらも本人のアカウント、期限、招いた人を決める</li>
+            <li>署名の鍵や信頼の設定を奪われると、パスワードも多要素認証も通らずに誰にでもなりすませる</li>
+            <li>連携の設定を変えられる人を絞り、変わったら気付けるようにし、署名の証明書の期限と入れ替えを管理する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ID連携<small>federation</small></dt><dd>ある組織が確かめた認証の結果や属性を、別に運営される組織やサービスが信頼して受け入れる仕組み。</dd></div>
+            <div class="terms__item"><dt>アサーション<small>assertion</small></dt><dd>IdPが作ってRPに渡す、利用者の認証の結果や属性の証明。署名で偽りを防ぐ。<span class="terms__ref">→ 17.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>RP<small>Relying Party</small></dt><dd>IdPのアサーションを受け入れるサービスの側。SAMLではSPとも呼ぶ。</dd></div>
+            <div class="terms__item"><dt>外部の利用者<small>guest user</small></dt><dd>委託先や取引先の担当者など、自社の人事の情報に載らない利用者。期限と招いた人を決める。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>信頼の設定の変更<small>Trust Modification</small></dt><dd>IdPの間の信頼の設定を変えて、攻撃者のIdPや鍵を信頼させる手口。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ID連携で、RP（サービスの側）がアサーションを受け入れる前に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>アサーションの文字数が多いか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>期待するIdPの鍵で署名が確かめられ、自分宛てで、まだ受け入れていないものか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>利用者が、RPのパスワードを覚えているか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　署名、宛先、二度使いの防止は、SP 800-63C-4の基本の段階でも求められます。<a href="#parts">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先の担当者を、自社のIDの仕組みにゲストとして招くときに決めることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>担当者本人のアカウント、期限、招いた社員</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>委託先の全員で使う一つのアカウント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>期限を決めない、管理者の権限</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　外部の利用者は自社の人事の情報に載らないため、期限と招いた人による見直しで止めるきっかけを作ります。<a href="#external">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ID連携では、利用者が多要素認証を使っていれば、IdPの署名の鍵を盗まれても、なりすましはできない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　署名の鍵があれば、攻撃者は任意の利用者を名乗るアサーションを作れ、多要素認証を通らずに入れることがあります。<a href="#trust">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">IDの仕組みの記録で、信頼するIdPの一覧に、見覚えのないIdPが加えられていたことがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>新しい取引先のものだろうと考え、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>次の四半期の見直しまで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>乗っ取りを疑い、すぐに担当者と相談先に報告して、誰がいつ加えたかと、そのIdPからのログインを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　信頼の設定の変更は、会社のすべての入口の鍵を作り直されることにつながります。<a href="#trust">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>委託先との連携と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>鍵と証明書の管理の設計：第22章「セキュリティアーキテクチャ」</li>
+              <li>IDの仕組みの設定の変更の監視：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>ここまで、IdPとRPの間で「アサーション」を受け渡すと説明してきました。次の節では、その受け渡しに使われる三つの規格、OAuth、OpenID Connect、SAMLの違いと、トークンの扱いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-63C-4 Digital Identity Guidelines: Federation and Assertions」（NIST、2025年7月、https://pages.nist.gov/800-63-4/sp800-63c.html）：ID連携とアサーション、IdPとRP、FAL1でのアサーションの署名と確認、宛先の限定、二度使いの防止、FALの段階とアサーションの差し込みへの備え、利用者の鍵と結びつけたアサーション</li>
+            <li>「Forge Web Credentials: SAML Tokens (T1606.002)」（MITRE ATT&amp;CK、v20.1、https://attack.mitre.org/techniques/T1606/002/）：署名の証明書を手に入れた攻撃者が任意の権限と期限のSAMLのトークンを作れること、多要素認証などを迂回しうること</li>
+            <li>「Domain or Tenant Policy Modification: Trust Modification (T1484.002)」（MITRE ATT&amp;CK、v20.1、https://attack.mitre.org/techniques/T1484/002/）：信頼の設定を変えて、攻撃者の署名の証明書やIdPを信頼させる手口</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-06.html"><small>PREV</small>17.6 シングルサインオン</a>
+          <a class="next" href="ch17-08.html"><small>NEXT</small>17.8 OAuth・OpenID Connect・SAML</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

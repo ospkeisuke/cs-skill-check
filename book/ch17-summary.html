@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第17章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第17章「IDとアクセス管理」の内容を振り返り、章全体の重要用語、確認問題と、自分のアカウントの連携アプリと許可を確かめる、自分のアカウントの一覧とライフサイクルを書く、架空の事務所の役割と権限の表と退職の手順を作る、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">CHAPTER 17 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第17章のまとめと確認</h1>
+        <p class="article-hero__lead">第17章では、誰が、何に、何を、いつまでしてよいかを、会社として決め、確かめ続ける方法を学びました。IDの一生、役割と属性による権限、最小権限、強い権限の扱い、シングルサインオンとID連携、三つの規格とトークン、条件付きアクセス、レビュー、退職と異動、そしてIDを中心としたゼロトラストです。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch17-01.html"><span class="recap__no">17.1</span><span class="recap__title">IAMの基本</span><span class="recap__text">IAMは、人事と業務の決定をシステムの権限に写し続ける仕組み。身元確認・認証・ID連携の確かさは別々に決まる。人以外のIDも管理の対象。</span></a></li>
+            <li><a href="ch17-02.html"><span class="recap__no">17.2</span><span class="recap__title">アカウントのライフサイクル</span><span class="recap__text">人事の届けを出発点に、作る・変える・止める・消す。止めるのはすぐに、消すのは手順で。自動の範囲と手作業の範囲を一覧で分ける。</span></a></li>
+            <li><a href="ch17-03.html"><span class="recap__no">17.3</span><span class="recap__title">RBACとABAC</span><span class="recap__text">大きな枠は役割で、細かい条件は属性で決める。役割と権限の表を業務の責任者と作り、一緒に持たせない組み合わせを決める。</span></a></li>
+            <li><a href="ch17-04.html"><span class="recap__no">17.4</span><span class="recap__title">最小権限の原則</span><span class="recap__text">対象・操作・期間・場所と端末で絞る。異動と例外で権限は膨らむ。人以外のIDにも持ち主と期限を付ける。足りないときの道を用意する。</span></a></li>
+            <li><a href="ch17-05.html"><span class="recap__no">17.5</span><span class="recap__title">特権アクセス管理</span><span class="recap__text">他人の認証器を変えられる権限も特権。常に持たせず、申請と承認で期限付きで有効にする。緊急用のアカウントは二つ以上を離れた場所に。</span></a></li>
+            <li><a href="ch17-06.html"><span class="recap__no">17.6</span><span class="recap__title">シングルサインオン</span><span class="recap__text">つなぐ前に確認表で確かめる。IdPとアプリの二つのセッションがあり、止めても残ることがある。裏口とつなげないSaaSを一覧に残す。</span></a></li>
+            <li><a href="ch17-07.html"><span class="recap__no">17.7</span><span class="recap__title">ID連携</span><span class="recap__text">RPは、本物のIdPが自分宛てに今作った証明かを確かめる。署名の鍵と信頼の設定を奪われると誰にでもなりすませる。外部の利用者に期限と招いた人を。</span></a></li>
+            <li><a href="ch17-08.html"><span class="recap__no">17.8</span><span class="recap__title">OAuth・OpenID Connect・SAML</span><span class="recap__text">SAMLとOpenID Connectは「誰か」を、OAuthは「何を許すか」を受け渡す。トークンは持っている人が使える。同意フィッシングに備え、許可できる範囲を絞る。</span></a></li>
+            <li><a href="ch17-09.html"><span class="recap__no">17.9</span><span class="recap__title">条件付きアクセス</span><span class="recap__text">人、端末、場所、状況の信号から、ログインのたびに判断する。記録だけの段階で試し、例外を記録する。場所を確認を省く理由にしない。</span></a></li>
+            <li><a href="ch17-10.html"><span class="recap__no">17.10</span><span class="recap__title">定期的なアクセス権レビュー</span><span class="recap__text">手順の抜けを拾う最後の網。業務を知る人が確かめ、違いと最後に使った日を添えて形だけの承認を防ぐ。残っていた理由から手順を直す。</span></a></li>
+            <li><a href="ch17-11.html"><span class="recap__no">17.11</span><span class="recap__title">退職者・異動者の権限管理</span><span class="recap__text">IDの仕組み、セッションとトークン、つながっていないもの、ネットワーク、端末と認証器、共有の秘密の順に止める。異動は付ける前に外す。</span></a></li>
+            <li><a href="ch17-12.html"><span class="recap__no">17.12</span><span class="recap__title">IDを中心としたゼロトラスト</span><span class="recap__text">クラウドでは、ログインの入口が判断の中心になる。ログインの後も変化を伝えて判断し直す。IDそのものが狙われるため、設定の変更に気付けるようにする。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>会社の情報に、誰が、何を、いつまでしてよいのかを、会社はどう決め、どう確かめ続ければよいのでしょうか。入口を一つにまとめると、何が楽になり、何が新しく大切になるのでしょうか。</p>
+          <p>誰が今の社員で、どの部署にいるかは人事が、誰にどの情報が必要かは業務の責任者が知っています。IAMは、<span class="marker">人事と業務の決定を、IDの一生と権限に正しく写し、入るたびに条件で確かめ、ずれを見つけて直し続ける</span>仕組みです（17.1）。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表17-24　IDとアクセス管理の六つの仕事と、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">仕事</th><th scope="col">考え方</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">作る・変える・止める</th><td>人事の届けを出発点にし、止めるきっかけを止める人に届ける</td><td>総務部の登録を出発点にした作成と停止、SCIMでの自動化、つながらないものの手作業の欄、入社の日の本人確認とパスキーの登録、一枚の退職・異動の手順</td><td>17.2、17.11</td></tr>
+                <tr><th scope="row">決める</th><td>役割と属性で決め、業務に必要な最小限に絞る</td><td>役割と権限の表、一緒に持たせない組み合わせ、異動の付け替えと期限付きの引き継ぎ、読み取りだけのAPIキー</td><td>17.3、17.4</td></tr>
+                <tr><th scope="row">強い権限を扱う</th><td>常に持たせず、借りる。使われたら気付く</td><td>管理者を6人から2人に、期限付きの特権と承認、緊急用の2つのアカウントを別々の金庫に</td><td>17.5</td></tr>
+                <tr><th scope="row">入口をまとめる</th><td>一か所で確かめ、一か所で止める。まとめた鍵を守る</td><td>4つのSaaSのシングルサインオンと裏口の停止、外部の利用者の期限、連携の設定の変更の知らせ、連携アプリの許可の制限</td><td>17.6〜17.8</td></tr>
+                <tr><th scope="row">入るたびに判断する</th><td>人、端末、場所、状況を見る。場所で確認を省かない</td><td>会社の端末とフィッシング耐性のある方式を求める条件付きアクセス、書き出しの前の再認証</td><td>17.9</td></tr>
+                <tr><th scope="row">確かめ続ける</th><td>ずれは必ず生まれる。業務を知る人が見直し、手順を直す</td><td>表17-20の頻度のレビュー、残っていた理由の分類、表15-24の「ID」の行の見直しを四半期ごとの項目に</td><td>17.10、17.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「シングルサインオンを入れて入口を一つにすれば、全部まとめて管理できる」と言いました。半分は正しい考えです。入口を一つにすると、多要素認証や端末の条件を一か所で求められ、退職のときに一か所で止められ、記録が一か所に集まります（17.6）。</p>
+          <p>しかし、131のアカウントの問題は、入口の数ではなく、<b>止めるきっかけが届かないこと、権限を足すだけで外さないこと、誰も確かめ直さないこと</b>から生まれていました。シングルサインオンは、それを自動では直しません。そして、入口を一つにまとめると、IdPの管理者、連携の信頼と署名の鍵、トークン、緊急用のアカウントが、会社全体の鍵になります（17.5、17.7、17.8）。17.12で社長が言ったように、<b>まとめた後の鍵の持ち方と、確かめ続けること</b>が、新しく大切になる仕事です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IDとアクセス管理（IAM）</dt><dd>誰が、何に、何を、いつまでしてよいかを決め、そのとおりに使われるようにし、確かめ続ける取り組み。<span class="terms__ref"><a href="ch17-01.html#what">17.1</a></span></dd></div>
+            <div class="terms__item"><dt>IAL・AAL・FAL</dt><dd>SP 800-63-4が示す、身元確認、認証、ID連携のそれぞれの確かさの段階。<span class="terms__ref"><a href="ch17-01.html#assurance">17.1</a></span></dd></div>
+            <div class="terms__item"><dt>人以外のID</dt><dd>サービスのアカウント、APIキー、連携アプリなど、人ではなくプログラムや仕組みが使うID。持ち主と期限を決める。<span class="terms__ref"><a href="ch17-04.html#nonhuman">17.4</a> → 第18章</span></dd></div>
+            <div class="terms__item"><dt>SCIM</dt><dd>IDの仕組みからSaaSなどへ、アカウントの作成、変更、停止を伝えるための規格。<span class="terms__ref"><a href="ch17-02.html#provisioning">17.2</a></span></dd></div>
+            <div class="terms__item"><dt>RBAC・ABAC</dt><dd>役割に権限をまとめて決める考え方と、利用者・対象・操作・状況の属性を規則に照らして決める考え方。<span class="terms__ref"><a href="ch17-03.html#rbac">17.3</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>職務の分離</dt><dd>一人でシステムを不正に使えるほどの権限を与えないよう、仕事と権限を分ける原則。<span class="terms__ref"><a href="ch17-03.html#sod">17.3</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>権限の膨張</dt><dd>異動や例外で足された権限が外されないまま、時間とともに権限が増えること。<span class="terms__ref"><a href="ch17-04.html#creep">17.4</a></span></dd></div>
+            <div class="terms__item"><dt>ジャストインタイムの権限</dt><dd>ふだんは持たせず、必要なときに申請と承認で、決めた時間だけ有効にする強い権限。<span class="terms__ref"><a href="ch17-05.html#jit">17.5</a></span></dd></div>
+            <div class="terms__item"><dt>特権アクセス管理（PAM）</dt><dd>強い権限の一覧、保管と貸し出し、期限付きの付与、作業の経路、記録などをまとめて管理する仕組み。<span class="terms__ref"><a href="ch17-05.html#pam">17.5</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>緊急用のアカウント</dt><dd>ほかの管理者がログインできないときのための、最後の手段のアカウント。二つ以上を強く守り、使われたら気付けるようにする。<span class="terms__ref"><a href="ch17-05.html#breakglass">17.5</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>アサーション</dt><dd>IdPが作ってRPに渡す、利用者の認証の結果や属性の証明。署名で偽りを防ぐ。<span class="terms__ref"><a href="ch17-07.html#parts">17.7</a></span></dd></div>
+            <div class="terms__item"><dt>アクセストークン・リフレッシュトークン</dt><dd>APIを呼ぶための範囲と期限のある許可と、それを利用者に聞かずに取り直すためのもの。持っている人が使える形が多い。<span class="terms__ref"><a href="ch17-08.html#tokens">17.8</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>同意フィッシング</dt><dd>本物の同意の画面で、攻撃者のアプリに広い範囲の許可を出させる手口。パスワードを変えても止まらない。<span class="terms__ref"><a href="ch17-08.html#consent">17.8</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>条件付きアクセス</dt><dd>利用者、端末、場所などの信号を規則に照らして、ログインのたびに通すか、条件を付けるか、止めるかを決める仕組み。<span class="terms__ref"><a href="ch17-09.html#what">17.9</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>アクセス権のレビュー</dt><dd>誰が何にどの権限を持つかを、業務を知る人が定期的に確かめ、要らなくなったものを外す取り組み。<span class="terms__ref"><a href="ch17-10.html#why">17.10</a> → 第33章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第17章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の決め方と、考え方の組み合わせとして、正しいものはどれですか。<br>① 「経理」の役割に、請求と入金の登録の権限をまとめる　② 利用者の営業所と顧客の担当の営業所が同じなら編集できる　③ 管理者の役割を、申請と承認で2時間だけ有効にする</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① ABAC　② ジャストインタイムの権限　③ RBAC</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① RBAC　② ABAC　③ ジャストインタイムの権限</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① ジャストインタイムの権限　② RBAC　③ ABAC</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　大きな枠は役割（RBAC）で、細かい条件は属性（ABAC）で決め、強い権限は必要なときだけ借ります。<a href="ch17-03.html#abac">→ 17.3</a>・<a href="ch17-05.html#jit">17.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">OAuth 2.0のアクセストークンは、利用者が誰かを証明するものなので、それだけでログインの確認に使ってよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　アクセストークンは「アプリに何を許すか」の許可です。誰かを確かめてログインさせるには、OpenID ConnectのIDトークンやSAMLのアサーションを使います。<a href="ch17-08.html#three">→ 17.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">シングルサインオンにつないだSaaSを使っていた社員が退職しました。IDの仕組みでアカウントを止めたうえで行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>IDの仕組みで止めたので、ほかには何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>本人のメールを、本人の私用のアドレスに転送する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>セッションとトークンを無効にし、つながっていないSaaS、VPNや端末の証明書、認証器の登録、本人が知っていた共有のパスワードも止めたり変えたりする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　始まっているセッション、トークン、IDの仕組みの外のアカウントや道は、IDの仕組みで止めても残ることがあります。<a href="ch17-06.html#session">→ 17.6</a>・<a href="ch17-11.html#leaver">17.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のアカウントで許可されている連携アプリの一覧に、提供元が確かめられず、すべてのメールの読み取りと送信を求めるアプリがありました。許可した社員は、メールのリンクから許可したと話しています。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>許可とトークンを取り消し、アプリがメールを読んだ記録を確かめる。社員が許可できる範囲を絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社員のパスワードを変えれば、アプリはデータに届かなくなるので、それだけ行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本物の同意の画面で許可したので、問題はないと判断する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　同意フィッシングでは、パスワードを変えても、許可を取り消すまでアプリはデータに届きます。<a href="ch17-08.html#consent">→ 17.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">条件付きアクセスで、すべてのログインに会社の端末とパスキーを求める規則を入れることにしました。IDの仕組みの緊急用のアカウントの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>規則の対象にして、会社の端末がなければ使えないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>規則から外し、パスワードだけで入れるようにして、パスワードを全管理者に共有する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ログインを止める規則から外し、フィッシング耐性のある方式で守り、使われたら知らせが届くようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　規則の誤りや障害のときにも入れるよう規則の外に置き、そのかわり強い認証と知らせで守ります。<a href="ch17-05.html#breakglass">→ 17.5</a>・<a href="ch17-09.html#design">17.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「シングルサインオンを入れたから、もう権限の見直しも退職の手順も要らないね」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>入口はまとまったが、各SaaSの役割、つながらないSaaS、異動や例外による権限のずれは残る。IdPの管理者や連携の鍵の守りも加わったので、レビューと手順は続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>そのとおりで、IdPがすべての権限を自動で正しく保つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>シングルサインオンを外して、元の別々のパスワードに戻す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　シングルサインオンは入口をまとめますが、止めるきっかけや権限のずれは自動では直りません。まとめた鍵の守りが新しく大切になります。<a href="ch17-06.html#backdoor">→ 17.6</a>・<a href="ch17-10.html#why">17.10を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のアカウント</b>と、<b>机上の架空の事務所</b>で行うことを前提にしています。どの課題も、設定や表示を確かめ、書き出すだけです。許可の取り消し、アカウントの削除、権限やログインの条件の変更は行いません。表示の名前や場所は、サービスによって違うことがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のアカウントや、会社のIDの仕組みとSaaSの管理画面では行わず、会社の設定について確かめたいときは、情報システム担当者に相談してください。他人や他社のアカウント、管理画面にログインを試してはいけません。書き出した結果には、使っているサービス、メールアドレス、端末の名前、ログインした場所など、自分の情報が含まれるため、人に見せたり、SNSに載せたりしないでください。パスワード、回復用のコード、確認コードは書き出さないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のアカウントの連携アプリと許可を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>OAuthで渡した許可が、どの範囲で残っているかを、自分のアカウントで確かめる（17.8）</dd>
+              <dt>対象</dt><dd>自分の個人のアカウントのうち、メールやカレンダー、ファイルを持つもの（大手のメールのサービスや、OSの提供元のアカウントなど）の、セキュリティや連携の設定の画面（ブラウザーでログインして開く）</dd>
+              <dt>手順</dt><dd>①「アカウントにアクセスできるアプリ」「連携しているサービス」などの一覧を表示する　②アプリごとに、名前、許可した範囲（メールの読み取り、カレンダー、連絡先、プロフィールなど）、許可した日や最後に使った日を書き出す　③「〇〇のアカウントでログイン」で使っているサービスも、一覧にあれば書き出す（5.9）</dd>
+              <dt>確認すること</dt><dd>今は使っていないアプリや、使い道に見合わない広い範囲（すべてのメールの読み取りや送信など）を許可しているものがないか。覚えのないアプリがないか。気になるものがあった場合は、この課題では取り消さずに書き出し、別の機会に、サービスの公式の案内を確かめてから自分の判断で対応する</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のアカウントの一覧と、ライフサイクルを書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自分が持つアカウントを一覧にし、作る・使う・止めるの流れで見直す（17.1、17.2、17.6）</dd>
+              <dt>対象</dt><dd>自分の個人のアカウント（紙やメモのアプリの表で、自分だけが見る場所に書く）</dd>
+              <dt>手順</dt><dd>①使っているサービスを、メール、SNS、買い物、金融、仕事以外の学習などの分類で書き出す　②サービスごとに、ログインの方法（パスワード、パスキー、「〇〇のアカウントでログイン」）、多要素認証の有無、パスワードの再設定に使う連絡先の種類（メールか電話か。値は書かない）、最後に使ったおおよその時期の欄を作る　③「〇〇のアカウントでログイン」を使っているサービスを線で結び、一つのアカウントに頼っているサービスの数を数える　④使い終わったサービスに「止める候補」の印を付ける</dd>
+              <dt>確認すること</dt><dd>一つのアカウントに多くのサービスが頼っている場合、そのアカウントに多要素認証やパスキーを設定しているか（5.9、17.6）。長く使っていないサービスが残っていないか。この課題では、アカウントの削除や設定の変更をせず、書き出すだけにする</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の事務所の、役割と権限の表と退職の手順を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>役割と最小権限、退職のときに止めるものを、机上で組み立てる（17.3、17.4、17.11）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員10名の架空の事務所（営業4名、経理2名、総務2名、所長1名、IT担当を兼ねる総務の社員1名。クラウドのメール、顧客管理のSaaS、会計のSaaS、共有のフォルダー、VPNを使う）</dd>
+              <dt>手順</dt><dd>①役割を四つか五つに決め、表17-6の形で、システムごとに何をしてよいかを書く　②一緒に持たせない組み合わせ（たとえば、会計のSaaSでの振込先の登録と承認）を一つ以上決める　③管理者の権限を持つ人と、その権限を有効にする手順を書く　④表17-21を参考に、退職のときに止めるものと順番を書く。シングルサインオンにつなぐものと、つながらないものを分ける</dd>
+              <dt>確認すること</dt><dd>営業の社員が、全顧客の一括の書き出しや会計のデータに届いていないか。IT担当の社員が退職したときに、管理者の権限と共有のパスワードをどう引き継ぎ、変えるか。この課題では、実在の会社や人の名前を書かない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第18章　クラウドセキュリティ</p>
+            <p>第17章では、社員がSaaSに入るときの入口と権限を整えました。あおば商事の情報の多くは、顧客管理や受注管理のクラウドサービスの中にあり、Webサイトは制作会社が契約するクラウドの仮想サーバーで動いています（4.10）。そこでは、人のアカウントのほかに、サービスどうしをつなぐ人以外のIDと、細かな権限の設定が、守りの中心になります（17.4）。</p>
+            <p>第18章では、クラウドにおける責任分界、クラウドIAM、ストレージの公開設定、ネットワーク設定、暗号化と鍵管理、ログと監視、シークレット管理、CSPM・CWPP・CNAPP、SaaSのセキュリティ、マルチクラウド環境、クラウド設定ミスへの対応、クラウドインシデント対応を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。サービスによって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-12.html"><small>PREV</small>17.12 IDを中心としたゼロトラスト</a>
+          <a class="next" href="ch18-index.html"><small>NEXT</small>第18章 クラウドセキュリティ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

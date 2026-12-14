@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ハードウェアとソフトウェア、CPU・メモリ・ストレージ、OS、プロセスとサービス、ファイルとアクセス権、管理者権限、仮想化、コマンドラインなど、セキュリティを理解するために必要なコンピューターの仕組みを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+            <li aria-current="page">第2章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第1部 ITとセキュリティの基礎</span>
+          <span class="ch-hero__chapter">CHAPTER 02</span>
+        </div>
+        <h1 class="ch-hero__title">コンピューターの仕組み</h1>
+        <p class="ch-hero__lead">守る対象の仕組みを知らなければ、どこに弱点があり、何を守ればよいのかは見えてきません。この章では、コンピューターの中で何が起きているのかを、セキュリティを理解するのに必要な範囲で学びます。電子回路の詳しい仕組みまでは扱いません。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>見慣れない名前のプログラム</h2>
+          <p>あおば商事の営業部の社員から、情報システム担当者に相談がありました。「パソコンの動きが遅いので、タスクマネージャーを開いてみたら、見たことのない名前のプログラムがたくさん動いていました。ウイルスでしょうか」。</p>
+          <p>担当者が画面を見ると、そこに並んでいたのは、ほとんどがWindowsや業務アプリが動かしている正規のものでした。しかし、一つずつ説明しようとして、担当者は気付きました。そもそも「動いているプログラム」とは何なのか、社員にうまく説明できなかったのです。</p>
+          <p class="question"><small>この章の問い</small>コンピューターの中で「動いているもの」を見たとき、それが正常かどうかを、何を手がかりに判断すればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>CPU、メモリ、ストレージの役割と、それぞれに関わるセキュリティ上の注意を説明できる</li>
+            <li>OSが、プログラムどうしやユーザーどうしを分けて守っていることを説明できる</li>
+            <li>プログラム、プロセス、サービスを区別し、見慣れないプロセスを確かめる手がかりを挙げられる</li>
+            <li>ファイルのアクセス権と管理者権限の仕組みを、最小権限の考え方と結び付けて説明できる</li>
+            <li>仮想化とコンテナの違いと、隔離が完全ではない理由を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-03.html">第1章 1.3 機密性・完全性・可用性</a></li>
+              <li><a href="ch01-04.html">第1章 1.4 脅威・脆弱性・リスクの違い</a></li>
+              <li><a href="ch01-09.html">第1章 1.9 ゼロトラストの基本（最小権限）</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch02-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">ハードウェアとソフトウェア</span><span class="lesson__desc">コンピューターを形づくる二つの要素と、その間をつなぐものを整理します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">CPU・メモリ・ストレージ</span><span class="lesson__desc">計算し、一時的に覚え、長く保存する三つの部品と、それぞれのセキュリティ上の注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">OSの役割</span><span class="lesson__desc">OSが、限られた資源を配り、プログラムどうしを分けて守っていることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">プロセスとサービス</span><span class="lesson__desc">プログラム、プロセス、サービスを区別し、見慣れないプロセスの確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ファイルとディレクトリ</span><span class="lesson__desc">ファイルの置き場所の表し方と、拡張子にまつわる注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ファイルシステムとアクセス権</span><span class="lesson__desc">誰が、どのファイルに、何をしてよいかを決める仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ユーザーと管理者権限</span><span class="lesson__desc">ユーザーアカウント、グループ、管理者権限の仕組みと、普段の使い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">仮想化とコンテナ</span><span class="lesson__desc">一台の機器の中で複数の環境を動かす仕組みと、その隔離の限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">コマンドラインの基本</span><span class="lesson__desc">文字でコンピューターを操作する方法と、安全に使うための注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch02-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">Windows・Linux・macOSの違い</span><span class="lesson__desc">主なOSの違いと、どのOSにも共通するセキュリティの考え方を整理します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch02-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第2章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-summary.html"><small>PREV</small>第1章 章末</a>
+          <a class="next" href="ch02-01.html"><small>NEXT</small>2.1 ハードウェアとソフトウェア</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

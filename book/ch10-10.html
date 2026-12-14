@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.10 マルウェアの感染経路 | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="メールの添付ファイルとリンク、Webサイトの閲覧、偽のダウンロード、外部媒体、インターネットに面した機器への侵入、ソフトウェアの更新の悪用、スマートフォンのアプリ、利用者に貼り付けさせる手口など、マルウェアが届く経路と、経路ごとに止める対策を整理します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.10 マルウェアの感染経路</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.10</span>
+        </div>
+        <h1 class="article-hero__title">マルウェアの感染経路</h1>
+        <p class="article-hero__lead">マルウェアの種類がわかっても、どこから入ってくるのかがわからなければ、入口を塞げません。この節では、マルウェアが端末や組織に届く経路を一つの表にまとめ、経路ごとの止め方を整理します。あわせて、章の導入で起きた出来事を、経路の視点で振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#routes">経路の全体像</a></li>
+            <li><a href="#mail">変わり続けるメールの手口</a></li>
+            <li><a href="#web">Webサイトと、侵入した攻撃者</a></li>
+            <li><a href="#case">導入の出来事を、経路から振り返る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="routes" aria-labelledby="h-routes">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-routes">経路の全体像</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表10-14　マルウェアの主な感染経路と、止める対策</caption>
+          <thead><tr><th scope="col">経路</th><th scope="col">届き方の例</th><th scope="col">止める対策の例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メールの添付ファイル</th><td>マクロを含む文書、圧縮ファイル、ショートカット、ディスクイメージ</td><td>開く前に確かめる。マクロを有効にしない。メールの検査</td><td>7.4、第16章</td></tr>
+          <tr><th scope="row">メールのリンク</th><td>共有リンクや請求書の通知に見せかけ、ファイルをダウンロードさせる</td><td>リンクの行き先を確かめる。公式の経路から開く</td><td>7.1、7.4</td></tr>
+          <tr><th scope="row">Webサイトの閲覧</th><td>改ざんされたサイトや不正な広告から、ブラウザーの脆弱性を突かれる</td><td>ブラウザーとOSを更新する</td><td>6.1、9.4</td></tr>
+          <tr><th scope="row">偽のダウンロード</th><td>偽の更新、無料のツール、不正コピー（トロイの木馬）</td><td>公式の入手先から入れる。管理者権限を普段使わない</td><td>7.6、10.3</td></tr>
+          <tr><th scope="row">利用者に貼り付けさせる</th><td>偽の確認の画面で、コマンドを実行させる（ClickFix）</td><td>指示に従ってコマンドを貼り付けない</td><td>2.9、10.9</td></tr>
+          <tr><th scope="row">外部媒体</th><td>拾ったUSBメモリ、キーボードを装うUSB機器</td><td>見知らぬ媒体をつながない。デバイス制御</td><td>6.6</td></tr>
+          <tr><th scope="row">ネットワークを通じた侵入</th><td>ワームが脆弱なサービスに入り込む。攻撃者がVPN装置などから侵入して置く</td><td>更新する。不要なポートを閉じる。多要素認証</td><td>3.12、9.3、10.2</td></tr>
+          <tr><th scope="row">ソフトウェアの供給や更新</th><td>正規のソフトウェアの更新や配布の仕組みに、マルウェアが紛れ込む</td><td>委託先や製品の管理。入れた後の動きを見る</td><td>9.5、第21章</td></tr>
+          <tr><th scope="row">スマートフォンのアプリ</th><td>便利なアプリや通知のアプリに見せかけた不正なアプリ</td><td>公式のストアから入れる。権限を確かめる</td><td>6.2、10.3</td></tr>
+          </tbody></table></div>
+          <p>表を見ると、経路は大きく二つに分けられることがわかります。一つは、<b>利用者の操作がきっかけになる経路</b>（添付ファイル、リンク、ダウンロード、貼り付け、媒体、アプリ）です。もう一つは、<b>利用者の操作なしに届く経路</b>（Webサイトの脆弱性、ネットワークを通じた侵入、ソフトウェアの供給）です。前者には人の判断を助ける仕組みが、後者には更新と入口の管理が、特に効きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="mail" aria-labelledby="h-mail">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mail">変わり続けるメールの手口</h2></div>
+        <div class="article-content">
+          <p>メールは、長く使われ続けている経路です。JPCERT/CCは、Emotetの配布で、次のように手口が変わってきたことを報告しています。</p>
+          <ul class="dot-list">
+          <li>マクロ付きの文書や、それをパスワード付きの圧縮ファイルにしたものを添付する</li>
+          <li>メールの本文のリンクから、悪性の文書をダウンロードさせる</li>
+          <li>ショートカットのファイルや、それを入れた圧縮ファイルを添付する（マクロを有効にさせる必要がない）</li>
+          <li>圧縮ファイルを展開すると、500MBを超える大きな文書が出てくるようにする（大きさで検査を逃れようとしたと考えられる）</li>
+          <li>別の形式の文書の、画面のボタンの裏にスクリプトを隠す</li>
+          </ul>
+          <p>JPCERT/CCは、自分の組織の社員になりすましたメールが出回っていても、その社員の端末が感染しているとは限らず、過去にやり取りした取引先の端末から盗まれた情報が使われている可能性があるとも説明しています。<span class="marker">守りが一つ強くなると、攻撃者は形を変えて別のすき間を探す</span>ことがわかります。特定の形だけを覚えるのではなく、「開く前に、別の経路で確かめる」という第7章の考え方が大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="web" aria-labelledby="h-web">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-web">Webサイトと、侵入した攻撃者</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">見るだけで感染する場合</h3>
+          <p>ブラウザーやその部品に脆弱性があると、改ざんされたWebサイトを見ただけで、利用者が気付かないうちにマルウェアを送り込まれることがあります。これを<strong>ドライブバイダウンロード</strong>と呼びます。9.4で学んだ水飲み場攻撃も、この経路を使います。Webサイトの広告の仕組みに、不正な広告（マルバタイジング）が紛れ込むこともあります。いずれも、ブラウザーとOSを最新に保つことが基本の備えです。</p>
+          <h3 class="article-h3">侵入した攻撃者が置く場合</h3>
+          <p>10.4で学んだ侵入型の攻撃では、マルウェアは入口ではありません。攻撃者は、VPN装置の脆弱性や盗んだパスワードで中に入り、その後で、遠隔操作のためのRATやランサムウェアを、自分の手で置いていきます。JPCERT/CCは、侵入の代表的な手口として、リモートアクセスの出入口、外部から接続できるシステムの脆弱性、運用保守を任せている事業者の回線、メールなどで感染した端末を挙げています。</p>
+          <p>この場合、<span class="marker">利用者が何もしなくても、マルウェアは組織の中に現れます</span>。社員の注意だけでは防げない経路があることを、守る側は前提にする必要があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="case" aria-labelledby="h-case">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-case">導入の出来事を、経路から振り返る</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">共有リンクに見えたダウンロード</p>
+          <p>章の導入で、営業所の社員のパソコンに出た警告の前に何があったのかを、情報システム担当者が社員と一緒に確かめました。社員が受け取ったのは、取引先の担当者の名前で届いた「請求書を共有しました」というメールでした。本文のリンクを開くと、圧縮ファイルがダウンロードされ、中に「請求書」という名前のファイルが入っていました。開いても何も表示されず、数分後にウイルス対策ソフトの警告が出ました。</p>
+          <p>担当者がファイルを確かめると、文書ではなく、ショートカットのファイルでした。リンクの行き先は、あおば商事が使っているファイル共有サービスでも、取引先のものでもありませんでした。社員は、7.4で会社が切り替えた共有リンクの方法と同じだと思い込んでいました。</p>
+          <p>担当者は、社員の早い報告に感謝したうえで、「共有リンクのファイルを開くときも、行き先のドメイン名を確かめる」ことと、ショートカットのファイルの見分け方を、実物の画面の写真を使って全社に知らせました。さらに、ダウンロードしたショートカットやスクリプトのファイルを、社員が開いても動かないようにする設定を、第14章で学ぶ方法と合わせて検討することにしました。</p>
+          </div></div>
+          <p>この出来事は、表10-14の「メールのリンク」の経路から始まり、10.9で学んだショートカットのファイルを使っていました。次の節では、こうした感染に、どのような兆候から気付けるのかを考えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>マルウェアは、メールの添付ファイルとリンク、Webサイト、偽のダウンロード、貼り付けさせる手口、外部媒体、ネットワークを通じた侵入、ソフトウェアの供給、スマートフォンのアプリなどから届く</li>
+            <li>利用者の操作がきっかけになる経路には判断を助ける仕組みが、操作なしに届く経路には更新と入口の管理が特に効く</li>
+            <li>メールの手口は、守りが強くなるたびに形を変える。形を覚えるより、開く前に別の経路で確かめる</li>
+            <li>改ざんされたWebサイトを見ただけで感染するドライブバイダウンロードには、ブラウザーとOSの更新で備える</li>
+            <li>侵入型の攻撃では、攻撃者がマルウェアを自分の手で置くため、社員の注意だけでは防げない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>感染経路</dt><dd>マルウェアが端末や組織に届く道筋。</dd></div>
+            <div class="terms__item"><dt>ドライブバイダウンロード<small>Drive-by Download</small></dt><dd>改ざんされたWebサイトを見ただけで、気付かないうちにマルウェアを送り込まれること。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>マルバタイジング<small>Malvertising</small></dt><dd>Webサイトの広告の仕組みに紛れ込ませた不正な広告。</dd></div>
+            <div class="terms__item"><dt>ショートカットのファイル<small>LNK</small></dt><dd>ほかのファイルやプログラムを開くためのファイル。命令を渡して実行させる手口に悪用される。<span class="terms__ref">→ 7.4で学んだ内容</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、利用者の操作がなくてもマルウェアが届くことがある経路はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>メールに添付された文書のマクロを有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>更新されていないブラウザーで、改ざんされたWebサイトを見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>検索して見つけた無料のツールを入れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ドライブバイダウンロードでは、ブラウザーの脆弱性を突かれ、見ただけで送り込まれることがあります。<a href="#web">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">自分の会社の社員の名前でEmotetのメールが出回っていても、その社員の端末が感染しているとは限らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　過去にやり取りした取引先の端末から盗まれた情報が使われている可能性があります。<a href="#mail">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">侵入型の攻撃で、マルウェアが組織の中に現れる経路の説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>必ず、社員がメールの添付ファイルを開いたことがきっかけになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>マルウェアは、インターネットから自然に入り込む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>攻撃者がVPN装置などから入り込み、自分の手でマルウェアを置く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　侵入型の攻撃では、利用者が何もしなくてもマルウェアが現れることがあります。<a href="#web">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">「請求書を共有しました」というメールのリンクから、圧縮ファイルがダウンロードされました。中のファイルの種類を確かめると、ショートカットのファイルでした。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>開かずに、メールとダウンロードしたファイルを残したまま報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>取引先からのメールなので、開いて中身を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ファイルを開いて何も起きなければ、問題ないと判断する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　請求書の名前でも、ショートカットのファイルは命令を実行させることがあります。<a href="#case">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>メールの添付ファイルとURLの検査：第16章「メールとドメインのセキュリティ」</li>
+              <li>許可したソフトだけを動かす仕組み：第14章「エンドポイントセキュリティ」</li>
+              <li>侵入の手口：第11章「ネットワーク攻撃」、第13章「脆弱性とエクスプロイト」</li>
+            </ul>
+            <p>経路をすべて塞ぐことはできません。入り込まれたときに早く気付くことが、次の守りになります。次の節では、感染の兆候と、その読み方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「マルウェアEmotetの感染再拡大に関する注意喚起」（JPCERT/CC、2022年2月10日初版・2023年3月20日更新、https://www.jpcert.or.jp/at/2022/at220006.html）：Emotetの配布の手口の変化、なりすまされた社員が感染しているとは限らないこと</li>
+            <li>「侵入型ランサムウェア攻撃を受けたら読むFAQ」（JPCERT/CC、2022年1月初版・2026年6月18日更新、https://www.jpcert.or.jp/magazine/security/ransom-faq.html）：侵入型ランサムウェア攻撃の代表的な侵入の手口</li>
+            <li>「Drive-by Compromise（T1189）」（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1189/）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-09.html"><small>PREV</small>10.9 ファイルレスマルウェア</a>
+          <a class="next" href="ch10-11.html"><small>NEXT</small>10.11 感染の兆候</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

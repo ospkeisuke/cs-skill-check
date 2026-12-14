@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.1 メール配送の仕組み | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="メールが送る人の端末から受け取る人の受信箱に届くまでの流れ、封筒にあたるエンベロープと便箋にあたるヘッダーの二つの差出人、ヘッダーから経路と認証の結果を読む方法を学び、届く道・名乗り・中身・土台の四つの層で、この章の全体の地図を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.1 メール配送の仕組み</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.1</span>
+        </div>
+        <h1 class="article-hero__title">メール配送の仕組み</h1>
+        <p class="article-hero__lead">第7章では、メールの差出人は偽れること、それを確かめる送信ドメイン認証があることを学びました。では、メールはどこを通って届き、どこで差出人が書かれ、どこで確かめられているのでしょうか。この節では、メールが届くまでの流れと、メールに書かれた二つの差出人を学び、この章で守る場所の全体の地図を作ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#route">メールが届くまで</a></li>
+            <li><a href="#envelope">封筒と便箋：二つの差出人</a></li>
+            <li><a href="#headers">ヘッダーから経路と結果を読む</a></li>
+            <li><a href="#map">この章の地図：四つの層</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="route" aria-labelledby="h-route">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-route">メールが届くまで</h2></div>
+        <div class="article-content">
+          <p>Webサイトは、ブラウザーがWebサーバーに直接つないで見ます（4.1）。メールは違います。送る人のメールのアプリから、いくつかのサーバーを順に渡って、受け取る人のメールボックスに届き、受け取る人は後でそれを読みに行きます。<span class="marker">送る人と受け取る人が、同時につながっている必要はありません</span>。郵便と同じく、預けて、運ばれて、受け取り箱に入る仕組みです。</p>
+          <figure class="figure">
+          <figcaption><span>図16-1</span>メールが届くまでの流れ</figcaption>
+          <pre class="code"><code> [Sender's mail app]
+        |  (1) submit: login + TLS
+        v
+ [Sender's mail server] ----(2) DNS: "MX of the recipient's domain?"
+        |
+        |  (3) relay: SMTP between servers
+        v
+ [Recipient's mail server]
+        |  (4) checks: SPF / DKIM / DMARC, spam, malware, URLs
+        v
+ [Mailbox]
+        |  (5) read: Web / app / IMAP / POP, login + TLS
+        v
+ [Recipient's mail app]</code></pre>
+          <p class="figure__note">（1）から（5）のそれぞれに、守る場所があります。（1）と（5）の利用者の出入口は16.2、（2）のDNSは16.11、（3）の暗号化は16.6、（4）の確認は16.3から16.10で学びます。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表16-1　メールの配送に関わる仕組み</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">役割</th><th scope="col">関係する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メールのアプリ</th><td>メールを書いて送り、届いたメールを読む。パソコンやスマートフォンのアプリ、ブラウザーで使うWebメール</td><td>16.2</td></tr>
+          <tr><th scope="row">送信のサーバー</th><td>利用者を確かめてメールを受け付け、宛先のドメインのサーバーへ送り出す</td><td>16.2</td></tr>
+          <tr><th scope="row">DNSのMXレコード</th><td>そのドメイン宛てのメールを受け取るサーバーを示す（3.8）。送信のサーバーは、宛先のアドレスの@より右のドメインのMXを調べて、送り先を決める</td><td>16.11</td></tr>
+          <tr><th scope="row">受信のサーバー</th><td>ほかのサーバーからメールを受け取り、差出人の確認や迷惑メール、マルウェアの検査をしてから、メールボックスに入れる</td><td>16.3〜16.10</td></tr>
+          <tr><th scope="row">メールボックス</th><td>受け取ったメールを保管する場所。利用者はここへ読みに行く</td><td>16.2</td></tr>
+          </tbody></table></div>
+          <p>メールのサーバーどうしの受け渡しには、SMTP（Simple Mail Transfer Protocol）という決まりが使われます（RFC 5321）。宛先のサーバーがすぐに受け取れないときは、送る側のサーバーがしばらく預かり、時間をおいて送り直します。会社のメールをクラウドのサービスで使っている場合は、送信のサーバー、受信のサーバー、メールボックスのすべてを、そのサービスの事業者が動かしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="envelope" aria-labelledby="h-envelope">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-envelope">封筒と便箋：二つの差出人</h2></div>
+        <div class="article-content">
+          <p>紙の手紙には、封筒の裏の差出人と、便箋の最後に書く差出人の、二つの差出人があります。郵便局が見るのは封筒で、受け取った人が読むのは便箋です。メールにも、同じように二つの差出人があります。</p>
+          <figure class="figure figure--image" data-img="images/ch16/ch16-01-envelope.png">
+          <figcaption><span>図16-2</span>封筒の差出人と、便箋の差出人</figcaption>
+          <div class="figure__ph" role="img" aria-label="机の上に、開けた封筒と、そこから取り出した便箋が並んでいる。封筒の裏には差出人の欄、便箋の最後には署名の欄があり、二つの欄は別々の淡い黄色の印で示されている。封筒は郵便局の係の人が受け取って運び、便箋は受け取った人が手に取って読んでいる。"><span class="en">IMAGE</span>画像準備中：ch16-01-envelope.png</div>
+          <p class="figure__note">運ぶ人が見る封筒の差出人と、読む人が見る便箋の差出人は、別々に書かれます。二つが同じとは限りません。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表16-2　メールの二つの差出人</caption>
+          <thead><tr><th scope="col">差出人</th><th scope="col">たとえ</th><th scope="col">書かれる場所</th><th scope="col">見る人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">エンベロープの差出人<br><small>RFC5321.MailFrom</small></th><td>封筒の差出人</td><td>サーバーどうしのSMTPのやり取りの中で伝えられる。届いたメールには「Return-Path」として残ることが多い。届かなかったときの知らせ（エラーメール）は、ここに返る</td><td>主にサーバー</td></tr>
+          <tr><th scope="row">ヘッダーの差出人<br><small>RFC5322.From</small></th><td>便箋の差出人</td><td>メールの本体の先頭（ヘッダー）の「From」欄（RFC 5322）。表示名とアドレスからなる（7.3）</td><td>受け取った人</td></tr>
+          </tbody></table></div>
+          <p>二つの差出人は、送る側が別々に決めます。メールの配信サービスや請求書を送るクラウドサービスでは、ヘッダーの差出人を利用する会社のアドレスにし、エンベロープの差出人をサービス自身のドメインにすることがよくあります。エラーメールをサービスが受け取って処理するためです。</p>
+          <p>この違いは、16.3から16.5で学ぶ送信ドメイン認証で大切になります。<span class="marker">SPFが確かめるのはエンベロープの差出人のドメインで、受け取った人が見るヘッダーの差出人ではありません</span>。この二つを結びつけるのがDMARCです（16.5）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="headers" aria-labelledby="h-headers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-headers">ヘッダーから経路と結果を読む</h2></div>
+        <div class="article-content">
+          <p>メールのアプリの多くには、「メッセージのソースを表示」「原文を表示」などの機能があり、ふだんは隠れているヘッダーを見られます。次は、あおば商事の取引先に届いた請求書の通知のメールを、説明のために短くした例です。</p>
+          <pre class="code"><code><span class="cmt"># 下から上へ読む。Received は、受け取ったサーバーが上に書き足していく</span>
+Authentication-Results: mx.receiver.example;
+  spf=pass smtp.mailfrom=bounce.order-cloud.example;
+  dkim=pass header.d=order-cloud.example;
+  dmarc=fail header.from=aoba-shoji.example
+Received: from out.order-cloud.example (out.order-cloud.example [192.0.2.25])
+  by mx.receiver.example with ESMTPS; Mon, 2 Nov 2026 09:12:03 +0900
+Return-Path: &lt;bounce-8841@bounce.order-cloud.example&gt;
+From: "あおば商事 経理部" &lt;keiri@aoba-shoji.example&gt;
+Subject: 請求書発行のお知らせ</code></pre>
+          <div class="table-wrap"><table>
+          <caption>表16-3　ヘッダーで確かめる主な欄</caption>
+          <thead><tr><th scope="col">欄</th><th scope="col">わかること</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Received</th><td>どのサーバーからどのサーバーへ渡ったか。受け取ったサーバーが上に書き足すため、下から上へ読むと経路になる</td><td>送る側が偽の行を書き加えられる。信頼できるのは、自社が使う受信のサーバーが書いた上の行だけ</td></tr>
+          <tr><th scope="row">Authentication-Results</th><td>受信のサーバーが行ったSPF、DKIM、DMARCなどの結果（RFC 8601）</td><td>自社の受信のサーバーが書いたものを見る。同じ名前の欄が送る側で書かれていることもある</td></tr>
+          <tr><th scope="row">Return-Path</th><td>エンベロープの差出人</td><td>ヘッダーの差出人と違うこと自体は珍しくない</td></tr>
+          <tr><th scope="row">From</th><td>受け取った人に見える差出人</td><td>表示名は自由に付けられる（7.3）</td></tr>
+          <tr><th scope="row">Reply-To</th><td>返信の宛先。Fromと別の宛先を指定できる</td><td>返信だけを攻撃者に届けさせる手口に使われる（7.2）</td></tr>
+          </tbody></table></div>
+          <p>例のメールは、請求書の通知を送るクラウドサービスから送られ、SPFもDKIMも合格しています。それでもDMARCは失敗しています。合格したのがサービスのドメインで、見える差出人のあおば商事のドメインと一致していないからです。この「一致」の考え方は、16.5で学びます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>ヘッダーには、社内のサーバーの名前、IPアドレス、送った人の情報が含まれます。不審なメールを報告するときは、会社が決めた方法で担当者に渡し、ヘッダーを社外の人やSNSに貼り付けて相談しないでください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="map" aria-labelledby="h-map">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-map">この章の地図：四つの層</h2></div>
+        <div class="article-content">
+          <p>メールとドメインの守りは、どこか一か所の仕組みで完成するものではありません。この章では、守る場所を四つの層に分けて学びます。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-4　メールとドメインの守りの四つの層</caption>
+          <thead><tr><th scope="col">層</th><th scope="col">守ること</th><th scope="col">主な仕組み</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">届く道</th><td>送る・受け取る出入口と、運ばれる途中の通信</td><td>SMTP、POP、IMAPの認証とTLS、サーバーどうしの暗号化</td><td>16.2、16.6</td></tr>
+          <tr><th scope="row">名乗り</th><td>差出人のドメインが本当にそのドメインから送られたか</td><td>SPF、DKIM、DMARC</td><td>16.3〜16.5</td></tr>
+          <tr><th scope="row">中身</th><td>届いたメールの添付ファイル、リンク、なりすましの文面</td><td>添付ファイルとURLの検査、なりすまし対策、メールゲートウェイ</td><td>16.7〜16.10</td></tr>
+          <tr><th scope="row">土台</th><td>メールもWebサイトも支える自社のドメインとDNS</td><td>DNSのレコードの管理、DNSSEC、レジストラとDNS事業者のアカウント</td><td>16.11、16.12</td></tr>
+          </tbody></table></div>
+          <p>土台のドメインを奪われると、上の三つの層の設定は、すべて攻撃者に書き換えられます（3.8）。反対に、土台が守られていても、名乗りの設定がなければ、自社のドメインはなりすましに使われます。<span class="marker">四つの層は、どれか一つでは足りず、重ねて初めて働きます</span>。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">自社のドメインで、誰がメールを送っているのか</p>
+          <p>章の導入で、DMARCの報告に、認証に失敗している自社のメールがあることがわかりました。情報システム担当者は、まず、あおば商事のドメイン（<code>aoba-shoji.example</code>）を差出人にしてメールを送っている仕組みを、各部署に聞いて書き出しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-5　あおば商事のドメインでメールを送っている仕組み（書き出した時点）</caption>
+          <thead><tr><th scope="col">送っている仕組み</th><th scope="col">送るメール</th><th scope="col">管理する人</th><th scope="col">気付いたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">クラウドのメールサービス</th><td>社員のふだんのメール</td><td>情報システム担当者</td><td>7.3の後、DKIMを設定済み</td></tr>
+          <tr><th scope="row">受注管理のクラウドサービス</th><td>取引先への請求書の通知</td><td>経理部</td><td>DMARCに失敗している（Section 03の例）</td></tr>
+          <tr><th scope="row">Webサイトの問い合わせフォーム</th><td>問い合わせへの自動の返信</td><td>制作会社</td><td>制作会社のWebサーバーから直接送っていた</td></tr>
+          <tr><th scope="row">メールの配信サービス</th><td>営業部のお知らせのメール</td><td>営業部</td><td>情報システム担当者が知らないまま、別の配信サービスに替わっていた</td></tr>
+          <tr><th scope="row">本社の複合機</th><td>スキャンしたファイルを社員に送る</td><td>情報システム担当者</td><td>共用のアカウントのパスワードで、メールサービスに送っていた（16.2）</td></tr>
+          </tbody></table></div>
+          <p>勤怠管理のSaaSも通知のメールを送っていましたが、差出人はそのサービス自身のドメインだったため、一覧には入れませんでした。担当者は、この表を情報資産台帳の一部にし、メールを送る仕組みを増やしたり替えたりするときは、先に情報システム担当者に相談することを全社に案内しました。<span class="marker">自社のドメインで何が送られているかを知らなければ、正しい送り主と偽物を見分ける設定は作れない</span>からです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>メールは、送る人のアプリから送信のサーバー、受信のサーバーへとSMTPで渡り、メールボックスに保管され、受け取る人が後で読みに行く</li>
+            <li>送信のサーバーは、宛先のドメインのDNSのMXレコードを調べて、送り先のサーバーを決める</li>
+            <li>メールには、封筒にあたるエンベロープの差出人と、便箋にあたるヘッダーの差出人がある。二つは別々に決められる</li>
+            <li>ヘッダーのReceivedは下から上へ読み、Authentication-Resultsは自社の受信のサーバーが書いたものを見る</li>
+            <li>守りは、届く道・名乗り・中身・土台の四つの層を重ねる。まず、自社のドメインで誰がメールを送っているかを書き出す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SMTP<small>Simple Mail Transfer Protocol</small></dt><dd>メールを送り出し、サーバーどうしで受け渡すための決まり。RFC 5321で決められている。<span class="terms__ref">→ 16.2で詳しく</span></dd></div>
+            <div class="terms__item"><dt>MXレコード<small>Mail Exchanger</small></dt><dd>そのドメイン宛てのメールを受け取るサーバーを示すDNSのレコード。<span class="terms__ref">→ 16.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エンベロープの差出人<small>RFC5321.MailFrom</small></dt><dd>SMTPのやり取りで伝えられる差出人。届いたメールではReturn-Pathとして残ることが多い。</dd></div>
+            <div class="terms__item"><dt>ヘッダーの差出人<small>RFC5322.From</small></dt><dd>メールのヘッダーのFrom欄に書かれ、受け取った人に見える差出人。<span class="terms__ref">→ 16.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Authentication-Results</dt><dd>受信のサーバーが行った送信ドメイン認証などの結果を書き加えるヘッダーの欄。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">送信のサーバーが、宛先のドメインのメールを受け取るサーバーを知るために調べるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>宛先のドメインのWebサイトのトップページ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>宛先のドメインのDNSのMXレコード</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>送る人のメールのアプリの連絡先</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　宛先のアドレスの@より右のドメインのMXレコードを調べて、送り先を決めます。<a href="#route">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">メールの受け取った人に見える差出人（ヘッダーのFrom）と、エラーメールが返る差出人（エンベロープの差出人）は、必ず同じになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　二つは別々に決められます。配信サービスなどでは、エンベロープの差出人をサービス自身のドメインにすることがよくあります。<a href="#envelope">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">届いたメールのヘッダーのうち、自社の受信のサーバーが行ったSPF・DKIM・DMARCの結果が書かれる欄はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>Authentication-Results</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>Reply-To</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>Subject</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自社の受信のサーバーが書いたAuthentication-Resultsを見ます。送る側が同じ名前の欄を書いていることもあります。<a href="#headers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ヘッダーのReceivedの欄を読むときの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>上から順に読めば、すべての行が正しい経路を示している</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>Receivedの欄は、受け取った人が自由に書き込める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>受け取ったサーバーが上に書き足していくため、下から上へ読むと経路になる。信頼できるのは自社の受信のサーバーが書いた上の行だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　送る側は、偽のReceivedの行を書き加えられます。<a href="#headers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、DMARCの報告に、認証に失敗している自社のメールが見つかりました。最初に行うこととして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自社のドメインを差出人にしてメールを送っている仕組みを、各部署に聞いて書き出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>すぐにDMARCの扱いを、受け取りを拒否する設定に変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>失敗しているメールの送り主に、気を付けるよう注意する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自社のドメインで何が送られているかを知らなければ、正しい送り主と偽物を見分ける設定は作れません。<a href="#map">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>サーバーどうしの通信の暗号化：16.6「メールの暗号化」</li>
+              <li>MXレコードなど、自社のDNSのレコードの管理：16.11「DNSとドメインの安全な管理」</li>
+            </ul>
+            <p>メールが届くまでの流れのうち、利用者がメールを送る（1）と、読みに行く（5）の出入口は、パスワードが盗まれたときに入られる場所でもあります。次の節では、その出入口で使われるSMTP、POP、IMAPを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「RFC 5321 Simple Mail Transfer Protocol」（IETF、2008年10月、https://www.rfc-editor.org/rfc/rfc5321）：SMTPによるメールの受け渡し、エンベロープの差出人（MAIL FROM）</li>
+            <li>「RFC 5322 Internet Message Format」（IETF、2008年10月、https://www.rfc-editor.org/rfc/rfc5322）：ヘッダーのFrom、Reply-Toなどの欄</li>
+            <li>「RFC 8601 Message Header Field for Indicating Message Authentication Status」（IETF、2019年5月、https://www.rfc-editor.org/rfc/rfc8601）：Authentication-Resultsの欄</li>
+            <li>「RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)」（IETF、2026年5月、https://www.rfc-editor.org/rfc/rfc9989）：RFC5321.MailFromとRFC5322.From（Author Domain）の呼び方、SPFが確かめるのはMAIL FROMのドメインであること</li>
+            <li>ヘッダーの例、表16-5、CASEは、説明のための架空の会社の例です。order-cloud.example、receiver.example、192.0.2.25は、説明用に予約された名前とアドレス（RFC 2606、RFC 5737）です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-index.html"><small>PREV</small>第16章 メールとドメインのセキュリティ</a>
+          <a class="next" href="ch16-02.html"><small>NEXT</small>16.2 SMTP・POP・IMAP</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

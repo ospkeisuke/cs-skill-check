@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第22章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第22章「セキュリティアーキテクチャ」の内容を振り返り、章全体の重要用語、確認問題と、自宅の機器とサービスの信頼境界の書き出し、自分のアカウントのログインの記録の表示、架空の店の止まったときの振る舞いの表づくりの、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch22-index.html">第22章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch22-index.html">第22章 セキュリティアーキテクチャ</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第22章 セキュリティアーキテクチャ</span>
+          <span class="article-hero__no">CHAPTER 22 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第22章のまとめと確認</h1>
+        <p class="article-hero__lead">第22章では、一つずつ整えた対策を、一つの仕組みとして組み立てる方法を学びました。セキュリティ要件の定義、リスクに基づく設計、信頼境界、多層防御、ゼロトラストアーキテクチャ、可用性と冗長化、フェイルセーフ設計、ログ設計、鍵・証明書の管理設計、セキュリティレビュー、技術選定と製品評価、そして経営層への設計説明です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch22-01.html"><span class="recap__no">22.1</span><span class="recap__title">セキュリティ要件の定義</span><span class="recap__text">製品の前に要件。機能、強さ、運用、制約。一つに一つのこと、理由、確かめ方、優先度、番号。製品の言葉で書かない。</span></a></li>
+            <li><a href="ch22-02.html"><span class="recap__no">22.2</span><span class="recap__title">リスクに基づく設計</span><span class="recap__text">シナリオで書き、重さに合わせて配る。回避、低減、移転、受容。リスクはゼロにならない。残るリスクは経営層が知る。</span></a></li>
+            <li><a href="ch22-03.html"><span class="recap__no">22.3</span><span class="recap__title">信頼境界</span><span class="recap__text">境界は確かめる約束。相手、権限、中身、記録の四つ。管理の通り道を描き、管理は専用の端末からbrowse-downで。</span></a></li>
+            <li><a href="ch22-04.html"><span class="recap__no">22.4</span><span class="recap__title">多層防御</span><span class="recap__text">層の数ではなく、シナリオの段階で止まるか。層は別々にしか破られないか。同じ守りの二台直列より、一台をよく保つ。</span></a></li>
+            <li><a href="ch22-05.html"><span class="recap__no">22.5</span><span class="recap__title">ゼロトラストアーキテクチャ</span><span class="recap__text">七つの原則と三つの進め方。判断の元をそろえ、IdPに集まる判断に備える。従来の仕組みと一緒に、少しずつ移る。</span></a></li>
+            <li><a href="ch22-06.html"><span class="recap__no">22.6</span><span class="recap__title">可用性と冗長化</span><span class="recap__text">止まる原因は故障だけではない。一か所に集まるところは、事業者、アカウント、人にもある。二つあっても、同じ柱なら一度に倒れる。</span></a></li>
+            <li><a href="ch22-07.html"><span class="recap__no">22.7</span><span class="recap__title">フェイルセーフ設計</span><span class="recap__text">決めなければ初めの設定で決まる。閉じる、開く、絞って続ける。開くなら代わりの守り、記録、期限、知らせ。実際に止めて試す。</span></a></li>
+            <li><a href="ch22-08.html"><span class="recap__no">22.8</span><span class="recap__title">ログ設計</span><span class="recap__text">目的から決める。判断の記録を境界ごとに。秘密は書かない。機器の外に送り、消せない形で守り、時刻をそろえる。</span></a></li>
+            <li><a href="ch22-09.html"><span class="recap__no">22.9</span><span class="recap__title">鍵・証明書の管理設計</span><span class="recap__text">鍵の種類ごとに方針を決める。使う仕組みと管理する人を分ける。期限の知らせは二人に。台帳から影響をすぐ引ける。</span></a></li>
+            <li><a href="ch22-10.html"><span class="recap__no">22.10</span><span class="recap__title">セキュリティレビュー</span><span class="recap__text">作る前に、作った人以外が。要件から設計をたどり、六つの悪い形と照らす。比べた案と理由と残るリスクを記録する。</span></a></li>
+            <li><a href="ch22-11.html"><span class="recap__no">22.11</span><span class="recap__title">技術選定と製品評価</span><span class="recap__text">基準は候補を見る前に。必須を満たさない案は選ばない。認証は範囲と版まで。成功の基準を決めて試し、やめ方も確かめる。</span></a></li>
+            <li><a href="ch22-12.html"><span class="recap__no">22.12</span><span class="recap__title">経営層への設計説明</span><span class="recap__text">業務の言葉で、選択肢と何もしない場合を並べて、一枚に。残るリスクは経営層が受け入れて記録する。同じ数を同じ間隔で報告する。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>一つずつ整えた対策を、一つの仕組みとして組み立てるには、何を出発点にして、どこで何を確かめ、止まったときと失敗したときにどう振る舞わせ、どう確かめて、経営層に何を決めてもらえばよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">製品ではなく、確かめられる要件と、リスクのシナリオ</span>です（22.1、22.2）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表22-27　章の問いの部分ごとの答えと、あおば商事が決めたこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何を出発点にするか</th><td>確かめられる要件と、重さを比べたリスクのシナリオ</td><td>セキュリティ要件 第1版、六つのシナリオ、提案依頼書の書き直し</td><td>22.1、22.2</td></tr>
+                <tr><th scope="row">どこで何を確かめるか</th><td>信頼境界ごとの四つの確かめ、別々にしか破られない層、資源の手前で毎回の判断</td><td>境界の地図、管理の端末の条件、二台直列の見送り、ZTAへの移り方の計画</td><td>22.3〜22.5</td></tr>
+                <tr><th scope="row">止まったとき、失敗したとき</th><td>一か所に集まるところと共通の原因を確かめ、倒し方を先に決めて試す</td><td>回線2本、止まったときの手順、止まったときの振る舞いの表</td><td>22.6、22.7</td></tr>
+                <tr><th scope="row">設計の土台</th><td>目的から決めた記録と、方針と台帳で管理する鍵と証明書</td><td>記録の設計表、鍵と証明書の台帳 第2版</td><td>22.8、22.9</td></tr>
+                <tr><th scope="row">どう確かめるか</th><td>作る前のレビュー、判断の記録、要件から作った基準での製品の比較と試し</td><td>相談先のレビュー、設計の判断の記録、案Bと1か月の試し</td><td>22.10、22.11</td></tr>
+                <tr><th scope="row">経営層に何を決めてもらうか</th><td>案の選択、費用と人、残るリスクの受け入れ</td><td>社長の承認と、三つの残るリスクの記録</td><td>22.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「全部の対策がそろったのだから、もう設計なんて要らない。いちばんいい製品を買えばいい」と言いました。対策は、確かにそろっていました。足りなかったのは、それらをつなぐ決めごとでした。守りたいことを書いた要件がなく、出入口の機器は一台でいくつもの層を兼ね、止まったときの振る舞いは初めの設定のまま、記録と鍵は仕組みごとにばらばらで、管理の通り道は信頼の低い端末から入っていました（22.1〜22.9）。いちばん評価の高い製品を買っても、この抜けは埋まりません。</p>
+          <p><b>要件とリスクから出発し、境界ごとに確かめる場所と、別々にしか破られない層を置き、止まったときと失敗したときの振る舞い、記録、鍵を先に決め、作る前にレビューで確かめ、製品は要件で比べて選び、残るリスクを含めて経営層に決めてもらう</b>ことが、この章の答えです。セキュリティアーキテクチャは、対策の足し算ではなく、対策どうしの関係と、その理由を決めることです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティアーキテクチャ</dt><dd>システムや会社の仕組みの全体で、守りの仕組みをどこに、どう置き、どうつなぐかの設計と、その理由。<span class="terms__ref"><a href="ch22-01.html#what">22.1</a> → 第41章</span></dd></div>
+            <div class="terms__item"><dt>セキュリティ要件</dt><dd>システムや仕組みが守りについて満たすべきことを、確かめられる形で書いたもの。製品の言葉で書かない。<span class="terms__ref"><a href="ch22-01.html#write">22.1</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>非機能要求グレード</dt><dd>IPAが公開した、非機能要件の項目と求める水準を段階で示し、発注する側と作る側の認識をそろえる道具。<span class="terms__ref"><a href="ch22-01.html#kinds">22.1</a></span></dd></div>
+            <div class="terms__item"><dt>リスクに基づく設計</dt><dd>守るものの重さと出来事の起こりやすさに合わせて、守りの強さと費用を配る設計の考え方。<span class="terms__ref"><a href="ch22-02.html#why">22.2</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>残留リスク</dt><dd>対策を置いた後にも残るリスク。経営層が知ったうえで受け入れ、理由と見直す条件を記録する。<span class="terms__ref"><a href="ch22-02.html#options">22.2</a>・<a href="ch22-12.html#decide">22.12</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>信頼境界</dt><dd>管理する人や信頼の度合いが変わる境目。越えるものを、そこで確かめるという約束。<span class="terms__ref"><a href="ch22-03.html#what">22.3</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>browse-down</dt><dd>管理には信頼できる専用の端末を使い、危ない作業は別の環境で行う形。逆のbrowse-upを避ける。<span class="terms__ref"><a href="ch22-03.html#admin">22.3</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>共通の原因</dt><dd>一つの原因で、いくつもの層や冗長化した部品が同時に破られたり止まったりすること。<span class="terms__ref"><a href="ch22-04.html#independent">22.4</a>・<a href="ch22-06.html#forms">22.6</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>ゼロトラストアーキテクチャ</dt><dd>ゼロトラストの考え方で、部品のつながり、作業の流れ、アクセスの方針を組み立てた会社の守りの計画。<span class="terms__ref"><a href="ch22-05.html#tenets">22.5</a> → 第41章</span></dd></div>
+            <div class="terms__item"><dt>単一障害点</dt><dd>そこが止まると全体が止まる部品。機器だけでなく、事業者、アカウント、人もなりうる。<span class="terms__ref"><a href="ch22-06.html#spof">22.6</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>失敗したら閉じる</dt><dd>失敗したときに、通さない側に倒すこと。開くときは、代わりの守り、記録、期限、知らせを付ける。<span class="terms__ref"><a href="ch22-07.html#two">22.7</a> → 第43章</span></dd></div>
+            <div class="terms__item"><dt>ログ設計</dt><dd>何を、どの項目で、どこに、どれだけの期間、どう守って記録するかを、目的から決めること。<span class="terms__ref"><a href="ch22-08.html#purpose">22.8</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>鍵管理の方針</dt><dd>鍵の種類ごとに、作る人、置き場所、使える仕組み、期間、入れ替え、回復、捨て方を決めた決まり。<span class="terms__ref"><a href="ch22-09.html#whole">22.9</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>HSM</dt><dd>鍵を守る専用の装置。耐タンパー性を持ち、鍵を装置の外に出さずに計算する。<span class="terms__ref"><a href="ch22-09.html#where">22.9</a></span></dd></div>
+            <div class="terms__item"><dt>セキュリティレビュー</dt><dd>設計の書類を、作る前や変える前に、決めた観点で、作った人以外が確かめること。<span class="terms__ref"><a href="ch22-10.html#what">22.10</a> → 第28章・第29章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第22章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の設計と、その問題の名前の組み合わせとして、最も適切なものはどれですか。<br>① 同じ規則のファイアウォールを、2台続けて置いている　② 管理者が、メールも読むふだんのパソコンから、機器を管理している　③ 冗長化した2台が、同じ版で同じ脆弱性を持っている</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 共通の原因　② 同じ守りの二台直列　③ browse-up</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 同じ守りの二台直列　② browse-up　③ 共通の原因</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① browse-up　② 共通の原因　③ 同じ守りの二台直列</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　どれもNCSCの設計の悪い形や、冗長化の落とし穴として学んだものです。<a href="ch22-10.html#points">→ 22.10</a>・<a href="ch22-06.html#forms">22.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">守りの仕組みが止まったときに開く（通す）ことを選ぶ場合は、代わりの守り、開いている間の記録、期限、知らせを付ける。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　開くこと自体ではなく、理由と代わりの守りのないまま開くことが問題です。<a href="ch22-07.html#two">→ 22.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">新しい仕組みを入れると、社員のアクセスの判断の多くが、会社のIdPの条件に集まることがわかりました。設計で一緒に決めるべきこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>IdPは事業者の仕組みなので、何も決めなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>IdPが止まったときに備え、IdPを通らない共通のパスワードのログインを用意する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>IdPの管理者の守り、IdPが止まったときの振る舞い、判断の記録</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　判断が集まると、IdPが会社全体の鍵になります。共通のパスワードの裏口は、守りを迂回する道になります。<a href="ch22-05.html#parts">→ 22.5</a>・<a href="ch22-07.html#aoba">22.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュリティ要件の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>「評価のいちばん高いUTMを2台導入する」</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>「守りの仕組みの記録は、機器の外に送り、1年残す。記録の設計表と照らし合わせて確かめる」</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>「セキュリティに十分に配慮する」</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　満たしたい状態を、確かめ方と一緒に書きます。製品の名前は、要件ではなく答えの一つです。<a href="ch22-01.html#write">→ 22.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">製品を選ぶ進め方として、最も適切な順番はどれですか。<br>① 評価の基準と重みを決める　② 要件を必須と望ましいに分ける　③ 自社で、成功の基準を決めて試す　④ 公式の文書や第三者の認証などの材料で確かめる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　要件を分け、候補を見る前に基準を決め、材料で確かめてから、自社で試します。<a href="ch22-11.html#start">→ 22.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「全部の対策がそろったのだから、もう設計なんて要らない。入れ替えも、業者が勧めるいちばんいい製品を買えばいい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>対策はそろっているが、つなぐ決めごと（要件、共通の原因、止まったときの振る舞い、記録、鍵、管理の通り道）が抜けていた。要件とリスクから設計し、製品は要件で比べ、残るリスクは社長に決めてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおりで、評価のいちばん高い製品を買えば、設計の抜けも埋まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>設計は担当者の仕事なので、社長には結果だけを報告すればよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　セキュリティアーキテクチャは、対策の足し算ではなく、対策どうしの関係とその理由を決めることです。<a href="ch22-01.html#what">→ 22.1</a>・<a href="ch22-12.html#decide">22.12を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する家庭の機器とアカウントの表示</b>と、<b>机上の架空の店</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。設定の変更、ほかの人の機器や会社のネットワークへの接続や検査の道具の使用は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1で家庭のルーターの管理の画面を開くのは、自分が管理していて、管理者のパスワードを自分で持っている場合だけにしてください。家族や同居の人と共用の機器では、了解を得てから表示だけを確かめます。会社から貸与された端末や会社のアカウントで課題を行うときは、会社の決まりに従い、必要なら情報システム担当者に確かめてください。書き出した結果（機器の名前、アドレス、ログインの記録の場所や時刻）は、攻撃の手がかりや個人の情報になります。人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自宅の機器とサービスの信頼境界を書き出す</h3></div>
+            <dl>
+              <dt>目的</dt><dd>管理する人や信頼の度合いが変わる境目を、身近な環境で書き出し、確かめる場所があるかを考える（22.3、22.6）</dd>
+              <dt>対象</dt><dd>自分が管理する家庭のインターネットの環境（ルーター、パソコン、スマートフォン、家電、よく使うクラウドサービス）</dd>
+              <dt>手順</dt><dd>①紙に、インターネット、ルーター、家の中の機器、クラウドサービスを描く　②自分が管理しているかどうかで、境目の線を引く（来客の端末、家族の端末、事業者のサービスなど）　③境目ごとに、表22-6を参考に、確かめる仕組み（ルーターの設定、アカウントのパスワードと多要素認証など）を書く　④自分が管理しているルーターなら、管理の画面で、つながっている機器の一覧の表示だけを確かめ、紙の図と合うかを見る　⑤そこが止まると家の中の何が止まるか、一か所に集まるところに印を付ける</dd>
+              <dt>確認すること</dt><dd>境目ごとに、相手は誰か、何をしてよいかを確かめる場所を書けたか。ルーターの管理の画面は、家の中からだけ開ける場所として書いたか。一か所に集まるところ（ルーター、回線、メールのアカウントなど）を見つけたか。この課題では、ルーターの設定を変えず、知らない機器があっても接続を切ったりせず、まず家族に確かめる</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のアカウントのログインの記録を表示する</h3></div>
+            <dl>
+              <dt>目的</dt><dd>記録に残る項目（いつ、どこで、誰が、何を）を、自分のアカウントの表示で確かめ、記録の設計の考え方と比べる（22.8）</dd>
+              <dt>対象</dt><dd>自分のメールのアカウントなど、よく使うサービスのアカウントを一つ。サービスの公式の説明にある、最近のログインや利用の記録を見る画面</dd>
+              <dt>手順</dt><dd>①サービスの公式のヘルプで、最近のログインの記録を見る画面の場所を確かめる　②その画面を開き、表示されている項目（日時、端末、場所の目安、操作の種類など）を書き出す　③表示されている記録が、どのくらい前までさかのぼれるかを書き出す　④自分の覚えのない記録があれば、サービスの公式の手順に沿ってパスワードの変更などを検討する（5.10）</dd>
+              <dt>確認すること</dt><dd>書き出した項目を、いつ、どこで、誰が、何をの四つに分けられたか。表示に出ていない項目（たとえば、断られたログインの記録）は何かを考えたか。この課題では、ほかの人のアカウントの記録を見ない。記録の画面の写しを人に送らない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の店の、止まったときの振る舞いの表を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>守りの仕組みごとに、止まったときに閉じるか、開くか、絞って続けるかを決め、理由と代わりの守りを書く流れを、机上で組み立てる（22.6、22.7）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員10名の架空の洋菓子店。注文はクラウドの予約サービスで受け、社員はクラウドのIDの管理サービスでログインし、店のWi-Fiは一つのルーターで、レジはクラウドのサービスにつながっている</dd>
+              <dt>手順</dt><dd>①表22-12を参考に、一か所に集まるところ（ルーター、回線、IDの管理サービス、予約サービス、店長一人だけが知る手順など）を書き出す　②それぞれが止まったときに止まる業務を書く　③表22-14を参考に、閉じる、開く、絞って続けるのどれにするかと、その理由を書く　④開く、または絞って続けるとした行には、代わりの守り、記録、期限、知らせを書く　⑤止まったときの手順を、誰がいつ試すかを決める</dd>
+              <dt>確認すること</dt><dd>お金や予約の確定のように閉じるべきものと、業務を続けるために絞って続けるものを、理由とともに分けられたか。「とりあえず外して通す」だけの行が残っていないか。この課題では、実在の店やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第23章　ログ管理とセキュリティ監視</p>
+            <p>第22章では、記録を目的から設計し、何を、どこに、どれだけ残すかを決めました。設計した記録は、集めて、時刻をそろえ、誰かが見て、気付いて初めて役に立ちます。止まったときの振る舞いの表に書いた「知らせる」も、見る仕組みがあって初めて働きます。</p>
+            <p>第6部の最初の章である第23章では、ログが必要な理由、OS・ネットワーク・アプリのログ、ログの収集と一元管理、タイムスタンプと時刻同期、SIEM、SOAR、検知ルール、誤検知と見逃し、ベースラインと異常検知、脅威インテリジェンス、SOCの役割、セキュリティ監視の評価指標を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。機器やサービス、OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch22-12.html"><small>PREV</small>22.12 経営層への設計説明</a>
+          <a class="next" href="ch23-index.html"><small>NEXT</small>第23章 ログ管理とセキュリティ監視</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

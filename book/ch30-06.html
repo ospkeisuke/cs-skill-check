@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.6 検知ギャップの確認 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="検知ギャップ（期待した気付きと実際の気付きの差）の意味、レッドとブルーの記録を時刻で突き合わせる方法、気付きの段階ごとのすき間の種類（記録がない、ルールがない、条件が狭い、見極めの範囲が狭い、連絡が遅い）を学び、あおば商事の知らせない演習の結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.6 検知ギャップの確認</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.6</span>
+        </div>
+        <h1 class="article-hero__title">検知ギャップの確認</h1>
+        <p class="article-hero__lead">演習が終わると、レッドの手元には「いつ、何をしたか」の記録が、ブルーの手元には「いつ、何に気付き、何をしたか」の記録が残ります。二つを時刻で並べると、気付けた手順と、気付けなかった手順が見えてきます。この節では、その差である検知ギャップを確かめ、種類に分けます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">検知ギャップとは</a></li>
+            <li><a href="#match">レッドとブルーの記録を突き合わせる</a></li>
+            <li><a href="#kinds">すき間の種類と、直す相手</a></li>
+            <li><a href="#aoba">あおば商事の演習の結果</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">検知ギャップとは</h2></div>
+        <div class="article-content">
+          <p><strong>検知ギャップ</strong>（detection gap）は、攻撃者の行動に対して、守る側が気付けるはずだった状態と、実際に気付けた状態の差です。この本では「検知のすき間」とも呼んできました（23.12、29.10）。</p>
+          <p>すき間は、「気付けた」「気付けなかった」の二つではなく、30.3の段階のどこで止まったかで表します。</p>
+          <figure class="figure">
+          <figcaption><span>図30-2</span>気付きの階段と、すき間の種類</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:5"><b>止める</b><span>決めた時間のうちに、隔離や停止ができたか。遅れは「連絡と判断のすき間」</span></div>
+          <div class="layer" style="--lv:4"><b>伝える</b><span>決めた人に、重さに合った時間で届いたか。届かないのは「連絡のすき間」</span></div>
+          <div class="layer" style="--lv:3"><b>見極める</b><span>知らせの周りまで見て、本物と判断できたか。見落としは「見極めのすき間」</span></div>
+          <div class="layer" style="--lv:2"><b>知らせが出る</b><span>ルールが当たったか。当たらないのは「ルールがない」か「条件が狭い」</span></div>
+          <div class="layer" style="--lv:1"><b>記録が残る</b><span>跡が残り、SIEMに届いたか。届かないのは「記録のすき間」</span></div>
+          </div>
+          <p class="figure__note">下の段ができていなければ、上の段には進めません。すき間がどの段にあるかで、直す相手（記録の設定、ルール、手順書、人の配置）が決まります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="match" aria-labelledby="h-match">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-match">レッドとブルーの記録を突き合わせる</h2></div>
+        <div class="article-content">
+          <p>すき間を確かめるには、ホワイトチームが、レッドの記録（29.10の項目：時刻、送り元、手順、結果）と、ブルーの記録（SIEMの記録、知らせ、対応の記録）を、同じ時刻の物差しで並べます。時刻がずれていると突き合わせられないため、ここで第23章の時刻合わせ（23.4）が効きます。</p>
+          <ul class="dot-list">
+          <li><b>記録はあるか</b>：レッドの手順の時刻に、SIEMにその跡が届いているか</li>
+          <li><b>知らせは出たか</b>：どのルールが、何分後に知らせを出したか。出なかったなら、ルールがないのか、条件に合わなかったのか</li>
+          <li><b>見極めは</b>：誰が、何分後に見始め、どこまで見て、どう判断したか</li>
+          <li><b>連絡と対応は</b>：誰に、何分後に届き、何をしたか</li>
+          </ul>
+          <p>突き合わせの結果は、まずホワイトチームが整理し、その後のパープルの会（30.4）で、ブルーと一緒に確かめます。ブルーが自分で記録を探して見つけたものは、「後から見つけた」として、その場で気付いたものとは分けて書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">すき間の種類と、直す相手</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表30-12　検知ギャップの種類と、直す相手</caption>
+          <thead><tr><th scope="col">すき間の種類</th><th scope="col">状態</th><th scope="col">直す相手の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">記録のすき間</th><td>跡が残らない。残ってもSIEMに届かない</td><td>監査の設定、送る記録の範囲（23.2、23.3）。費用との兼ね合い</td></tr>
+          <tr><th scope="row">ルールがない</th><td>記録はあるが、それを見るルールがない</td><td>新しい検知ルール（23.7）</td></tr>
+          <tr><th scope="row">条件が狭い</th><td>ルールはあるが、やり方を変えた手順に当たらない</td><td>ルールの条件。しきい値、時間の幅、組み合わせ</td></tr>
+          <tr><th scope="row">見極めのすき間</th><td>知らせは出たが、周りの記録まで見ず、重さを低く判断した</td><td>SOCの手順書、見極めで見る範囲</td></tr>
+          <tr><th scope="row">連絡と判断のすき間</th><td>判断は正しいが、届くのが遅い。判断する人がいない</td><td>重さと連絡の表（表23-24）、夜間の体制、プレイブック（24.14）</td></tr>
+          <tr><th scope="row">（すき間ではない）予防で止まった</th><td>守りが手順そのものを止めた</td><td>効いた守りとして記録する。止めた記録に気付けるかも見る</td></tr>
+          </tbody></table></div>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>予防で止まった手順も、気付きの面から見ます。止められた攻撃者は、別のやり方を試します。「止まったこと」に誰かが気付けば、次の手を待ち構えられます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の演習の結果</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">期待した気付きと、実際の気付き</p>
+          <p>演習は、翌月の2週目の火曜日の午後（S1）と、木曜日の夜（S2）に行われました。ホワイトチームが、レッドの記録と相談先のSIEMの記録、担当者の対応の記録を突き合わせた結果は、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-13　あおば商事の知らせない演習の結果</caption>
+          <thead><tr><th scope="col">手順</th><th scope="col">記録・知らせ・見極め・対応</th><th scope="col">すき間の種類</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">S1-1 予定の登録（13:00）</th><td>記録：あり。知らせ：AB-06（13:03）。13:20に見極めを始め、13:50に担当者へ電話（高、2時間以内）。担当者は「本人」に確かめ、端末の調べを相談先に頼んだ</td><td>見極めのすき間：調べたのは予定の登録だけで、その端末のほかの動きまでは広げなかった</td></tr>
+          <tr><th scope="row">S1-2 同じ区画の探索（13:30）</th><td>記録：あり（EDRの通信の記録）。知らせ：なし</td><td>ルールがない</td></tr>
+          <tr><th scope="row">S1-3 サーバーの区画への接続（14:00〜14:50）</th><td>記録：あり（出入口の機器の拒否）。知らせ：なし。接続は拒否された</td><td>条件が狭い：10分間に3つ以内の宛先に抑えた手順は、AB-01の「10分間に10以上」に当たらなかった</td></tr>
+          <tr><th scope="row">S1-4 複合機の管理の画面（14:30）</th><td>記録：あり（拒否）。知らせ：なし。接続は拒否された</td><td>予防で止まった（第29章の改善が効いた）</td></tr>
+          <tr><th scope="row">S1-5 認証情報のファイル（14:55）</th><td>記録：あり。知らせ：AB-07（14:57）。14:59に自動の隔離。15:05に相談先から担当者へ電話。15:20に担当者がインシデント「高」を宣言し、総務部長に電話した。15:30にホワイトがS1の終わりを告げた</td><td>（期待どおり）</td></tr>
+          <tr><th scope="row">S2-1 サインイン（23:10）</th><td>記録：あり（IdP）。知らせ：なし（危険と判定されず）</td><td>条件が狭い：AB-02は危険なサインインの判定を前提にしていた</td></tr>
+          <tr><th scope="row">S2-2 隠す規則の作成（23:20）</th><td>記録：あり。知らせ：規則の作成の知らせ（23:21）。夜間の当番は、単独の知らせとして「中」にし、翌朝の報告に入れた。担当者が気付いたのは翌朝8:40。9:05にアカウントを止め、セッションを取り消した（PB-02）</td><td>見極めのすき間と、連絡のすき間：気付くまで約9時間20分</td></tr>
+          <tr><th scope="row">S2-3 社外への転送（23:25）</th><td>記録：あり。知らせ：なし（止めた記録のみ）。転送は設定できなかった</td><td>予防で止まった（16.9）</td></tr>
+          <tr><th scope="row">S2-4 メールの検索（23:35）</th><td>記録：なし。知らせ：なし</td><td>記録のすき間：検索の操作の記録は、送る記録の対象に入っていなかった</td></tr>
+          </tbody></table></div>
+          <p>相談先の管理者は、S1-1の見極めで、アナリストが「予定の登録」の知らせだけを見て、同じ端末の通信の記録を見なかったことを確かめました。見ていれば、S1-2とS1-3の跡に、その時点で気付けた可能性がありました。S2-2では、AB-02が出なかったため、規則の作成の知らせは「ほかの知らせと結び付かない一件」として扱われていました。24.12で検討するとしていた「初めて見るクラウドの事業者のアドレス」をAB-02の条件に加える改善は、まだ行われていませんでした。</p>
+          <p>総務部長は、結果を個人の名前ではなく、「ルール」「手順書」「記録の設定」の言葉でまとめ、パープルの会に持ち込むことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>検知ギャップは、気付けるはずだった状態と実際の差。気付けた・気付けなかったの二つではなく、記録・知らせ・見極め・連絡・止めるのどの段で止まったかで表す</li>
+            <li>レッドの記録とブルーの記録を、同じ時刻の物差しで突き合わせる。時刻合わせがここで効く</li>
+            <li>すき間の種類には、記録がない、ルールがない、条件が狭い、見極めの範囲が狭い、連絡と判断が遅いがあり、直す相手が違う</li>
+            <li>予防で止まった手順も、止まったことに気付けるかの面から見る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>検知ギャップ<small>detection gap</small></dt><dd>攻撃者の行動に対して、気付けるはずだった状態と、実際に気付けた状態の差。検知のすき間。</dd></div>
+            <div class="terms__item"><dt>記録の突き合わせ<small>reconciliation</small></dt><dd>レッドの手順の記録と、ブルーの記録や対応を、同じ時刻の物差しで並べて比べること。<span class="terms__ref">→ 第29章を参照</span></dd></div>
+            <div class="terms__item"><dt>条件が狭い<small>narrow detection logic</small></dt><dd>ルールはあるが、しきい値や組み合わせの条件のため、やり方を変えた手順に当たらない状態。</dd></div>
+            <div class="terms__item"><dt>見極めのすき間<small>triage gap</small></dt><dd>知らせは出たが、周りの記録まで見ず、重さを低く判断した状態。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+            <div class="terms__item"><dt>予防で止まった<small>prevented</small></dt><dd>守りが手順そのものを止めた状態。効いた守りとして記録し、止まったことに気付けるかも見る。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検知ギャップを表す方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>気付けたか、気付けなかったかの二つだけで表す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>記録・知らせ・見極め・連絡・止めるの、どの段で止まったかで表す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>見逃したアナリストの名前で表す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　どの段で止まったかで、直す相手が決まります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">記録はSIEMに届いていたが、それを見る検知ルールがなかった。このすき間の種類はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ルールがない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>記録のすき間</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>連絡と判断のすき間</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　記録はあるので、新しいルールを作るのが直し方です。<a href="#kinds">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">予防で止まった手順は、守りが効いたのだから、気付きの面から見る必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　止められた攻撃者は別のやり方を試します。止まったことに気付けるかも見ます。<a href="#kinds">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">レッドとブルーの記録を突き合わせようとしたら、機器ごとに時刻がずれていて、並べられませんでした。最も関係の深い備えはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>知らせの数を減らすこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>演習の期間を長くすること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>機器の時刻を同じ時刻の元に合わせること（23.4）</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　同じ時刻の物差しがないと、突き合わせができません。<a href="#match">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の演習のS2-2で、規則の作成の知らせが出たのに、担当者が気付くまで約9時間20分かかった主な理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>規則の作成の記録が残らなかったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>担当者が知らせを無視したから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>危険なサインインの判定がなくAB-02が出なかったため、夜間の当番が単独の知らせとして「中」にし、翌朝の報告に入れたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　見極めと連絡のすき間です。個人ではなく、ルールと手順の言葉で直します。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>時刻の合わせ方：<a href="ch23-04.html">23.4 タイムスタンプと時刻同期</a></li>
+              <li>誤検知と見逃し：<a href="ch23-08.html">23.8 誤検知と見逃し</a></li>
+              <li>テストの記録と監視の記録の突き合わせ：<a href="ch29-10.html">29.10 証拠の記録</a></li>
+            </ul>
+            <p>手順ごとのすき間を、ATT&amp;CKの技術に結び付けると、会社全体の気付きの地図が見えてきます。次の節では、MITRE ATT&amp;CKによる評価を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「MITRE ATT&amp;CK」（The MITRE Corporation、v20.1、https://attack.mitre.org/、2026年12月10日確認）：表30-13の手順に結び付けた技術（表30-11）。版は9.9に合わせた</li>
+            <li>「white team」（NIST CSRC Glossary、出典はCNSSI 4009-2022、https://csrc.nist.gov/glossary/term/white_team、2026年12月10日確認）：ホワイトチームが、結果の測り方を決め、教訓をまとめること</li>
+            <li>図30-2、表30-12、表30-13は、この本で整理したものです。CASEは、説明のための架空の会社の例で、時刻と結果は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-05.html"><small>PREV</small>30.5 攻撃シナリオの作成</a>
+          <a class="next" href="ch30-07.html"><small>NEXT</small>30.7 MITRE ATT&amp;CKによる評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

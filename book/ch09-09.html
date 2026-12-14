@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.9 MITRE ATT&amp;CKの考え方 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="実際に観測された攻撃者の行動をまとめたMITRE ATT&amp;CKの、戦術・技術・手順という構造、エンタープライズの15の戦術、サイバーキルチェーンとの違い、守る側が気付けない行動を探すための使い方と、使うときの注意を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.9 MITRE ATT&amp;CKの考え方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.9</span>
+        </div>
+        <h1 class="article-hero__title">MITRE ATT&amp;CKの考え方</h1>
+        <p class="article-hero__lead">サイバーキルチェーンは、攻撃の大きな流れを示しました。しかし、守る側が「この攻撃に、自分たちは気付けるのか」を確かめるには、攻撃者がそれぞれの場面で具体的に何をするのかを知る必要があります。この節では、実際の攻撃者の行動を整理した知識ベースであるMITRE ATT&amp;CKの考え方を学び、守る側の使い方を考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ATT&amp;CKとは</a></li>
+            <li><a href="#tactics">エンタープライズの15の戦術</a></li>
+            <li><a href="#differ">キルチェーンとの違い</a></li>
+            <li><a href="#use">守る側の使い方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ATT&amp;CKとは</h2></div>
+        <div class="article-content">
+          <p><strong>MITRE ATT&amp;CK®</strong>（アタック）は、米国の非営利組織MITREが公開している、攻撃者の行動の知識ベースです。公開されている脅威の情報やインシデントの報告から、実際に観測された攻撃者の行動を集め、整理しています。誰でも無料で見られ、年に2回更新されます。2026年12月時点の最新版は、2026年10月に公開されたv20（v20.1）です。</p>
+          <p>ATT&amp;CKは、対象とする技術の範囲ごとに、企業のIT環境（エンタープライズ）、モバイル、産業用制御システム（ICS）の三つに分かれています。エンタープライズには、Windows、macOS、Linux、ネットワーク機器、コンテナのほか、IaaS、SaaS、オフィスのソフトウェア、IDを管理するサービスなどのクラウドも含まれます。</p>
+          <p>ATT&amp;CKでは、攻撃者の行動を次の四つの要素で表します。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-15　ATT&amp;CKで攻撃者の行動を表す要素</caption>
+          <thead><tr><th scope="col">要素</th><th scope="col">表すもの</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">戦術<br><small>Tactics</small></th><td>「なぜ」その行動をするのか。攻撃者がその場面で果たしたい目的</td><td>初期アクセス（ネットワークに入り込みたい）</td></tr>
+          <tr><th scope="row">技術<br><small>Techniques</small></th><td>「どうやって」目的を果たすのか</td><td>フィッシング（T1566）、正規のアカウントの悪用（T1078）</td></tr>
+          <tr><th scope="row">サブ技術<br><small>Sub-techniques</small></th><td>技術を、さらに細かく分けたもの</td><td>フィッシングのうち、添付ファイルを使うもの、リンクを使うもの</td></tr>
+          <tr><th scope="row">手順<br><small>Procedures</small></th><td>実際の攻撃で、特定の攻撃者がその技術をどう使ったか</td><td>ある攻撃者が、盗んだVPNのアカウントで侵入した例</td></tr>
+          </tbody></table></div>
+          <p>戦術、技術、手順の頭文字をとって、攻撃者の行動の特徴を<strong>TTP</strong>と呼ぶことがあります。技術には「T1566」のような番号が付いていて、報告書などで、同じ行動を同じ番号で指し示せます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="tactics" aria-labelledby="h-tactics">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tactics">エンタープライズの15の戦術</h2></div>
+        <div class="article-content">
+          <p>v20のエンタープライズには、15の戦術、227の技術、479のサブ技術が載っています。戦術の一覧は、次のとおりです。日本語の名前は、この資料での訳です。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-16　ATT&amp;CK（エンタープライズ）の戦術</caption>
+          <thead><tr><th scope="col">戦術</th><th scope="col">攻撃者がしようとしていること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">偵察<br><small>Reconnaissance</small></th><td>次の作戦の計画に使う情報を集める</td></tr>
+          <tr><th scope="row">リソース開発<br><small>Resource Development</small></th><td>作戦を支える資源（攻撃に使う基盤やアカウント、道具など）を用意する</td></tr>
+          <tr><th scope="row">初期アクセス<br><small>Initial Access</small></th><td>ネットワークに入り込む</td></tr>
+          <tr><th scope="row">実行<br><small>Execution</small></th><td>不正なコードや命令を、システムの上で動かす</td></tr>
+          <tr><th scope="row">永続化<br><small>Persistence</small></th><td>手に入れた足場を保ち続ける</td></tr>
+          <tr><th scope="row">権限昇格<br><small>Privilege Escalation</small></th><td>より高い権限を手に入れる</td></tr>
+          <tr><th scope="row">ステルス<br><small>Stealth</small></th><td>行動を隠し、普段の動きのように見せかける</td></tr>
+          <tr><th scope="row">防御の妨害<br><small>Defense Impairment</small></th><td>守る側の仕組みや道具を壊し、何が起きているかを見えなくしたり、信頼できなくしたりする</td></tr>
+          <tr><th scope="row">認証情報へのアクセス<br><small>Credential Access</small></th><td>アカウント名とパスワードを盗む</td></tr>
+          <tr><th scope="row">探索<br><small>Discovery</small></th><td>侵入した環境の様子を把握する</td></tr>
+          <tr><th scope="row">横展開<br><small>Lateral Movement</small></th><td>環境の中を移動する</td></tr>
+          <tr><th scope="row">収集<br><small>Collection</small></th><td>目的に関わるデータを集める</td></tr>
+          <tr><th scope="row">遠隔操作<br><small>Command and Control</small></th><td>乗っ取ったシステムと通信して、操る</td></tr>
+          <tr><th scope="row">持ち出し<br><small>Exfiltration</small></th><td>データを盗み出す</td></tr>
+          <tr><th scope="row">影響<br><small>Impact</small></th><td>システムやデータを操作し、妨げ、壊す</td></tr>
+          </tbody></table></div>
+          <p>2026年4月のv19で、それまでの「防御回避（Defense Evasion）」の戦術が、「ステルス」と「防御の妨害」の二つに分けられました。それより前の資料では、戦術は14と書かれています。<span class="marker">戦術や技術の数と名前は、版によって変わる</span>ため、使うときは版を確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="differ" aria-labelledby="h-differ">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-differ">キルチェーンとの違い</h2></div>
+        <div class="article-content">
+          <p>MITREは、ATT&amp;CKとサイバーキルチェーンは補い合うものだとしています。違いは、次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>細かさ</b>：キルチェーンは大きな目的を段階で表し、ATT&amp;CKは、より細かい行動の単位で表します</li>
+          <li><b>順番</b>：キルチェーンの段階には順番があります。ATT&amp;CKの戦術には決まった順番がなく、一つの侵入ですべての戦術が使われるとは限りません。攻撃者の目的は、攻撃の途中で変わるからです</li>
+          <li><b>中に入った後</b>：ATT&amp;CKは、権限昇格、探索、横展開など、中に入った後の行動を細かく扱います。盗んだ正規のアカウントでの侵入（9.8）も、初期アクセスの技術の一つとして表せます</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="use" aria-labelledby="h-use">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-use">守る側の使い方</h2></div>
+        <div class="article-content">
+          <p>ATT&amp;CKは、攻撃のやり方を学ぶためではなく、<span class="marker">自分たちが気付けない攻撃者の行動を探し、守りの穴を埋める</span>ために使います。</p>
+          <ul class="dot-list">
+          <li><b>気付けるかを確かめる</b>：自社に関係の深い攻撃の行動を選び、その行動が記録に残るか、記録を誰かが見ているかを確かめる</li>
+          <li><b>脅威の情報を共通の言葉で読む</b>：公的機関や専門家の報告書は、ATT&amp;CKの番号で攻撃者の行動を示すことがある。同じ番号で、自社の守りと照らし合わせられる</li>
+          <li><b>演習を計画し、評価する</b>：攻撃の場面を作り、検知と対応を確かめる演習の計画に使う（第30章）</li>
+          </ul>
+          <div class="table-wrap"><table>
+          <caption>表9-17　VPNから入るランサムウェアの攻撃を、ATT&amp;CKの戦術で見る例</caption>
+          <thead><tr><th scope="col">戦術</th><th scope="col">攻撃者の行動の例</th><th scope="col">あおば商事で気付くための手がかり</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">初期アクセス</th><td>外から使えるリモート接続（T1133）に、正規のアカウント（T1078）でログインする</td><td>VPN装置のログインの記録。いつもと違う時間や場所からのログイン</td></tr>
+          <tr><th scope="row">探索</th><td>社内のネットワークやファイルサーバーの様子を調べる</td><td>ふだん使わない端末からの、多くの機器への接続</td></tr>
+          <tr><th scope="row">横展開</th><td>手に入れたアカウントで、別の端末やサーバーにログインする</td><td>端末やサーバーのログインの記録</td></tr>
+          <tr><th scope="row">持ち出し</th><td>集めたデータを外へ送る</td><td>外への通信の量の急な増加</td></tr>
+          <tr><th scope="row">影響</th><td>データを暗号化して使えなくする（T1486）</td><td>ファイルサーバーの大量の変更。バックアップから戻せるか</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>ATT&amp;CKのWebサイトは、使い方の注意として、すべての技術を網羅しようとしないこと、一つの方法を見つけただけで対策済みとしないこと、表に載っていない行動もあることを挙げています。表のすべてのマスを埋めることを目標にせず、自社に関係の深いものから優先します。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「記録はあるが、誰も見ていない」</p>
+          <p>情報システム担当者は、表9-17の右の列を一つずつ確かめました。VPN装置には、ログインの記録が残っていました。しかし、その記録を定期的に見る人も、いつもと違うログインを知らせる仕組みもありませんでした。</p>
+          <p>担当者は、営業時間外や海外からのVPNのログインがあったときに、自分にメールで通知が届くように設定しました。ファイルサーバーの大量の変更に気付く仕組みは、すぐには用意できなかったため、課題の一覧に書き出し、次の予算の会議で、監視を外部に任せる方法と比べて検討することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>MITRE ATT&amp;CKは、実際に観測された攻撃者の行動をまとめた、誰でも見られる知識ベースで、年に2回更新される</li>
+            <li>攻撃者の行動を、戦術（なぜ）、技術（どうやって）、サブ技術、手順（実際の使われ方）で表す</li>
+            <li>v20のエンタープライズには15の戦術がある。2026年4月のv19で、防御回避がステルスと防御の妨害に分けられた</li>
+            <li>キルチェーンより細かく、戦術には決まった順番がない。中に入った後の行動や、正規のアカウントの悪用も表せる</li>
+            <li>守る側は、気付けない行動を探して穴を埋めるために使う。すべてを網羅しようとせず、自社に関係の深いものから優先する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>MITRE ATT&amp;CK</dt><dd>MITREが公開している、実際に観測された攻撃者の行動の知識ベース。<span class="terms__ref">→ 第23章・第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>戦術<small>Tactics</small></dt><dd>攻撃者がその場面で果たしたい目的。「なぜ」を表す。</dd></div>
+            <div class="terms__item"><dt>技術<small>Techniques</small></dt><dd>戦術の目的を果たすための具体的なやり方。「どうやって」を表し、番号が付いている。</dd></div>
+            <div class="terms__item"><dt>手順<small>Procedures</small></dt><dd>実際の攻撃で、特定の攻撃者が技術をどう使ったか。</dd></div>
+            <div class="terms__item"><dt>TTP<small>Tactics, Techniques, and Procedures</small></dt><dd>戦術、技術、手順をまとめた、攻撃者の行動の特徴。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ATT&amp;CKの「戦術」が表すものとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者が「どうやって」行動するか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が「なぜ」その行動をするのか。その場面で果たしたい目的</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>攻撃者が「誰」なのか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　戦術は目的、技術はやり方、手順は実際の使われ方を表します。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">2026年4月のv19で、「防御回避」の戦術が分けられてできた二つの戦術はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ステルスと、防御の妨害</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>偵察と、リソース開発</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>収集と、持ち出し</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　それより前の資料では、戦術は14と書かれています。版を確かめて使います。<a href="#tactics">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ATT&amp;CKの戦術は、どの攻撃でも、表の左から順番にすべてが起きる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　戦術には決まった順番がなく、一つの侵入ですべての戦術が使われるとは限りません。<a href="#differ">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社でATT&amp;CKを使って守りを見直すことになりました。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>すべての技術に対策を入れ、表のすべてのマスを埋めることを目標にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>一つの技術に対策を一つ入れたら、その技術は対策済みとして終わりにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自社に関係の深い攻撃の行動を選び、記録で気付けるかを確かめて、穴を優先して埋める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　すべてを網羅しようとせず、自社に関係の深いものから優先します。<a href="#use">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検知のルールと、脅威の情報の活用：第23章「ログ管理とセキュリティ監視」</li>
+              <li>ATT&amp;CKによる演習の評価：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+              <li>侵入後の横展開と、権限昇格：第11章「ネットワーク攻撃」、第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>キルチェーンとATT&amp;CKは、攻撃者の行動を、守る側が使える言葉に置き換えたものでした。最後の節では、この章のまとめとして、守る側が攻撃者の視点で考えることの意味と、その安全な使い方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「MITRE ATT&amp;CK」（The MITRE Corporation、ATT&amp;CK v20.1、https://attack.mitre.org/）、「Tactics - Enterprise」（https://attack.mitre.org/tactics/enterprise/）：エンタープライズの15の戦術とその説明</li>
+            <li>「Get Started」（MITRE ATT&amp;CK、https://attack.mitre.org/resources/）：戦術・技術・サブ技術・手順の説明、三つのドメイン、使うときの注意</li>
+            <li>「Version History」「Updates - October 2026」「April 2026 Release Notes」（MITRE ATT&amp;CK、https://attack.mitre.org/resources/versions/ 、https://attack.mitre.org/resources/updates/ 、https://attack.mitre.org/resources/updates/updates-april-2026/）：v20（2026年10月13日）とv20.1、エンタープライズの戦術・技術・サブ技術の数、v19での防御回避の分割</li>
+            <li>「FAQ」（MITRE ATT&amp;CK、https://attack.mitre.org/resources/faq/）：更新の頻度、情報源、対象の技術の範囲、サイバーキルチェーンとの関係</li>
+            <li>「External Remote Services, T1133」「Valid Accounts, T1078」「Data Encrypted for Impact, T1486」（MITRE ATT&amp;CK、https://attack.mitre.org/techniques/T1133/ ほか）</li>
+            <li>MITRE ATT&amp;CK® は The MITRE Corporation の登録商標です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-08.html"><small>PREV</small>9.8 サイバーキルチェーン</a>
+          <a class="next" href="ch09-10.html"><small>NEXT</small>9.10 攻撃者視点で考える重要性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

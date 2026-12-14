@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.9 影響範囲の評価 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ペネトレーションテストの影響範囲の評価の意味、ゴールに届いたか・部分的に届いたか・止まったかの判定、通れた道と止まった場所を業務の言葉で評価する方法、「届かなかった」の意味を学び、あおば商事の二つのシナリオの結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.9 影響範囲の評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.9</span>
+        </div>
+        <h1 class="article-hero__title">影響範囲の評価</h1>
+        <p class="article-hero__lead">通れた道と、止まった場所がわかりました。次に、それが会社にとって何を意味するかを評価します。ゴールに届いたのか、どこまで届いたのか、何が危なく、何が効いていたのか。弱点の件数ではなく、業務への影響と、守りの効き目で、結果を読みます。この節では、影響範囲の評価を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">影響範囲の評価とは</a></li>
+            <li><a href="#business">業務の言葉で評価する</a></li>
+            <li><a href="#notfound">「届かなかった」の意味</a></li>
+            <li><a href="#aoba">あおば商事の二つのシナリオの結果</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">影響範囲の評価とは</h2></div>
+        <div class="article-content">
+          <p>影響範囲の評価は、テストの結果を、「ゴールに届いたか」と「届いたとき、何がどこまで危なかったか」で読むことです。ペネトレーションテストは、弱点の件数を数えるものではありません（それは脆弱性診断の仕事です）。だから、結果も、件数ではなく、道の形で読みます。</p>
+          <p>各シナリオの結果は、おおむね三つに分かれます。</p>
+          <ul class="dot-list">
+          <li><b>ゴールに届いた</b>：入口からゴールまで、通れる道があった。最も重く扱う</li>
+          <li><b>部分的に届いた</b>：途中まで進めたが、ゴールの手前で止まった。あと一歩で届きうる道として扱う</li>
+          <li><b>止まった</b>：早い段階で守りが道を断った。守りが効いている証拠として記録する</li>
+          </ul>
+          <p>大切なのは、三つのどれであっても、「どの道で」「どの関所で止まり、どの関所をすり抜けたか」を具体的に残すことです。これが、守りを直すための材料になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="business" aria-labelledby="h-business">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-business">業務の言葉で評価する</h2></div>
+        <div class="article-content">
+          <p>届いたゴールは、業務の言葉で、何を意味するかを評価します。技術の言葉（どのポート、どの弱点）だけでは、経営層は判断できません。会社全体のリスクのシナリオ（表22-4）と結びつけます。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-14　通れた道を、業務の言葉で評価する</caption>
+          <thead><tr><th scope="col">技術の言葉</th><th scope="col">業務の言葉（何を意味するか）</th><th scope="col">結びつくリスクのシナリオ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">マイページのAPIの認可の抜けで、別の取引先の見積書に到達できた</th><td>取引先の個人情報が、別の取引先に見られる。信頼を失い、通知の義務が生じうる</td><td>取引先のアカウントの乗っ取り、個人情報の誤送信（表22-4）</td></tr>
+          <tr><th scope="row">侵入済みの端末から、サーバーの区画のファイルサーバーに到達できた</th><td>取引先の図面が、入られた一台から広く読まれうる。ランサムウェアなら暗号化されうる</td><td>境目の機器から入られて暗号化、委託先の端末の感染（表22-4）</td></tr>
+          <tr><th scope="row">会社全体のアカウントの仕組みの管理者に到達できた</th><td>会社全体の鍵を握られる。すべてのサービスとデータに影響しうる</td><td>IdPの管理者の乗っ取り（表22-4）</td></tr>
+          </tbody></table></div>
+          <p>このとき、影響の大きさは、「届いた先に何があるか」で決まります。だから、データの分類（19章）が効きます。重いデータに届く道と、重くないデータに届く道では、同じ「届いた」でも、扱いが変わります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="notfound" aria-labelledby="h-notfound">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-notfound">「届かなかった」の意味</h2></div>
+        <div class="article-content">
+          <p>「ゴールに届かなかった」という結果は、ありがたい結果ですが、安全の証明ではありません。意味を正しく伝えます。</p>
+          <ul class="dot-list">
+          <li><b>この範囲で、この想定で、この期間、確かめた結果</b>：RoEで決めた範囲とゴールと期間の中で、試した道では届かなかった、ということです（28.7の「見つからなかった」と同じ考え方）</li>
+          <li><b>試さなかった道は残る</b>：時間の都合で試さなかった道や、範囲の外の道は、確かめていません</li>
+          <li><b>その後に変わる</b>：設定を変えたり、新しい弱点が公表されたりすれば、結果は変わります（ある時点の評価です）</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「ペネトレーションテストでゴールに届かなかったから、うちは侵入不可だ」と考えるのは誤りです。テストは、網羅ではなく、決めた想定で、決めた道を深く確かめるものです。「侵入不可」や「問題なし」ではなく、「この想定で、この期間、試した道では届かず、これらの関所が効いていた」と、条件つきで伝えます。取引先にも、この書き方で伝えます（29.12）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の二つのシナリオの結果</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">届いたかではなく、どの関所が効き、どこにほころびがあったか</p>
+          <p>診断事業者は、二つのシナリオの結果を、道の形と業務の言葉でまとめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-15　あおば商事のペネトレーションテストの結果</caption>
+          <thead><tr><th scope="col">シナリオ</th><th scope="col">結果</th><th scope="col">効いた関所／見つかったほころび</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1（外部・G1）</th><td>止まった（ゴールに届かず）</td><td>マイページの認可の確かめ（W-01の修正）、パスキーと多要素認証、条件付きアクセスが、入口で道を断った</td></tr>
+          <tr><th scope="row">2（内部・G2）</th><td>部分的に届いた（ゴールの手前で止まった）</td><td>区切りと端末ごとの管理者パスワードが、サーバーの区画への直接の道を断った。一方、複合機の管理の画面に届く経路が、規則の書き方の誤りで一本残っていた（29.8）</td></tr>
+          </tbody></table></div>
+          <p>シナリオ2で見つかった一本の経路は、ゴール（ファイルサーバーの図面、顧客管理の情報）には届きませんでした。しかし、複合機の管理の画面に届くと、そこを足がかりに別の道が開く恐れがあります。担当者は、これを「あと一歩で届きうる道」として、業務の言葉で評価しました。複合機には、取引先に送るスキャンの文書が一時的に残ることがあり、管理の画面を取られると、設定を変えられる恐れがあります。会社全体のリスクのシナリオ（表22-4）の「委託先の端末の感染」や「個人情報の誤送信」に、間接的に関わると整理しました。</p>
+          <p>結果の要約は、「侵入不可」ではなく、「二つの重い想定のうち、外部からはゴールに届かず、内部からはゴールの手前で止まったが、想定していない経路が一本見つかった」としました。この経路を直すことを、章末の改善につなげます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>影響範囲の評価は、結果を「ゴールに届いたか」と「届いたとき何がどこまで危なかったか」で読むこと。件数ではなく道の形で読む</li>
+            <li>結果は、ゴールに届いた・部分的に届いた・止まった、の三つに分かれる。どれでも、どの道でどの関所が効き、どこをすり抜けたかを残す</li>
+            <li>届いたゴールは、技術の言葉ではなく業務の言葉で評価し、会社全体のリスクのシナリオと結びつける。影響の大きさは届いた先のデータの重さで決まる</li>
+            <li>「届かなかった」は、この範囲・この想定・この期間・試した道での結果で、安全の証明ではない。「侵入不可」とは言わない</li>
+            <li>条件つきで、「この想定で試した道では届かず、これらの関所が効いていた」と伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>影響範囲の評価<small>impact assessment</small></dt><dd>テストの結果を、ゴールに届いたかと、届いたとき何がどこまで危なかったかで読むこと。</dd></div>
+            <div class="terms__item"><dt>ゴールへの到達・部分到達・未到達<small>reached / partially reached / not reached</small></dt><dd>結果の三つの分け方。どれでも、効いた関所とすり抜けた関所を残す。</dd></div>
+            <div class="terms__item"><dt>業務の言葉での評価<small>business impact</small></dt><dd>届いた道を、技術の言葉ではなく、会社にとっての意味で表すこと。リスクのシナリオと結びつける。<span class="terms__ref">→ 第22章を参照</span></dd></div>
+            <div class="terms__item"><dt>あと一歩で届きうる道<small>near-miss path</small></dt><dd>ゴールの手前で止まったが、足がかりになりうる経路。見つけたら直す材料にする。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ペネトレーションテストで一つのシナリオがゴールに届かなかったら、「このシステムは侵入不可である」と結論してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　テストは網羅ではありません。「この想定で試した道では届かなかった」と条件つきで伝えます。<a href="#notfound">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">影響範囲の評価で、結果を読む主な見方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>見つけた弱点の件数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>使った道具の数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ゴールに届いたかと、届いたとき何がどこまで危なかったか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　件数ではなく、道の形と業務への影響で読みます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">届いたゴールを「業務の言葉」で評価する理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>経営層が判断でき、会社全体のリスクのシナリオと結びつけられるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>技術の言葉より、業務の言葉のほうが短いから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>業務の言葉にすると、弱点の件数が増えるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　技術の言葉だけでは、経営層は判断できません。<a href="#business">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「部分的に届いた（ゴールの手前で止まった）」結果の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ゴールに届かなかったので、記録しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>あと一歩で届きうる道として、業務の言葉で評価し、直す材料にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>守りが効いたので、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ゴールの手前で止まった道も、足がかりになりうるため記録します。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、シナリオ2の結果を要約した言葉として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>外部からはゴールに届かず、内部からはゴールの手前で止まったが、想定していない経路が一本見つかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>侵入不可であることが証明された</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>すべての弱点がなくなった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「侵入不可」ではなく、効いた関所と見つかったほころびを、条件つきで伝えます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>会社全体のリスクのシナリオ：<a href="ch22-02.html">22.2 リスクに基づく設計</a></li>
+              <li>データの分類と、届いた先の重さ：<a href="ch19-02.html">19.2 データの分類</a></li>
+              <li>「見つからなかった」の意味：<a href="ch28-07.html">28.7 誤検知の確認</a></li>
+              <li>影響の大きさとリスクの受け入れの判断：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>結果がまとまったら、それを後からも信じられる形で残します。次の節では、証拠の記録を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：テストの結果を分析し、見つかったことと、その影響、対策をまとめること。ある時点の評価であること</li>
+            <li>表29-14、表29-15は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-08.html"><small>PREV</small>29.8 横展開</a>
+          <a class="next" href="ch29-10.html"><small>NEXT</small>29.10 証拠の記録</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

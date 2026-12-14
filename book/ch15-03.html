@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15.3 ファイアウォール | 第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ネットワークの出入口と区画の間に置くファイアウォールの役割と種類（パケットフィルタリング、ステートフルインスペクション、アプリケーションを見分けるもの、UTM）、規則の書き方と順番、外へ出る通信の制限、偽った送り主の遮断、規則を増やしすぎないための管理を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">15.3 ファイアウォール</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">SECTION 15.3</span>
+        </div>
+        <h1 class="article-hero__title">ファイアウォール</h1>
+        <p class="article-hero__lead">6.3では、パソコンに組み込まれたファイアウォールが、外からの受信を止めることを学びました。会社では、ネットワークの出入口と、15.2で作った区画の間にもファイアウォールを置き、通してよい通信を規則で決めます。この節では、ファイアウォールの種類と規則の書き方を学び、規則が増え続けて守りが弱くなるのを防ぐ管理の方法を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ネットワークのファイアウォールの役割</a></li>
+            <li><a href="#types">ファイアウォールの種類</a></li>
+            <li><a href="#rules">規則の書き方</a></li>
+            <li><a href="#egress">外へ出る通信と、偽った送り主</a></li>
+            <li><a href="#operate">規則は増え続ける</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ネットワークのファイアウォールの役割</h2></div>
+        <div class="article-content">
+          <p><strong>ファイアウォール</strong>は、ネットワークの間や機器の間を流れる通信を、決めた規則に従って通したり止めたりする機器やプログラムです。NISTのSP 800-41 Rev. 1は、ファイアウォールを、守りの水準が違うネットワークや機器の間の通信の流れを制御するものと説明しています。</p>
+          <p>6.3の端末のファイアウォールが守るのは、その端末一台です。ネットワークに置くファイアウォールは、<span class="marker">そこを通るすべての通信に、同じ規則を当てられます</span>。置く場所は主に二つです。</p>
+          <ul class="dot-list">
+          <li><b>出入口</b>：インターネットと社内の境目。外からの受信を止め、外へ出る通信を絞る（3.14の境界）</li>
+          <li><b>区画の間</b>：15.2で分けたVLANの間。社員の端末からサーバーへ、機器からサーバーへ、などの通信を決める</li>
+          </ul>
+          <p>どちらの場所でも、ファイアウォールが判断に使うのは、主に送り主と宛先のIPアドレス、ポート番号、プロトコル（3.6、3.7）と、機器によってはアプリの種類や利用者です。6.3で学んだとおり、<b>許可した通信の中身が安全かどうか</b>までは、基本的には判断しません。中身を確かめる仕組みは、15.4から15.7で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">ファイアウォールの種類</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表15-6　ファイアウォールの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">判断のしかた</th><th scope="col">特徴</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パケットフィルタリング</th><td>一つひとつのパケットの、アドレス、ポート番号、プロトコルを規則と比べる</td><td>仕組みが簡単で速い。行きと帰りの両方の規則を書く必要があり、誤りやすい</td></tr>
+          <tr><th scope="row">ステートフルインスペクション</th><td>通信の始まりを覚えておき、その通信への返事だけを自動で通す</td><td>現在の多くのファイアウォールの基本。社内から始めた通信の返事は通し、外から始まる通信は止められる</td></tr>
+          <tr><th scope="row">アプリケーションを見分けるもの</th><td>ポート番号だけでなく、通信の中身の特徴から、どのアプリの通信かを見分ける。利用者と結び付けるものもある</td><td>同じポート番号を使う別のアプリを区別できる。次世代ファイアウォールと呼ばれることがある</td></tr>
+          <tr><th scope="row">UTM</th><td>ファイアウォールに、IPS（15.5）、Webのフィルタリング（15.6）、VPN（15.8）などをまとめた一台の機器</td><td>小さな会社で一台で済む。その一台が止まると多くの守りが同時に止まり、性能も不足しやすい</td></tr>
+          </tbody></table></div>
+          <p>名前は提供元によって違い、一台がいくつもの種類の働きを持つことも多くあります。大切なのは名前ではなく、<b>その機器が何を見て判断しているか</b>を知っておくことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">規則の書き方</h2></div>
+        <div class="article-content">
+          <p>ファイアウォールの規則は、「どこから」「どこへ」「どの通信を」「通すか止めるか」を一行ずつ書いたものです。多くの機器では、<span class="marker">規則を上から順に比べ、最初に当てはまった規則で判断し、どれにも当てはまらなければ止めます</span>。最後の「すべて止める」を、既定の拒否と呼びます。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-7　区画の間の規則の書き方の例</caption>
+          <thead><tr><th scope="col">順</th><th scope="col">どこから</th><th scope="col">どこへ</th><th scope="col">通信</th><th scope="col">扱い</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>社員の端末</td><td>ファイルサーバー</td><td>ファイル共有</td><td>通す</td><td>業務のファイルを使う</td></tr>
+          <tr><th scope="row">2</th><td>本社の複合機</td><td>ファイルサーバー</td><td>ファイル共有（スキャン用の共有フォルダーだけ）</td><td>通す</td><td>スキャンを保存する（15.2）</td></tr>
+          <tr><th scope="row">3</th><td>社員の端末</td><td>本社の複合機</td><td>印刷</td><td>通す</td><td>印刷する</td></tr>
+          <tr><th scope="row">4</th><td>管理の区画</td><td>すべての機器</td><td>管理の画面</td><td>通す</td><td>管理の作業（15.12）</td></tr>
+          <tr><th scope="row">5</th><td>来客</td><td>社内のすべての区画</td><td>すべて</td><td>止める</td><td>来客はインターネットだけ</td></tr>
+          <tr><th scope="row">最後</th><td>すべて</td><td>すべて</td><td>すべて</td><td>止める</td><td>既定の拒否</td></tr>
+          </tbody></table></div>
+          <ul class="dot-list">
+          <li><b>具体的な規則を上に置く</b>：広い規則が上にあると、その下の細かい規則は使われない</li>
+          <li><b>「すべて」を使う規則を減らす</b>：「どこからでも」「どの通信でも」を含む規則は、意図しない通信まで通す</li>
+          <li><b>理由を書く</b>：規則ごとに、目的、頼んだ人、作った日、見直す日を残す。理由のわからない規則は、後で消せなくなる</li>
+          <li><b>記録を残す</b>：止めた通信と、大切な規則で通した通信の記録を残す。記録の使い方は第23章で学ぶ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="egress" aria-labelledby="h-egress">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-egress">外へ出る通信と、偽った送り主</h2></div>
+        <div class="article-content">
+          <p>出入口のファイアウォールでは、外からの受信を止めることに目が向きがちです。しかし、<span class="marker">外へ出る通信を絞ることも、大切な守り</span>です。10.1で学んだように、マルウェアは、攻撃者のサーバーとつながって指示を受け取ります（つながる段階）。12.6と12.11では、乗っ取られたサーバーから外へ自由に通信できると、被害が広がることを学びました。</p>
+          <ul class="dot-list">
+          <li><b>サーバーの区画</b>：更新の配布元、バックアップの送り先など、決めた宛先だけに絞る。サーバーからWebを自由に見る必要はほとんどない</li>
+          <li><b>機器の区画</b>：提供元の更新と、保守の業者の接続だけに絞る</li>
+          <li><b>社員の端末</b>：Webとメールなど業務に必要な通信を通し、名前の問い合わせ（DNS）は会社が決めた先だけにする（15.7）</li>
+          </ul>
+          <p>11.2では、送り主のIPアドレスを偽ったパケットを学びました。出入口では、外から届いたのに社内のアドレスを名乗るパケットを止め、社内から出るパケットは、社内のアドレスを送り主とするものだけを通します（RFC 2827、BCP 38）。これは自社を守るだけでなく、自社の機器がDDoS攻撃に加担しないための対策にもなります（11.4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="operate" aria-labelledby="h-operate">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-operate">規則は増え続ける</h2></div>
+        <div class="article-content">
+          <p>ファイアウォールの規則は、「とりあえず通す」が重なって、年々増えていきます。CISAとNSAの「Top Ten Cybersecurity Misconfigurations」（13.3）も、ネットワークの区切りの不足を、よくある設定の不備の一つに挙げています。規則の数が増えるほど、どれが必要かわからなくなり、穴に気付けなくなります。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-8　規則の見直しで確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">見つかったときの対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">理由や頼んだ人がわからない規則</th><td>頼んだ部署や業者に確かめ、わからなければ記録だけの状態にして影響を見てから消す</td></tr>
+          <tr><th scope="row">期限が過ぎた一時的な規則</th><td>作業が終わっていれば消す</td></tr>
+          <tr><th scope="row">「すべて」を含む広い規則</th><td>必要な宛先と通信に絞る</td></tr>
+          <tr><th scope="row">使われていない規則</th><td>記録で、長く当てはまっていない規則を探し、消す</td></tr>
+          <tr><th scope="row">外から届く受信の規則</th><td>公開が本当に必要かを確かめる。管理の画面は公開しない（11.5）</td></tr>
+          </tbody></table></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">何年も前の、業者のための規則</p>
+          <p>情報システム担当者は、相談先と一緒に、本社の出入口の機器の規則を一行ずつ確かめました。この機器は、ファイアウォールとVPNに加えて、IPSやWebのフィルタリングの機能も持つUTMでした。</p>
+          <p>確かめると、何年も前に、以前の保守の業者がファイルサーバーに外から入るために作った受信の規則が残っていました。送り主は「どこからでも」で、理由の記録はありませんでした。また、VPNでつないだ端末からは社内の「すべて」へ、社内からインターネットへは「すべて」の通信が通る規則になっていました。</p>
+          <p>担当者は、以前の業者との契約が終わっていることを確かめ、受信の規則を消しました。VPNの規則は15.8で絞ることにし、サーバーの区画から外へ出る通信は、OSと業務アプリの更新の配布元と、バックアップの送り先だけにしました。そして、規則ごとに理由、頼んだ人、作った日、見直す日を書いた<b>規則の一覧</b>を作り、規則を変えるときは一覧を先に書くことと、13.11で決めた四半期ごとの相談先との見直しで一覧を確かめることを決めました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ネットワークのファイアウォールは、出入口と区画の間に置き、そこを通るすべての通信に同じ規則を当てる</li>
+            <li>種類には、パケットフィルタリング、ステートフルインスペクション、アプリケーションを見分けるもの、UTMがあり、何を見て判断しているかを知っておく</li>
+            <li>規則は上から順に比べ、最後は既定の拒否にする。具体的な規則を上に置き、「すべて」を減らし、理由を書く</li>
+            <li>外へ出る通信も、区画ごとに必要な宛先に絞る。偽った送り主のパケットは出入口で止める</li>
+            <li>規則は増え続けるため、理由と期限を一覧で管理し、定期的に見直して消す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ファイアウォール<small>firewall</small></dt><dd>ネットワークや機器の間の通信を、決めた規則に従って通したり止めたりする機器やプログラム。<span class="terms__ref">→ 第18章（クラウド）で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ステートフルインスペクション<small>stateful inspection</small></dt><dd>通信の始まりを覚えておき、その通信への返事だけを自動で通す方式。</dd></div>
+            <div class="terms__item"><dt>UTM<small>Unified Threat Management</small></dt><dd>ファイアウォールに、IPS、Webのフィルタリング、VPNなどをまとめた一台の機器。</dd></div>
+            <div class="terms__item"><dt>既定の拒否<small>default deny</small></dt><dd>どの規則にも当てはまらない通信を止めること。許可した通信だけを通す考え方。<span class="terms__ref">→ 15.12で詳しく</span></dd></div>
+            <div class="terms__item"><dt>外へ出る通信の制限<small>egress filtering</small></dt><dd>社内から外へ出る通信を、区画ごとに必要な宛先に絞ること。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">多くのファイアウォールの規則の判断のしかたとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>すべての規則を比べ、通す規則が一つでもあれば通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>上から順に比べ、最初に当てはまった規則で判断し、どれにも当てはまらなければ止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>下から順に比べ、最後に当てはまった規則で判断する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　そのため、具体的な規則を上に置き、最後に既定の拒否を置きます。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社内から始めた通信への返事だけを自動で通し、外から始まる通信は止められる方式はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パケットフィルタリング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>既定の拒否</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ステートフルインスペクション</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　通信の始まりを覚えておく方式で、現在の多くのファイアウォールの基本です。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">出入口のファイアウォールでは、外からの受信を止めていれば、社内から外へ出る通信は何も制限しなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　マルウェアは外とつながって指示を受け取ります。サーバーや機器の区画は、外への宛先を絞ります。<a href="#egress">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">規則を確かめると、理由も頼んだ人も記録のない、外からファイルサーバーに入れる受信の規則が見つかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>頼んだ部署や業者に確かめ、不要とわかれば消し、今後は規則ごとに理由と見直す日を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>理由はわからないが、何かに使っているかもしれないので、そのまま残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>規則の一番下に移しておけば安全なので、移すだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　理由のわからない規則は、穴になっても気付けません。一覧で管理し、定期的に見直します。<a href="#operate">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">一台の機器にファイアウォール、IPS、Webのフィルタリング、VPNをまとめたUTMについて、気を付けることとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>一台にまとめると、どの守りも自動的に強くなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>UTMを使えば、規則の管理は要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>その一台が止まると多くの守りが同時に止まるため、保守と予備の備えを考えておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　小さな会社では便利ですが、一か所に頼る弱さもあります。可用性の備えは15.12で扱います。<a href="#types">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>クラウドの中のファイアウォールの設定：第18章「クラウドセキュリティ」</li>
+              <li>止めた通信と通した通信の記録の使い方：第23章「ログ管理とセキュリティ監視」</li>
+              <li>規則の例外の申請の管理：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>ファイアウォールは、主にアドレスとポート番号で判断し、許可した通信の中身までは見ません。次の節では、Webサイトに届くリクエストの中身を確かめるWAFを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy」（NIST、2009年9月、確認時点の最新版、https://csrc.nist.gov/pubs/sp/800/41/r1/final）：ファイアウォールの定義、種類、方針の決め方と管理</li>
+            <li>「Top Ten Cybersecurity Misconfigurations」（CISA・NSA、AA23-278A、2023年10月5日、https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a）：よくある設定の不備としてのネットワークの区切りの不足（13.3で扱った資料）</li>
+            <li>「RFC 2827 Network Ingress Filtering」（IETF、BCP 38、2000年5月、https://www.rfc-editor.org/rfc/rfc2827）：送り主を偽ったパケットの遮断（11.2で扱った資料）</li>
+            <li>表15-7の規則は説明のための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-02.html"><small>PREV</small>15.2 VLANとセグメンテーション</a>
+          <a class="next" href="ch15-04.html"><small>NEXT</small>15.4 WAF</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

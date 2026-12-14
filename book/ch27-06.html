@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.6 ログ収集環境の準備 | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="検証で記録を集める理由、端末とサーバーとネットワークと検証環境そのものから集める記録、Sysmonの機能と限界、記録を仮想マシンの外に集める場所と本番の監視と混ぜない理由、検証環境の中の時刻、検証の記録票の項目を学び、あおば商事がAB-06を作り直した検証環境で確かめ直した様子を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.6 ログ収集環境の準備</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.6</span>
+        </div>
+        <h1 class="article-hero__title">ログ収集環境の準備</h1>
+        <p class="article-hero__lead">第23章では、本番で攻撃や誤りに気付くために、何を集め、どうそろえるかを学びました。検証環境でも、記録は欠かせません。試しの結果を確かめる証拠であり、検知ルールの材料であり、しかもスナップショットで戻すと消えてしまうからです。この節では、検証環境の中に、記録を集める仕組みを用意します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">検証で記録を集める理由</a></li>
+            <li><a href="#what">何を集めるか</a></li>
+            <li><a href="#sysmon">記録を細かくする道具の例：Sysmon</a></li>
+            <li><a href="#where">記録をどこに集めるか</a></li>
+            <li><a href="#record">検証の記録票</a></li>
+            <li><a href="#aoba">AB-06を、作り直した検証環境で確かめ直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">検証で記録を集める理由</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>結果の証拠になる</b>：「知らせが出た」「出なかった」だけでなく、どの操作で、どの記録が、どの時刻に残ったかを示せると、結果を人に説明でき、後から確かめられます</li>
+          <li><b>検知ルールの材料になる</b>：検知ルールの条件は、記録の項目で書きます（23.7）。検証環境で操作を起こし、どの記録のどの項目に何が残るかを見て、条件を書き、確かめます</li>
+          <li><b>記録が出ないことに気付ける</b>：本番で、監査の設定が初めは空の項目があったように（23.2）、思っていた記録が出ないことは、検証環境で見つけるのがいちばん安全です</li>
+          <li><b>戻すと消える</b>：仮想マシンの中だけにある記録は、基準の状態に戻すと消えます（27.3）。戻す前に、外に集めておきます</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">何を集めるか</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表27-14　検証環境で集める主な記録</caption>
+          <thead><tr><th scope="col">集める元</th><th scope="col">記録の例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末とサーバーのOS</th><td>Windowsのイベントログ（ログオン、プロセスの作成とコマンドライン、予定の登録の作成、PowerShellのスクリプト）、Linuxのシステムの記録</td><td>23.2、26.11</td></tr>
+          <tr><th scope="row">追加の記録の道具</th><td>Sysmonなど、OSの記録より細かくプロセスや通信を記録する道具の記録</td><td>この節</td></tr>
+          <tr><th scope="row">守りの仕組み</th><td>ウイルス対策の検出と隔離、アプリケーション制御（14.4）の「強制していれば止めた」記録</td><td>14.2、25.4</td></tr>
+          <tr><th scope="row">検証用のネットワーク</th><td>検証環境の中のDNSの問い合わせの記録、通信の記録、必要なときは通信そのものの記録（パケットキャプチャ）</td><td>3.13、15.7、25.6</td></tr>
+          <tr><th scope="row">検証環境そのもの</th><td>仮想化のソフトの操作の記録（仮想マシンの起動、停止、スナップショットの作成と戻し）、検証の記録票</td><td>この節</td></tr>
+          </tbody></table></div>
+          <p>検証環境の中なら、本番では量や費用の理由で集めない記録も、試しの間だけ詳しく集められます（23.3）。ただし、本番で集めていない記録で書いた検知ルールは、本番では働きません。<span class="marker">ルールを確かめるときは、本番で集めている記録と同じ設定で試す</span>ことを忘れないようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sysmon" aria-labelledby="h-sysmon">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sysmon">記録を細かくする道具の例：Sysmon</h2></div>
+        <div class="article-content">
+          <p>Windowsで、OSの標準の記録より細かい記録を残す道具の例に、MicrosoftのSysinternalsのSysmon（System Monitor）があります。Microsoftの説明では、Sysmonは、入れるとWindowsのサービスとドライバーとして動き続け、システムの動きをWindowsのイベントログに記録します。</p>
+          <ul class="dot-list">
+          <li>今のプロセスと親のプロセスの、コマンドラインを含むプロセスの作成を記録する</li>
+          <li>プロセスのプログラムのファイルのハッシュ値を記録する（SHA1が初めの設定で、MD5、SHA256、IMPHASHも選べ、複数を同時に使える）</li>
+          <li>設定すれば、通信の接続を、元のプロセス、IPアドレス、ポート番号、ホスト名とともに記録する</li>
+          <li>ファイルの作成の時刻の変更を記録する。マルウェアが跡を隠すためによく使う手口で、25.8で見た時刻の書き換えに当たる</li>
+          <li>規則で、記録する出来事を含めたり除いたりできる</li>
+          </ul>
+          <p>一方でMicrosoftは、Sysmonは自分が作った記録を分析しないこと、攻撃者から自分を隠そうとしないことも明記しています。記録を読み、知らせに変えるのは、集めた先の仕組みと人の仕事です。また、記録する出来事を増やすほど量が増えるため、規則は目的に合わせて決めます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>Sysmonのような、ドライバーとして動く道具を会社の端末に入れるかどうかは、情報システム担当者が、EDR（14.3）との重なり、記録の量、端末の設定の基準との関係を確かめて決めることです。検証環境で試したからといって、個人の判断で会社の端末に入れないでください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">記録をどこに集めるか</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>仮想マシンの外に集める</b>：試しの相手の仮想マシンとは別の、記録を集める役の仮想マシンに送ります。Windowsのイベントログを、ほかのコンピューターに集める仕組み（Windowsのイベントの収集）などを使います。記録を集める役は、試しのたびには戻しません（27.3）</li>
+          <li><b>本番の監視と混ぜない</b>：検証環境の記録を、本番の監視の仕組み（相談先のSIEMなど）に送らないのが基本です。試しの記録が本物の知らせと混ざり、監視の担当が対応に動き、監視の費用も増えます（23.3）。本番の仕組みでルールを確かめるときは、送る先と期間と目印を決め、監視の担当と取り決めてから行います</li>
+          <li><b>時刻をそろえる</b>：検証環境の中にも、時刻の元を一つ決めます。インターネットにつながない検証環境では、記録を集める役を時刻の元にし、ほかの仮想マシンをそれに合わせ、ホストの時計と定期的に比べます（23.4）</li>
+          <li><b>持ち出すのは、要るものだけ</b>：検証環境の外に出す記録は、結果を示すのに要る部分だけにし、文字のデータで持ち出します（27.8）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="record" aria-labelledby="h-record">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-record">検証の記録票</h2></div>
+        <div class="article-content">
+          <p>機械が残す記録のほかに、人が何をしたかの記録を残します。25.3の記録票と同じく、後から誰が見ても、何が起きたかを追えるようにします。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-15　検証の記録票の項目の例</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">番号と日時</th><td>検証の番号、始めた時刻と終えた時刻</td></tr>
+          <tr><th scope="row">目的と承認</th><td>何を確かめるか（検知ルールの番号、更新の名前など）、承認した人</td></tr>
+          <tr><th scope="row">行った人</th><td>操作した人、立ち会った人</td></tr>
+          <tr><th scope="row">環境</th><td>使った仮想マシン、始めた基準の状態の名前、ネットワークの状態（届かないことを確かめた結果、27.4）</td></tr>
+          <tr><th scope="row">持ち込んだもの</th><td>道具とデータの台帳の番号（27.7、27.8）</td></tr>
+          <tr><th scope="row">行った操作</th><td>手順と、操作した時刻</td></tr>
+          <tr><th scope="row">結果</th><td>期待した結果と、実際の結果。残った記録の場所。本番との違い（27.1）</td></tr>
+          <tr><th scope="row">後始末</th><td>基準の状態に戻したこと、消したスナップショット、持ち出したものとその置き場所</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">AB-06を、作り直した検証環境で確かめ直す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">記録はLAB-LOG01に集め、本番の監視には混ぜない</p>
+          <p>担当者は、LAB-LOG01に、LAB-PC01とLAB-SV01のWindowsのイベントログを集める設定をしました。LAB-PC01には、本番と同じ監査の設定（端末の設定の基準 第4版。4688のコマンドラインと、その他のオブジェクト アクセス イベントの監査）を当て、試しのために、相談先の助言でSysmonも入れました。Sysmonの記録は、本番では集めていないため、AB-06の条件の確かめには使わず、「本番の記録に何が足りないか」を見るためだけに使うことにしました。</p>
+          <p>担当者は、26.11のAB-06を、作り直した検証環境で確かめ直しました。無害なテスト用のプログラムを利用者のフォルダーの下に置き、ログオンで動く予定の登録を作ると、LAB-LOG01にイベントID 4698が届き、TaskContentに実行するプログラムの場所が残っていました。担当者は、相談先から受け取ったAB-06の条件の式を、その記録に当てて読み合わせ、当たることを確かめました。結果は、表27-15の記録票に書き、条件と記録の抜粋だけを文字で持ち出して、相談先に渡しました。</p>
+          <p>本番の仕組みでの確かめは、これまでどおり記録だけの段階（表26-35）で行います。担当者は、本番の中で試す日を「検証の日」として業務の予定表（表23-19）に加え、相談先の夜間の担当にも届く連絡にすることを取り決めました。表27-3の夜の確認の電話は、この取り決めがなかったために起きたものでした。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>検証の記録は、結果の証拠、検知ルールの材料、記録が出ないことに気付く手がかりになり、戻すと消えるため外に集める</li>
+            <li>OS、追加の記録の道具、守りの仕組み、検証用のネットワーク、検証環境そのものの操作から集める。ルールを確かめるときは、本番と同じ記録の設定で試す</li>
+            <li>Sysmonは、コマンドラインを含むプロセスの作成、ハッシュ値、通信、ファイルの作成の時刻の変更などを記録するが、分析はせず、自分を隠そうともしない</li>
+            <li>記録は、試しの相手とは別の記録を集める役に集め、本番の監視と混ぜず、時刻をそろえ、持ち出すものを絞る</li>
+            <li>人が何をしたかを、検証の記録票に残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>記録を集める役<small>log collector</small></dt><dd>検証環境の中で、試しの相手の仮想マシンから記録を集める仮想マシン。試しのたびには戻さない。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+            <div class="terms__item"><dt>Sysmon<small>System Monitor</small></dt><dd>Windowsのサービスとドライバーとして動き、プロセスの作成、ハッシュ値、通信、ファイルの作成の時刻の変更などを、イベントログに記録する道具。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>検証の記録票<small>test record</small></dt><dd>検証の目的と承認、行った人、環境、持ち込んだもの、操作、結果、後始末を書く記録。</dd></div>
+            <div class="terms__item"><dt>本番の監視との分離<small>separation from production monitoring</small></dt><dd>検証環境の記録を本番の監視の仕組みに送らず、試しの知らせが本物と混ざらないようにすること。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検証環境の仮想マシンの中だけにある記録は、基準の状態に戻すと消えるため、戻す前に、別の記録を集める役に集めておく。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　記録を集める役は、試しのたびには戻しません。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Sysmonについて、Microsoftの説明として正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>集めた記録を自動で分析し、攻撃を見つけて知らせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>攻撃者から見つからないように、自分を隠して動く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>コマンドラインを含むプロセスの作成やファイルの作成の時刻の変更などを記録するが、記録の分析はせず、自分を隠そうともしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　記録を読み、知らせに変えるのは、集めた先の仕組みと人の仕事です。<a href="#sysmon">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証環境でSysmonの記録を使って検知ルールを書いたところ、検証環境ではよく当たりました。ただし、本番ではSysmonを使っていません。最も適切な判断はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>検証環境で当たったので、そのまま本番で有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>本番で集めている記録で同じ条件を書けるかを確かめ、書けなければ、本番の記録の何が足りないかとして扱う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>本番の端末に、個人の判断でSysmonを入れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　本番で集めていない記録で書いたルールは、本番では働きません。<a href="#what">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検証環境の記録の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>本番の監視の仕組みには送らず、検証環境の中の記録を集める役に集める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>監視の担当が見られるように、いつも本番のSIEMに送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>記録は仮想マシンの中に置いたままにし、戻すときに一緒に消す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　試しの記録が本物の知らせと混ざり、監視の担当が対応に動いてしまいます。<a href="#where">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者が、AB-06を確かめた夜に相談先から確認の電話を受けたことへの対策として、取り決めたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>検証の日には、相談先の監視を止めてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>AB-06の知らせを、本番で無効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>本番の中で試す日を「検証の日」として業務の予定表に加え、相談先の夜間の担当にも届く連絡にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　試しの知らせを本物と取り違えないよう、前もって知らせます（27.5）。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>集める記録の種類：<a href="ch23-02.html">23.2 OS・ネットワーク・アプリのログ</a></li>
+              <li>検知ルールの書き方と確かめ方：<a href="ch23-07.html">23.7 検知ルール</a></li>
+              <li>記録票の考え方：<a href="ch25-03.html">25.3 Chain of Custody</a></li>
+              <li>ログ分析の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>記録を集める道具のように、検証環境にはさまざまな道具を持ち込みます。次の節では、道具そのものを安全に入手し、管理する方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Sysmon」（Microsoft Learn、Sysinternals、2026年9月10日公開、https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon）：Windowsのサービスとドライバーとして再起動後も動き続け、システムの動きをWindowsのイベントログに記録すること。今と親のプロセスのコマンドラインを含むプロセスの作成、プログラムのファイルのハッシュ値（初めはSHA1、MD5、SHA256、IMPHASH）、任意の通信の接続、ファイルの作成の時刻の変更の記録、規則での絞り込み。Windowsのイベントの収集やSIEMのエージェントで集めて分析すること。自分が作った出来事を分析せず、攻撃者から自分を隠そうともしないこと</li>
+            <li>「4698(S): A scheduled task was created.」（Microsoft Learn、2026年4月27日更新）：26.11で参照した資料</li>
+            <li>表27-14と表27-15は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-05.html"><small>PREV</small>27.5 攻撃対象環境の準備</a>
+          <a class="next" href="ch27-07.html"><small>NEXT</small>27.7 安全なツール管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

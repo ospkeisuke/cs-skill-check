@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.4 ディスクイメージの取得 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パソコンやサーバーの記憶装置を、使われていない領域まで含めて写し取るディスクイメージの取得を学びます。物理的な写し・論理的な写し・動いたままの取得・記録を選んで取る方法とクラウドのスナップショットの違い、取得の流れ、暗号化・SSD・クラウド・スマートフォンでの難しさ、業務との折り合いを確かめ、あおば商事が営業所のパソコンの写しから見つけたものを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.4 ディスクイメージの取得</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.4</span>
+        </div>
+        <h1 class="article-hero__title">ディスクイメージの取得</h1>
+        <p class="article-hero__lead">記憶装置には、今あるファイルだけでなく、プログラムが動いた跡、消されたファイルの名前、OSの設定の変化などが残っています。それらを後から何度でも調べられるように、記憶装置を丸ごと写し取るのがディスクイメージの取得です。この節では、写しの取り方の種類と、取るときの難しさを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ディスクイメージとは</a></li>
+            <li><a href="#kinds">写しの取り方</a></li>
+            <li><a href="#steps">取得の流れ</a></li>
+            <li><a href="#hurdles">写しを取りにくくするもの</a></li>
+            <li><a href="#choose">業務との折り合い</a></li>
+            <li><a href="#aoba">営業所のパソコンの写し</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ディスクイメージとは</h2></div>
+        <div class="article-content">
+          <p><b>ディスクイメージ</b>は、記憶装置の内容を、先頭から最後まで、区画（セクター）単位でそのまま写し取ったファイルです。ファイルを一つずつ写すのとは違い、OSから見えない領域や、使われていない領域も含みます。</p>
+          <p>ファイルを消しても、多くの場合、ファイルシステムの目録から消えるだけで、中身の書かれていた場所は、ほかのデータで上書きされるまで残ることがあります。目録に残った名前や時刻、まだ上書きされていない中身は、ファイルを写すだけでは手に入りません。<span class="marker">消されたものや、OSが隠している記録まで調べるには、記憶装置全体の写しが要ります</span>。</p>
+          <p>写しの形式には、記憶装置の内容をそのまま並べた形式と、圧縮やハッシュ値、取得の情報を一緒に持てるフォレンジック用の形式があります。どの形式でも、25.2のとおり、元と写しのハッシュ値を比べて記録します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">写しの取り方</h2></div>
+        <div class="article-content">
+          <p>すべての場面で記憶装置全体の写しを取れるわけではありません。対象と状況に合わせて、表25-9の取り方を組み合わせます。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-9　写しの取り方の種類</caption>
+          <thead><tr><th scope="col">取り方</th><th scope="col">内容</th><th scope="col">向いている場面</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">物理的な写し</th><td>電源を切った記憶装置を書き込み防止の装置につなぎ、全体を写す</td><td>入口や消されたものまで深く調べたい端末</td><td>時間がかかる。暗号化されていると、鍵がなければ中身を読めない</td></tr>
+          <tr><th scope="row">論理的な写し</th><td>ボリュームや、選んだフォルダーとファイルを写す</td><td>記憶装置が大きい、取り外せない、暗号化を解いた状態で写したい</td><td>使われていない領域や、選ばなかったものは含まれない</td></tr>
+          <tr><th scope="row">動いたままの取得</th><td>電源を入れたまま、OSの上で写しを取る</td><td>止められないサーバー、暗号化が解かれた状態を残したい端末</td><td>取得の操作が機器を変える（25.2）。攻撃者の仕掛けに妨げられることがある</td></tr>
+          <tr><th scope="row">記録を選んで取る</th><td>調べることの多い記録（イベントログ、設定、プログラムの動いた跡など）だけを集める</td><td>多くの端末を短い時間で調べる。どの端末を深く調べるかを決める</td><td>選ばなかった記録は残らない。決めた範囲を記録する</td></tr>
+          <tr><th scope="row">クラウドのスナップショット</th><td>仮想サーバーの記憶装置の、その時点の写しを事業者の機能で作る</td><td>IaaSの仮想サーバー（18.12）</td><td>事業者の記録と組み合わせる。保存の地域と権限に注意する</td></tr>
+          </tbody></table></div>
+          <p>記録を選んで取る方法は、「証拠保全ガイドライン」では「ファスト・フォレンジック」と呼ばれています。EDRの製品には、端末から調査用の資料をまとめて集める機能や、遠隔で端末の中を調べる機能を持つものもあります。多くの端末で記録を選んで取り、怪しい端末だけを全体の写しで深く調べる、という組み合わせがよく使われます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">取得の流れ</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>状態を確かめて写真に撮る</b><span>電源、画面、つながっているケーブルと周辺機器、記憶装置の数と種類、暗号化の有無を確かめ、記録票に書く（25.3）。</span></div></li>
+          <li><div><b>取る順番を決める</b><span>電源が入っているなら、消えやすいメモリを先に取る（24.8の揮発性の順番、25.5）。暗号化されているなら、電源を切る前に、暗号化を解いた状態の写しを取るかを決める。</span></div></li>
+          <li><div><b>書き込み防止の装置を通してつなぐ</b><span>電源を切った記憶装置は、読み出しだけができる状態でつなぐ（25.2）。</span></div></li>
+          <li><div><b>きれいな媒体に写す</b><span>写しの保存先は、前のデータが残っていない媒体を使う。容量に余裕を持つ。</span></div></li>
+          <li><div><b>ハッシュ値を比べて記録する</b><span>元と写しの値が一致することを確かめ、作業の記録と記録票に書く。</span></div></li>
+          <li><div><b>保管用の写しを封じ、作業用の写しを作る</b><span>保管用の写しは触れる人を絞って保管し、分析は作業用の写しで行う。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="hurdles" aria-labelledby="h-hurdles">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-hurdles">写しを取りにくくするもの</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表25-10　写しを取りにくくするものと、前もっての備え</caption>
+          <thead><tr><th scope="col">もの</th><th scope="col">起きること</th><th scope="col">前もっての備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ストレージ暗号化</th><td>電源を切った記憶装置の写しは暗号化されたまま。回復キーがなければ中身を読めない</td><td>回復キーを取り出す手順と人を決め、取り出しを記録する（14.6）</td></tr>
+          <tr><th scope="row">SSDの消去の仕組み</th><td>消したファイルの場所を記憶装置に知らせる仕組み（TRIM）により、消されたファイルの中身が取り戻せないことがある</td><td>消されたものに頼らず、ファイルの外に残る記録（EDR、サーバーの記録）を集めておく</td></tr>
+          <tr><th scope="row">大きな記憶装置</th><td>写しに何時間もかかり、保存先の媒体も大量に要る</td><td>記録を選んで取る方法と組み合わせる。媒体を用意しておく</td></tr>
+          <tr><th scope="row">クラウド</th><td>機器を押さえられない。事業者の記録の内容と保存期間に左右される</td><td>スナップショットを作る権限と手順、記録の保存期間を決めておく（18.6、18.12）</td></tr>
+          <tr><th scope="row">スマートフォン</th><td>パソコンと違う道具と手順が要る。遠隔の消去で証拠が失われる</td><td>調べる前の端末に遠隔の消去を送らない。専門家に相談する</td></tr>
+          </tbody></table></div>
+          <p>Microsoftの説明では、WindowsのNTFSでは、消したファイルの場所を記憶装置に知らせる仕組みが、管理者が止めない限り初めから有効です。<span class="marker">「消されたファイルは取り戻せる」とは限らない</span>ことを前提に、調査の計画を立てます。</p>
+          <p>NISTのNISTIR 8006（2020年8月）は、クラウドのフォレンジックの課題を整理しています。利用者が機器や記録の元に直接触れられず、事業者と役割を分けなければならないことが、クラウドならではの難しさです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="choose" aria-labelledby="h-choose">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-choose">業務との折り合い</h2></div>
+        <div class="article-content">
+          <p>写しを取る作業は、業務を止めることがあります。サーバーを止めて記憶装置全体の写しを取れば深く調べられますが、その間は業務が止まります。24.8で学んだとおり、どこまで取るかは、指揮をする人と経営層が、業務の影響と、後で説明する必要の大きさを比べて決めます。</p>
+          <ul class="dot-list">
+          <li><b>深く調べる対象を絞る</b>：最初に入られた端末、攻撃者が操作したサーバーは全体の写し。同じ手口を探すほかの端末は、記録を選んで取る</li>
+          <li><b>止められないものは、動いたまま取る</b>：止められないサーバーは、動いたままの取得やスナップショットで写し、作業の影響を記録する</li>
+          <li><b>作り直す前に取る</b>：24.6で作り直すと決めた機器は、作り直す前に写しを取る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">営業所のパソコンの写し</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">暗号化を解いた状態の写しと、全体の写し</p>
+          <p>営業所のパソコンは、システムのドライブが暗号化されていて（14.6）、電源が入っているため、暗号化が解かれた状態でした。相談先は、メモリを取った後（25.5）、電源を切る前に、暗号化を解いた状態のシステムのドライブの論理的な写し（表25-5のE-02）を取りました。電源を切った後の全体の写し（E-03）は、翌日、調査室で取り、担当者が届けた回復キーで中身を開けることを確かめました。</p>
+          <p>相談先は、写しから次のことを見つけました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-11　ディスクの写しから見つかったこと（抜粋）</caption>
+          <thead><tr><th scope="col">見つかったこと</th><th scope="col">場所</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">金曜日の夕方に、ブラウザーで、有名なPDFのソフトに似せたサイトを開いた履歴</th><td>ブラウザーの履歴</td></tr>
+          <tr><th scope="row">そのサイトからダウンロードした圧縮ファイル。インターネットから来た印（14.4）が付いている</th><td>社員のダウンロードのフォルダー</td></tr>
+          <tr><th scope="row">圧縮ファイルから取り出されたプログラム。社員の権限で書き込めるフォルダーの中にあり、管理者の権限は使っていない</th><td>社員のアプリのデータのフォルダー</td></tr>
+          <tr><th scope="row">ログインのたびにそのプログラムを動かす、OSの予定の仕組みへの登録（社員の権限）</th><td>OSの予定の仕組みの設定</td></tr>
+          <tr><th scope="row">月曜日の深夜に作られて消された多数のファイルの名前と時刻。中身は取り戻せなかった</th><td>ファイルシステムの記録、一時フォルダー</td></tr>
+          </tbody></table></div>
+          <p>消されたファイルの中身が取り戻せなかったのは、SSDの消去の仕組みによるものと考えられました。担当者は、どのファイルが写されたかは、ファイルサーバーの記録（19.4）とEDRの記録で確かめることにしました（25.7）。プログラムそのものは、写しから取り出して、マルウェアの解析の担当に渡すことにしました（25.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ディスクイメージは、記憶装置の内容を、使われていない領域まで含めてそのまま写し取ったもの。消されたものやOSが隠している記録まで調べるには、全体の写しが要る</li>
+            <li>物理的な写し、論理的な写し、動いたままの取得、記録を選んで取る方法、クラウドのスナップショットを、対象と状況に合わせて組み合わせる</li>
+            <li>状態を確かめて写真に撮り、取る順番を決め、書き込み防止の装置を通してきれいな媒体に写し、ハッシュ値を比べて記録し、保管用の写しを封じる</li>
+            <li>ストレージ暗号化、SSDの消去の仕組み、大きな記憶装置、クラウド、スマートフォンは写しを取りにくくする。回復キーの手順や記録の集め方を前もって備える</li>
+            <li>どこまで取るかは業務の影響と説明の必要を比べて決め、深く調べる対象を絞り、止められないものは動いたまま取り、作り直す前に取る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ディスクイメージ<small>disk image</small></dt><dd>記憶装置の内容を、使われていない領域まで含めてそのまま写し取ったファイル。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>物理的な写しと論理的な写し<small>physical / logical acquisition</small></dt><dd>記憶装置全体を写すことと、ボリュームや選んだファイルを写すこと。</dd></div>
+            <div class="terms__item"><dt>ファスト・フォレンジック<small>fast forensics</small></dt><dd>調べることの多い記録だけを選んで集め、短い時間で多くの端末を調べる方法。</dd></div>
+            <div class="terms__item"><dt>スナップショット<small>snapshot</small></dt><dd>仮想サーバーの記憶装置などの、その時点の写し。クラウドでは事業者の機能で作る。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>TRIM<small>TRIM</small></dt><dd>消したファイルの場所を記憶装置に知らせる仕組み。消されたファイルの中身が取り戻せないことがある。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">消されたファイルの名前や時刻まで調べたいときに、ファイルを一つずつ写すだけでは足りない理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>消されたファイルの跡は、ファイルシステムの記録や使われていない領域に残り、ファイルを写すだけでは含まれないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ファイルを写すと、元のファイルが自動で消えるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ファイルを写すと、ハッシュ値を計算できなくなるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　消されたものやOSが隠している記録まで調べるには、記憶装置全体の写しが要ります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">全社のパソコン120台のうち、同じマルウェアが動いていないかを短い時間で調べたい場合の方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>全台の電源を切り、すべての記憶装置の全体の写しを取る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>何も集めずに、社員に聞き取りだけを行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>多くの端末では調べることの多い記録を選んで集め、怪しい端末だけを全体の写しで深く調べる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　選ばなかった記録は残らないため、決めた範囲を記録しておきます。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SSDを使うパソコンでも、消されたファイルの中身は、専門家に頼めば必ず取り戻せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　消したファイルの場所を記憶装置に知らせる仕組み（TRIM）により、取り戻せないことがあります。<a href="#hurdles">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ストレージ暗号化を使う会社のパソコンが、電源が入った状態で見つかりました。写しの取り方の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>暗号化されているので、写しを取っても意味がない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>電源を切る前に、暗号化を解いた状態の写しを取るかを決める。電源を切った後の写しを読むには、回復キーを決めた手順で取り出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>まず電源を切ってから、回復キーを社員にメールで送ってもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　回復キーを取り出す手順と人を前もって決め、取り出しを記録します。<a href="#hurdles">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のパソコンの写しでは、月曜日の深夜に作られて消されたファイルの中身を取り戻せませんでした。担当者の判断として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>どのファイルが写されたかを、ファイルサーバーの記録とEDRの記録で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>中身が取り戻せないので、何も写されなかったと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバーのファイルをすべて消して、同じことが起きないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　跡が見つからないことと、何もなかったことは違います（24.4）。ほかの記録で確かめます。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>作り直す前に写しを取る判断：<a href="ch24-06.html">24.6 根絶</a>、<a href="ch24-08.html">24.8 証拠保全</a></li>
+              <li>クラウドのスナップショットと記録の保存期間：<a href="ch18-06.html">18.6 ログと監視</a>、<a href="ch18-12.html">18.12 クラウドインシデント対応</a></li>
+              <li>記憶装置とファイルシステムの技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>ディスクの写しには、電源を切っても残るものが入っています。一方、動いているプログラムや通信の状態は、電源を切ると消えます。次の節では、メモリフォレンジックを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「証拠保全ガイドライン第10版」（特定非営利活動法人デジタル・フォレンジック研究会、2026年12月9日確認、https://digitalforensic.jp/home/act/products/df-guideline-10th/）：目次の「対象物の状態の把握」「複製先に用いる媒体」「ファスト・フォレンジックによる証拠データ抽出」「クラウドサービス」</li>
+            <li>「fsutil behavior」（Microsoft Learn、2026年10月21日更新、https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior）：削除の通知（TRIM、unmap）がNTFSでは管理者が止めない限り有効であること</li>
+            <li>「NISTIR 8006 NIST Cloud Computing Forensic Science Challenges」（NIST、2020年8月、https://csrc.nist.gov/pubs/ir/8006/final）：クラウドの環境で起きたインシデントに対応するときのフォレンジックの課題の整理</li>
+            <li>「Take response actions on a device in Microsoft Defender for Endpoint」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts）：調査用の資料（investigation package）の収集と、遠隔で端末を調べる機能（live response）の例</li>
+            <li>表25-9〜表25-11は、この本での整理です。CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-03.html"><small>PREV</small>25.3 Chain of Custody</a>
+          <a class="next" href="ch25-05.html"><small>NEXT</small>25.5 メモリフォレンジック</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

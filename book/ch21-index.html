@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第21章 DevSecOps | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="変更を速く、何度も届ける仕組みに守りを組み込む方法を学びます。DevOpsとDevSecOps、CI/CDパイプライン、セキュリティテストの自動化、Infrastructure as Code、コンテナとKubernetes、依存関係の脆弱性管理、シークレットスキャン、コード署名、ビルド環境の保護、ソフトウェアサプライチェーン、開発速度と安全性の両立の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+            <li aria-current="page">第21章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第5部 安全なシステムをつくる</span>
+          <span class="ch-hero__chapter">CHAPTER 21</span>
+        </div>
+        <h1 class="ch-hero__title">DevSecOps</h1>
+        <p class="ch-hero__lead">第20章では、作る過程の段階ごとに守りを入れる方法を学びました。変更が週に何度も本番に届くようになると、その確かめは、変更のたびに自動で動く仕組みに組み込んで初めて、毎回確実に行われます。この章では、コードが動いている環境に届くまでの道の上に確かめを置く方法と、その道そのもの（パイプライン、ビルドの環境、署名の鍵、部品の配布）を守る方法を学びます。コンテナとKubernetes、設定をコードで書く方法、何層もの依存、ソフトウェアサプライチェーンの全体も扱い、速さと安全を両立させる続け方を確かめます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「全部自動にしたのだから、もう安心だろう？」</h2>
+          <p>あおば商事では、20.12で「開発のセキュリティの取り決め 第1版」を定め、マイページの第2期を制作会社が開発しています。取り決めの多くは、変更のたびに自動で動く検査や、ビルドのたびに作るSBOMを前提にしていました。13.11の四半期ごとの相談先のセキュリティ会社との見直しでは、今回は「届け方」を取り上げ、制作会社の開発の責任者に、変更が本番に届くまでを図に描いてもらいました。</p>
+          <p>図をたどると、取り決めどおりに検査の道具は動いていました。一方で、本番に配備する役割は、制作会社の保管場所のどの枝の作業からでも引き受けられる条件で、障害のときには開発者が自分のパソコンで作った物を本番に直接置いたことがありました。ビルドは制作会社の事務所の1台のサーバーで、すべての顧客の分が動き、開発者は全員が管理者でした。IaaSの環境は画面の操作で作られ、設計の図にないリソースが残っていました。第2期で使うコンテナのイメージは2年前の公開のもので、管理者の権限で動き、検査に加えると部品の脆弱性の知らせが一度に300件を超えました。本番で動いている物が、パイプラインで作った物と同じかを確かめる方法もありませんでした。</p>
+          <p>担当者が報告すると、社長は言いました。「検査の道具も入れて、全部自動にしたんじゃないのか。それなら安心だろう。それに、自動で次々と本番に出すのは、かえって危ないだろう。前のように月に一度、まとめて確かめてから出せばいい」。</p>
+          <p class="question"><small>この章の問い</small>変更を小さく、何度も届ける仕組みの中で、決めた確かめが毎回確実に働き、その仕組み自体も乗っ取られないようにするには、何を自動にし、何を人が決め、どこで確かめればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>DevOpsとDevSecOpsの考え方と、コードが動いている環境に届くまでの道の段階ごとの守りを説明できる</li>
+            <li>CI/CDパイプラインの流れと権限の守り方（枝の保護、配備の承認、OIDC、部品の固定）と、検査の止める基準の決め方を説明できる</li>
+            <li>Infrastructure as Code、コンテナ、Kubernetesを使うときの主な守りと注意を説明できる</li>
+            <li>何層もの依存の脆弱性とシークレットの扱い、コード署名、ビルドの環境の守り、来歴の確かめを、ソフトウェアサプライチェーンの鎖として説明できる</li>
+            <li>速さと安全が引き換えではない理由と、小さく出してすぐ戻す作り、急ぐときの道、指標による見直しを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-08.html">第2章 2.8 仮想化とコンテナ</a></li>
+              <li><a href="ch04-08.html">第4章 4.8 IaaS・PaaS・SaaS</a></li>
+              <li><a href="ch08-06.html">第8章 8.6 電子署名</a></li>
+              <li><a href="ch09-05.html">第9章 9.5 サプライチェーン攻撃</a></li>
+              <li><a href="ch13-10.html">第13章 13.10 脆弱性の優先順位付け</a></li>
+              <li><a href="ch18-02.html">第18章 18.2 クラウドIAM</a></li>
+              <li><a href="ch18-07.html">第18章 18.7 シークレット管理</a></li>
+              <li><a href="ch18-08.html">第18章 18.8 CSPM・CWPP・CNAPP</a></li>
+              <li><a href="ch20-08.html">第20章 20.8 シークレットをコードに書かない</a></li>
+              <li><a href="ch20-09.html">第20章 20.9 コードレビュー</a></li>
+              <li><a href="ch20-10.html">第20章 20.10 SAST・DAST・IAST</a></li>
+              <li><a href="ch20-11.html">第20章 20.11 ソフトウェア部品表</a></li>
+              <li><a href="ch20-12.html">第20章 20.12 オープンソースソフトウェアの管理</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch21-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">DevOpsとDevSecOps</span><span class="lesson__desc">作る人と動かす人をつなぐDevOps、守りを届ける道に組み込むDevSecOps、コードが本番に届くまでの道の全体と、作らない会社が決めることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">CI/CDパイプライン</span><span class="lesson__desc">CIと二つのCD、OWASPのCI/CDの十のリスク、枝の保護と配備の承認で流れを強制する方法、OIDCによる一時的な認証情報と部品の固定を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">セキュリティテストの自動化</span><span class="lesson__desc">段階ごとに動かす検査、止めるものと知らせるものの決め方、OpenAPIの記述を使ったAPIの試験と一覧、結果を扱える量にする工夫を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">Infrastructure as Code</span><span class="lesson__desc">土台の設定をコードで書く利点、状態のファイルなどIaCならではの注意、反映の前の検査、設定のずれを見つけてコードに戻す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">コンテナセキュリティ</span><span class="lesson__desc">イメージを作る、置く、動かすの段階ごとの守り、動いているコンテナは直らないこと、サーバーレスで残る責任を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">Kubernetesセキュリティ</span><span class="lesson__desc">Kubernetesの構成、管理の窓口とRBAC、Pod Security Standards、初めはすべて通るPod同士の通信とNetworkPolicy、Secretの扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">依存関係の脆弱性管理</span><span class="lesson__desc">何層もの依存、知らせの順番の付け方とVEX、更新の道具と待ち期間とロックファイル、悪意のある版への備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">シークレットスキャン</span><span class="lesson__desc">シークレットを探す場所、見つけ方と限界、送信を止める仕組み、パイプラインが持つシークレットの守り方と2025年の事件を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">コード署名</span><span class="lesson__desc">署名で確かめられることと確かめられないこと、受け取る側での使い方、署名の鍵の守り方とタイムスタンプ、鍵を持たない署名を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">ビルド環境の保護</span><span class="lesson__desc">ビルドの環境が狙われる理由、使い捨てで分けた実行環境、入れる人と権限と記録、SLSAのビルドの段階を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">ソフトウェアサプライチェーン</span><span class="lesson__desc">鎖の輪ごとの事件と守り、来歴とアテステーション、配る側の信頼された公開、受け取る側がリリースごとに求める物を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch21-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">開発速度と安全性の両立</span><span class="lesson__desc">DORAの五つの指標、小さく出してすぐ戻す作り、守りをいちばん楽な道にする工夫、急ぐときの道と指標を学び、章全体を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch21-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第21章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch20-summary.html"><small>PREV</small>第20章 章末</a>
+          <a class="next" href="ch21-01.html"><small>NEXT</small>21.1 DevOpsとDevSecOps</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

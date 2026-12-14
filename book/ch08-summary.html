@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第8章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第8章「暗号技術の基本」の内容を振り返り、鍵のマーク、証明書、電子署名が何を確かめているかを整理します。章全体の重要用語、確認問題、自分の端末で安全に取り組める実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">CHAPTER 08 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第8章のまとめと確認</h1>
+        <p class="article-hero__lead">第8章では、暗号化、ハッシュ関数、電子署名、証明書、TLSの仕組みと、それを支える鍵の管理を学びました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch08-01.html"><span class="recap__no">8.1</span><span class="recap__title">暗号化とは何か</span><span class="recap__text">暗号技術は、機密性、完全性、真正性、否認防止を支える。方式は公開され、守りの強さは鍵を秘密にすることで保たれる。使っている間のデータや、盗まれた鍵までは守れない。</span></a></li>
+            <li><a href="ch08-02.html"><span class="recap__no">8.2</span><span class="recap__title">平文と暗号文</span><span class="recap__text">鍵の数が少ないと総当たりで破られる。エンコード、圧縮、マスキングは暗号化ではない。読めない見た目でも、秘密が守られているとは限らない。</span></a></li>
+            <li><a href="ch08-03.html"><span class="recap__no">8.3</span><span class="recap__title">共通鍵暗号</span><span class="recap__text">同じ鍵で暗号化と復号をする。AESが代表で、速い。認証付き暗号は書き換えにも気付ける。鍵を安全に渡すことと、相手が増えると鍵が増えることが悩み。</span></a></li>
+            <li><a href="ch08-04.html"><span class="recap__no">8.4</span><span class="recap__title">公開鍵暗号</span><span class="recap__text">公開鍵で暗号化し、秘密鍵で復号する。通信では、鍵の共有に公開鍵暗号を、本体に共通鍵暗号を使う。その公開鍵が本物かという問題が残る。</span></a></li>
+            <li><a href="ch08-05.html"><span class="recap__no">8.5</span><span class="recap__title">ハッシュ関数</span><span class="recap__text">データから決まった長さの指紋を作る。MD5とSHA-1は書き換えの検出に使わない。一致はデータが同じことだけを示す。パスワードはソルトと遅い方式で保存する。</span></a></li>
+            <li><a href="ch08-06.html"><span class="recap__no">8.6</span><span class="recap__title">電子署名</span><span class="recap__text">秘密鍵で署名し、公開鍵で確かめる。書き換えられていないことと、どの秘密鍵で作られたかがわかる。中身の安全や、署名した人の信頼性は示さない。</span></a></li>
+            <li><a href="ch08-07.html"><span class="recap__no">8.7</span><span class="recap__title">デジタル証明書</span><span class="recap__text">公開鍵と持ち主の名前を、認証局の署名で結びつける。秘密鍵は入っていない。サーバー証明書の有効期間の上限は短くなり、更新の自動化が欠かせない。</span></a></li>
+            <li><a href="ch08-08.html"><span class="recap__no">8.8</span><span class="recap__title">認証局</span><span class="recap__text">信頼の出発点は、OSやブラウザーの信頼するルート証明書の一覧。漏れた証明書は失効させる。ルート証明書のインストールを求められても、自分で入れない。</span></a></li>
+            <li><a href="ch08-09.html"><span class="recap__no">8.9</span><span class="recap__title">TLSとHTTPS</span><span class="recap__text">ハンドシェイクで鍵を共有し、証明書と署名でサーバーを確かめてから暗号化した通信を始める。TLS 1.0と1.1は使わない。最新はTLS 1.3。</span></a></li>
+            <li><a href="ch08-10.html"><span class="recap__no">8.10</span><span class="recap__title">証明書エラーの読み方</span><span class="recap__text">エラーの記号から、失敗した確認がわかる。原因が悪意かどうかは利用者には見分けられないので、先に進まず、経路を変え、会社では記録して報告する。</span></a></li>
+            <li><a href="ch08-11.html"><span class="recap__no">8.11</span><span class="recap__title">暗号鍵の管理</span><span class="recap__text">鍵は漏れても、なくしても、期限が切れても守りが崩れる。生成から破棄まで管理し、証明書と鍵を一覧にして、更新と委託先との分担を決める。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>鍵のマーク、証明書、電子署名は、それぞれ何を確かめていて、その確かさは何に支えられているのでしょうか。</p>
+          <p>鍵のマークも、証明書も、電子署名も、「何か」と「何か」の結びつきを確かめているだけです。鍵のマークはこの通信と正当なサーバーの結びつき、証明書は公開鍵と名前の結びつき、電子署名はデータと秘密鍵の結びつきです。どれも、相手の運営や中身が安全であることまでは示しません。そして、その確かさは、<span class="marker">秘密鍵が秘密に保たれていること、信頼の出発点が正しいこと、期限と失効が管理されていること</span>に支えられています。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表8-21　見えるものが確かめていること、確かめていないこと、支えているもの</caption>
+              <thead>
+                <tr><th scope="col">見えるもの</th><th scope="col">確かめていること</th><th scope="col">確かめていないこと</th><th scope="col">確かさを支えているもの</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">HTTPSの鍵のマーク<br><small>（8.7〜8.9）</small></th><td>通り道の暗号化と書き換えの検出。接続先が、そのドメイン名の正当なサーバーであること</td><td>サイトの運営者が信頼できるか。届く中身が安全か</td><td>証明書と認証局、信頼するルート証明書の一覧、サーバーの秘密鍵の管理</td></tr>
+                <tr><th scope="row">証明書<br><small>（8.7、8.8）</small></th><td>公開鍵と、ドメイン名や組織名の結びつき</td><td>運営が安全か、商品が本物か</td><td>認証局の審査と秘密鍵の保護、有効期間と失効</td></tr>
+                <tr><th scope="row">電子署名<br><small>（8.6）</small></th><td>署名の後に書き換えられていないこと。どの秘密鍵で作られたか</td><td>中身が正しいか。署名した人が信頼できるか</td><td>署名した人の秘密鍵の管理と、公開鍵を結びつける証明書</td></tr>
+                <tr><th scope="row">ハッシュ値の一致<br><small>（8.5）</small></th><td>データが、比べた値のもとになったデータと同じであること</td><td>誰がそのデータを作ったか</td><td>正しいハッシュ値を、安全な経路で手に入れること</td></tr>
+                <tr><th scope="row">ストレージやファイルの暗号化<br><small>（8.1、8.11）</small></th><td>鍵を持たない人に、中身を読ませないこと</td><td>鍵を持つ人の操作。使っている間のデータ</td><td>鍵と回復キーの保管と管理</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、出張中の社員は証明書のエラーの先に進みませんでした。エラーは、表の一行目の「接続先がそのドメイン名の正当なサーバーであること」を確かめられなかったという知らせです（8.10）。確かめられないまま進めば、暗号化はされていても、相手が誰かわからない通信になります。電子署名付きの契約書も、署名が有効なことに加えて、署名した人が契約の相手かを確かめて初めて信頼できます（8.6）。</p>
+          <p>暗号の技術そのものが破られることは、まれです。実際に守りが崩れるのは、鍵が漏れたとき、鍵をなくしたとき、期限が切れたとき、そして利用者が警告の先に進んだときです。暗号技術を生かすのは、鍵を管理する運用と、警告の意味を知って立ち止まる人です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>暗号化</dt><dd>鍵を使って、データを鍵を持たない人には意味のわからない形に変えること。<span class="terms__ref"><a href="ch08-01.html#purpose">8.1</a> → 第19章</span></dd></div>
+            <div class="terms__item"><dt>共通鍵暗号</dt><dd>暗号化と復号に同じ鍵を使う方式。AESが代表で、速い。<span class="terms__ref"><a href="ch08-03.html#how">8.3</a> → 第14章・第18章</span></dd></div>
+            <div class="terms__item"><dt>公開鍵暗号</dt><dd>公開鍵と秘密鍵の対を使う方式。鍵の共有や電子署名に使う。<span class="terms__ref"><a href="ch08-04.html#pair">8.4</a></span></dd></div>
+            <div class="terms__item"><dt>中間者攻撃</dt><dd>通信の間に入り込み、両者になりすまして中身を読んだり書き換えたりする攻撃。<span class="terms__ref"><a href="ch08-04.html#problem">8.4</a> → 第11章</span></dd></div>
+            <div class="terms__item"><dt>ハッシュ関数</dt><dd>どんなデータからも、決まった長さの値（ハッシュ値）を作る計算の手順。<span class="terms__ref"><a href="ch08-05.html#what">8.5</a> → 第25章・第26章</span></dd></div>
+            <div class="terms__item"><dt>ソルト</dt><dd>パスワードのハッシュ値を作るとき、利用者ごとに加えるランダムな値。<span class="terms__ref"><a href="ch08-05.html#password">8.5</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>電子署名</dt><dd>秘密鍵で作り、公開鍵で確かめる値。書き換えられていないことと、作った人を示す。<span class="terms__ref"><a href="ch08-06.html#how">8.6</a> → 第21章・第33章</span></dd></div>
+            <div class="terms__item"><dt>デジタル証明書</dt><dd>公開鍵と持ち主の名前を結びつけ、認証局が電子署名をしたもの。<span class="terms__ref"><a href="ch08-07.html#what">8.7</a></span></dd></div>
+            <div class="terms__item"><dt>認証局</dt><dd>証明書の申し込みを審査し、発行し、失効させる組織。<span class="terms__ref"><a href="ch08-08.html#role">8.8</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>ルート証明書</dt><dd>OSやブラウザーの信頼する一覧に入っている、信頼の出発点となる証明書。<span class="terms__ref"><a href="ch08-08.html#chain">8.8</a></span></dd></div>
+            <div class="terms__item"><dt>失効</dt><dd>期限の前に、認証局が証明書を無効にすること。<span class="terms__ref"><a href="ch08-08.html#revoke">8.8</a></span></dd></div>
+            <div class="terms__item"><dt>TLS</dt><dd>暗号化され、書き換えに気付け、相手を確かめた通り道を作る仕組み。HTTPSなどで使う。<span class="terms__ref"><a href="ch08-09.html#tls">8.9</a> → 第15章・第16章</span></dd></div>
+            <div class="terms__item"><dt>証明書のエラー</dt><dd>TLSの接続で、証明書の確認に失敗したときにブラウザーが出す警告。<span class="terms__ref"><a href="ch08-10.html#codes">8.10</a></span></dd></div>
+            <div class="terms__item"><dt>鍵のライフサイクル</dt><dd>鍵を作ってから捨てるまでの、生成、配布、保管、利用、更新、失効、破棄の段階。<span class="terms__ref"><a href="ch08-11.html#lifecycle">8.11</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>暗号の移行</dt><dd>古くなった方式や鍵から、新しい方式へ替えること。<span class="terms__ref"><a href="ch08-11.html#agility">8.11</a> → 第44章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第8章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の技術と、主な役割の組み合わせとして、正しいものはどれですか。<br>① 共通鍵暗号　② 公開鍵暗号　③ ハッシュ関数</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① データの指紋を作る　② 大きなデータを速く暗号化する　③ 盗み見されても共通鍵を共有する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 大きなデータを速く暗号化する　② 盗み見されても共通鍵を共有する　③ データの指紋を作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 盗み見されても共通鍵を共有する　② データの指紋を作る　③ 大きなデータを速く暗号化する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　通信では、公開鍵暗号の仕組みで共通鍵を共有し、本体を速い共通鍵暗号で暗号化します。ハッシュ関数は、書き換えの確認や署名に使います。<a href="ch08-04.html#exchange">→ 8.4</a>・<a href="ch08-05.html#what">8.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">攻撃者が自分で取得したドメイン名の偽サイトでも、認証局から正しいサーバー証明書の発行を受け、エラーの出ないHTTPSのサイトを作ることができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　DVの証明書は、そのドメイン名を管理していることを確かめて発行されます。証明書が示すのは公開鍵とドメイン名の結びつきで、運営者が信頼できるかではありません。<a href="ch08-07.html#kinds">→ 8.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の経理担当者が受け取った契約書のPDFの署名は、有効と判定されていました。ところが、署名した人の名前が、契約の相手の会社と違っていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>署名が有効なので、そのまま手続きを進める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>PDFを送ってきたメールに返信して、問題がないかを尋ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>手続きを止め、登録済みの連絡先で取引先に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　署名が有効なことは、その秘密鍵で作られ、書き換えられていないことを示すだけです。署名したのが契約の相手かは、別に確かめます。<a href="ch08-06.html#proves">→ 8.6</a>・<a href="ch07-02.html">7.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ブラウザーが、サーバー証明書を信頼できると判断する仕組みの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>サーバー証明書に書かれた会社名が、有名な会社であれば信頼する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サーバー証明書の有効期間が長いほど、信頼する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>署名をたどり、OSやブラウザーの信頼する一覧にあるルート証明書に着けば信頼する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　サーバー証明書から中間証明書、ルート証明書へと署名をたどります。信頼の出発点は、信頼するルート証明書の一覧です。<a href="ch08-08.html#chain">→ 8.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">TLSで接続を始めるときのやり取りの順番として、最も適切なものはどれですか。<br>① ブラウザーが、証明書と署名を確かめる　② ブラウザーが、使える方式と鍵の共有に使う値を送る　③ 暗号化したHTTPのデータを送り合う　④ サーバーが方式を選び、証明書と署名を送る</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>④ → ② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　方式を決めて鍵を共有し、サーバーの証明書と署名を確かめてから、HTTPのデータを暗号化して送ります。確認に失敗すれば、データを送る前に接続を止めます。<a href="ch08-09.html#handshake">→ 8.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンで、いつも使う社内向けのサービスを開くと、証明書のエラーが出ました。そこへ、システムの担当を名乗る人から電話があり、「エラーを消すため、メールで送るルート証明書をインストールしてください」と言われました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>担当者からの連絡なので、送られてきたルート証明書をインストールする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>インストールせず、エラーの画面を記録し、知っている連絡先で情報システム担当者に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>ウイルス対策ソフトを止めてから、もう一度サービスを開く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者のルート証明書を入れると、偽サイトでもエラーが出なくなります。会社の端末のルート証明書は、情報システム部門が管理の仕組みで入れます。電話の相手は、こちらからかけ直して確かめます。<a href="ch08-08.html#private">→ 8.8</a>・<a href="ch08-10.html#action">8.10を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコン</b>で行うことを前提にしています。どの課題も、表示を確かめるだけで、証明書のインストールや削除、設定の変更は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社の端末で行う場合は、事前に情報システム担当者の許可を得てください。証明書の一覧の画面では、削除やインポートの操作をしないでください。証明書のエラーが出るサイトを、練習のために探したり開いたりしないでください。結果を人に見せるときは、ファイルの保存場所やユーザー名が写らないようにしましょう。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>ブラウザーで、Webサイトの証明書を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>証明書に書かれている項目と、信頼の連鎖を、実物で確かめる（8.7、8.8）</dd>
+              <dt>対象</dt><dd>説明用に決められた <code>https://example.com/</code> と、自分がふだんブックマークから開いている公式のWebサイト一つ</dd>
+              <dt>手順</dt><dd>①ブックマークなどからサイトを開く　②アドレス欄の左のアイコンを選び、接続の安全性の表示から、証明書の情報を開く（表示の名前は、ブラウザーや版で異なる）　③発行先、サブジェクト代替名、発行者、有効期間を書き出す　④証明書の階層の表示で、サーバー証明書、中間証明書、ルート証明書の名前を書き出す</dd>
+              <dt>確認すること</dt><dd>サブジェクト代替名に、開いたサイトのドメイン名が含まれているか。有効期間は何日間か。二つのサイトで、ルート証明書が同じか違うか</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分で作ったファイルのハッシュ値を比べる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>一文字の違いでハッシュ値が大きく変わることと、同じ中身なら同じ値になることを確かめる（8.5）</dd>
+              <dt>対象</dt><dd>練習用に新しく作った、個人の情報を含まない短い文章のファイル（例：<code>test-1.txt</code> に「Total: 100000 yen」とだけ書く）</dd>
+              <dt>手順</dt><dd>①ファイルを作って保存する　②Windowsでは <code>Get-FileHash .\test-1.txt</code>、macOSでは <code>shasum -a 256 test-1.txt</code>、Linuxでは <code>sha256sum test-1.txt</code> でハッシュ値を表示する　③ファイルをコピーして名前だけ変え（<code>test-2.txt</code>）、同じようにハッシュ値を表示する　④コピーの中の数字を一つだけ変えて保存し、もう一度ハッシュ値を表示する</dd>
+              <dt>確認すること</dt><dd>名前だけ違うファイルのハッシュ値は同じか。一文字変えたファイルのハッシュ値は、どのくらい違うか。8.5の例と同じ中身なら、同じ値になるか（改行の有無や文字コードが違うと、値は変わる）</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>信頼するルート証明書の一覧と、プログラムの署名を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>信頼の出発点が自分の端末のどこにあるかと、プログラムの発行元が署名で示されていることを知る（8.6、8.8）</dd>
+              <dt>対象</dt><dd>自分のパソコンの証明書の一覧と、自分でインストールしたアプリ一つ</dd>
+              <dt>手順</dt><dd>①Windowsでは <code>certmgr.msc</code> を実行し、「信頼されたルート証明機関」の「証明書」を開く。macOSでは「キーチェーンアクセス」で、システムのルート証明書の一覧を開く　②一覧の中から、TASK 01で書き出したルート証明書の名前を探す　③Windowsでは、インストールしたアプリの実行ファイルのプロパティを開き、「デジタル署名」のタブで署名者の名前を確かめる</dd>
+              <dt>確認すること</dt><dd>TASK 01のルート証明書が、一覧の中にあったか。アプリの署名者の名前は、そのアプリの開発元と一致しているか。見覚えのないルート証明書があっても削除はせず、名前を書き出して、調べる項目として残す</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第9章　攻撃者とサイバー攻撃</p>
+            <p>第2部では、パスワードと認証、端末、メールやWeb、暗号技術という、身近な守りを学んできました。第8章の最後に見たように、暗号の技術そのものが破られることはまれで、攻撃者は、盗みやすい鍵やパスワード、警告の先に進んでしまう人を狙います。</p>
+            <p>第9章からは第3部として、攻撃する側に目を向けます。攻撃者は誰で、何を目的に、どのような段階を踏んで攻撃するのかを知ると、これまでに学んだ守りが、攻撃のどの段階を止めるためのものかが見えてきます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-11.html"><small>PREV</small>8.11 暗号鍵の管理</a>
+          <a class="next" href="ch09-index.html"><small>NEXT</small>第9章 攻撃者とサイバー攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

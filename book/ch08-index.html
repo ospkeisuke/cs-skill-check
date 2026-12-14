@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="暗号化の目的、平文と暗号文、共通鍵暗号、公開鍵暗号、ハッシュ関数、電子署名、デジタル証明書、認証局、TLSとHTTPS、証明書エラーの読み方、暗号鍵の管理を、鍵のマークや電子署名が何を確かめているかという視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+            <li aria-current="page">第8章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第2部 身近なセキュリティ対策</span>
+          <span class="ch-hero__chapter">CHAPTER 08</span>
+        </div>
+        <h1 class="ch-hero__title">暗号技術の基本</h1>
+        <p class="ch-hero__lead">HTTPSの鍵のマーク、ストレージ暗号化、パスキー、メールの電子署名。ここまでの章で、暗号の技術は何度も登場しました。この章では、数式に立ち入らずに、暗号化、ハッシュ関数、電子署名、証明書の仕組みを学び、それぞれが何を確かめ、何を確かめていないのかを、自分で判断できるようになることを目指します。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「この接続ではプライバシーが保護されません」</h2>
+          <p>出張中のあおば商事の営業部の社員が、ホテルのWi-Fiから受注管理のクラウドサービスを開こうとすると、ブラウザーの画面いっぱいに警告が表示されました。急いでいた社員は、画面の下の「詳細設定」から先に進めそうだと気付きましたが、手を止めて、情報システム担当者に電話をかけました。</p>
+          <p>同じ週、制作会社からは「Webサイトの証明書の更新の方法を変えたい」と連絡があり、経理担当者は取引先から「電子署名付き」の契約書のPDFを受け取りました。報告を聞いた社長は、首をかしげました。「鍵のマークに、証明書に、電子署名。結局、私たちは何を信じればいいんだろう」。</p>
+          <p class="question"><small>この章の問い</small>鍵のマーク、証明書、電子署名は、それぞれ何を確かめていて、その確かさは何に支えられているのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>暗号技術が支える機密性、完全性、真正性、否認防止と、それぞれに使う技術を対応づけられる</li>
+            <li>共通鍵暗号と公開鍵暗号の違いと、通信で二つを組み合わせる理由を説明できる</li>
+            <li>ハッシュ関数と電子署名で確かめられること、確かめられないことを区別できる</li>
+            <li>証明書と認証局による信頼の連鎖をたどり、証明書のエラーの意味と取るべき行動を判断できる</li>
+            <li>鍵と証明書を、生成から破棄まで管理する必要性と、委託先との分担を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-03.html">第1章 1.3 機密性・完全性・可用性</a></li>
+              <li><a href="ch03-10.html">第3章 3.10 HTTPとHTTPS</a></li>
+              <li><a href="ch05-08.html">第5章 5.8 パスキー</a></li>
+              <li><a href="ch06-05.html">第6章 6.5 画面ロックと端末の暗号化</a></li>
+              <li><a href="ch06-08.html">第6章 6.8 公衆Wi-Fiを安全に利用する</a></li>
+              <li><a href="ch07-03.html">第7章 7.3 なりすましメール</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch08-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">暗号化とは何か</span><span class="lesson__desc">暗号技術が守る性質と使われる場面、方式ではなく鍵を秘密にする考え方、暗号化で守れないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">平文と暗号文</span><span class="lesson__desc">暗号の基本の言葉と、鍵の長さの意味、暗号化とまぎらわしいエンコードやマスキングとの違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">共通鍵暗号</span><span class="lesson__desc">同じ鍵で暗号化と復号をするAESなどの仕組みと、鍵を安全に渡す難しさを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">公開鍵暗号</span><span class="lesson__desc">公開鍵と秘密鍵の対の使い方と、盗み見されても同じ鍵を作れる鍵の共有の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ハッシュ関数</span><span class="lesson__desc">データの指紋を作る仕組みと、ファイルの確認やパスワードの保存での使われ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">電子署名</span><span class="lesson__desc">秘密鍵で署名し、公開鍵で確かめる仕組みと、署名が示すこと、示さないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">デジタル証明書</span><span class="lesson__desc">公開鍵と持ち主を結びつける証明書の中身と種類、短くなっていく有効期間を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">認証局</span><span class="lesson__desc">ルート証明書から始まる信頼の連鎖と失効、ルート証明書のインストールの危険を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">TLSとHTTPS</span><span class="lesson__desc">この章の部品が組み合わさって通信を守る流れと、TLSの版を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">証明書エラーの読み方</span><span class="lesson__desc">ブラウザーの警告の種類と、エラーの記号から原因を推測する方法、そのときの行動を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch08-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">暗号鍵の管理</span><span class="lesson__desc">鍵の生成から破棄までの管理、証明書の期限と委託先との分担、方式の移行を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch08-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第8章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-summary.html"><small>PREV</small>第7章 章末</a>
+          <a class="next" href="ch08-01.html"><small>NEXT</small>8.1 暗号化とは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

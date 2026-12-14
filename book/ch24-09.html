@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.9 関係部署・経営層への報告 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントの社内への報告と、法令などに基づく社外の機関への報告を学びます。関係部署と社員への伝え方、経営層への報告に入れること（事実・推測・わからないこと、影響、対応の状況、決めてほしいこと、次の報告）、経営層が決めること、個人情報保護委員会への速報と確報、警察・IPAへの相談と届け出、報告の様式の統一を確かめ、あおば商事の最初の報告と届け出を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.9 関係部署・経営層への報告</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.9</span>
+        </div>
+        <h1 class="article-hero__title">関係部署・経営層への報告</h1>
+        <p class="article-hero__lead">インシデントの対応では、技術の作業と同じくらい、伝える仕事が大切です。経営層が正しく判断するには、わかっていることとわからないことを、決めてほしいことと一緒に、早く受け取る必要があります。この節では、社内の関係部署と経営層への報告、そして法令などで求められる社外の機関への報告を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#inside">関係部署と社員への連絡</a></li>
+            <li><a href="#management">経営層への報告</a></li>
+            <li><a href="#external">社外の機関への報告と届け出</a></li>
+            <li><a href="#aoba">あおば商事の報告と届け出</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="inside" aria-labelledby="h-inside">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-inside">関係部署と社員への連絡</h2></div>
+        <div class="article-content">
+          <p>インシデントの情報は、知る必要のある人に、必要な内容だけを伝えます。広く伝えすぎると、確かめていない話が社内外に広がり、攻撃者に対応の様子が伝わることもあります。一方、伝えなければ、同じ被害が社内で繰り返されます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-24　社内の連絡の相手と内容の例</caption>
+          <thead><tr><th scope="col">相手</th><th scope="col">伝える内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">影響を受けた部署の部長</th><td>止まった業務、代わりの進め方、取引先への対応で頼みたいこと</td></tr>
+          <tr><th scope="row">お金を扱う部署</th><td>振込先の変更や急ぎの支払いの依頼が届いたら、決めた手順で確かめること（7.2）</td></tr>
+          <tr><th scope="row">社員全員</th><td>同じ手口のメールや画面への注意、届いたときの報告先。誰が被害に遭ったかは伝えない</td></tr>
+          <tr><th scope="row">委託先</th><td>委託先が担当する範囲での確かめや作業の依頼（24.2）</td></tr>
+          </tbody></table></div>
+          <p>社員への注意の案内には、被害に遭った社員の名前を書きません。<span class="marker">報告した社員や、だまされた社員が責められると、次から報告が遅れます</span>（第36章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="management" aria-labelledby="h-management">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-management">経営層への報告</h2></div>
+        <div class="article-content">
+          <p>経営層は、技術の詳しいことより、事業への影響と、自分が何を決めなければならないかを知りたいと考えます。最初の報告は、すべてがわかるのを待たずに、決めた時間の中で出します。悪い知らせほど、早く伝えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-25　経営層への報告に入れる項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何が起きたか</th><td>専門用語を使わずに、一つか二つの文で</td></tr>
+          <tr><th scope="row">わかっていること、わからないこと</th><td>確かめた事実、推測、わからないことを分ける（24.4）</td></tr>
+          <tr><th scope="row">影響</th><td>止まった業務、影響を受けた顧客や取引先、漏れたおそれのある情報。重さの段階（24.1）</td></tr>
+          <tr><th scope="row">行ったこと、これから行うこと</th><td>封じ込め、根絶、復旧の状況と見込み</td></tr>
+          <tr><th scope="row">決めてほしいこと</th><td>選ぶ案と、それぞれの影響。期限</td></tr>
+          <tr><th scope="row">次の報告</th><td>次にいつ報告するか</td></tr>
+          </tbody></table></div>
+          <p>報告の間隔は、重さの段階で決めます。たとえば、「重大」では朝と夕方の1日2回、状況が大きく変わったときはその都度、のように決めます。報告は、22.12で学んだ経営層への説明と同じく、1枚に収めます。</p>
+          <h3 class="article-h3">経営層が決めること</h3>
+          <p>24.2で決めた判断の分け方に沿って、経営層に決めてもらうことを、報告の中ではっきり示します。</p>
+          <ul class="dot-list">
+          <li>会社の主な業務やシステムを止めるか、いつ戻すか</li>
+          <li>外部の専門家に調査を頼むか、その費用</li>
+          <li>顧客や取引先にいつ、どこまで知らせるか。公表するか（24.10、24.11）</li>
+          <li>法令に基づく報告の内容、警察に相談するか</li>
+          <li>ランサムウェアで身代金を求められた場合の扱い。会社だけで判断せず、警察や専門の機関に相談する（9.3、第35章）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="external" aria-labelledby="h-external">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-external">社外の機関への報告と届け出</h2></div>
+        <div class="article-content">
+          <p>インシデントの種類によっては、法令や契約で、社外の機関への報告が求められます。前もって報告の先と期限を一覧にし、報告の要否は法務と個人情報の役割の人が、必要なら弁護士と確かめます。</p>
+          <h3 class="article-h3">個人データの漏えい等の報告</h3>
+          <p>個人情報保護法は、報告の対象になる事態が起きたとき、個人情報保護委員会への報告と、本人への通知を求めています。個人情報保護委員会のガイドライン（通則編）によれば、報告の対象になる事態は、要配慮個人情報を含む個人データの漏えい等、不正に使われると財産的な被害が出るおそれのある個人データの漏えい等、<b>不正の目的をもって行われたおそれのある行為による個人データの漏えい等</b>、本人の数が1,000人を超える漏えい等で、いずれも「おそれ」がある場合を含みます。不正アクセスによる漏えいは、本人の数にかかわらず、三つ目に当たり得ます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-26　個人情報保護委員会への報告の期限</caption>
+          <thead><tr><th scope="col">報告</th><th scope="col">期限</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">速報</th><td>事態を知った後、速やかに。目安は、知った時点から概ね3〜5日以内</td><td>その時点で把握している内容（概要、項目、本人の数、原因、二次被害、本人への対応、公表、再発防止など）</td></tr>
+          <tr><th scope="row">確報</th><td>知った日から30日以内。不正の目的をもって行われたおそれのある事態は60日以内</td><td>報告の事項のすべて。判明していないものは、判明しだい追加する</td></tr>
+          </tbody></table></div>
+          <p>ガイドラインは、期限の起算点の「知った」時点について、法人の場合は<span class="marker">いずれかの部署が事態を知った時点</span>を基準とするとしています。夜中に担当者が知った時点から、期限は進み始めます。業種によっては、権限の委任を受けた省庁が報告の先になります。</p>
+          <h3 class="article-h3">相談と届け出</h3>
+          <ul class="dot-list">
+          <li><b>警察</b>：不正アクセスやランサムウェアなどの被害は、法人専用相談・通報窓口サイバー被害110番などに相談・通報する（24.3）</li>
+          <li><b>IPA</b>：コンピューターウイルスや不正アクセスの届出。未遂の場合も協力を求めている</li>
+          <li><b>委託元</b>：自社が委託を受けて扱っている個人データの場合は、委託元に知らせる。委託元に通知すれば、委託先の報告の義務が免除される仕組みがある</li>
+          <li><b>契約で決められた先</b>：取引先との契約に、事故の報告の期限や方法が書かれていることがある（第34章）</li>
+          </ul>
+          <p>サイバー攻撃の被害の報告は、報告の先ごとに様式が違い、被害を受けた組織の負担になっていました。関係省庁は2025年5月28日に申合せを行い、報告の様式を統一する取り組みを進めています。個人情報保護委員会は、ランサムウェアの事案（2025年10月1日から）と、そのほかのサイバー攻撃等の事案（2026年10月1日から）について、この共通の様式で報告することもできると案内しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の報告と届け出</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">水曜日の朝8時30分の1枚</p>
+          <p>担当者は、水曜日の朝8時30分に、社長と総務部長と営業部長に、表24-27の1枚で報告しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-27　あおば商事の最初の報告（要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何が起きたか</th><td>営業部の社員のメールが、昨夜21時52分から22時20分まで、偽のページでログインの状態を盗んだ第三者に使われた</td></tr>
+          <tr><th scope="row">わかっていること</th><td>取引先26人に偽のメールが送られた。41通のメールが開かれ、見積書に取引先9社の担当者18人の氏名と連絡先があった。顧客管理とファイル共有には入られていない</td></tr>
+          <tr><th scope="row">わからないこと</th><td>取引先の側でリンクを開いた人がいるか。開かれたメールを保存されたか</td></tr>
+          <tr><th scope="row">重さ</th><td>重大（社外に広がっている）</td></tr>
+          <tr><th scope="row">行ったこと</th><td>セッションの取り消しとアカウントの停止。記録の保全</td></tr>
+          <tr><th scope="row">決めてほしいこと</th><td>①偽のメールを受け取った26人に、今朝、電話で警告してよいか　②最初のメールの送り主の取引先に知らせてよいか　③個人情報保護委員会への報告の準備を始め、顧問の弁護士に相談してよいか　④警察とIPAに相談・届け出をしてよいか　⑤Webサイトにお知らせを出すかを、今日の夕方までに決めたい</td></tr>
+          <tr><th scope="row">次の報告</th><td>本日17時</td></tr>
+          </tbody></table></div>
+          <p>社長は、1枚を読み終えると、「パスワードを変えて終わりではないのは、わかった。取引先が今もだまされるかもしれないなら、待つ理由はない」と言い、①〜④を承認しました。⑤は、夕方の報告で決めることにしました（24.11）。経理部長には、総務部長から、取引先を名乗る振込先の変更の依頼が届いたら、7.2で決めた手順で確かめるよう伝えました。全社員には、同じ件名のメールを開かないことと報告先を、社員の名前を出さずに案内しました。</p>
+          <p>総務部長は、顧問の弁護士と、開かれた見積書に載っていた取引先の担当者18人の情報について、ガイドラインの考え方に照らし、不正の目的をもって行われたおそれのある行為による個人データの漏えいのおそれに当たり得ると判断しました。担当者が事態を知った火曜日の夜を起算点とし、金曜日に個人情報保護委員会に速報を出し、確報を60日以内に出す予定を、対応の記録に書きました。警察の法人専用の窓口に相談し、IPAに不正アクセスの届出をしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>社内には、知る必要のある人に必要な内容だけを伝える。お金を扱う部署には確かめの手順を、社員には注意と報告先を伝え、被害に遭った社員の名前は出さない</li>
+            <li>経営層への最初の報告は、すべてがわかるのを待たずに出す。何が起きたか、事実と推測とわからないこと、影響、行ったこと、決めてほしいこと、次の報告を1枚に収める</li>
+            <li>業務の停止、外部の専門家と費用、知らせる範囲と公表、法令の報告、警察への相談、身代金の扱いは、経営層が決める</li>
+            <li>個人データの漏えい等の報告は、対象の四つの事態（おそれを含む）で、速報は概ね3〜5日以内、確報は30日以内（不正の目的のおそれは60日以内）。起算点はいずれかの部署が知った時点</li>
+            <li>警察、IPA、委託元、契約で決められた先にも、相談と届け出を行う。報告の様式を統一する取り組みが進んでいる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>経営層への報告<small>executive briefing</small></dt><dd>事業への影響と、経営層が決めることを中心に、インシデントの状況を伝えること。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>漏えい等報告<small>data breach report</small></dt><dd>報告の対象の事態が起きたときに、個人情報保護委員会へ速報と確報を出すこと。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>速報と確報<small>preliminary / final report</small></dt><dd>知った後速やかに出す報告と、期限までに報告の事項をすべて出す報告。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>本人への通知<small>notification to individuals</small></dt><dd>報告の対象の事態が起きたときに、影響を受けた本人に、事態の概要などを知らせること。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>報告様式の統一<small>unified reporting format</small></dt><dd>サイバー攻撃の被害の報告の様式を、関係省庁の申合せで共通にする取り組み。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">社員全員への注意の案内には、同じ被害を防ぐため、だまされた社員の名前も書いたほうがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　報告した社員やだまされた社員が責められると、次から報告が遅れます。<a href="#inside">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">経営層への最初の報告の出し方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>調査がすべて終わってから、詳しい技術の報告書で出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>心配をかけないよう、わからないことは書かずに出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>すべてがわかるのを待たずに、事実と推測とわからないこと、影響、決めてほしいこと、次の報告を1枚にまとめて早く出す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　悪い知らせほど早く伝え、経営層が決めることをはっきり示します。<a href="#management">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">個人情報保護委員会への報告の期限について、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>速報は知った時点から概ね3〜5日以内、確報は30日以内で、不正の目的をもって行われたおそれのある事態は60日以内</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>速報は知った日から1年以内、確報は不要</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>速報も確報も、調査がすべて終わってからでよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　起算点は、法人の場合、いずれかの部署が事態を知った時点です。<a href="#external">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">担当者が日曜日の夜に、不正アクセスによる個人データの漏えいのおそれに気付きました。経営層に報告したのは月曜日の朝です。個人情報保護委員会への報告の期限の起算点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>経営層が報告を受けた月曜日の朝</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>担当者（いずれかの部署）が事態を知った日曜日の夜</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>調査が終わって、漏えいが確定した日</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　法人の場合は、いずれかの部署が事態を知った時点が基準です。<a href="#external">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の最初の報告で、担当者は「決めてほしいこと」に五つの項目と期限を書きました。この書き方の利点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社長に技術の作業をすべて任せられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>報告を短くでき、次の報告が不要になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>経営層が何をいつまでに決めればよいかがわかり、取引先への警告などをすぐに承認できる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社長はその場で四つを承認し、残る一つは夕方の報告で決めることにしました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>経営層への説明：<a href="ch22-12.html">22.12 経営層への設計説明</a></li>
+              <li>個人情報と漏えいの考え方：<a href="ch19-02.html">19.2 個人情報と機密情報</a></li>
+              <li>個人情報保護法と報告の詳しい扱い：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>社内への報告と、法令に基づく報告の準備が整いました。次の節では、影響を受けた顧客と取引先への連絡を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」（個人情報保護委員会、2026年12月9日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：報告の対象の事態、「おそれ」の考え方、サイバー攻撃の事案で漏えいのおそれに当たり得る例、速報（規則第8条第1項、概ね3〜5日以内、「知った」時点の考え方）、確報（30日以内、規則第7条第3号の事態は60日以内）、委託元への通知による例外、本人への通知</li>
+            <li>「漏えい等の対応とお役立ち資料」（個人情報保護委員会、2026年12月9日確認、https://www.ppc.go.jp/personalinfo/legal/leakAction/）：報告の対象の事態の例、権限の委任、ランサムウェア事案（2025年10月1日以降）とその他サイバー攻撃等事案（2026年10月1日以降）の共通様式による報告</li>
+            <li>「サイバー攻撃による被害が発生した場合の報告手続等に関する申合せ」（令和7年5月28日関係省庁申合せ）：国家サイバー統括室のWebサイトは確認時点で直接は開けなかったため、個人情報保護委員会と金融庁の公表資料の記載で日付を確かめた</li>
+            <li>「サイバー事案に関する相談・通報窓口」（警察庁、2026年12月9日確認、https://www.npa.go.jp/bureau/cyber/soudan.html）</li>
+            <li>「コンピュータウイルス・不正アクセスに関する届出について」（IPA、2026年11月12日最終更新、https://www.ipa.go.jp/security/todokede/crack-virus/about.html）</li>
+            <li>表24-24、表24-25、表24-27は、この本での整理です。CASEは、説明のための架空の会社の例です。個人情報保護法の報告の要否の判断は、個別の事案ごとに行うもので、CASEの判断は説明のための例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-08.html"><small>PREV</small>24.8 証拠保全</a>
+          <a class="next" href="ch24-10.html"><small>NEXT</small>24.10 顧客・取引先への連絡</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

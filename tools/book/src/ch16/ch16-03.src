@@ -1,0 +1,109 @@
+@chapter 16|メールとドメインのセキュリティ|4|第4部 防御技術を身につける
+@no 16.3
+@file ch16-03.html
+@title SPF
+@desc ドメインのメールを送ってよいサーバーの一覧をDNSに公開し、受け取る側が送ってきたサーバーを確かめるSPFの仕組み、記録の書き方と結果の種類、DNSの問い合わせの回数の上限と記録を一つにする決まり、SPFで確かめられないことを学びます。
+@lead 7.3では、SPFを「送ってよいサーバーの一覧をDNSに公開する仕組み」と学びました。この節では、その一覧がどのように書かれ、受け取る側がどのように確かめるのかを学びます。そして、SPFが確かめているのは16.1のどちらの差出人なのかを確かめ、SPFだけでは足りない理由を整理します。
+@prev ch16-02.html|16.2 SMTP・POP・IMAP
+@next ch16-04.html|16.4 DKIM
+@checked 2026年12月8日
+
+== how | SPFの仕組み
+<p><strong>SPF</strong>（Sender Policy Framework、RFC 7208）では、ドメインの持ち主が、そのドメインのメールを送ってよいサーバーの一覧を、DNSのTXTレコード（3.8）として公開します。受け取る側のサーバーは、メールを受け取るとき、次のように確かめます。</p>
+<ol class="steps">
+<li><div><b>エンベロープの差出人のドメインを取り出す</b><span>SMTPのやり取りで伝えられたエンベロープの差出人（16.1）の、@より右のドメインです。</span></div></li>
+<li><div><b>そのドメインのSPFの記録をDNSで調べる</b><span>「v=spf1」で始まるTXTレコードを探します。</span></div></li>
+<li><div><b>つないできたサーバーのIPアドレスと比べる</b><span>一覧に含まれていれば合格（pass）、含まれていなければ記録の指定に従って失敗（fail）などとします。</span></div></li>
+</ol>
+<pre class="code"><code><span class="cmt"># aoba-shoji.example のSPFの記録（例）</span>
+aoba-shoji.example.  TXT  "v=spf1 include:spf.mail-service.example include:spf.order-cloud.example ip4:192.0.2.40 ~all"</code></pre>
+<div class="table-wrap"><table>
+<caption>表16-8　SPFの記録の主な部分</caption>
+<thead><tr><th scope="col">部分</th><th scope="col">意味</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>v=spf1</code></th><td>SPFの記録であることを示す。先頭に一つだけ書く</td></tr>
+<tr><th scope="row"><code>ip4:</code>・<code>ip6:</code></th><td>送ってよいサーバーのIPアドレスや、その範囲を直接書く</td></tr>
+<tr><th scope="row"><code>include:</code></th><td>別のドメインのSPFの記録を、まとめて含める。クラウドのメールサービスや配信サービスが案内する値を書くことが多い</td></tr>
+<tr><th scope="row"><code>a</code>・<code>mx</code></th><td>そのドメインのAレコードやMXレコードのサーバーも、送ってよいサーバーに含める</td></tr>
+<tr><th scope="row"><code>all</code></th><td>ここまでのどれにも当てはまらない場合の扱い。前に付ける記号で、<code>-</code>（失敗）、<code>~</code>（弱い失敗：softfail）、<code>?</code>（どちらとも言わない：neutral）を表す</td></tr>
+</tbody></table></div>
+<p>SPFの結果は、合格や失敗のほか、記録がない（none）、一時的に確かめられない（temperror）、記録に誤りがある（permerror）などがあります。失敗したメールをどう扱うかは、受け取る側が決めます。SPFの失敗だけで受け取りを拒否する受信のサーバーもあれば、迷惑メールの判断の材料の一つにするだけのものもあります。</p>
+
+== limits | 10回の上限と、一つだけの記録
+<p>SPFの記録は、DNSの問い合わせを伴います。受け取る側の負担を抑えるため、RFC 7208は、問い合わせを伴う部分（<code>include</code>、<code>a</code>、<code>mx</code>、<code>ptr</code>、<code>exists</code>、<code>redirect</code>）の数を、確かめる間に合わせて<b>10まで</b>に制限しています。超えると、結果は記録の誤り（permerror）になります。</p>
+<p><code>include</code>で含めた先の記録の中にも<code>include</code>があれば、その数も数えます。<span class="marker">クラウドのサービスを使うたびに<code>include</code>を足していくと、知らないうちに上限を超え、正しいメールまで認証に失敗する</span>ことがあります。</p>
+<p>また、一つのドメインに、SPFの記録（<code>v=spf1</code>で始まるTXTレコード）は一つだけしか置けません。サービスを追加するたびに新しいSPFの記録を作ると、記録が二つになり、これも記録の誤りになります。新しいサービスの値は、今ある記録に書き足します。</p>
+<div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+<p class="box__title">SPFの記録は、16.1の一覧と一緒に直す</p>
+<p>SPFの記録は、「自社のドメインでメールを送っている仕組み」の一覧（表16-5）をDNSに書いたものです。送る仕組みを増やす、替える、やめるときは、一覧とSPFの記録を同時に直し、使わなくなったサービスの<code>include</code>を消します。</p>
+</div></div>
+
+== cannot | SPFで確かめられないこと
+<div class="table-wrap"><table>
+<caption>表16-9　SPFで確かめられないこと</caption>
+<thead><tr><th scope="col">確かめられないこと</th><th scope="col">理由</th><th scope="col">補う仕組み</th></tr></thead>
+<tbody>
+<tr><th scope="row">受け取った人に見える差出人</th><td>SPFが確かめるのは、エンベロープの差出人のドメインである。ヘッダーの差出人に別のドメインを書いても、SPFは関係なく合格する</td><td>DMARC（16.5）</td></tr>
+<tr><th scope="row">転送されたメール</th><td>転送の途中のサーバーから送り出されると、つないできたIPアドレスが元のドメインの一覧に含まれなくなり、失敗しやすい</td><td>DKIM（16.4）</td></tr>
+<tr><th scope="row">似たドメインからのメール</th><td>攻撃者が自分で取得したドメインに正しくSPFを設定すれば、合格する（7.3）</td><td>なりすまし対策（16.9）</td></tr>
+<tr><th scope="row">メールの中身</th><td>送ってきたサーバーを確かめるだけで、内容が正しいかや、途中で書き換えられていないかは確かめない</td><td>DKIM（16.4）、中身の検査（16.7、16.8）</td></tr>
+</tbody></table></div>
+<p>特に一つ目が大切です。攻撃者は、エンベロープの差出人に自分のドメインを使い、そのドメインのSPFを正しく設定したうえで、ヘッダーのFromに本物の会社のアドレスを書くことができます。受け取った人に見えるのは本物のアドレスで、SPFは合格します。フィッシング対策協議会も、SPF単体では、エンベロープの差出人に独自のドメインを使ってSPFを合格させるなりすましは検出できないと説明しています。</p>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>自社のドメインにSPFを設定したので、自社を名乗るなりすましメールは見分けられる。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>SPFだけでは、見える差出人に自社のアドレスを書いたなりすましを見分けられません。見える差出人のドメインとSPFやDKIMで確かめたドメインが一致しているかを確かめるDMARCと組み合わせて、初めて自社を名乗るメールを見分けられます。</p></div>
+</div></div>
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">二つあったSPFの記録</p>
+<p>情報システム担当者がDNSの管理画面で確かめると、<code>aoba-shoji.example</code>には、SPFの記録が二つありました。一つは7.3より前からある記録で、もう一つは、受注管理のクラウドサービスを導入したときに、導入の手順に従って経理部が新しく作ったものでした。記録が二つあるため、どちらも記録の誤りとして扱われるおそれがありました。古い方の記録には、契約を終えた以前のメールの配信サービスの<code>include</code>も残っていました。</p>
+<p>担当者は、表16-5をもとに、二つの記録を一つにまとめ、以前の配信サービスの<code>include</code>を消し、営業部が今使っている配信サービスの値を加えました。まとめた記録の<code>include</code>の先をたどり、問い合わせの数が10を超えないことを確かめました。最後の<code>all</code>は、DMARCの扱いを強めるまでの間、相談先のセキュリティ会社と相談して<code>~all</code>のままにしました。DNSの記録を変える作業は、変更の前の値を控えてから行い、変更の日時と理由を情報資産台帳に書くことにしました。</p>
+</div></div>
+
+@summary
+- SPFは、ドメインのメールを送ってよいサーバーの一覧をDNSのTXTレコードで公開し、受け取る側が、つないできたサーバーのIPアドレスと比べる仕組みである
+- 記録は「v=spf1」で始まり、ip4、include、a、mxなどで送ってよいサーバーを示し、最後のallで当てはまらない場合の扱いを示す
+- DNSの問い合わせを伴う部分は合わせて10まで。SPFの記録は一つのドメインに一つだけ。超えたり二つあったりすると記録の誤りになる
+- SPFが確かめるのはエンベロープの差出人のドメインで、受け取った人に見える差出人ではない。転送にも弱い
+- 送る仕組みの一覧とSPFの記録を同時に直し、使わなくなったサービスの値を消す
+
+@keywords
+SPF|Sender Policy Framework|ドメインのメールを送ってよいサーバーの一覧をDNSに公開し、送ってきたサーバーを確かめる仕組み。RFC 7208で決められている。|
+TXTレコード||DNSに自由な文字の情報を登録するレコード。SPF、DMARC、DKIMの公開鍵などの公開に使われる。|→ 16.11で詳しく
+include||SPFの記録の中で、別のドメインのSPFの記録をまとめて含める書き方。DNSの問い合わせの回数に数えられる。|
+softfail||SPFの「~all」による結果。失敗とまでは言い切らず、疑わしいことを示す。|
+permerror||SPFの記録の誤り。問い合わせの上限を超えたときや、記録が二つあるときなどの結果。|
+
+@quiz
+Q 選択 b | SPFで、受け取る側のサーバーが比べるものとして、正しいものはどれですか。
+- メールの本文と、ドメインの持ち主の電子署名
+- つないできたサーバーのIPアドレスと、エンベロープの差出人のドメインのSPFの記録にある一覧
+- 受け取った人に見える表示名と、会社の名前
+E #how|Section 01|SPFは、エンベロープの差出人のドメインの記録にある一覧と、つないできたサーバーを比べます。
+Q 正誤 a | 一つのドメインにSPFの記録（v=spf1で始まるTXTレコード）が二つあると、記録の誤りとして扱われるおそれがある。
+- 正しい
+- 誤り
+E #limits|Section 02|SPFの記録は一つだけにし、新しいサービスの値は今ある記録に書き足します。
+Q 選択 c | クラウドのサービスを使うたびにincludeを足していった結果、正しいメールまでSPFに失敗するようになりました。考えられる原因として最も適切なものはどれですか。
+- includeは何個書いても制限がない
+- includeを足すと、メールの本文が書き換えられる
+- DNSの問い合わせを伴う部分が、合わせて10の上限を超えた
+E #limits|Section 02|includeの先の記録の中のincludeも数えます。上限を超えると記録の誤りになります。
+Q 状況判断 a | 攻撃者が、エンベロープの差出人に自分のドメインを使ってSPFを合格させ、ヘッダーのFromに本物の会社のアドレスを書いたメールを送りました。このなりすましを見分けるために必要なものはどれですか。
+- 見える差出人のドメインと、SPFやDKIMで確かめたドメインが一致しているかを確かめるDMARC
+- SPFの記録の最後を -all にすること
+- SPFの記録にincludeを増やすこと
+E #cannot|Section 03|SPFが確かめるのはエンベロープの差出人です。見える差出人と結びつけるのがDMARCです。
+Q 選択 b | SPFが転送されたメールに弱い理由として、最も適切なものはどれですか。
+- 転送すると、メールの本文が必ず暗号化されるから
+- 転送の途中のサーバーから送り出されると、つないできたIPアドレスが元のドメインの一覧に含まれなくなるから
+- 転送すると、DNSのMXレコードが消えるから
+E #cannot|Section 03|転送に強いのは、メールそのものに署名を付けるDKIMです。
+
+@nextbox
+- DNSのレコードの管理：16.11「DNSとドメインの安全な管理」
+SPFは、送ってきたサーバーを確かめますが、メールそのものには何の印も付けません。次の節では、メールに電子署名を付けて、送ったドメインと書き換えられていないことを確かめるDKIMを学びます。
+
+@sources
+- 「RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1」（IETF、2014年4月、https://www.rfc-editor.org/rfc/rfc7208）：記録の書き方、結果の種類（pass、fail、softfail、neutral、none、temperror、permerror）、DNSの問い合わせを伴う部分を10までとする上限（4.6.4節）、記録が複数ある場合の扱い（4.5節）
+- 「なりすまし送信メール対策について」（フィッシング対策協議会、https://www.antiphishing.jp/enterprise/domain_authentication.html）：SPFが検証するのはエンベロープの差出人であり、単体ではエンベロープの差出人に独自のドメインを使うなりすましを検出できないこと
+- SPFの記録の例とCASEは、説明のための架空の会社の例です。mail-service.example、order-cloud.example、192.0.2.40は、説明用に予約された名前とアドレス（RFC 2606、RFC 5737）です。

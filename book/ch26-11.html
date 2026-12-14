@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26.11 検知ルールへの反映 | 第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="解析で作ったIOCと振る舞いの説明を、DNSフィルタリング、出入口の機器、EDR、SIEM、許可リストなどのどこに反映するかを学びます。ファイルやメモリを特徴で調べるYARAのルールの書き方、記録から振る舞いを見つけるSigmaのルールで予定の登録の作成を見つける例、検体と正規のファイルと記録だけの段階で確かめる手順、持ち主と期限を確かめ、あおば商事が加えたルールと1か月後の出来事を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">26.11 検知ルールへの反映</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">SECTION 26.11</span>
+        </div>
+        <h1 class="article-hero__title">検知ルールへの反映</h1>
+        <p class="article-hero__lead">23.7では、記録を知らせに変える検知ルールの型と書き方を学びました。26.10では、解析の結果からIOCと振る舞いの説明を作りました。この節では、それを実際の守りの仕組みに反映します。変えやすい印は止める一覧に、変えにくい特徴と振る舞いは検知ルールにし、どれも確かめてから使い、期限で見直します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">どこに反映するか</a></li>
+            <li><a href="#yara">ファイルとメモリを、特徴で調べる（YARA）</a></li>
+            <li><a href="#sigma">記録から、振る舞いを見つける（Sigma）</a></li>
+            <li><a href="#test">確かめてから使う</a></li>
+            <li><a href="#aoba">加えたルールと、1か月後</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">どこに反映するか</h2></div>
+        <div class="article-content">
+          <p>印の種類によって、反映できる仕組みが違います。15章から23章までに入れてきた仕組みに、どの印が使えるかを整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-34　印の種類と、反映先</caption>
+          <thead><tr><th scope="col">印</th><th scope="col">反映先</th><th scope="col">使い方と注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ドメイン名</th><td>DNSフィルタリング（15.7）、SIEMの一覧との照合（23.7）</td><td>止める一覧に期限付きで加え、過去の記録を探す</td></tr>
+          <tr><th scope="row">IPアドレス</th><td>出入口の機器（15.3）、SIEM</td><td>多くは過去を探すだけ。止めるなら短い期限（26.10）</td></tr>
+          <tr><th scope="row">ファイルのハッシュ値</th><td>EDRの止める一覧（14.3）、メールの検査（16.7）</td><td>同じファイルにしか効かない（26.9）</td></tr>
+          <tr><th scope="row">ファイルやメモリの中身の特徴</th><td>YARAのルール。相談先の調査の道具、検査の製品のうち独自のルールを当てられるもの</td><td>包み方の共通の作りや、中身の命令の並びを見る</td></tr>
+          <tr><th scope="row">記録に残る振る舞い</th><td>SIEMの検知ルール（Sigmaの形式で書いて変換）、EDRの独自の検知の規則</td><td>居座りの登録、ブラウザーのデータの読み取り、決まった間隔の通信など</td></tr>
+          <tr><th scope="row">通信の中身の特徴</th><td>IPSのシグネチャ（15.5）</td><td>暗号化された通信では、TLSの検査をしなければ見えない</td></tr>
+          <tr><th scope="row">署名のないプログラム</th><td>許可リスト（14.4、21.9）</td><td>印ではなく、動いてよいものを決める守り。包み直しの影響を受けない</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="yara" aria-labelledby="h-yara">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-yara">ファイルとメモリを、特徴で調べる（YARA）</h2></div>
+        <div class="article-content">
+          <p><b>YARA</b>は、マルウェアの検体を見分け、分類するための道具で、文字やバイトの並びの型で、マルウェアの仲間などの特徴を書き表します。一つのルールは、探す文字列の集まりと、それをどう組み合わせるかの条件でできています。YARAは、VirusTotalが中心となって開発しているオープンソースの道具で、多くのセキュリティの製品や組織で使われています。同じくVirusTotalが、Rustという言語で作り直したYARA-Xを公開しており、多くのYARAのルールがそのまま使えるとしています。</p>
+          <figure class="figure">
+          <figcaption><span>図26-9</span>YARAのルールの例（説明のために作ったもの）</figcaption>
+          <pre class="code"><code>rule AOBA_YR01_fake_tool_loader
+{
+    meta:
+        description = "Outer loader seen in the Aoba case (example for this book)"
+        reference   = "analysis report, IOC I-09"
+        review      = "every quarter, expires after 12 months"
+
+    strings:
+        $ver1 = "Example PDF Utility Co." wide        // fake company name in version info
+        $ver2 = "Example PDF Merge Tool" wide         // fake product name in version info
+        $dec  = { 8A 04 0A 34 ?? 88 04 0A 48 FF C1 }  // byte-by-byte XOR loop
+
+    condition:
+        uint16(0) == 0x5A4D and      // the file starts with "MZ" (PE format)
+        filesize &lt; 10MB and
+        $dec and any of ($ver*)
+}</code></pre>
+          <p class="figure__note">名前と文字列は、説明のための架空のものです。$dec は、1バイトずつXORで解く、ありふれた命令の並び（26.7、26.9）で、?? はどの値でもよい部分です。これだけでは正規のソフトウェアにも当たるおそれがあるため、ほかの条件と組み合わせています。</p>
+          </figure>
+          <ul class="dot-list">
+          <li><b>meta</b>：説明、出どころ、見直しの予定など、ルールの持ち主と期限を書く（23.7の表23-14の項目に当たる）</li>
+          <li><b>strings</b>：探す文字列（wide は、Windowsがよく使う、1文字を2バイトで表す形）と、バイトの並び（?? はどの値でもよい）</li>
+          <li><b>condition</b>：組み合わせ方。YARAの説明では、ファイルの先頭の2バイトを読む uint16(0) で「MZ」かを確かめる例が示されています。「any of」「all of」で、集まりのいくつが当たればよいかを書きます</li>
+          </ul>
+          <p>外側のハッシュ値は包み直すたびに変わりますが、包む道具の共通の作りや、偽る版の情報は、すぐには変わらないことがあります。メモリの中で元に戻った中身の命令の並びは、さらに変わりにくい特徴です。<span class="marker">ハッシュ値の一つ上の段（23.10）で気付けるようにする</span>のが、YARAのルールの役割です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sigma" aria-labelledby="h-sigma">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sigma">記録から、振る舞いを見つける（Sigma）</h2></div>
+        <div class="article-content">
+          <p>23.7で学んだ<b>Sigma</b>は、記録から不審な振る舞いを見つける条件を、製品に依存しない形で書く形式です。解析でわかった振る舞いのうち、自社の記録に残るものを、Sigmaのルールにします。</p>
+          <p>Windowsのセキュリティの記録のイベントID 4698は、予定の仕組み（タスク スケジューラ）に新しい登録が作られたときに記録されます。Microsoftの説明では、この記録は「その他のオブジェクト アクセス イベントの監査」の設定で有効になり、登録の名前（TaskName）と、登録の中身のXML（TaskContent）を含みます。同じ説明は、すべての登録の作成を見張ることを勧め、手で作られた登録やマルウェアが作った登録は、タスク スケジューラの一番上の場所に置かれることが多いとしています。</p>
+          <figure class="figure">
+          <figcaption><span>図26-10</span>Sigmaのルールの例：利用者のフォルダーの下のプログラムを動かす予定の登録（説明のために作ったもの）</figcaption>
+          <pre class="code"><code>title: Scheduled task that runs a program from a user's AppData folder
+status: experimental
+description: Detects creation of a scheduled task whose action runs a program under AppData (AB-06)
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        TaskContent|contains: '\AppData\'
+    filter_microsoft:
+        TaskName|startswith: '\Microsoft\'
+    filter_approved:
+        TaskContent|contains: '&lt;path of an approved per-user updater&gt;'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Approved per-user updaters (listed with reason, owner and expiry)
+level: high</code></pre>
+          <p class="figure__note">|contains は、値のどこかに含まれていればよいという意味の修飾です。filter_approved には、確かめた正規の更新の道具を、理由、持ち主、期限と一緒に書きます。</p>
+          </figure>
+          <p>このルールは、今回の検体のファイル名や登録の名前ではなく、<b>利用者のフォルダーの下のプログラムを、予定の仕組みで動かす</b>という振る舞いを見ています。包み直されても、登録の名前を変えられても、同じやり方で居座れば当たります。一方で、正規のソフトウェアにも同じことをするものがあるため、例外の一覧を持ち主と期限付きで管理します（23.8）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="test" aria-labelledby="h-test">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-test">確かめてから使う</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>検体に当てる</b><span>解析の環境の中で、今回の検体と、仲間の検体に当て、当たることを確かめます。検体を解析の環境の外に出して試しません。</span></div></li>
+          <li><div><b>正規のものに当てる</b><span>会社で使ってよいソフトの一覧（10.3）のプログラムや、ふだんの記録に当て、誤検知がないかを確かめます。YARAの公式のページは、GitHubに置いたルールを続けて試し、よくある誤りと誤検知を見つけるYARA-CIという仕組みを紹介しています。</span></div></li>
+          <li><div><b>記録だけの段階で動かす</b><span>本番の環境では、まず知らせだけを出す段階で動かし、当たったものを確かめて例外を決めます（14.4、23.7）。</span></div></li>
+          <li><div><b>有効にし、持ち主と期限を決める</b><span>ルールの一覧に、目的、記録、条件、例外、重さ、見た後の手順、持ち主、見直す日を書きます（表23-14）。IOCの期限（26.10）と合わせて見直します。</span></div></li>
+          </ol>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>検知ルールが働くかを確かめるために、本番の環境や会社の端末で、検体や攻撃の道具を動かさないでください。振る舞いのルールは、検証用の環境（第27章）で、無害なテスト用のプログラムと、テスト用のアカウントで同じ振る舞いを起こして確かめます。たとえばAB-06なら、テスト用の端末で、無害なプログラムを利用者のフォルダーの下に置き、予定の登録を作って、知らせが出るかを見ます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">加えたルールと、1か月後</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ハッシュ値は当たらなかったが、止まり、すぐに仲間とわかった</p>
+          <p>担当者は、相談先と、表26-35のルールを加えました。AB-06のために、会社のパソコンで「その他のオブジェクト アクセス イベントの監査」を有効にし、「端末の設定の基準」を第4版にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-35　解析の結果から加えたルール（抜粋）</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">見るもの</th><th scope="col">使う仕組みと持ち主</th><th scope="col">確かめ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">YR-01</th><td>外側の包みの特徴（図26-9の考え方）</td><td>相談先の調査の道具。持ち主は相談先の解析の担当</td><td>解析の環境で二つの検体に当たり、10.3の一覧のプログラムには当たらなかった</td></tr>
+          <tr><th scope="row">YR-02</th><td>メモリの中で元に戻った中身の命令の並び</td><td>相談先がメモリの写しや検体を調べるとき</td><td>同上</td></tr>
+          <tr><th scope="row">AB-06</th><td>利用者のフォルダーの下のプログラムを動かす予定の登録の作成（図26-10）</td><td>相談先のSIEM。持ち主は担当者、条件の式は相談先</td><td>検証用の環境で無害なテスト用の登録で知らせを確かめ、本番で2週間は記録だけ。Web会議のアプリなど二つの正規の更新の道具を、理由と期限付きで例外にした</td></tr>
+          <tr><th scope="row">AB-07</th><td>ブラウザー以外のプロセスが、ブラウザーのCookieや保存されたパスワードのファイルを読む</td><td>EDRの独自の検知の規則。持ち主は相談先</td><td>EDRの記録に残らない読み方があることを、ルールの説明に書いた</td></tr>
+          </tbody></table></div>
+          <p>約1か月後、本社の営業部の社員が、検索広告から開いたサイトで「無料の画像の変換のソフト」をダウンロードして開こうとしました。発行元の署名を条件にした許可リストは、25.11の決定どおり強制の段階に切り替わっていて、署名のないプログラムは動きませんでした。社員は、止まった画面の案内に沿って、相談の窓口に連絡しました。</p>
+          <p>相談先がEDRで取り出したファイルのハッシュ値は、I-01とは違いました。止める一覧のハッシュ値では、止まらなかったファイルです。しかし、相談先がYR-01を当てると当たり、解析の環境でYR-02も当たりました。製品名は画像の変換のソフトに変わっていましたが、実在しない会社名と包み方は同じでした。数時間で「同じ仲間で、動いていない」とわかり、相談先は、新しい通信先のドメイン名（この章ではドメインCと呼ぶ）を見つけて、担当者が半年の期限付きでDNSフィルタリングに加え、相談先がJPCERT/CCに伝えました。プログラムは動いていなかったため、担当者はインシデントの重さを「低」として記録し、AB-06とAB-07の知らせが出ていないことも確かめました。</p>
+          <p>四半期ごとの見直しで、担当者は社長に説明しました。「ハッシュ値の止める一覧は、包み直された今回のファイルには当たりませんでした。止めたのは許可リストで、仲間だとすぐにわかったのは、解析でわかった特徴をルールにしていたからです」。社長は、解析の費用を、ハッシュ値を得るためではなく、次に形を変えて来たときに気付く材料を得るための費用と考え直し、YR-01、YR-02、AB-06、AB-07を、四半期ごとの見直しの決まった項目にすることを承認しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>印の種類によって反映先が違う。ドメイン名はDNSフィルタリング、IPアドレスは主に過去を探す、ハッシュ値はEDRの止める一覧、中身の特徴はYARA、記録に残る振る舞いはSIEMやEDRの検知ルール、通信の中身はIPSのシグネチャ。許可リストは包み直しの影響を受けない</li>
+            <li>YARAは、文字やバイトの並びと条件の組み合わせで、ファイルやメモリの特徴を書く。meta、strings、condition でできていて、外側のハッシュ値より変わりにくい特徴で気付けるようにする</li>
+            <li>Sigmaでは、解析でわかった振る舞いのうち、自社の記録に残るものをルールにする。予定の登録の作成（イベントID 4698）は、監査の設定で記録され、登録の名前と中身を含む</li>
+            <li>ルールは、解析の環境で検体に当て、正規のものに当てて誤検知を確かめ、本番では記録だけの段階から始め、持ち主と期限を決めて有効にする。本番で検体を動かして試さない</li>
+            <li>ハッシュ値に当たらない包み直しの検体でも、許可リストで止め、中身の特徴のルールで仲間とすぐにわかる。解析は、次に形を変えて来たときに気付く材料を得るためのもの</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>YARA<small>YARA</small></dt><dd>文字やバイトの並びと条件の組み合わせで、マルウェアの仲間などの特徴を書き、ファイルやメモリを調べる道具とその形式。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>YARA-X<small>YARA-X</small></dt><dd>VirusTotalがRustで作り直したYARA。多くのYARAのルールがそのまま使える。</dd></div>
+            <div class="terms__item"><dt>シグネチャ<small>signature</small></dt><dd>既知の攻撃の通信やファイルの特徴を書いたもの。検知の規則として使う。</dd></div>
+            <div class="terms__item"><dt>イベントID 4698<small>4698: A scheduled task was created</small></dt><dd>Windowsのセキュリティの記録で、予定の仕組みに新しい登録が作られたことを示す記録。監査の設定で有効になる。</dd></div>
+            <div class="terms__item"><dt>ルールの期限<small>rule review date</small></dt><dd>検知ルールやIOCを見直す日。持ち主と一緒に決め、期限で使い続けるかを決める。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">印の種類と、主な反映先の組み合わせとして、最も適切なものはどれですか。<br>① ドメイン名　② ファイルやメモリの中身の特徴　③ 記録に残る振る舞い</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① YARAのルール　② DNSフィルタリング　③ IPSのシグネチャ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① DNSフィルタリング　② YARAのルール　③ SIEMやEDRの検知ルール</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① EDRの止める一覧　② SIEMの検知ルール　③ DNSフィルタリング</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　IPアドレスは主に過去を探すために使い、止めるなら短い期限を付けます。<a href="#where">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">YARAのルールの condition に書く「uint16(0) == 0x5A4D」が確かめていることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ファイルの先頭の2バイトが「MZ」で、PE形式のプログラムであること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ファイルの大きさが0x5A4Dバイトより小さいこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ファイルに電子署名があること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　先頭の「MZ」は、26.3で学んだPE形式の印です。<a href="#yara">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">解析した検体の外側のハッシュ値を止める一覧に加えておけば、同じ仲間の検体を包み直したものも止められるので、振る舞いのルールは要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　包み直すとハッシュ値は変わります。振る舞いのルールは、名前を変えられても同じやり方なら当たります。<a href="#sigma">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">新しく作った振る舞いの検知ルールを確かめる方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>会社の端末で検体を動かして、知らせが出るかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>確かめずに有効にし、知らせが多すぎたら止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>検証用の環境で無害なテスト用のプログラムで同じ振る舞いを起こし、本番では記録だけの段階から始め、例外と持ち主と期限を決めて有効にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検体は解析の環境の外に出して試しません。<a href="#test">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">約1か月後、あおば商事の社員がダウンロードしたファイルについて起きたこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ハッシュ値は止める一覧に当たらなかったが、許可リストで動かず、YR-01とYR-02で同じ仲間とすぐにわかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ハッシュ値が止める一覧に当たったので、すぐに止まった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>AB-06の知らせが出て、EDRが端末を隔離した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　プログラムは動いていなかったため、AB-06とAB-07の知らせは出ていませんでした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検知ルールの型と書き方、Sigma：<a href="ch23-07.html">23.7 検知ルール</a></li>
+              <li>IPSのシグネチャ：<a href="ch15-05.html">15.5 IDS・IPS</a></li>
+              <li>検証用の環境で、ルールと道具を安全に試す：第27章「セキュリティ検証環境の構築」</li>
+              <li>ATT&amp;CKによる検知のすき間の確認と脅威ハンティング：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>これで、第26章の節はすべて終わりです。章末のページで、解析の流れ全体を振り返り、確認問題と実践課題で理解を確かめましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「YARA - The pattern matching swiss knife for malware researchers」（VirusTotal、2026年12月9日確認、https://virustotal.github.io/yara/）：マルウェアの検体を見分けて分類するための道具であること、ルールが文字列の集まりと条件でできていること、YARA-CIの紹介、使っている組織の例</li>
+            <li>「Writing YARA rules」（YARA documentation、stable、2026年12月9日確認、https://yara.readthedocs.io/en/stable/writingrules.html）：uint16(0) == 0x5A4D でPE形式を見分ける例、「2 of ($a,$b,$c)」などの集まりの書き方</li>
+            <li>「YARA-X」（VirusTotal、2026年12月9日確認、https://virustotal.github.io/yara-x/）：YARAの作り直しで、Rustで書かれ、YARAのルールの多くがそのまま使えること</li>
+            <li>「Sigma Rules」「Sigma Modifiers」（SigmaHQ、2026年12月9日確認、https://sigmahq.io/docs/basics/rules.html、https://sigmahq.io/docs/basics/modifiers.html）：ルールの構成（detection、logsource、メタデータ）、contains と startswith などの修飾</li>
+            <li>「4698(S): A scheduled task was created.」（Microsoft Learn、2026年4月27日更新、https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698）：「その他のオブジェクト アクセス イベントの監査」の分類、TaskNameとTaskContent、すべての登録の作成を見張る勧め、一番上の場所に置かれた登録への注意</li>
+            <li>図26-9、図26-10、表26-34、表26-35は、この本で作った説明のための例と整理です。図26-9のバイトの並びは、x64の命令の決まりに沿って作った、ありふれた繰り返しの例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-10.html"><small>PREV</small>26.10 IOCの作成</a>
+          <a class="next" href="ch26-summary.html"><small>NEXT</small>第26章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

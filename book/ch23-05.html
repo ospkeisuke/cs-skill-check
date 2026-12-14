@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.5 SIEM | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="集めた記録を蓄え、探し、結び付け、規則を当てて知らせにする仕組みであるSIEMを学びます。NISTと各国の機関の共同の指針による定義、主な働きと相関の考え方、置くだけでは働かないこと、自社で運用する場合と外部の監視サービスを使う場合に確かめることを学び、あおば商事が相談先と決めたことを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.5 SIEM</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.5</span>
+        </div>
+        <h1 class="article-hero__title">SIEM</h1>
+        <p class="article-hero__lead">23.3と23.4で、記録を一か所に集め、時刻と項目をそろえる方法を学びました。集めた記録を蓄え、探し、結び付けて、規則で知らせに変える仕組みが、SIEMです。この節では、SIEMの働きと限界を学び、専任の担当者がいない会社がSIEMをどう使えばよいかを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">SIEMとは</a></li>
+            <li><a href="#correlate">結び付けて見る</a></li>
+            <li><a href="#limits">置くだけでは働かない</a></li>
+            <li><a href="#who">自社で運用するか、外部に任せるか</a></li>
+            <li><a href="#aoba">相談先のSIEMを、自社の目で確かめる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">SIEMとは</h2></div>
+        <div class="article-content">
+          <p><b>SIEM</b>（Security Information and Event Management）は、NISTの用語集では、情報システムの部品からセキュリティの情報を集め、一つの画面で、対応に使える情報として示す仕組みと説明されています。2025年5月にASDのACSCやCISAなどが共同で公表し、NISCも共同で署名したSIEMとSOARの指針は、ネットワークの中の多くの出どころから記録を集め、一か所にまとめ、分析する仕組みとしています。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-9　SIEMの主な働き</caption>
+          <thead><tr><th scope="col">働き</th><th scope="col">内容</th><th scope="col">詳しく</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">集めて蓄える</th><td>多くの出どころの記録を取り込み、決めた期間残す</td><td>23.3、22.8</td></tr>
+          <tr><th scope="row">そろえる</th><td>記録を解析し、項目と時刻をそろえる</td><td>23.3、23.4</td></tr>
+          <tr><th scope="row">探す</th><td>利用者、端末、アドレスなどで、すべての出どころの記録をまとめて探す</td><td>第25章</td></tr>
+          <tr><th scope="row">結び付ける（相関）</th><td>別々の出どころの記録を、同じ利用者や時刻で結び付けて、一つの出来事として見る</td><td>この節</td></tr>
+          <tr><th scope="row">知らせる</th><td>規則に当てはまったら知らせを作り、重さを付けて届ける</td><td>23.7、23.8</td></tr>
+          <tr><th scope="row">見せる・記録する</th><td>知らせの一覧、調べた経過、結論を残す。件数の推移を見せる</td><td>23.11、23.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="correlate" aria-labelledby="h-correlate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-correlate">結び付けて見る</h2></div>
+        <div class="article-content">
+          <p>SIEMのいちばんの強みは、<b>相関</b>です。一つひとつの記録は、それだけでは問題がないように見えても、並べると意味が変わることがあります。</p>
+          <ol class="steps">
+          <li><div><b>09:12　メール</b><span>社員Aが、取引先を名乗るメールのリンクを開いた（16.8のクリック時の確認は通過）。</span></div></li>
+          <li><div><b>09:40　IdP</b><span>社員Aのアカウントで、ふだんと違う場所からのサインインが成功した。IdPは「危険度：中」とした。</span></div></li>
+          <li><div><b>09:52　メールサービス</b><span>社員Aのメールボックスに、件名に「請求」を含むメールを社外のアドレスに転送する規則が作られた。</span></div></li>
+          </ol>
+          <p>三つの記録は、それぞれ別の知らせとして見ると、どれも急ぐ知らせには見えないかもしれません。同じ利用者で、40分の間に続けて起きたことがわかれば、11.7で学んだセッションの乗っ取りと、16.9の転送の規則の悪用の流れとして、すぐに確かめるべき出来事だとわかります。このような結び付けを、規則として書いておくのがSIEMの相関の規則です（23.7）。</p>
+          <p>結び付けには、共通の項目が要ります。利用者の名前が記録ごとに違う形で書かれていたり（23.3）、時刻がずれていたり（23.4）すると、結び付けは働きません。<span class="marker">相関は、集めることとそろえることの上にしか成り立たない</span>のです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">置くだけでは働かない</h2></div>
+        <div class="article-content">
+          <p>SIEMとSOARの指針について報じた記事や紹介は、これらの仕組みが一度入れれば済むものではなく、価値の高い記録の取り込みと、誤検知を減らすための規則の見直しを続ける必要があることを強調しています。SIEMを入れても、次のものがなければ、記録の置き場所が一つ増えるだけです。</p>
+          <ul class="dot-list">
+          <li><b>必要な記録</b>：シナリオに要る出どころが届いていること（23.2、23.3）</li>
+          <li><b>会社に合った規則</b>：製品の初めの規則だけでは、会社の業務やシナリオに合わない（23.7）</li>
+          <li><b>見る人</b>：知らせを見て判断する人と、夜間や休日の分担（23.11）</li>
+          <li><b>直し続ける仕組み</b>：誤検知と見逃しを測って、規則と記録を直す（23.8、23.12）</li>
+          </ul>
+          <p>14.3で学んだXDRも、端末やメールやアカウントの知らせを結び付けて見せます。XDRは主に一つの提供元の製品どうしを深く結び付け、SIEMはさまざまな提供元の記録を広く集める、という違いがあると説明されることが多くあります。どちらでも、上の四つは同じように必要です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="who" aria-labelledby="h-who">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-who">自社で運用するか、外部に任せるか</h2></div>
+        <div class="article-content">
+          <p>SIEMは、自社で用意して運用することも、外部の監視サービスが用意したSIEMに記録を送ることもできます。専任の担当者がいない会社では、外部の監視サービスを使うことが多くあります。外部に任せる場合でも、<span class="marker">何を見てもらい、何を自社で決めるかは、自社で確かめる</span>必要があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-10　外部の監視サービスのSIEMを使うときに確かめること</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">見ている記録</th><td>どの出どころの記録を取り込んでいるか。届かなくなったら知らせてくれるか</td></tr>
+          <tr><th scope="row">当てている規則</th><td>どんな規則を当てているか。一覧をもらえるか。会社に合わせた規則を加えられるか</td></tr>
+          <tr><th scope="row">知らせの扱い</th><td>どの重さの知らせを、どの時間で、誰に、どの方法で伝えるか</td></tr>
+          <tr><th scope="row">自社からの見え方</th><td>自社の担当者が記録を探したり、知らせの一覧と経過を見たりできるか。その入口の守り</td></tr>
+          <tr><th scope="row">保存と返却</th><td>記録を何年残すか。契約を終えるとき、記録を返してもらえるか（22.11、第34章）</td></tr>
+          <tr><th scope="row">報告</th><td>件数だけでなく、知らせの内訳、閉じた理由、直した規則を報告してもらえるか（23.12）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">相談先のSIEMを、自社の目で確かめる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「知らせ約1,200件」の中身を、自社でも見られるようにする</p>
+          <p>担当者は、表23-10の項目で、相談先との取り決めを読み直しました。相談先のSIEMには、EDR、出入口の機器、DNSフィルタリング、VPN、IaaSの記録が入っていましたが、メールとIdPとSaaSの記録は入っていませんでした（23.3で取り込むことにした）。当てている規則の一覧はもらっておらず、あおば商事の担当者は、知らせの一覧も経過も見られませんでした。</p>
+          <p>あおば商事は、相談先と次のことを取り決めました。あおば商事の記録に当てている規則の一覧を受け取り、会社に合わせた規則（23.7）を加えること。担当者と総務部長が、相談先の画面で、あおば商事の記録を探し、知らせの一覧と経過を読めるようにすること（読み取りだけ。入口はセキュリティキーのパスキーで守る）。月次の報告に、知らせの内訳と閉じた理由を加えること。契約を終えるときは、記録を決めた形式で返してもらうこと。</p>
+          <p>16.10から持ち越していたXDRは、相談先のSIEMでメールとIdPとSaaSの記録を結び付けられるようになるため、今は入れず、EDRの契約の更新のときに見直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SIEMは、多くの出どころの記録を集めて蓄え、そろえ、探し、結び付け、規則で知らせに変えて、一つの画面で示す仕組みである</li>
+            <li>SIEMの強みは相関である。別々には急がないように見える記録も、同じ利用者や時刻で結び付けると、すぐ確かめるべき出来事だとわかる</li>
+            <li>相関は、集めることとそろえることの上にしか成り立たない</li>
+            <li>SIEMは置くだけでは働かない。必要な記録、会社に合った規則、見る人、直し続ける仕組みが要る</li>
+            <li>外部の監視サービスを使う場合も、見ている記録、規則、知らせの扱い、自社からの見え方、保存と返却、報告を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SIEM<small>Security Information and Event Management</small></dt><dd>多くの出どころの記録を集め、そろえ、結び付け、規則で知らせに変えて示す仕組み。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>相関<small>correlation</small></dt><dd>別々の出どころの記録を、同じ利用者や時刻などで結び付けて、一つの出来事として見ること。<span class="terms__ref">→ 23.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>XDR<small>Extended Detection and Response</small></dt><dd>端末、メール、アカウントなどの知らせを結び付けて見せ、対応する仕組み。</dd></div>
+            <div class="terms__item"><dt>外部の監視サービス</dt><dd>外部の事業者が、記録や知らせを見て、調べ、必要なら対応まで行うサービス。MSSP、MDRなどと呼ばれる。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SIEMの「相関」の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>記録を暗号化して、決めた期間保存すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>別々の出どころの記録を、同じ利用者や時刻で結び付けて、一つの出来事として見ること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>記録の量を減らすために、古い記録を消すこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　一つひとつは問題がないように見えても、並べると意味が変わることがあります。<a href="#correlate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SIEMを入れて、製品の初めの規則を有効にすれば、会社の記録を見る人がいなくても、監視の仕組みとして働く。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　必要な記録、会社に合った規則、見る人、直し続ける仕組みがなければ、記録の置き場所が一つ増えるだけです。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員のアカウントで、リンクを開いた記録、ふだんと違う場所からのサインイン、社外への転送の規則の作成が、40分の間に続いていました。最も適切な判断はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>どれも単独では急ぐ知らせではないので、翌月の報告で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>転送の規則は社員の自由なので、確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>同じ利用者の一連の流れとして、セッションの乗っ取りの疑いがあるとみて、すぐ確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　11.7のセッションの乗っ取りと、16.9の転送の規則の悪用の流れに当てはまります。<a href="#correlate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">外部の監視サービスのSIEMを使うときに、自社で確かめるべきこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>どの記録を取り込み、どんな規則を当て、どの知らせを誰にどう伝え、自社から何が見えるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>監視サービスの事業者の社員の人数だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>何も確かめなくても、契約していれば十分である</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　外部に任せても、何を見てもらい、何を自社で決めるかは、自社で確かめます。<a href="#who">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>XDRと外部の監視サービス：第14章 14.3「EPP・EDR・XDR」</li>
+              <li>監視サービスの事業者の評価と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>SIEMの製品の運用の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>SIEMが知らせを作った後、毎回同じ手順で情報を集め、関係する人に伝える作業が続きます。次の節では、その作業を自動化するSOARを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Security Information and Event Management (SIEM) Tool」（NIST CSRC Glossary、NIST SP 800-128の定義、2026年12月9日確認、https://csrc.nist.gov/glossary/term/security_information_and_event_management_tool）</li>
+            <li>「Co-sealing the Australian-Led International Document "Implementing SIEM and SOAR Platforms"」（NISC、2025年5月27日、国家サイバー統括室のWebサイトに掲載、https://www.cyber.go.jp/eng/pdf/press_IMPLEMENTING_SIEM_AND_SOAR_PLATFORMS_en.pdf）：SIEMとSOARの定義。検索結果の要約で確かめた</li>
+            <li>「Guidance for SIEM and SOAR Implementation」（CISA、2025年5月27日、https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation）：経営層向け、実務者向け、取り込む記録の優先順位の三つの文書。置けば済む仕組みではなく、価値の高い記録の取り込みと規則の見直しを続ける必要があることは、紹介の記事（Cyber Press、2025年5月28日）で確かめた</li>
+            <li>XDRとSIEMの違いの説明は、一般的な整理です（14.3を参照）</li>
+            <li>表23-9、表23-10は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-04.html"><small>PREV</small>23.4 タイムスタンプと時刻同期</a>
+          <a class="next" href="ch23-06.html"><small>NEXT</small>23.6 SOAR</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

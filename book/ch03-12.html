@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.12 VPNの基本 | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="離れた場所を安全につなぐVPNの仕組み、リモートアクセスVPNと拠点間VPN、VPNで守れることと守れないこと、VPNの機器そのものが狙われる理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.12 VPNの基本</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.12</span>
+        </div>
+        <h1 class="article-hero__title">VPNの基本</h1>
+        <p class="article-hero__lead">テレワークや拠点どうしの接続に使われるVPNは、インターネットの上に、暗号化した専用の通り道を作る仕組みです。便利で大切な仕組みですが、「VPNを使えば安全」というわけではありません。この節では、VPNの仕組みと、その限界を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">VPNとは</a></li>
+            <li><a href="#types">VPNの二つの使い方</a></li>
+            <li><a href="#limits">VPNで守れること、守れないこと</a></li>
+            <li><a href="#device">VPN装置そのものが狙われる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">VPNとは</h2></div>
+        <div class="article-content">
+          <p><strong>VPN</strong>（Virtual Private Network）は、インターネットのように多くの人が使うネットワークの上に、暗号化した仮想の専用の通り道を作り、離れた場所どうしを、同じネットワークの中にいるかのようにつなぐ仕組みです。</p>
+          <p>VPNでは、送りたいパケットを暗号化し、さらに別のパケットで包んで送ります。この包んで送る仕組みを<strong>トンネリング</strong>と呼びます。途中で見られても、包まれた中身は読めません。</p>
+          <figure class="figure figure--image">
+          <figcaption><span>図3-4</span>インターネットの上に作るVPNの通り道</figcaption>
+          <img class="figure__img" src="images/ch03/ch03-12-vpn-tunnel.png" width="1600" height="900" alt="左に自宅でノートパソコンを使う人、右に会社の建物がある。その間には多くの人が行き交うインターネットの道路があり、道路の上を半透明の管（トンネル）が通っていて、管の中を鍵のかかった荷物が運ばれている。">
+          <p class="figure__note">VPNは、多くの人が使う道の上に、中が見えない管を通すような仕組みです。管の両端（端末とVPN機器）の外側は守られません。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">VPNの二つの使い方</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表3-17　VPNの主な使い方</caption>
+          <thead><tr><th scope="col">使い方</th><th scope="col">つなぐもの</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">リモートアクセスVPN</th><td>一台の端末と、会社のネットワーク</td><td>テレワーク中の社員が、自宅から会社のファイルサーバーを使う</td></tr>
+          <tr><th scope="row">拠点間VPN</th><td>拠点のネットワークと、別の拠点のネットワーク</td><td>本社と営業所のLANを結ぶ（3.2）</td></tr>
+          </tbody></table></div>
+          <p>会社のネットワークの側には、VPNの接続を受け付ける機器（VPN装置）が置かれます。6.8で学んだ公衆Wi-Fiでの利用のように、利用者がVPNのサービス事業者と契約して使う形もあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">VPNで守れること、守れないこと</h2></div>
+        <div class="article-content">
+          <p>VPNが守るのは、<span class="marker">通り道の両端の間を流れる通信</span>です。それ以外は守りません。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-18　VPNで守れること、守れないこと</caption>
+          <thead><tr><th scope="col">守れること</th><th scope="col">守れないこと</th></tr></thead>
+          <tbody>
+          <tr><td>途中のネットワーク（公衆Wi-Fiやインターネット）で、通信の中身を見られること</td><td>端末そのものに入り込んだマルウェア。VPNでつなぐと、マルウェアも会社のネットワークに入ってくる</td></tr>
+          <tr><td>途中で通信を書き換えられること</td><td>利用者がフィッシングサイトに入力してしまう情報</td></tr>
+          <tr><td></td><td>VPNでつないだ後に、必要以上の範囲にアクセスできること</td></tr>
+          <tr><td></td><td>VPNのパスワードが漏れて、攻撃者が正規の利用者としてつなぐこと</td></tr>
+          </tbody></table></div>
+          <p>1.9で学んだように、VPNでつながった端末を「内側だから」と信頼しすぎると、被害が広がります。VPNの利用には多要素認証を組み合わせ、つないだ後にアクセスできる範囲を業務に必要なものに絞ります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>VPNを使っていれば、通信も端末も安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>VPNが守るのは通り道です。端末の状態、利用者の操作、つないだ後の権限は、別の対策で守ります。VPNは万能な対策ではありません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="device" aria-labelledby="h-device">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-device">VPN装置そのものが狙われる</h2></div>
+        <div class="article-content">
+          <p>会社のVPN装置は、社外から接続を受け付けるため、インターネットに見えています。つまり、3.7で学んだ「開いている入口」です。VPN装置に脆弱性があると、攻撃者は正規の利用者のふりをしなくても、そこから会社のネットワークに入り込めてしまうことがあります。</p>
+          <p>実際に、VPN装置の脆弱性が悪用され、会社のネットワークに侵入される被害が起きています。VPN装置も、更新、管理画面の制限、ログの確認を欠かさない大切な機器です。VPNを狙う攻撃は、第11章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">VPN装置の更新は誰の仕事か</p>
+          <p>あおば商事のテレワークと拠点間の接続は、本社に置いたVPN装置を使っています。導入は外部の業者に頼んでいましたが、契約には、装置のファームウェアの更新が含まれていませんでした。</p>
+          <p>情報システム担当者は、VPN装置の脆弱性が悪用される被害があることを知り、メーカーの公式情報で、使っている機種の更新を確かめました。そして、更新の確認と適用を、毎月の作業に加えました。あわせて、VPNのログインに多要素認証を設定しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>VPNは、インターネットの上に暗号化した通り道を作り、離れた場所どうしをつなぐ仕組みである</li>
+            <li>リモートアクセスVPNは端末と会社を、拠点間VPNは拠点どうしをつなぐ</li>
+            <li>VPNが守るのは通り道の中だけで、端末のマルウェアやフィッシング、つないだ後の権限は守らない</li>
+            <li>VPNには多要素認証を組み合わせ、つないだ後にアクセスできる範囲を絞る</li>
+            <li>VPN装置はインターネットに見えている入口であり、更新とログの確認が欠かせない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>VPN<small>Virtual Private Network</small></dt><dd>インターネットの上に暗号化した通り道を作り、離れた場所どうしをつなぐ仕組み。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>トンネリング</dt><dd>パケットを暗号化し、別のパケットで包んで送る仕組み。</dd></div>
+            <div class="terms__item"><dt>リモートアクセスVPN</dt><dd>一台の端末と、会社のネットワークをつなぐVPN。</dd></div>
+            <div class="terms__item"><dt>拠点間VPN</dt><dd>拠点のネットワークどうしをつなぐVPN。</dd></div>
+            <div class="terms__item"><dt>VPN装置</dt><dd>会社の側で、VPNの接続を受け付ける機器。インターネットから見えている。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">テレワーク中の社員が自宅のパソコンから会社のネットワークにつなぐときに使う形のVPNはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>拠点間VPN</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>リモートアクセスVPN</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>無線LAN</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　リモートアクセスVPNは、一台の端末と会社のネットワークをつなぎます。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">VPNでつないでいれば、自宅のパソコンにマルウェアが入っていても、会社のネットワークは安全である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　VPNが守るのは通り道です。端末にマルウェアがあれば、VPNを通って会社のネットワークに入ってきます。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">VPNの利用をより安全にするための組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>VPNのパスワードを全員で共有する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>VPNでつないだら、社内のすべてのフォルダーを見られるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>多要素認証を設定し、つないだ後にアクセスできる範囲を業務に必要なものに絞る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　VPNは万能ではないため、認証と権限の対策を組み合わせます。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社のVPN装置が攻撃の対象になりやすい理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>社外から接続を受け付けるため、インターネットに見えている入口だから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社内の奥にあり、誰も管理していないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>VPN装置には、ソフトウェアが入っていないから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　VPN装置に脆弱性があると、そこから会社のネットワークに入り込まれることがあります。<a href="#device">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>VPNを狙う攻撃：第11章「ネットワーク攻撃」</li>
+              <li>安全なリモートアクセス、SASE、ゼロトラストネットワーク：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>次の節では、ここまで学んだ通信の仕組みを、実際の通信を観察して確かめる方法と、観察してよい範囲を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。VPN装置の脆弱性や更新の情報は、メーカーや公的機関（JPCERT/CCなど）の公表情報で確認してください。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-11.html"><small>PREV</small>3.11 ルーター・スイッチ・アクセスポイント</a>
+          <a class="next" href="ch03-13.html"><small>NEXT</small>3.13 パケット通信を観察する</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

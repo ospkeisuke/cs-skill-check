@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34.8 継続的なモニタリング | 第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="契約を結んだ後も委託先と事業者を確かめ続ける理由、定期の確かめ、変化の知らせ、自社の記録という三つの見守りの道、区分ごとの間隔、事故の前の兆し、見直しの場と指標を学び、あおば商事が最初の四半期の見守りで見つけたことを直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">34.8 継続的なモニタリング</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">SECTION 34.8</span>
+        </div>
+        <h1 class="article-hero__title">継続的なモニタリング</h1>
+        <p class="article-hero__lead">チェックシートで確かめた日から、相手の状態は少しずつ変わっていきます。担当者が替わり、新しい再委託先が加わり、事業者の規約も変わります。この節では、契約を結んだ後も相手を確かめ続ける方法と、限られた人手で続けるための工夫を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">確かめた日から、古くなる</a></li>
+            <li><a href="#ways">見守りの三つの道</a></li>
+            <li><a href="#signals">兆しに気付く</a></li>
+            <li><a href="#review">見直しの場と指標</a></li>
+            <li><a href="#aoba">最初の四半期の見守り</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">確かめた日から、古くなる</h2></div>
+        <div class="article-content">
+          <p>34.2で確かめた回答は、確かめた日の状態です。その後に、次のようなことが起こります。</p>
+          <ul class="dot-list">
+          <li>委託先の担当者が替わり、前の担当者のアカウントが残る（9.5）</li>
+          <li>委託先が新しい再委託先を加える（34.5）</li>
+          <li>事業者が機能、初めの設定、規約、使うほかの会社を変える（18.9、34.4）</li>
+          <li>認証が期限を迎え、報告書の対象期間が古くなる（34.4）</li>
+          <li>相手が使う製品に、新しい脆弱性が見つかる（第13章）</li>
+          <li>相手の会社が買収されたり、事業をやめたりする</li>
+          </ul>
+          <p>個人情報保護委員会のガイドラインは、委託先の監督の三つめとして、定期的に監査を行うなどにより、委託先での取扱いの状況を把握することを挙げています（34.1）。ISO/IEC 27001:2022の附属書Aの5.22（Monitoring, review and change management of supplier services）も、供給者のサービスを定期的に見守り、見直し、変更を管理することを求めています。NIST CSF 2.0は、関係が続く間、供給者のリスクを把握し、記録し、評価し、見守ることを挙げています（GV.SC-07）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ways" aria-labelledby="h-ways">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ways">見守りの三つの道</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表34-19　見守りの三つの道</caption>
+          <thead><tr><th scope="col">道</th><th scope="col">内容</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">定期の確かめ</th><td>区分Aは年1回、チェックシートの回答を更新してもらい、大事な項目の根拠と、認証や報告書の期限を確かめる。とくに重要な相手とは四半期ごとに打ち合わせる。区分Bは契約の更新のときか2年ごと、区分Cは契約の更新のとき</td><td>34.2、34.4</td></tr>
+          <tr><th scope="row">変化の知らせ</th><td>担当者の交代、再委託の追加、データの所在の変更、事故を、契約にもとづいて知らせてもらう。事業者の規約の変更、障害、脆弱性のお知らせを受け取る登録をする</td><td>34.3、13.7</td></tr>
+          <tr><th scope="row">自社の記録</th><td>委託先のアカウントとゲストの見直し、委託先のログインと接続の記録、連携のAPIの使われ方を、自社の記録で見る</td><td>17.10、23.3</td></tr>
+          </tbody></table></div>
+          <p>三つの道は、互いに補い合います。定期の確かめは相手の申告で、変化の知らせは相手が知らせてくれることが前提です。<span class="marker">相手が知らせ忘れた変化は、自社の記録で見つけるしかありません。</span>委託先のアカウントのログインや、ゲストの一覧の見直しは、自社だけで行える見守りです。</p>
+          <p>見守りの予定は、台帳の「次に確かめる日」の欄から予定表に入れます。33.11で、権限のレビューの依頼を予定表の自動の知らせにしたのと同じ考え方です。担当者が忙しくても、確かめる日が来れば知らせが届くようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="signals" aria-labelledby="h-signals">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signals">兆しに気付く</h2></div>
+        <div class="article-content">
+          <p>事故が起きる前に、相手の守りが弱まっている兆しが見えることがあります。</p>
+          <ul class="dot-list">
+          <li>チェックシートの回答や、頼んだ改善の報告が、期限を過ぎても届かない</li>
+          <li>担当者の交代が続き、窓口が定まらない</li>
+          <li>認証が更新されていない、報告書が新しい期間のものにならない</li>
+          <li>サービスの水準（SLA）を下回る障害が続く</li>
+          <li>相手が事故や脆弱性を公表した、または報道された</li>
+          <li>相手の経営や事業が大きく変わった</li>
+          </ul>
+          <p>外から見える設定や公開の情報から、相手の状態を点数にして示す事業者のサービスもあります。こうした点数は、外から見える範囲の目安で、中の守りや自社のデータの扱いは分かりません。使う場合も、兆しに気付くための材料の一つとして扱います。</p>
+          <p>兆しに気付いたら、まず相手に尋ねます。それで分からなければ、確かめを前倒しする、渡すデータを減らす、区分を上げる、といった手を打ちます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">見直しの場と指標</h2></div>
+        <div class="article-content">
+          <p>委託先の見守りは、担当者一人の仕事にすると続きません。31.10で決めた見直しの場に組み込みます。</p>
+          <ul class="dot-list">
+          <li><b>毎月</b>：事務局が、台帳の期限と、届いた変化の知らせを確かめる</li>
+          <li><b>四半期ごと</b>：担当者、総務部長、相談先が、区分Aの相手の状態と、期限を過ぎた改善の約束を見る</li>
+          <li><b>年1回</b>：全社のリスクアセスメントで、委託先に関わるリスクを見直し、社長と部長会に報告する</li>
+          </ul>
+          <p>見直しでは、次のような指標を使います。</p>
+          <ul class="dot-list">
+          <li>期限の中に確かめ直せた区分Aの相手の割合</li>
+          <li>期限を過ぎた改善の約束の数</li>
+          <li>台帳に載っていなかった相手が見つかった数</li>
+          <li>期限を過ぎて残っていた委託先のアカウントとゲストの数</li>
+          <li>事故の連絡の期限を守れた割合</li>
+          </ul>
+          <p>指標をどう経営への報告に使うかは、第41章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">最初の四半期の見守り</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">知らせが来なかった変化を、記録で見つける</p>
+          <p>台帳を作ってから最初の四半期の見直しで、担当者は、予定表の知らせと自社の記録をもとに、表34-20のことを報告しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-20　最初の四半期の見守りで見つかったこと</caption>
+          <thead><tr><th scope="col">見つかったこと</th><th scope="col">見つけた道</th><th scope="col">行ったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">導入業者の保守の担当者が2か月前に替わっていたが、知らせがなく、前の担当者の出入口の機器の管理者のアカウントが残っていた（ふだんは無効）</td><td>自社の記録（四半期ごとの特権の見直し、17.10）</td><td>前の担当者のアカウントを消した。導入業者と、担当者の交代の知らせの決まり（9.5）を確かめ直し、別紙の条項にした</td></tr>
+          <tr><th scope="row">受注管理のサービスの事業者が、データの処理に使うほかの会社の一覧を更新していたが、知らせは導入のときに登録した営業部の社員のアドレスに届いていた</td><td>定期の確かめ（チェックシートの更新）</td><td>知らせの宛先を、担当者と総務部長に届く役割のアドレスに替え（16.12）、ほかのSaaSの宛先も確かめた。新しい会社は国内の会社で、台帳の欄を直した</td></tr>
+          <tr><th scope="row">経理部が使い始めていた請求書の受け取りのサービスが、台帳になかった</td><td>自社の記録（経費の明細、18.9）</td><td>「新しいクラウドサービスを使う前の相談」の1枚で確かめ、区分Bとして台帳に載せ、IdPにつないだ</td></tr>
+          <tr><th scope="row">配送の委託先のメールの多要素認証と、配達の後30日で一覧を消す設定</td><td>定期の確かめ（改善の報告）</td><td>設定の画面の写しと、協力会社の回収の記録を受け取って確かめ、R-10を「確かめた：低」に直した</td></tr>
+          <tr><th scope="row">クラウドのバックアップのサービスの契約の更新が近い</td><td>台帳の次に確かめる日</td><td>19.10で比べることにしていた、国内の地域を選べる上位のプランとの費用の差を確かめ、社長の承認を受けて切り替えることにした</td></tr>
+          </tbody></table></div>
+          <p>導入業者の担当者は、「担当が替わったことは、作業の日に会えば分かると思っていた」と話しました。総務部長は、作業の日の前に知らせが届けば、アカウントを準備する側も助かると伝えました。</p>
+          <p>総務部長は、委託先の見守りを四半期ごとの見直しの決まった項目にし、表の指標のうち三つ（期限の中に確かめ直せた区分Aの割合、期限を過ぎた改善の約束の数、台帳になかった相手の数）を報告に使うことにしました。総務部長は、R-10を「低」として受け入れ、次の年1回のリスクアセスメントで見直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>確かめた回答は、確かめた日の状態で、担当者の交代、再委託の追加、事業者の変更、認証の期限、新しい脆弱性で古くなる。ガイドライン、ISO/IEC 27001の附属書A 5.22、CSFのGV.SC-07も、続けて確かめることを求めている</li>
+            <li>見守りには、定期の確かめ、変化の知らせ、自社の記録の三つの道があり、互いに補い合う。知らせ忘れた変化は自社の記録で見つける</li>
+            <li>見守りの予定は台帳の次に確かめる日から予定表に入れ、担当者が忙しくても知らせが届くようにする</li>
+            <li>回答や改善の遅れ、窓口の交代、認証の失効、障害の続発、事故の公表などの兆しに気付いたら、まず尋ね、確かめの前倒し、データの縮小、区分の引き上げで手を打つ</li>
+            <li>見守りは毎月、四半期、年1回の見直しの場に組み込み、確かめ直せた割合や期限を過ぎた約束の数などの指標で続ける</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>継続的なモニタリング<small>continuous monitoring</small></dt><dd>契約を結んだ後も、相手の状態と変化を決めた間隔と道で確かめ続けること。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>変化の知らせ<small>change notification</small></dt><dd>担当者の交代、再委託の追加、データの所在の変更などを、相手から知らせてもらうこと。<span class="terms__ref">→ 34.3を参照</span></dd></div>
+            <div class="terms__item"><dt>兆し<small>warning sign</small></dt><dd>事故の前に見える、相手の守りが弱まっている様子。回答の遅れや窓口の交代など。</dd></div>
+            <div class="terms__item"><dt>見守りの指標<small>monitoring metric</small></dt><dd>期限の中に確かめ直せた割合など、委託先の見守りが続いているかを測る数。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先の担当者が替わったのに知らせがなく、前の担当者のアカウントが残っていました。この変化に気付くための見守りの道として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>年1回のチェックシートの回答だけを待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>相手からの知らせだけを待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>委託先のアカウントとゲストの見直しなど、自社の記録で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　相手が知らせ忘れた変化は、自社の記録で見つけるしかありません。<a href="#ways">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">チェックシートで一度確かめた区分Aの委託先は、契約が続く限り、確かめ直す必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　担当者の交代、再委託の追加、認証の期限などで、確かめた回答は古くなります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">外から見える情報で相手の状態を点数にして示すサービスの扱い方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>外から見える範囲の目安として、兆しに気付く材料の一つに使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>点数が高ければ、チェックシートと契約は要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>点数が低い相手とは、理由を聞かずにすぐ取引をやめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　点数では、中の守りや自社のデータの扱いは分かりません。兆しに気付いたら、まず相手に尋ねます。<a href="#signals">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">区分Aの委託先から、頼んだ改善の報告が期限を過ぎても届きません。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>忙しいのだろうと考え、次の年1回の確かめまで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>相手に理由を尋ね、分からなければ確かめの前倒しや、渡すデータの縮小を検討する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>報告がないので、改善は終わったものとして記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　報告の遅れは兆しの一つです。まず尋ね、必要なら手を打ちます。<a href="#signals">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">受注管理のサービスの事業者が、データの処理に使うほかの会社の一覧を更新していました。知らせが担当者に届かなかった理由と、あおば商事が行ったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>事業者が知らせを出していなかったため、契約をやめた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>知らせは届いていたが読まなかったため、担当者を処分した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>知らせが導入のときに登録した営業部の社員のアドレスに届いていたため、宛先を役割のアドレスに替え、ほかのSaaSの宛先も確かめた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　知らせの宛先は、人ではなく役割のアドレスにします（16.12）。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>アクセス権の定期的な見直し：<a href="ch17-10.html">17.10 定期的なアクセス権レビュー</a></li>
+              <li>継続的なリスクの見直しの場：<a href="ch31-10.html">31.10 継続的なリスク評価</a></li>
+              <li>監視の記録の集め方：<a href="ch23-03.html">23.3 ログの収集と一元管理</a></li>
+              <li>指標と経営への報告：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>見守りの先には、いつか関係の終わりが来ます。次の節では、契約を終えるときに、預けたデータとつながりをどう片付けるかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-4-4（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：委託先における個人データの取扱状況の把握として、定期的に監査を行う等により評価することが望ましいこと</li>
+            <li>「ISO/IEC 27001 Annex A supplier controls: what 5.19-5.23 actually require」（Rescana、2026年12月10日確認、https://www.rescana.com/learn/compliance/iso-27001-supplier-controls/）：附属書A 5.22が供給者のサービスの定期的な見守り、見直し、監査と変更の管理を求めることの要約</li>
+            <li>「NIST Cybersecurity Framework 2.0」GV.SC-07（細分類の文はCSF Toolsの掲載で2026年12月10日確認、https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-sc/）</li>
+            <li>表34-19と表34-20は、この本で整理したものです。区分ごとの間隔は、架空の会社の決めた例です。CASEは、説明のための架空の会社の例で、見つかったことの内容と期間は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-07.html"><small>PREV</small>34.7 委託先で事故が起きた場合の対応</a>
+          <a class="next" href="ch34-09.html"><small>NEXT</small>34.9 契約終了時のデータ処理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+@chapter 4|Webとクラウドの基礎|1|第1部 ITとセキュリティの基礎
+@no 4.4
+@file ch04-04.html
+@title Cookieとセッション
+@desc HTTPが前のやり取りを覚えない理由、Cookieの仕組みと主な属性、セッションとセッションIDの役割、認証・セッション・認可の違い、セッションIDが盗まれたときの影響と対策を学びます。
+@lead 一度ログインすれば、ページを移動しても、ログインしたままで使えます。しかし、HTTPそのものは、前のリクエストのことを覚えていません。この節では、ログインした状態を保つためのCookieとセッションの仕組みを学び、それが狙われると何が起きるのかを確かめます。
+@prev ch04-03.html|4.3 URL・ドメイン・DNSの関係
+@next ch04-05.html|4.5 APIの仕組み
+
+== stateless | HTTPは、前のやり取りを覚えていない
+<p>HTTPでは、一つひとつのリクエストが、それぞれ独立して扱われます。この性質を<strong>ステートレス</strong>と呼びます。サーバーは、たくさんの利用者から届くリクエストを、相手を覚えずに次々と処理できるため、多くの人が同時に使えます。</p>
+<p>一方で、このままでは、ログインした後に次のページを開いても、サーバーには「さっきログインした人」かどうかがわかりません。買い物かごに入れた商品も、ページを移るたびに消えてしまいます。そこで、ブラウザーに目印を持たせて、リクエストのたびに見せてもらう仕組みが使われます。それが<strong>Cookie</strong>です。</p>
+
+== cookie | Cookieの仕組み
+<p>Cookieは、サーバーがブラウザーに保存させる、小さな文字の情報です。</p>
+<ol class="steps">
+<li><div><b>サーバーが保存を頼む</b><span>レスポンスの <code>Set-Cookie</code> ヘッダーで、「この名前と値を覚えておいてください」と伝えます。</span></div></li>
+<li><div><b>ブラウザーが保存する</b><span>ブラウザーは、どのサイトから受け取ったCookieかと一緒に保存します。</span></div></li>
+<li><div><b>ブラウザーが毎回見せる</b><span>同じサイトにリクエストを送るたびに、<code>Cookie</code> ヘッダーに付けて送ります。</span></div></li>
+</ol>
+<pre class="code"><code><span class="cmt"># サーバーからのレスポンスに付くヘッダーの例</span>
+Set-Cookie: sid=（推測できない長い値）; Secure; HttpOnly; SameSite=Lax; Path=/
+<span class="cmt"># その後のリクエストで、ブラウザーが付けて送るヘッダー</span>
+Cookie: sid=（同じ値）</code></pre>
+<p>Cookieには、送り方を制限するための<strong>属性</strong>を付けられます。</p>
+<div class="table-wrap"><table>
+<caption>表4-9　Cookieの主な属性</caption>
+<thead><tr><th scope="col">属性</th><th scope="col">意味</th><th scope="col">セキュリティ上の役割</th></tr></thead>
+<tbody>
+<tr><th scope="row">Secure</th><td>HTTPSのときだけ送る</td><td>暗号化されていない通信で、値が読まれるのを防ぐ</td></tr>
+<tr><th scope="row">HttpOnly</th><td>ページのJavaScriptから読めないようにする</td><td>ページに不正なプログラムが入り込んだときに、値を読まれにくくする</td></tr>
+<tr><th scope="row">SameSite</th><td>ほかのサイトから始まったリクエストに、Cookieを付けるかどうかを決める</td><td>ほかのサイトを経由した、意図しない操作を防ぐ助けになる</td></tr>
+<tr><th scope="row">Domain・Path</th><td>どのホスト名、どのパスに送るかを決める</td><td>Domainを指定すると、そのドメインのすべてのサブドメインにも送られる</td></tr>
+<tr><th scope="row">Expires・Max-Age</th><td>いつまで保存するかを決める</td><td>指定しないと、ブラウザーを閉じたときに消えるCookieになる</td></tr>
+</tbody></table></div>
+<p>Cookieは、ログインした状態を保つほか、表示する言語などの設定を覚えたり、閲覧の傾向を集計して広告に使ったりするためにも使われます。閲覧の追跡に使われるCookieの扱いは、プライバシーの観点から見直しが進んでおり、ブラウザーによって扱いが違います。</p>
+
+== session | セッションとセッションID
+<p>ログインしてからログアウトするまでの一連のやり取りを、一つのまとまりとして扱うものを<strong>セッション</strong>と呼びます。サーバーは、セッションごとに「誰がログインしているか」などの情報を記録しておき、そのセッションを指す番号をブラウザーに渡します。この番号が<strong>セッションID</strong>で、多くの場合Cookieに入れて渡されます。</p>
+<figure class="figure figure--image">
+<figcaption><span>図4-3</span>セッションIDは、預かり所の番号札のようなもの</figcaption>
+<img class="figure__img" src="images/ch04/ch04-04-session-ticket.png" width="1600" height="900" alt="クロークの受付で、係員が客のコートを預かって棚にしまい、同じ番号の札を客に渡している。客は札を見せて、預けたコートを受け取る。棚はサーバーの記録、番号札はブラウザーが持つCookieの中のセッションIDを表している。">
+<p class="figure__note">中身（誰がログインしているか）はサーバーの棚にあり、ブラウザーが持っているのは番号札だけです。ただし、番号札を持っている人は、誰でも中身を受け取れます。</p>
+</figure>
+<h3 class="article-h3">ログインから、ログアウトまで</h3>
+<ol class="steps">
+<li><div><b>IDとパスワードを送る</b><span>ログイン画面で入力した内容が、サーバーに送られます。</span></div></li>
+<li><div><b>本人かを確かめる（認証）</b><span>サーバーが、登録された情報と照らし合わせます。認証の方法は、第5章で学びます。</span></div></li>
+<li><div><b>セッションIDを渡す</b><span>認証に成功すると、サーバーは新しいセッションIDを作り、Cookieに入れて渡します。</span></div></li>
+<li><div><b>番号札を見せて使う</b><span>ブラウザーは、その後のリクエストにセッションIDを付けて送ります。サーバーは、それを見て誰からのリクエストかを判断し、操作のたびに、その人に許されている操作かを確かめます（認可）。</span></div></li>
+<li><div><b>セッションを終える</b><span>ログアウトしたときや、決められた時間が過ぎたときに、サーバーがセッションを無効にします。</span></div></li>
+</ol>
+<h3 class="article-h3">四つの言葉を区別する</h3>
+<div class="table-wrap"><table>
+<caption>表4-10　Cookie・セッション・認証・認可の違い</caption>
+<thead><tr><th scope="col">言葉</th><th scope="col">答える問い</th><th scope="col">どこで行われるか</th></tr></thead>
+<tbody>
+<tr><th scope="row">認証</th><td>この人は、本当に本人か</td><td>ログインのときに、サーバーで確かめる</td></tr>
+<tr><th scope="row">セッション</th><td>このリクエストは、さっき認証した人からのものか</td><td>サーバーが記録し、セッションIDで結びつける</td></tr>
+<tr><th scope="row">認可</th><td>この人に、この操作をしてよいか</td><td>操作のたびに、サーバーで確かめる</td></tr>
+<tr><th scope="row">Cookie</th><td>（問いには答えない）情報を運ぶ入れ物</td><td>ブラウザーに保存され、リクエストに付けて送られる</td></tr>
+</tbody></table></div>
+<p>Cookieは入れ物にすぎず、セッションIDを運ぶこともあれば、表示の設定を運ぶこともあります。認証と認可の違いは、第5章で詳しく学びます。</p>
+
+== risk | セッションIDは「ログインした状態」そのもの
+<p>セッションIDを持っていれば、サーバーはその人をログイン済みとして扱います。そのため、<span class="marker">セッションIDを盗まれると、パスワードを知られていなくても、本人になりすまして操作される</span>おそれがあります。多要素認証（Multi-Factor Authentication：MFA）は、ログインのときの確認を強くする仕組みなので、ログインした後に盗まれたセッションIDは防げません。</p>
+<div class="table-wrap"><table>
+<caption>表4-11　セッションIDが盗まれる原因と対策の例</caption>
+<thead><tr><th scope="col">原因の例</th><th scope="col">主な対策</th><th scope="col">学ぶ章</th></tr></thead>
+<tbody>
+<tr><th scope="row">端末に入り込んだマルウェアが、ブラウザーに保存されたCookieを盗む</th><td>端末を守る（第6章）。不審な端末では業務のサービスに入らない</td><td>第10章</td></tr>
+<tr><th scope="row">ページに入り込んだ不正なJavaScriptが、Cookieを読む</th><td>サービス側で、HttpOnly属性を付け、入力を正しく扱う</td><td>第12章</td></tr>
+<tr><th scope="row">暗号化されていない通信で、Cookieが読まれる</th><td>サービス側で、HTTPSとSecure属性を使う</td><td>第11章</td></tr>
+<tr><th scope="row">推測しやすいセッションIDや、ログインの前後で変わらないセッションID</th><td>サービス側で、推測できない値を使い、ログインのたびに新しく作る</td><td>第12章</td></tr>
+</tbody></table></div>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>アカウントが乗っ取られても、パスワードを変更すれば、乗っ取った人はすぐに追い出される。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>サービスによっては、パスワードを変えても、すでに発行されたセッションが残ります。パスワードの変更に加えて、ログイン中の端末の一覧から、ほかのセッションを終了させます（<a href="ch06-09.html#account">6.9</a>）。</p></div>
+</div></div>
+<div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+<p>開発者ツール（4.2）では、Cookieの値も表示されます。通信の記録を保存したファイルや、開発者ツールの画面のスクリーンショットには、セッションIDが含まれていることがあります。サポート窓口などに求められても、そのまま外部に渡したり公開したりしないでください。</p>
+</div></div>
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">共用のパソコンに残っていたログイン</p>
+<p>営業所の共用のパソコンで、ある社員が顧客管理のクラウドサービスを開くと、前に使った別の社員の名前でログインしたままになっていました。前の社員は、ブラウザーのタブを閉じただけで、ログアウトしていませんでした。</p>
+<p>情報システム担当者は、個人の注意だけに頼らず、仕組みで防ぐことにしました。クラウドサービスの設定で、操作がない状態が続くとセッションが切れる時間を短くし、共用のパソコンでは、サインアウトのときにブラウザーの情報が消えるように設定しました。</p>
+</div></div>
+
+@summary
+- HTTPはステートレスで、前のリクエストを覚えていない。Cookieを使って、やり取りを結びつける
+- Cookieはサーバーがブラウザーに保存させる情報で、Secure、HttpOnly、SameSiteなどの属性で送り方を制限できる
+- セッションIDは、サーバーが記録したセッションを指す番号で、多くはCookieで運ばれる
+- 認証は本人の確認、セッションはリクエストの結びつけ、認可は操作の許可、Cookieは入れ物である
+- セッションIDを盗まれると、パスワードを知られなくてもなりすまされる。乗っ取りのときはセッションも終了させる
+
+@keywords
+ステートレス||一つひとつのリクエストを独立して扱い、前のやり取りを覚えない性質。|
+Cookie||サーバーがブラウザーに保存させ、リクエストのたびに送らせる小さな情報。|
+セッション||ログインからログアウトまでの一連のやり取りを、一つのまとまりとして扱うもの。|→ 第12章で詳しく
+セッションID||セッションを指す番号。持っている人がログイン済みとして扱われる。|→ 第11章・第12章で詳しく
+HttpOnly属性・Secure属性||CookieをJavaScriptから読めなくする属性と、HTTPSのときだけ送る属性。|
+認可||認証された人に、その操作をしてよいかを確かめること。|→ 第5章・第17章で詳しく
+
+@quiz
+Q 選択 c | HTTPがステートレスであるとは、どういう意味ですか。
+- 通信の中身が必ず暗号化されること
+- サーバーが利用者のパスワードを保存しないこと
+- 一つひとつのリクエストを独立して扱い、前のやり取りを覚えないこと
+E #stateless|Section 01|そのため、Cookieを使って、リクエストどうしを結びつけます。
+Q 組み合わせ a | Cookieの属性と、その意味の組み合わせとして正しいものはどれですか。
+- Secure：HTTPSのときだけ送る　HttpOnly：JavaScriptから読めないようにする
+- Secure：JavaScriptから読めないようにする　HttpOnly：HTTPSのときだけ送る
+- Secure：保存する期間を決める　HttpOnly：送るパスを決める
+E #cookie|Section 02|Secureは通信の途中で読まれるのを、HttpOnlyはページのプログラムに読まれるのを防ぐ助けになります。
+Q 用語 b | 「この人に、この操作をしてよいか」を、操作のたびにサーバーで確かめることを何と呼びますか。
+- 認証
+- 認可
+- セッション
+E #session|Section 03|認証は本人かどうかの確認、認可は操作の許可です。Cookieは、情報を運ぶ入れ物にすぎません。
+Q 正誤 b | 多要素認証を設定していれば、ログインした後にセッションIDを盗まれても、なりすましは防げる。
+- 正しい
+- 誤り
+E #risk|Section 04|多要素認証はログインのときの確認を強くする仕組みです。ログイン後のセッションIDを持つ人は、ログイン済みとして扱われます。
+Q 状況判断 a | 自分のアカウントに、知らない場所からのログインの記録がありました。パスワードを変更した後に行うこととして、最も適切なものはどれですか。
+- ログイン中の端末の一覧を確かめ、自分以外のセッションを終了させる
+- パスワードを変えたので、ほかには何もしなくてよい
+- ブラウザーの表示の言語を変える
+E #risk|Section 04|サービスによっては、パスワードを変えても、発行済みのセッションが残ります。
+
+@nextbox
+- 認証と認可の違い、多要素認証、アカウントが乗っ取られたときの対応：第5章「パスワードと認証」
+- セッションハイジャック：第11章「ネットワーク攻撃」
+- セッション管理の不備、クロスサイトスクリプティング：第12章「Webアプリケーション攻撃」
+ここまでは、人がブラウザーを使ってWebとやり取りする仕組みを見てきました。次の節では、プログラムどうしがWebの仕組みでやり取りするAPIを学びます。
+
+@sources
+- RFC 6265「HTTP State Management Mechanism」（IETF、2011年4月、https://www.rfc-editor.org/rfc/rfc6265）：Cookieの仕組み、Secure属性、HttpOnly属性
+- 「Cookies: HTTP State Management Mechanism」draft-ietf-httpbis-rfc6265bis（IETF、第22版、https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/）：RFC 6265の改訂案。SameSite属性を定める。2026年12月4日の確認時点では、RFCとして発行されていない作業中の文書です
+- 「Set-Cookie header」（MDN Web Docs、https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie）：属性の意味
+- RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）：HTTPがステートレスであること

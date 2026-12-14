@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.5 脆弱性スキャン | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性スキャナーが既知の脆弱性や設定の不備を見つける仕組み、認証なしと認証ありのスキャンの違い、診断用のアカウントの扱い、止めてはいけない機器への配慮と前もって決める設定、結果の読み方とスキャンの限界を学び、あおば商事のスキャンの結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.5 脆弱性スキャン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.5</span>
+        </div>
+        <h1 class="article-hero__title">脆弱性スキャン</h1>
+        <p class="article-hero__lead">入口が見えたら、そこで動いている製品と設定に、既知の脆弱性がないかを確かめます。多くの対象を短い時間で確かめるには、脆弱性スキャナーという道具を使います。この節では、スキャナーが何を手がかりに脆弱性を見つけ、何を見つけられないかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">スキャナーが見つける仕組み</a></li>
+            <li><a href="#auth">認証なしと認証あり</a></li>
+            <li><a href="#settings">スキャンの前に決める設定</a></li>
+            <li><a href="#limits">スキャンでわかること、わからないこと</a></li>
+            <li><a href="#aoba">あおば商事のスキャンの結果</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">スキャナーが見つける仕組み</h2></div>
+        <div class="article-content">
+          <p><strong>脆弱性スキャナー</strong>は、対象に決まった型の問いかけを送り、応答や読み取った情報を、既知の脆弱性と設定の不備の情報（13.6のCVEなど）と照らして、当てはまりそうなものを一覧にする道具です。見つけ方には、主に次のものがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-14　脆弱性スキャナーの主な見つけ方</caption>
+          <thead><tr><th scope="col">見つけ方</th><th scope="col">内容</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">版で照らす</th><td>挨拶の情報や応答に出る製品名と版を、脆弱性のある版の一覧と照らす</td><td>版の表示だけでは、修正が当たっているかはわからない。誤検知が起きやすい（28.7）</td></tr>
+          <tr><th scope="row">応答で確かめる</th><td>脆弱性があるときとないときで応答が変わる、害のない問いかけを送る</td><td>問いかけの種類によっては、対象に負荷をかけたり、止めたりするものがある</td></tr>
+          <tr><th scope="row">設定を確かめる</th><td>古い暗号の方式、初めのままのパスワードの画面、暗号化されていない管理の画面などを確かめる</td><td>自社の決まりで認めた設定も、指摘として出る</td></tr>
+          <tr><th scope="row">中を読む（認証あり）</th><td>ログインして、入っているソフトウェアと更新、設定の値を読む</td><td>診断用のアカウントの扱いを決める（次の小見出し）</td></tr>
+          </tbody></table></div>
+          <p>スキャナーの結果には、指摘ごとに、CVEの番号、CVSSの基本値（13.6）、スキャナーの付けた危険度、直し方の目安などが付きます。これらは、どの会社にも同じように付く情報で、自社にとって急ぐかどうかは、28.8で決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="auth" aria-labelledby="h-auth">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-auth">認証なしと認証あり</h2></div>
+        <div class="article-content">
+          <p>スキャンは、ログインせずに外から確かめる<strong>認証なしのスキャン</strong>と、診断用のアカウントでログインして中を読む<strong>認証ありのスキャン</strong>に分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-15　認証なしのスキャンと認証ありのスキャン</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">認証なし</th><th scope="col">認証あり</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">見えるもの</th><td>外から届くポートとサービス、表示される版、外から確かめられる設定</td><td>入っているソフトウェアと版、当たっている更新、設定の値、外からは見えないサービス</td></tr>
+          <tr><th scope="row">答える問い</th><td>攻撃者が外から何を見られるか</td><td>中に入られたときに使われうる弱点が、どれだけ残っているか</td></tr>
+          <tr><th scope="row">誤検知</th><td>版の表示だけで判断するため、起きやすい</td><td>実際の更新の状態を読むため、少なくなりやすい</td></tr>
+          <tr><th scope="row">準備</th><td>範囲と日時と送り元</td><td>それに加えて、診断用のアカウントと、その権限と期間</td></tr>
+          </tbody></table></div>
+          <p>認証ありのスキャンには、中を読むための権限が要ります。診断用のアカウントは、本物の管理者のアカウントを貸すのではなく、診断のためだけに作ります。</p>
+          <ul class="dot-list">
+          <li>名前で診断用とわかるようにし、読み取りに要る権限だけを付ける</li>
+          <li>作業の日だけ有効にし、終わったら止めて、パスワードなどの秘密を変える</li>
+          <li>使われた記録を、作業の後に確かめる。作業の日以外のログインは、知らせになるようにする</li>
+          <li>秘密は、診断事業者と決めた方法で渡し、メールや報告書に書かない</li>
+          </ul>
+          <p>これは、27.5で学んだテスト用のアカウントの決め方と同じ考え方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="settings" aria-labelledby="h-settings">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-settings">スキャンの前に決める設定</h2></div>
+        <div class="article-content">
+          <p>スキャナーには、送る問いかけの種類、速さ、同時に確かめる数などの設定があります。初めの設定のまま動かさず、範囲の文書（28.2）に合わせて決めます。</p>
+          <ul class="dot-list">
+          <li><b>対象を止めるおそれのある確かめ</b>：サービス妨害に当たる確かめや、それに近い大量の送信は、行わない設定にします。クラウドの事業者の決まりでも禁じられています（28.2）</li>
+          <li><b>速さと同時の数</b>：古い機器や回線の細い拠点は、速さを落とし、同時に確かめる数を減らします</li>
+          <li><b>パスワードを試す確かめ</b>：よくあるパスワードでのログインを試す確かめは、アカウントを締め出す（11.6）ことがあります。行うかどうか、どのアカウントに行うかを、前もって決めます</li>
+          <li><b>スキャナーの情報の更新</b>：スキャナーが照らす脆弱性の情報は、日々増えます。スキャンの直前に更新し、報告書に情報の日付を書きます</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>脆弱性スキャナーは、許可と範囲を決めた対象だけに向けます。無料で手に入るスキャナーでも、会社の業務のネットワークや、委託先、クラウドの事業者が管理するシステムに、社員が自分の判断で向けてはいけません（20.10、27.9）。会社の検証環境にも、診断の道具は入れていません（27.7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">スキャンでわかること、わからないこと</h2></div>
+        <div class="article-content">
+          <p>スキャナーは、多くの対象の既知の弱点を、速く、同じ基準で確かめるのに向いています。一方で、次のことは苦手です。</p>
+          <ul class="dot-list">
+          <li><b>未知の脆弱性</b>：スキャナーは、すでに知られている脆弱性の情報と照らします。まだ知られていない脆弱性（13.4）は見つけません</li>
+          <li><b>意味のわかる確かめ</b>：取引先の担当者が、取引先の管理者だけの操作をできるか、といった権限の意味や、業務の流れの抜けは、わかりません（28.6）</li>
+          <li><b>届かない場所</b>：確かめた場所から届かないものは、確かめていません。届かないことは安全の証明ではなく、守りの手前で止められていることを示すだけです</li>
+          <li><b>直ったかどうかの判断</b>：版で照らす確かめでは、提供元が版の番号を変えずに修正を当てた場合に、直っていないように見えることがあります（28.7）</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「スキャンの結果が0件だったから、安全だ」は誤りです。0件は、決めた範囲に、決めた方法で、その日の情報で確かめた限りでは、当てはまるものが見つからなかった、という意味です（28.7、28.11）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のスキャンの結果</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">認証ありで初めて見えた「再起動待ち」</p>
+          <p>外部からの診断（B）は認証なし、内部からの診断（C）は、社内ファイルサーバーと出入口の機器を認証ありで行いました。診断用のアカウントは、担当者が「SCAN-」で始まる名前で作り、診断の土曜日だけ有効にして、終わった後に止め、パスワードを変えました。翌週の月曜日に、作業の日以外のログインがないことを記録で確かめました。複合機と録画機は、保守の業者に確かめたうえで、速さを落として認証なしで確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-16　あおば商事のスキャンの結果のうち、目立ったもの</caption>
+          <thead><tr><th scope="col">対象</th><th scope="col">スキャナーの指摘</th><th scope="col">気付いたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">本社のVPN装置（外から、認証なし）</th><td>版の表示から、修正済みのはずの既知の脆弱性に当てはまる</td><td>第13章の導入で、導入業者が翌日に修正を当てた製品。版の表示の読み方を28.7で確かめる</td></tr>
+          <tr><th scope="row">社内ファイルサーバー（中から、認証あり）</th><td>毎月の更新のうち一部が、当たっていない</td><td>更新は配られていたが、再起動を待つ状態のまま、修正が効いていなかった。認証なしでは見えなかった</td></tr>
+          <tr><th scope="row">営業所の防犯カメラの録画機（中から、認証なし）</th><td>機器のソフトウェアが、提供元が修正を公開した中程度の脆弱性に当てはまる版。管理の画面が暗号化されていない</td><td>脆弱性を管理するための一覧（13.1）の版と同じで、提供元の新しい版が出たことに気付いていなかった</td></tr>
+          <tr><th scope="row">本社の複合機（中から、認証なし）</th><td>管理の画面が、古い版のTLS（TLS 1.0）を受け付ける</td><td>28.4で、社員の端末の区画から届くとわかった画面</td></tr>
+          </tbody></table></div>
+          <p>スキャナーの指摘は、外部からが9件、内部からが34件でした。社長は「43件も問題があるのか」と驚きましたが、担当者は、「この数は、確かめる前の、道具の候補の数です。同じ原因のものもあれば、誤検知もあります。次は、一つずつ確かめてもらいます」と説明しました（28.7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脆弱性スキャナーは、版で照らす、応答で確かめる、設定を確かめる、中を読むなどの方法で、既知の脆弱性と設定の不備の候補を一覧にする</li>
+            <li>認証ありのスキャンは、入っている更新や設定の値を読めるため、認証なしでは見えない弱点が見え、誤検知も少なくなりやすい</li>
+            <li>診断用のアカウントは診断のためだけに作り、要る権限だけを付け、作業の日だけ有効にして、終わったら止めて秘密を変える</li>
+            <li>対象を止めるおそれのある確かめを外し、速さと同時の数を決め、スキャナーの情報を直前に更新する</li>
+            <li>スキャナーは未知の脆弱性、権限の意味、届かない場所を確かめない。0件は安全の証明ではない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脆弱性スキャナー<small>vulnerability scanner</small></dt><dd>対象に決まった型の問いかけを送り、応答や読み取った情報を既知の脆弱性の情報と照らして、当てはまりそうなものを一覧にする道具。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>認証ありのスキャン<small>credentialed / authenticated scan</small></dt><dd>診断用のアカウントでログインし、入っているソフトウェア、更新、設定の値を読んで確かめるスキャン。</dd></div>
+            <div class="terms__item"><dt>診断用のアカウント<small>scan account</small></dt><dd>認証ありの診断のためだけに作る、名前で診断用とわかり、要る権限だけを持ち、作業の日だけ有効なアカウント。<span class="terms__ref">→ 27.5を参照</span></dd></div>
+            <div class="terms__item"><dt>バナー<small>banner</small></dt><dd>サービスが接続の最初に返す挨拶の情報。製品名や版がわかることがあるが、修正が当たっているかはわからない。<span class="terms__ref">→ 11.5を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">認証ありのスキャンでなければ見つけにくいものとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>更新は配られたが再起動を待つ状態のまま、修正が効いていないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>インターネットから開いているポート</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>外から見えるWebサーバーの挨拶の情報</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　認証ありのスキャンは、当たっている更新の状態まで読みます。<a href="#auth">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">認証ありのスキャンでは、診断を早く終えるため、ふだん使っている管理者のアカウントを診断事業者に貸すのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　診断用のアカウントを、診断のためだけに作り、作業の日だけ有効にします。<a href="#auth">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">スキャンの前に決める設定として、最も適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>対象を止めるおそれのある確かめを、行わない設定にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>古い機器や回線の細い拠点は、速さを落とす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>スキャナーの情報は、前回の診断のときのまま使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　スキャナーの情報は、スキャンの直前に更新し、報告書に日付を書きます。<a href="#settings">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">スキャンの結果が0件であれば、その対象に脆弱性がないと言える。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　0件は、決めた範囲と方法とその日の情報で、当てはまるものが見つからなかったという意味です。<a href="#limits">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のスキャナーの指摘は、外部と内部で合わせて43件でした。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>この数は確かめる前の道具の候補の数で、同じ原因のものや誤検知があるので、一つずつ確かめてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>43件すべてが、すぐに直すべき問題である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>道具の結果は信じられないので、すべて無視してよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　道具の指摘は、確かめてから指摘になります（28.7）。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>CVEとCVSSの読み方：<a href="ch13-06.html">13.6 CVE・CWE・CVSS</a></li>
+              <li>パッチ管理と再起動：<a href="ch13-09.html">13.9 パッチ管理</a></li>
+              <li>テスト用のアカウントの決め方：<a href="ch27-05.html">27.5 攻撃対象環境の準備</a></li>
+              <li>スキャナーの使い方と技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>スキャナーは、機器とソフトウェアの既知の弱点を確かめます。Webアプリの中の弱点は、別の確かめ方が要ります。次の節では、Webアプリケーション診断を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Security Backporting Practice」（Red Hat Customer Portal、https://access.redhat.com/security/updates/backporting、2026年12月10日確認）：提供元が版の番号を変えずに古い版に修正を当てること（バックポート）があり、版の番号だけでは脆弱かどうかがわからないこと、見つけた部品の版の番号だけで判断するスキャンや監査の道具は誤検知を出すこと</li>
+            <li>「Penetration Testing」（AWS、https://aws.amazon.com/security/penetration-testing/、2026年12月10日確認）：自分の資産を含めてサービス妨害とその模擬を禁じること、サービス妨害の機能を持つ道具はその機能を止められなければ使ってはいけないこと</li>
+            <li>表28-14〜表28-16は、この本で整理したものです。CASEは、説明のための架空の会社の例で、指摘の件数も架空のものです。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-04.html"><small>PREV</small>28.4 ポートとサービスの確認</a>
+          <a class="next" href="ch28-06.html"><small>NEXT</small>28.6 Webアプリケーション診断</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

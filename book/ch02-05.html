@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.5 ファイルとディレクトリ | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ファイルとディレクトリの構造、ファイルの場所を表すパス、拡張子の役割と偽装の手口、隠しファイルが守りにならない理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.5 ファイルとディレクトリ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.5</span>
+        </div>
+        <h1 class="article-hero__title">ファイルとディレクトリ</h1>
+        <p class="article-hero__lead">ストレージの中のデータは、ファイルとディレクトリ（フォルダー）という形で整理されています。この節では、ファイルの置き場所の表し方と、ファイルの種類を表す拡張子の仕組み、そしてそれを悪用した手口を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#tree">ファイルとディレクトリの構造</a></li>
+            <li><a href="#path">ファイルの場所を表す「パス」</a></li>
+            <li><a href="#ext">拡張子と、その偽装</a></li>
+            <li><a href="#hidden">隠しファイルは、守りではない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="tree" aria-labelledby="h-tree">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tree">ファイルとディレクトリの構造</h2></div>
+        <div class="article-content">
+          <p><strong>ファイル</strong>は、文書、画像、プログラムなど、ひとまとまりのデータの単位です。<strong>ディレクトリ</strong>は、ファイルを入れておく入れ物で、WindowsやmacOSの画面では「フォルダー」と呼ばれます。ディレクトリの中に、さらにディレクトリを入れることもできます。</p>
+          <p>ディレクトリは、一番上の入れ物から枝分かれする木のような形で整理されています。一番上のディレクトリを<strong>ルート</strong>と呼びます。</p>
+
+          <h3 class="article-h3">ユーザーごとの置き場所</h3>
+          <p>OSは、ユーザーごとに、自分のファイルを置くためのディレクトリを用意しています。これを<strong>ホームディレクトリ</strong>と呼びます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-8　ルートとホームディレクトリの例</caption>
+              <thead>
+                <tr><th scope="col">OS</th><th scope="col">ルート</th><th scope="col">ホームディレクトリの例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Windows</th><td><code>C:\</code>（ドライブごとにある）</td><td><code>C:\Users\aoba-sato</code></td></tr>
+                <tr><th scope="row">macOS</th><td><code>/</code></td><td><code>/Users/aoba-sato</code></td></tr>
+                <tr><th scope="row">Linux</th><td><code>/</code></td><td><code>/home/aoba-sato</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>表の「aoba-sato」は説明のための架空のユーザー名です。OSやアプリのプログラムは、ホームディレクトリとは別の、決まった場所に置かれます。2.4で学んだ「プログラムの場所」を確かめる手がかりは、この決まりを利用しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="path" aria-labelledby="h-path">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-path">ファイルの場所を表す「パス」</h2></div>
+        <div class="article-content">
+          <p>ファイルの場所を、ディレクトリの名前をつなげて表したものを<strong>パス</strong>と呼びます。住所のようなものです。</p>
+          <p class="code-label">Windowsのパスの例</p>
+          <pre class="code"><code>C:\Users\aoba-sato\Documents\見積書_2026.xlsx</code></pre>
+          <p class="code-label">macOS・Linuxのパスの例</p>
+          <pre class="code"><code>/home/aoba-sato/Documents/mitsumori_2026.xlsx</code></pre>
+          <p>Windowsではディレクトリの区切りに「<code>\</code>」を、macOSやLinuxでは「<code>/</code>」を使います。</p>
+
+          <h3 class="article-h3">絶対パスと相対パス</h3>
+          <ul class="dot-list">
+            <li><b>絶対パス</b>：ルートから順にたどって表したパス。上の例がこれにあたります</li>
+            <li><b>相対パス</b>：今いるディレクトリを起点にして表したパス。たとえば、ホームディレクトリにいるときの「<code>Documents/mitsumori_2026.xlsx</code>」</li>
+          </ul>
+          <p>パスの考え方は、2.9のコマンドライン、第12章のWebアプリケーションへの攻撃（決められた場所の外のファイルを読ませる手口）を理解するときにも使います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ext" aria-labelledby="h-ext">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ext">拡張子と、その偽装</h2></div>
+        <div class="article-content">
+          <p>ファイル名の最後の「.」の後ろに付く文字を<strong>拡張子</strong>と呼びます。拡張子は、ファイルの種類を表す目印で、WindowsやmacOSは、拡張子を見て、そのファイルをどのアプリで開くかを決めます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-9　拡張子の例</caption>
+              <thead>
+                <tr><th scope="col">拡張子</th><th scope="col">種類</th><th scope="col">注意</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>.pdf</code>、<code>.jpg</code></th><td>文書、画像</td><td>開くアプリの脆弱性を突かれることはある</td></tr>
+                <tr><th scope="row"><code>.docx</code>、<code>.xlsx</code></th><td>文書作成・表計算ソフトのファイル</td><td>マクロ（自動処理の機能）を含む形式もある（第10章）</td></tr>
+                <tr><th scope="row"><code>.exe</code>、<code>.bat</code>、<code>.ps1</code></th><td>Windowsで実行できるプログラムや命令</td><td>開くと、プログラムとして動く</td></tr>
+                <tr><th scope="row"><code>.zip</code></th><td>複数のファイルをまとめて圧縮したもの</td><td>中に実行できるファイルが入っていることがある</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">拡張子が表示されていないと、だまされやすい</h3>
+          <p>Windowsのエクスプローラーは、初期設定では、よく知られた拡張子を表示しないことがあります。すると、「<code>請求書.pdf.exe</code>」という名前のプログラムが、「<code>請求書.pdf</code>」と表示されてしまいます。アイコンも文書のように見せかけることができるため、<span class="marker">文書だと思って開いたら、プログラムが動いた</span>ということが起こります。</p>
+          <p>このため、拡張子を表示する設定にしておくと、偽装に気付きやすくなります。会社の端末では、組織が設定を管理していることがあります。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>アイコンが文書の形をしていれば、そのファイルは文書だ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>アイコンは見せかけられます。拡張子まで確かめ、送り主に心当たりのないファイルは開かないことが大切です。不審な添付ファイルの見分け方は、第7章で学びます。</p></div>
+            </div>
+          </div>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">見積書の名前をしたプログラム</p>
+              <p>営業部の社員のもとに、取引先を名乗るメールで「見積書」という添付ファイルが届きました。社員は、情報システム担当者が全端末で拡張子を表示する設定にしていたため、ファイル名の最後が「<code>.exe</code>」になっていることに気付きました。</p>
+              <p>社員はファイルを開かずに担当者に報告しました。担当者は、同じメールを受け取った社員がいないかを確かめ、全社に注意を呼びかけました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="hidden" aria-labelledby="h-hidden">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-hidden">隠しファイルは、守りではない</h2></div>
+        <div class="article-content">
+          <p>OSには、ファイルを通常の画面に表示しない<strong>隠しファイル</strong>の仕組みがあります。Windowsではファイルに「隠しファイル」という属性を付け、macOSやLinuxでは名前を「<code>.</code>」で始めると、通常は表示されません。設定ファイルなど、普段は触る必要のないファイルを見えにくくするための仕組みです。</p>
+          <p>しかし、隠しファイルは、表示の設定を変えれば誰でも見られます。<span class="marker">見えにくくすることと、見られないように守ることは違います</span>。ファイルを守るには、2.6で学ぶアクセス権や、第6章で学ぶ暗号化を使います。</p>
+
+          <h3 class="article-h3">一時ファイルの置き場所にも注意する</h3>
+          <p>ダウンロードしたファイルや、メールの添付ファイルを開いたときの一時的なファイルは、決まったディレクトリに置かれます。不正なプログラムが、こうした場所から動くこともあります。2.4で学んだように、プロセスの元のファイルがどこにあるかは、大切な手がかりです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ファイルはデータの単位、ディレクトリはファイルの入れ物で、ルートから木のように枝分かれしている</li>
+            <li>パスはファイルの住所で、絶対パスと相対パスがある。区切りはWindowsが「\」、macOSとLinuxが「/」</li>
+            <li>拡張子はファイルの種類の目印で、OSは拡張子で開くアプリを決める</li>
+            <li>拡張子が表示されないと、プログラムを文書に見せかける偽装にだまされやすい</li>
+            <li>隠しファイルは見えにくくするだけで、守りにはならない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ディレクトリ（フォルダー）</dt><dd>ファイルを入れておく入れ物。一番上のものをルートと呼ぶ。</dd></div>
+            <div class="terms__item"><dt>ホームディレクトリ</dt><dd>OSがユーザーごとに用意する、自分のファイルの置き場所。</dd></div>
+            <div class="terms__item"><dt>パス</dt><dd>ファイルの場所を、ディレクトリの名前をつなげて表したもの。絶対パスと相対パスがある。</dd></div>
+            <div class="terms__item"><dt>拡張子</dt><dd>ファイル名の最後の「.」の後ろに付く、ファイルの種類の目印。偽装されることがある。<span class="terms__ref">→ 第7章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>隠しファイル</dt><dd>通常の画面に表示されないファイル。設定を変えれば見られるため、守りにはならない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「<code>/home/aoba-sato/Documents/report.txt</code>」のように、ルートから順にたどって表したパスを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>絶対パス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>相対パス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>拡張子</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ルートの「/」から始まっているので、絶対パスです。<a href="#path">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">メールに「<code>請求書.pdf.exe</code>」という名前のファイルが添付されていました。このファイルについて正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>「.pdf」が含まれているので、PDFの文書である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>アイコンが文書の形なら、開いても安全である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>最後の拡張子が「.exe」なので、開くとプログラムとして動く。開かずに報告する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ファイルの種類は、最後の拡張子で決まります。文書に見せかけたプログラムの典型的な例です。<a href="#ext">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイルを隠しファイルにしておけば、ほかの人に中身を見られることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　隠しファイルは表示の設定を変えれば誰でも見られます。守るには、アクセス権や暗号化を使います。<a href="#hidden">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">拡張子を表示する設定にしておく理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>文書に見せかけたプログラムなどの偽装に気付きやすくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ファイルの読み込みが速くなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ファイルが自動的に暗号化される</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　拡張子が表示されないと、「請求書.pdf.exe」が「請求書.pdf」に見えてしまいます。<a href="#ext">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>不審なURLと添付ファイル：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>マクロを使ったマルウェアの感染経路：第10章「マルウェア」</li>
+              <li>決められた場所の外のファイルを読ませる攻撃：第12章「Webアプリケーション攻撃」</li>
+            </ul>
+            <p>隠すことは守りになりません。次の節では、ファイルを本当に守る仕組みである、ファイルシステムとアクセス権を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>エクスプローラーで拡張子を表示するかどうかの初期設定は、Windowsの版や組織の設定によって異なる場合があります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-04.html"><small>PREV</small>2.4 プロセスとサービス</a>
+          <a class="next" href="ch02-06.html"><small>NEXT</small>2.6 ファイルシステムとアクセス権</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

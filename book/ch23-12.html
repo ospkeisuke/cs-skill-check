@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.12 セキュリティ監視の評価指標 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="監視が働いているかを測る指標を学びます。NIST SP 800-55 Vol. 1の考え方、気付くまで・判断を始めるまでの時間、届いている記録とシナリオの覆い方、知らせを閉じた理由の割合、見逃しの確かめ、数えやすい数だけを追う落とし穴、経営層への報告の仕方を確かめ、あおば商事の監視の指標と章全体を振り返ります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.12 セキュリティ監視の評価指標</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.12</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティ監視の評価指標</h1>
+        <p class="article-hero__lead">23.1で、相談先の月次の報告には「知らせ約1,200件、うち連絡3件」とだけありました。この数が多いのか少ないのか、監視が働いているのかは、この数だけではわかりません。この節では、監視が働いているかを測る指標を学び、最後に章全体を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">何のために測るか</a></li>
+            <li><a href="#measures">主な指標</a></li>
+            <li><a href="#report">測って、報告して、直す</a></li>
+            <li><a href="#aoba">あおば商事の監視の指標</a></li>
+            <li><a href="#review">章の振り返り：監視で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">何のために測るか</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-55 Vol. 1「Measurement Guide for Information Security」（2024年12月、2008年のRev. 1を置き換え）は、組織が、今の方針、手順、対策が十分かを確かめるための指標を作り、優先順位を付けて選び、評価する方法を示しています。指標には、数で表すもの（定量）と、段階や言葉で表すもの（定性）があります。</p>
+          <p>監視の指標は、<span class="marker">「この監視で、どのシナリオに、どれだけ早く気付けるか」に答えるために測ります</span>。知らせの件数は数えやすいですが、それだけでは、気付けているのか、見逃しているのかはわかりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="measures" aria-labelledby="h-measures">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-measures">主な指標</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表23-25　監視の主な指標</caption>
+          <thead><tr><th scope="col">指標</th><th scope="col">測るもの</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">気付くまでの時間</th><td>出来事が起きてから、知らせが出る、または人が気付くまで。MTTD（Mean Time to Detect）と呼ばれることがある</td><td>本物の事故は少ない。演習や無害な操作の確かめ（23.7）でも測る</td></tr>
+          <tr><th scope="row">判断を始めるまでの時間</th><td>知らせが出てから、人が見極めを始めるまで。重さごと</td><td>重さごとの決めた時間（表23-24）を守れた割合で見る</td></tr>
+          <tr><th scope="row">記録が届いている割合</th><td>記録の設計表の出どころのうち、決めた間隔で届いているもの（23.3）</td><td>届かなかった時間の合計も見る</td></tr>
+          <tr><th scope="row">シナリオの覆い方</th><td>監視の対応表のシナリオのうち、記録・ルール・見る人・手順がそろっている行。ATT&amp;CKの技術との対応（23.7）</td><td>そろっていても、働くかは確かめが要る</td></tr>
+          <tr><th scope="row">閉じた理由の割合</th><td>正しい検知、認められた作業、誤検知、判断できないの割合（23.8）</td><td>誤検知が多いルールと、直した結果を一緒に見る</td></tr>
+          <tr><th scope="row">見逃しの確かめの結果</th><td>無害な操作や演習で起こした出来事のうち、知らせが出て、決めた人に届いた割合</td><td>見逃しは起きても数えられないため、確かめて測る</td></tr>
+          </tbody></table></div>
+          <p>インシデントの対応から復旧までの時間（MTTRなど）は、第24章で扱います。指標を、リスクの指標（KRI）や目標（KPI）として経営の判断に使う方法は、第41章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>知らせの件数が減れば、監視はよくなっている。閉じるまでの時間が短いほど、よい監視だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>件数は、記録が届かなくなっても、ルールを止めても減ります。閉じる時間だけを目標にすると、確かめずに閉じることが増えます。件数や時間は、記録が届いている割合、閉じた理由、見逃しの確かめの結果と組み合わせて見ます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">測って、報告して、直す</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>同じ数を、同じ間隔で</b>：22.12で学んだとおり、毎回同じ指標を、同じ間隔で報告すると、変化がわかる</li>
+          <li><b>数と一緒に、何をしたかを書く</b>：「誤検知の多いルールAB-01の対象を絞った」「届かなかった出どころの原因を直した」</li>
+          <li><b>経営層には、業務の言葉で</b>：「緊急の知らせに、平均何分で担当者がつながったか」「シナリオのうち、気付けるものがいくつあるか」</li>
+          <li><b>確かめを予定に入れる</b>：ルールの確かめ、止まったときの訓練（22.7）、演習（第30章）を、年の予定に入れる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の監視の指標</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「知らせ約1,200件」の代わりに報告すること</p>
+          <p>担当者は、相談先と、四半期ごとの見直しで確かめる指標を、次の表のように決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-26　あおば商事の監視の指標（四半期ごと）</caption>
+          <thead><tr><th scope="col">指標</th><th scope="col">測り方</th><th scope="col">目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">緊急の知らせに、担当者か総務部長がつながるまで</th><td>相談先の電話の記録</td><td>30分以内</td></tr>
+          <tr><th scope="row">高の知らせの見極めを始めるまで</th><td>相談先の画面の記録</td><td>営業時間内は2時間以内（表23-24）</td></tr>
+          <tr><th scope="row">記録が届いている割合</th><td>記録の設計表の出どころごとの、届かなかった時間</td><td>届かなかった出どころは、すべて原因を書く</td></tr>
+          <tr><th scope="row">監視の対応表の行がそろっている割合</th><td>表22-4のシナリオごとに、記録・ルール・見る人・手順</td><td>四半期ごとに一行ずつ増やす</td></tr>
+          <tr><th scope="row">閉じた理由の割合</th><td>四つの分け方ごとの件数と、誤検知の多いルール</td><td>誤検知の多い上位三つのルールに、直した内容を書く</td></tr>
+          <tr><th scope="row">見逃しの確かめ</th><td>AB-01〜AB-05を、検証用の環境とテスト用のアカウントで半年ごとに起こす</td><td>すべて知らせが出て、決めた人に届く</td></tr>
+          </tbody></table></div>
+          <p>担当者は、表22-4のシナリオごとに、記録、ルール、見る人、見た後の手順を書いた「監視の対応表 第1版」と、この表を一枚にまとめ、社長と部長たちに説明しました。社長は、監視の対応表、自動で行ってよい操作の表（表23-12）、分担と連絡の表（表23-23、表23-24）を会社の決まりにすることと、新しく送る記録の費用を承認しました。</p>
+          <p>社長は言いました。「全部送って、たくさん知らせが来れば安心だと思っていた。大事なのは、何に気付きたいかを決めて、それに気付けるかを確かめ続けることなんだな。そして、決めるのはうちの仕事なんだな」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：監視で決めること</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表23-27　監視で決めることと、あおば商事が決めたこと</caption>
+          <thead><tr><th scope="col">監視の問い</th><th scope="col">決めること</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何に気付きたいか</th><td>シナリオごとの、記録・規則・見る人・手順</td><td>三つの場面のたどり、監視の対応表</td><td>23.1</td></tr>
+          <tr><th scope="row">どの記録に残るか</th><td>答えられる問いと、初めの設定で残らないもの</td><td>監査の設定（端末の設定の基準 第3版）、DHCPの記録</td><td>23.2</td></tr>
+          <tr><th scope="row">どう集めるか</th><td>集め方、正規化、届かない記録の知らせ、量</td><td>区画の間の拒否とサーバーへの許可、メールとIdPとSaaSの取り込み</td><td>23.3</td></tr>
+          <tr><th scope="row">時刻をどうそろえるか</th><td>時刻の階層と、書き方</td><td>出入口の機器を時刻の元に、UTCで保存して日本時間で表示</td><td>23.4</td></tr>
+          <tr><th scope="row">どこで結び付けるか</th><td>SIEMの働きと、外部に任せるときに確かめること</td><td>相談先のSIEMを自社でも読む、ルールの一覧、XDRは見送り</td><td>23.5</td></tr>
+          <tr><th scope="row">何を自動にするか</th><td>材料を集める作業と、承認が要る操作</td><td>自動で行ってよい操作の表</td><td>23.6</td></tr>
+          <tr><th scope="row">どう見つけるか</th><td>ルールの型と書く項目、確かめ方</td><td>AB-01〜AB-05</td><td>23.7</td></tr>
+          <tr><th scope="row">間違いとどう付き合うか</th><td>閉じた理由、例外、届け方</td><td>約1,900件の仕分け</td><td>23.8</td></tr>
+          <tr><th scope="row">ふだんとの違い</th><td>ベースラインと業務の予定</td><td>書き換えの量のルール、業務の予定表</td><td>23.9</td></tr>
+          <tr><th scope="row">外の情報をどう使うか</th><td>IOCとTTP、TLP、期限</td><td>過去1年の照らし合わせと「該当なし」の記録</td><td>23.10</td></tr>
+          <tr><th scope="row">誰が見て、誰が決めるか</th><td>SOCの役割と、自社に残る仕事</td><td>分担の表、重さと連絡の表</td><td>23.11</td></tr>
+          <tr><th scope="row">働いているか</th><td>指標と報告</td><td>四半期ごとの監視の指標</td><td>23.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>監視の指標は、どのシナリオに、どれだけ早く気付けるかに答えるために測る。NIST SP 800-55 Vol. 1は、指標を作り、選び、評価する方法を示している</li>
+            <li>気付くまでの時間、判断を始めるまでの時間、記録が届いている割合、シナリオの覆い方、閉じた理由の割合、見逃しの確かめの結果を組み合わせて見る</li>
+            <li>知らせの件数や閉じる時間だけを追うと、記録が届かなくなっても、確かめずに閉じても、よく見えてしまう</li>
+            <li>同じ数を同じ間隔で、何をしたかと一緒に、経営層には業務の言葉で報告し、確かめを年の予定に入れる</li>
+            <li>監視は、何に気付きたいかを決め、集め、そろえ、見つけ、判断し、それが働くかを確かめ続けることである</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>評価指標<small>measure, metric</small></dt><dd>対策や仕組みが十分かを確かめるために、数や段階で表すもの。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>気付くまでの時間<small>Mean Time to Detect：MTTD</small></dt><dd>出来事が起きてから、知らせが出る、または人が気付くまでの時間。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>シナリオの覆い方<small>coverage</small></dt><dd>シナリオや攻撃の技術のうち、記録・ルール・見る人・手順がそろっているものの割合。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>監視の対応表 第1版</dt><dd>あおば商事が、シナリオごとに記録、ルール、見る人、見た後の手順を書いてまとめた表。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">相談先の月次の報告で知らせの件数が前の月より減っていれば、監視はよくなったと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　件数は、記録が届かなくなっても、ルールを止めても減ります。ほかの指標と組み合わせて見ます。<a href="#measures">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">見逃しを測る方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>無害な操作や演習で出来事を起こし、知らせが出て決めた人に届いた割合を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>知らせが出なかった日の数を数える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>誤検知の件数を数える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　見逃しは起きても数えられないため、自分から起こして確かめます。<a href="#measures">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">経営層への監視の報告として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>毎回違う指標を、思いついたときに報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>知らせの件数だけを、毎月報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>同じ指標を同じ間隔で、何をしたかと一緒に、業務の言葉で報告する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　同じ数を同じ間隔で報告すると、経営層は変化を見て、次の判断ができます。<a href="#report">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">社長が「全部のログを送って、たくさん知らせが来れば安心だ」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>社長の言うとおりで、知らせが多いほど安全である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>何に気付きたいかをシナリオで決め、必要な記録とルールと見る人と手順をそろえ、気付けるかを指標と確かめで測り続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>監視は相談先の仕事なので、会社は何も決めなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　監視は、記録の量ではなく、気付きたいことから組み立て、働くかを確かめ続けることです。<a href="#review">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>同じ数を同じ間隔で報告する：第22章 22.12「経営層への設計説明」</li>
+              <li>インシデントの対応と、対応の時間の指標：第24章「インシデントレスポンス」</li>
+              <li>演習で検知のすき間を測る：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+              <li>KPI・KRI：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>これで第23章の各節は終わりです。章末ページで第23章を振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-55 Vol. 1 Measurement Guide for Information Security: Volume 1 — Identifying and Selecting Measures」（NIST、2024年12月、https://csrc.nist.gov/pubs/sp/800/55/v1/final）：今の方針、手順、対策が十分かを確かめる指標の作り方、優先順位の付け方と評価、定量と定性。SP 800-55 Rev. 1（2008年7月）を置き換えたこと</li>
+            <li>MTTDなどの呼び方は、一般的に使われる名前として示しています。表23-25〜表23-27は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-11.html"><small>PREV</small>23.11 SOCの役割</a>
+          <a class="next" href="ch23-summary.html"><small>NEXT</small>第23章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

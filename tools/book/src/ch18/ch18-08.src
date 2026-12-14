@@ -1,0 +1,121 @@
+@chapter 18|クラウドセキュリティ|4|第4部 防御技術を身につける
+@no 18.8
+@file ch18-08.html
+@title CSPM・CWPP・CNAPP
+@desc クラウドの設定と動いているものを自動で確かめる仕組みを学びます。設定がずれていく理由、設定を基準と照らし合わせるCSPMとCISのベンチマーク、仮想サーバーやコンテナを守るCWPP、両方をまとめて攻撃の道筋で優先順位を付けるCNAPP、入れた後に決める持ち主と例外の扱いを確かめます。
+@lead ここまでの節で、権限、公開、ネットワーク、鍵、記録、シークレットについて、あるべき設定を決めてきました。しかし、クラウドの設定は、画面やコードから誰でもすぐに変えられ、事業者の機能も変わり続けます。決めた設定が今も守られているかを、人の目だけで確かめ続けることはできません。この節では、それを自動で確かめる仕組みの種類と、使うときの考え方を学びます。
+@prev ch18-07.html|18.7 シークレット管理
+@next ch18-09.html|18.9 SaaSのセキュリティ
+@checked 2026年12月8日
+
+== drift | 設定は、少しずつずれていく
+<p>14.9では、端末の設定が基準から少しずつずれていく<strong>構成のずれ</strong>を学びました。クラウドでは、ずれはもっと速く起きます。</p>
+<ul class="dot-list">
+<li>委託先、自社の担当者、配備の仕組みなど、設定を変える人と仕組みが多い</li>
+<li>画面の数回の操作で、保存先を公開したり、ポートを開けたりできる</li>
+<li>検証や障害の対応のための一時的な変更が、戻されずに残る</li>
+<li>事業者が機能や初めの設定を変える（4.9の総務省のガイドラインの事例）</li>
+</ul>
+<p>CSAの2026年の調査で、設定の誤りと不十分な変更管理が上位に入っているのも（18.1）、この速さのためです。確かめる対象は二つあります。一つは、クラウドの<b>設定</b>そのもの（権限、公開、ネットワーク、記録）です。もう一つは、その上で<b>動いているもの</b>（仮想サーバーやコンテナの中のOS、ソフトウェア、プロセス）です。</p>
+
+== cspm | CSPM：設定を、基準と照らし合わせる
+<p><strong>CSPM</strong>（Cloud Security Posture Management）は、クラウドのリソースの設定を自動で読み取り、決めた基準と照らし合わせて、外れているものを知らせる仕組みです。Microsoftは、クラウドのリソースのセキュリティの状態を確かめ、よくするものと説明しています。多くの製品は、端末に入れるエージェントを使わず、クラウドのAPIで設定を読み取ります。</p>
+<p>照らし合わせる基準には、公開されたものを使えます。14.9で使ったCISのベンチマークには、クラウドの土台の設定の基準があり、確認時点では、Amazon Web Services Foundations（7.1.0）、Microsoft Azure Foundations（7.0.0）、Google Cloud Platform Foundation（5.0.1）が公開されています。事業者も、自社のクラウドのための基準（MicrosoftのMicrosoft cloud security benchmark、AWSのAWS Security Hub CSPMの基礎的なベストプラクティスなど）を用意しています。</p>
+<div class="table-wrap"><table>
+<caption>表18-15　CSPMが確かめる設定の例</caption>
+<thead><tr><th scope="col">分類</th><th scope="col">確かめる例</th><th scope="col">関連する節</th></tr></thead>
+<tbody>
+<tr><th scope="row">アカウントとID</th><td>最上位の管理者に多要素認証があるか、アクセスキーがないか。長く使われていないIDや鍵がないか</td><td>18.1、18.2、18.7</td></tr>
+<tr><th scope="row">公開</th><td>保存先の公開を禁止する設定が有効か。誰でも読める保存先がないか</td><td>18.3</td></tr>
+<tr><th scope="row">ネットワーク</th><td>SSHやリモートデスクトップのポートが、どこからでも開いていないか。データベースがインターネットから届かないか</td><td>18.4</td></tr>
+<tr><th scope="row">暗号化と鍵</th><td>保存時の暗号化が有効か。利用者が管理する鍵の権限が広すぎないか</td><td>18.5</td></tr>
+<tr><th scope="row">記録</th><td>すべての地域の管理の操作の記録が有効か。記録の保存先が守られているか</td><td>18.6</td></tr>
+</tbody></table></div>
+<p>CSPMは、見つけた外れを一覧にし、点数（Microsoftのセキュアスコアなど）で全体の状態を示します。Microsoftは、基礎的なCSPMの機能を無料で提供し、攻撃の道筋の分析などの機能を有料のプランで提供しています。</p>
+<figure class="figure figure--image" data-img="images/ch18/ch18-08-patrol.png">
+<figcaption><span>図18-6</span>扉と窓を点検する巡回と、部屋の中の見張り</figcaption>
+<div class="figure__ph" role="img" aria-label="ビルの断面図。左側では、点検表を持った巡回の係が、廊下を歩きながら、各階の扉の鍵と窓の閉まり具合を一つずつ確かめていて、開いている窓に印を付けている。右側では、各部屋の中に見張りの係がいて、部屋の中で動く人や荷物を見ている。中央の管理室では、係が両方からの報告を一つの大きな画面にまとめて見ている。"><span class="en">IMAGE</span>画像準備中：ch18-08-patrol.png</div>
+<p class="figure__note">CSPMは扉と窓（設定）を点検表で確かめる巡回、CWPPは部屋の中（動いているもの）の見張り、CNAPPは両方の報告をまとめて見る管理室にたとえられます。</p>
+</figure>
+
+== cwpp | CWPP：動いているものを守る
+<p><strong>CWPP</strong>（Cloud Workload Protection Platform）は、クラウドで動く<b>ワークロード</b>（仮想サーバー、コンテナ、保存先、データベース、サーバーレスの関数など）を、脅威から守る仕組みです。Microsoftは、Defender for Cloudの説明で、こうしたワークロードを脅威から守るものとしています。</p>
+<div class="table-wrap"><table>
+<caption>表18-16　CWPPの主な機能</caption>
+<thead><tr><th scope="col">機能</th><th scope="col">内容</th><th scope="col">関連する節</th></tr></thead>
+<tbody>
+<tr><th scope="row">脆弱性の確認</th><td>仮想サーバーやコンテナのイメージの中の、更新されていないOSやソフトウェアを見つける</td><td>第13章</td></tr>
+<tr><th scope="row">サーバーの検知と対応</th><td>サーバーの中の不審なプロセスやマルウェアを検知し、隔離する。EDR（14.3）をサーバーに広げたもの</td><td>14.3</td></tr>
+<tr><th scope="row">動いている間の守り</th><td>コンテナやKubernetesの中で、いつもと違う動きを検知する</td><td>第21章</td></tr>
+<tr><th scope="row">保存先やデータベースの脅威の検知</th><td>保存先へのマルウェアのアップロード、機密のデータの漏えいの兆し、署名付きのURLの悪用などを知らせる</td><td>18.3、12.8</td></tr>
+</tbody></table></div>
+<p>CSPMが「扉が閉まっているか」を確かめるのに対して、CWPPは「中に入り込んだものがいないか」を見ます。<span class="marker">設定が正しくても、サーバーの中のソフトウェアの脆弱性から入られることはある</span>ため、両方が必要です。</p>
+
+== cnapp | CNAPP：まとめて見て、道筋で順位を付ける
+<p><strong>CNAPP</strong>（Cloud-Native Application Protection Platform）は、クラウドで動くアプリケーションを、作るときから動かすときまで守るために、複数の仕組みをまとめたものです。Microsoftは、Defender for CloudをCNAPPとして説明し、CSPM、開発の段階のセキュリティ（コードや設定のファイルの誤り、漏れたシークレットなど）、CWPPの三つを中心の要素としています。</p>
+<p>まとめることの利点は、ばらばらの知らせを<b>つなげて</b>見られることです。「インターネットから届く」「更新されていない脆弱性がある」「強い役割が付いている」「機密のデータに届く」という四つの知らせは、一つずつでは中程度でも、同じサーバーに重なれば、攻撃者がたどる一本の道になります。この考え方は、13.10の優先順位の付け方（悪用の状況、外から届くか、資産の重要さを重ねる）をクラウドに広げたものです。</p>
+<p>一方で、CNAPPは多くの機能を持つため、費用も運用の手間もかかります。開発の段階の確認は、自社で開発をしない会社では、委託先の仕組みで行うことになります（第21章）。会社の規模とクラウドの使い方に合わせて、事業者が用意する基本の機能から始め、必要なものを足していくのが現実的です。</p>
+
+== operate | 入れた後に、決めること
+<p>CSPMを初めて動かすと、多くの外れが一度に見つかるのが普通です。仕組みは、その設定が意図したものかどうかを知りません。入れた後に、次のことを決めておきます。</p>
+<ol class="steps">
+<li><div><b>順位を付ける</b><span>外から届くか、データの重要さ、権限の強さで順位を付け、上から直します。全部を一度に直そうとしません。</span></div></li>
+<li><div><b>持ち主を決める</b><span>外れごとに、誰が直すかを決めます。委託先が直すものは、18.1の三者の分担表に沿って依頼し、直ったことを確かめます。</span></div></li>
+<li><div><b>例外を記録する</b><span>意図した公開などの例外は、理由、期限、承認した人を記録し、知らせから外します（13.9の例外の一覧）。記録のない例外は認めません。</span></div></li>
+<li><div><b>自動の修正は慎重に</b><span>外れを自動で直す機能もありますが、業務に必要な設定まで戻して止めてしまうことがあります。記録だけの段階で試してから使います（15.4、17.9）。</span></div></li>
+</ol>
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">47件の外れを、誰が直すか</p>
+<p>担当者は、Webサイトのクラウドの事業者が用意するCSPMの基本の機能を、本番、検証、記録の三つのアカウントで有効にし、CISのベンチマークを基準に選びました。最初の確認で47件の外れが見つかりました。相談先と順位を付けると、急いで直すものは5件で、検証のアカウントの仮想サーバーにSSHのポートが開いたままだったこと、使われていない古い鍵が残っていたことなどでした。</p>
+<p>外れごとに、三者の分担表で直す人を決め、制作会社が直すものは、毎月の報告（13.7の確認票）で直ったことを報告してもらうことにしました。CDNを通る入口の公開のように意図したものは、理由と見直す日を書いて例外の一覧に入れました。自動の修正は、まだ使わないことにしました。</p>
+<p>Webアプリのサーバーには、14.3で入れたEDRのサーバー向けの契約を加え、相談先の24時間の監視の対象にしました。CNAPPの製品は、今のクラウドの使い方では費用に見合わないと判断し、二つめのIaaSを使うことになったら見直すことにしました（18.10）。外れの件数の推移は、四半期ごとの相談先との見直しで確かめます。</p>
+</div></div>
+
+@summary
+- クラウドの設定は、多くの人と仕組みが変え、事業者の機能も変わるため、端末より速くずれる。設定と、動いているものの両方を確かめる
+- CSPMは、クラウドの設定をAPIで読み取り、CISのベンチマークや事業者の基準と照らし合わせて、外れを知らせる
+- CWPPは、仮想サーバー、コンテナ、保存先、データベースなどのワークロードを、脆弱性、マルウェア、いつもと違う動きから守る
+- CNAPPは、CSPM、開発の段階の確認、CWPPをまとめ、重なった知らせを攻撃の道筋として見て、優先順位を付ける
+- 入れた後は、順位、直す人、例外の記録、自動の修正の扱いを決める。基本の機能から始め、使い方に合わせて足す
+
+@keywords
+CSPM|Cloud Security Posture Management|クラウドのリソースの設定を自動で読み取り、基準と照らし合わせて、外れを知らせる仕組み。|
+CWPP|Cloud Workload Protection Platform|仮想サーバー、コンテナ、保存先などのワークロードを、脅威から守る仕組み。|→ 第21章で詳しく
+CNAPP|Cloud-Native Application Protection Platform|CSPM、開発の段階の確認、CWPPなどをまとめて、クラウドのアプリケーションを作るときから動かすときまで守る仕組み。|→ 第21章で詳しく
+CISのベンチマーク（クラウド）|CIS Foundations Benchmarks|CISが公開する、主なクラウドの土台の設定の基準。|
+攻撃の道筋の分析|attack path analysis|外から届く、脆弱性、強い権限、機密のデータなどの知らせを重ね、攻撃者がたどる道として優先順位を付けること。|→ 第29章で詳しく
+
+@quiz
+Q 選択 b | クラウドの設定が、端末より速くずれやすい理由として、最も適切なものはどれですか。
+- クラウドの設定は、一度決めると誰も変えられないから
+- 委託先や配備の仕組みなど設定を変える人が多く、数回の操作で公開や開放ができ、事業者の機能も変わるから
+- クラウドには、設定という考え方がないから
+E #drift|Section 01|変える人と仕組みが多く、変更が速いため、ずれも速く起きます。
+Q 組み合わせ a | 次の仕組みと役割の組み合わせとして、正しいものはどれですか。<br>① CSPM　② CWPP　③ CNAPP
+- ① 設定を基準と照らし合わせる　② 動いているワークロードを脅威から守る　③ 複数の仕組みをまとめ、重なった知らせで順位を付ける
+- ① 動いているワークロードを脅威から守る　② 設定を基準と照らし合わせる　③ シークレットを保管する
+- ① 複数の仕組みをまとめる　② シークレットを保管する　③ 設定を基準と照らし合わせる
+E #cnapp|Section 04|CSPMは扉と窓の点検、CWPPは部屋の中の見張り、CNAPPは両方をまとめて見る管理室にたとえられます。
+Q 正誤 b | CSPMで設定の外れがなくなれば、仮想サーバーの中のソフトウェアの脆弱性から入られることはない。
+- 正しい
+- 誤り
+E #cwpp|Section 03|設定が正しくても、サーバーの中の脆弱性やマルウェアは残ります。CWPPの守りも必要です。
+Q ケース c | CSPMを初めて動かしたところ、47件の外れが見つかりました。最も適切な進め方はどれですか。
+- すべての外れを、自動の修正の機能で一度に直す
+- 件数が多いので、CSPMを止める
+- 外から届くか、データの重要さ、権限の強さで順位を付け、直す人を決め、意図した例外は理由と期限を記録する
+E #operate|Section 05|仕組みは意図を知りません。順位、持ち主、例外の記録を決めて進めます。自動の修正は業務を止めることがあります。
+
+@nextbox
+- 端末の設定の基準と構成のずれ：<a href="ch14-09.html">14.9 セキュリティベースライン</a>
+- 脆弱性の優先順位付け：<a href="ch13-10.html">13.10 脆弱性の優先順位付け</a>
+- コンテナ、Kubernetes、Infrastructure as Codeの確認：第21章「DevSecOps」
+CSPMが確かめるのは、主にIaaSやPaaSの設定です。あおば商事の情報の多くは、顧客管理や受注管理のSaaSの中にあります。次の節では、SaaSの設定をどう決めて保つか、会社が知らないSaaSにどう向き合うかを学びます。
+
+@sources
+- 「Microsoft Defender for Cloud Overview」（Microsoft Learn、2026年8月10日更新、https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction）：CNAPPとしての説明と三つの中心の要素（CSPM、DevSecOps、CWPP）、CSPMがクラウドのリソースのセキュリティの状態を確かめてよくすること、CWPPが仮想サーバー・コンテナ・保存先・データベース・サーバーレスの関数を脅威から守ること、基礎的なCSPMが無料であること、セキュアスコア、攻撃の道筋の分析、Microsoft cloud security benchmark、保存先の脅威の検知
+- 「CIS Benchmarks」（Center for Internet Security、2026年12月8日確認、https://www.cisecurity.org/cis-benchmarks）：Amazon Web Services Foundations（7.1.0）、Microsoft Azure Foundations（7.0.0）、Google Cloud Platform Foundation（5.0.1）の公開
+- 「Blocking public access to your Amazon S3 storage」（Amazon S3 User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html）：AWS Security Hub Foundational Security Best Practicesの管理項目（S3.8）
+- 「Infrastructure security in Amazon VPC」（Amazon VPC User Guide、AWS、2026年12月8日確認、https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html）：AWS Security Hub CSPMで意図しないネットワークの届き方を確かめること
+- 「Top Threats to Cloud Computing Survey Report 2026」の公表（Cloud Security Alliance、2026年8月13日、https://cloudsecurityalliance.org/press-releases/2026/08/13/ai-emerges-as-an-attack-enabler-and-target-in-csa-2026-top-threats-report）
+- CASEは、説明のための架空の会社の例です。件数は説明のための架空の数です。

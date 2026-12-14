@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.5 APIの仕組み | 第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="プログラムどうしが機能やデータをやり取りするAPIの仕組み、Web APIのやり取りとJSON、REST以外も含むAPIの種類、APIキーやアクセストークン、連携アプリの管理、APIを守るときの考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch04-index.html">第4章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch04-index.html">第4章 Webとクラウドの基礎</a></li>
+          <li aria-current="page">4.5 APIの仕組み</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第4章 Webとクラウドの基礎</span>
+          <span class="article-hero__no">SECTION 4.5</span>
+        </div>
+        <h1 class="article-hero__title">APIの仕組み</h1>
+        <p class="article-hero__lead">スマートフォンの天気のアプリは、画面を表示するためのデータを、インターネットの向こうのサーバーから受け取っています。クラウドサービスどうしが顧客の情報を自動でやり取りすることもあります。このようなプログラムどうしのやり取りの窓口がAPIです。この節では、APIの仕組みと、画面とは別の入口としての守り方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">APIとは</a></li>
+            <li><a href="#webapi">Web APIのやり取り</a></li>
+            <li><a href="#auth">APIの利用者を確かめる</a></li>
+            <li><a href="#risk">APIは、画面とは別の入口</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">APIとは</h2></div>
+        <div class="article-content">
+          <p><strong>API</strong>（Application Programming Interface）は、あるプログラムの機能やデータを、ほかのプログラムが使うための決まった窓口です。窓口の使い方（何を頼めて、何が返ってくるか）が決まっているので、使う側は、相手の中の作りを知らなくても機能を利用できます。</p>
+          <p>APIは、Webだけのものではありません。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-12　いろいろな場所にあるAPI</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">内容</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">OSのAPI</th><td>OSが、アプリにファイルの読み書きや通信などの機能を提供する窓口（<a href="ch02-03.html">2.3</a>）</td><td>アプリがファイルを保存する</td></tr>
+          <tr><th scope="row">ライブラリのAPI</th><td>プログラムの部品（ライブラリ）が、ほかのプログラムに機能を提供する窓口</td><td>アプリが、画像を処理する部品を使う</td></tr>
+          <tr><th scope="row">Web API</th><td>ネットワークを通じて、サーバーの機能やデータを提供する窓口</td><td>天気のアプリが予報のデータを受け取る。クラウドサービスどうしが顧客の情報をやり取りする</td></tr>
+          </tbody></table></div>
+          <p>この節では、Webとクラウドで特に重要なWeb APIを中心に学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="webapi" aria-labelledby="h-webapi">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-webapi">Web APIのやり取り</h2></div>
+        <div class="article-content">
+          <p>Web APIの多くは、4.2で学んだHTTPのリクエストとレスポンスでやり取りします。違いは、返ってくるのが人が見るページではなく、プログラムが読むデータであることです。データの形式には、<strong>JSON</strong>（JavaScript Object Notation）がよく使われます。</p>
+          <pre class="code"><code><span class="cmt"># プログラムが送るリクエストの例（値は架空のもの）</span>
+GET /api/v1/customers/1024 HTTP/1.1
+Host: api.example.com
+Authorization: Bearer （アクセストークン）
+
+<span class="cmt"># サーバーが返すレスポンスの例</span>
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "id": 1024, "company": "架空商事", "contact": "山田", "phone": "000-0000-0000" }</code></pre>
+          <h3 class="article-h3">Web APIには、いくつかの方式がある</h3>
+          <p>Web APIの作り方は一つではありません。代表的な方式を比べます。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-13　Web APIの主な方式</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">特徴</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">REST</th><td>扱う対象（顧客、注文など）をURLで表し、GET、POST、PUT、DELETEなどのメソッドで操作する。広く使われている</td></tr>
+          <tr><th scope="row">GraphQL</th><td>欲しいデータの項目を、使う側が問い合わせの文で指定する。一つの窓口で、いろいろなデータを扱うことが多い</td></tr>
+          <tr><th scope="row">gRPC</th><td>あらかじめ定義した処理を、離れたサーバーにある処理を手元の処理のように呼び出す。データの形式には、標準でProtocol Buffersを使う</td></tr>
+          <tr><th scope="row">SOAP</th><td>XMLという形式の決まったメッセージでやり取りする。以前から企業の業務システムで使われている</td></tr>
+          <tr><th scope="row">Webhook</th><td>何かが起きたときに、サービスの側から、登録された相手のURLへ知らせを送る。使う側から問い合わせる方式とは向きが逆になる</td></tr>
+          </tbody></table></div>
+          <p>方式によって、守るときの注意点も変わります。<span class="marker">「APIの対策＝RESTの対策」と考えず、使っている方式を確かめる</span>ことが大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="auth" aria-labelledby="h-auth">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-auth">APIの利用者を確かめる</h2></div>
+        <div class="article-content">
+          <p>APIを使うのは、人ではなくプログラムです。そのため、ログイン画面の代わりに、リクエストに付ける文字列で相手を確かめることが多くあります。</p>
+          <ul class="dot-list">
+          <li><b>APIキー</b>：サービスが利用者に発行する、長い文字列。リクエストに付けて送る</li>
+          <li><b>アクセストークン</b>：認証や利用者の許可を経て発行される、期限付きの文字列。上の例の <code>Authorization</code> ヘッダーで送る</li>
+          </ul>
+          <p>どちらも、<span class="marker">持っている人なら誰でも、そのAPIを使えてしまう</span>点で、パスワードと同じように扱う必要があります。プログラムのコードや設定ファイル、チャット、共有の表計算ファイルに書かれたまま漏れることがあります。秘密の情報をコードに書かない方法は、第20章と第21章で学びます。</p>
+          <h3 class="article-h3">連携アプリも、APIを使っている</h3>
+          <p>「このアプリに、あなたのアカウントへのアクセスを許可しますか」と表示され、許可したことはないでしょうか。許可すると、そのアプリにはアクセストークンが渡され、アプリはAPIを通じて、許可された範囲のデータを読み書きできるようになります。この許可の仕組み（OAuth）は、第17章で学びます。</p>
+          <p>連携アプリに渡したアクセストークンは、パスワードを変えても使えるままのことがあります。アカウントの乗っ取りを疑うときは、セッション（4.4）とあわせて、<b>許可した連携アプリの一覧</b>も確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="risk" aria-labelledby="h-risk">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risk">APIは、画面とは別の入口</h2></div>
+        <div class="article-content">
+          <p>Webアプリケーションでは、ブラウザーの画面の裏で、JavaScriptがAPIを呼び出してデータを取ってくる作りが一般的です。つまり、APIは、画面とは別にインターネットに開かれた入口です。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-14　APIで確かめるべき点</caption>
+          <thead><tr><th scope="col">確かめる点</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">返すデータは、必要な項目だけか</th><td>画面に表示していない項目も、APIのレスポンスに含まれていれば、開発者ツール（4.2）で誰でも見られる</td></tr>
+          <tr><th scope="row">リクエストのたびに、権限を確かめているか</th><td>URLの中の番号を変えるだけで、ほかの人のデータを取得できる作りになっていないかを確かめる</td></tr>
+          <tr><th scope="row">短い時間に大量のリクエストが来たときに、制限できるか</th><td>データをまとめて抜き取られたり、サービスが止められたりするのを防ぐ</td></tr>
+          <tr><th scope="row">利用の記録が残っているか</th><td>どのキーやトークンで、いつ、何が取得されたかを後から調べられるようにする</td></tr>
+          </tbody></table></div>
+          <p>4.2で学んだように、<span class="marker">画面に表示しないことは、アクセス制御ではありません</span>。APIの側で、相手と権限を毎回確かめることが守りになります。APIを狙う攻撃は、第12章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">すべての権限を持つAPIキー</p>
+          <p>あおば商事では、委託先の会社が、顧客管理と受注管理のクラウドサービスをAPIでつなぎ、顧客の情報を自動で受け渡す仕組みを作っています。情報システム担当者が確かめると、使われていたAPIキーは、管理者と同じすべての権限を持っていました。キーは、委託先の担当者の共有の表計算ファイルに書かれていました。</p>
+          <p>担当者は、委託先と相談し、受け渡しに必要な項目の読み書きだけができるキーを新しく発行して、古いキーを無効にしました。キーは決められた場所で管理することにし、キーごとに、目的、管理する人、見直す時期を記録する決まりを作りました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>APIは、プログラムの機能やデータを、ほかのプログラムが使うための決まった窓口で、OSやライブラリにもある</li>
+            <li>Web APIは、HTTPでデータ（多くはJSON）をやり取りする。REST、GraphQL、gRPC、SOAP、Webhookなどの方式がある</li>
+            <li>APIキーやアクセストークンは、持っている人なら誰でも使えるため、パスワードと同じように管理する</li>
+            <li>連携アプリはアクセストークンでAPIを使う。乗っ取りを疑うときは、連携アプリの一覧も確かめる</li>
+            <li>APIは画面とは別の入口。返すデータを絞り、リクエストのたびに権限を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>API<small>Application Programming Interface</small></dt><dd>プログラムの機能やデータを、ほかのプログラムが使うための決まった窓口。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Web API</dt><dd>ネットワークを通じて、サーバーの機能やデータを提供するAPI。</dd></div>
+            <div class="terms__item"><dt>JSON<small>JavaScript Object Notation</small></dt><dd>Web APIでよく使われる、データを書き表す形式。</dd></div>
+            <div class="terms__item"><dt>APIキー・アクセストークン</dt><dd>APIを使う相手を確かめるために、リクエストに付けて送る文字列。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Webhook</dt><dd>何かが起きたときに、サービスの側から登録された相手へ知らせを送る仕組み。</dd></div>
+            <div class="terms__item"><dt>連携アプリ</dt><dd>利用者の許可を受けて、APIでアカウントのデータを読み書きするアプリ。<span class="terms__ref">→ 第5章・第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">APIは、Webサービスで使われるRESTという方式だけを指す言葉である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　APIは、OSやライブラリにもあります。Web APIにも、REST以外にGraphQL、gRPC、SOAPなどの方式があります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">何かが起きたときに、サービスの側から、登録された相手のURLへ知らせを送る仕組みはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>Webhook</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>GraphQL</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>JSON</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　Webhookは、使う側から問い合わせる方式とは、やり取りの向きが逆になります。<a href="#webapi">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">開発中のシステムのソースコードに、クラウドサービスのAPIキーが書かれたまま、社外の人も見られる場所に置かれていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>APIキーは文字列が長いので、見られても問題ない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ソースコードからAPIキーの行を消すだけでよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>漏れたものとして扱い、キーを無効にして新しく発行し、決められた場所で管理する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　APIキーは、持っている人なら誰でも使えます。見られた可能性があれば、無効にして作り直します。<a href="#auth">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">画面には顧客の名前だけを表示しているのに、APIのレスポンスには電話番号も含まれていました。この状態について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>画面に表示していないので、電話番号は誰にも見られない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>開発者ツールなどでレスポンスを見れば電話番号がわかるため、APIが返す項目を必要なものに絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>レスポンスがJSONなので、自動的に暗号化されている</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　画面に表示しないことは、アクセス制御ではありません。APIが返すデータそのものを絞ります。<a href="#risk">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>OAuthなど、連携アプリに許可を与える仕組み：第17章「IDとアクセス管理」</li>
+              <li>APIに対する攻撃と、OWASPのAPIに関する資料：第12章「Webアプリケーション攻撃」</li>
+              <li>APIキーなどの秘密の情報をコードに書かない方法：第20章「安全な設計と開発」、第21章「DevSecOps」</li>
+            </ul>
+            <p>APIの向こうでは、多くの場合、データベースが顧客や注文のデータを保存しています。次の節では、データベースの仕組みと、その守り方の基本を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）：メソッド、Authorizationヘッダー</li>
+            <li>RFC 8259「The JavaScript Object Notation (JSON) Data Interchange Format」（IETF、2017年12月、https://www.rfc-editor.org/rfc/rfc8259）</li>
+            <li>「GraphQL Specification」（GraphQL Foundation、2026年12月4日確認時点の最新版はSeptember 2026版、https://spec.graphql.org/）</li>
+            <li>「Introduction to gRPC」（gRPC Authors、https://grpc.io/docs/what-is-grpc/introduction/）</li>
+            <li>「SOAP Version 1.2 Part 1: Messaging Framework (Second Edition)」（W3C、2007年4月、https://www.w3.org/TR/soap12-part1/）</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-04.html"><small>PREV</small>4.4 Cookieとセッション</a>
+          <a class="next" href="ch04-06.html"><small>NEXT</small>4.6 データベースの基礎</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

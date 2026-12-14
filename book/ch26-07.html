@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26.7 アセンブリ言語の基礎 | 第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="CPUが動かす機械語と、それを人が読める形にしたアセンブリ言語、逆アセンブラーと逆コンパイラーの役割、x64のレジスタとスタック、Windowsのx64の関数の呼び出しの決まり、よく見る命令と、条件で分かれる流れの読み方を、解析報告書を読むのに必要な範囲で学び、あおば商事の検体の命令を読んでわかったことを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">26.7 アセンブリ言語の基礎</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">SECTION 26.7</span>
+        </div>
+        <h1 class="article-hero__title">アセンブリ言語の基礎</h1>
+        <p class="article-hero__lead">サンドボックスと観察でわかるのは、その環境で起きたことだけです。指示が来なければ動かない機能や、条件によって変わる動きを確かめるには、プログラムの命令そのものを読みます。この節では、そのための言葉であるアセンブリ言語の入口を学びます。目的は、自分で読み解けるようになることではなく、解析報告書に出てくる言葉と、命令を読んでわかることの意味を理解することです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">機械語とアセンブリ言語</a></li>
+            <li><a href="#registers">レジスタとスタック</a></li>
+            <li><a href="#instructions">よく見る命令</a></li>
+            <li><a href="#read">読み方の例</a></li>
+            <li><a href="#aoba">命令を読んでわかったこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">機械語とアセンブリ言語</h2></div>
+        <div class="article-content">
+          <p>プログラムは、多くの場合、人が読み書きしやすいプログラミング言語で書かれ、コンパイラーという道具で、CPUが直接動かせる<b>機械語</b>に変えられて配られます。機械語は数値の並びで、26.3で見たPE形式の .text セクションなどに入っています。</p>
+          <p>機械語の一つ一つの命令を、人が読める短い言葉に置き換えたものが<b>アセンブリ言語</b>です。機械語からアセンブリ言語に戻す道具を<b>逆アセンブラー</b>、さらに元のプログラミング言語に近い形に戻そうとする道具を<b>逆コンパイラー</b>と呼びます。たとえば米国のNSAが公開しているGhidraは、逆アセンブル、逆コンパイル、命令の流れの図などの機能を持つ、リバースエンジニアリングの枠組みです。</p>
+          <ul class="dot-list">
+          <li><b>アセンブリ言語は、CPUの種類ごとに違う</b>：Windowsのパソコンの多くはx64（26.3のCOFFヘッダーのCPUの種類）で、スマートフォンや一部のパソコンはARMです。この節では、x64を例にします</li>
+          <li><b>逆コンパイルの結果は、元のプログラムそのものではない</b>：変数の名前や説明の文は、機械語にした時点で多くが失われています。解析の担当は、読んだ内容に自分で名前を付けながら読み進めます</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="registers" aria-labelledby="h-registers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-registers">レジスタとスタック</h2></div>
+        <div class="article-content">
+          <p>CPUは、計算の途中の値を、<b>レジスタ</b>と呼ぶ、CPUの中の少数の置き場所に置いて処理します。メモリはレジスタより大きく、遅い置き場所です。関数を呼ぶときの戻り先や、一時的な値は、メモリの中の<b>スタック</b>と呼ぶ場所に積まれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-22　x64の主なレジスタと、Windowsでの使われ方</caption>
+          <thead><tr><th scope="col">レジスタ</th><th scope="col">主な使われ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">RCX、RDX、R8、R9</th><td>Windowsのx64では、関数に渡す1〜4番目の整数やアドレスの引数。5番目より後はスタックで渡す</td></tr>
+          <tr><th scope="row">RAX</th><td>関数の戻り値（64ビットに収まる整数やアドレス）</td></tr>
+          <tr><th scope="row">RSP</th><td>スタックの今の先頭の位置</td></tr>
+          <tr><th scope="row">RIP</th><td>次に動かす命令の位置</td></tr>
+          <tr><th scope="row">RBX、RSI、RDI、R12〜R15 など</th><td>計算の途中の値や、後で使う値を置く</td></tr>
+          </tbody></table></div>
+          <p>EAX、ECX、R8D のような名前は、同じレジスタの下半分（32ビット分）を指します。Microsoftの説明では、Windowsのx64の呼び出しの決まり（呼び出し規約）では、左から4番目までの整数の引数を、順にRCX、RDX、R8、R9で渡し、64ビットに収まる戻り値はRAXで返します。<span class="marker">関数を呼ぶ直前に、この四つのレジスタに何が入れられたかを見ると、何を渡したかがわかります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="instructions" aria-labelledby="h-instructions">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-instructions">よく見る命令</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表26-23　よく見るx64の命令（Intelの書き方）</caption>
+          <thead><tr><th scope="col">命令</th><th scope="col">意味</th><th scope="col">例と読み方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">mov</th><td>値を写す</td><td><code>mov rbx, rax</code>：RAXの値をRBXに写す（右から左へ）</td></tr>
+          <tr><th scope="row">lea</th><td>場所（アドレス）を計算して入れる</td><td><code>lea rcx, [path]</code>：pathという場所のアドレスをRCXに入れる</td></tr>
+          <tr><th scope="row">add、sub</th><td>足す、引く</td><td><code>sub rsp, 28h</code>：スタックに場所を用意する</td></tr>
+          <tr><th scope="row">xor</th><td>ビットごとの排他的論理和</td><td><code>xor eax, eax</code>：同じもの同士で、EAXを0にする決まった書き方。データを隠す加工にも使われる（26.9）</td></tr>
+          <tr><th scope="row">cmp、test</th><td>比べる（結果は印に残り、値は変えない）</td><td><code>cmp rax, -1</code>：RAXが-1かを比べる</td></tr>
+          <tr><th scope="row">jmp、je、jne など</th><td>別の場所へ飛ぶ。je は等しいとき、jne は等しくないときだけ飛ぶ</td><td>if文や繰り返しは、比べる命令と、条件で飛ぶ命令の組み合わせになる</td></tr>
+          <tr><th scope="row">call、ret</th><td>関数を呼ぶ、呼んだ元に戻る</td><td><code>call CreateFileW</code>：WindowsのCreateFileW関数を呼ぶ</td></tr>
+          <tr><th scope="row">push、pop</th><td>スタックに積む、取り出す</td><td>値を一時的に退避する</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="read" aria-labelledby="h-read">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-read">読み方の例</h2></div>
+        <div class="article-content">
+          <p>次の図は、ファイルを読み取りで開き、失敗したら別の場所へ飛ぶ、という短い処理を、説明のために書いたアセンブリ言語の例です。マルウェアの命令ではありません。</p>
+          <figure class="figure">
+          <figcaption><span>図26-6</span>関数を呼び、結果で分かれる処理の例（説明のために書いたもの）</figcaption>
+          <pre class="code"><code>; open a file for reading; go to "failed" on error
+lea   rcx, [path]        ; arg 1: file name
+mov   edx, GENERIC_READ  ; arg 2: for reading
+xor   r8d, r8d           ; arg 3: 0
+xor   r9d, r9d           ; arg 4: 0
+; ... arg 5 and later go on the stack ...
+call  CreateFileW        ; result comes back in RAX
+cmp   rax, -1            ; INVALID_HANDLE_VALUE?
+je    failed             ; if so, go to "failed"
+mov   rbx, rax           ; else keep the handle</code></pre>
+          <p class="figure__note">行の「;」の後ろは説明の文です。実際の逆アセンブルの結果では、値は数値で表示され、pathやfailedのような名前は付いていないことが多く、解析の担当が名前を付けて読みます。</p>
+          </figure>
+          <p>逆コンパイラーは、この並びを、たとえば「ファイルを開き、失敗なら failed へ」という、if文に近い形で表示します。解析の担当は、次のような点に注目して読み進めます。</p>
+          <ul class="dot-list">
+          <li><b>呼んでいる関数</b>：ファイル、レジストリ、プロセス、通信、時刻、暗号の関数。何をしようとしているかの手がかり（26.3のインポートと照らす）</li>
+          <li><b>渡している値</b>：RCX、RDX、R8、R9に入れた値。開くファイルの名前、通信の相手、書き込む先</li>
+          <li><b>分かれ道</b>：cmp や test の後の条件の飛び先。どんな条件で、どちらの処理に進むか。解析の環境かを確かめる処理（26.5）や、受け取った指示ごとの処理はここに現れる</li>
+          <li><b>繰り返し</b>：同じ場所に戻る飛び先。データを1バイトずつ変える繰り返しは、隠したものを解く処理のことがある（26.9）</li>
+          </ul>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p>解析の担当は、すべての命令を頭から読むのではありません。インポート、文字列、観察でわかった動き（26.4〜26.6）を手がかりに、問い（26.1）に関わる関数の呼び出しを探し、その前後を読みます。命令を読んでわかることは、「この条件なら、こう動く作りになっている」という能力で、実際に使われたかは、端末と記録で確かめます（25.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">命令を読んでわかったこと</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">指示の番号ごとに分かれる処理と、ない処理</p>
+          <p>解析の担当は、2日目の後半、サンドボックスで取り出した、隠す加工が解かれた後のメモリの中のコード（26.9）を、逆アセンブラーと逆コンパイラーで読みました。手がかりにしたのは、観察で見えた、ドメインAへの通信の後の処理です。わかったことは表26-24のとおりでした。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-24　命令を読んでわかったこと（抜粋）</caption>
+          <thead><tr><th scope="col">読んだ処理</th><th scope="col">わかったこと</th><th scope="col">調査とのつながり</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ドメインAから受け取ったデータの先頭の番号で分かれる処理</th><td>番号ごとに、コマンドの実行、フォルダーの一覧、ファイルの圧縮、指定したファイルをドメインBへ送る、終了、の処理に分かれていた</td><td>月曜日の深夜の手による操作と送信（25.6、25.7）。ドメインBは「送れ」の指示のときだけ使われる</td></tr>
+          <tr><th scope="row">ファイルの時刻を設定する関数の前</th><td>Windowsのフォルダーの中の正規のファイルの時刻を読み、その値を自分の写しに設定していた</td><td>「2019年」がOSの正規のファイルと同じ日付だった理由（25.8）</td></tr>
+          <tr><th scope="row">ブラウザーのデータを読む処理</th><td>複数のブラウザーの決まった場所から、Cookieと保存されたパスワードのファイルを写して送る処理があった</td><td>T1539、T1555.003。会社の端末はパスワードを保存しない設定（10.5）</td></tr>
+          <tr><th scope="row">ほかの端末へ広がる処理</th><td>ネットワークの中のほかの端末を探して写しを送るような処理は、読んだ範囲では見つからなかった</td><td>区画の間の探索（25.7）は、攻撃者の手による操作とする判断を支える</td></tr>
+          </tbody></table></div>
+          <p>解析の担当は、最後の行を、25.10で決めた言葉に合わせて「読んだ範囲では見つからなかった」と書き、読んでいない部分が残ることを報告書に明記しました。担当者は、表25-23の「自分でほかの端末に広がる機能はない」という要約が、この読み方の結果であることを確かめました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>CPUが動かす機械語を、人が読める言葉にしたものがアセンブリ言語。逆アセンブラーは機械語をアセンブリ言語に、逆コンパイラーは元の言語に近い形に戻す。CPUの種類ごとに違う</li>
+            <li>レジスタはCPUの中の少数の置き場所、スタックは関数の戻り先や一時的な値を積むメモリの場所。Windowsのx64では、1〜4番目の引数をRCX、RDX、R8、R9で渡し、戻り値をRAXで返す</li>
+            <li>よく見る命令は、mov、lea、add・sub、xor、cmp・test、jmp・je・jne、call・ret、push・pop。if文や繰り返しは、比べる命令と条件で飛ぶ命令の組み合わせになる</li>
+            <li>読むときは、呼んでいる関数、渡している値、分かれ道、繰り返しに注目し、問いに関わる部分を、ほかの手がかりから探して読む</li>
+            <li>命令を読んでわかるのは、条件ごとの能力。読んでいない部分が残ることと、実際に使われたかは記録で確かめることを、報告に書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>機械語<small>machine code</small></dt><dd>CPUが直接動かせる、数値の並びで表した命令。</dd></div>
+            <div class="terms__item"><dt>アセンブリ言語<small>assembly language</small></dt><dd>機械語の命令を、人が読める短い言葉に置き換えたもの。CPUの種類ごとに違う。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>逆アセンブラー・逆コンパイラー<small>disassembler, decompiler</small></dt><dd>機械語をアセンブリ言語に戻す道具と、元のプログラミング言語に近い形に戻そうとする道具。</dd></div>
+            <div class="terms__item"><dt>レジスタ<small>register</small></dt><dd>CPUの中の、計算の途中の値を置く少数の置き場所。</dd></div>
+            <div class="terms__item"><dt>呼び出し規約<small>calling convention</small></dt><dd>関数を呼ぶときに、引数と戻り値をどのレジスタやスタックで受け渡すかの決まり。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">機械語を、元のプログラミング言語に近い形に戻そうとする道具はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>コンパイラー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>逆アセンブラー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>逆コンパイラー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　逆アセンブラーは機械語をアセンブリ言語に戻します。逆コンパイルの結果は、元のプログラムそのものではありません。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">Windowsのx64で、関数を呼ぶときのレジスタの使われ方の組み合わせとして、最も適切なものはどれですか。<br>① 1番目の引数　② 戻り値　③ 次に動かす命令の位置</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① RCX　② RAX　③ RIP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① RAX　② RCX　③ RSP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① RIP　② RDX　③ RAX</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　1〜4番目の整数の引数はRCX、RDX、R8、R9で渡し、64ビットに収まる戻り値はRAXで返します。<a href="#registers">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">命令を読んで、ある機能の処理が見つかれば、その機能が実際の被害の端末で使われたと判断してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　命令を読んでわかるのは能力です。実際に使われたかは、端末と記録で確かめます（25.9）。<a href="#read">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">図26-6の「cmp rax, -1」と「je failed」の組み合わせが表していることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>RAXに-1を足して、failedという関数を呼ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>関数の結果が失敗を示す値と等しいかを比べ、等しければ failed の場所へ飛ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>RAXの値を-1にして、処理を終える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　if文は、比べる命令と、条件で飛ぶ命令の組み合わせになります。<a href="#instructions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の検体で、観察の間にドメインBへの通信が起きなかった理由が、命令を読んでわかりました。その内容として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ドメインBは、ドメインAから「指定したファイルを送れ」の指示を受けたときだけ使われる作りだった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ドメインBは、検体の中に書かれていない別の検体の送り先だった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ドメインBは、10分ごとの通信の相手だった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　指示の番号ごとに処理が分かれていたため、指示が来ない観察では使われませんでした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>プログラムと命令の基本：第2章「コンピューターの仕組み」</li>
+              <li>プログラミングの技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>命令を読むだけでは、隠された値が実際にどう解かれるのか、条件のどちらに進むのかがわかりにくいことがあります。次の節では、プログラムを止めながら中を確かめるデバッガーの基礎を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「x64 Calling Convention」（Microsoft Learn、2026年5月21日更新、https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention）：左から4番目までの整数の引数をRCX、RDX、R8、R9で渡し、5番目より後はスタックで渡すこと、64ビットに収まる戻り値をRAXで返すこと</li>
+            <li>「CreateFileW function (fileapi.h)」（Microsoft Learn、2026年12月9日確認、https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew）：失敗したときの戻り値がINVALID_HANDLE_VALUEであること。図26-6は、この関数の呼び出しを説明のために簡単にしたもの</li>
+            <li>「Ghidra」（NSA、GitHubのリポジトリ、2026年12月9日確認、https://github.com/NationalSecurityAgency/ghidra）：逆アセンブル、逆コンパイル、流れの図などの機能。なお、リポジトリには、一部の版に既知の脆弱性があるとの注意が書かれている。道具の名前は、仕組みを理解するための例です</li>
+            <li>「Steal Web Session Cookie（T1539）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1539/）</li>
+            <li>表26-22〜表26-24と図26-6は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-06.html"><small>PREV</small>26.6 プロセスと通信の観察</a>
+          <a class="next" href="ch26-08.html"><small>NEXT</small>26.8 デバッガーの基礎</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

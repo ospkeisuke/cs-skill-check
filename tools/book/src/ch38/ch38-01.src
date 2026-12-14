@@ -1,0 +1,172 @@
+@chapter 38|プロに必要な技術力|9|第9部 プロフェッショナルへの道
+@no 38.1
+@file ch38-01.html
+@title Windowsの管理
+@desc 専門職に共通する12の技術の地図と、技術を学ぶときの四つの問い（仕組み、記録、悪用、試す場所）を確かめ、Windowsの管理で知っておくこと（アカウント、サービス、更新、イベントログ、設定の配り方、リモートの管理、PowerShell）を学びます。あおば商事の担当者が、検証環境のWindowsで記録の読み方を見せる場面を見ます。
+@lead 第37章で学んだ12の専門職は、担う仕事は違っても、共通の技術の上に立っています。この節では、まず専門職に共通の技術の地図と、技術を学ぶときの四つの問いを確かめます。そのうえで、会社の端末とサーバーで最もよく使われているOSの一つ、Windowsの管理で知っておくことを学びます。
+@prev ch38-index.html|第38章 プロに必要な技術力
+@next ch38-02.html|38.2 Linuxの管理
+@checked 2026年12月11日
+
+== map | 専門職に共通の技術の地図
+<p>第37章では、セキュリティの仕事を12の専門職に分けて学びました。SOCアナリストは記録を読み、ペネトレーションテスターは許可の範囲で攻撃の道をたどり、セキュリティアーキテクトは全体の守りを設計します。仕事は違いますが、守る対象の仕組みを知らなければ、どの仕事もできません。</p>
+<p>この章では、専門職に共通して求められる技術を、目次の順に12に分けて学びます。表38-1は、それぞれの技術を主に使う専門職と、本書のこれまでの章で使ってきた場面の地図です。</p>
+<div class="table-wrap"><table>
+<caption>表38-1　専門職に共通の12の技術</caption>
+<thead><tr><th scope="col">技術</th><th scope="col">特に使う専門職（第37章）</th><th scope="col">本書で使ってきた場面</th><th scope="col">節</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windowsの管理</th><td>エンジニア、SOC、フォレンジック、テスター</td><td>端末の設定の基準、イベントログ、管理者の権限</td><td>38.1</td></tr>
+<tr><th scope="row">Linuxの管理</th><td>エンジニア、クラウド、診断士、解析</td><td>Webのサーバー、記録を集める仕組み、コンテナ</td><td>38.2</td></tr>
+<tr><th scope="row">ネットワーク設計</th><td>エンジニア、アーキテクト、診断士</td><td>構成図、区画とVLAN、出入口の機器の規則</td><td>38.3</td></tr>
+<tr><th scope="row">Active DirectoryとID管理</th><td>エンジニア、テスター、CSIRT</td><td>会社のアカウントの仕組み、役割と権限、横展開</td><td>38.4</td></tr>
+<tr><th scope="row">クラウドサービス</th><td>クラウド、アーキテクト、SOC</td><td>責任の分担、クラウドIAM、ガードレール</td><td>38.5</td></tr>
+<tr><th scope="row">プログラミング</th><td>解析、診断士、アーキテクト</td><td>安全な書き方、コードレビュー、検査の結果の読み方</td><td>38.6</td></tr>
+<tr><th scope="row">スクリプトによる自動化</th><td>エンジニア、SOC、クラウド</td><td>定期の確認、SOAR、夜間の取り込み</td><td>38.7</td></tr>
+<tr><th scope="row">データベース</th><td>診断士、フォレンジック、エンジニア</td><td>SQLインジェクション、アカウントの分け方、バックアップ</td><td>38.8</td></tr>
+<tr><th scope="row">ログ分析</th><td>SOC、CSIRT、フォレンジック</td><td>SIEM、検知ルール、タイムライン</td><td>38.9</td></tr>
+<tr><th scope="row">セキュリティ製品の運用</th><td>エンジニア、SOC</td><td>EDR、UTM、DNSフィルタリング、WAF</td><td>38.10</td></tr>
+<tr><th scope="row">英語の技術文書を読む力</th><td>すべての専門職</td><td>RFC、NISTの文書、提供元の脆弱性情報</td><td>38.11</td></tr>
+<tr><th scope="row">継続的に学ぶ力</th><td>すべての専門職</td><td>注意喚起の配信、版の確認、検証環境</td><td>38.12</td></tr>
+</tbody></table></div>
+<p>12の技術は、四つのまとまりで見ると、互いの関係がわかりやすくなります。</p>
+<figure class="figure">
+<figcaption><span>図38-1</span>専門職に共通の技術の四つのまとまり</figcaption>
+<div class="layers">
+<div class="layer" style="--lv:6"><b>学び続ける</b><span>英語の技術文書を読む力、継続的に学ぶ力（38.11、38.12）。ほかのすべての技術を、新しい版と手口に合わせて更新する</span></div>
+<div class="layer" style="--lv:5"><b>読んで保つ</b><span>ログ分析、セキュリティ製品の運用（38.9、38.10）。記録から事実を読み、守りの仕組みが動き続けているかを確かめる</span></div>
+<div class="layer" style="--lv:4"><b>作って繰り返す</b><span>プログラミング、スクリプトによる自動化、データベース（38.6〜38.8）。作業を、確かめられる形で正確に繰り返す</span></div>
+<div class="layer" style="--lv:3"><b>土台を知る</b><span>Windows、Linux、ネットワーク設計、Active DirectoryとID管理、クラウドサービス（38.1〜38.5）。守る対象がどう動くかを知る</span></div>
+</div>
+<p class="figure__note">下のまとまりほど、上のまとまりの前提になります。四つの分け方は、この資料での整理です。</p>
+</figure>
+
+== questions | 技術を学ぶときの四つの問い
+<p>技術の学び方でよくある失敗は、製品の画面のどこを押すかだけを覚えることです。画面の場所や名前は、版が変わるたびに変わります。この章では、どの技術にも、次の四つの問いを当てて学びます。</p>
+<div class="table-wrap"><table>
+<caption>表38-2　技術を学ぶときの四つの問い</caption>
+<thead><tr><th scope="col">問い</th><th scope="col">確かめること</th><th scope="col">例（Windowsのログオン）</th></tr></thead>
+<tbody>
+<tr><th scope="row">仕組み</th><td>どう動き、何が何を決めているか</td><td>アカウントが確かめられ、属するグループで、できる操作が決まる</td></tr>
+<tr><th scope="row">記録</th><td>どこに何が残り、初めの設定では何が残らないか</td><td>ログオンの成功と失敗が、監査の設定に従ってセキュリティのイベントログに残る</td></tr>
+<tr><th scope="row">悪用</th><td>攻撃者はどこを、どう使うか。守る側はどこを押さえるか</td><td>盗んだパスワードで、正規の利用者として入る。管理者のグループの人数を絞る</td></tr>
+<tr><th scope="row">試す場所</th><td>どこでなら、安全に試せるか</td><td>本番から切り離した検証環境の仮想マシン（第27章）</td></tr>
+</tbody></table></div>
+<p>三つめの問いは、セキュリティの専門職に特有の問いです。攻撃者の多くは、特別な道具ではなく、OSに初めから入っている管理の仕組みを使います。正規の管理の操作と攻撃の操作は、記録の上では似た形に見えます。<span class="marker">管理の仕組みをよく知っている人ほど、いつもと違う使われ方に気付けます</span>。</p>
+<div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+<p class="box__title">操作は変わっても、仕組みの理解は持ち越せる</p>
+<p>新しい版で画面が変わっても、「誰が、何を、どの権限でしたか」「それはどこに記録されるか」という問いの答え方は変わりません。製品の使い方は、四つの問いの答えを確かめる手段の一つとして覚えます。</p>
+</div></div>
+
+== windows | Windowsの管理で知ること
+<p>会社のパソコンの多くはWindowsで動き、ファイルサーバーなどのサーバーにもWindows Serverが使われます。OSには、提供元がサポートする期間があります。たとえばWindows 10は、2025年10月14日にサポートが終了しました（Home、Proなどの版）。サポートが終わったOSには、脆弱性の修正が届きません（6.1）。管理する人は、使っている版と、その期限を知っておきます。</p>
+<p>第2章でOSの役割を、第14章で端末の守りを学びました。ここでは、守る側と攻撃する側の両方の目で、Windowsの管理の主な領域を見ます。</p>
+<div class="table-wrap"><table>
+<caption>表38-3　Windowsの管理で知ること</caption>
+<thead><tr><th scope="col">領域</th><th scope="col">知ること</th><th scope="col">攻撃者が使う形（ATT&amp;CKの例）</th><th scope="col">本書の節</th></tr></thead>
+<tbody>
+<tr><th scope="row">アカウントとグループ</th><td>端末だけのアカウントと会社のIDの仕組みのアカウント、管理者のグループ、標準ユーザー</td><td>盗んだ認証情報で正規のアカウントとして入る（T1078）</td><td>2.7、14.7</td></tr>
+<tr><th scope="row">サービスと予定の登録</th><td>自動で動くプログラム、起動の種類、どのアカウントの権限で動くか</td><td>サービスや予定の登録で居座る（T1543.003、T1053）</td><td>2.4、10.11</td></tr>
+<tr><th scope="row">更新</th><td>毎月の更新、再起動が必要な更新、版とサポートの期限</td><td>修正を当てていない脆弱性を突く</td><td>6.1、13.9</td></tr>
+<tr><th scope="row">イベントログ</th><td>セキュリティ、システム、アプリケーションなどの種類、監査の設定、保存する量</td><td>記録が残らない設定の端末を選ぶ、記録を消す</td><td>23.2</td></tr>
+<tr><th scope="row">設定の配り方</th><td>グループポリシー、端末管理の仕組み、セキュリティベースライン</td><td>配る仕組みを乗っ取り、多くの端末の設定を一度に変える</td><td>14.9、38.4</td></tr>
+<tr><th scope="row">リモートの管理</th><td>リモートデスクトップ、PowerShellのリモートの実行、管理の共有</td><td>正規の遠隔の仕組みで横に広がる（T1021.001）</td><td>11.10</td></tr>
+<tr><th scope="row">PowerShell</th><td>管理の作業を命令で行う仕組み。読み取りだけの命令と、変更する命令の区別</td><td>命令やスクリプトを実行させる（T1059.001）</td><td>38.7</td></tr>
+</tbody></table></div>
+<p>表の右の列のとおり、管理の仕組みは、そのまま攻撃の道にもなります。守りの基本は、第14章で学んだとおり、ふだんは管理者の権限を持たない標準ユーザーで使い、管理の作業は別のアカウントで、必要なときだけ行うことです（14.7、14.8）。</p>
+<h3 class="article-h3">PowerShellの二つの種類</h3>
+<p>Windowsには、OSの一部として「Windows PowerShell 5.1」が入っています。これとは別に、Windows、macOS、Linuxで動く「PowerShell 7」があり、2026年3月18日に公開された7.6が、長く保守される版（LTS）です。Microsoftは、7.6のサポートを2028年11月14日までとしています。Windows PowerShell 5.1のサポートは、Windowsのサポートに従います。手順書や記事を読むときは、どちらのPowerShellの話かを確かめます。</p>
+<p>学び始めは、情報を表示するだけの命令から使います。次の命令は、どれも設定を変えません。</p>
+<p class="code-label">PowerShell（表示するだけの命令の例）</p>
+<pre class="code"><code># Show local accounts and whether they are enabled
+Get-LocalUser | Select-Object Name, Enabled, LastLogon
+
+# Show members of the local Administrators group
+Get-LocalGroupMember -Group "Administrators"
+
+# Show running services
+Get-Service | Where-Object Status -eq "Running"
+
+# Show the five most recently installed updates
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5</code></pre>
+<p>PowerShellの命令には、名前の前半で働きがわかるものが多くあります。<code>Get-</code> で始まる命令は情報を取り出し、<code>Set-</code>、<code>Remove-</code>、<code>Stop-</code> などで始まる命令は、状態を変えます。状態を変える命令を学ぶときは、検証環境（第27章）で行います。</p>
+<h3 class="article-h3">ファイルシステムの記録</h3>
+<p>Windowsのファイルシステム（NTFS）は、ファイルごとに、作られた時刻、更新された時刻などと、誰が何をしてよいかのアクセス権（2.6）を持っています。フォレンジックの調査では、これらの時刻を手がかりに出来事を並べます（25.8）。ただし、時刻は道具で書き換えられることがあり、一つの時刻だけで判断せず、イベントログなどほかの記録と突き合わせます。</p>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>管理の作業は、管理者の権限を持ったいつものアカウントで行ったほうが、速くて間違いもない。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>メールやWebの閲覧に使うアカウントが管理者の権限を持っていると、そのアカウントで開いた不正なファイルも、管理者の権限で動きます。ふだんは標準ユーザーで使い、管理の作業は、別のアカウントで、メールやWebの閲覧に使わない端末から行います（14.7、22.3）。</p></div>
+</div></div>
+<div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+<p>勤め先のパソコンで、設定やサービスを変える命令を試してはいけません。表示するだけの命令でも、会社の端末で使うときは、情報システム担当者の決まりに従います。状態を変える命令は、本番から切り離した検証環境で、元に戻せる状態（スナップショット、27.3）を作ってから試します。</p>
+</div></div>
+
+== aoba | 検証環境のWindowsで、記録の読み方を見せる
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">「同じ『ログオンの失敗』でも、項目を読むと話が変わる」</p>
+<p>37.12で、営業所の推進役の社員から「何から学べばいいですか」と尋ねられた担当者は、推進役の会（36.10）で、第38章の技術を一つずつ紹介することにしました。初回は、検証環境（第27章）の端末の役の仮想マシンLAB-PC01で、Windowsの記録の読み方を見せました。</p>
+<p>担当者は、LAB-PC01のログオンの画面で、検証環境の中だけの「一般の社員の役」のアカウントに、わざと違うパスワードを2回入れてから、正しいパスワードでログオンしました。そのうえで、イベントビューアーでセキュリティのイベントログを開き、ログオンの失敗の記録（イベントID 4625）を見せました。</p>
+<div class="table-wrap"><table>
+<caption>表38-4　ログオンの失敗の記録（4625）で、担当者が読んだ項目</caption>
+<thead><tr><th scope="col">項目（記録の中の名前）</th><th scope="col">わかること</th><th scope="col">読むときの注意</th></tr></thead>
+<tbody>
+<tr><th scope="row">記録された時刻（TimeCreated）</th><td>いつ失敗したか</td><td>記録の中ではUTC（末尾の「Z」）で残り、画面では日本時間に直して表示される（23.4）</td></tr>
+<tr><th scope="row">対象のアカウント（TargetUserName）</th><td>どのアカウントへのログオンだったか</td><td>存在しない名前が並ぶときは、名前を当てずっぽうに試されている可能性がある</td></tr>
+<tr><th scope="row">ログオンの種類（LogonType）</th><td>画面の前からか、ネットワークからか、リモートデスクトップからか</td><td>端末の前で失敗したのか、遠くから試されたのかで、意味が大きく変わる</td></tr>
+<tr><th scope="row">失敗の理由（Status、SubStatus）</th><td>パスワードの誤り、ロックされたアカウントなど</td><td>番号で記録される。意味は提供元の文書で確かめる</td></tr>
+<tr><th scope="row">送り元のアドレス（IpAddress）</th><td>どこから試されたか</td><td>画面の前からのログオンでは、外のアドレスは入らない</td></tr>
+</tbody></table></div>
+<p>担当者は、「相談先の監視の画面では、4625の件数だけを見ていました。でも、同じ『ログオンの失敗』でも、ログオンの種類と送り元を読むと、本人の打ち間違いなのか、遠くから試されているのかが分かれます」と話しました。推進役の社員は、「自分の会社のパソコンでも見てみたい」と言いましたが、担当者は、本番の端末の記録は相談先の監視の画面（23.4）で見ること、会社のパソコンで設定を変えないこと、検証環境の使い方は「検証環境の決まり 第1版」（27.9）に従うことを説明しました。</p>
+<p>会の後、担当者は、推進役の社員と一緒に、12の技術ごとに「あおば商事で使う場面」と「身につけること」と「安全に練習する場所」を書く表を作り始めました。最初の行には、「Windows：イベントログの項目を、四つの問いで読む。練習はLAB-PC01で」と書きました。</p>
+</div></div>
+
+@summary
+- 専門職の仕事は違っても、守る対象の仕組みを知る共通の技術が要る。この章では12の技術を、土台を知る、作って繰り返す、読んで保つ、学び続けるの四つのまとまりで学ぶ
+- 技術は、仕組み、記録、悪用、試す場所の四つの問いで学ぶ。画面の操作は変わっても、四つの問いの答え方は持ち越せる
+- Windowsの管理では、アカウントとグループ、サービスと予定の登録、更新とサポートの期限、イベントログ、設定の配り方、リモートの管理、PowerShellを知る。管理の仕組みは、攻撃の道にもなる
+- PowerShellには、OSの一部のWindows PowerShell 5.1と、別に入れるPowerShell 7（7.6がLTS）がある。学び始めは表示するだけの命令を使い、変える命令は検証環境で試す
+- 記録は項目まで読む。同じログオンの失敗でも、ログオンの種類と送り元で意味が変わる
+
+@keywords
+四つの問い||技術を学ぶときに当てる、仕組み、記録、悪用、試す場所の問い。この章での整理。|
+イベントログ|Windows Event Log|Windowsが出来事を種類ごとに、イベントIDで区別して残す記録。監査の設定で残る内容が変わる。|→ 38.9で詳しく
+標準ユーザー|standard user|管理者の権限を持たないアカウント。ふだんの業務はこのアカウントで行う。|
+PowerShell||Windowsなどで、管理の作業を命令とスクリプトで行う仕組み。Windows PowerShell 5.1とPowerShell 7がある。|→ 38.7で詳しく
+サポートの期限|end of support|提供元が修正や更新を出す期間の終わり。過ぎたOSには脆弱性の修正が届かない。|
+
+@quiz
+Q 選択 b | この章で、技術を学ぶときに当てる四つの問いに含まれないものはどれですか。
+- 記録はどこに何が残るか
+- 画面のどのボタンを押すか
+- 攻撃者はどう使うか
+E #questions|Section 02|画面の場所は版で変わります。仕組み、記録、悪用、試す場所の四つの問いで学びます。
+Q 正誤 a | 攻撃者の多くは、特別な道具ではなく、OSに初めから入っている管理の仕組みを使うため、管理の仕組みをよく知っている人ほど、いつもと違う使われ方に気付ける。
+- 正しい
+- 誤り
+E #questions|Section 02|正規の管理の操作と攻撃の操作は、記録の上で似た形に見えます。
+Q 選択 c | 次のPowerShellの命令のうち、学び始めに使う「表示するだけの命令」として、本文の説明に合うものはどれですか。
+- Stop-Service
+- Remove-Item
+- Get-Service
+E #windows|Section 03|Get- で始まる命令は情報を取り出します。状態を変える命令は、検証環境で試します。
+Q 状況判断 a | 管理の作業をする担当者のアカウントについて、本文の考え方に最も合うものはどれですか。
+- ふだんは標準ユーザーで使い、管理の作業は別のアカウントで、メールやWebの閲覧に使わない端末から行う
+- 管理者の権限を持ったいつものアカウントで、メールの合間に作業する
+- 管理者のパスワードを全台で同じにして、覚えやすくする
+E #windows|Section 03|管理者の権限を持つアカウントで開いた不正なファイルは、管理者の権限で動きます。
+Q ケース b | 担当者が、ログオンの失敗の記録（4625）を項目まで読んで気付いたことはどれですか。
+- 件数を数えれば、原因まで必ずわかる
+- ログオンの種類と送り元を読むと、本人の打ち間違いか、遠くから試されているかが分かれる
+- 記録の時刻は日本時間でしか残らない
+E #aoba|Section 04|時刻は記録の中ではUTCで残り、画面で日本時間に直して表示されます。
+
+@nextbox
+- OSの仕組み、プロセスとサービス、管理者の権限：<a href="ch02-03.html">2.3 OSの役割</a>、<a href="ch02-07.html">2.7 ユーザーと管理者権限</a>
+- 端末の守りと最小権限：<a href="ch14-07.html">14.7 最小権限</a>、<a href="ch14-09.html">14.9 セキュリティベースライン</a>
+- OSの記録：<a href="ch23-02.html">23.2 OS・ネットワーク・アプリのログ</a>
+次の節では、Webのサーバーやクラウド、記録を集める仕組みで多く使われる、Linuxの管理を学びます。
+
+@sources
+- 「Windows 10 Home and Pro」（Microsoft Learn、Microsoft Lifecycle、2026年12月11日確認、https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro）：Windows 10のサポートが2025年10月14日に終了したこと（Home、Pro、Pro Education、Pro for Workstations）
+- 「PowerShell Support Lifecycle」（Microsoft Learn、2026年9月9日更新、https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle）：PowerShell 7.6がLTSで2026年3月18日公開・2028年11月14日までのサポート、Windows PowerShell 5.1はOSの一部でWindowsのサポートに従うこと
+- 「4625(F) An account failed to log on.」（Microsoft Learn、2026年5月1日更新、https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625）：ログオンの失敗で記録されること、記録の項目（TimeCreated、TargetUserName、Status、LogonType、IpAddressなど）
+- 「MITRE ATT&amp;CK」（MITRE、2026年12月11日確認、https://attack.mitre.org/）：T1078 Valid Accounts、T1543.003 Create or Modify System Process: Windows Service、T1053 Scheduled Task/Job、T1021.001 Remote Services: Remote Desktop Protocol、T1059.001 Command and Scripting Interpreter: PowerShell
+- 表38-1〜表38-4と図38-1は、この資料で整理したものです。四つの問いと四つのまとまりの分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37.3 CSIRT担当者 | 第37章 セキュリティ専門職を知る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントの対応をまとめ、社内外を調整するCSIRT担当者の仕事を、職業として学びます。CSIRTのいろいろな形、ふだんの仕事とインシデントのときの仕事、技術より調整と記録が求められる理由、外部の協力者とのつながりを確かめ、あおば商事の担当者が二つのインシデントでの自分の動きを振り返る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch37-index.html">第37章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch37-index.html">第37章 セキュリティ専門職を知る</a></li>
+          <li aria-current="page">37.3 CSIRT担当者</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第37章 セキュリティ専門職を知る</span>
+          <span class="article-hero__no">SECTION 37.3</span>
+        </div>
+        <h1 class="article-hero__title">CSIRT担当者</h1>
+        <p class="article-hero__lead">24.2では、会社がインシデントに備えて、対応チームと役割を決める方法を学びました。この節では、その中心で働くCSIRT担当者の仕事を見ます。インシデントが起きていないとき、CSIRT担当者は何をしているのでしょうか。起きたときには、何を担い、何を手放すのでしょうか。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">CSIRT担当者とは</a></li>
+            <li><a href="#daily">ふだんの仕事と、起きたときの仕事</a></li>
+            <li><a href="#skills">技術より、調整と記録</a></li>
+            <li><a href="#outside">外とつながる</a></li>
+            <li><a href="#aoba">二つのインシデントでの自分の動きを振り返る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">CSIRT担当者とは</h2></div>
+        <div class="article-content">
+          <p><strong>CSIRT担当者</strong>は、CSIRT（Computer Security Incident Response Team）の一員として、インシデントの対応をまとめ、社内外の関係者を調整する仕事です。日本シーサート協議会は、CSIRTを、コンピューターセキュリティにかかわるインシデントに対処するための組織の総称とし、インシデントの情報、脆弱性の情報、攻撃の予兆の情報を集めて分析し、対応の方針や手順を作る活動をするとしています。NICE Frameworkでは、防御の分類の「Incident Response」（インシデントを調べ、分析し、対応する役割）が近いワークロールです。</p>
+          <p>CSIRTには、いくつかの形があります。働く場所によって、仕事の相手と範囲が変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-7　CSIRTのいろいろな形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">守る範囲</th><th scope="col">主な仕事の相手</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">組織内のCSIRT</th><td>自社とグループの会社</td><td>経営層、各部署、委託先、相談先、外部の機関</td></tr>
+          <tr><th scope="row">調整を担う機関</th><td>国や地域の全体。JPCERT/CCなど</td><td>多くの組織のCSIRT、製品の提供元、海外の同じ役割の機関</td></tr>
+          <tr><th scope="row">製品のPSIRT</th><td>自社が作って出した製品やサービスの脆弱性</td><td>脆弱性を知らせた人、製品の利用者、調整を担う機関（13.4）</td></tr>
+          <tr><th scope="row">事業者の対応の支援</th><td>契約した顧客の環境</td><td>顧客のCSIRT、顧客の経営層</td></tr>
+          </tbody></table></div>
+          <p>組織内のCSIRTの形（専任、兼任、外部と組み合わせる）は、24.2の表24-4で学びました。日本シーサート協議会は「CSIRT人材の定義と確保」（Ver.2.1、2021年8月）で、CSIRTに求められる役割と、役割に要る人材の技能とキャリアの道を解説し、Ver.2.1では役割に経営者（CISOなど）、CSIRTの運営管理、システムの運用の担当を加えています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="daily" aria-labelledby="h-daily">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-daily">ふだんの仕事と、起きたときの仕事</h2></div>
+        <div class="article-content">
+          <p>CSIRT担当者の仕事は、インシデントが起きたときだけではありません。<span class="marker">起きたときに速く正しく動けるかは、ふだんの仕事で決まります</span>。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-8　CSIRT担当者のふだんの仕事と、起きたときの仕事</caption>
+          <thead><tr><th scope="col">時期</th><th scope="col">主な仕事</th><th scope="col">本書の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ふだん</th><td>脆弱性と攻撃の情報を集めて、自社に関係があるかを判断する</td><td>13.7、23.10</td></tr>
+          <tr><th scope="row">ふだん</th><td>手引きとプレイブック、連絡先の一覧を最新に保つ</td><td>24.3、24.14</td></tr>
+          <tr><th scope="row">ふだん</th><td>訓練を計画し、振り返りで見つかった穴を直す</td><td>24.13</td></tr>
+          <tr><th scope="row">ふだん</th><td>外部の機関や、ほかの組織のCSIRTと情報を交換する</td><td>24.9</td></tr>
+          <tr><th scope="row">起きたとき</th><td>重さを決め、対応のチームを集め、作業を割り振る</td><td>24.2、24.4</td></tr>
+          <tr><th scope="row">起きたとき</th><td>経営層に決めてほしいことを、材料と一緒に示す</td><td>24.9</td></tr>
+          <tr><th scope="row">起きたとき</th><td>社内外への連絡、法令と契約の報告の段取りをまとめる</td><td>24.10、24.11</td></tr>
+          <tr><th scope="row">終わった後</th><td>振り返りを開き、再発防止の計画を持ち主と期限で管理する</td><td>24.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="h-skills">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-skills">技術より、調整と記録</h2></div>
+        <div class="article-content">
+          <p>CSIRT担当者にも技術の理解は要ります。記録の読み方、封じ込めの方法、調査の進め方がわからなければ、作業を割り振れません。しかし、インシデントのときにCSIRT担当者が自分で手を動かしすぎると、全体を見る人がいなくなります（24.2）。CSIRT担当者に特に求められるのは、次の力です。</p>
+          <ul class="dot-list">
+          <li><b>わかっていることと、わかっていないことを分けて話す力</b>：経営層は、わからないことがあるまま判断を求められます。確からしさを言葉で示します（25.10）</li>
+          <li><b>時刻と一緒に書き残す力</b>：誰が、いつ、何を決め、何をしたか。後の報告、届け出、振り返りの土台になります（24.8）</li>
+          <li><b>人をつなぐ力</b>：相談先、委託先、弁護士、外部の機関に、ふだんから顔と連絡先を知られていること</li>
+          <li><b>落ち着いて優先順位を付ける力</b>：一度に押し寄せる仕事の中から、今いちばん大切なことを選ぶ（第39章）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>CSIRT担当者は、いちばん技術の高い人がなるべきで、インシデントのときは自分で調査の作業を進める。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>CSIRTの中心の役割は、全体を見て、決めてもらうことを示し、作業と連絡を割り振ることです。調査の作業は、相談先やフォレンジックの担当者に任せ、CSIRT担当者はその結果を受け取って判断の材料にします。技術の高い人が指揮を兼ねると、作業に追われて判断と連絡が遅れがちです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="outside" aria-labelledby="h-outside">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outside">外とつながる</h2></div>
+        <div class="article-content">
+          <p>CSIRTの仕事は、社内だけでは完結しません。調査を頼む事業者、委託先、製品の提供元、相談と届け出の機関（警察、IPA、JPCERT/CC、個人情報保護委員会）とつながって動きます（24.3、24.9）。CSIRT担当者は、こうした相手と、インシデントの前に連絡の方法と頼めることを確かめておきます。</p>
+          <p>日本では、組織内のCSIRTどうしが連携し、情報を交換する場として、日本シーサート協議会があります。ほかの組織のCSIRT担当者と、手口や対応の工夫を共有できることは、小さな組織の担当者にとっても助けになります。外の場で話すときは、自社や顧客の情報を出しすぎないよう、共有してよい範囲を前もって決めます（第39章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">二つのインシデントでの自分の動きを振り返る</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「指揮をしながら、手も動かしていた」</p>
+          <p>担当者は、第24章のメールアカウントの乗っ取りと、第25章の営業所のパソコンの遠隔操作の対応の記録を読み返し、自分がどの役割の仕事をしていたかに印を付けました。どちらも、表24-6のとおり担当者が指揮をしていました。しかし、第25章の夜には、相談先の調査の結果を待つ間に、自分でファイルサーバーの記録を探し始め、総務部長への2回目の報告が予定より30分遅れていました。</p>
+          <p>担当者は、第25章の調査を担った相談先のインシデント対応の担当者に、この点を相談しました。担当者は言われました。「お客さまの指揮をする人が、記録を探す必要はありません。私たちが探します。指揮をする人には、次に社長に何を決めてもらうかを考えていてほしいんです」</p>
+          <p>担当者は、表37-2のCSIRT担当者の行に、「指揮と判断の材料づくりはあおば商事、調査と技術の作業は相談先」と書きました。そして、次の年1回の机上の訓練（24.13）では、代わりの人である総務部長が指揮の役を担い、担当者は技術の作業の役に回って、二人とも両方の役割を経験することを、総務部長と決めました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>CSIRT担当者は、インシデントの対応をまとめ、社内外の関係者を調整する仕事で、組織内のCSIRT、調整を担う機関、製品のPSIRT、事業者の支援など、働く場所によって範囲が変わる</li>
+            <li>起きたときに速く正しく動けるかは、情報の収集、手引きと連絡先の更新、訓練、外との情報交換といったふだんの仕事で決まる</li>
+            <li>CSIRT担当者に特に求められるのは、わかっていることとわかっていないことを分けて話す力、時刻と一緒に書き残す力、人をつなぐ力、優先順位を付ける力</li>
+            <li>指揮をする人が手を動かしすぎると、判断と連絡が遅れる。調査の作業は任せ、結果を判断の材料にする</li>
+            <li>外部の協力者とは、インシデントの前に連絡の方法と頼めることを確かめておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>CSIRT担当者<small>incident responder / CSIRT member</small></dt><dd>CSIRTの一員として、インシデントの対応をまとめ、社内外を調整する仕事。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>PSIRT<small>Product Security Incident Response Team</small></dt><dd>自社が作って出した製品やサービスの脆弱性に対応する組織や役割。</dd></div>
+            <div class="terms__item"><dt>日本シーサート協議会<small>Nippon CSIRT Association（NCA）</small></dt><dd>日本の組織内のCSIRTどうしが連携し、課題の解決に取り組むための組織。</dd></div>
+            <div class="terms__item"><dt>インシデントの指揮<small>incident command</small></dt><dd>重さを決め、作業と連絡を割り振り、経営層に決めてほしいことを示す役割。手を動かす作業からはできるだけ離す。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自社が作って出した製品やサービスの脆弱性に対応するCSIRTの形はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>PSIRT</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>調整を担う機関</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>組織内のCSIRT</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　PSIRTは、脆弱性を知らせた人、製品の利用者、調整を担う機関とやりとりします。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">CSIRT担当者の仕事は、インシデントが起きたときだけで、ふだんは特にすることがない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　情報の収集、手引きと連絡先の更新、訓練、外との情報交換など、ふだんの仕事が起きたときの速さを決めます。<a href="#daily">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">インシデントの指揮をする人が、自分で調査の作業に深く入りすぎたときに起こりやすいことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>調査の結果が必ず正しくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>経営層の判断が要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>全体を見る人がいなくなり、判断と連絡が遅れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　調査の作業は任せ、結果を受け取って判断の材料にします。<a href="#skills">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社外のCSIRTの勉強会で、自社のインシデントの話をすることになりました。準備として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>調査報告書をそのまま配る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社や顧客の情報を出しすぎないよう、共有してよい範囲を前もって決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>取引先の名前を挙げて、具体的に説明する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　外との情報交換は助けになりますが、共有してよい範囲を決めてから行います。<a href="#outside">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が、二つのインシデントの記録を読み返して決めたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>今後は担当者が一人で指揮と調査をすべて行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>相談先との契約をやめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>次の机上の訓練で、総務部長が指揮の役を担い、担当者は技術の作業の役に回る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　代わりの人を含めて、二人とも両方の役割を経験しておくためです。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>会社の対応チームと役割：<a href="ch24-02.html">24.2 対応体制と役割分担</a></li>
+              <li>訓練とプレイブック：<a href="ch24-13.html">24.13 インシデント対応訓練</a>、<a href="ch24-14.html">24.14 プレイブックの作成</a></li>
+              <li>インシデントのときの冷静な判断：第39章「プロに必要な非技術的能力」</li>
+            </ul>
+            <p>次の節からは、守りを試す側の専門職を学びます。最初は、決めた範囲の弱点を見つける脆弱性診断士です。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「日本シーサート協議会とは」（日本シーサート協議会、2026年12月11日確認、https://www.nca.gr.jp/outline/about.html）：CSIRTの定義（インシデントに対処するための組織の総称）と活動、協議会の目的</li>
+            <li>「日本シーサート協議会が「CSIRT 人材の定義と確保 Ver.2.1」を公開」（JPCERT/CC Weekly Report 2021-09-01号、2026年12月11日確認、https://www.jpcert.or.jp/tips/2021/wr213401.html）：2021年8月23日の公開、役割・技能・キャリアの解説、Ver.2.1で加わった役割</li>
+            <li>「NICE Framework」のワークロールの一覧（CISA NICCS、2026年12月11日確認、https://niccs.cisa.gov/tools/nice-framework）：Incident Response の説明</li>
+            <li>表37-7、表37-8は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-02.html"><small>PREV</small>37.2 SOCアナリスト</a>
+          <a class="next" href="ch37-04.html"><small>NEXT</small>37.4 脆弱性診断士</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

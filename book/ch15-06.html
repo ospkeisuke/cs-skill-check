@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15.6 プロキシサーバー | 第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="通信を代わりに中継するプロキシサーバーの役割、利用者の側に置くフォワードプロキシと、サーバーの側に置くリバースプロキシの違い、URLの分類による制限と記録、HTTPSの中身を検査するときの仕組みとリスク、決めておくこと、社外で働く社員の通信の扱いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">15.6 プロキシサーバー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">SECTION 15.6</span>
+        </div>
+        <h1 class="article-hero__title">プロキシサーバー</h1>
+        <p class="article-hero__lead">8.8では、HTTPSの通信を検査するプロキシが、会社の証明書を端末に入れて使われることに触れました。15.4では、WAFがリバースプロキシの一種であることを学びました。この節では、通信を代わりに中継するプロキシサーバーの働きを整理し、暗号化された通信の中身を確かめることの利点と危うさを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">代わりに中継するプロキシ</a></li>
+            <li><a href="#forward">フォワードプロキシでできること</a></li>
+            <li><a href="#tls">暗号化された通信の中身を確かめる</a></li>
+            <li><a href="#where">社外で働く社員の通信</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">代わりに中継するプロキシ</h2></div>
+        <div class="article-content">
+          <p><strong>プロキシサーバー</strong>は、利用者とサーバーの間に入り、通信を代わりに中継するサーバーです。英語の「proxy」は「代理」という意味です。端末はプロキシに「このWebサイトを見たい」と頼み、プロキシがWebサイトとやり取りして、結果を端末に返します。</p>
+          <p>代わりに中継するため、プロキシは、<span class="marker">中継する通信を確かめ、記録し、止める</span>ことができます。どちら側に置くかで、守る相手が変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-12　フォワードプロキシとリバースプロキシ</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">置く場所</th><th scope="col">守る相手</th><th scope="col">主な働き</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">フォワードプロキシ</th><td>社員の端末とインターネットの間</td><td>社員の端末と会社</td><td>Webの利用の制限と記録、ダウンロードの検査</td></tr>
+          <tr><th scope="row">リバースプロキシ</th><td>インターネットと自社のWebサーバーの間</td><td>Webサーバー</td><td>サーバーを直接見せない、負荷の分散、WAF（15.4）、CDN（11.4）</td></tr>
+          </tbody></table></div>
+          <p>ふつう「プロキシ」と言うときは、フォワードプロキシを指すことが多いため、この節でもフォワードプロキシを中心に扱います。Webの利用を確かめるプロキシの働きを持つ仕組みは、<b>セキュアWebゲートウェイ</b>（Secure Web Gateway：SWG）とも呼ばれます（15.10）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="forward" aria-labelledby="h-forward">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-forward">フォワードプロキシでできること</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>URLの分類で止める</b>：Webサイトを、提供元が「マルウェアの配布」「フィッシング」などに分類した一覧と比べ、危険な分類のサイトへの接続を止める。7.6で学んだ偽サイトや、10.10で学んだマルウェアの配布元に近づく前に守る</li>
+          <li><b>ダウンロードを検査する</b>：ダウンロードされるファイルを、端末に届く前に検査する</li>
+          <li><b>記録を残す</b>：誰が、いつ、どのサイトに接続したかを残す。10.11で学んだ、見慣れない宛先への通信を後から調べる手がかりになる</li>
+          <li><b>利用者を確かめる</b>：プロキシを使うときに利用者を確かめ、記録を人と結び付ける</li>
+          </ul>
+          <p>端末にプロキシの宛先を設定して使う形と、端末は何も設定せず、出入口の機器が通信を自動でプロキシに回す形があります。後者は利用者の設定に頼らない一方、プロキシを通らない別の道（スマートフォンのテザリングなど）があれば、そこからは外に出られます。<span class="marker">プロキシを通らない道を、ファイアウォールで閉じておく</span>ことが、プロキシを役立てる条件です（15.3）。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>プロキシの記録には、社員が見たサイトが残り、私生活や健康に関わる情報が含まれることがあります。記録の目的、見る人、残す期間を決めて社員に説明し、目的の外で使わないようにします。14.3でEDRの記録について決めたことと同じです。社員の監視とプライバシーの法令は、第33章で学びます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tls" aria-labelledby="h-tls">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tls">暗号化された通信の中身を確かめる</h2></div>
+        <div class="article-content">
+          <p>今のWebの通信の多くはHTTPSで暗号化されているため、プロキシが見られるのは、ふつうは接続先のサーバー名と、通信の量や時刻だけです（11.1）。中身を確かめたいときは、プロキシが通信をいったん受け止めて暗号化を解き、確かめてから、改めて暗号化してサーバーに送ります。これを<strong>TLSの検査</strong>（TLSインスペクション）と呼びます。</p>
+          <p>8.10で学んだように、このままでは、端末のブラウザーは証明書のエラーを出します。そこで、会社の認証局の証明書を、会社の端末に「信頼する証明書」として入れておきます。8.10で、「指示されても、自分で証明書を入れない」と学んだのは、<b>攻撃者が同じ仕組みで中身を読もうとする</b>からです。会社の端末では、端末管理の仕組み（14.9）で、会社が決めた証明書だけを配ります。</p>
+          <p>カーネギーメロン大学ソフトウェア工学研究所のCERTは、2015年の記事で、TLSの検査を行う製品の多くに、利用者を危険にさらす実装の不備があり、ブラウザーと同じ水準で正しく行ったとしても、利用者へのリスクはなくならないと指摘しています。TLSの検査の機器が、<span class="marker">サーバーの証明書の確認を、ブラウザーの代わりに引き受ける</span>ためです。その確認が甘ければ、偽のサーバーに気付けなくなります。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-13　TLSの検査を行うときに決めること</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">検査の対象と、外す対象</th><td>金融機関、医療、私生活に関わるサイトなどは検査から外すかを決める。証明書を固定しているアプリや、更新の配布元は、検査すると動かなくなることがある</td></tr>
+          <tr><th scope="row">機器の証明書の確認</th><td>検査の機器が、サーバーの証明書を正しく確かめ、問題があれば接続を止める設定になっているか</td></tr>
+          <tr><th scope="row">会社の認証局の鍵の守り</th><td>この鍵が漏れると、会社の端末に対して、どんなサイトにもなりすませる。保管と扱える人を絞る（8.11、14.8）</td></tr>
+          <tr><th scope="row">説明と記録</th><td>中身を確かめることを社員に説明し、見られる人と残す期間を決める</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">社外で働く社員の通信</h2></div>
+        <div class="article-content">
+          <p>プロキシを会社の出入口に置くと、守れるのは<b>会社の出入口を通る通信</b>だけです。テレワークや出張先から、VPNを通さずにインターネットに直接出る通信（15.8のスプリットトンネル）は、会社のプロキシを通りません。そこで、次のような方法が使われます。</p>
+          <ul class="dot-list">
+          <li>社外からの通信も、VPNで会社の出入口に集めてからプロキシを通す。会社の回線の帯域と、VPN装置の負荷が増える</li>
+          <li>端末にプロキシと同じ働きをするソフトウェアを入れ、どこにいても同じ規則を当てる</li>
+          <li>クラウドのプロキシ（SWG）を使い、どこからでもそこを通るようにする（15.10）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">TLSの検査は、まだ行わない</p>
+          <p>本社の出入口の機器（UTM）には、Webのフィルタリングの機能がありました。担当者は相談先と相談し、「マルウェアの配布」「フィッシング」などの危険な分類のサイトへの接続を止める設定を、本社と営業所からの通信に当てることにしました。止めたときの画面には、情報システム担当者への連絡先を表示し、業務に必要なのに止まったサイトは、連絡を受けて確かめてから例外にする手順にしました。</p>
+          <p>TLSの検査も使える機能でしたが、担当者は今は行わないことにしました。会社の認証局の鍵を守る体制がまだないこと、受注の業務アプリの更新が検査で止まるおそれがあること、社員への説明と記録の扱いの決まりがないことが理由です。また、テレワークの社員の通信はこの機器を通らないため、社外の守りは15.7と15.10で考えることにしました。判断の理由は、15.3の規則の一覧と同じ場所に記録しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>プロキシサーバーは、利用者とサーバーの間に入って通信を代わりに中継し、確かめ、記録し、止めることができる</li>
+            <li>フォワードプロキシは社員の端末と会社を、リバースプロキシはWebサーバーを守る</li>
+            <li>URLの分類による制限、ダウンロードの検査、記録、利用者の確認ができる。プロキシを通らない道は閉じておく</li>
+            <li>TLSの検査は中身を確かめられる一方、サーバーの証明書の確認を機器が引き受けるため、対象、確認の設定、鍵の守り、説明を決める</li>
+            <li>会社の出入口のプロキシは、社外から直接インターネットに出る通信を守れない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>プロキシサーバー<small>proxy server</small></dt><dd>利用者とサーバーの間に入り、通信を代わりに中継するサーバー。</dd></div>
+            <div class="terms__item"><dt>フォワードプロキシ<small>forward proxy</small></dt><dd>社員の端末とインターネットの間に置き、Webの利用を確かめ、記録するプロキシ。<span class="terms__ref">→ 15.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リバースプロキシ<small>reverse proxy</small></dt><dd>インターネットと自社のWebサーバーの間に置き、サーバーを守るプロキシ。WAFやCDNもこの形。<span class="terms__ref">→ 15.4を参照</span></dd></div>
+            <div class="terms__item"><dt>TLSの検査<small>TLS inspection</small></dt><dd>プロキシなどが暗号化をいったん解いて中身を確かめ、改めて暗号化して送ること。<span class="terms__ref">→ 第8章を参照</span></dd></div>
+            <div class="terms__item"><dt>セキュアWebゲートウェイ<small>Secure Web Gateway：SWG</small></dt><dd>Webの利用を確かめ、危険なサイトやダウンロードを止める仕組み。クラウドで提供されるものも多い。<span class="terms__ref">→ 15.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次のうち、フォワードプロキシとリバースプロキシの組み合わせとして正しいものはどれですか。<br>① 社員の端末とインターネットの間に置き、Webの利用を記録する　② インターネットと自社のWebサーバーの間に置き、サーバーを直接見せない</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① フォワードプロキシ　② リバースプロキシ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① リバースプロキシ　② フォワードプロキシ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>①② どちらもリバースプロキシ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　フォワードプロキシは利用者の側を、リバースプロキシはサーバーの側を守ります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">出入口の機器が通信を自動でプロキシに回す形なら、プロキシを通らない道がほかにあっても、すべての通信が確かめられる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　テザリングなど別の道からは外に出られます。プロキシを通らない道をファイアウォールで閉じておきます。<a href="#forward">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">TLSの検査について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>TLSの検査を行えば、利用者へのリスクは一切なくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>会社の認証局の鍵は、誰でも使えるように共有しておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>検査の機器がサーバーの証明書の確認を引き受けるため、その確認の設定と、会社の認証局の鍵の守りが大切になる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確認が甘ければ偽のサーバーに気付けず、鍵が漏れればどんなサイトにもなりすませます。<a href="#tls">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員から「業務で使う取引先のサイトが、危険な分類として止められた」と連絡がありました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>Webのフィルタリングをすべて止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>そのサイトが業務に必要で安全かを確かめてから、そのサイトだけを例外にし、理由を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員に、テザリングで接続するよう伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　例外は確かめてから、範囲を絞って作ります。別の道を使わせると、守りの外に出ることになります。<a href="#where">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の出入口に置いたフォワードプロキシでは守れない通信として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>テレワークの端末が、VPNを通さずにインターネットへ直接出る通信</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>本社の社員のパソコンからWebサイトへの通信</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>営業所から本社を通ってインターネットへ出る通信</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　会社の出入口を通らない通信は、端末のソフトウェアやクラウドのプロキシで守ります。<a href="#where">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>クラウドで提供されるSWG：15.10</li>
+              <li>証明書と認証局の仕組み：第8章「暗号技術の基本」</li>
+              <li>記録の扱いと社員のプライバシーの法令：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>プロキシはWebの通信を中継して確かめました。次の節では、もっと手前の、名前を調べる段階で危険なサイトへの接続を止めるDNSフィルタリングを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「The Risks of SSL Inspection」（Carnegie Mellon University Software Engineering Institute、CERT/CCの記事、2015年、https://www.sei.cmu.edu/blog/the-risks-of-ssl-inspection/）：TLSの検査を行う製品の実装の不備と、正しく行った場合にも残るリスク</li>
+            <li>「Web Application Firewall」（OWASP Foundation、2026年12月8日確認、https://community.owasp.org/Web_Application_Firewall）：プロキシとWAFの守る相手の違い</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-05.html"><small>PREV</small>15.5 IDS・IPS</a>
+          <a class="next" href="ch15-07.html"><small>NEXT</small>15.7 DNSフィルタリング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.10 メールゲートウェイ | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="受け取るメールと送るメールをまとめて確かめるメールゲートウェイの働き、クラウドのメールサービスの組み込みの機能、MXを向ける方式、APIでつなぐ方式の違いと迂回の注意、届いた後にメールを消す仕組み、許可の一覧や検疫の運用と、記録を誰が見るかを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.10 メールゲートウェイ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.10</span>
+        </div>
+        <h1 class="article-hero__title">メールゲートウェイ</h1>
+        <p class="article-hero__lead">16.3から16.9では、送信ドメイン認証、添付ファイルとURLの検査、なりすましの警告を学びました。これらの確認は、メールの通り道のどこかで、まとめて行われています。この節では、その確認を担うメールゲートウェイの働きと置き方を学びます。第15章のファイアウォールと同じく、置いただけでは守れず、規則と例外と記録の運用が大切になることも確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">メールゲートウェイとは</a></li>
+            <li><a href="#forms">置き方の違い</a></li>
+            <li><a href="#after">届いた後にも消せるか</a></li>
+            <li><a href="#ops">運用：許可の一覧、検疫、報告</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">メールゲートウェイとは</h2></div>
+        <div class="article-content">
+          <p><strong>メールゲートウェイ</strong>は、組織とインターネットの間で、受け取るメールと送るメールを確かめる仕組みです。15.4のWAFがWebのリクエストの中身を確かめるのと同じように、メールの中身と送り主を確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-22　メールゲートウェイの主な働き</caption>
+          <thead><tr><th scope="col">向き</th><th scope="col">働き</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" rowspan="5">受け取るメール</th><td>送り元のサーバーの評判で、迷惑メールを送ることで知られた送り元を止める</td><td>—</td></tr>
+          <tr><td>SPF、DKIM、DMARCの結果を確かめ、扱いを決める</td><td>16.3〜16.5</td></tr>
+          <tr><td>添付ファイルを、形で止め、調べ、動かして調べる</td><td>16.7</td></tr>
+          <tr><td>リンクを調べ、クリックしたときにも確かめる</td><td>16.8</td></tr>
+          <tr><td>なりすましの警告や「外部」の印を付ける</td><td>16.9</td></tr>
+          <tr><th scope="row" rowspan="3">送るメール</th><td>乗っ取られたアカウントからの大量の送信や、マルウェアの送信に気付いて止める</td><td>16.9</td></tr>
+          <tr><td>DKIMの署名を付ける</td><td>16.4</td></tr>
+          <tr><td>個人の情報など、外に出してはいけない情報を含むメールに気付く（DLP）</td><td>第19章</td></tr>
+          </tbody></table></div>
+          <p>迷惑メールの判断には、DMARCの結果のほか、送り元の評判、本文の特徴、受け取った人からの報告など、多くの材料が使われます。16.5で学んだとおり、DMARCは材料の一つです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="forms" aria-labelledby="h-forms">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-forms">置き方の違い</h2></div>
+        <div class="article-content">
+          <p>会社のメールをクラウドのサービスで使っている場合、メールゲートウェイの働きには、主に三つの置き方があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-23　メールの確認の仕組みの置き方</caption>
+          <thead><tr><th scope="col">置き方</th><th scope="col">仕組み</th><th scope="col">よいところ</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メールサービスの組み込みの機能</th><td>クラウドのメールサービスが、受け取る前と後に自ら確かめる。追加の機能を契約して強めることもある</td><td>MXを変えずに使える。設定と記録が一か所にまとまる</td><td>機能の範囲は契約の内容による。事業者の初めの設定のままにせず、自社に合わせて確かめる</td></tr>
+          <tr><th scope="row">MXを向けるゲートウェイ</th><td>自社のドメインのMXを、ゲートウェイの事業者に向け、確かめた後でメールサービスに渡す</td><td>メールサービスに届く前に止められる。メールサービスを替えても同じ規則を使える</td><td>メールサービスが、ゲートウェイを通らずに直接届いたメールも受け取る設定のままだと、攻撃者に迂回される。途中で中身を書き換えると、DKIMの署名が合わなくなることがある</td></tr>
+          <tr><th scope="row">APIでつなぐ方式</th><td>メールサービスのAPIで、届いたメールを確かめ、危険なものを受信箱から移したり消したりする</td><td>MXを変えずに足せる。届いた後に危険とわかったメールにも対応できる</td><td>確かめるのが届いた直後になることがある。メールボックスを読み書きできる強い権限を、事業者に渡すことになる</td></tr>
+          </tbody></table></div>
+          <p>どの置き方にも、<span class="marker">確かめる仕組みを通らない道が残っていないか</span>を確かめることが大切です。15.4で、WebサーバーをCDNを通ったリクエストだけを受け付けるようにしたのと同じ考え方です。APIでつなぐ方式や、ゲートウェイの事業者の管理の画面は、会社の全員のメールに届く強い権限への入口でもあります。事業者を選ぶときは、第34章で学ぶ委託先の評価の考え方で確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="after" aria-labelledby="h-after">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-after">届いた後にも消せるか</h2></div>
+        <div class="article-content">
+          <p>届いた時点では見逃したメールが、後で危険とわかることがあります。同じ攻撃のメールが、何人かの社員に届いていることもよくあります。そのため、次のことができるかを確かめておきます。</p>
+          <ul class="dot-list">
+          <li><b>届いた後に、自動で移す</b>：後から危険と判断されたメールを、受信箱から自動で検疫に移す機能がある製品がある</li>
+          <li><b>探して消す</b>：差出人、件名、リンク、添付ファイルのハッシュ値などで、全社員のメールボックスから同じメールを探し、消す</li>
+          <li><b>誰が開いたかを知る</b>：同じメールを開いたり、リンクをクリックしたりした人を、記録から探す（16.8）</li>
+          </ul>
+          <p>全社員のメールを探して消す権限は、強い権限です。使える人を絞り、使ったときの記録を残します（14.8）。メールを消す前に、調べるために必要なメールや記録を残すかどうかも決めておきます（第24章、第25章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ops" aria-labelledby="h-ops">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ops">運用：許可の一覧、検疫、報告</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">許可の一覧は、検査を外す例外</h3>
+          <p>取引先のメールが迷惑メールと判断されると、「この送り主を許可の一覧に入れてほしい」と頼まれます。許可の一覧に入れると、その送り主のメールは、多くの検査を通らずに届くことがあります。ドメインごと許可すると、そのドメインを名乗る偽のメールまで届くおそれがあります。<span class="marker">特に、自社のドメインを許可の一覧に入れると、自社を名乗るなりすましメールが検査をすり抜けます</span>。</p>
+          <p>15.3のファイアウォールの規則の一覧と同じく、許可の一覧にも、理由、頼んだ人、作った日、見直す日を書き、ドメイン全体ではなく、送り元のサーバーやDKIMの署名など、確かめられる条件で許可します。</p>
+          <h3 class="article-h3">検疫と報告の流れ</h3>
+          <p>検疫したメールの取り出しの手順は、16.7で決めました。あわせて、社員からの報告の流れを作ります。社員が怪しいメールを報告する仕組み（メールのアプリの報告のボタンなど）を用意し、報告されたメールを担当者が確かめ、同じメールを探して消し、判断の結果を報告した人に返します。報告が役に立ったとわかると、次の報告につながります（第36章）。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">許可の一覧に入っていた、自社のドメイン</p>
+          <p>情報システム担当者は、相談先のセキュリティ会社と、別のメールゲートウェイの製品を入れるかを比べました。MXを替える作業と費用、16.7で契約したメールサービスの追加の機能で必要な働きの多くがそろうことから、今は別の製品を入れず、メールサービスの機能を自社に合わせて設定することにしました。</p>
+          <p>設定を見直すと、迷惑メールの判断の許可の一覧に、<code>aoba-shoji.example</code>が入っていました。数年前、社内の複合機から送ったメールが迷惑メールに入ってしまったときに、前の担当者が加えたものでした。このままでは、あおば商事を名乗る偽のメールが、社員の受信箱に検査されずに届きます。担当者は、複合機の送信を16.2で替えたことを確かめてから、この行を消しました。残りの行にも理由と見直す日を書き、理由のわからない行は、頼んだ部署に確かめてから消しました。</p>
+          <p>メールの報告のボタンを全社員のメールのアプリに配り、報告されたメールは担当者が確かめ、同じメールを全社員のメールボックスから探して消せるようにしました。探して消す権限は、担当者と相談先の2つのアカウントだけに絞りました。検疫と報告の件数、許可の一覧の変更は、毎月の相談先との確認に加えました。メールと端末の記録を合わせて見る方法（14.3で見送ったXDR）は、第23章の方法と合わせて検討を続けます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>メールゲートウェイは、受け取るメールと送るメールの送り主と中身を、まとめて確かめる仕組みである</li>
+            <li>置き方には、メールサービスの組み込みの機能、MXを向けるゲートウェイ、APIでつなぐ方式がある。確かめる仕組みを通らない道を残さない</li>
+            <li>届いた後に危険とわかったメールを移したり、探して消したりできるようにし、その強い権限を絞る</li>
+            <li>許可の一覧は検査を外す例外。理由と見直す日を書き、ドメイン全体や自社のドメインを許可しない</li>
+            <li>社員からの報告を受け、確かめ、同じメールを消し、結果を返す流れを作る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>メールゲートウェイ<small>email gateway</small></dt><dd>組織とインターネットの間で、受け取るメールと送るメールの送り主と中身を確かめる仕組み。</dd></div>
+            <div class="terms__item"><dt>送り元の評判<small>sender reputation</small></dt><dd>送り元のサーバーやドメインが、これまでに迷惑メールなどを送ってきたかによる評価。</dd></div>
+            <div class="terms__item"><dt>許可の一覧</dt><dd>特定の送り主のメールを、検査の一部を通さずに届ける設定。検査を外す例外として管理する。</dd></div>
+            <div class="terms__item"><dt>届いた後の削除</dt><dd>届いた後に危険とわかったメールを、受信箱から移したり消したりすること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">メールゲートウェイの、送るメールについての働きとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>乗っ取られたアカウントからの大量の送信に気付いて止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>受け取る人のメールのアプリの表示を変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>宛先のドメインのMXレコードを書き換える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　送るメールでも、大量の送信やマルウェアの送信、外に出してはいけない情報に気付く働きがあります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自社のドメインのMXをゲートウェイの事業者に向けたときに気を付けることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>MXを向ければ、メールサービスの設定を確かめる必要はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ゲートウェイは、DKIMの署名に影響しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>メールサービスが、ゲートウェイを通らずに直接届いたメールも受け取る設定のままだと、迂回される</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確かめる仕組みを通らない道が残っていないかを確かめます。<a href="#forms">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先のメールが迷惑メールと判断されたときは、その取引先のドメイン全体を許可の一覧に入れるのが、最も安全な対応である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ドメインごと許可すると、そのドメインを名乗る偽のメールまで届くおそれがあります。確かめられる条件で、理由と見直す日を書いて許可します。<a href="#ops">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員から報告された怪しいメールが、ほかの社員にも届いていることがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>報告した社員のメールだけを消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>同じメールを全社員のメールボックスから探して消し、開いたりクリックしたりした人を記録から探す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>全社員に、そのメールを開いて確かめるよう案内する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同じ攻撃のメールは何人かに届いていることがよくあります。探して消す権限は、使える人を絞ります。<a href="#after">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のメールの許可の一覧に、自社のドメインが入っていることがわかりました。この設定の問題として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自社を名乗るなりすましメールが、社員の受信箱に検査されずに届くおそれがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員が社外にメールを送れなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>自社のDMARCの集計の報告が届かなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　理由のわからない許可は、送る仕組みを確かめてから消します。<a href="#ops">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>外に出してはいけない情報を含むメールに気付く仕組み（DLP）：第19章「データセキュリティ」</li>
+              <li>メールと端末の記録を合わせて見る監視：第23章「ログ管理とセキュリティ監視」</li>
+              <li>届いたメールの調査と対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>ここまでで、メールの届く道、名乗り、中身の三つの層を見てきました。次の節では、そのすべてを支える土台である、自社のDNSとドメインの管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Safe Links」「Safe Attachments」（Microsoft Learn、2026年12月5日確認、https://learn.microsoft.com/en-us/defender-office-365/safe-links-about）：組み込みの機能と追加の機能の例、検疫と取り出しの扱い。製品名は仕組みを理解するための例として挙げています</li>
+            <li>「SP 800-177 Rev. 1 Trustworthy Email」（NIST、2019年2月、https://csrc.nist.gov/pubs/sp/800/177/r1/final）：組織のメールの守りの整理</li>
+            <li>表16-23の置き方の分け方は、この資料での一般的な整理です。製品によって、働きや名前は違います。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-09.html"><small>PREV</small>16.9 なりすまし対策</a>
+          <a class="next" href="ch16-11.html"><small>NEXT</small>16.11 DNSとドメインの安全な管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

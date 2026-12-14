@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="レッドチーム・ブルーチーム・ホワイトチームの役割、レッドチーム演習、ブルーチームによる検知と対応と脅威ハンティング、パープルチームによる改善、攻撃シナリオの作成、検知ギャップの確認、MITRE ATT&amp;CKによる評価、演習結果の測定、改善計画への反映、継続的な演習体制を、守る側が気付き対応できるかを確かめて直し続ける視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+            <li aria-current="page">第30章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第7部 実践的なセキュリティテスト</span>
+          <span class="ch-hero__chapter">CHAPTER 30</span>
+        </div>
+        <h1 class="ch-hero__title">レッドチーム・ブルーチーム・パープルチーム</h1>
+        <p class="ch-hero__lead">第29章では、決めた目的に弱点をつないで届くかを確かめ、見つかった道を直しました。この章では、その先の「守る側が気付き、対応できるか」を確かめます。攻撃者の役（レッドチーム）が守る側に知らせずに手口を無害に再現し、守る側（ブルーチーム）がふだんどおりに気付いて対応し、少人数の統制の役（ホワイトチーム）が安全を守り、最後に両者が並んで記録を見て守りを直します（パープルチーム）。演習は勝ち負けを決める対戦ではありません。自社に関係の深い手口で気付きのすき間を見つけ、直して確かめ直し、それを続ける仕組みです。依頼する会社の立場で、その進め方を学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「抜き打ちで攻めさせて、見逃したら相談先の負けだ」</h2>
+          <p>第29章のペネトレーションテストで見つかった経路を直し、再テストで確かめた後の四半期ごとの見直しで、相談先と診断事業者が次の段階を提案しました。今度は、監視の当番に知らせずに手口を再現し、気付きと対応まで確かめる演習です。提案書には、「レッドチーム」「ブルーチーム」「ホワイトチーム」「パープルの会」「ATT&amp;CKによる評価」といった言葉が並んでいました。</p>
+          <p>社長は言いました。「うちは相談先にお金を払って、24時間見てもらっている。だったら、別の会社に攻撃の役を頼んで、相談先には内緒で抜き打ちで攻めさせればいい。見逃したら相談先の負けだ。契約を見直す材料になる。社員にも内緒にしよう、そのほうが本物だ。それに、ATT&amp;CKという表を全部緑にすれば、どんな攻撃にも気付けると言えるだろう」。</p>
+          <p>担当者は、相談先に無断で抜き打ちをしてよいのか、誰が何を知っていればよいのか、何を想定すればよいのか、「全部緑」が何を意味するのかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>守る側が本当に気付き、対応できるかを、業務と第三者を傷つけずに確かめ、見つかったすき間を直し続けるには、誰がどの役を担い、何を想定し、どこで気付けなかったかをどう確かめ、どう測り、どう改善につなげ、どう続ければよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>レッド・ブルー・ホワイト・パープルの役割と、演習が勝ち負けではないことを説明できる</li>
+            <li>レッドチーム演習とペネトレーションテストの違いと、本番で無害に再現するための決めごとを説明できる</li>
+            <li>自社に関係の深い脅威とリスクから、ATT&amp;CKの技術を付けたシナリオと「期待する気付き」を作れる</li>
+            <li>レッドとブルーの記録を突き合わせ、すき間をどの段で止まったかで分け、技術の地図と指標で評価できる</li>
+            <li>すき間を持ち主・期限・確かめ方のある改善の計画に変え、確かめ直し、演習を続ける体制を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch09-09.html">第9章 9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li><a href="ch22-02.html">第22章 22.2 リスクに基づく設計</a></li>
+              <li><a href="ch23-07.html">第23章 23.7 検知ルール</a></li>
+              <li><a href="ch23-11.html">第23章 23.11 SOCの役割</a></li>
+              <li><a href="ch23-12.html">第23章 23.12 セキュリティ監視の評価指標</a></li>
+              <li><a href="ch24-13.html">第24章 24.13 インシデント対応訓練</a></li>
+              <li><a href="ch27-05.html">第27章 27.5 攻撃対象環境の準備</a></li>
+              <li><a href="ch29-03.html">第29章 29.3 Rules of Engagement</a></li>
+              <li><a href="ch29-10.html">第29章 29.10 証拠の記録</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch30-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">各チームの役割</span><span class="lesson__desc">レッド・ブルー・ホワイト・パープルの役割、ホワイトチームが演習を安全にすること、演習が勝ち負けではないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">レッドチーム演習</span><span class="lesson__desc">ペネトレーションテストとの違い、本番で手口を無害に再現する考え方、知らせずに行うために加える決めごとを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ブルーチームによる検知と対応</span><span class="lesson__desc">記録・知らせ・見極め・伝える・止めるの段階、演習の最中の心がけ、仮説から記録を探す脅威ハンティングを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">パープルチームによる改善</span><span class="lesson__desc">手順ごとに行う・見る・直す・もう一度行う進め方、知らせない演習との組み合わせ、手順に合わせすぎない注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">攻撃シナリオの作成</span><span class="lesson__desc">自社に関係の深い脅威とリスクからシナリオを作る方法、書く項目と「期待する気付き」、公開の計画の使い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">検知ギャップの確認</span><span class="lesson__desc">レッドとブルーの記録の突き合わせ、すき間をどの段で止まったかで分ける方法、すき間の種類と直す相手を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">MITRE ATT&amp;CKによる評価</span><span class="lesson__desc">結果を技術の地図に塗り分ける方法、カバー率や「全部緑」を目標にしない理由、検知の戦略の使い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">演習結果の測定</span><span class="lesson__desc">記録・知らせ・予防の割合と、気付く・伝える・止めるまでの時間、言葉で残すこと、個人の成績にしない注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">改善計画への反映</span><span class="lesson__desc">すき間を持ち主・期限・確かめ方のある計画に変える方法、急ぐ順、確かめ直し、決まりと手順書への反映を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch30-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">継続的な演習体制</span><span class="lesson__desc">確かめ方の組み合わせと頻度、確かめ直すきっかけ、人を育てる正規の演習の場を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch30-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第30章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-summary.html"><small>PREV</small>第29章 章末</a>
+          <a class="next" href="ch30-01.html"><small>NEXT</small>30.1 各チームの役割</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

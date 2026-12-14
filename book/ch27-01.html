@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.1 実験環境を分離する理由 | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="更新の試し、検知ルールの確かめ、訓練、製品の試し、学習のために、守りや手口を試す場所が要る理由と、隔離した実験環境・本番に近い検証環境・本番の中で範囲を絞った試しの違い、ネットワーク・アカウント・データ・管理の四つを分ける考え方を学び、あおば商事の「検証用の環境」の実態を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.1 実験環境を分離する理由</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.1</span>
+        </div>
+        <h1 class="article-hero__title">実験環境を分離する理由</h1>
+        <p class="article-hero__lead">第26章までに、検知ルールは検証用の環境で確かめてから有効にし（23.7、26.11）、訓練でシステムを動かすときは検証の場所を使い（24.13）、PoCは業務の端末で動かさない（13.8）と、何度も学びました。第7部では、守りを実際に試して確かめる方法を学びます。その最初に、試す場所そのものの作り方を学びます。この節では、なぜ本番から分けるのか、何を分ければ「分けた」と言えるのかを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">試す場所が要る理由</a></li>
+            <li><a href="#kinds">試す場所の三つの種類</a></li>
+            <li><a href="#separate">何を分けるか</a></li>
+            <li><a href="#limits">分けても、残ること</a></li>
+            <li><a href="#aoba">「余っているパソコンに、仮想マシンを入れればいい」</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">試す場所が要る理由</h2></div>
+        <div class="article-content">
+          <p>守りの仕組みは、入れただけでは働くとは限りません。設定を変える前、更新を全台に配る前、検知ルールを有効にする前に、<span class="marker">期待どおりに動くか、業務を止めないかを、本番の外で確かめる</span>必要があります。この本では、そのような場所を<strong>検証環境</strong>と呼びます。目的によって、実験環境、試験環境、ラボなどと呼ばれることもあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-1　検証の目的と、本番で直接試したときに起こりうること</caption>
+          <thead><tr><th scope="col">目的</th><th scope="col">例</th><th scope="col">本番で直接試すと</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">更新と設定の変更を試す</th><td>OSの更新、端末の設定の基準の変更、出入口の機器の規則</td><td>業務アプリが動かなくなる。全台が同時に止まる</td><td>13.9、14.9、15.3</td></tr>
+          <tr><th scope="row">検知ルールを確かめる</th><td>AB-06のように、決めた振る舞いで知らせが出るか</td><td>本物の知らせと区別がつかず、監視の担当が対応に動く</td><td>23.7、26.11</td></tr>
+          <tr><th scope="row">訓練でシステムを動かす</th><td>切り離しや復元の手順の機能の訓練</td><td>本物のシステムを止める。訓練と本番を取り違える</td><td>24.13</td></tr>
+          <tr><th scope="row">製品を試す</th><td>入れ替えの候補の機能と運用の手間</td><td>本番の管理者のアカウントやデータが、試しの環境に入る</td><td>22.11</td></tr>
+          <tr><th scope="row">学ぶ</th><td>記録の読み方、設定の意味、診断の考え方</td><td>業務の端末に道具が残り、誤って業務の環境に向けてしまう</td><td>26.2、13.8</td></tr>
+          </tbody></table></div>
+          <p>どの目的でも、試しの結果として起きることを、本番の業務と、会社の外の第三者に届かせないことが出発点です。そのうえで、確かめた結果が本番でも同じになるよう、本番に似せる工夫をします。この二つは引っ張り合う関係にあり、この章を通じて、その釣り合いを考えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">試す場所の三つの種類</h2></div>
+        <div class="article-content">
+          <p>「検証環境」と一言で言っても、本番との距離が違う、いくつかの場所があります。目的に合わせて使い分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-2　試す場所の三つの種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">本番との関係</th><th scope="col">向いている目的</th><th scope="col">注意すること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">隔離した実験環境</th><td>本番のネットワーク、アカウント、データとつながらない。何が起きても元に戻せる</td><td>手口の再現、道具の動きの確認、ルールの条件の確かめ、学習</td><td>本番と違うため、結果がそのまま本番に当てはまるとは限らない</td></tr>
+          <tr><th scope="row">本番に近い検証環境（ステージング）</th><td>本番と同じ構成と版で作るが、利用者と本物のデータは入れない</td><td>更新や改修の受け入れの前の試験（12.9、20.10）、診断（第28章）</td><td>本番の設定や認証情報を写すときに、秘密まで持ち込みやすい</td></tr>
+          <tr><th scope="row">本番の中で範囲を絞った試し</th><td>本番の仕組みを使うが、対象、期間、働きを絞る</td><td>記録だけの段階（14.4、15.4）、各部の1台ずつで試す更新（13.9）、テスト用のアカウントでの知らせの確かめ</td><td>本番の一部であることを忘れない。関係者への事前の連絡と、やめ方を決める</td></tr>
+          </tbody></table></div>
+          <p>第26章の解析の環境（26.2）は、一つめの種類のうち、最も厳しい条件で作るものです。この章では、主に一つめの隔離した実験環境の作り方を学び、二つめと三つめは、関わるところで取り上げます。</p>
+          <figure class="figure figure--image" data-img="images/ch27/ch27-01-model.png">
+          <figcaption><span>図27-1</span>本番の街ではなく、切り離した作業台の模型で試す</figcaption>
+          <div class="figure__ph" role="img" aria-label="窓の外に、ふだんの街並みが見える。部屋の中の大きな作業台の上に、その街を小さく再現した模型がある。模型の周りには低い囲いがあり、作業台と窓の間には何もつながっていない。担当者が模型の建物の一つの配置を変えて様子を確かめ、横の棚には、元に戻すための模型の部品と記録帳が並んでいる。"><span class="en">IMAGE</span>画像準備中：ch27-01-model.png</div>
+          <p class="figure__note">模型は、本番に似せるほど役に立ちます。しかし、本物の街の鍵や住人の名簿までは持ち込みません。似せることと、持ち込まないことを、同時に考えます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="separate" aria-labelledby="h-separate">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-separate">何を分けるか</h2></div>
+        <div class="article-content">
+          <p>「別のパソコンを用意した」だけでは、分けたことになりません。分けるものは、少なくとも次の四つです。</p>
+          <ul class="dot-list">
+          <li><b>ネットワーク</b>：検証環境から、業務の区画（15.1）にも、インターネットにも、決めた道以外では届かないこと。届く道は、目的と期間を決めて開けます（27.4）</li>
+          <li><b>アカウントと認証情報</b>：会社のIDの仕組み（17.1）や、本番の管理者のアカウント、パスワード、証明書の秘密鍵、APIキーを、検証環境で使わないこと。検証環境の中だけのアカウントを作ります</li>
+          <li><b>データ</b>：顧客や取引先の情報、預かったファイル、社員の情報を持ち込まないこと。架空のデータを作って使います（27.8）</li>
+          <li><b>管理</b>：検証環境の持ち主、使ってよい人、入れてよい道具、作業の記録を、本番とは別に決めること。検証環境も、資産の台帳に載せる「管理する環境」の一つです</li>
+          </ul>
+          <p>米国のNISTのSP 800-53 Rev. 5は、変更の影響を本番の前に分けた試験の環境で調べる管理策（CM-4(1)）の説明で、試験の環境は本番から物理的または論理的に分け、<span class="marker">試験の活動が本番に影響しないこと、本番の情報がうっかり試験の環境に移らないこと</span>を確かにするよう求めています。四つの分離は、この二つの方向を守るためのものです。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p>分ける向きは二つあります。検証環境で起きたことを本番に出さないことと、本番の情報を検証環境に入れないことです。検証環境は本番より守りが弱くなりがちなため、本番の情報が入ると、そこが新しい漏えいの場所になります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">分けても、残ること</h2></div>
+        <div class="article-content">
+          <p>分けたからといって、検証環境が完全に安全になるわけではありません。2.8と26.2で学んだように、仮想マシンの隔離は完全ではなく、共有の機能、ネットワークの設定、仮想化の仕組みの脆弱性が道になります。また、次のことも残ります。</p>
+          <ul class="dot-list">
+          <li><b>結果のずれ</b>：本番と、版、設定、量、つながる相手が違えば、検証環境で問題がなくても、本番で問題が起きることがあります。何が本番と違うかを、結果と一緒に書き残します</li>
+          <li><b>人の取り違え</b>：検証環境と本番の画面が似ていると、本番の画面で試しの操作をしてしまうことがあります。名前、背景の色、アカウント名で、ひと目で区別できるようにします</li>
+          <li><b>放置</b>：使い終わった検証環境が、更新されないまま残り、古い版の弱点を抱えた機器になることがあります（13.3）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>検証環境は本番ではないので、何を試してもよく、決まりも要らない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>検証環境で試してよいのは、自分たちが管理するものに対して、決めた目的と範囲の中だけです。検証環境から外のシステムに向けた操作は、法令に触れることがあります（27.9）。検証環境は、決まりをなくす場所ではなく、決まりの中で失敗してよい場所です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">「余っているパソコンに、仮想マシンを入れればいい」</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「検証用の環境」は、本番の中にあった</p>
+          <p>章の導入で、社長は「余っているパソコンに仮想マシンを入れれば、今日にでもできる。仮想マシンなら、中で何をしても消せば元通りだ」と言いました。担当者は、23.7と26.11で「検証用の環境」と呼んで使ってきたものを、相談先と一緒に確かめました。それは、14.2で直した予備のノートパソコンの1台でした。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-3　今の「検証用の環境」で見つかったこと</caption>
+          <thead><tr><th scope="col">分けるもの</th><th scope="col">見つかったこと</th><th scope="col">起こりえたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ネットワーク</th><td>社員用のWi-Fi（15.9）で社員の端末の区画につながり、ファイルサーバーの自部署のフォルダーに届いた。中の仮想マシンは、ホストと同じネットワークにつなぐ設定だった</td><td>試しの操作や道具が、本番のファイルサーバーに届く</td></tr>
+          <tr><th scope="row">アカウント</th><td>担当者のふだんの会社のアカウントでログインしていた。AB-02の確かめに使ったIdPのテスト用のアカウントが、期限なしで残り、会社の端末の条件（17.9）の例外になっていた</td><td>11.6の導入時のテスト用のVPNのアカウントと同じく、条件をすり抜ける入口になる</td></tr>
+          <tr><th scope="row">データ</th><td>AB-03の確かめのために、ファイルサーバーの営業部のフォルダーの一部の写しを置いていた。取引先の担当者の氏名と電話番号を含む見積書があった</td><td>守りの弱い場所に、本物の情報の写しが増える（19.6）</td></tr>
+          <tr><th scope="row">管理</th><td>無料の仮想化のソフトと、いくつもの道具が、版も入手元もわからないまま入っていた。スナップショットはなく、試しの後は手で設定を戻していた。端末管理の仕組みとEDRに登録されたままで、AB-06を確かめた夜、相談先の夜間の担当に予定が伝わっておらず、担当者に確認の電話がかかった</td><td>戻し忘れが本番の端末として残る。試しの知らせが本物と混ざる</td></tr>
+          </tbody></table></div>
+          <p>担当者は、「消せば元通り」になるのは仮想マシンの中だけで、ファイルサーバーやIdPで起きたことは戻らないと説明しました。社長は、試す場所を「もう一つの管理する環境」として作り直すことを認め、目的を三つに絞りました。①検知ルールの条件と記録の出方を確かめる、②端末の設定の基準と更新を、各部の1台ずつで試す前に確かめる、③担当者が検体を使わずに学ぶ（表26-7）。検体の解析は、これまでどおり相談先が行い、この検証環境では扱わないことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>更新、設定の変更、検知ルール、訓練、製品の試し、学習は、本番の外で、期待どおりに動くか、業務を止めないかを確かめる</li>
+            <li>試す場所には、隔離した実験環境、本番に近い検証環境、本番の中で範囲を絞った試しがあり、目的で使い分ける</li>
+            <li>分けるものは、ネットワーク、アカウントと認証情報、データ、管理の四つ。試しの活動を本番に出さず、本番の情報を検証環境に入れない</li>
+            <li>分けても、隔離の不完全さ、本番との結果のずれ、人の取り違え、放置のリスクは残る</li>
+            <li>検証環境は、決まりをなくす場所ではなく、決まりの中で失敗してよい「もう一つの管理する環境」である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>検証環境<small>test environment, lab</small></dt><dd>守りの仕組みや手口を、本番の業務と第三者に影響を与えずに試すために、本番から分けて作る環境。<span class="terms__ref">→ 第28章・第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>隔離した実験環境<small>isolated lab</small></dt><dd>本番のネットワーク、アカウント、データとつながらず、何が起きても元に戻せるように作る検証環境。</dd></div>
+            <div class="terms__item"><dt>ステージング<small>staging environment</small></dt><dd>本番と同じ構成と版で作り、利用者と本物のデータを入れずに、受け入れの前の試験に使う環境。<span class="terms__ref">→ 第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>試験の環境の分離<small>separate test environment</small></dt><dd>試験の活動を本番に影響させず、本番の情報を試験の環境に移さないために、物理的または論理的に分けること。NIST SP 800-53のCM-4(1)。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">試す場所の種類と目的の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>手口の再現と道具の動きの確認は、本番の中で範囲を絞った試しで行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>記録だけの段階での新しい規則の試しは、隔離した実験環境でしかできない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>更新や改修の受け入れの前の試験は、本番と同じ構成と版で作り、本物のデータを入れないステージングで行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　手口の再現は隔離した実験環境で、記録だけの段階は本番の中で範囲を絞った試しで行います。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">別のパソコンを用意して検証に使っていれば、そのパソコンが社員用のWi-Fiにつながり、ふだんの会社のアカウントでログインしていても、本番から分けたことになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ネットワーク、アカウントと認証情報、データ、管理の四つを分けます。機器を分けるだけでは足りません。<a href="#separate">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NIST SP 800-53のCM-4(1)の説明が、試験の環境を分ける理由として挙げている二つの方向の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>試験の活動が本番に影響しないことと、本番の情報がうっかり試験の環境に移らないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>試験の結果を早く出すことと、試験の費用を減らすこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>本番の管理者が試験の環境を使えることと、試験の環境の記録を本番に送ること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　検証環境は本番より守りが弱くなりがちなため、本番の情報を入れないことも大切です。<a href="#separate">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証環境で試した更新では問題が起きませんでしたが、検証環境は本番より端末の台数が少なく、業務アプリの版も一つ古いものでした。結果の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>問題が起きなかったので、そのまま全台に配る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>本番との違いを結果と一緒に書き残し、本番では各部の1台ずつで試してから広げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>検証環境では意味がないので、今後は検証せずに本番で試す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　本番との違いは結果のずれを生みます。違いを書き残し、本番の中で範囲を絞った試しと組み合わせます。<a href="#limits">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の「検証用の環境」で見つかったことのうち、11.6の導入時のテスト用のVPNのアカウントと同じ種類の危険はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>仮想化のソフトの版がわからなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>試しの後に、手で設定を戻していた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>IdPのテスト用のアカウントが期限なしで残り、会社の端末の条件の例外になっていた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　試しのために作ったアカウントが残り、守りの条件をすり抜ける入口になる危険です。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>仮想化と隔離の限界：<a href="ch02-08.html">2.8 仮想化とコンテナ</a></li>
+              <li>解析の環境の条件：<a href="ch26-02.html">26.2 安全な解析環境</a></li>
+              <li>本番に近い検証環境での診断：第28章「脆弱性診断」</li>
+              <li>検証の結果を本番の改善につなげる演習：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>何を分けるかが決まったら、検証環境の土台を作ります。次の節では、検証環境の中心になる仮想マシンの作り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations」（NIST、2020年9月、2020年12月10日までの更新を含む、https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final）：CM-4(1) Separate Test Environments。本番の前に分けた試験の環境で変更を調べること、試験の環境は物理的または論理的に分け、試験の活動が本番に影響せず、本番の情報がうっかり試験の環境に移らないようにすること。管理策の文は、確認時点のカタログ（Release 5.2.0）で確かめた</li>
+            <li>「SP 800-115 Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、SP 800-42を置き換え、https://csrc.nist.gov/pubs/sp/800/115/final）：技術的なセキュリティの試験と検査の計画と実施の手引き。確認時点で改訂版は出ていない</li>
+            <li>表27-1〜表27-3は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-index.html"><small>PREV</small>第27章 セキュリティ検証環境の構築</a>
+          <a class="next" href="ch27-02.html"><small>NEXT</small>27.2 仮想マシンの構築</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

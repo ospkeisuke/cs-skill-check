@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="会社のネットワークの守りを、区切る・通す・見るの三つの働きで学びます。ネットワーク分離、VLAN、ファイアウォール、WAF、IDS・IPS、プロキシ、DNSフィルタリング、VPNと安全なリモートアクセス、NAC、SASE・SSE、ゼロトラストネットワーク、安全なネットワーク設計の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第15章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 15</span>
+        </div>
+        <h1 class="ch-hero__title">ネットワークセキュリティ</h1>
+        <p class="ch-hero__lead">第14章では、会社の端末の上の守りを重ねました。しかし、端末どうしやサーバーとの間の通信が自由なら、入られた一台から社内の奥まで届いてしまいます。この章では、ネットワークの側の守りを、区画を分けて届く範囲を絞る「区切る」、決めた通信だけを確かめて通す「通す」、通った通信の記録で気付く「見る」の三つの働きで学びます。社員が社外やクラウドで働く時代に、守りをどこに置くかも確かめます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「外からは入れないのだから、中を区切る必要はないだろう」</h2>
+          <p>あおば商事の情報システム担当者は、11.10と14.1で、社内のネットワークの区切りを、相談先のセキュリティ会社と検討するとしていました。EDRの導入が一段落したころ、相談先は構成図（3.14）を広げて提案しました。「営業所のパソコン1台に入られたとして、そこから何に届くか、一緒に確かめましょう」。</p>
+          <p>確かめると、営業所のパソコンからは、拠点間VPNを通って、本社のファイルサーバー、本社の全部のパソコン、複合機の管理の画面にまで届きました。営業所の防犯カメラの録画機は、社員のパソコンと同じネットワークにつながっていました。テレワークの社員がVPNでつなぐと、同じように社内のすべてに届きました。本社の出入口の機器には、何年も前に以前の業者のために開けた受信の規則が残り、社内から外への通信は何でも通る設定でした。</p>
+          <p>担当者が報告すると、社長は言いました。「うちには、本社の出入口にファイアウォールがあるじゃないか。外からは入れないのだから、中を区切る必要はないだろう。心配なら、もっと高いファイアウォールに買い替えればいい」。担当者は、出入口の守りと社内の区切りの違いを、うまく説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>会社のネットワークは、どこで区切り、どの通信を通し、何を見て気付けばよいのでしょうか。社員が社外やクラウドで働くとき、ネットワークの守りはどこに置けばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>ネットワーク分離とVLANで区画を分け、区画の間の通信を業務に必要な分だけに絞る考え方を説明できる</li>
+            <li>ファイアウォール、WAF、IDS・IPS、プロキシ、DNSフィルタリングが、それぞれ何を見て、何を止め、何を止められないかを説明できる</li>
+            <li>VPNでつないだ後の範囲の絞り方と、境目の機器の守り方、つなぐ前に端末を確かめるNACの仕組みを説明できる</li>
+            <li>SASE・SSEとゼロトラストネットワークの考え方と、提供元に頼ることで生まれるリスクを説明できる</li>
+            <li>区画の間の通信の許可の一覧と構成図をもとに、ネットワークの設計を保ち、見直す方法を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-09.html">第1章 1.9 ゼロトラストの基本</a></li>
+              <li><a href="ch03-04.html">第3章 3.4 IPアドレスとサブネット</a></li>
+              <li><a href="ch03-11.html">第3章 3.11 ルーター・スイッチ・アクセスポイント</a></li>
+              <li><a href="ch03-12.html">第3章 3.12 VPNの基本</a></li>
+              <li><a href="ch03-14.html">第3章 3.14 ネットワーク構成図の読み方</a></li>
+              <li><a href="ch06-03.html">第6章 6.3 ファイアウォール</a></li>
+              <li><a href="ch11-01.html">第11章 11.1 盗聴と中間者攻撃</a></li>
+              <li><a href="ch11-09.html">第11章 11.9 VPNを狙う攻撃</a></li>
+              <li><a href="ch11-10.html">第11章 11.10 ネットワーク侵入後の横展開</a></li>
+              <li><a href="ch14-01.html">第14章 14.1 エンドポイント防御の全体像</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch15-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">ネットワーク分離</span><span class="lesson__desc">区切られていないネットワークの弱さ、分け方の種類、区画の決め方、「入られたら、どこまで届くか」を書き出す方法を学び、章全体の地図を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">VLANとセグメンテーション</span><span class="lesson__desc">一台のスイッチの上でネットワークを分けるVLANの仕組みと、区画の中を守るスイッチの機能、マイクロセグメンテーションを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ファイアウォール</span><span class="lesson__desc">ファイアウォールの種類と規則の書き方、外へ出る通信の制限、増え続ける規則を管理する方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">WAF</span><span class="lesson__desc">Webアプリへのリクエストの中身を確かめる仕組み、置き場所、記録だけの段階から始める導入、WAFでは防げないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">IDS・IPS</span><span class="lesson__desc">気付くIDSと止めるIPSの違い、置き場所と検知の方式、見えないものと間違えるもの、知らせを誰が見るかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">プロキシサーバー</span><span class="lesson__desc">フォワードプロキシとリバースプロキシの違い、Webの利用の確かめ方、暗号化された通信を検査するときのリスクと決めることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">DNSフィルタリング</span><span class="lesson__desc">名前を調べる段階で危険なドメインへの接続を止める仕組み、すり抜けの道の閉じ方、問い合わせの記録で気付く方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">VPNと安全なリモートアクセス</span><span class="lesson__desc">リモートアクセスの方式、フルトンネルとスプリットトンネル、つないだ後の範囲の絞り方、境目の機器の守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">NAC</span><span class="lesson__desc">つなぐ前に端末を確かめるIEEE 802.1Xの仕組み、認証できない機器の扱い、端末の状態による区画の振り分け、無線LANの一人ずつの認証を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">SASE・SSE</span><span class="lesson__desc">守りをクラウドから提供する考え方と主な機能、会社が把握していないクラウドサービスへの気付き方、選ぶときに確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">ゼロトラストネットワーク</span><span class="lesson__desc">場所で信頼しない考え方とアクセスを判断する仕組み、VPNとZTNAの違い、五つの柱で少しずつ近づける進め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch15-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">安全なネットワーク設計</span><span class="lesson__desc">設計の原則、区画の間の通信の許可の一覧、管理の通り道の分け方、止まっても戻せる備えを、あおば商事の新しい構成図で確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch15-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第15章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-summary.html"><small>PREV</small>第14章 章末</a>
+          <a class="next" href="ch15-01.html"><small>NEXT</small>15.1 ネットワーク分離</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

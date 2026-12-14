@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.10 証拠の記録 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ペネトレーションテストで証拠を記録する理由、記録する項目（時刻、送り元、手順、結果、作ったもの、触れたデータは件数だけ）、本物のデータを持ち出さず伏せる扱い、守る側の監視の記録との突き合わせを学び、あおば商事のテストの記録を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.10 証拠の記録</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.10</span>
+        </div>
+        <h1 class="article-hero__title">証拠の記録</h1>
+        <p class="article-hero__lead">テストで通れた道や止まった場所は、その場で確かめただけでは、後から「本当にそうだったのか」を確かめられません。攻撃者の立場で行った一つひとつを、後からも信じられる形で残します。第25章のフォレンジックが、攻撃を受けた側の記録だったのに対し、ここでは、確かめる側が、自分の行いを記録します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ記録するのか</a></li>
+            <li><a href="#what">記録する項目</a></li>
+            <li><a href="#data">データは、持ち出さず伏せる</a></li>
+            <li><a href="#blue">守る側の記録と突き合わせる</a></li>
+            <li><a href="#aoba">あおば商事のテストの記録</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ記録するのか</h2></div>
+        <div class="article-content">
+          <p>証拠の記録には、三つの役割があります。</p>
+          <ul class="dot-list">
+          <li><b>結果を信じられるものにする</b>：「ゴールに届いた」「ここで止まった」を、後から誰が見ても確かめられるように、手順と結果を残す。報告書（29.12）の裏づけになる</li>
+          <li><b>守りを直す材料にする</b>：どの入口から、どの経路で、どの関所をすり抜けたかを残すと、具体的に直せる（29.8で見つかった複合機への経路のように）</li>
+          <li><b>後始末と見分けのもとにする</b>：テストで作ったものを元に戻す（29.11）ときや、守る側の監視の記録と突き合わせる（本物の攻撃と見分ける）ときの、もとになる</li>
+          </ul>
+          <p>第25章では、攻撃を受けた側が、消えやすいものから変えずに残し、ハッシュ値と記録票で扱いを示しました。ペネトレーションテストの記録は、確かめる側が、自分がいつ、何をしたかを残す点が違いますが、「後から信じられる形で残す」という考え方は同じです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">記録する項目</h2></div>
+        <div class="article-content">
+          <p>テストの一つひとつの行いについて、次の項目を残します。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-16　テストで記録する項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th><th scope="col">役立つ場面</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">時刻</th><td>いつ行ったか。時計を合わせておく（23.4）</td><td>監視の記録との突き合わせ、本物との見分け</td></tr>
+          <tr><th scope="row">送り元</th><td>どの送り元（IPアドレス、端末）から行ったか</td><td>認められた作業として扱う、見分け</td></tr>
+          <tr><th scope="row">対象</th><td>どの入口、どの機器、どの画面に対して行ったか</td><td>範囲の中かの確認、直す場所の特定</td></tr>
+          <tr><th scope="row">手順</th><td>何をしたか。再現できる程度に。見せてはいけない値は伏せる</td><td>再現、再テスト（29.12）</td></tr>
+          <tr><th scope="row">結果</th><td>どうなったか（届いた、止まった、エラー）。画面の一部などの証拠</td><td>報告書の裏づけ</td></tr>
+          <tr><th scope="row">作ったもの</th><td>テスト用に作ったアカウント、ファイル、設定、道具、予定の登録など</td><td>後で元に戻す（29.11）</td></tr>
+          <tr><th scope="row">触れたデータ</th><td>到達した本物のデータは、中身ではなく、件数や種類だけ（例：見積書1件に到達）</td><td>影響範囲の評価、通知の判断</td></tr>
+          </tbody></table></div>
+          <p>記録は、テストの最中に、その場で残します。後からまとめて思い出して書くと、時刻や手順があいまいになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="data" aria-labelledby="h-data">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-data">データは、持ち出さず伏せる</h2></div>
+        <div class="article-content">
+          <p>テストで本物のデータに到達することがあります。到達できたこと自体が結果ですが、中身は、必要がない限り、見ない・持ち出さない・記録に残さないのが原則です。</p>
+          <ul class="dot-list">
+          <li><b>到達の証明は、最小限で</b>：「このファイルに読み取りで到達できた」ことを示すには、ファイルがあることや、種類がわかる程度で足りることが多い。中身の全部を写さない</li>
+          <li><b>個人情報は伏せる</b>：どうしても記録に残すときは、氏名や連絡先などを伏せる（28.11の指摘の書き方と同じ）</li>
+          <li><b>記録そのものを守る</b>：テストの記録は、自社の弱点と、その突き方の手順を含む。社外秘として、暗号化し、見られる人を絞る（28.11）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>テストの記録に、本物の個人情報の中身を大量に写すと、その記録自体が、守るべき個人情報の固まりになります。RoEで、到達の示し方（件数だけにするなど）と、記録の扱いを決めておきます（29.3）。事業者が持ち帰る記録の保管と消去も、取り決めのとおりかを確かめます（28.2）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="blue" aria-labelledby="h-blue">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-blue">守る側の記録と突き合わせる</h2></div>
+        <div class="article-content">
+          <p>テストの記録は、確かめる側（攻撃の立場）のものです。守る側にも、同じ時間の記録があります。相談先の監視（14.3、23.11）が集めた、EDR、ネットワーク、IdPなどの記録です。</p>
+          <p>二つを突き合わせると、「攻撃の動きが、守る側の記録にどう残ったか」「どの動きで気付けて、どの動きで気付けなかったか」がわかります。これは、守りを直すうえで、とても大切な材料です。ただし、今回のように監視チームに前もって知らせたテスト（29.3）では、気付きの速さそのものは確かめられません。知らせずに行い、気付きと対応まで確かめ、二つの記録を突き合わせて改善する進め方は、パープルチームの取り組みとして第30章で詳しく学びます。</p>
+          <p>この章では、突き合わせができるように、時刻を合わせ（23.4）、送り元を記録しておくことまでを押さえます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のテストの記録</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">到達は件数だけ、記録は社外秘、監視の記録と突き合わせる準備</p>
+          <p>診断事業者は、二つのシナリオの一つひとつを、表29-16の項目で記録しました。あおば商事の担当者は、次のことを確かめました。</p>
+          <ul class="dot-list">
+          <li><b>触れたデータ</b>：検証環境のマイページで到達した見積書は、架空のデータ（27.8のテスト用の取引先）で、件数だけを記録しました。本番では、本物の見積書には到達していません。シナリオ2のファイルサーバーの図面には到達しなかったため、記録は「到達せず」です</li>
+          <li><b>作ったもの</b>：検証環境に作ったテスト用のアカウントや道具、本番で外から見える入口の確認に使った送り元を、一覧にしました。これは、29.11の後始末のもとになります</li>
+          <li><b>記録の扱い</b>：テストの記録とRoEと許可書を、社外秘として、暗号化し、担当者・総務部長・相談先だけが見られるフォルダーに置きました。事業者が持ち帰る記録の保管期限と消去も、取り決めで確かめました</li>
+          <li><b>突き合わせの準備</b>：テストの時刻と送り元を、相談先の監視の記録（23.3のSIEM）と突き合わせられるようにしました。今回は前もって知らせたテストのため、気付きの速さは確かめませんが、「複合機への経路を通った動きが、どの記録に残ったか」を確かめ、第30章の演習の下ごしらえにしました</li>
+          </ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>証拠の記録は、結果を信じられるものにし、守りを直す材料にし、後始末と見分けのもとにするために残す</li>
+            <li>時刻、送り元、対象、手順、結果、作ったもの、触れたデータ（件数だけ）を、テストの最中にその場で残す</li>
+            <li>本物のデータは、到達できたこと自体が結果で、中身は見ない・持ち出さない・残さないのが原則。残すときは伏せる</li>
+            <li>テストの記録は、自社の弱点と突き方を含むため、社外秘として暗号化し、見られる人を絞る。事業者の保管と消去も確かめる</li>
+            <li>守る側の監視の記録と突き合わせると、どの動きで気付けたかがわかる。知らせずに行う演習での改善は第30章で学ぶ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>証拠の記録<small>evidence recording</small></dt><dd>テストの一つひとつを、時刻・送り元・手順・結果・作ったもの・触れたデータの形で、後から信じられるように残すこと。<span class="terms__ref">→ 第25章と比べて読む</span></dd></div>
+            <div class="terms__item"><dt>到達の証明<small>proof of access</small></dt><dd>本物のデータの中身を持ち出さず、到達できたことを最小限で示すこと。件数や種類だけにする。</dd></div>
+            <div class="terms__item"><dt>記録の取り扱い<small>handling of test records</small></dt><dd>テストの記録を社外秘として、暗号化し、見られる人を絞り、保管と消去を決めること。<span class="terms__ref">→ 第28章を参照</span></dd></div>
+            <div class="terms__item"><dt>突き合わせ<small>deconfliction, correlation</small></dt><dd>テストの記録と、守る側の監視の記録を照らし、どの動きに気付けたかを確かめること。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">テストで本物のデータに到達したときの、原則的な扱いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>できるだけ多く中身を写して、攻撃の深さを示す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>中身を暗号化せずに報告書に貼る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>到達できたこと自体を結果とし、中身は見ない・持ち出さない・残さない。残すときは伏せる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　到達の証明は最小限にし、記録自体が個人情報の固まりにならないようにします。<a href="#data">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">テストの記録で、時刻と送り元を残しておくことが特に役立つのはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>守る側の監視の記録と突き合わせ、本物の攻撃と見分けること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>弱点の件数を増やすこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>テストを早く終わらせること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　時刻を合わせ、送り元を記録しておくと、突き合わせができます。<a href="#what">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">テストの記録は、確かめた結果だけを示すものなので、全社員が見られる共有フォルダーに置いてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　記録は自社の弱点と突き方を含むため、社外秘として、見られる人を絞ります。<a href="#data">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">テストの記録を、後からまとめて思い出して書くのではなく、その場で残す理由はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>そのほうが記録の量が増えるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>後から書くと、時刻や手順があいまいになるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>事業者の費用が安くなるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　正確な時刻と手順は、その場でしか正しく残せません。<a href="#what">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、監視チームに前もって知らせたこのテストで、監視の記録と突き合わせて確かめたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>気付きの速さそのもの</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>監視チームの対応が正しかったか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>複合機への経路を通った動きが、どの記録に残ったか（第30章の演習の下ごしらえ）</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　前もって知らせたテストでは、気付きの速さは確かめられません。記録への残り方を確かめます。<a href="#blue">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>攻撃を受けた側の証拠の保全：<a href="ch25-02.html">25.2 証拠の完全性</a></li>
+              <li>記録の一元管理と時刻合わせ：<a href="ch23-04.html">23.4 タイムスタンプと時刻同期</a></li>
+              <li>報告書の取り扱い：<a href="ch28-11.html">28.11 診断報告書の作成</a></li>
+              <li>二つの記録を突き合わせて守りを改善する：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>記録を残したら、テストで作ったものを元に戻します。次の節では、環境の復旧を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：テストの間に行ったことと結果を記録し、報告にまとめること。機微な情報の取り扱いに注意すること</li>
+            <li>表29-16は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-09.html"><small>PREV</small>29.9 影響範囲の評価</a>
+          <a class="next" href="ch29-11.html"><small>NEXT</small>29.11 環境の復旧</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

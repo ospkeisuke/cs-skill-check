@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4.8 IaaS・PaaS・SaaS | 第4章 Webとクラウドの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドの三つのサービスモデルであるIaaS・PaaS・SaaSの違いを、システムの層と、利用者が管理する範囲から整理し、選ぶときの考え方と、あおば商事のサービスの分類を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch04-index.html">第4章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch04-index.html">第4章 Webとクラウドの基礎</a></li>
+          <li aria-current="page">4.8 IaaS・PaaS・SaaS</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第4章 Webとクラウドの基礎</span>
+          <span class="article-hero__no">SECTION 4.8</span>
+        </div>
+        <h1 class="article-hero__title">IaaS・PaaS・SaaS</h1>
+        <p class="article-hero__lead">クラウドサービスは、事業者がどこまでを用意してくれるかによって、IaaS、PaaS、SaaSの三つの型に分けられます。型によって、利用者が自分で管理しなければならない範囲が大きく変わります。この節では、システムを層に分けて、三つの型の違いを整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#layers">システムを層に分けて考える</a></li>
+            <li><a href="#models">三つのサービスモデル</a></li>
+            <li><a href="#choose">選ぶときの考え方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">システムを層に分けて考える</h2></div>
+        <div class="article-content">
+          <p>Webアプリケーションが動くには、建物や機器から、OS、アプリケーション、データまで、いくつもの層が必要です。<a href="ch02-01.html#layers">2.1</a>で学んだ層の考え方を、サーバーの側に当てはめると、次のようになります。</p>
+          <figure class="figure">
+          <figcaption><span>図4-4</span>サーバーの側のシステムの層</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:6"><b>データ</b><span>顧客の情報、注文、ファイルなど</span></div>
+          <div class="layer" style="--lv:5"><b>アプリケーション</b><span>業務の処理を行うプログラムと、その設定</span></div>
+          <div class="layer" style="--lv:4"><b>ミドルウェア・実行環境</b><span>Webサーバーのソフトウェア、DBMS、プログラムを動かすための環境</span></div>
+          <div class="layer" style="--lv:3"><b>OS</b><span>サーバーのOS（<a href="ch02-03.html">2.3</a>）</span></div>
+          <div class="layer" style="--lv:2"><b>仮想化</b><span>一台の機器を分けて、仮想マシンを動かす仕組み（<a href="ch02-08.html#vm">2.8</a>）</span></div>
+          <div class="layer" style="--lv:0"><b>物理的な設備</b><span>サーバーの機器、ネットワークの機器、データセンターの建物と電源</span></div>
+          </div>
+          <p class="figure__note">IaaS・PaaS・SaaSの違いは、この層のうち、どこから上を利用者が管理するかの違いです。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="models" aria-labelledby="h-models">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-models">三つのサービスモデル</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>IaaS</b>（Infrastructure as a Service）：仮想のサーバー、ストレージ、ネットワークなど、システムの土台を借りる。OSから上は、利用者が入れて管理する</li>
+          <li><b>PaaS</b>（Platform as a Service）：アプリケーションを動かすための環境を借りる。利用者は、自分のアプリケーションとデータを置くだけで、OSや実行環境の管理は事業者が行う。管理型のデータベースや、サーバーを意識せずにプログラムを動かす仕組み（サーバーレス）も、これに近い形である</li>
+          <li><b>SaaS</b>（Software as a Service）：完成したアプリケーションを借りる。メール、顧客管理、Web会議など、ブラウザーやアプリで使うサービスの多くがこれに当たる</li>
+          </ul>
+          <div class="table-wrap"><table>
+          <caption>表4-22　サービスモデルごとの、主に管理する人</caption>
+          <thead><tr><th scope="col">層</th><th scope="col">オンプレミス</th><th scope="col">IaaS</th><th scope="col">PaaS</th><th scope="col">SaaS</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">データ</th><td>利用者</td><td>利用者</td><td>利用者</td><td>利用者</td></tr>
+          <tr><th scope="row">アプリケーション</th><td>利用者</td><td>利用者</td><td>利用者</td><td>事業者（設定は利用者）</td></tr>
+          <tr><th scope="row">ミドルウェア・実行環境</th><td>利用者</td><td>利用者</td><td>事業者</td><td>事業者</td></tr>
+          <tr><th scope="row">OS</th><td>利用者</td><td>利用者</td><td>事業者</td><td>事業者</td></tr>
+          <tr><th scope="row">仮想化</th><td>利用者</td><td>事業者</td><td>事業者</td><td>事業者</td></tr>
+          <tr><th scope="row">物理的な設備</th><td>利用者</td><td>事業者</td><td>事業者</td><td>事業者</td></tr>
+          </tbody></table></div>
+          <p>表4-22は一般的な分け方です。実際の分け方は、事業者やサービスごとに違います。オンプレミス（自社で設備を持つ形）は4.10で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="choose" aria-labelledby="h-choose">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-choose">選ぶときの考え方</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表4-23　三つのサービスモデルの比べ方</caption>
+          <thead><tr><th scope="col"></th><th scope="col">IaaS</th><th scope="col">PaaS</th><th scope="col">SaaS</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">自由度</th><td>高い。OSやソフトウェアを自由に選べる</td><td>中くらい。用意された環境の範囲で作る</td><td>低い。用意された機能と設定の範囲で使う</td></tr>
+          <tr><th scope="row">利用者の管理の手間</th><td>多い。OSの更新も自分で行う</td><td>中くらい</td><td>少ない</td></tr>
+          <tr><th scope="row">必要な技術</th><td>サーバーやネットワークの知識</td><td>アプリケーションを作る知識</td><td>サービスの設定の知識</td></tr>
+          <tr><th scope="row">利用者が誤りやすいところ</th><td>OSの更新の遅れ、通信を許す設定</td><td>アプリケーションの脆弱性、秘密の情報の扱い</td><td>共有や公開の設定、アカウントの管理</td></tr>
+          </tbody></table></div>
+          <p><span class="marker">自由度が高いほど、利用者が管理する範囲も広くなります</span>。管理の手間が少ないSaaSでも、データ、アカウント、設定の管理は利用者に残ります。このことは、次の4.9で詳しく学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>サービスの名前に「SaaS」と書いてあれば、利用者が管理することはほとんどない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>呼び方は事業者によって違い、一つのサービスが複数の型を組み合わせていることもあります。型の名前ではなく、契約や事業者の資料で、誰が何を管理するかを確かめます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">自社のシステムを、型で分けてみる</p>
+          <p>情報システム担当者は、情報資産台帳に、サービスモデルの列を加えました。</p>
+          <div class="table-wrap"><table>
+          <caption>表4-24　あおば商事のシステムの分類</caption>
+          <thead><tr><th scope="col">システム</th><th scope="col">型</th><th scope="col">主に管理する人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">顧客管理・受注管理</th><td>SaaS</td><td>アプリケーションまでは事業者。設定、アカウント、データはあおば商事</td></tr>
+          <tr><th scope="row">自社Webサイト</th><td>IaaS（制作会社が契約）</td><td>仮想のサーバーのOSから上は制作会社。サイトの中身はあおば商事</td></tr>
+          <tr><th scope="row">社内ファイルサーバー</th><td>オンプレミス</td><td>すべてあおば商事</td></tr>
+          </tbody></table></div>
+          <p>制作会社に確かめると、Webサイトは、制作会社が契約したクラウドの仮想のサーバーで動いていました（<a href="ch02-10.html">2.10</a>）。IaaSなので、OSから上の更新は利用者の側の仕事です。担当者は、その「利用者の側」が制作会社なのか、あおば商事なのかを、契約で確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>IaaS・PaaS・SaaSの違いは、システムの層のうち、どこから上を利用者が管理するかの違いである</li>
+            <li>IaaSは土台を借り、OSから上を利用者が管理する。PaaSは実行環境を借り、アプリケーションとデータを利用者が管理する</li>
+            <li>SaaSは完成したアプリケーションを借りる。それでも設定、アカウント、データは利用者が管理する</li>
+            <li>自由度が高いほど、利用者が管理する範囲も広くなる</li>
+            <li>型の名前ではなく、契約や事業者の資料で、誰が何を管理するかを確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IaaS<small>Infrastructure as a Service</small></dt><dd>仮想のサーバーやストレージなど、システムの土台を借りるクラウドサービス。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>PaaS<small>Platform as a Service</small></dt><dd>アプリケーションを動かす環境を借りるクラウドサービス。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SaaS<small>Software as a Service</small></dt><dd>完成したアプリケーションを借りるクラウドサービス。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ミドルウェア</dt><dd>OSとアプリケーションの間で働くソフトウェア。Webサーバーのソフトウェア、DBMSなど。</dd></div>
+            <div class="terms__item"><dt>サーバーレス</dt><dd>利用者がサーバーを意識せずに、プログラムだけを置いて動かせる仕組み。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次のサービスと型の組み合わせとして、最も適切なものはどれですか。<br>① ブラウザーで使う顧客管理のサービス　② 仮想のサーバーを借りて、OSから自分で入れる　③ 自分のプログラムを置くだけで動く環境を借りる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① IaaS　② SaaS　③ PaaS</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① SaaS　② IaaS　③ PaaS</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① PaaS　② IaaS　③ SaaS</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　完成したアプリを借りるのがSaaS、土台を借りるのがIaaS、実行環境を借りるのがPaaSです。<a href="#models">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">IaaSで仮想のサーバーを借りた場合、サーバーのOSの更新を主に行うのは誰ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>利用者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>事業者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>誰も行う必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　IaaSでは、OSから上を利用者が管理します。<a href="#models">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SaaSは、事業者がアプリケーションまで管理するので、利用者が管理することは何もない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　SaaSでも、共有や公開の設定、アカウント、データの管理は利用者に残ります。<a href="#choose">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">三つのサービスモデルについて、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自由度が高いほど、利用者が管理する範囲は狭くなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>型の名前を見れば、誰が何を管理するかは契約を見なくてもわかる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自由度が高いほど、利用者が管理する範囲も広くなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自由度と、利用者の管理の範囲は比例します。型の名前ではなく、契約や事業者の資料で確かめます。<a href="#choose">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>クラウドの型ごとの守り方：第18章「クラウドセキュリティ」</li>
+              <li>サーバーレスやコンテナを使った開発と運用：第21章「DevSecOps」</li>
+            </ul>
+            <p>三つの型で、利用者が管理する範囲が違うことがわかりました。次の節では、この分担を「守る責任」の分担として整理した、共有責任モデルを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-145「The NIST Definition of Cloud Computing」（米国国立標準技術研究所、2011年9月、https://csrc.nist.gov/pubs/sp/800/145/final）：三つのサービスモデル</li>
+            <li>「Shared responsibility in the cloud」（Microsoft Learn、2026年8月更新、https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility）：サービスモデルごとの管理の範囲の例</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-07.html"><small>PREV</small>4.7 クラウドサービスとは何か</a>
+          <a class="next" href="ch04-09.html"><small>NEXT</small>4.9 共有責任モデル</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

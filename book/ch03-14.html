@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.14 ネットワーク構成図の読み方 | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ネットワーク構成図に使われる記号と情報、構成図から境界、外に見えている部分、データの通り道、つなぎ目を読み取る方法を、あおば商事の構成図で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.14 ネットワーク構成図の読み方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.14</span>
+        </div>
+        <h1 class="article-hero__title">ネットワーク構成図の読み方</h1>
+        <p class="article-hero__lead">ネットワーク構成図は、機器がどうつながっているかを一枚にまとめた地図です。セキュリティの仕事では、構成図を見て、どこが外に見えているのか、どこで守り、どこで気付けるのかを考えます。この節では、第3章のまとめとして、あおば商事の構成図を読み解きます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#parts">構成図に描かれるもの</a></li>
+            <li><a href="#aoba">あおば商事の構成図</a></li>
+            <li><a href="#read">構成図から読み取る四つのこと</a></li>
+            <li><a href="#answer">章の導入の問いに戻る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">構成図に描かれるもの</h2></div>
+        <div class="article-content">
+          <p>ネットワーク構成図には、機器を表す記号と、それをつなぐ線が描かれます。記号の形は、図を描く人や道具によって違いますが、描かれる要素はおおむね共通しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-21　構成図によく描かれる要素</caption>
+          <thead><tr><th scope="col">要素</th><th scope="col">よくある描き方</th><th scope="col">読み取ること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">インターネット</th><td>雲の形</td><td>外の世界との境目はどこか</td></tr>
+          <tr><th scope="row">ルーター・ファイアウォール</th><td>円筒や、レンガの壁の形</td><td>どこで通信を区切り、止めているか</td></tr>
+          <tr><th scope="row">スイッチ</th><td>平たい箱</td><td>どの機器が同じLANにいるか</td></tr>
+          <tr><th scope="row">サーバー・端末</th><td>箱やパソコンの形</td><td>何がどこにあるか</td></tr>
+          <tr><th scope="row">アクセスポイント</th><td>電波の記号の付いた箱</td><td>無線の入口はどこか</td></tr>
+          <tr><th scope="row">線</th><td>実線は有線、点線は無線やVPNなど</td><td>どこを通って通信するか</td></tr>
+          <tr><th scope="row">枠と書き込み</th><td>点線の枠、IPアドレスの範囲</td><td>どのサブネットか、どの区画か</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の構成図</h2></div>
+        <div class="article-content">
+          <p>次は、あおば商事のネットワークを簡略化した構成図です。図の中の名前は、英語の略で書いています。</p>
+          <pre class="code"><code>                              ( Internet )
+                                   |
+     SaaS (CRM / Order) -----------+----------- Web site server
+     (cloud service)               |            (managed by vendor)
+                                   |
+   Telework PC ===VPN===+          |          +===VPN=== Branch A / Branch B
+                        |          |          |
+                  [ Head office Router / Firewall / VPN ]
+                         |                    |
+                   [ Switch ]           [ Guest Wi-Fi AP ]
+                  /    |     \
+    [File server]  [Office PCs]  [Office Wi-Fi AP]  [Printer]</code></pre>
+          <div class="table-wrap"><table>
+          <caption>表3-22　構成図の名前の意味</caption>
+          <thead><tr><th scope="col">図の名前</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><code>Internet</code></th><td>インターネット</td></tr>
+          <tr><th scope="row"><code>SaaS (CRM / Order)</code></th><td>顧客管理と受注管理のクラウドサービス</td></tr>
+          <tr><th scope="row"><code>Web site server</code></th><td>自社Webサイトのサーバー（制作会社が管理）</td></tr>
+          <tr><th scope="row"><code>Head office Router / Firewall / VPN</code></th><td>本社の出入口の機器。ルーター、ファイアウォール、VPN装置の役割を持つ</td></tr>
+          <tr><th scope="row"><code>Telework PC</code>、<code>Branch A / B</code></th><td>テレワークの端末と、二つの営業所。VPN（<code>===</code>）で本社につながる</td></tr>
+          <tr><th scope="row"><code>Switch</code>、<code>File server</code>、<code>Office PCs</code></th><td>本社のスイッチ、ファイルサーバー、社員のパソコン</td></tr>
+          <tr><th scope="row"><code>Office Wi-Fi AP</code>、<code>Guest Wi-Fi AP</code></th><td>社員用と来客用のアクセスポイント（3.5）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="read" aria-labelledby="h-read">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-read">構成図から読み取る四つのこと</h2></div>
+        <div class="article-content">
+          <p>構成図を見るときは、次の四つを順に確かめます。</p>
+          <ol class="steps">
+          <li><div><b>境界：どこで内と外が分かれているか</b><span>この図では、本社の出入口の機器が、インターネットと社内のLANの境目です。ここで通信を止めたり、記録したりできます。</span></div></li>
+          <li><div><b>外に見えているもの：インターネットから届くものは何か</b><span>VPN装置、自社Webサイトのサーバー、クラウドサービスのログイン画面は、インターネットから見えています（3.2、3.12）。</span></div></li>
+          <li><div><b>データの通り道：大切なデータはどこを通るか</b><span>営業所やテレワークの社員がファイルサーバーを使うとき、通信はVPNを通り、本社の出入口の機器を経由してスイッチに届きます。</span></div></li>
+          <li><div><b>つなぎ目：異なる場所や管理者の境目はどこか</b><span>営業所、テレワークの自宅、制作会社のサーバー、クラウドサービスは、本社とは管理する人や環境が違います。弱いところになりやすい場所です。</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">構成図は「描かれていないもの」にも注意して読む</p>
+          <p>社員が勝手につないだ機器、私物のスマートフォンのテザリング、古い構成のまま残った機器は、構成図に描かれていないことがあります。構成図と実際の状態がずれていないかを確かめることも、大切な仕事です。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の導入の問いに戻る</h2></div>
+        <div class="article-content">
+          <p>章の導入で、社長は「ファイルサーバーは社内にあるのだから、外からは見られないんだよね」と尋ねました。構成図を読むと、答えは次のようになります。</p>
+          <ul class="dot-list">
+          <li>ファイルサーバーそのものは、インターネットに直接は見えていない</li>
+          <li>しかし、VPN装置を通じて、営業所や自宅から社内のLANにつながる道がある</li>
+          <li>VPNのパスワードが漏れたり、VPN装置に脆弱性があったり、つないでくる端末にマルウェアがいたりすると、その道を通ってファイルサーバーに届くことがある</li>
+          </ul>
+          <p>つまり、「社内にある」ことと「外から届かない」ことは同じではありません。<span class="marker">守るべきものへの道筋をすべて洗い出し、それぞれの道で守り、気付ける仕組みを置く</span>ことが大切です。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">構成図を描き直す</p>
+          <p>情報システム担当者は、この構成図を社長に見せて説明しました。社長は「外から入れる道が、思っていたより多い」と驚きました。</p>
+          <p>担当者は、構成図を情報資産台帳と一緒に管理し、機器の追加や変更のたびに描き直すことにしました。また、構成図をもとに、VPNの多要素認証、VPN装置の更新、ファイルサーバーのアクセス権の見直しを、優先度の高い対策として社長に提案しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>構成図は、機器とつながりを一枚にまとめた地図で、記号は違っても描かれる要素は共通している</li>
+            <li>構成図からは、境界、外に見えているもの、データの通り道、つなぎ目を順に読み取る</li>
+            <li>「社内にある」ことと「外から届かない」ことは同じではない</li>
+            <li>守るべきものへの道筋をすべて洗い出し、それぞれで守り、気付ける仕組みを置く</li>
+            <li>構成図に描かれていない機器や、実際の状態とのずれにも注意する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ネットワーク構成図</dt><dd>ネットワークの機器とつながりを、記号と線でまとめた図。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>境界</dt><dd>ネットワークの内と外が分かれる場所。通信を止めたり記録したりする位置になる。</dd></div>
+            <div class="terms__item"><dt>外に見えているもの</dt><dd>インターネットから通信が届く機器やサービス。攻撃の入口になりうる。<span class="terms__ref">→ 第9章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>つなぎ目</dt><dd>場所や管理する人が変わる境目。弱いところになりやすい。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">あおば商事の構成図で、インターネットから見えているものとして最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ファイルサーバーと社員のパソコン</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>社員用のアクセスポイントとプリンター</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>VPN装置、自社Webサイトのサーバー、クラウドサービス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ファイルサーバーや社員のパソコンは、インターネットに直接は見えていません。<a href="#read">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイルサーバーが社内のLANにあれば、外からは決して届かないので、アクセス権の見直しは不要である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　VPNなどの道を通じて、外から届くことがあります。道筋ごとに守る必要があります。<a href="#answer">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">構成図の「つなぎ目」に注目する理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>場所や管理する人が変わる境目は、管理の差が生まれ、弱いところになりやすいから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>つなぎ目にある機器は、必ず最新の状態に保たれているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>つなぎ目では、通信が自動的に暗号化されるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　営業所、自宅、委託先、クラウドなど、管理が変わる場所に注意します。<a href="#read">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">構成図には描かれていない無線ルーターが、営業所のLANにつながっていることがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>構成図に描かれていないので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誰が何のためにつないだかを確かめ、必要なら外すか、管理の対象に加えて構成図を更新する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>構成図にだけ書き加えて、ほかは何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　構成図と実際の状態のずれを確かめることも大切です。勝手につながれた機器は、偽のDHCPサーバーになることもあります（3.9）。<a href="#read">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>外に見えている部分（攻撃対象領域）の考え方：第9章「攻撃者とサイバー攻撃」</li>
+              <li>ネットワークの分離と安全なネットワーク設計：第15章「ネットワークセキュリティ」</li>
+              <li>信頼境界を使ったセキュリティの設計：第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>これで第3章の各節は終わりです。章末ページで第3章を振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>構成図は、説明のために架空の会社のネットワークを簡略化したものです。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-13.html"><small>PREV</small>3.13 パケット通信を観察する</a>
+          <a class="next" href="ch03-summary.html"><small>NEXT</small>第3章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第23章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第23章「ログ管理とセキュリティ監視」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンの記録の表示、自分の端末の時刻と時間帯の確かめ、架空の店の知らせの仕分けと検知ルールづくりの、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">CHAPTER 23 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第23章のまとめと確認</h1>
+        <p class="article-hero__lead">第23章では、記録を残すだけでなく、攻撃や誤りに気付けるようにする方法を学びました。ログが必要な理由、OS・ネットワーク・アプリのログ、ログの収集と一元管理、タイムスタンプと時刻同期、SIEM、SOAR、検知ルール、誤検知と見逃し、ベースラインと異常検知、脅威インテリジェンス、SOCの役割、そしてセキュリティ監視の評価指標です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch23-01.html"><span class="recap__no">23.1</span><span class="recap__title">ログが必要な理由</span><span class="recap__text">残すことと気付くことは違う。知らせは確かめてほしいという依頼。集める、そろえる、見つける、判断する、確かめて直す。</span></a></li>
+            <li><a href="ch23-02.html"><span class="recap__no">23.2</span><span class="recap__title">OS・ネットワーク・アプリのログ</span><span class="recap__text">記録ごとに答えられる問いがある。初めの設定では残らない項目がある。中身が見えなくても、相手と時刻と量は残る。</span></a></li>
+            <li><a href="ch23-03.html"><span class="recap__no">23.3</span><span class="recap__title">ログの収集と一元管理</span><span class="recap__text">集めて結び付け、項目をそろえ、元の記録も残す。来ない記録に知らせは出ない。量ではなく目的で選ぶ。</span></a></li>
+            <li><a href="ch23-04.html"><span class="recap__no">23.4</span><span class="recap__title">タイムスタンプと時刻同期</span><span class="recap__text">すべての機器を同じ基準に合わせ、ずれを見張る。日付、時刻、時間帯の差をすべて書く。出来事の時刻で並べる。</span></a></li>
+            <li><a href="ch23-05.html"><span class="recap__no">23.5</span><span class="recap__title">SIEM</span><span class="recap__text">集めて、そろえて、結び付ける。相関はそろえることの上に立つ。置くだけでは働かない。外部に任せても中身は確かめる。</span></a></li>
+            <li><a href="ch23-06.html"><span class="recap__no">23.6</span><span class="recap__title">SOAR</span><span class="recap__text">材料を集める作業から自動にする。止める操作は承認で。自動の対応は攻撃者にも使われる。SOARの権限も見張る。</span></a></li>
+            <li><a href="ch23-07.html"><span class="recap__no">23.7</span><span class="recap__title">検知ルール</span><span class="recap__text">型を使い分け、振る舞いを見るルールを重ねる。目的、例外、重さ、見た後の手順、持ち主を書く。安全に起こして確かめる。</span></a></li>
+            <li><a href="ch23-08.html"><span class="recap__no">23.8</span><span class="recap__title">誤検知と見逃し</span><span class="recap__text">片方を減らすと片方が増えやすい。まれな攻撃では知らせの多くが誤検知。見られない知らせはないのと同じ。</span></a></li>
+            <li><a href="ch23-09.html"><span class="recap__no">23.9</span><span class="recap__title">ベースラインと異常検知</span><span class="recap__text">ふだんを知り、外れに気付く。初めて、量、仲間との違い。ふだんは変わる。業務の予定を伝える仕組みとセットで。</span></a></li>
+            <li><a href="ch23-10.html"><span class="recap__no">23.10</span><span class="recap__title">脅威インテリジェンス</span><span class="recap__text">IOCは変えやすく、TTPは変えにくい。TLPの範囲を守る。過去にさかのぼって照らし、期限を付け、該当なしも残す。</span></a></li>
+            <li><a href="ch23-11.html"><span class="recap__no">23.11</span><span class="recap__title">SOCの役割</span><span class="recap__text">見極め、材料、範囲、引き継ぎ。外部のSOCは渡された情報でしか判断できない。決める仕事と承認は自社に残る。</span></a></li>
+            <li><a href="ch23-12.html"><span class="recap__no">23.12</span><span class="recap__title">セキュリティ監視の評価指標</span><span class="recap__text">件数ではなく、気付けるかを測る。時間、届く記録、覆い方、閉じた理由、見逃しの確かめを、同じ間隔で報告する。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>記録を残すだけでなく、攻撃や誤りに気付けるようにするには、何を集め、どうそろえ、どんな規則で知らせに変え、誰が見て判断し、その監視が働いていることをどう確かめればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">記録の量ではなく、何に気付きたいかを書いたシナリオ</span>です（23.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表23-28　章の問いの部分ごとの答えと、あおば商事が決めたこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何を集めるか</th><td>シナリオの問いに答えられる記録。初めの設定で残らない項目を有効にし、送らない記録は理由を書く</td><td>監査の設定、区画の間の拒否とサーバーへの許可、メールとIdPとSaaSの取り込み</td><td>23.1〜23.3</td></tr>
+                <tr><th scope="row">どうそろえるか</th><td>項目の名前と形の正規化、すべての機器の時刻の同期、時間帯の差を含む書き方</td><td>出入口の機器を時刻の元に、UTCで保存して日本時間で表示</td><td>23.3、23.4</td></tr>
+                <tr><th scope="row">どんな規則で知らせに変えるか</th><td>型を使い分けた検知ルール、ふだんとの違い、脅威の情報。誤検知と見逃しを測って直す</td><td>AB-01〜AB-05、知らせの仕分け、業務の予定表、IOCの照らし合わせ</td><td>23.5、23.7〜23.10</td></tr>
+                <tr><th scope="row">誰が見て判断するか</th><td>SOCが見極め、会社が情報を渡して承認する。自動にするのは材料集めと元に戻せる対応から</td><td>相談先との分担の表、重さと連絡の表、自動で行ってよい操作の表</td><td>23.6、23.11</td></tr>
+                <tr><th scope="row">働いていることをどう確かめるか</th><td>気付くまでの時間、届いている記録、シナリオの覆い方、閉じた理由、見逃しの確かめを同じ間隔で報告する</td><td>四半期ごとの監視の指標、監視の対応表 第1版</td><td>23.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「全部のログを相談先に送ればいい。量が多ければ多いほど、見逃さない」と言いました。記録は、確かに残っていました。足りなかったのは、何に気付きたいかを決めることと、それに要る記録が届き、時刻がそろい、規則が当たり、知らせを見て判断する人と手順があることでした。区画の間の記録は機器の中で消え、三つの知らせはつながらず、約1,900件の知らせは開かれず、相談先が何を見ているかを会社は知りませんでした（23.1〜23.11）。全部を送っても、この抜けは埋まりません。量が増えれば、費用と知らせが増え、大事な一件はさらに埋もれます。</p>
+          <p><b>何に気付きたいかをシナリオで決め、その問いに答えられる記録を集めてそろえ、規則とふだんとの違いと外の情報で知らせに変え、外部のSOCと分担して人が見極めて判断し、気付けるかを指標と確かめで測って直し続ける</b>ことが、この章の答えです。セキュリティ監視は、記録をためることではなく、気付ける仕組みを保ち続けることです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティ監視</dt><dd>記録を集め、そろえ、規則で知らせに変え、人が判断し、その仕組みが働いていることを確かめ続けること。<span class="terms__ref"><a href="ch23-01.html#flow">23.1</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>知らせ（アラート）</dt><dd>規則に当てはまった記録から作られる、人に判断を求める通知。インシデントの確定ではない。<span class="terms__ref"><a href="ch23-01.html#words">23.1</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>イベントログ</dt><dd>Windowsが出来事を記録する仕組み。種類とイベントIDで区別され、初めの設定では残らない項目がある。<span class="terms__ref"><a href="ch23-02.html#os">23.2</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>一元管理</dt><dd>ばらばらの機器やサービスの記録を、一か所に集めて管理すること。結び付けて見て、同じ規則を当てられる。<span class="terms__ref"><a href="ch23-03.html#why">23.3</a></span></dd></div>
+            <div class="terms__item"><dt>正規化</dt><dd>出どころごとに違う記録の項目の名前と形を、共通のものに置き換えること。元の記録も残す。<span class="terms__ref"><a href="ch23-03.html#normalize">23.3</a> → 第25章</span></dd></div>
+            <div class="terms__item"><dt>NTP</dt><dd>ネットワークにつながった機器の時計を、階層で配る時刻に合わせる仕組み。外の基準を二つ以上決める。<span class="terms__ref"><a href="ch23-04.html#ntp">23.4</a></span></dd></div>
+            <div class="terms__item"><dt>SIEM</dt><dd>多くの出どころの記録を集め、そろえ、結び付け、規則で知らせに変えて示す仕組み。置くだけでは働かない。<span class="terms__ref"><a href="ch23-05.html#what">23.5</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>相関</dt><dd>別々の出どころの記録を、同じ利用者や時刻で結び付けて、一つの出来事として見ること。<span class="terms__ref"><a href="ch23-05.html#correlate">23.5</a></span></dd></div>
+            <div class="terms__item"><dt>SOAR</dt><dd>仕組みをつなぎ、決めた手順（プレイブック）を自動で実行し、知らせへの対応を記録して伝える仕組み。<span class="terms__ref"><a href="ch23-06.html#what">23.6</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>検知ルール</dt><dd>どの記録が、どんな条件に当てはまったら、どの重さの知らせを出すかを決めたもの。<span class="terms__ref"><a href="ch23-07.html#kinds">23.7</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>誤検知と見逃し</dt><dd>問題のないものを知らせる間違いと、問題があるのに知らせない間違い。片方を減らすと片方が増えやすい。<span class="terms__ref"><a href="ch23-08.html#four">23.8</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>異常検知</dt><dd>ふだんの状態（ベースライン）と比べて、外れたものに気付く方法。業務の予定の共有とセットで働く。<span class="terms__ref"><a href="ch23-09.html#anomaly">23.9</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>IOCとTTP</dt><dd>侵害の痕跡（ハッシュ値、アドレスなど）と、攻撃者の戦術・技術・手順。IOCは変えやすく、TTPは変えにくい。<span class="terms__ref"><a href="ch23-10.html#pyramid">23.10</a> → 第26章・第30章</span></dd></div>
+            <div class="terms__item"><dt>TLP</dt><dd>情報を共有してよい範囲を、RED、AMBER、GREEN、CLEARのラベルで示す決まり。<span class="terms__ref"><a href="ch23-10.html#share">23.10</a></span></dd></div>
+            <div class="terms__item"><dt>SOC</dt><dd>記録と知らせを見張り、見極め、分析し、問題があれば対応する人に伝える組織や役割。<span class="terms__ref"><a href="ch23-11.html#what">23.11</a> → 第37章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第23章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の仕組みと、主な働きの組み合わせとして、最も適切なものはどれですか。<br>① SIEM　② SOAR　③ NTP</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 機器の時刻を合わせる　② 記録を集めて結び付ける　③ 決めた手順を自動で実行する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 決めた手順を自動で実行する　② 機器の時刻を合わせる　③ 記録を集めて結び付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 記録を集めて結び付ける　② 決めた手順を自動で実行する　③ 機器の時刻を合わせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　SIEMは集めて結び付け、SOARは手順を自動で実行し、NTPは時刻を合わせます。<a href="ch23-05.html#what">→ 23.5</a>・<a href="ch23-06.html#what">23.6</a>・<a href="ch23-04.html#ntp">23.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ある出どころの記録が届かなくなった場合、その記録に当てていた検知ルールが、届かなくなったことを知らせてくれる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　来ない記録には規則が当たりません。出どころごとにふだんの間隔を決め、届かなければ知らせが出るルールを別に作ります。<a href="ch23-03.html#normalize">→ 23.3</a>・<a href="ch23-07.html#kinds">23.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">クラウドの記録の時刻が「2026-12-08T23:10:00Z」、社内の機器の記録の時刻が「2026-12-09 08:05:00」（日本時間）でした。二つの出来事の順番として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>社内の機器の出来事が先で、クラウドの出来事は約5分後</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>クラウドの出来事が先で、社内の機器の出来事は約9時間後</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>日付が違うので、比べられない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「Z」はUTCです。日本時間に直すと2026-12-09T08:10:00+09:00で、社内の機器の08:05の約5分後です。時間帯の差をそろえずに並べると、日付だけを見てクラウドの出来事が先だと取り違えます。<a href="ch23-04.html#format">→ 23.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SOARで自動にする作業の選び方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>影響の大きい操作ほど、人の遅れをなくすために、すべて自動にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>緊急用のアカウントや管理者を、真っ先に自動で止める対象にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>判断の材料を集める作業と、元に戻せる小さな対応から自動にし、業務を止める操作は承認で行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自動の対応は、誤検知で業務を止め、攻撃者に使われることもあります。締め出されると戻せないアカウントは、知らせだけにします。<a href="ch23-06.html#split">→ 23.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">脅威の情報の使い方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ハッシュ値の一覧と照らしていれば、手口が同じ攻撃はすべて見つかる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>IOCは過去の記録ともさかのぼって照らし、期限を付けて見直し、TTPに基づく振る舞いのルールも重ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>TLP:AMBERの情報は、役に立つので、取引先全員にそのまま転送する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ハッシュ値は少し変えるだけで別の値になります。TLPのラベルより広く伝えるには、出した側の許可が要ります。<a href="ch23-10.html#use">→ 23.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「相談先が24時間見てくれている。足りないなら、全部のログを送ればいい。量が多ければ多いほど、見逃さない」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>何に気付きたいかをシナリオで決め、必要な記録をそろえ、会社に合ったルールと分担と承認を決め、気付けるかを指標と確かめで測り続ける。量を増やすと、費用と知らせが増えて大事な一件が埋もれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおりで、全部を送れば、相談先がすべての攻撃に気付いてくれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>監視は相談先の仕事なので、会社は月次の報告の件数だけを見ればよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　セキュリティ監視は、記録をためることではなく、気付ける仕組みを保ち続けることです。外部のSOCは、渡された記録と情報の範囲でしか判断できません。<a href="ch23-01.html#aoba">→ 23.1</a>・<a href="ch23-11.html#outsource">23.11</a>・<a href="ch23-12.html#review">23.12を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する家庭のパソコンとスマートフォンの表示</b>と、<b>机上の架空の店</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。設定の変更、記録の消去、ほかの人の機器や会社のネットワークへの接続や検査の道具の使用は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1と課題2は、自分が管理していて、管理者のパスワードを自分で持っているパソコンやスマートフォンだけで行ってください。家族と共用の機器では、了解を得てから表示だけを確かめます。会社から貸与された端末では、会社の決まりに従い、必要なら情報システム担当者に確かめてください。記録の消去、監査の設定や時刻の設定の変更は行いません。記録の画面には、アカウント名、機器の名前、アドレス、使った時刻が出ます。写しを人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンの記録を表示して、答えられる問いを書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>OSの記録に、どんな出来事が、どんな項目で残るかを、自分の環境の表示で確かめ、記録で答えられる問いを考える（23.2）</dd>
+              <dt>対象</dt><dd>自分が管理するWindowsのパソコンのイベントビューアー（macOSでは「コンソール」のアプリ）。表示だけを行う</dd>
+              <dt>手順</dt><dd>①OSの公式のヘルプで、記録を見る道具の開き方を確かめる　②Windowsでは「Windowsログ」の「システム」を開き、直近の起動や更新の記録を一つ選んで、日時、ソース、イベントID、内容を書き出す　③管理者として開ける場合は「セキュリティ」も開き、自分のログオンの記録（4624）を一つ探して、ログオンの種類の項目があることを確かめる　④書き出した項目を、いつ、どこで、誰が、何をの四つに分ける　⑤その記録だけでは答えられない問い（例：そのとき、どの宛先と通信したか）を書く</dd>
+              <dt>確認すること</dt><dd>記録ごとに答えられる問いと答えられない問いを分けられたか。表23-3の出来事のうち、自分のパソコンで見つからなかったものがあれば、初めの設定では残らない可能性を考えたか。この課題では、記録を消去せず、監査の設定を変えない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分の端末の時刻と、サービスの記録の時間帯を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>端末の時刻が何に合わせられているか、サービスの記録の時刻がどの時間帯で表示されているかを確かめ、時刻をそろえる大切さを体験する（23.4）</dd>
+              <dt>対象</dt><dd>自分が管理するパソコンかスマートフォンの日付と時刻の設定の画面、情報通信研究機構（NICT）の日本標準時を表示するページ、自分のアカウントのログインの記録の画面（第22章の章末の実践課題2で見た画面など）</dd>
+              <dt>手順</dt><dd>①日付と時刻の設定の画面で、時刻を自動で合わせる設定になっているか、時間帯が何になっているかを表示だけで確かめる　②NICTの日本標準時のページを開き、ページに表示される、自分のコンピューターの時計との差を書き出す　③自分のアカウントのログインの記録の画面で、時刻がどの時間帯で表示されているか（日本時間か、UTCか、書かれていないか）を書き出す　④覚えのある自分のログインの時刻と比べて、表示の時刻が合っているかを確かめる</dd>
+              <dt>確認すること</dt><dd>端末の時計の差がどのくらいだったか。記録の時刻に時間帯の差が書かれていたか。書かれていなかった場合、それだけでUTCか日本時間かを判断できないことに気付いたか。この課題では、時刻と時間帯の設定を変えない。NICTのページの表示は、通信の状況で誤差が出ることがある</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の店の知らせを仕分け、検知ルールと連絡の表を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>知らせの仕分け、検知ルールに書く項目、重さと連絡の決め方を、机上で組み立てる（23.7、23.8、23.11）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員10名の架空の洋菓子店。注文はクラウドの予約サービスで受け、社員はクラウドのIDの管理サービスでログインし、店長のメールに、IDの管理サービス、予約サービス、クラウドストレージから、1か月に約300件の知らせが届いているとする</dd>
+              <dt>手順</dt><dd>①知らせの種類を想像して10個書き出す（例：新しい端末からのログイン、管理者の追加、予約の一括の書き出し、料金の通知）　②表23-17を参考に、「すぐ見る」「週の要約」「やめる」に分け、理由を書く　③「すぐ見る」から一つ選び、表23-14の項目（目的、記録、条件、例外、重さ、見た後の手順、持ち主と見直す日）でルールを書く　④表23-24を参考に、重さごとの連絡先と、つながらないときの次の人を書く　⑤そのルールが働くかを、誰が、いつ、どうやって安全に確かめるかを書く</dd>
+              <dt>確認すること</dt><dd>「やめる」とした知らせに、本当に要らない理由を書けたか。ルールの見た後の手順の最初の一行が、「誰に、何を確かめるか」になっているか。確かめ方が、本番のサービスで攻撃を試す方法になっていないか。この課題では、実在の店やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第24章　インシデントレスポンス</p>
+            <p>第23章では、記録を集め、知らせに変え、人が見極めて判断する仕組みを作りました。監視の流れの最後は「伝えて引き継ぐ」でした。知らせを確かめた結果、インシデントの疑いがあるとわかったとき、誰が集まり、何を決め、どの順で動くのかを決めておかなければ、気付いても被害は広がります。</p>
+            <p>第24章では、セキュリティインシデントとは何か、対応体制と役割分担、準備、検知と分析、封じ込め、根絶、復旧、証拠保全、関係部署・経営層への報告、顧客・取引先への連絡、公表と危機広報、再発防止、インシデント対応訓練、プレイブックの作成を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「日本標準時（JST Clock）」（情報通信研究機構、2026年12月9日確認、https://www.nict.go.jp/JST/JST5.html）：実践課題2で使うページ。正確な日本標準時の提供を目的としたものではなく、通信の状況で誤差が出ることがあるとされています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。機器やサービス、OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-12.html"><small>PREV</small>23.12 セキュリティ監視の評価指標</a>
+          <a class="next" href="ch24-index.html"><small>NEXT</small>第24章 インシデントレスポンス</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

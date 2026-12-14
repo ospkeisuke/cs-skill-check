@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.7 ディザスタリカバリー | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="システムとデータを代わりの場所や手段で戻すディザスタリカバリー（DR）を学びます。BCPとの関係、コールド・ウォーム・ホットなどの代わりの場所とクラウドでの四つの形、戻す順番、切り替えと元に戻すこと、復旧の手順書に書くことを確かめ、あおば商事が本社に入れない場面のDRを決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.7 ディザスタリカバリー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.7</span>
+        </div>
+        <h1 class="article-hero__title">ディザスタリカバリー</h1>
+        <p class="article-hero__lead">35.6までで、業務の目標と、続けるための代わりを決めました。けれども、本社の建物に入れなくなれば、本社のサーバーと機器は、どれだけ二重にしても使えません。この節では、システムとデータを、別の場所や手段で戻すディザスタリカバリーを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ディザスタリカバリーとは</a></li>
+            <li><a href="#sites">代わりの場所</a></li>
+            <li><a href="#order">戻す順番と、切り替え</a></li>
+            <li><a href="#runbook">復旧の手順書</a></li>
+            <li><a href="#aoba">本社に入れない日</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ディザスタリカバリーとは</h2></div>
+        <div class="article-content">
+          <p><strong>ディザスタリカバリー</strong>（Disaster Recovery：DR）は、大きな災害や障害、攻撃でシステムが使えなくなったとき、システムとデータを、代わりの場所や手段で戻すことです。その計画をDR計画と呼びます。NISTのSP 800-34 Rev. 1は、DR計画を、主な施設が長く使えなくなったときに、情報システムを代わりの場所で動かすことに焦点を当てた計画として説明しています。</p>
+          <p>DRは、BCPの一部です（表35-1）。BCPが「どの業務を、どれだけの時間で戻すか」を決め、DRは「そのためにシステムとデータを、どこで、どの順で、どう戻すか」を決めます。DRの目標は、35.4で決めたシステムのRTOとRPOです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="sites" aria-labelledby="h-sites">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sites">代わりの場所</h2></div>
+        <div class="article-content">
+          <p>システムを戻す代わりの場所には、準備の度合いの違う形があります。準備が進んでいるほど早く戻せますが、ふだんの費用が高くなります。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-15　代わりの場所の主な形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">内容</th><th scope="col">戻すまでの時間と費用</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">コールドサイト</th><td>電源や空調などの設備はあるが、コンピューターの機器は置いていない場所。止まってから機器を運び入れる</td><td>時間は長く、費用は低い</td></tr>
+          <tr><th scope="row">ウォームサイト</th><td>一部の機器と回線を用意してある場所。データを戻して使い始める</td><td>中くらい</td></tr>
+          <tr><th scope="row">ホットサイト</th><td>機器とソフトウェアがそろい、すぐに使える場所</td><td>時間は短く、費用は高い</td></tr>
+          <tr><th scope="row">ミラーサイト</th><td>同じ設備があり、データを常に写し続けている場所</td><td>最も短く、最も高い。誤りや暗号化も写る（22.6）</td></tr>
+          </tbody></table></div>
+          <p>NISTの用語集は、コールドサイト、ウォームサイト、ホットサイトをこのような準備の度合いで説明しています。クラウドを使う場合も、考え方は同じです。あるクラウドの事業者の文書は、DRの形を、費用と手間の少ない順に、<b>バックアップと復元</b>、<b>パイロットライト</b>（データを写し続け、中心の部品だけを用意しておく）、<b>ウォームスタンバイ</b>（小さな規模で動かしておく）、<b>複数の地域で同時に動かす形</b>の四つに分けています。そのうえで、DRの戦略を定期的に評価して試し、使うときに確信を持てるようにすることが大切だとしています。</p>
+          <h3 class="article-h3">人が働く場所も、代わりが要る</h3>
+          <p>システムがクラウドにあっても、人が働く場所がなければ業務は続きません。ほかの拠点、テレワーク、代わりの事務所のどれを使うか、そこで使う端末、回線、電話、印刷、紙の様式がそろっているかを、DRと一緒に決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="order" aria-labelledby="h-order">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-order">戻す順番と、切り替え</h2></div>
+        <div class="article-content">
+          <p>システムは、互いに頼り合っています。頼られている側から戻さないと、戻したシステムが動きません。多くの会社では、次の順番になります。</p>
+          <ol class="steps">
+          <li><div><b>電源、回線、人の安全</b><span>建物と設備が使えるか。働く人がそろっているか。</span></div></li>
+          <li><div><b>IDと守りの仕組み</b><span>IdP、管理者のアカウント、EDR、ログの収集。攻撃のときは、ここを信用できる状態にしてから先へ進む（24.7）。</span></div></li>
+          <li><div><b>ネットワーク</b><span>出入口の機器、拠点の間の接続、テレワークの入口。</span></div></li>
+          <li><div><b>優先の高い業務のシステムとデータ</b><span>BIAで優先1の業務から。目標復旧レベルの分だけ先に戻す。</span></div></li>
+          <li><div><b>そのほかのシステム</b><span>優先の低い業務と、過去の資料。</span></div></li>
+          </ol>
+          <p>ふだんの場所から代わりの場所に切り替えることを<strong>フェイルオーバー</strong>、ふだんの場所が直った後に戻すことを<strong>フェイルバック</strong>と呼びます。フェイルバックは忘れられやすい作業です。代わりの場所で作られたデータを、ふだんの場所に写し戻す方法と、切り替える日時、取引先や社員への知らせを、前もって決めておきます。</p>
+          <figure class="figure figure--image" data-img="images/ch35/ch35-07-recovery.png">
+          <figcaption><span>図35-3</span>代わりの場所で、順番に戻す</figcaption>
+          <div class="figure__ph" role="img" aria-label="左に、立ち入りを止めるロープが張られた事務所の建物がある。中央に、別の町の小さな事務所の会議室があり、数人の簡略な人物が、ノートパソコンを並べた机で作業を始めている。机の上には、封をした封筒の束と、一冊の手順書と、順番に印を付けていく確認表がある。会議室の窓の外の空には、雲の形のクラウドが浮かび、そこから会議室のノートパソコンへ、一本の線が順番に伸びている。会議室の入口の横には、電源と回線の箱がある。"><span class="en">IMAGE</span>画像準備中：ch35-07-recovery.png</div>
+          <p class="figure__note">本社に入れなくても、別の拠点に人が集まり、封をして保管した鍵と手順書を使って、クラウドの写しから順番に戻します。確認表で、どこまで戻ったかを全員が確かめます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="runbook" aria-labelledby="h-runbook">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-runbook">復旧の手順書</h2></div>
+        <div class="article-content">
+          <p>DRは、ふだん行わない作業の連続です。焦った状況でも、手順書を見れば別の人が作業できるように書きます。復旧の手順書には、次のことを書きます。</p>
+          <ul class="dot-list">
+          <li>計画を動かす条件と、動かすと決める人（24.2の重さの段階と合わせる）</li>
+          <li>関わる人と連絡先（35.9）、委託先と事業者のサポートの窓口と契約の番号</li>
+          <li>戻す順番と、システムごとの手順。かかる時間の見込み（訓練で測った実力）</li>
+          <li>必要な鍵、アカウント、媒体と、その置き場所（35.5の戻すための道具一式）</li>
+          <li>戻した後に確かめること（件数、権限、業務で使えるか。攻撃のときは安全か）</li>
+          <li>フェイルバックの手順と、記録の残し方</li>
+          </ul>
+          <p>手順書は、ふだんのシステムの外（紙、離れた場所の金庫、事業者の外の保存先）にも置き、変えたときは古い写しを差し替えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">本社に入れない日</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">S-1：本社の地域の大きな地震</p>
+          <p>情報システム担当者は、表35-4のS-1（本社の建物に、安全が確かめられるまで数日入れない）を、部長たちとたどりました。受注管理、顧客管理、メール、ファイル共有はクラウドのサービスなので、会社のノートパソコンがあれば、営業所やテレワークで使えます。止まるのは、本社のファイルサーバー、本社の複合機、本社の出入口の機器を通る拠点の間の接続とテレワークのVPNでした。</p>
+          <p>ファイルサーバーには、三つの案がありました。</p>
+          <ul class="dot-list">
+          <li>案1：営業所に予備のサーバーを置き、ふだんから写しておく（ウォームサイト）</li>
+          <li>案2：止まったときに、クラウドのバックアップのサービスから、営業所の予備のパソコンに必要なフォルダーだけを戻す（バックアップと復元）</li>
+          <li>案3：19.10で決めたファイル共有のサービスへの移行を前倒しする</li>
+          </ul>
+          <p>部長会は、案3を基本にし、営業部と経理部のフォルダーの移行を半年早めることにしました。移行が終わるまでは案2を使います。ファイルサーバーのRTOは攻撃のときでも3営業日で、受注は代わりの手順で続けられるため、案1の費用は見合わないと判断しました。人事と給与の「限定」のフォルダーは、19.3のラベルの試行の結果を待って移すかを決めるため、それまでは案2で総務部長と名前を決めた2人だけが開ける場所に戻します。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-16　本社に入れないときの復旧の順番（S-1）</caption>
+          <thead><tr><th scope="col">順</th><th scope="col">行うこと</th><th scope="col">場所と人</th><th scope="col">目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>安否の確認と、代わりの拠点の決定（被害の小さい営業所）</td><td>社長、総務部長、所長（35.9）</td><td>当日</td></tr>
+          <tr><th scope="row">2</th><td>本社の代表の電話を、代わりの拠点と会社のスマートフォンに転送する</td><td>総務部長（通信事業者の機能）</td><td>当日</td></tr>
+          <tr><th scope="row">3</th><td>IdPとEDRの状態を確かめ、テレワークの社員に会社の端末とテザリングで働くよう伝える</td><td>担当者または副担当（35.6）</td><td>当日</td></tr>
+          <tr><th scope="row">4</th><td>受注を代わりの手順で再開し、出荷を委託先と確かめる</td><td>営業部長</td><td>半日</td></tr>
+          <tr><th scope="row">5</th><td>営業所の金庫の鍵と手順書を使い、クラウドの写しから営業部と経理部のフォルダーを予備のパソコンに戻す</td><td>担当者、相談先</td><td>2営業日</td></tr>
+          <tr><th scope="row">6</th><td>本社に戻れるようになったら、代わりの拠点で作られたファイルを写し戻し、切り替える</td><td>担当者、総務部長</td><td>本社の再開の後</td></tr>
+          </tbody></table></div>
+          <p>担当者は、この順番と手順を「ITの復旧の手順書 第1版」にまとめ、本社と営業所の金庫に置きました。手順5に要る、クラウドのバックアップのサービスに入るセキュリティキーは、19.8で1本を本社の金庫に入れていたため、2本めを営業所の金庫に移すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ディザスタリカバリーは、システムとデータを代わりの場所や手段で戻すことで、BCPの一部である。目標は、BCPで決めたシステムのRTOとRPO</li>
+            <li>代わりの場所には、コールド、ウォーム、ホット、ミラーの形がある。準備が進むほど早く戻せるが費用が高い。クラウドでも、バックアップと復元、パイロットライト、ウォームスタンバイ、複数の地域で同時に動かす形がある</li>
+            <li>人が働く場所と、そこで使う端末、回線、電話、紙の様式も、DRと一緒に決める</li>
+            <li>頼られている側から戻す。電源と回線と人、IDと守りの仕組み、ネットワーク、優先の高い業務、そのほかの順が多い。フェイルバックの方法も前もって決める</li>
+            <li>復旧の手順書には、動かす条件と決める人、連絡先、順番と時間、鍵と置き場所、確かめること、元に戻す手順を書き、ふだんのシステムの外にも置く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ディザスタリカバリー<small>Disaster Recovery：DR</small></dt><dd>大きな災害や障害、攻撃でシステムが使えなくなったとき、システムとデータを代わりの場所や手段で戻すこと。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>コールドサイト・ウォームサイト・ホットサイト<small>cold / warm / hot site</small></dt><dd>代わりの場所の準備の度合い。設備だけ、一部の機器と回線、すぐ使える機器とソフトウェアの順に早く戻せる。</dd></div>
+            <div class="terms__item"><dt>パイロットライト<small>pilot light</small></dt><dd>クラウドのDRの形の一つ。データを写し続け、中心の部品だけを用意しておき、止まったときに残りを作る。</dd></div>
+            <div class="terms__item"><dt>フェイルオーバー・フェイルバック<small>failover / failback</small></dt><dd>ふだんの場所から代わりの場所に切り替えることと、直った後にふだんの場所に戻すこと。</dd></div>
+            <div class="terms__item"><dt>復旧の手順書<small>recovery runbook</small></dt><dd>計画を動かす条件、連絡先、戻す順番と手順、鍵の置き場所、確かめること、元に戻す手順を書いたもの。<span class="terms__ref">→ 35.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">BCPとディザスタリカバリー（DR）の関係として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>DRはBCPの一部で、BCPが決めた目標に合わせて、システムとデータをどこで、どの順で、どう戻すかを決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>DRとBCPは、互いに関係のない別の計画である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>DRがあれば、BCPは要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　DRの目標は、BCPで決めたシステムのRTOとRPOです。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">代わりの場所の形と内容の組み合わせとして、正しいものはどれですか。<br>① コールドサイト　② ホットサイト</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 機器とソフトウェアがそろいすぐに使える場所　② 設備はあるが機器を置いていない場所</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 設備はあるが機器を置いていない場所　② 機器とソフトウェアがそろいすぐに使える場所</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① データを常に写し続けている場所　② 回線だけがある場所</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　準備が進んでいるほど早く戻せますが、ふだんの費用が高くなります。<a href="#sites">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">多くの会社でのシステムの戻す順番として、最も適切なものはどれですか。<br>① 優先の高い業務のシステム　② IDと守りの仕組み　③ 電源、回線、人の安全　④ ネットワーク</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>④ → ③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③ → ② → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　頼られている側から戻さないと、戻したシステムが動きません。<a href="#order">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">代わりの場所に切り替えれば、ふだんの場所が直った後に戻す方法は、そのときに考えればよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　フェイルバックは忘れられやすい作業です。写し戻す方法、日時、知らせを前もって決めます。<a href="#order">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、本社に入れない場面のファイルサーバーについて決めたこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ファイル共有のサービスへの移行を前倒しし、終わるまではクラウドの写しから必要なフォルダーだけを戻す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>営業所に予備のサーバーを置き、ふだんから写し続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバーが止まっても、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　受注は代わりの手順で続けられるため、予備のサーバーの費用は見合わないと判断しました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>出入口の機器が止まったときの手順：<a href="ch22-06.html">22.6 可用性と冗長化</a></li>
+              <li>マルチクラウドとやめ方：<a href="ch18-10.html">18.10 マルチクラウド環境</a></li>
+              <li>移行の計画：<a href="ch19-10.html">19.10 データ越境とクラウド利用</a></li>
+              <li>復旧の作業の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>災害のときのDRは、代わりの場所に移れば進みます。ランサムウェアのときは、代わりのものも信用できるかを確かめながら、業務を続けなければなりません。次の節では、ランサムウェアへの対応を、事業継続の目から学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems」（NIST、2010年5月・2010年11月11日更新、https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final）：DR計画の範囲と、代わりの場所の考え方</li>
+            <li>「cold site」「warm site」「hot site」（NIST CSRC Glossary、2026年12月11日確認、https://csrc.nist.gov/glossary/term/cold_site、https://csrc.nist.gov/glossary/term/warm_site、https://csrc.nist.gov/glossary/term/hot_site）：代わりの場所の準備の度合い（用語集の内容は検索結果で確認）</li>
+            <li>「Disaster recovery options in the cloud」（AWS、Disaster Recovery of Workloads on AWS: Recovery in the Cloud、2026年12月11日確認、https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html）：四つのDRの形（Backup and restore、Pilot Light、Warm Standby、Multi-Site Active/Active）と、DRの戦略を定期的に評価して試すこと。形の日本語の名前は、この本での訳</li>
+            <li>表35-15、表35-16は、この本で整理したものです。CASEは、説明のための架空の会社の例です。製品名や事業者名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-06.html"><small>PREV</small>35.6 冗長化</a>
+          <a class="next" href="ch35-08.html"><small>NEXT</small>35.8 ランサムウェア対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

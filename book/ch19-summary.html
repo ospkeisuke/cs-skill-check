@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第19章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第19章「データセキュリティ」の内容を振り返り、章全体の重要用語、確認問題と、自分のデータの置き場所の地図を作る、使っているサービスのデータの場所と削除の扱いを確かめる、架空の会社の分類と保管期限の表を作る、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">CHAPTER 19 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第19章のまとめと確認</h1>
+        <p class="article-hero__lead">第19章では、データそのものの守りを学びました。データの分類、個人情報と機密情報、三つの状態の保護、データの側から見たアクセス制御、DLP、マスキングと匿名化、バックアップと復元、ランサムウェアに強いバックアップ、保管期限と安全な廃棄、そしてデータが国を越えるときに確かめることです。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch19-01.html"><span class="recap__no">19.1</span><span class="recap__title">データの分類</span><span class="recap__text">分類は守る強さを選ぶ物差し。段階は覚えられる数にし、持ち主が決める。扱いの決まりとラベルを付け、写しも含めて置き場所の地図を作る。</span></a></li>
+            <li><a href="ch19-02.html"><span class="recap__no">19.2</span><span class="recap__title">個人情報と機密情報</span><span class="recap__text">個人情報保護法の言葉を区別する。営業秘密は秘密として管理していることが必要。報告の対象の四つの事態では、速報、確報、本人への通知が求められる。</span></a></li>
+            <li><a href="ch19-03.html"><span class="recap__no">19.3</span><span class="recap__title">保存時・通信時・利用時の保護</span><span class="recap__text">データは使うときに必ず復号される。暗号化の層で守れる場面が違い、強さは鍵の置き場所で決まる。開いた後は、画面と写しとアプリで守る。</span></a></li>
+            <li><a href="ch19-04.html"><span class="recap__no">19.4</span><span class="recap__title">アクセス制御</span><span class="recap__text">届く範囲は最も広く開いた道で決まる。分類ごとに置き場所を分けてグループに付ける。検索やAIで見えすぎが表に出る。記録を残して見直す。</span></a></li>
+            <li><a href="ch19-05.html"><span class="recap__no">19.5</span><span class="recap__title">DLP</span><span class="recap__text">中身を見て、外に出ることに気付き止める。誤検知と見逃しがある。試行の段階で正しい送り方を用意してから止める。意図した持ち出しのすべては止めない。</span></a></li>
+            <li><a href="ch19-06.html"><span class="recap__no">19.6</span><span class="recap__title">マスキングと匿名化</span><span class="recap__text">まず本物が要るかを考える。方法ごとに元に戻せるかが違う。ハッシュ値は匿名化ではない。準識別子で再識別されることがあり、対応表は強く守る。</span></a></li>
+            <li><a href="ch19-07.html"><span class="recap__no">19.7</span><span class="recap__title">バックアップと復元</span><span class="recap__text">同期、冗長化、過去の版はバックアップではない。SaaSで戻せる範囲を確かめる。段階を踏んで戻してみて、戻すための鍵と手順を外に保管する。</span></a></li>
+            <li><a href="ch19-08.html"><span class="recap__no">19.8</span><span class="recap__title">ランサムウェアに強いバックアップ</span><span class="recap__text">攻撃者はまずバックアップを狙う。別の権限、消せない写し、切り離した写し、知らせを備える。侵入より前の時点に、切り離して戻す。盗み出しは防げない。</span></a></li>
+            <li><a href="ch19-09.html"><span class="recap__no">19.9</span><span class="recap__title">保管期限と安全な廃棄</span><span class="recap__text">持っていないデータは漏れない。法令、契約、業務で保管期限を決め、すべての写しに当てる。消去の段階は分類で選び、クラウドでは削除の方法を確かめる。</span></a></li>
+            <li><a href="ch19-10.html"><span class="recap__no">19.10</span><span class="recap__title">データ越境とクラウド利用</span><span class="recap__text">場所は保存、事業者、運用、再委託、処理に分けて確かめる。クラウドが提供に当たらなくても、外的環境の把握が要る。出発点は分類と地図。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>会社のデータを、何がどこにどれだけあるかを知ったうえで、漏れても、消されても、困らないようにするには、何を決めて、何を続ければよいのでしょうか。</p>
+          <p>出発点は、<span class="marker">どのデータが、どこに、誰のために、いつまであるかを決めて書き出すこと</span>です（19.1）。そのうえで、データの一生の段階ごとに、次のことを決めて続けます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表19-28　データを守るために決めることと、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">問い</th><th scope="col">考え方</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何が、どこにあるか</th><td>分類の段階と持ち主を決め、写しも含めて地図にする</td><td>公開・社内・機密・限定の四つの段階、部長たちを持ち主にした地図、分類ごとの扱いの決まり</td><td>19.1</td></tr>
+                <tr><th scope="row">法令と契約は何を求めるか</th><td>言葉を区別し、秘密として管理し、報告の流れを知る</td><td>健康診断の結果の扱いの確かめと記録、委託先に渡す個人データの一覧</td><td>19.2</td></tr>
+                <tr><th scope="row">どの状態でも守れるか</th><td>暗号化は層と鍵で選び、開いた後の守りを別に置く</td><td>分類ごとの三つの状態の表、「限定」の秘密度ラベルの試行、のぞき見を防ぐ席とフィルター</td><td>19.3</td></tr>
+                <tr><th scope="row">誰が届くか</th><td>最も広い道をふさぎ、分類ごとの置き場所とグループで作る</td><td>ファイルサーバーの作り直し、人に直接付けた権限の削除、機密と限定の記録、AIのアシスタントは見直しの後</td><td>19.4</td></tr>
+                <tr><th scope="row">外に出ることに気付けるか</th><td>試行から始め、正しい送り方を用意してから止める</td><td>メールとファイル共有のDLP、配送の委託先との共有の手順、社員への説明</td><td>19.5</td></tr>
+                <tr><th scope="row">使うときは必要な分だけか</th><td>本物が要るかから考え、戻せるかで方法を選ぶ</td><td>制作会社への合成データ、外部の専門家への集計の表、対応表の分離</td><td>19.6</td></tr>
+                <tr><th scope="row">消えても戻せるか</th><td>SaaSの範囲を確かめ、段階を踏んで戻してみる</td><td>バックアップの一覧、ファイルサーバー全体の復元、対象の漏れの修正、SaaSの過去の時点に戻す機能</td><td>19.7</td></tr>
+                <tr><th scope="row">攻撃者に消されないか</th><td>権限を分け、消せない写しと切り離した写しと知らせを持つ</td><td>書き込みだけの権限、別の管理者のアカウント、30日と1年の消せない世代、営業所の金庫の媒体、机上の訓練</td><td>19.8</td></tr>
+                <tr><th scope="row">いつ、どう消すか</th><td>保管期限をすべての写しに当て、分類で消去の段階を選ぶ</td><td>保管期限の表、年に一度の「消す日」、法的な保全の手順、消去の使い分け</td><td>19.9</td></tr>
+                <tr><th scope="row">国を越えていないか</th><td>場所と触れる人を知り、本人に説明できるようにする</td><td>クラウドの一覧の国と地域の欄、公表する安全管理措置の改定、ファイルサーバーの移行の計画</td><td>19.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「ファイルサーバーもパソコンも暗号化してあるし、バックアップも毎晩取っている」と言いました。どちらも、正しく、大切な守りです。しかし、暗号化は、開ける権限のある人の前では透けて見えます（19.3）。健康診断の結果は、暗号化されたファイルサーバーの中で、全社員が開ける場所に置かれていました（19.1、19.4）。バックアップは毎晩「成功」していましたが、全体を戻したことはなく、新しいフォルダーが対象から漏れ、クラウドの写しを消せるパスワードが装置の中にありました（19.7、19.8）。</p>
+          <p>「クラウドに移せば、バックアップも事業者がやってくれる」という考えにも、限りがあります。事業者は設備を冗長化していますが、利用者や攻撃者が消したデータを望む時点に戻せるかは、サービスと契約によって違います（19.7）。分類、権限、保管期限、データの場所は、クラウドに移しても会社に残る仕事です（19.10）。<b>何がどこにあるかを決めて書き出し、その重さに合わせて守り、戻せることと消せることを確かめ続ける</b>ことが、この章の答えです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>データの分類</dt><dd>データの大切さをいくつかの段階に分け、段階ごとの扱いを決めること。<span class="terms__ref"><a href="ch19-01.html#criteria">19.1</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>データの持ち主</dt><dd>そのデータの分類と、誰が使ってよいかを、業務の立場で決める人や部署。<span class="terms__ref"><a href="ch19-01.html#criteria">19.1</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>秘密度ラベル</dt><dd>ファイルやメールに付ける分類の印。アプリが読み取り、暗号化や表示、DLPに使う。<span class="terms__ref"><a href="ch19-01.html#rules">19.1</a>・<a href="ch19-03.html#rest">19.3</a></span></dd></div>
+            <div class="terms__item"><dt>個人データ</dt><dd>個人情報データベース等を構成する個人情報。安全管理措置や漏えい等の報告の対象になる。<span class="terms__ref"><a href="ch19-02.html#personal">19.2</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>営業秘密</dt><dd>秘密として管理され、事業活動に有用で、公然と知られていない技術上または営業上の情報。<span class="terms__ref"><a href="ch19-02.html#secret">19.2</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>漏えい等の報告</dt><dd>報告の対象になる事態が生じたときに、個人情報保護委員会へ速報と確報を出し、本人に通知すること。<span class="terms__ref"><a href="ch19-02.html#leak">19.2</a> → 第24章・第33章</span></dd></div>
+            <div class="terms__item"><dt>保存時・通信時・利用時</dt><dd>データの三つの状態。使われるときには必ず復号され、開いた後の守りが別に要る。<span class="terms__ref"><a href="ch19-03.html#states">19.3</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>過剰な共有</dt><dd>データが、業務で必要な範囲を超えた人に見える状態。検索やAIのアシスタントで表に出やすい。<span class="terms__ref"><a href="ch19-04.html#oversharing">19.4</a> → 第42章</span></dd></div>
+            <div class="terms__item"><dt>DLP</dt><dd>守るべきデータを見分け、ふさわしくない相手や場所に出ようとしたときに、知らせたり止めたりする仕組み。<span class="terms__ref"><a href="ch19-05.html#what">19.5</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>仮名化・匿名化</dt><dd>直接わかる欄を仮の番号に置き換えることと、個人を識別できず元に戻せないようにすること。<span class="terms__ref"><a href="ch19-06.html#methods">19.6</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>RPO・RTO</dt><dd>どの時点まで戻せればよいかと、どれだけの時間で戻すかの目標。<span class="terms__ref"><a href="ch19-07.html#scope">19.7</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>変更できないバックアップ</dt><dd>一度書いたら、決めた期間は管理者を含めて誰も書き換えも削除もできない形で残すバックアップ。<span class="terms__ref"><a href="ch19-08.html#immutable">19.8</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>保管期限の表</dt><dd>データの種類ごとに、持ち主、保管期限、理由をまとめた一覧。すべての写しに当てる。<span class="terms__ref"><a href="ch19-09.html#schedule">19.9</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>媒体の消去</dt><dd>媒体の中のデータを読み出せないようにすること。消去・完全消去・破壊の段階をデータの分類で選ぶ。<span class="terms__ref"><a href="ch19-09.html#dispose">19.9</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>外的環境の把握</dt><dd>外国で個人データを取り扱うときに、その国の制度を把握したうえで安全管理措置を講じること。<span class="terms__ref"><a href="ch19-10.html#law">19.10</a> → 第33章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第19章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の対策と、その名前の組み合わせとして、正しいものはどれですか。<br>① 窓口の画面で、カードの番号を下4桁だけ表示する　② バックアップを、決めた期間は管理者も消せない形で残す　③ 個人番号を含むメールが社外に送られようとしたときに止める</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① DLP　② マスキング　③ 変更できないバックアップ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① マスキング　② 変更できないバックアップ　③ DLP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 変更できないバックアップ　② DLP　③ マスキング</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　表示の一部を隠すのがマスキング、管理者も消せない保存が変更できないバックアップ、中身を見て外に出ることを止めるのがDLPです。<a href="ch19-06.html#methods">→ 19.6</a>・<a href="ch19-08.html#immutable">19.8</a>・<a href="ch19-05.html#actions">19.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">外国の事業者のクラウドに個人データを保存し、契約で事業者が個人データを取り扱わないと決まっていて、適切なアクセス制御がある場合、外国にある第三者への提供には当たらないが、その国の制度を把握したうえで安全管理措置を講じる必要がある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　個人情報保護委員会のQ&amp;Aは、この場合も外的環境の把握が要り、事業者とサーバーの国の名前などを本人の知りうる状態に置く必要があるとしています。サーバーが国内にある場合も同じです。<a href="ch19-10.html#law">→ 19.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">人事のフォルダーの権限を総務部長だけに絞りました。しかし、その中のファイルの写しが全社共有のフォルダーにあり、別のファイルには「リンクを知っている全員」の共有が残っていました。このデータに実際に届く範囲についての説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>人事のフォルダーの権限が優先されるので、総務部長だけが届く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>フォルダーの名前に「人事」とあれば、ほかの社員は開かないので問題ない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>最も広く開いた道で決まるため、写しの置き場所と共有のリンクから、全社員やリンクを持つ人が届く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　データから見たアクセス制御では、元の置き場所だけでなく、写しの置き場所と共有のリンクも含めて確かめます。<a href="ch19-04.html#where">→ 19.4</a>・<a href="ch19-01.html#map">19.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ファイルサーバーのバックアップの装置に、クラウドのバックアップのサービスのアカウントのパスワードが保存されていて、そのアカウントで写しの削除も保存期間の変更もできることがわかりました。最も適切な見直しはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>クラウドの写しがあるので、装置の中の写しを消して、クラウドだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>装置のアカウントは書き込みだけの権限にし、管理は別のアカウントと強い認証で行い、消せない世代と削除や設定の変更の知らせを加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>パスワードを長くして、そのまま使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　装置が乗っ取られると、装置とクラウドの写しが一緒に消されます。権限を分け、消せない写しと知らせを持ちます。<a href="ch19-08.html#target">→ 19.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「ファイルサーバーもパソコンも暗号化してあるし、バックアップも毎晩取っている。クラウドに移せば、バックアップも事業者がやってくれるんだろう？」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、暗号化とバックアップがあれば、ほかに決めることはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>暗号化もバックアップも役に立たないので、すべてやめて紙に戻す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>暗号化は開ける権限のある人の前では透けて見え、バックアップは戻してみないと戻せるかわからない。クラウドでも戻せる範囲は契約によって違い、分類、権限、保管期限、場所は会社が決めて続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　暗号化とバックアップは大切な守りですが、それだけでは足りません。何がどこにあるかを決め、重さに合わせて守り、戻せることと消せることを確かめ続けます。<a href="ch19-03.html#states">→ 19.3</a>・<a href="ch19-07.html#notbackup">19.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">報告の対象になる個人データの漏えいがわかったときの流れとして、最も適切な順番はどれですか。<br>① 責任のある立場の人に報告し、被害が広がらないようにする　② 委員会に、わかっていることを速報する　③ 知った日から30日以内（不正の目的のおそれがある事態は60日以内）に、確報を出す</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　まず社内で報告して広がりを止め、速報（目安はおおむね3〜5日以内）、確報の順に進めます。本人への通知は、事態の状況に応じて速やかに行います。<a href="ch19-02.html#leak">→ 19.2を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人の端末とアカウント</b>、<b>サービスが公開している資料</b>、<b>机上の架空の会社</b>で行うことを前提にしています。どの課題も、表示や資料を確かめ、書き出すだけです。ファイルの削除や移動、共有の解除、設定の変更、データの復元は行いません。表示の名前や場所は、サービスや機種によって違うことがあります。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社の端末やアカウント、会社のファイルサーバーやSaaSでは行わず、会社のデータについて確かめたいときは、情報システム担当者に相談してください。他人のファイルや共有のフォルダーを開いたり、他社のサービスに試しの操作をしたりしてはいけません。書き出した結果には、ファイルの種類や置き場所、使っているサービスなど、自分の情報が含まれます。ファイルの名前や中身は書かずに「写真」「書類」などの分類で書き、人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のデータの置き場所の地図を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>大切なデータがどこにあり、写しとバックアップがどこにあるかを、自分のデータで書き出す（19.1、19.7）</dd>
+              <dt>対象</dt><dd>自分が持つスマートフォン、パソコン、個人のクラウドストレージ、メール、紙の書類</dd>
+              <dt>手順</dt><dd>①自分のデータを「家族の写真」「契約や公的な書類の写し」「仕事以外の連絡先」などの種類に分ける　②種類ごとに、「人に見られても困らない」「家族となら共有してよい」「自分だけ」の三つの段階を付ける　③種類ごとに、置き場所、写しのある場所（メールの添付、ダウンロードのフォルダーなど）、バックアップの有無と置き場所を書く</dd>
+              <dt>確認すること</dt><dd>「自分だけ」のデータが、思わぬ場所に写されていないか。バックアップのないデータや、同期だけで過去の状態に戻せないデータがないか（6.7）。気になる点があった場合は、この課題では削除や移動をせずに書き出し、別の機会に、サービスの公式の案内を確かめてから自分の判断で対応する</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>使っているサービスの、データの場所と削除の扱いを確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>クラウドのサービスが、データをどこに置き、削除したデータをどれくらい残すかを、公開の資料と自分のアカウントの表示で確かめる（19.7、19.9、19.10）</dd>
+              <dt>対象</dt><dd>自分が使う個人向けのクラウドストレージやメールのサービスを一つ選び、その事業者が公開しているプライバシーポリシー、ヘルプのページと、自分のアカウントの「ごみ箱」「削除したファイル」「過去の版」の表示</dd>
+              <dt>手順</dt><dd>①プライバシーポリシーで、事業者の所在、データを保存または処理する国や地域、外国の事業者への提供についての記載を探して書き出す　②ヘルプのページで、ごみ箱や過去の版が残る期間と、完全に削除したデータの扱いを書き出す　③自分のアカウントで、ごみ箱や過去の版の表示を開き、表示されている期間の案内を確かめる（中身は戻さない）</dd>
+              <dt>確認すること</dt><dd>保存の場所や処理の場所について、どこまで書かれているか。19.10の表19-25の場面のうち、書かれていないものはどれか。ごみ箱や過去の版の期間が、自分が戻したいと思う期間に足りているか。この課題では、戻す、消す、設定を変える操作はしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の会社の、分類と保管期限の表を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>分類、扱いの決まり、保管期限、漏れたときの流れを、机上で組み立てる（19.1、19.2、19.9）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員30名の架空の会社（顧客管理と会計にSaaSを使い、社内にファイルの共有の場所があり、採用と展示会の業務がある）</dd>
+              <dt>手順</dt><dd>①表19-2を参考に、三つか四つの段階と、それぞれの例を三つずつ書く　②表19-3を参考に、段階ごとの置き場所、社外への共有、持ち出し、廃棄の決まりを書く　③表19-24を参考に、データの種類を五つ選び、持ち主、保管期限、理由を書く。法令で期間が決まっていそうなものは「法令の確認が要る」と書く　④顧客の一覧が誤って社外に送られた場面について、19.2の流れで、誰に、何を、いつまでに伝えるかを1枚に書く</dd>
+              <dt>確認すること</dt><dd>どの段階にも、迷わず選べる例があるか。保管期限の表のどの行にも、持ち主と理由が書かれているか。写しやバックアップの扱いが抜けていないか。この課題では、実在の会社や人、本物の個人情報を書かず、法令の期間は所管の機関の資料で確かめるまで決めつけない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第20章　安全な設計と開発</p>
+            <p>第4部では、端末、ネットワーク、メールとドメイン、ID、クラウド、データを、すでにあるシステムの上で守ってきました。この章でも、制作会社に合成データを渡し（19.6）、マイページの見積書を署名付きのURLで渡し（18.3）、表示する欄を絞りました（19.3）。こうした守りは、システムを作るときに組み込まれていれば、後から足すよりずっと少ない手間で確かになります。</p>
+            <p>第20章から始まる第5部では、システムを作る側に立ちます。第20章では、セキュリティ・バイ・デザイン、セキュア開発ライフサイクル、脅威モデリング、セキュアコーディング、入力値検証、認証・認可の実装、エラー処理とログ、シークレットをコードに書かないこと、コードレビュー、SAST・DAST・IAST、ソフトウェア部品表、オープンソースソフトウェアの管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。サービスや機種によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-10.html"><small>PREV</small>19.10 データ越境とクラウド利用</a>
+          <a class="next" href="ch20-index.html"><small>NEXT</small>第20章 安全な設計と開発</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

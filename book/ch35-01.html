@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.1 BCPとBCM | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="事業継続計画（BCP）と事業継続マネジメント（BCM）の意味、防災計画・インシデント対応計画・ディザスタリカバリー計画との関係、方針から見直しまでのBCMの一回り、ISO 22301と中小企業向けの事業継続力強化計画を学び、あおば商事がBCMの体制と方針を決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.1 BCPとBCM</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.1</span>
+        </div>
+        <h1 class="article-hero__title">BCPとBCM</h1>
+        <p class="article-hero__lead">第34章の最後に、あおば商事は、外の相手に関わる四つの集まりを見つけ、社長はそれを事業継続の計画の最初の議題にするよう指示しました。けれども、会社には「止まったとき」の決まりが、防災マニュアル、第22章の手順、第24章の手引きに分かれていました。この節では、それらを一つにまとめる考え方として、BCPとBCMを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">BCPとは</a></li>
+            <li><a href="#plans">BCPと、ほかの計画との関係</a></li>
+            <li><a href="#cycle">BCMの一回り</a></li>
+            <li><a href="#aoba">あおば商事のBCMの体制と方針</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">BCPとは</h2></div>
+        <div class="article-content">
+          <p>会社の業務は、地震、水害、停電、機器の故障、クラウドサービスの障害、ランサムウェアなど、さまざまな出来事で止まります。止まらないように備えることも大切ですが、すべてを防ぐことはできません。そこで、<b>止まっても大切な業務を続け、止まった業務を決めた時間の中で戻す</b>ための計画を、前もって作っておきます。</p>
+          <p>内閣府（防災担当）の「事業継続ガイドライン」は、<strong>事業継続計画</strong>（Business Continuity Plan：BCP）を、災害などのときに重要な業務が中断しないこと、中断しても目標の時間の中で重要な機能を再開させることで、取引先の流出や会社の評価の低下などから会社を守るための経営の戦略、と説明しています。具体的な対策の例としては、バックアップのシステム、代わりの事務所、安否の確認、要員の確保、設備の代わりを挙げています。</p>
+          <p>同じ説明の中で、ここでいう計画は計画書だけを指すのではなく、マネジメント全般を含む意味で使われていて、マネジメントを強調するときは<strong>事業継続マネジメント</strong>（Business Continuity Management：BCM）と呼ぶとしています。<span class="marker">BCPは一冊の文書のことではなく、作って、試して、直し続ける活動の全体</span>だと考えると、この章の内容がつながります。</p>
+          <p>このガイドラインは、平成17年（2005年）に作られ、令和5年（2023年）3月に改定されました。副題は「あらゆる危機的事象を乗り越えるための戦略と対応」で、地震だけでなく、さまざまな危機的な出来事を対象にしています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>BCPは、情報システム担当者が作る、システムを戻すための文書である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>BCPで最初に決めるのは、どの業務を、どれだけの時間で、どの水準まで戻すかという経営の判断です。システムを戻す計画（35.7）は、その判断に合わせて作るBCPの一部です。人、場所、取引先、資金の備えも含まれます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="plans" aria-labelledby="h-plans">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-plans">BCPと、ほかの計画との関係</h2></div>
+        <div class="article-content">
+          <p>会社には、止まったときに関わる計画がいくつもあります。米国のNISTのSP 800-34 Rev. 1「Contingency Planning Guide for Federal Information Systems」（2010年5月、同年11月更新）は、事業継続の計画、情報システムの復旧の計画、ディザスタリカバリーの計画、インシデント対応の計画、危機の広報の計画などを並べ、それぞれの目的と範囲の違いと、互いのつながりを説明しています。日本の会社に置き換えると、次のように整理できます。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-1　BCPと、関係するほかの計画</caption>
+          <thead><tr><th scope="col">計画</th><th scope="col">主な目的</th><th scope="col">中心になる人</th><th scope="col">この本で扱う場所</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">防災の計画</th><td>命を守り、建物と設備の被害を小さくする（避難、消火、備蓄）</td><td>総務部、各拠点の責任者</td><td>この章では、BCPとの結び方だけを扱う</td></tr>
+          <tr><th scope="row">事業継続計画（BCP）</th><td>重要な業務を続け、決めた時間の中で戻す</td><td>経営者と部長</td><td>この章</td></tr>
+          <tr><th scope="row">インシデント対応の計画</th><td>セキュリティの事故の被害を小さくし、原因を取り除く</td><td>対応チーム</td><td>第24章</td></tr>
+          <tr><th scope="row">ディザスタリカバリー（DR）の計画</th><td>システムとデータを、代わりの場所や手段で戻す</td><td>情報システム担当者、委託先</td><td>35.7</td></tr>
+          <tr><th scope="row">危機の広報の計画</th><td>取引先、顧客、社員、報道に、正しく早く伝える</td><td>総務部長、営業部長</td><td>24.11、35.9</td></tr>
+          </tbody></table></div>
+          <figure class="figure">
+          <figcaption><span>図35-1</span>事業継続に関わる計画の重なり</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:5"><b>事業継続マネジメント（BCM）</b><span>方針を決め、分析し、計画を作り、訓練し、見直し続ける活動の全体。経営者が責任を持つ</span></div>
+          <div class="layer" style="--lv:4"><b>事業継続計画（BCP）</b><span>重要な業務を、どれだけの時間で、どの水準まで戻すかと、その間の続け方を決める</span></div>
+          <div class="layer" style="--lv:3"><b>出来事ごとの計画</b><span>防災の計画、インシデント対応の計画とプレイブック、危機の広報の計画</span></div>
+          <div class="layer" style="--lv:2"><b>ITの復旧の計画</b><span>ディザスタリカバリーの計画と、システムごとの復旧の手順書</span></div>
+          <div class="layer" style="--lv:1"><b>日々の備え</b><span>バックアップ、冗長化、緊急連絡網、手順書と鍵の保管、委託先との取り決め</span></div>
+          </div>
+          <p class="figure__note">上の段が、下の段の目標を決めます。下の段の備えは、上の段で決めた目標に届いているかで評価します。</p>
+          </figure>
+          <p>大切なのは、計画どうしが食い違わないことです。たとえば、インシデント対応のプレイブックで「ファイルサーバーを切り離す」と決めたなら、BCPには「切り離している間、受注をどう続けるか」が書かれていなければなりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cycle" aria-labelledby="h-cycle">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cycle">BCMの一回り</h2></div>
+        <div class="article-content">
+          <p>BCMは、次の順番で回します。この章の節の並びも、おおむねこの順番です。</p>
+          <ol class="steps">
+          <li><div><b>方針と範囲を決める</b><span>何を守るために、どの拠点と業務を対象にするかを、経営者が決める。責任者と事務局を決める（この節）。</span></div></li>
+          <li><div><b>止まる原因と、業務への影響を調べる</b><span>何が起きうるか（35.2）と、業務が止まったときの影響が時間とともにどう増えるか（35.3）を調べる。</span></div></li>
+          <li><div><b>目標を決める</b><span>業務ごとに、どれだけの時間で、どの時点のデータまで、どの水準まで戻すかを決める（35.4）。</span></div></li>
+          <li><div><b>戦略を選ぶ</b><span>バックアップ（35.5）、冗長化（35.6）、代わりの場所と手段（35.7）、攻撃のときの判断（35.8）を組み合わせる。</span></div></li>
+          <li><div><b>計画と手順を書き、連絡の道を作る</b><span>誰が、何を、どの順で行うかを書き、連絡網（35.9）を用意する。</span></div></li>
+          <li><div><b>訓練して、見直す</b><span>訓練で確かめ（35.10）、変化に合わせて直し続ける（35.11）。</span></div></li>
+          </ol>
+          <p>国際規格のISO 22301「Security and resilience — Business continuity management systems — Requirements」は、この活動を<strong>事業継続マネジメントシステム</strong>（BCMS）として定め、認証の基準にもなっています。確認時点の版は2019年版で、2024年に気候変動への対応を加える追補が出ており、次の版の作成も進んでいます。ISO/IEC 27001（33.6）と同じ形のマネジメントシステムの規格なので、ISMSと一緒に運用しやすくなっています。ISO/IEC 27001:2022の附属書Aにも、混乱の間の情報セキュリティ（5.29）、事業継続のためのICTの備え（5.30）、情報のバックアップ（8.13）、情報処理施設の冗長性（8.14）の管理策があります。</p>
+          <h3 class="article-h3">中小企業の入口</h3>
+          <p>認証を取らなくても、BCMの考え方は使えます。中小企業庁の「事業継続力強化計画」の認定制度は、中小企業が防災・減災の事前の対策をまとめた計画を、国が認定する制度です。2019年7月に始まり、2020年10月からは感染症への対策の計画の認定も加わりました。計画には、自然災害のリスクの確かめ方、安否の確認や避難などの初めの対応、人員・建物と設備・資金繰り・情報の保護の事前の対策、訓練と見直しなどを書きます。認定を受けると、税制や金融の支援などを受けられます。最初の一歩として、こうした様式を使う方法もあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のBCMの体制と方針</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「担当者がITの分を作ってくれればいい」</p>
+          <p>四半期ごとの見直しの後、情報システム担当者は、会社の中にある「止まったとき」の決まりを集めました。総務部の10年前の防災マニュアル（地震のときの避難、消火器の場所、電話の連絡網）、22.6の「出入口の機器が止まったときの手順」、24.3の「インシデント対応の手引き 第1版」、19.8で社長が指示した「紙と受注管理のサービスで受注を続ける手順」の宿題、24.13で残った身代金の判断の材料、34.10の四つの集まりです。どの業務を何日で戻すかを決めた文書は、どこにもありませんでした。</p>
+          <p>部長会で担当者が説明すると、社長は「防災マニュアルはあるし、バックアップも毎晩取っている。足りないなら、全部のシステムを二重にすれば止まらないだろう。BCPは担当者がITの分を作ってくれればいい」と言いました。担当者は、表35-1を見せて、どの業務を先に戻すかは部長たちにしか決められないことを説明しました。</p>
+          <p>話し合いの結果、社長は、BCMの体制を次のように決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-2　あおば商事の事業継続の体制</caption>
+          <thead><tr><th scope="col">役割</th><th scope="col">担う人</th><th scope="col">主な仕事</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">責任者</th><td>社長（代わりは総務部長）</td><td>方針と目標の承認、計画を動かすかの判断、資源の配分</td></tr>
+          <tr><th scope="row">事務局</th><td>総務部長</td><td>計画のとりまとめ、訓練と見直しの予定、防災の計画との結び付け</td></tr>
+          <tr><th scope="row">業務の持ち主</th><td>営業部長、経理部長、総務部長</td><td>自部署の業務の影響の分析、代わりの手順、自部署の訓練</td></tr>
+          <tr><th scope="row">ITの復旧</th><td>情報システム担当者（代わりは総務部長）</td><td>ディザスタリカバリーの計画、バックアップ、委託先と相談先との調整</td></tr>
+          <tr><th scope="row">拠点の責任者</th><td>二つの営業所の所長</td><td>拠点での安否の確認と、代わりの拠点になるときの準備</td></tr>
+          <tr><th scope="row">外の支え</th><td>相談先のセキュリティ会社、導入業者、制作会社</td><td>取り決めの範囲で、復旧と確かめを手伝う</td></tr>
+          </tbody></table></div>
+          <p>事務局を情報システム担当者ではなく総務部長にしたのは、BCPが会社全体の計画で、担当者に集まる仕事（R-11）をこれ以上増やさないためです。方針は、31.9のリスクの方針に合わせて「社員と家族の命と安全を第一にする。受注と出荷を3日を超えて止めない。預かった情報を守る」とし、範囲は本社と二つの営業所のすべての業務としました。防災マニュアルは防災の計画として残し、BCPの最初の段階（安否の確認と拠点の安全）につなぐことにしました。</p>
+          <p>大口の取引先の次の年度の質問票にも「重要な業務が止まったときの計画と訓練があるか」の問いが加わる見込みです。事務局は、この章で作るものを「事業継続計画 第1版」としてまとめ、社長の承認を受けることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>BCPは、止まっても重要な業務を続け、止まった業務を決めた時間の中で戻すための経営の戦略で、計画書だけでなく運用の全体を含む。運用を強調するときはBCMと呼ぶ</li>
+            <li>防災の計画、インシデント対応の計画、ディザスタリカバリーの計画、危機の広報の計画は、目的と中心になる人が違う。BCPが目標を決め、ほかの計画と食い違わないようにする</li>
+            <li>BCMは、方針と範囲、原因と影響の分析、目標、戦略、計画と連絡の道、訓練と見直しの順に回す</li>
+            <li>ISO 22301は事業継続マネジメントシステムの規格（確認時点は2019年版と2024年の追補）。中小企業には事業継続力強化計画の認定制度もある</li>
+            <li>BCPで最初に決めるのは、どの業務を先に戻すかという経営の判断で、情報システム担当者だけでは決められない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>事業継続計画<small>Business Continuity Plan：BCP</small></dt><dd>止まっても重要な業務を続け、止まった業務を決めた時間の中で戻すための計画。計画書だけでなく運用の全体を含む。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>事業継続マネジメント<small>Business Continuity Management：BCM</small></dt><dd>事業継続の方針を決め、分析し、計画を作り、訓練し、見直し続ける活動の全体。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>事業継続マネジメントシステム<small>BCMS（ISO 22301）</small></dt><dd>BCMを組織の仕組みとして運用するための国際規格の枠組み。認証の基準にもなる。<span class="terms__ref">→ 第37章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ディザスタリカバリー計画<small>Disaster Recovery Plan：DRP</small></dt><dd>システムとデータを、代わりの場所や手段で戻すための計画。BCPの一部。<span class="terms__ref">→ 35.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>事業継続力強化計画</dt><dd>中小企業が防災・減災の事前の対策をまとめ、国が認定する計画。認定を受けると支援策を受けられる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">内閣府の事業継続ガイドラインの説明に沿ったBCPの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>地震のときの避難経路と消火器の場所をまとめた文書</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>重要な業務が中断しないこと、中断しても目標の時間の中で再開させることで会社を守るための経営の戦略</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>情報システム担当者が作る、サーバーを戻すための手順書</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ここでいう計画は、計画書だけでなくマネジメント全般を含む意味で使われています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の計画と主な目的の組み合わせとして、最も適切なものはどれですか。<br>① 防災の計画　② インシデント対応の計画　③ ディザスタリカバリーの計画</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① システムを代わりの場所で戻す　② 命と建物を守る　③ 事故の原因を取り除く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 事故の原因を取り除く　② システムを代わりの場所で戻す　③ 命と建物を守る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 命と建物を守る　② 事故の被害を小さくし原因を取り除く　③ システムとデータを代わりの場所や手段で戻す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　BCPが目標を決め、ほかの計画がそれぞれの場面を受け持ちます。<a href="#plans">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">BCMの一回りの順番として、最も適切なものはどれですか。<br>① 目標を決める　② 業務への影響を調べる　③ 訓練して見直す　④ 方針と範囲を決める</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>② → ④ → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　方針を決めてから影響を調べ、目標を決め、戦略と計画を作り、訓練して見直します。<a href="#cycle">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">BCPの目標（どの業務を何日で戻すか）は、システムの事情に詳しい情報システム担当者が一人で決めるのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　どの業務を先に戻すかは経営の判断です。業務の持ち主の部長と経営者が決めます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、BCPの事務局を情報システム担当者ではなく総務部長にした理由として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>BCPは会社全体の計画で、担当者に集まる仕事をこれ以上増やさないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>総務部長がシステムに最も詳しいため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先から、事務局は総務部長にするよう求められたため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　担当者はITの復旧を受け持ち、事務局は総務部長が担います。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>外の相手に関わる四つの集まり：<a href="ch34-10.html">34.10 サプライチェーン全体の可視化</a></li>
+              <li>止まったときの手順とインシデント対応の手引き：<a href="ch22-06.html">22.6 可用性と冗長化</a>、<a href="ch24-03.html">24.3 準備</a></li>
+              <li>規格と認証の仕事：第37章「セキュリティ専門職を知る」</li>
+              <li>経営の課題としての事業継続：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>BCPを作るには、まず、何が起きると業務が止まるのかを考えます。次の節では、災害、障害、攻撃の三つの原因の違いと、攻撃を想定した計画で変わることを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「知る・計画する」（防災情報のページ、内閣府（防災担当）が作成し、2026年11月2日の防災庁の発足後は防災庁が掲載、2026年12月11日確認、https://www.bousai.go.jp/kyoiku/kigyou/keizoku/sk.html）：BCPの説明（重要な業務の中断の回避と目標の時間の中での再開、対策の例、マネジメント全般を含む意味でBCMとも呼ぶこと）、事業継続ガイドラインの掲載。防災庁の発足日は報道で確認</li>
+            <li>「事業継続ガイドライン －あらゆる危機的事象を乗り越えるための戦略と対応－」（内閣府（防災担当）、令和5年3月、https://www.bousai.go.jp/kyoiku/kigyou/pdf/guideline202303.pdf）：平成17年の策定と令和5年3月の改定。PDFの本文は確認の道具で開けなかったため、掲載ページと検索結果で版と副題を確かめた</li>
+            <li>「SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems」（NIST、2010年5月・2010年11月11日更新、https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final）：事業継続、復旧、ディザスタリカバリー、インシデント対応などの計画の関係</li>
+            <li>「ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements」と「Amendment 1: Climate action changes」（ISO、2019年・2024年、https://www.iso.org/standard/75106.html、https://www.iso.org/standard/88412.html）：ISOのページは確認の道具で開けなかったため、検索結果で追補と次の版の作成（https://www.iso.org/standard/93606.html）を確かめた</li>
+            <li>ISO/IEC 27001:2022の附属書Aの管理策5.29、5.30、8.13、8.14の名前（解説の検索結果で確認。名前はこの本での訳）</li>
+            <li>「『事業継続力強化計画』の認定制度とは？」（中小企業基盤整備機構、2026年12月11日確認、https://kyoujinnka.smrj.go.jp/outline/certification-system.html）：中小企業強靱化法（2019年7月16日施行）、感染症対策の計画の認定（2020年10月1日から）、計画に書く項目の例、支援策</li>
+            <li>表35-1、表35-2、図35-1は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-index.html"><small>PREV</small>第35章 事業継続と災害対策</a>
+          <a class="next" href="ch35-02.html"><small>NEXT</small>35.2 災害・障害・攻撃の違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

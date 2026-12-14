@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.2 災害・障害・攻撃の違い | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="業務を止める三つの原因である災害、システムの障害、サイバー攻撃の違いを、原因がわかるまでの時間、人と場所への影響、戻した後の危険、証拠と届け出、情報の漏えい、広報の面から比べ、攻撃を想定した計画で変わることと、失うものごとに備える考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.2 災害・障害・攻撃の違い</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.2</span>
+        </div>
+        <h1 class="article-hero__title">災害・障害・攻撃の違い</h1>
+        <p class="article-hero__lead">防災マニュアルは地震を、22.6の手順は機器の故障を、24章の手引きは攻撃を想定していました。どれも「業務が止まる」点は同じですが、止まり方と戻し方は違います。この節では、三つの原因の違いを比べ、一つの計画で三つに備える考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">業務を止める三つの原因</a></li>
+            <li><a href="#diff">何が違うのか</a></li>
+            <li><a href="#cyberbcp">攻撃を想定した計画で、変わること</a></li>
+            <li><a href="#loss">原因ではなく、失うものごとに備える</a></li>
+            <li><a href="#aoba">あおば商事が想定する場面</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">業務を止める三つの原因</h2></div>
+        <div class="article-content">
+          <p>22.6では、システムが止まる原因として、故障、攻撃、設定の誤り、事業者の障害、期限切れ、人の不在を挙げました。事業継続の計画では、会社の業務を止める原因を、大きく三つに分けて考えます。</p>
+          <ul class="dot-list">
+          <li><b>災害</b>：地震、水害、台風、火災、大雪、感染症の流行、広い地域の停電など。建物、交通、通信、人に、同時に被害が出る</li>
+          <li><b>障害</b>：機器の故障、更新や設定の誤り、回線の切断、クラウドやSaaSの事業者の障害、証明書やドメインの期限切れなど。意図のない原因でシステムが止まる</li>
+          <li><b>攻撃</b>：ランサムウェア（10.4）、DDoS（11.4）、管理者のアカウントの乗っ取り、委託先を通った侵入など。意図を持つ相手が、止めること、盗むこと、脅すことを狙う</li>
+          </ul>
+          <figure class="figure figure--image" data-img="images/ch35/ch35-02-causes.png">
+          <figcaption><span>図35-2</span>業務を止める三つの原因</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に三つの場面が並んでいる。左は、強い雨で道が冠水し、事務所の前に土のうが積まれ、人々が落ち着いて避難の準備をしている場面。中央は、事務所のサーバーの棚の前で、作業員が一台の機器の不具合を調べ、交換の部品を手にしている場面。右は、事務所の中で、担当者がノートパソコンのケーブルを抜いてネットワークから切り離し、別の人物が電話で外部に相談している場面。三つの場面の下には、同じ形の一枚の計画書が置かれ、三本の線でつながっている。"><span class="en">IMAGE</span>画像準備中：ch35-02-causes.png</div>
+          <p class="figure__note">原因は違っても、止まる業務は同じことがあります。一つの計画で三つに備え、原因ごとに違う手順を加えます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="diff" aria-labelledby="h-diff">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-diff">何が違うのか</h2></div>
+        <div class="article-content">
+          <p>三つの原因は、同じように業務を止めますが、止まった後の進み方が違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-3　災害・障害・攻撃の違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">災害</th><th scope="col">障害</th><th scope="col">攻撃</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">原因がわかるまで</th><td>多くはすぐにわかる</td><td>調べればわかることが多い</td><td>隠されていることがあり、時間がかかる</td></tr>
+          <tr><th scope="row">人と場所</th><td>社員や家族も被災し、出社できないことがある</td><td>人と建物は無事なことが多い</td><td>人と建物は無事でも、端末とアカウントが信用できなくなる</td></tr>
+          <tr><th scope="row">広がり</th><td>地域の取引先、委託先、通信、交通が同時に止まる</td><td>止まった機器やサービスに頼るところだけ</td><td>攻撃者が届いた範囲。見えないところに広がっていることがある</td></tr>
+          <tr><th scope="row">代わりのものに切り替えると</th><td>離れた場所の代わりなら使える</td><td>多くは使える</td><td>同じアカウントや設定でつながった代わりも、一緒に壊されているおそれがある</td></tr>
+          <tr><th scope="row">戻した後</th><td>余震や二次の被害に気を付ける</td><td>同じ原因を直せば多くは終わる</td><td>入口と居座りの仕掛けを取り除かないと、再び攻撃される</td></tr>
+          <tr><th scope="row">証拠と届け出</th><td>保険や公的な支援の手続き</td><td>事業者への問い合わせと記録</td><td>証拠の保全、警察への相談、個人情報保護委員会への報告の判断（24.9）</td></tr>
+          <tr><th scope="row">情報の漏えい</th><td>紛失や流出に気を付ける</td><td>多くはない</td><td>暗号化の前に盗まれ、公開すると脅されることがある（10.4）</td></tr>
+          <tr><th scope="row">広報</th><td>地域全体の出来事として受け止められやすい</td><td>事業者の公表と合わせて伝える</td><td>伝える内容が、攻撃者や調査に影響することがある（24.11）</td></tr>
+          </tbody></table></div>
+          <p>警察庁は、ランサムウェアの被害を防ぐための情報の中で、サイバー攻撃を想定したBCPを前もって準備するよう勧めています。ランサムウェアによる暗号化は地震などの災害と被害の状況が違い、調査や復旧の作業、広報の在り方も、物理的な災害のときとは違う対応が求められるからです。対処の流れや、警察などの連絡先を整理しておくことも挙げています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cyberbcp" aria-labelledby="h-cyberbcp">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cyberbcp">攻撃を想定した計画で、変わること</h2></div>
+        <div class="article-content">
+          <p>地震を想定して作ったBCPを、そのまま攻撃に使うと、次のところでつまずきます。</p>
+          <ul class="dot-list">
+          <li><b>切り替える前に、安全を確かめる</b>：代わりのサーバーやバックアップが、ふだんと同じ管理者のアカウントでつながっていれば、一緒に暗号化されているかもしれない（19.8）。切り替えの前に、代わりのものが無事かを確かめる手順が要る</li>
+          <li><b>戻すまでの時間が読めない</b>：調査で入口と広がりがわかるまで、本番に戻せない（24.7）。業務を手作業や代わりの手段で続ける期間を、長めに考えておく</li>
+          <li><b>連絡の道を疑う</b>：会社のメールやチャットが攻撃者に読まれているおそれがあるときは、別の連絡手段を使う（24.3）</li>
+          <li><b>会社の外の人を呼ぶ</b>：相談先、警察、弁護士、保険会社と、最初の数時間でつながる必要がある</li>
+          </ul>
+          <p>JPCERT/CCの「侵入型ランサムウェア攻撃を受けたら読むFAQ」も、事業やシステムを早く戻すために、BCPやディザスタリカバリーの計画で決めた緊急の復旧の手段を使うことを検討する場面について、前もって想定していなかったリスクを伴うことが多く、すべてが計画どおりに戻せるわけではないと認識して対応するよう注意しています。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">原因がわからないうちに、決めることがある</p>
+          <p>システムが急に止まったとき、最初の数十分は、故障なのか攻撃なのかわからないことがあります。わからないうちに再起動や切り替えを急ぐと、攻撃の跡を消したり、攻撃者ごと代わりの場所に移したりするおそれがあります。<span class="marker">原因がわかるまでは攻撃の可能性も残して動き、業務は代わりの手順で続ける</span>と決めておくと、迷う時間を減らせます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="loss" aria-labelledby="h-loss">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-loss">原因ではなく、失うものごとに備える</h2></div>
+        <div class="article-content">
+          <p>原因ごとに計画を作ると、計画の数が増え、どれも使いにくくなります。そこで、多くの会社は、<b>何を失ったか</b>で備えを考えます。原因が違っても、失うものが同じなら、続け方の多くは同じだからです。</p>
+          <ul class="dot-list">
+          <li><b>人</b>：出社できない、担当者がいない、連絡がつかない</li>
+          <li><b>場所</b>：建物に入れない、電気や回線が使えない</li>
+          <li><b>ITとデータ</b>：システムが止まる、データが消える、信用できなくなる</li>
+          <li><b>外の相手</b>：委託先、クラウドの事業者、回線の事業者が止まる（34.10）</li>
+          </ul>
+          <p>そのうえで、攻撃のときにだけ加わる手順（切り替えの前の確かめ、証拠の保全、届け出、身代金の判断）を、インシデント対応のプレイブック（24.14）と35.8で足します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事が想定する場面</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">八つの場面と、失うもの</p>
+          <p>事務局の総務部長と情報システム担当者は、防災マニュアル、表22-4のリスクのシナリオ、31.6のリスク登録簿、34.10の四つの集まりから、計画で備える場面を八つに絞りました。部長会では、それぞれの場面で何を失うかに印を付けました。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-4　あおば商事が想定する場面と、失うもの</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">原因</th><th scope="col">人</th><th scope="col">場所</th><th scope="col">ITとデータ</th><th scope="col">外の相手</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">S-1 本社の地域の大きな地震</th><td>災害</td><td>○</td><td>○</td><td>○（本社のファイルサーバー）</td><td>○（地域の委託先）</td></tr>
+          <tr><th scope="row">S-2 営業所の地域の水害</th><td>災害</td><td>○</td><td>○</td><td>△</td><td>△</td></tr>
+          <tr><th scope="row">S-3 本社の停電、出入口の機器の故障</th><td>障害</td><td></td><td>△</td><td>○</td><td></td></tr>
+          <tr><th scope="row">S-4 IdP、顧客管理と受注管理のサービスの障害</th><td>障害（R-12）</td><td></td><td></td><td>○</td><td>○</td></tr>
+          <tr><th scope="row">S-5 ランサムウェア</th><td>攻撃（R-01）</td><td></td><td></td><td>○</td><td></td></tr>
+          <tr><th scope="row">S-6 情報システム担当者の長い不在</th><td>人（R-11）</td><td>○</td><td></td><td>△</td><td></td></tr>
+          <tr><th scope="row">S-7 配送の委託先が止まる</th><td>外の相手</td><td></td><td></td><td></td><td>○</td></tr>
+          <tr><th scope="row">S-8 相談先のセキュリティ会社が止まる</th><td>外の相手</td><td></td><td></td><td>△（監視）</td><td>○</td></tr>
+          </tbody></table></div>
+          <p>○は大きく失うもの、△は一部を失うものです。表を作ると、受注の業務は、S-1、S-3、S-4、S-5のどれでも止まることがわかりました。総務部長は、「原因ごとに計画を作るのではなく、受注が止まったときの続け方を一つ作り、地震のときと攻撃のときに違う手順だけを足そう」と提案しました。S-5のときに加わる手順は、24.14のPB-03と35.8で決めることにしました。</p>
+          <p>営業部長は、「システムが止まったとき、最初に故障か攻撃かを決めるのは誰か」と尋ねました。担当者は、原因がわかるまでは攻撃の可能性を残し、再起動や切り替えの前に担当者か相談先に確かめる決まりを、全社員向けの4ページの要点（32.10）に加えることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>業務を止める原因は、災害、障害、攻撃の三つに分けて考えられる。止まる業務が同じでも、止まった後の進み方が違う</li>
+            <li>攻撃では、原因がわかるまでに時間がかかり、代わりのものも壊されているおそれがあり、戻した後に再び攻撃されることがある。証拠の保全、届け出、漏えいと広報の判断も加わる</li>
+            <li>警察庁は、ランサムウェアが災害と被害の状況や対応が違うことから、サイバー攻撃を想定したBCPを前もって準備するよう勧めている</li>
+            <li>攻撃を想定した計画では、切り替えの前の確かめ、長めの手作業の期間、別の連絡手段、外の専門家との早い連絡を加える</li>
+            <li>原因ではなく、人、場所、ITとデータ、外の相手のどれを失うかで備え、攻撃のときだけ加わる手順を足すと、計画の数を増やさずに済む</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>災害<small>disaster</small></dt><dd>地震、水害、火災、感染症の流行など、建物、交通、通信、人に同時に被害が出る出来事。</dd></div>
+            <div class="terms__item"><dt>システムの障害<small>outage / failure</small></dt><dd>機器の故障、設定の誤り、事業者の障害など、意図のない原因でシステムが止まること。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サイバー攻撃を想定したBCP</dt><dd>原因の調査、切り替えの前の確かめ、証拠の保全、届け出、広報など、攻撃のときに違う対応を加えたBCP。<span class="terms__ref">→ 35.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>失うものごとの備え</dt><dd>原因ではなく、人、場所、ITとデータ、外の相手のどれを失うかで、続け方と戻し方を考える方法。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">災害や障害と比べたときの、攻撃の特徴として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>原因はいつもすぐにわかる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>代わりのサーバーに切り替えれば、いつも安全に続けられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>原因がわかるまでに時間がかかり、代わりのものも一緒に壊されているおそれがある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　攻撃者は、届いた範囲で、バックアップや代わりのものも狙います。<a href="#diff">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">地震を想定して作ったBCPがあれば、ランサムウェアの被害にも、そのまま同じ手順で対応できる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　攻撃では、切り替えの前の確かめ、長めの手作業の期間、別の連絡手段、外の専門家との早い連絡が加わります。<a href="#cyberbcp">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">本社のファイルサーバーが急に使えなくなりました。故障か攻撃かは、まだわかりません。最初の動き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>攻撃の可能性も残して、再起動や切り替えの前に担当者か相談先に確かめ、業務は代わりの手順で続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>故障と考えて、すぐに再起動を繰り返す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>代わりのサーバーに、すぐにデータを写して使い始める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　わからないうちに急ぐと、攻撃の跡を消したり、攻撃者ごと代わりの場所に移したりするおそれがあります。<a href="#cyberbcp">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「失うものごとに備える」考え方の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>原因ごとに別々の計画を作り、すべての原因を書き出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>人、場所、ITとデータ、外の相手のどれを失うかで続け方を考え、攻撃のときだけ加わる手順を足す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>失っても困らないものだけを計画に書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　原因が違っても、失うものが同じなら、続け方の多くは同じです。<a href="#loss">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が八つの場面を表にしてわかったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>受注の業務は、地震のときだけ止まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>外の相手が止まる場面は、一つもない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>受注の業務は、地震、停電と故障、SaaSの障害、ランサムウェアのどれでも止まる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　受注が止まったときの続け方を一つ作り、原因ごとに違う手順だけを足すことにしました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ランサムウェアの仕組み：<a href="ch10-04.html">10.4 ランサムウェア</a></li>
+              <li>DDoS攻撃：<a href="ch11-04.html">11.4 DoS・DDoS攻撃</a></li>
+              <li>切り離しと封じ込め：<a href="ch24-05.html">24.5 封じ込め</a></li>
+              <li>障害の調査と運用の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>八つの場面で、どの業務が止まるかが見えてきました。次の節では、業務が止まったときの影響が時間とともにどう増えるかを調べ、戻す順番を決めるBIAを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ランサムウェア被害防止対策」（警察庁、2026年12月11日確認、https://www.npa.go.jp/bureau/cyber/countermeasures/ransom.html）：サイバー攻撃を想定したBCPの準備、暗号化は地震などの災害と被害の状況が違い調査・復旧作業や広報の在り方も違う対応が求められること、対処の流れや警察などの連絡先の整理</li>
+            <li>「侵入型ランサムウェア攻撃を受けたら読むFAQ」（JPCERT/CC、2026年12月11日確認、https://www.jpcert.or.jp/magazine/security/ransom-faq.html）：BCPやディザスタリカバリーの計画による緊急の復旧の手段には前もって想定していなかったリスクが伴うことが多く、すべてが計画どおりに戻せるわけではないこと</li>
+            <li>表35-3と表35-4は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-01.html"><small>PREV</small>35.1 BCPとBCM</a>
+          <a class="next" href="ch35-03.html"><small>NEXT</small>35.3 BIA</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

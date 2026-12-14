@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26.9 難読化とパッキング | 第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="プログラムやスクリプトの中身を読みにくくする難読化（文字列の暗号化、関数の名前を隠す、流れを乱す、スクリプトの加工）と、プログラムを圧縮や暗号化で包み直すパッキングの仕組み、正規のソフトウェアでも使われること、エントロピーやインポートの少なさなどの見分け方、中身を取り出す考え方、包み直すとハッシュ値が変わる理由を学び、あおば商事の検体の外側と中身を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">26.9 難読化とパッキング</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">SECTION 26.9</span>
+        </div>
+        <h1 class="article-hero__title">難読化とパッキング</h1>
+        <p class="article-hero__lead">26.4の表層解析で、あおば商事の検体には、意味のある文字列がほとんどありませんでした。26.8でデバッガーを使ってようやく、通信先の設定が読めました。攻撃者は、守る側の検査と解析を難しくするために、中身を隠す加工をします。この節では、その加工の種類と見分け方、そして守る側への意味を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#obfuscation">難読化とは</a></li>
+            <li><a href="#packing">パッキング</a></li>
+            <li><a href="#signs">パッキングの見分け方</a></li>
+            <li><a href="#unpack">中身を取り出す考え方</a></li>
+            <li><a href="#defense">守る側への意味</a></li>
+            <li><a href="#aoba">外側は独自の包み、中身は以前の仲間</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="obfuscation" aria-labelledby="h-obfuscation">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-obfuscation">難読化とは</h2></div>
+        <div class="article-content">
+          <p><b>難読化</b>は、プログラムやスクリプトの働きを変えずに、中身を人や検査の仕組みが読みにくい形に変えることです。MITRE ATT&amp;CKは、攻撃者がファイルや情報の中身を暗号化したり、符号化したりして、見つけにくく、解析しにくくする手口を「ファイルや情報の難読化」（T1027）としてまとめています。</p>
+          <div class="table-wrap"><table>
+          <caption>表26-28　難読化の主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">していること</th><th scope="col">解析への影響</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">文字列を隠す</th><td>通信先、ファイルの場所、コマンドを、XORなどで暗号化したり、Base64などで符号化したりして置き、使う直前に解く</td><td>表層解析の文字列の抽出（26.4）で見えない</td></tr>
+          <tr><th scope="row">使う関数を隠す</th><td>関数の名前を一覧（インポート）に並べず、動いてから名前の計算値などで探す</td><td>インポート（26.3）から、できることが読めない</td></tr>
+          <tr><th scope="row">流れを乱す</th><td>意味のない命令や分かれ道を混ぜ、処理の順番を入り組ませる</td><td>命令を読む時間（26.7）が大きく増える</td></tr>
+          <tr><th scope="row">スクリプトを加工する</th><td>命令の文字を分けてつなぐ、大文字と小文字を混ぜる、何重にも符号化する</td><td>読めるはずのスクリプトが読めない。決まった文字列で探すルールに当たらない</td></tr>
+          </tbody></table></div>
+          <p>難読化された情報は、動くときにはどこかで解かれます。MITRE ATT&amp;CKは、解く側の動きも「ファイルや情報の難読化を解く」（T1140）としてまとめています。<span class="marker">隠したものは、使う直前に、メモリの中で元に戻る</span>。これが、メモリの写し（25.5）やデバッガー（26.8）で中身が見える理由です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="packing" aria-labelledby="h-packing">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-packing">パッキング</h2></div>
+        <div class="article-content">
+          <p><b>パッキング</b>は、プログラム全体を圧縮や暗号化で包み直し、動くときに自分で中身を元に戻してから本来の処理を始める形にする加工です。包む道具を<b>パッカー</b>と呼びます。MITRE ATT&amp;CKでは、難読化の一つ（T1027.002）とされ、多くの攻撃者やマルウェアが、公開されたパッカーや独自のパッカーを使ったと記載されています。</p>
+          <p>一方で、パッキングは正規のソフトウェアでも使われます。たとえばUPXは、プログラムやDLLを圧縮して、多くの場合、大きさを5〜7割ほど小さくする、無料で公開されたパッカーです。UPXの説明では、仕組みが長年公開されているため、セキュリティの製品が中を確かめられるとしています。製品の中身を守るために、強い保護の加工をする正規のソフトウェアもあります。<span class="marker">パッキングされていることだけで、マルウェアとは判断できません</span>。ただし、解析と検査を難しくする理由の一つとして、ほかの手がかりと合わせて見ます。</p>
+          <figure class="figure figure--image" data-img="images/ch26/ch26-09-wrapping.png">
+          <figcaption><span>図26-7</span>包み紙を替えると見た目は変わるが、中身は同じ</figcaption>
+          <div class="figure__ph" role="img" aria-label="机の上に、模様の違う包み紙で包まれた三つの箱が並んでいる。包み紙の模様はそれぞれ違うが、その手前には、三つの箱から取り出された、まったく同じ形の小さな機械の部品が三つ並んでいる。机のそばで、解析の担当者が、包み紙ではなく中身の部品を見比べている。"><span class="en">IMAGE</span>画像準備中：ch26-09-wrapping.png</div>
+          <p class="figure__note">包み直すたびに、ファイルのハッシュ値は変わります。中身が同じかどうかは、取り出した中身や、振る舞いで確かめます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="signs" aria-labelledby="h-signs">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signs">パッキングの見分け方</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表26-29　パッキングや難読化を疑う主な兆候</caption>
+          <thead><tr><th scope="col">兆候</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">エントロピーが高い部分が大きい</th><td>圧縮や暗号化したデータは、値の並びが乱雑になる。乱雑さの度合い（エントロピー）は、1バイトあたり最大8ビットで、圧縮や暗号化したデータは最大に近くなる</td></tr>
+          <tr><th scope="row">インポートが少ない</th><td>本当に使う関数は、元に戻した後に探すため、一覧には読み込みとメモリの用意の関数だけが並ぶ（26.3）</td></tr>
+          <tr><th scope="row">意味のある文字列が少ない</th><td>文字列も包まれている（26.4）</td></tr>
+          <tr><th scope="row">セクションの偏り</th><td>一つの区画がファイルの大部分を占める。メモリに置いたときの大きさとファイルの中の大きさが大きく違う。見慣れない区画の名前</td></tr>
+          <tr><th scope="row">動き出してすぐの、メモリの用意と書き込み</th><td>元に戻した中身を置く場所を作り、そこへ処理を移す。別のプロセスに書き込むこともある（T1055）</td></tr>
+          </tbody></table></div>
+          <p>どの兆候も、一つだけでは決め手になりません。正規の圧縮されたデータを多く含むプログラムも、エントロピーが高くなります。解析の担当は、複数の兆候と、サンドボックスでの動きを合わせて判断します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="unpack" aria-labelledby="h-unpack">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-unpack">中身を取り出す考え方</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>動かして、元に戻ったところで取り出す</b>：解析の環境で検体を動かし、中身が元に戻った後のメモリを、デバッガーやサンドボックスの機能で書き出します（26.5、26.8）。もっともよく使われる考え方ですが、検体を動かすため、26.2の条件が前提です</li>
+          <li><b>解き方を読んで、同じ計算をする</b>：命令を読んで解き方がわかれば、検体を動かさずに、同じ計算で中身を取り出せます</li>
+          <li><b>公開されたパッカーの道具を使う</b>：UPXのように公開された仕組みでは、元に戻す機能が用意されていることがあります。ただし、攻撃者が手を加えて、元に戻せなくしていることもあります</li>
+          <li><b>スクリプトは、動く直前の中身を見る</b>：WindowsのAMSI（Antimalware Scan Interface）は、PowerShell、Windows Script Host、JavaScriptとVBScript、OfficeのVBAのマクロなどから、ウイルス対策の製品に中身を渡して検査させる仕組みで、動的に組み立てて評価されるコードも対象です。何重にも加工されたスクリプトも、動く直前には元の形に近づきます。23.2で有効にしたPowerShellのスクリプトの記録も、手がかりになります</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defense" aria-labelledby="h-defense">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defense">守る側への意味</h2></div>
+        <div class="article-content">
+          <p>パッキングと難読化が守る側に与えるいちばん大きな影響は、<b>見た目を簡単に変えられる</b>ことです。中身が同じでも、包み直すたび、隠す鍵を変えるたびに、ファイルのハッシュ値は変わります。23.10のPyramid of Painで、ハッシュ値がいちばん変えやすい段に置かれていたのは、このためです。</p>
+          <ul class="dot-list">
+          <li><b>ファイルのハッシュ値で止める一覧は、同じファイルにしか効かない</b>：今回の検体のハッシュ値をEDRの止める一覧に加えても、包み直された次の検体は止まりません</li>
+          <li><b>中身の特徴で見る</b>：取り出した中身のハッシュ値、中身の命令の並び、包む道具の共通の作りは、外側より変わりにくいことがあります。メモリやファイルを特徴で調べる規則（26.11のYARA）に使います</li>
+          <li><b>振る舞いで見る</b>：どう包まれていても、動けば、居座りの登録を作り、ブラウザーのデータを読み、決まった間隔で通信します。振る舞いを見るルール（23.7、26.11）は、包み直しの影響を受けにくくなります</li>
+          <li><b>動かさせない</b>：発行元の署名を条件にした許可リスト（14.4、21.9）は、包み方にかかわらず、署名のないプログラムを動かしません</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">外側は独自の包み、中身は以前の仲間</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">包み紙は違っても、中身はほぼ同じだった</p>
+          <p>解析の担当は、26.3と26.4の兆候（一つのセクションがファイルの大部分を占め、そこのエントロピーが最大に近く、インポートが十数個だけで、意味のある文字列がない）から、検体はパッキングされていると判断しました。知られたパッカーの印はなく、独自の包み方でした。</p>
+          <p>サンドボックスの2回目（26.5）とデバッガー（26.8）で、検体は動き出してすぐにメモリを用意し、中身を元に戻し、正規の名前のプロセスに書き込んでいました。解析の担当は、元に戻った中身を解析の環境の中で書き出し、そのハッシュ値を計算しました。中身の中でも、通信先などの文字列は一つずつXORで隠され、使う関数は名前の計算値で探す作りでした（表26-28）。</p>
+          <p>次に、26.4でファジーハッシュが似ていた、別の会社の別の時期の検体と比べました。外側のファイルのハッシュ値は違いましたが、取り出した中身は、通信先の設定の部分を除いて、ほとんど同じでした。解析の担当は、二つは同じ仲間のマルウェアで、包み直して配られている可能性が高いと判断しました。</p>
+          <p>報告書を読んだ担当者は、章の導入の社長の言葉を思い出しました。「検体のハッシュ値をEDRの止める一覧に入れたから、同じものはもう入ってこない」。同じファイルは止まりますが、包み直された次のファイルは止まりません。担当者は、26.10と26.11で、相談先と、外側のハッシュ値のほかに何を印と規則にするかを決めることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>難読化は、働きを変えずに中身を読みにくくする加工（T1027）。文字列を隠す、使う関数を隠す、流れを乱す、スクリプトを加工する、などがある。隠したものは使う直前にメモリの中で元に戻る（T1140）</li>
+            <li>パッキングは、プログラム全体を圧縮や暗号化で包み直し、動くときに自分で元に戻す加工（T1027.002）。UPXのように正規のソフトウェアでも使われ、パッキングだけではマルウェアと判断できない</li>
+            <li>見分ける兆候は、エントロピーの高い部分の大きさ、インポートと文字列の少なさ、セクションの偏り、動き出してすぐのメモリの用意と書き込み。一つだけでは決め手にならない</li>
+            <li>中身は、解析の環境で動かして元に戻ったところで書き出す、解き方を読んで同じ計算をする、などで取り出す。スクリプトは、AMSIなどで動く直前の中身が見える</li>
+            <li>包み直すたびにハッシュ値は変わる。外側のハッシュ値だけに頼らず、中身の特徴、振る舞い、許可リストを組み合わせる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>難読化<small>obfuscation</small></dt><dd>プログラムやスクリプトの働きを変えずに、中身を読みにくくする加工。MITRE ATT&amp;CKのT1027。</dd></div>
+            <div class="terms__item"><dt>パッキング<small>software packing</small></dt><dd>プログラム全体を圧縮や暗号化で包み直し、動くときに自分で元に戻す加工。T1027.002。<span class="terms__ref">→ 26.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パッカー<small>packer</small></dt><dd>パッキングを行う道具。UPXのように正規のソフトウェアでも使われるものがある。</dd></div>
+            <div class="terms__item"><dt>エントロピー<small>entropy</small></dt><dd>データの値の並びの乱雑さの度合い。圧縮や暗号化したデータは高くなる。</dd></div>
+            <div class="terms__item"><dt>AMSI<small>Antimalware Scan Interface</small></dt><dd>PowerShellやマクロなどから、ウイルス対策の製品に中身を渡して検査させるWindowsの仕組み。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パッキングされているプログラムは、すべてマルウェアである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　UPXのように、正規のソフトウェアでも大きさを小さくしたり中身を守ったりするために使われます。<a href="#packing">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">パッキングを疑う兆候の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>有効な電子署名があり、インポートが多く、意味のある文字列が多い</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ファイルが小さく、拡張子が .exe である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>一つの区画がファイルの大部分を占めてエントロピーが最大に近く、インポートと意味のある文字列が少ない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　どの兆候も一つだけでは決め手にならず、複数の兆候と動きを合わせて判断します。<a href="#signs">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">難読化された通信先の文字列が、メモリの写しやデバッガーで読めることがある理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>隠したものは、使う直前にメモリの中で元に戻るから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>難読化は、ファイルの中でしか効かないように法律で決まっているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>メモリの写しを取ると、自動的に暗号が破られるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　解く側の動きは、MITRE ATT&amp;CKのT1140にまとめられています。<a href="#obfuscation">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">解析した検体のハッシュ値をEDRの止める一覧に加えました。同じ攻撃者が次に送ってくる検体への備えとして、最も適切な考え方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ハッシュ値を止めたので、次の検体も止まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>包み直すとハッシュ値は変わるため、中身の特徴を見る規則、振る舞いを見るルール、署名を条件にした許可リストを組み合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>次の検体が来るまで、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ハッシュ値は、Pyramid of Painでいちばん変えやすい段にあります（23.10）。<a href="#defense">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の検体と、別の会社の別の時期の検体を比べてわかったこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>外側のファイルのハッシュ値が同じで、中身はまったく違った</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>二つは無関係で、似ていたのは偶然だった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>外側のファイルのハッシュ値は違ったが、取り出した中身は通信先の設定を除いてほとんど同じで、包み直して配られている可能性が高い</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　26.4のファジーハッシュの似ている値が、比べる相手を見つける手がかりになりました。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>痕跡の変えにくさ：<a href="ch23-10.html">23.10 脅威インテリジェンス</a></li>
+              <li>許可リスト：<a href="ch14-04.html">14.4 アプリケーション制御</a>、<a href="ch21-09.html">21.9 コード署名</a></li>
+              <li>PowerShellの記録：<a href="ch23-02.html">23.2 OS・ネットワーク・アプリのログ</a></li>
+            </ul>
+            <p>解析で、能力と動きと中身がわかりました。次の節では、それを、ほかの端末や次の攻撃に気付くための印、IOCにまとめる方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Obfuscated Files or Information（T1027）」「Obfuscated Files or Information: Software Packing（T1027.002）」「Deobfuscate/Decode Files or Information（T1140）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1027/002/）：難読化、パッキング、難読化を解く手口と、多くの攻撃者やマルウェアが公開されたパッカーや独自のパッカーを使った例</li>
+            <li>「UPX: the Ultimate Packer for eXecutables」（UPX、2026年12月9日確認、https://upx.github.io/）：プログラムやDLLの大きさを多くの場合5〜7割ほど小さくすること、Windows、macOS、Linuxのプログラムに対応すること、仕組みが公開されているためセキュリティの製品が中を確かめられること、元に戻す機能があること</li>
+            <li>「Antimalware Scan Interface (AMSI)」（Microsoft Learn、2025年7月10日更新、https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal）：AMSIと統合されたWindowsの部品（UAC、PowerShellのスクリプトと動的に評価されるコード、Windows Script Host、JavaScriptとVBScript、OfficeのVBAのマクロ）</li>
+            <li>表26-28と表26-29は、この本での整理です。エントロピーの最大値（1バイトあたり8ビット）は、1バイトが256通りの値をとることからの計算です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-08.html"><small>PREV</small>26.8 デバッガーの基礎</a>
+          <a class="next" href="ch26-10.html"><small>NEXT</small>26.10 IOCの作成</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

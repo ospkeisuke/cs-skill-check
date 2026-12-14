@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.6 キーロガー | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="キーボードの入力を記録して盗むキーロガーの仕組み、ソフトウェア・機器・Webページに仕込まれるものの違い、パスワードマネージャー、ワンタイムパスワード、パスキーで守れることと守れないこと、共用のパソコンを業務に使わない理由を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.6 キーロガー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.6</span>
+        </div>
+        <h1 class="article-hero__title">キーロガー</h1>
+        <p class="article-hero__lead">どれほど長く、使い回していないパスワードでも、入力する瞬間を記録されれば盗まれます。キーロガーは、その瞬間を狙う道具です。この節では、キーロガーの種類を整理し、認証の方式によって被害がどう変わるのか、どんな場所で入力してはいけないのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">入力の瞬間を記録する</a></li>
+            <li><a href="#kinds">三つの置き場所</a></li>
+            <li><a href="#auth">認証の方式で被害が変わる</a></li>
+            <li><a href="#shared">共用のパソコンで入力しない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">入力の瞬間を記録する</h2></div>
+        <div class="article-content">
+          <p><strong>キーロガー</strong>は、キーボードで入力した内容を記録し、攻撃者に送る仕組みです。9.9で学んだATT&amp;CKでは、入力を横取りする技術（Input Capture）の一つとして、キーの入力の記録（Keylogging、T1056.001）が載っています。単独のマルウェアとして使われるだけでなく、RAT（10.3）やスパイウェア（10.5）の機能の一つとして組み込まれていることも多くあります。</p>
+          <p>キーロガーが記録するのは、パスワードだけではありません。メールの本文、検索した言葉、カード番号など、入力したものすべてが対象になります。画面の撮影や、コピーした文字の記録と組み合わせるものもあります。</p>
+          <p>キーロガーという仕組みそのものは、利用者の入力を記録するという点で、正規の監視のソフトウェアと同じ働きをすることがあります。問題になるのは、<span class="marker">入力している本人が知らない、または同意していない</span>ときです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">三つの置き場所</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表10-9　キーロガーの置き場所による違い</caption>
+          <thead><tr><th scope="col">置き場所</th><th scope="col">仕組み</th><th scope="col">気付き方・備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末の中（ソフトウェア）</th><td>マルウェアとして端末に入り、OSに届くキーの入力を横取りする</td><td>ウイルス対策ソフトやEDRで、入力を横取りする動きを捉える。管理者権限を普段使わない（2.7、6.2）</td></tr>
+          <tr><th scope="row">キーボードとパソコンの間（機器）</th><td>キーボードの線とパソコンの間に、小さな中継の機器を差し込み、通る信号を記録する</td><td>ソフトウェアの検査では見つからない。共用のパソコンでは、つなぎ目に見慣れない機器がないかを見る（6.6）</td></tr>
+          <tr><th scope="row">Webページの中（スクリプト）</th><td>改ざんされたWebサイトの入力欄に、入力した内容を外へ送る命令が仕込まれる</td><td>利用者の端末は感染していないため、利用者には気付きにくい。Webサイトを運営する側の対策が中心になる（第12章）</td></tr>
+          </tbody></table></div>
+          <p>機器のキーロガーは、OSやセキュリティ製品からは、ふつうのキーボードの一部のように見えます。そのため、端末の中を調べるだけでは見つけられません。6.6で学んだ、キーボードを装うUSB機器と同じく、<span class="marker">物理的に触れられる機器は、物理的に確かめる</span>必要があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="auth" aria-labelledby="h-auth">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-auth">認証の方式で被害が変わる</h2></div>
+        <div class="article-content">
+          <p>キーロガーにパスワードを盗まれたとき、どこまで被害が広がるかは、使っている認証の方式によって変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-10　キーロガーに対する認証の方式ごとの強さ</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">キーロガーに対して</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パスワードだけ</th><td>入力したパスワードを盗まれれば、そのまま使われる。使い回していれば、ほかのサービスにも広がる</td><td>5.2、5.3</td></tr>
+          <tr><th scope="row">パスワードマネージャーの自動入力</th><td>キーを打たないため、キーの入力の記録は避けやすい。ただし、端末を乗っ取るマルウェアは、ほかの方法で盗もうとすることがある</td><td>5.4</td></tr>
+          <tr><th scope="row">ワンタイムパスワード</th><td>入力した値は短い時間で使えなくなる。ただし、その場ですぐに使われれば突破される</td><td>5.6</td></tr>
+          <tr><th scope="row">パスキー</th><td>秘密の値を入力しないため、キーの入力から盗まれる値がない</td><td>5.8</td></tr>
+          </tbody></table></div>
+          <p>ただし、どの方式でも、ログインした後の端末が乗っ取られていれば、画面の操作やセッション（10.5）を通じて被害は起こります。<span class="marker">認証の方式を強くすることと、端末を守ることは、別の対策として両方必要</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="shared" aria-labelledby="h-shared">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-shared">共用のパソコンで入力しない</h2></div>
+        <div class="article-content">
+          <p>ホテルのビジネスセンターや、展示会の会場、ネットカフェなどの共用のパソコンは、誰が何を入れたかわかりません。前に使った人や、管理する人が、キーロガーを入れたり、機器を差し込んだりしていても、利用者には確かめる方法がほとんどありません。</p>
+          <ul class="dot-list">
+          <li>共用のパソコンでは、会社のメールやSaaSにログインしない</li>
+          <li>どうしても資料を印刷する必要があるときも、会社のアカウントでログインせずに済む方法を、事前に情報システム担当者と決めておく</li>
+          <li>画面上のキーボード（ソフトウェアキーボード）を使えば安全、とは考えない。画面の撮影などで記録されることがある</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">展示会の会場の共用パソコン</p>
+          <p>展示会に出展していた営業部の社員が、会社のノートパソコンの充電が切れたため、会場の休憩所にある共用のパソコンで、会社のメールにログインしようとしました。同行していた先輩が止め、スマートフォンの会社のメールアプリで必要なメールを確かめました。</p>
+          <p>報告を受けた情報システム担当者は、出張や展示会のときに持っていくものの一覧に、モバイルバッテリーと充電器を加えました。あわせて、共用のパソコンで会社のアカウントにログインしないことを、出張の前に読む案内に書き加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>キーロガーは、キーボードの入力を記録して攻撃者に送る。RATやスパイウェアの機能として組み込まれることも多い</li>
+            <li>置き場所は、端末の中のソフトウェア、キーボードとパソコンの間の機器、改ざんされたWebページの中の三つがある</li>
+            <li>機器のキーロガーは、ソフトウェアの検査では見つからない。物理的に確かめる</li>
+            <li>パスワードマネージャーの自動入力、ワンタイムパスワード、パスキーの順に、キーの入力から盗まれる危険は減るが、端末を守る対策は別に必要である</li>
+            <li>共用のパソコンでは、会社のアカウントにログインしない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>キーロガー<small>Keylogger</small></dt><dd>キーボードの入力を記録して攻撃者に送る仕組み。</dd></div>
+            <div class="terms__item"><dt>入力の横取り<small>Input Capture</small></dt><dd>キーの入力や画面の入力欄の内容を、利用者に気付かれずに奪うこと。ATT&amp;CKの技術の一つ。</dd></div>
+            <div class="terms__item"><dt>機器のキーロガー</dt><dd>キーボードとパソコンの間に差し込んで、入力の信号を記録する小さな機器。</dd></div>
+            <div class="terms__item"><dt>共用のパソコン</dt><dd>ホテルや会場などで、不特定の人が使うパソコン。何が入っているか確かめられない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">キーボードとパソコンの間に差し込む機器のキーロガーについて、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ウイルス対策ソフトで、確実に見つけられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ソフトウェアの検査では見つけにくく、物理的に確かめる必要がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パソコンを再起動すれば、記録は無効になる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　機器のキーロガーは、OSやセキュリティ製品からはキーボードの一部のように見えます。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">キーロガーに対して、キーの入力から盗まれる秘密の値がない認証の方式はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パスワードだけの認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>SMSで届いたワンタイムパスワードを入力する認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>パスキー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　パスキーでは、秘密の値を入力しないため、キーの入力から盗まれる値がありません。<a href="#auth">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パスキーを使っていても、ログインした後の端末がマルウェアに乗っ取られていれば、被害が起こることがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　認証の方式を強くすることと、端末を守ることは、別の対策として両方必要です。<a href="#auth">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">出張先のホテルで、会社のノートパソコンが故障しました。ビジネスセンターの共用のパソコンが使えます。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>共用のパソコンでは会社のアカウントにログインせず、情報システム担当者に連絡して指示を受ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>画面上のキーボードを使えば安全なので、共用のパソコンでSaaSにログインする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ログインした後に、履歴を消せば問題ない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　共用のパソコンには、何が入っているかを確かめる方法がほとんどありません。<a href="#shared">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>パスキーとパスワードマネージャー：5.4、5.8</li>
+              <li>Webページに仕込まれる命令：第12章「Webアプリケーション攻撃」</li>
+            </ul>
+            <p>キーロガーやRATに乗っ取られた端末は、攻撃者の指示を受けて動きます。そうした端末が数多く集まると、大きな攻撃の力になります。次の節では、乗っ取った機器の集まりであるボットネットを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Input Capture: Keylogging（T1056.001）」（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1056/001/）：キーの入力の記録が、入力の横取りの技術として整理されていること</li>
+            <li>「Guide to Malware Incident Prevention and Handling for Desktops and Laptops」（NIST SP 800-83 Rev. 1、2013年7月、https://csrc.nist.gov/pubs/sp/800/83/r1/final）：キーの入力を記録する道具を含む、マルウェアと攻撃者の道具の分類</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-05.html"><small>PREV</small>10.5 スパイウェア</a>
+          <a class="next" href="ch10-07.html"><small>NEXT</small>10.7 ボットネット</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.9 マルウェア解析との連携 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フォレンジックで見つけたマルウェアを、解析の担当に渡して能力を調べてもらい、その結果を調査に戻す連携を学びます。フォレンジックとマルウェア解析の問いの違い、検体の取り出し方と渡し方、解析の担当に尋ねること、IOCによる全社の探索と範囲の見直し、結果の共有を確かめ、あおば商事が解析の結果から範囲を確かめ直すまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.9 マルウェア解析との連携</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.9</span>
+        </div>
+        <h1 class="article-hero__title">マルウェア解析との連携</h1>
+        <p class="article-hero__lead">フォレンジックは、この会社のこの端末で「何が起きたか」を明らかにします。しかし、見つけたプログラムが「ほかに何ができるのか」は、プログラムそのものを調べなければわかりません。この節では、フォレンジックとマルウェア解析を行き来して、調査の答えを確かにする方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">二つの問いを行き来する</a></li>
+            <li><a href="#handoff">検体の取り出し方と渡し方</a></li>
+            <li><a href="#ask">解析の担当に尋ねること</a></li>
+            <li><a href="#feedback">結果を調査に戻す</a></li>
+            <li><a href="#share">共有する</a></li>
+            <li><a href="#aoba">解析の結果から、範囲を確かめ直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">二つの問いを行き来する</h2></div>
+        <div class="article-content">
+          <p>10.13で学んだ<b>マルウェア解析</b>は、マルウェアそのものを調べ、何ができるか、どう動くか、どう見分けるかを明らかにすることでした。フォレンジックとマルウェア解析は、問いが違い、互いの答えを必要とします。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-21　フォレンジックとマルウェア解析の問いの違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">フォレンジック</th><th scope="col">マルウェア解析</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">問い</th><td>この環境で、実際に何が起きたか</td><td>このプログラムは、何ができるか</td></tr>
+          <tr><th scope="row">調べるもの</th><td>端末やサーバーの写し、記録、通信</td><td>取り出したプログラム（検体）</td></tr>
+          <tr><th scope="row">相手に渡すもの</th><td>検体と、それが見つかった場所、時刻、動いていた様子</td><td>能力、居座りの方法、通信先、見分ける印（IOC）</td></tr>
+          <tr><th scope="row">相手から受け取るもの</th><td>探すべき跡と、まだ調べていない能力</td><td>実際に使われた能力と、使われなかった能力</td></tr>
+          </tbody></table></div>
+          <p>たとえば、解析で「ブラウザーのログインの情報を盗む機能がある」とわかれば、フォレンジックでは、その機能が実際に使われた跡を探し、盗まれた情報で後からログインが試されていないかを、IdPの記録で確かめます。逆に、フォレンジックで「月曜日の深夜に手で操作された」とわかれば、解析では、遠隔で操作する機能を重点的に調べます。<span class="marker">能力がわかっても、使われたかどうかは、環境の記録で確かめます</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="handoff" aria-labelledby="h-handoff">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-handoff">検体の取り出し方と渡し方</h2></div>
+        <div class="article-content">
+          <p>解析に渡すプログラムを<b>検体</b>と呼びます。検体は、それ自体が危険なものとして扱います。</p>
+          <ol class="steps">
+          <li><div><b>写しから取り出す</b><span>感染した端末そのものからではなく、ディスクやメモリの写しから取り出す。取り出した場所と時刻を書く。</span></div></li>
+          <li><div><b>ハッシュ値を計算し、証拠として記録する</b><span>検体のSHA-256などを、記録票に書く（25.2、25.3）。ハッシュ値は、後でほかの端末を探すIOCにもなる。</span></div></li>
+          <li><div><b>うっかり動かないようにして渡す</b><span>決めた方法で包み、ファイル名の拡張子を変えるなどして、開いただけで動かないようにする。メールの添付で社内に送らない。</span></div></li>
+          <li><div><b>見つかった状況を一緒に伝える</b><span>見つかった場所、居座りの登録、通信していた相手、動いていた時間、OSの版。解析の担当が、検体の動きを再現しやすくなる。</span></div></li>
+          </ol>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>検体を、だれでも結果を見られるオンラインの検査サービスに上げないでください（10.13）。検体の中に、社内のサーバーの名前や、取引先から預かったファイルの名前などが含まれていることがあり、上げた検体はほかの利用者にも見られるおそれがあります。攻撃者に、調べられていることを知らせることにもなります。まずはハッシュ値で、すでに知られた検体かを調べます。検体を動かす解析は、ふだんの業務のネットワークから切り離した、解析のための環境で行います（第26章、第27章）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ask" aria-labelledby="h-ask">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ask">解析の担当に尋ねること</h2></div>
+        <div class="article-content">
+          <p>解析の担当には、調査の問い（25.1）につながることを尋ねます。何でも調べてもらうのではなく、<span class="marker">調査と判断に要る答えから先に</span>頼みます。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-22　解析の担当に尋ねることと、調査へのつながり</caption>
+          <thead><tr><th scope="col">尋ねること</th><th scope="col">調査へのつながり</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">どうやって居座るか</th><td>同じ登録がほかの端末にないかを探す。根絶で消すもの（24.6）</td></tr>
+          <tr><th scope="row">どこと、どう通信するか</th><td>通信先と通信の形で、ほかの端末を探す。止める宛先を決める</td></tr>
+          <tr><th scope="row">何を集め、送れるか</th><td>盗まれたかもしれない情報の範囲。報告と連絡の範囲（24.9、24.10）</td></tr>
+          <tr><th scope="row">自分で広がる機能があるか</th><td>ほかの端末を、どこまで調べるか</td></tr>
+          <tr><th scope="row">跡を消す、隠す機能があるか</th><td>記録の空白や矛盾の説明（25.7、25.8）</td></tr>
+          <tr><th scope="row">見分ける印は何か</th><td>ハッシュ値、ファイル名、登録の名前、通信先などのIOC（23.10）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="feedback" aria-labelledby="h-feedback">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-feedback">結果を調査に戻す</h2></div>
+        <div class="article-content">
+          <p>解析の結果は、調査に戻して、範囲を確かめ直します。</p>
+          <ul class="dot-list">
+          <li><b>IOCで、全社を探す</b>：EDRで社内のすべての端末を、DNSフィルタリングや出入口の機器の記録で過去の通信を探す（23.10）。見つからなかったときも、探した範囲と期間を記録する</li>
+          <li><b>タイムラインを確かめ直す</b>：解析でわかった能力が使われた跡を探し、表に加える。説明のつかなかった空白や矛盾が、解析の結果で説明できるかを確かめる</li>
+          <li><b>範囲と判断を見直す</b>：盗まれたかもしれない情報の範囲が広がれば、報告や連絡の範囲を見直す（24.9）</li>
+          <li><b>守りに返す</b>：IOCを、DNSフィルタリングとEDRの止める一覧に期限付きで加える。見分ける特徴を検知ルールに生かす方法は、第26章で学びます</li>
+          </ul>
+          <p>23.10で学んだピラミッドのとおり、ハッシュ値やドメイン名は攻撃者が変えやすい印です。<b>居座りの方法や、集めて送る手順のような振る舞い</b>も、解析の担当に言葉で書いてもらうと、次に形を変えて来たときにも気付きやすくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="share" aria-labelledby="h-share">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-share">共有する</h2></div>
+        <div class="article-content">
+          <p>解析の結果のうち、IOCと攻撃の手口は、同じ攻撃を受けるかもしれないほかの組織の役に立ちます。24.11で学んだとおり、攻撃の技術の情報は、被害の情報とは分けて、早く共有します。共有するときは、23.10で学んだTLPのラベルを付け、取引先から預かったファイルや個人の情報を含めないようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">解析の結果から、範囲を確かめ直す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">盗む機能はあったが、使われた跡は一つだけ</p>
+          <p>相談先のフォレンジックの担当は、ディスクの写しからプログラムを取り出し、ハッシュ値を記録して、同じ会社のマルウェアの解析の担当に渡しました。ハッシュ値で調べると、公開された情報には同じものが見つかりませんでした。解析の担当は、業務のネットワークから切り離した解析の環境で調べ、3日後に表25-23の結果を返しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-23　解析の結果と、調査での確かめ（抜粋）</caption>
+          <thead><tr><th scope="col">解析でわかったこと</th><th scope="col">調査での確かめ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">起動の後、正規の名前のプロセスに入り込み、自分のファイルの時刻を書き換える</th><td>メモリの写し（25.5）とタイムラインの矛盾（25.8）が、これで説明できた</td></tr>
+          <tr><th scope="row">利用者のログインのたびに動く予定の登録で居座る。管理者の権限は求めない</th><td>EDRで全社を探し、同じ登録はほかになかった</td></tr>
+          <tr><th scope="row">ドメインAから指示を受け、ドメインBへファイルを送る。遠隔で手で操作する機能がある</th><td>月曜日の深夜の操作と送信（25.6、25.7）が、これで説明できた</td></tr>
+          <tr><th scope="row">ブラウザーが保存するパスワードとログインの情報（Cookieなど）を集めて送る機能がある</th><td>会社のブラウザーはパスワードを保存できない設定（10.5）で、保存されたパスワードはなかった。ログインの情報が読まれた跡（金 16:40）と、土曜日の拒否されたログインの試み（25.7）が、使われた跡だった</td></tr>
+          <tr><th scope="row">自分でほかの端末に広がる機能はない</th><td>月曜日の深夜の区画の間の探索は、攻撃者の手による操作と判断した</td></tr>
+          </tbody></table></div>
+          <p>担当者は、社員のアカウントのすべてのセッションを取り消してパスキーで登録し直してもらい（24.6）、ドメインAとBを半年の期限付きでDNSフィルタリングの止める一覧に、検体のハッシュ値をEDRの止める一覧に加えました。相談先は、IOCと手口の要約を、TLPのラベルを付けてJPCERT/CCに伝えました。取引先から預かったファイルの名前は含めませんでした。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>フォレンジックは「この環境で何が起きたか」、マルウェア解析は「このプログラムは何ができるか」を問う。能力がわかっても、使われたかどうかは環境の記録で確かめる</li>
+            <li>検体は写しから取り出し、ハッシュ値を記録し、うっかり動かないようにして、見つかった状況と一緒に渡す。だれでも見られる検査サービスに上げない</li>
+            <li>解析の担当には、居座り、通信、集めて送るもの、広がる機能、跡を消す機能、見分ける印など、調査と判断に要ることから尋ねる</li>
+            <li>解析の結果で全社を探し、タイムラインと範囲を確かめ直し、止める一覧に期限付きで加える。振る舞いも言葉で書いてもらう</li>
+            <li>IOCと手口は、TLPのラベルを付け、預かったファイルや個人の情報を含めずに共有する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルウェア解析<small>malware analysis</small></dt><dd>マルウェアそのものを調べ、何ができるか、どう動くか、どう見分けるかを明らかにすること。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>検体<small>sample</small></dt><dd>解析のために取り出した、マルウェアと疑われるプログラム。それ自体を危険なものとして扱う。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>IOC<small>indicator of compromise</small></dt><dd>侵害の跡を見分ける印。ハッシュ値、ドメイン名、ファイル名、登録の名前など。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>全社の探索<small>scoping sweep</small></dt><dd>IOCや振る舞いで、社内のほかの端末や過去の記録に同じ跡がないかを探すこと。<span class="terms__ref">→ 第30章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">マルウェア解析で「ブラウザーのログインの情報を盗む機能がある」とわかりました。フォレンジックで次に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>機能があるので、ログインの情報はすべて盗まれたと報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>その機能が実際に使われた跡と、盗まれた情報で後からログインが試されていないかを、端末とIdPの記録で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>機能があっても、関係がないので調べない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　能力がわかっても、使われたかどうかは、環境の記録で確かめます。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">解析に渡す検体の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>感染した端末から直接コピーし、社内のメールに添付して解析の担当に送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>早く結果がほしいので、だれでも結果を見られるオンラインの検査サービスに上げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ディスクやメモリの写しから取り出し、ハッシュ値を記録し、うっかり動かないようにして、見つかった状況と一緒に渡す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検体の中に、社内のサーバーや預かったファイルの名前が含まれていることがあります。<a href="#handoff">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">解析の担当には、何でも調べてもらうのではなく、居座りの方法、通信先、集めて送るものなど、調査と判断に要ることから先に尋ねる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　尋ねることは、根絶、範囲、報告と連絡の判断につながります。<a href="#ask">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">解析の結果を調査に戻す方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>IOCで全社の端末と過去の記録を探し、見つからなかったときも探した範囲と期間を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>IOCは攻撃者が変えやすいので、探さない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>一台の端末で見つかったので、ほかの端末は調べない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ハッシュ値やドメイン名に加え、居座りや送る手順などの振る舞いも書いてもらいます。<a href="#feedback">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の解析で、保存されたパスワードを盗む機能が見つかりましたが、盗まれたパスワードはありませんでした。その理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>攻撃者がその機能を使わなかったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>会社のブラウザーが、パスワードを保存できない設定になっていたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>EDRがパスワードを暗号化していたから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　前の章で入れた設定（10.5）が、盗まれる情報を減らしていました。ログインの情報（Cookie）は読まれていました。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>マルウェア解析の三つの方法と、検査サービスに上げるときの注意：<a href="ch10-13.html">10.13 マルウェア解析の概要</a></li>
+              <li>IOCの照らし合わせとTLP：<a href="ch23-10.html">23.10 脅威インテリジェンス</a></li>
+              <li>解析の環境、IOCの作成、検知ルールへの反映：第26章「マルウェア解析とリバースエンジニアリング」</li>
+            </ul>
+            <p>ここまでで、調査の問いへの答えがそろってきました。答えは、読む人に正しく伝わらなければ、判断に使えません。次の節では、調査報告書の作成を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops」（NIST、2013年7月、https://csrc.nist.gov/pubs/sp/800/83/r1/final）：マルウェアのインシデントの対応と、感染した端末の扱い</li>
+            <li>「SP 800-86 Guide to Integrating Forensic Techniques into Incident Response」（NIST、2006年8月、https://csrc.nist.gov/pubs/sp/800/86/final）：インシデント対応へのフォレンジックの組み込み</li>
+            <li>「Scheduled Task/Job: Scheduled Task（T1053.005）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1053/005/）：OSの予定の仕組みを使って居座る手口と、その例</li>
+            <li>表25-21〜表25-23は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-08.html"><small>PREV</small>25.8 タイムライン分析</a>
+          <a class="next" href="ch25-10.html"><small>NEXT</small>25.10 調査報告書の作成</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

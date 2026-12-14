@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.4 不審なURLと添付ファイル | 第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="メールのリンクの表示と実際の行き先の違い、短縮URLや共有リンクの注意、危険な添付ファイルの形とマクロの警告の扱い、知っている相手からの返信を装う手口、送る側の会社が見直すべき運用を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch07-index.html">第7章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch07-index.html">第7章 メール・Web・SNSの安全な利用</a></li>
+          <li aria-current="page">7.4 不審なURLと添付ファイル</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第7章 メール・Web・SNSの安全な利用</span>
+          <span class="article-hero__no">SECTION 7.4</span>
+        </div>
+        <h1 class="article-hero__title">不審なURLと添付ファイル</h1>
+        <p class="article-hero__lead">メールの本文にある「こちら」のリンクと、「請求書」という名前の添付ファイル。どちらも、開いた瞬間に偽サイトやマルウェアへの入口になることがあります。この節では、リンクの行き先の確かめ方と、注意が必要な添付ファイルの形を学びます。あわせて、知っている人から届いたように見える場合の考え方も確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#url">リンクの行き先を確かめる</a></li>
+            <li><a href="#attach">注意が必要な添付ファイル</a></li>
+            <li><a href="#macro">「コンテンツの有効化」を押す前に</a></li>
+            <li><a href="#known">知っている人から届いても</a></li>
+            <li><a href="#sender">送る側の運用も見直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="url" aria-labelledby="h-url">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-url">リンクの行き先を確かめる</h2></div>
+        <div class="article-content">
+          <p>メールやWebページのリンクでは、<b>画面に表示される文字</b>と、<b>実際に開く行き先</b>は別々に決められます。表示が本物の会社のアドレスでも、行き先はまったく違うサイトということがあります。</p>
+          <ul class="dot-list">
+          <li><b>パソコン</b>：リンクにマウスを重ねると、多くのメールアプリやブラウザーは、画面の端などに実際の行き先を表示する</li>
+          <li><b>スマートフォン</b>：リンクを長押しすると、行き先が表示されることが多い。ただし、長押しのつもりで開いてしまうこともあるため、注意する</li>
+          </ul>
+          <p>行き先が表示されたら、4.3で学んだように、ホスト名を取り出して右から読みます。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-8　リンクで注意する形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">注意する理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">表示とリンク先が違う</th><td>表示の文字は、行き先とは無関係に書ける</td></tr>
+          <tr><th scope="row">短縮URL</th><td>長いURLを短く置き換えるサービスのURL。開くまで本当の行き先がわからない</td></tr>
+          <tr><th scope="row">似たドメイン名、サブドメインに会社名</th><td>本物に見せかけた別のドメイン名（7.3、4.3）</td></tr>
+          <tr><th scope="row">ファイル共有サービスの共有リンク</th><td>正規のサービスの上に、偽のログイン画面やマルウェアが置かれていることがある</td></tr>
+          <tr><th scope="row">@ を含むURL</th><td>@ より前はホスト名ではない。接続先をごまかすのに使われる（4.3）</td></tr>
+          </tbody></table></div>
+          <p>行き先を確かめても、本物そっくりのドメイン名を見落とすことはあります。7.1で学んだとおり、<span class="marker">ログインや支払いが必要な用件は、リンクを使わずに公式の経路から開く</span>のが基本です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="attach" aria-labelledby="h-attach">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attach">注意が必要な添付ファイル</h2></div>
+        <div class="article-content">
+          <p>2.5で学んだように、ファイルの種類は拡張子で決まり、アイコンは見せかけられます。添付ファイルでは、次の形に特に注意します。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-9　注意が必要な添付ファイルの形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">例</th><th scope="col">危険な理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">実行できるファイル</th><td>.exe、.bat、.ps1、.js、.lnk（ショートカット）</td><td>開くと、プログラムや命令として動く</td></tr>
+          <tr><th scope="row">マクロを含む文書</th><td>.docm、.xlsm、マクロを含む古い形式の文書</td><td>マクロ（文書の中の自動処理）を有効にすると、命令が動く</td></tr>
+          <tr><th scope="row">圧縮ファイル</th><td>.zip、.7z</td><td>中に実行できるファイルが入っていることがある。パスワード付きだと、メールの検査の仕組みが中身を調べられない</td></tr>
+          <tr><th scope="row">ディスクイメージ</th><td>.iso、.img</td><td>開くとドライブのように中身が表示され、実行できるファイルを紛れ込ませやすい</td></tr>
+          <tr><th scope="row">Webページのファイル</th><td>.html、.htm</td><td>開くと、ブラウザーに偽のログイン画面が表示されることがある</td></tr>
+          <tr><th scope="row">リンクを含む文書</th><td>.pdf など</td><td>ファイルそのものは無害でも、中のリンクやQRコードから偽サイトに誘う（7.5）</td></tr>
+          </tbody></table></div>
+          <p>表の形でなくても、開くアプリの脆弱性を突かれることがあります。OSや文書のアプリを更新しておくことも、添付ファイルへの備えです（<a href="ch06-01.html">6.1</a>）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="macro" aria-labelledby="h-macro">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-macro">「コンテンツの有効化」を押す前に</h2></div>
+        <div class="article-content">
+          <p>文書のマクロは、業務の自動化に便利な一方で、マルウェアを動かす手段として悪用されてきました。Microsoftは、インターネットから入手したファイル（メールの添付ファイルを含む）のマクロを、Officeが既定で止めるように変更しています。ファイルを開くと、マクロが止められたことを示す警告が表示されます。</p>
+          <p>攻撃者は、文書の本文に「正しく表示するには、上の［編集を有効にする］［コンテンツの有効化］を押してください」と書いて、利用者自身に守りを外させようとします。<span class="marker">文書の中の指示に従って、警告を外す操作をしない</span>ことが大切です。警察庁も、マクロやセキュリティの警告が表示されたときに、マクロを有効にしたり警告を無視したりしないよう呼びかけています。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>業務でマクロを使う文書が必要な場合も、自分の判断で警告を外したり、設定を変えたりしないでください。どの文書のマクロを許すかは、会社が決めた方法で扱います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="known" aria-labelledby="h-known">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-known">知っている人から届いても</h2></div>
+        <div class="article-content">
+          <p>警察庁は、Emotetと呼ばれるマルウェアについて、過去にやり取りしたメールへの返信を装って添付ファイルを開かせ、感染したパソコンから盗んだメールの情報を使って、さらに広がろうとすると説明しています。つまり、<b>差出人も件名も、実際にやり取りした相手と同じ</b>メールが届くことがあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>知っている取引先からの返信に付いていた添付ファイルなら、開いても安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>相手の端末が感染していたり、アカウントが乗っ取られていたりすると、本物の相手から危険なファイルが届きます。内容に心当たりがない、話の流れが不自然、いつもと違う形式のファイル、といったときは開かずに、別の経路で相手に確かめます。</p></div>
+          </div></div>
+          <p>開いてしまった、警告を外してしまった、という場合の初動は、7.11で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sender" aria-labelledby="h-sender">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sender">送る側の運用も見直す</h2></div>
+        <div class="article-content">
+          <p>受け取る人に「怪しいファイルは開かないで」と言いながら、自社がふだん、怪しく見える形のメールを送っていると、社員も取引先も見分けられなくなります。たとえば、パスワード付きの圧縮ファイルを送り、続けて別のメールでパスワードを送る運用は、メールの検査の仕組みが中身を調べられないうえ、攻撃者のメールと同じ形になります。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">いつもと同じ形だから、開いてしまう</p>
+          <p>あおば商事では、見積書を送るとき、パスワード付きの圧縮ファイルを添付し、パスワードを別のメールで送るのが習慣でした。ある日、営業部の社員が、取引先を名乗るパスワード付きの圧縮ファイルを開こうとしたところ、中身が文書ではなくショートカットのファイルだったことに気付き、開かずに報告しました。</p>
+          <p>情報システム担当者は、自社の習慣と同じ形だったことが、だまされやすさにつながると考えました。そこで、社外とのファイルのやり取りは、会社が契約しているファイル共有サービスで、相手を指定して共有する方法に切り替えました。取引先には、その方法と、あおば商事から送るリンクの形を案内しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>リンクの表示と行き先は別に決められる。マウスを重ねるか長押しで行き先を確かめ、ホスト名を右から読む</li>
+            <li>短縮URLや共有リンクは、開くまで本当の行き先がわからないことがある。ログインや支払いは公式の経路から開く</li>
+            <li>実行できるファイル、マクロを含む文書、圧縮ファイル、ディスクイメージ、Webページのファイルの添付に注意する</li>
+            <li>文書の中の指示に従って、マクロの警告を外す操作をしない</li>
+            <li>知っている相手から届いても安全とは限らない。自社の送り方も、攻撃と区別しやすい形に見直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>短縮URL</dt><dd>長いURLを短い別のURLに置き換えたもの。開くまで本当の行き先がわからない。</dd></div>
+            <div class="terms__item"><dt>マクロ</dt><dd>文書の中で、操作を自動で行う仕組み。マルウェアを動かす手段として悪用されてきた。<span class="terms__ref">→ 第10章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>Emotet</dt><dd>過去のメールへの返信を装った添付ファイルなどで広がるマルウェア。盗んだメールの情報を使って感染を広げる。<span class="terms__ref">→ 第10章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パスワード付きの圧縮ファイル</dt><dd>パスワードを知らないと中身を取り出せない圧縮ファイル。メールの検査の仕組みが中身を調べられない。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>共有リンク</dt><dd>ファイル共有サービスで、ファイルを見られるようにするためのURL。偽のログイン画面への誘導にも使われる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">メールの本文に「https://www.aoba-shoji.example/」と表示されたリンクがあります。マウスを重ねると、別のドメイン名が表示されました。最も適切な判断はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>表示とリンク先が違うので開かない。必要なら公式の経路でサイトを開く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>表示されている文字が本物なので、そのまま開く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>一度開いてみて、画面が本物そっくりなら使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　リンクの表示と行き先は別に決められます。実際の行き先が違うなら、開く理由はありません。<a href="#url">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">添付ファイルのうち、メールの検査の仕組みが中身を調べられないため注意が必要なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>拡張子が表示されている画像ファイル</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>本文に書かれた文字だけのメール</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>パスワード付きの圧縮ファイル</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　パスワードがわからない仕組みには中身を取り出せないため、マルウェアが入っていても見つけにくくなります。<a href="#attach">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">添付の文書を開いたら「正しく表示するには［コンテンツの有効化］を押してください」と書かれていたので、指示どおりに押すのが適切である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　攻撃者は、文書の中の指示で利用者自身に守りを外させようとします。警告を外す操作はしません。<a href="#macro">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社員に、先週やり取りした取引先から、過去のメールへの返信の形で「修正版です」と添付ファイルが届きました。頼んだ覚えのない修正です。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>知っている相手の返信なので、すぐに開く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>開かずに、名刺などにある連絡先で取引先に確かめ、会社の窓口に報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>返信して「本当にあなたですか」と尋ねる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　過去のやり取りへの返信を装う手口があります。心当たりがなければ、別の経路で確かめます。<a href="#known">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>マルウェアの種類と感染経路：第10章「マルウェア」</li>
+              <li>添付ファイル対策とURL検査の仕組み：第16章「メールとドメインのセキュリティ」</li>
+            </ul>
+            <p>リンクは、メールの文字の中だけにあるとは限りません。次の節では、目で見ても行き先がわからないQRコードを使った攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Macros from the internet are blocked by default in Office」（Microsoft Learn、2026年7月17日更新、https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked）：インターネットから入手したファイルのマクロを、Officeが既定で止めること</li>
+            <li>「Emotet対策」（警察庁、https://www.npa.go.jp/bureau/cyber/countermeasures/emotet.html）：過去のメールへの返信を装う手口、マクロやセキュリティの警告を無視しないこと</li>
+            <li>RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）：@ を含むURLへの注意（4.2.4節）</li>
+            <li>製品名（Microsoft Office）は、OSや文書のアプリの機能の例として挙げています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-03.html"><small>PREV</small>7.3 なりすましメール</a>
+          <a class="next" href="ch07-05.html"><small>NEXT</small>7.5 QRコードを悪用した攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

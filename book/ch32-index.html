@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第32章 セキュリティポリシーと規程 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティ基本方針、ポリシー・規程・手順書の関係、アカウント管理規程、端末利用規程、クラウド利用規程、リモートワーク規程、外部媒体の利用規程、インシデント対応規程、例外申請の管理、規程を形骸化させない方法を、経営者の約束から日々の操作までを一本の筋でつなぎ、仕組みと点検で守られ続けるようにする視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+            <li aria-current="page">第32章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第8部 組織のセキュリティを管理する</span>
+          <span class="ch-hero__chapter">CHAPTER 32</span>
+        </div>
+        <h1 class="ch-hero__title">セキュリティポリシーと規程</h1>
+        <p class="ch-hero__lead">第31章では、会社が抱えるリスクを見つけ、どこまでのリスクを取るかを経営の判断として決めました。その判断を、社員が毎日の仕事で守れる形にするのが、セキュリティポリシーと規程です。この章では、経営者の約束である基本方針から、分野ごとの規程、具体的な基準と手順書までを一本の筋でつなぎ、アカウント、端末、クラウド、リモートワーク、外部媒体、インシデント対応の規程に何を書くかを学びます。そして、守れない場面のための例外の手続きと、規程を作って終わりにせず守られ続けるようにする方法を確かめます。規程は、作って配る文書ではありません。仕組みと点検と見直しで動かし続ける、会社の約束の体系です。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「ひな形を写して一冊にまとめ、署名させればいい」</h2>
+          <p>第31章で作ったリスク登録簿をもとに、大口の取引先の年1回の質問票に答えた翌月、同じ取引先から次の年度の質問票の案が届きました。新しく、「情報セキュリティ基本方針を定め、社内外に示していますか」「規程の一覧と、最後に見直した日を示してください」「規程を守れないときの例外は、誰が承認し、記録していますか」という問いが加わっていました。</p>
+          <p>同じ週、営業所に入ったばかりの社員から、担当者に質問が届きました。共有フォルダーで見つけた「端末利用規程」には、「私物のUSBメモリは、所属長の許可があれば使用できる」「パスワードは90日ごとに変更する」と書いてあります。しかし、会社のパソコンでは私物のUSBメモリは読めず（14.5）、研修では、パスワードを定期的に変える必要はないと教わりました（5.2）。どちらが正しいのか、という質問でした。その規程は、8年前に総務部が作ったもので、誰も直していませんでした。</p>
+          <p>担当者が社内の決まりを集めてみると、送金のルール、脆弱性への備え、端末の設定の基準、退職・異動の手順、インシデント対応の手引き、検証環境の決まりなど、30を超える文書と一覧が、共有フォルダー、ファイル共有のサービス、金庫、壁の貼り紙に分かれていました。承認した人が書かれていないもの、版が二つあるもの、社員の誰も存在を知らないものもありました。</p>
+          <p>社長は言いました。「インターネットに規程のひな形がたくさんあるだろう。それを写して一冊にまとめ、全員に読ませて署名させればいい。守らなかったら処分すればいい。基本方針というのは、取引先に見せるための文書だろう？」</p>
+          <p>担当者は、ひな形を写すと今の仕組みと合わない決まりが増えること、署名しても守れるとは限らないこと、守れない場面にどう対応するかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>会社のセキュリティの決まりを、経営の意思から日々の操作まで食い違いのない一本の筋でつなぎ、社員が守れる形で書き、守れない場面の道を用意し、実際に守られ続けるようにするには、どうすればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>基本方針の役割と書く項目を説明し、社外に示す要約と社内の全文を分けられる</li>
+            <li>基本方針・規程・基準・手順書の違いを説明し、会社の文書を体系に位置付け、版と持ち主で管理できる</li>
+            <li>アカウント、端末、クラウド、リモートワーク、外部媒体、インシデント対応の規程に何を書き、何を基準や手順書に回すかを判断できる</li>
+            <li>例外の申請を、理由・期限・代わりの守り・承認で管理し、例外の数を規程を直す合図として使える</li>
+            <li>規程を仕組み、説明、点検、見直しにつなげ、形だけのものにしない方法を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-05.html">第1章 1.5 技術だけでは防げない理由</a></li>
+              <li><a href="ch05-02.html">第5章 5.2 安全なパスワードの考え方</a></li>
+              <li><a href="ch13-09.html">第13章 13.9 パッチ管理</a></li>
+              <li><a href="ch14-05.html">第14章 14.5 デバイス制御</a></li>
+              <li><a href="ch14-11.html">第14章 14.11 BYODへの対応</a></li>
+              <li><a href="ch17-11.html">第17章 17.11 退職者・異動者の権限管理</a></li>
+              <li><a href="ch18-09.html">第18章 18.9 SaaSのセキュリティ</a></li>
+              <li><a href="ch19-01.html">第19章 19.1 データの分類</a></li>
+              <li><a href="ch24-14.html">第24章 24.14 プレイブックの作成</a></li>
+              <li><a href="ch31-09.html">第31章 31.9 経営判断とのつなげ方</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch32-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">情報セキュリティ基本方針</span><span class="lesson__desc">基本方針の役割、書く項目、書き方のこつ、社外に示す要約と社内の全文の分け方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">ポリシー・規程・手順書</span><span class="lesson__desc">基本方針・規程・基準・手順書の階層と違い、就業規則とのつながり、版と持ち主による文書の管理を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">アカウント管理規程</span><span class="lesson__desc">規程の対象と原則、作る・変える・止めるの決まり、権限と特権、今の考え方に合ったパスワードと認証の決まりを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">端末利用規程</span><span class="lesson__desc">会社の端末の使い方、私物の端末の決まり、会社が記録することと、社員の端末を調べる範囲と手続きを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">クラウド利用規程</span><span class="lesson__desc">使ってよいサービスの区分とデータの分類、使うときの決まり、シャドーITと生成AIのサービスの扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">リモートワーク規程</span><span class="lesson__desc">会社の外で働くと変わること、場所・端末・接続・紙・報告の決まり、就業規則やテレワーク勤務の決まりとの分担を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">外部媒体の利用規程</span><span class="lesson__desc">外部媒体の四つのリスク、規程に書くこと、渡された媒体や拾った媒体などのよくある場面の決まりを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">インシデント対応規程</span><span class="lesson__desc">手引きやプレイブックとの役割の違い、全員に求める報告の義務、前もって決める権限を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">例外申請の管理</span><span class="lesson__desc">例外・違反・決まりの抜けの違い、例外の種類、申請から終わりまでの流れと承認、例外を規程を直す合図に使う方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch32-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">規程を形骸化させない方法</span><span class="lesson__desc">形骸化の兆し、仕組みで守ること、届け方、点検、見直しと違反への向き合い方を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch32-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第32章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-summary.html"><small>PREV</small>第31章 章末</a>
+          <a class="next" href="ch32-01.html"><small>NEXT</small>32.1 情報セキュリティ基本方針</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第27章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第27章「セキュリティ検証環境の構築」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンのWindowsの版と機能の表示を確かめる課題、使い捨ての仮想の環境の設定を紙の上で設計する課題、架空の事務所の検証環境の決まりを書く課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">CHAPTER 27 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第27章のまとめと確認</h1>
+        <p class="article-hero__lead">第27章では、守りや手口を、本番の業務と第三者に影響を与えずに試すための場所を作る方法を学びました。実験環境を分離する理由、仮想マシンの構築、スナップショット、検証用ネットワーク、攻撃対象環境の準備、ログ収集環境の準備、安全なツール管理、実験データの取り扱い、そして法的・倫理的な注意点です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch27-01.html"><span class="recap__no">27.1</span><span class="recap__title">実験環境を分離する理由</span><span class="recap__text">試す場所は三種類。ネットワーク、アカウント、データ、管理を分ける。試しを本番に出さず、本番の情報を入れない。</span></a></li>
+            <li><a href="ch27-02.html"><span class="recap__no">27.2</span><span class="recap__title">仮想マシンの構築</span><span class="recap__text">検証の専用のホスト。役割を一つにした仮想マシンを、公式のイメージで、つながずに作る。共有の機能を止める。</span></a></li>
+            <li><a href="ch27-03.html"><span class="recap__no">27.3</span><span class="recap__title">スナップショット</span><span class="recap__text">基準の状態から始め、記録を外に集めてから戻す。戻せるのは中だけ。バックアップではない。</span></a></li>
+            <li><a href="ch27-04.html"><span class="recap__no">27.4</span><span class="recap__title">検証用ネットワーク</span><span class="recap__text">届く範囲で仮想のスイッチを選ぶ。閉じた形から。.testと重ならないアドレス。届かないことを確かめる。</span></a></li>
+            <li><a href="ch27-05.html"><span class="recap__no">27.5</span><span class="recap__title">攻撃対象環境の準備</span><span class="recap__text">試すのは管理するものか、認められたものだけ。似せても秘密は持ち込まない。無害な材料で試す。</span></a></li>
+            <li><a href="ch27-06.html"><span class="recap__no">27.6</span><span class="recap__title">ログ収集環境の準備</span><span class="recap__text">記録は外に集め、本番の監視と混ぜない。ルールは本番と同じ記録で確かめる。人の作業は記録票に。</span></a></li>
+            <li><a href="ch27-07.html"><span class="recap__no">27.7</span><span class="recap__title">安全なツール管理</span><span class="recap__text">守る道具にも罠と弱点がある。公式の入手元、ハッシュ値、署名、台帳。学ぶことと使ってよいことは別。</span></a></li>
+            <li><a href="ch27-08.html"><span class="recap__no">27.8</span><span class="recap__title">実験データの取り扱い</span><span class="recap__text">架空、加工、本物の順に考える。.exampleで架空と示す。結果も社外に出さない情報として扱う。</span></a></li>
+            <li><a href="ch27-09.html"><span class="recap__no">27.9</span><span class="recap__title">法的・倫理的な注意点</span><span class="recap__text">管理する者の承諾の範囲だけ。クラウドの事業者の決まりを読む。決まりを文書にし、範囲を自分で広げない。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>本番の業務と第三者に影響を与えず、確かめた結果を信じられるように、守りや手口を試す場所を作るには、何をどう分け、何の上にどう作り、どう元に戻し、どこまでつなぎ、何を記録し、何を持ち込み、どんな決まりのもとで使えばよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">検証環境は、仮想マシンを置くことではなく、本番から分けて管理する「もう一つの環境」を作ること</span>です（27.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表27-22　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何をどう分けるか</th><td>ネットワーク、アカウントと認証情報、データ、管理の四つ。目的に合わせて、隔離した実験環境、ステージング、本番の中で範囲を絞った試しを使い分ける</td><td>本番の中にあった「検証用の環境」を作り直し、目的を三つに絞った</td><td>27.1</td></tr>
+                <tr><th scope="row">何の上にどう作るか</th><td>検証の専用のホストに、役割を一つにした仮想マシンを、公式のイメージで作り、共有の機能を止め、台帳と手順書に残す</td><td>予備のパソコンを初期化してLAB-HOST01にし、3台の仮想マシンを作った（表27-6）</td><td>27.2</td></tr>
+                <tr><th scope="row">どう元に戻すか</th><td>基準の状態から始め、記録を外に集めてから戻す。外へ出たものは戻らず、スナップショットはバックアップではない</td><td>手で戻すのをやめ、名前と期間の決まり（表27-8）にした</td><td>27.3</td></tr>
+                <tr><th scope="row">どこまでつなぐか</th><td>閉じた形から始め、本番と重ならない名前とアドレスにし、外へは目的と期間を決めたときだけ。届かないことを確かめる</td><td>プライベートの仮想のスイッチだけにし、ホストは基準の更新のときだけ来客用のWi-Fiにつなぐ（図27-3）</td><td>27.4</td></tr>
+                <tr><th scope="row">何を記録するか</th><td>試しの相手とは別の場所に集め、本番の監視と混ぜず、人の作業を記録票に残す</td><td>LAB-LOG01でAB-06を確かめ直し、「検証の日」を予定表に加えた</td><td>27.6</td></tr>
+                <tr><th scope="row">何を持ち込むか</th><td>自分たちが管理する試す相手、公式の入手元で確かめた台帳の道具、架空のデータ。本番の秘密、本物のデータ、検体、PoCは持ち込まない</td><td>設定は文書から当て、入手元のわからない道具を入れ直さず、架空の取引先のデータを作った</td><td>27.5、27.7、27.8</td></tr>
+                <tr><th scope="row">どんな決まりのもとで使うか</th><td>法令、管理する者の承諾、クラウドの事業者の決まり、社内の承認と止める合図、倫理</td><td>「検証環境の決まり 第1版」（表27-20）を社長が承認した</td><td>27.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「仮想マシンなら、中で何をしても、消せば元通りだ」と言いました。確かに、仮想マシンの中の状態は戻せます。しかし、これまでの「検証用の環境」は社員の端末の区画につながり、担当者のふだんのアカウントで動き、営業部のファイルの写しを抱え、本番のIdPに期限のないテスト用のアカウントを残していました（表27-3）。ファイルサーバーやIdPで起きたことは、仮想マシンを消しても戻りません（27.3）。</p>
+          <p><b>目的に合わせて、ネットワーク・アカウント・データ・管理を本番から分け、検証の専用の土台の上に、役割を一つにした仮想マシンを作り、基準の状態から試して記録を外に集めてから戻し、閉じたネットワークで届かないことを確かめ、自分たちが管理する相手と、確かめた道具と、架空のデータだけを持ち込み、法令と承諾と社内の決まりの範囲で使う</b>ことが、この章の答えです。検証環境は、決まりをなくす場所ではなく、決まりの中で、本番の前に失敗し、その失敗から守りを直すための場所です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>検証環境</dt><dd>守りの仕組みや手口を、本番の業務と第三者に影響を与えずに試すために、本番から分けて作る環境。<span class="terms__ref"><a href="ch27-01.html#why">27.1</a> → 第28章・第29章</span></dd></div>
+            <div class="terms__item"><dt>ステージング</dt><dd>本番と同じ構成と版で作り、利用者と本物のデータを入れずに、受け入れの前の試験に使う環境。<span class="terms__ref"><a href="ch27-01.html#kinds">27.1</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>試験の環境の分離</dt><dd>試験の活動を本番に影響させず、本番の情報を試験の環境に移さないために、ネットワーク、アカウント、データ、管理を分けること。<span class="terms__ref"><a href="ch27-01.html#separate">27.1</a></span></dd></div>
+            <div class="terms__item"><dt>ハイパーバイザー</dt><dd>ホストの資源を分けて、仮想マシンを動かす仕組み。それ自体も更新の対象になる。<span class="terms__ref"><a href="ch27-02.html#hypervisor">27.2</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>共有の機能</dt><dd>ホストと仮想マシンの間で、クリップボード、フォルダー、USB機器などを共有する機能。一つひとつが外へ出る道になる。<span class="terms__ref"><a href="ch27-02.html#sharing">27.2</a></span></dd></div>
+            <div class="terms__item"><dt>スナップショット</dt><dd>仮想マシンのある時点の状態を保存したもの。Hyper-Vではチェックポイントと呼ぶ。戻せるのは仮想マシンの中だけ。<span class="terms__ref"><a href="ch27-03.html#what">27.3</a></span></dd></div>
+            <div class="terms__item"><dt>基準の状態</dt><dd>更新と基本の設定を終えた、すべての試しを始める状態。決めた頻度で新しくする。<span class="terms__ref"><a href="ch27-03.html#use">27.3</a></span></dd></div>
+            <div class="terms__item"><dt>仮想のスイッチ</dt><dd>ホストの中にソフトウェアで作るスイッチ。外部、内部、プライベートなどの種類で、届く範囲が決まる。<span class="terms__ref"><a href="ch27-04.html#modes">27.4</a></span></dd></div>
+            <div class="terms__item"><dt>攻撃対象環境</dt><dd>検証環境の中に用意する、守りを試す相手の機器やアプリ。試してよいのは、管理するものか、認められたものだけ。<span class="terms__ref"><a href="ch27-05.html#kinds">27.5</a> → 第28章・第29章</span></dd></div>
+            <div class="terms__item"><dt>テスト用のアカウント</dt><dd>試しのために作るアカウント。本番に作るときは、名前、有効な期間、守りの条件、権限、見直しを決める。<span class="terms__ref"><a href="ch27-05.html#production">27.5</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>記録を集める役</dt><dd>検証環境の中で、試しの相手から記録を集める仮想マシン。試しのたびには戻さず、本番の監視とは混ぜない。<span class="terms__ref"><a href="ch27-06.html#where">27.6</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>道具の台帳</dt><dd>検証環境に入れる道具の目的、版と入手元、ハッシュ値と署名の確かめ、ライセンス、使う人、承認と見直しを書いた一覧。<span class="terms__ref"><a href="ch27-07.html#register">27.7</a></span></dd></div>
+            <div class="terms__item"><dt>架空のデータ</dt><dd>検証のために作った、実在しない人、会社、取引のデータ。予約されたドメイン名を使い、印を付ける。<span class="terms__ref"><a href="ch27-08.html#make">27.8</a></span></dd></div>
+            <div class="terms__item"><dt>アクセス管理者の承諾</dt><dd>試す対象を管理する者が、試すことを認めること。不正アクセス禁止法の不正アクセス行為の定義から除かれる場合の一つ。<span class="terms__ref"><a href="ch27-09.html#law">27.9</a> → 第29章・第33章</span></dd></div>
+            <div class="terms__item"><dt>検証環境の決まり</dt><dd>使ってよい人、目的と対象、承認、持ち込むもの、記録と見直し、止める合図を定めた会社の決まり。<span class="terms__ref"><a href="ch27-09.html#rules">27.9</a> → 第32章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第27章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">仮想マシンで検証していれば、スナップショットで戻すことで、試しの間に本番のファイルサーバーやIdPで起きたことも取り消せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　戻せるのは、その仮想マシンの中の状態だけです。だからこそ、検証環境を本番から分け、外へ届かないようにします。<a href="ch27-03.html#limits">→ 27.3</a>・<a href="ch27-01.html#aoba">27.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本番から分ける四つのものの組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>部屋、机、椅子、電源</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>OS、ブラウザー、壁紙、画面の大きさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ネットワーク、アカウントと認証情報、データ、管理</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　試しの活動を本番に出さないことと、本番の情報を検証環境に入れないことの、二つの向きを守るためです。<a href="ch27-01.html#separate">→ 27.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証用の仮想マシンを作りました。ネットワークの接続先と共有の機能の設定として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>同じホストの仮想マシンどうしだけで通信できる仮想のスイッチにつなぎ、クリップボードやフォルダーの共有を止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ホストの物理的なネットワークにつなぐ仮想のスイッチにし、道具の受け渡しのためにクリップボードの共有を有効にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>使い捨ての環境なので、初めの設定のまま使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　閉じた形から始め、共有の機能の一つひとつを外へ出る道として扱います。使い捨ての環境でも、初めの設定ではネットワークとクリップボードの共有が有効なことがあります。<a href="ch27-04.html#modes">→ 27.4</a>・<a href="ch27-02.html#sharing">27.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本番の監視の仕組みで知らせが出るかを、本番のIdPのテスト用のアカウントで確かめます。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>監視の担当には知らせず、本物の知らせと同じように対応されるかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>アカウントは試す日だけ有効にして守りの条件の例外にせず、試す日を業務の予定表に載せて監視の担当に前もって知らせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>次の試しに備え、アカウントを期限なしで有効にし、会社の端末の条件の例外にしておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　試しのアカウントが残ると、守りの条件をすり抜ける入口になります。試しの知らせは、本物と取り違えないよう前もって知らせます。<a href="ch27-05.html#production">→ 27.5</a>・<a href="ch27-06.html#aoba">27.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">検証の道具を検証環境に入れる手順として、最も適切な順番はどれですか。<br>① 台帳に書いて承認を得る　② 公式の入手元から入手する　③ ハッシュ値と電子署名を確かめる　④ 決めた受け渡しの道で入れる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>① → ④ → ③ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確かな入手元から入手し、改ざんと署名した者を確かめ、記録と承認の後に、決めた一つの道で入れます。<a href="ch27-07.html#source">→ 27.7</a>・<a href="ch27-07.html#keep">27.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「仮想マシンなら、中で何をしても消せば元通りだ。決まりを作るほどのことではない」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>戻せるのは仮想マシンの中だけで、これまでの環境は本番の区画につながり、本物の情報と期限のないテスト用のアカウントを抱えていた。分けて管理し、法令と承諾の範囲で使う決まりが要る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおりで、仮想マシンの中なら、外のシステムに向けて試しても問題はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>仮想マシンは危険なので、検証は今後すべて本番で直接行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　検証環境は、決まりをなくす場所ではなく、決まりの中で失敗してよい「もう一つの管理する環境」です。<a href="ch27-01.html#aoba">→ 27.1</a>・<a href="ch27-09.html#aoba">27.9を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコンの表示</b>と、<b>紙の上の設計</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。仮想化の機能を有効にしたり、仮想マシンや設定のファイルを作ったり、道具を入れたり、設定を変えたりはしません。ほかの人のパソコンや、会社のパソコンでは行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1は、自分が持ち主で、自分で管理している個人のパソコンだけで行ってください。会社のパソコンで確かめたいときは、情報システム担当者の承認を得てください。「Windowsの機能の有効化または無効化」の画面では、チェックを変えずに閉じてください。変えると、再起動を求められ、ほかの仮想化のソフトが動かなくなることがあります（27.2）。画面の写しには、パソコンの名前などが含まれます。人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンのWindowsの版と、仮想化に関わる機能の表示を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>検証環境のホストを考えるときに確かめる、OSの版と、仮想化に関わる機能の状態を、自分のパソコンの表示で知る（27.2）</dd>
+              <dt>対象</dt><dd>自分が管理する個人のWindowsのパソコン。表示だけを行う</dd>
+              <dt>手順</dt><dd>①「設定」→「システム」→「バージョン情報」を開き、Windowsのエディション（Home、Proなど）と版を紙に書く　②表27-5の出典のMicrosoftの説明では、Windows SandboxはPro、Enterprise、Educationで使え、Homeでは使えない。自分のエディションがどちらかを書く　③コントロールパネルの「プログラム」→「Windowsの機能の有効化または無効化」を開き、「Hyper-V」「Windows サンドボックス」などの仮想化に関わる項目が表示されるか、チェックが入っているかを書き、何も変えずに「キャンセル」で閉じる</dd>
+              <dt>確認すること</dt><dd>自分のパソコンのエディションと、仮想化に関わる機能の表示と状態を書けたか。このパソコンを検証環境のホストにするなら、27.2の条件（検証の専用にする、業務のアカウントでログインしない、家族の情報や仕事のデータが隣にないか）のどれが満たせないかを、一文で書けたか。この課題では、機能を有効にしたり、仮想マシンを作ったりしない（画面の名前は目安で、OSの版によって違うことがある）</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>使い捨ての仮想の環境の設定を、紙の上で設計する</h3></div>
+            <dl>
+              <dt>目的</dt><dd>便利な共有の機能が、隔離を弱める道になることを、初めの設定と比べて確かめる（27.2、27.4）</dd>
+              <dt>対象</dt><dd>机上の課題として、表27-5のWindows Sandboxの初めの設定。パソコンでは何も作らない</dd>
+              <dt>手順</dt><dd>①表27-5の五つの機能（ネットワーク、クリップボードの共有、フォルダーの共有、マイクの共有、カメラとプリンターの共有）を紙に書き、それぞれの初めの設定を書き写す　②「自分で作った無害なテキストのファイルを開いて表示を確かめる」という目的のために、それぞれをどう設定するかと、その理由を書く　③フォルダーを共有するなら、読み取りだけにする理由を、27.2の説明から一文で書く　④その設定でも残るリスクを、27.1の「分けても、残ること」から一つ選んで書く</dd>
+              <dt>確認すること</dt><dd>ネットワークとクリップボードの共有を「止める」にできたか。書き込みを許したフォルダーの共有での変更が、閉じた後も残ることを理由に書けたか。この課題では、設定のファイルを実際に作ったり、使い捨ての環境を起動したりしない。会社では、怪しいファイルは開かずに報告する（表26-7）</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の事務所の、検証環境の構成図と決まりを書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>四つの分離、閉じたネットワーク、記録、道具とデータ、決まりを、一つの小さな検証環境の設計にまとめる練習をする（27.1〜27.9）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員10名の架空の会計事務所。事務所は、端末の更新と、相談先と作った検知ルールの一つ（「ログオンで動く予定の登録が、利用者のフォルダーの下のプログラムを動かす」）を、本番の前に確かめたい。予備のパソコンが1台あり、事務所のネットワークには、社員用と来客用のWi-Fiがある。顧客の決算の書類のファイルが、事務所のファイルサーバーにある</dd>
+              <dt>手順</dt><dd>①図27-3にならって、検証環境の構成図を書く。仮想マシンの役割、仮想のスイッチの種類、名前（.test）、アドレスの範囲を書き、本番のネットワークとの間に何もつながっていないことを示す　②表27-3の四つの分ける項目ごとに、どう分けるかを一行ずつ書く　③検知ルールを確かめるときの手順を、基準の状態、試しの直前の保存、無害な操作、記録の集め方、戻し方の順で書く　④表27-20にならって、「検証環境の決まり」を6項目以上で書く</dd>
+              <dt>確認すること</dt><dd>予備のパソコンを、社員用のWi-Fiにつながない設計にできたか。顧客の決算の書類を持ち込まず、架空のデータにできたか。テスト用のアカウントを本番に作るなら、有効な期間と守りの条件を書けたか。決まりに「止める合図」と「外のシステムを試さない」ことを入れられたか。この課題では、実在の組織やサービスの名前、実在しうるドメイン名やIPアドレスを使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第28章　脆弱性診断</p>
+            <p>第27章では、守りや手口を、本番と第三者に影響を与えずに試す場所を作りました。そして、検証環境の中で試してよいのは自分たちが管理するものだけで、Webサイトやクラウドのように管理する者が違うものは、承諾と範囲と日時を文書で決めて、診断事業者に頼むと決めました（27.9）。</p>
+            <p>第28章では、その診断を学びます。脆弱性診断の種類、対象範囲の決定、情報収集、ポートとサービスの確認、脆弱性スキャン、Webアプリケーション診断、誤検知の確認、リスク評価、改善提案、再診断、診断報告書の作成です。この章で作った検証環境と、本番に近い検証環境（ステージング）は、診断の結果を確かめ、直し方を試す場所として使います。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「Windows Sandbox」（Microsoft Learn、2026年10月8日更新、https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/）：実践課題1と2で使う情報。Windows SandboxはPro、Enterprise、Educationで使え、Homeでは使えないこと。初めの設定でネットワークが有効なこと。</li>
+            <li>「Use and configure Windows Sandbox」（Microsoft Learn、2026年3月31日更新、https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file）：実践課題2で使う初めの設定と、共有したフォルダーの注意。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-09.html"><small>PREV</small>27.9 法的・倫理的な注意点</a>
+          <a class="next" href="ch28-index.html"><small>NEXT</small>第28章 脆弱性診断</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

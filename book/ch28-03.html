@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.3 情報収集 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性診断の前に、外から見える自社の資産と入口を、対象に触れずに集める方法、情報の出どころ、外から見える資産の管理（ASM）の考え方、Webアプリの入口の一覧、台帳との突き合わせを学び、あおば商事で台帳にない入口が見つかった例を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.3 情報収集</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.3</span>
+        </div>
+        <h1 class="article-hero__title">情報収集</h1>
+        <p class="article-hero__lead">攻撃者は、問いかける前に、まず調べます。どのような名前とアドレスがあり、どのような機器とサービスが外に見えているか。診断でも、同じ順番で、自社が外からどう見えているかを先に確かめます。この節では、対象に触れずに情報を集める方法と、集めた情報を台帳と突き合わせる意味を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">診断の前に調べる理由</a></li>
+            <li><a href="#collect">外から見える自社の姿を集める</a></li>
+            <li><a href="#asm">外から見える資産の管理（ASM）</a></li>
+            <li><a href="#app">Webアプリの入口を書き出す</a></li>
+            <li><a href="#aoba">台帳にない入口</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">診断の前に調べる理由</h2></div>
+        <div class="article-content">
+          <p>情報収集には、二つの目的があります。一つは、範囲を正しく決めることです。自社の台帳に載っていない入口は、範囲に書かれず、診断されません。もう一つは、攻撃者が最初に目を付ける場所を知ることです。攻撃者は、使われていない古いページ、消し忘れた検証用の環境、版の古い機器など、管理の目が届いていないところを探します（9.7）。</p>
+          <p>情報の集め方は、対象への問いかけの強さで二つに分けられます。</p>
+          <ul class="dot-list">
+          <li><b>触れずに集める</b>：公開されている記録や、すでに集められて公開されている情報を読みます。対象には何も送りません。自社の台帳や構成図を読むことも、ここに入ります（28.1の見直す技法）</li>
+          <li><b>問いかけて集める</b>：対象にリクエストを送り、応答から情報を得ます。ポートの確認（28.4）やスキャン（28.5）がこれに当たり、範囲と許可の中で行います</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>触れずに集める方法でも、調べてよいのは、自社と、許可を得た範囲の資産だけです。取引先や他社の名前とアドレスを調べ上げることは、この本では扱いません。また、公開の情報の中に、他社の弱点や漏れた認証情報を見つけても、自分で確かめず、正しい窓口に知らせます（13.4）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="collect" aria-labelledby="h-collect">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-collect">外から見える自社の姿を集める</h2></div>
+        <div class="article-content">
+          <p>自社の名前とアドレスを手がかりに、次のような情報を集めます。多くは、これまでの章で自社が作ってきた台帳と、外にある公開の記録の両方を使います。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-9　情報収集で集めるものと、その出どころ</caption>
+          <thead><tr><th scope="col">集めるもの</th><th scope="col">自社の中の出どころ</th><th scope="col">外にある公開の出どころ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ドメイン名とサブドメイン</th><td>メールとドメインの台帳、DNSのレコードの一覧（16.11、16.12）</td><td>DNSの公開の記録。Certificate Transparencyのログ（証明書に書かれた名前、16.11）</td></tr>
+          <tr><th scope="row">インターネット側のアドレス</th><td>回線の契約、クラウドのアカウントの一覧（18.1）</td><td>アドレスの割り当ての登録の情報</td></tr>
+          <tr><th scope="row">外に見えている機器とサービス</th><td>攻撃対象領域の一覧（表9-13）、規則の一覧（15.3）</td><td>インターネット全体の機器の応答を集めて公開している検索サービスの記録</td></tr>
+          <tr><th scope="row">製品と版</th><td>脆弱性を管理するための一覧（13.1）、SBOM（20.11）</td><td>公開のページの表示、応答の見出しに出る製品名と版</td></tr>
+          <tr><th scope="row">外に出ている情報</th><td>社員向けの案内で、外に出してよいものの決まり</td><td>検索エンジン、公開のコードの置き場所、求人や事例の紹介の記事に書かれた製品名や構成</td></tr>
+          </tbody></table></div>
+          <p>外の出どころにある情報は、ある時点の記録で、古いこともあります。そのまま信じず、自社の台帳と照らし、必要なら範囲と許可の中で問いかけて確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="asm" aria-labelledby="h-asm">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-asm">外から見える資産の管理（ASM）</h2></div>
+        <div class="article-content">
+          <p>情報収集を、診断のときだけでなく続けて行う取り組みを、<strong>外から見える資産の管理</strong>（Attack Surface Management：ASM）と呼びます。経済産業省の「ASM（Attack Surface Management）導入ガイダンス」（2023年5月）は、ASMを、組織の外部（インターネット）から届くIT資産を見つけ、そこにある脆弱性などのリスクを、続けて見つけて評価する一連の流れとしています。日本の診断と監視の事業者の団体の文書も、この定義に合わせて、ASMの道具やサービスの選び方を整理しています。</p>
+          <ol class="steps">
+          <li><div><b>見つける</b><span>自社の名前、ドメイン名、アドレスを手がかりに、外から届く資産を洗い出す</span></div></li>
+          <li><div><b>調べる</b><span>見つけた資産で、どのようなサービスと製品が、どの版で動いているかを調べる</span></div></li>
+          <li><div><b>評価する</b><span>既知の脆弱性や、外に出すべきでない管理の画面などがないかを評価し、台帳と突き合わせる</span></div></li>
+          <li><div><b>続ける</b><span>資産は増えたり変わったりする。決めた頻度で繰り返し、新しく見えたものを確かめる</span></div></li>
+          </ol>
+          <p>脆弱性診断が「決めた範囲を、決めた日に、深く」確かめるのに対し、ASMは「範囲そのものが正しいかを、浅く、続けて」確かめます。ASMで見つけた入口を診断の範囲に加え、診断で確かめた入口をASMで見張り続ける、という組み合わせになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="app" aria-labelledby="h-app">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-app">Webアプリの入口を書き出す</h2></div>
+        <div class="article-content">
+          <p>Webアプリの診断では、外から見える名前やアドレスに加えて、アプリの中の入口を書き出します。OWASPのWeb Security Testing Guide（WSTG）の情報収集の項目は、Webサーバーと使っている仕組みの特定、公開のファイルやページの内容からの情報の漏れの確かめ、アプリの入口と処理の流れの書き出し、アプリの構成の把握などを挙げています。</p>
+          <p>依頼する会社がこれらを渡せば、診断員は、限られた時間を、入口を探すことより、入口を確かめることに使えます（28.1の情報を渡す診断）。</p>
+          <ul class="dot-list">
+          <li><b>画面と機能の一覧</b>：画面、ボタン、入力の欄。表12-1のような入口の一覧</li>
+          <li><b>APIの記述</b>：版ごとのAPIの一覧と、受け取る項目（12.12、21.3）</li>
+          <li><b>権限の表</b>：誰が、どのデータに、何をしてよいか（表20-16）</li>
+          <li><b>テスト用のアカウント</b>：権限の表の役割ごとに、少なくとも二つの取引先の分（12.9）</li>
+          </ul>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>台帳と外から見えた姿の差が、情報収集の最も大事な成果です。<span class="marker">台帳にないのに外から見えるもの</span>は、管理の目が届いていない入口です。台帳にあるのに見えないものは、手放したか、守りが効いているか、台帳が古いかのどれかです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">台帳にない入口</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">台帳と、外から見えた姿を突き合わせる</p>
+          <p>担当者は、診断事業者に、メールとドメインの台帳、攻撃対象領域の一覧、回線とクラウドのアカウントの一覧を渡しました。診断事業者は、表28-5のDとして、自社のドメイン名とアドレスを手がかりに、触れずに集められる情報を集め、台帳と突き合わせました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-10　突き合わせで見つかったもの</caption>
+          <thead><tr><th scope="col">見つかったもの</th><th scope="col">確かめたこと</th><th scope="col">行ったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">検証用の環境のマイページの名前が、Certificate Transparencyのログに出ていた</th><td>制作会社は「URLを知らなければ届かない」と考え、ログインの画面をインターネットのどこからでも開ける設定にしていた</td><td>診断の前に、制作会社とあおば商事と診断事業者の送り元のアドレスからだけ開けるよう、制作会社に設定してもらった。名前は証明書に載るため、隠しても見つかる前提で守る</td></tr>
+          <tr><th scope="row">営業所の一つのアドレスに、ルーターの管理の画面と見られる応答の記録が、公開の検索サービスにあった</th><td>このアドレスは、営業所の回線のもの。台帳には「通信事業者の機器」とだけ書かれ、管理の画面の有無はわからなかった</td><td>通信事業者に問い合わせ、遠隔の保守のための管理の画面であることを確かめた。承諾を得たうえで、外部からの診断（B）の範囲に加えることにした（28.4）</td></tr>
+          <tr><th scope="row">2年前に発行された、「test」で始まるサブドメインの証明書が、Certificate Transparencyのログにあった</th><td>DNSのレコードの一覧（16.11）にはなく、今は名前を引いても答えがない</td><td>9.7で消したレコードの一つと確かめ、13.7の確認票にならって、「該当なし」と、調べた範囲と日付を記録した</td></tr>
+          </tbody></table></div>
+          <p>担当者は、攻撃対象領域の一覧（表9-13）に、営業所のルーターの管理の画面と、検証用の環境の名前を加え、管理する者の欄を設けました。社長は「通信事業者の機器まで、うちが見るのか」と尋ねました。担当者は、「管理するのは通信事業者ですが、入られたときに困るのは営業所の業務です。うちの入口の一つとして、一覧に載せておく必要があります」と答えました。</p>
+          <p>あわせて、毎月、外から見える資産を確かめる仕組みを、相談先の監視の契約に加えることにしました（28.10）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>情報収集は、範囲を正しく決めるためと、攻撃者が最初に目を付ける場所を知るために、診断の前に行う</li>
+            <li>触れずに集める方法と、問いかけて集める方法がある。どちらも、自社と許可を得た範囲だけを調べる</li>
+            <li>DNSの記録、Certificate Transparencyのログ、公開の検索サービス、公開のページなどの外の出どころと、自社の台帳を照らす</li>
+            <li>ASMは、外から届くIT資産を見つけ、そのリスクを続けて見つけて評価する流れで、診断の範囲そのものの正しさを確かめる</li>
+            <li>台帳にないのに外から見えるものは、管理の目が届いていない入口。Webアプリでは、画面と機能、API、権限の表を渡す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>情報収集<small>reconnaissance / information gathering</small></dt><dd>診断の前に、対象の名前、アドレス、機器とサービス、製品と版、外に出ている情報を集めること。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ASM<small>Attack Surface Management</small></dt><dd>組織の外から届くIT資産を見つけ、そのリスクを続けて見つけて評価する一連の流れ。外から見える資産の管理。<span class="terms__ref">→ 9.7を参照</span></dd></div>
+            <div class="terms__item"><dt>Certificate Transparency<small>Certificate Transparency：CT</small></dt><dd>発行された証明書を公開のログに記録する仕組み。証明書に書かれた名前から、自社のサブドメインを知る手がかりになる。<span class="terms__ref">→ 16.11を参照</span></dd></div>
+            <div class="terms__item"><dt>Web Security Testing Guide<small>OWASP Web Security Testing Guide：WSTG</small></dt><dd>OWASPがまとめた、Webアプリの試験の進め方と項目の手引き。確認時点の安定版は4.2。<span class="terms__ref">→ 28.6で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、対象に何も送らずに情報を集める方法に当たるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>対象のアドレスのポートを順に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>Certificate Transparencyのログで、自社のドメイン名の証明書を調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>対象のWebアプリに、さまざまな値を入れたリクエストを送る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　公開されている記録を読むことは、対象に問いかけません。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検証用の環境のURLを公開していなくても、証明書のログなどから名前が知られることがあるため、届く範囲そのものを絞って守る必要がある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　名前は隠しても見つかる前提で、届く範囲を絞ります。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">組織の外から届くIT資産を見つけ、そのリスクを続けて見つけて評価する一連の流れを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>SBOM</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>SIEM</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ASM</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ASMは、診断の範囲そのものが正しいかを、続けて確かめます。<a href="#asm">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">台帳と外から見えた姿を突き合わせたとき、最も注意すべきものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>台帳にないのに、外から見えるもの</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>台帳にあり、外からも見え、決めた守りが効いているもの</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>台帳にあり、手放したことが記録されているもの</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　台帳にないのに外から見えるものは、管理の目が届いていない入口です。<a href="#app">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事は、営業所のアドレスに、通信事業者が管理するルーターの管理の画面があるらしいとわかりました。行ったこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自社の拠点にある機器なので、すぐに診断事業者に試してもらった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>通信事業者に確かめて承諾を得てから範囲に加え、攻撃対象領域の一覧に管理する者の欄を設けて載せた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>通信事業者の機器なので、自社の一覧には載せないことにした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　管理するのが他社でも、自社の業務の入口の一つとして一覧に載せます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>攻撃対象領域と減らし方：<a href="ch09-07.html">9.7 攻撃対象領域</a></li>
+              <li>DNSのレコードと証明書の見張り：<a href="ch16-11.html">16.11 DNSとドメインの安全な管理</a></li>
+              <li>脆弱性の情報の確認票：<a href="ch13-07.html">13.7 脆弱性情報の読み方</a></li>
+              <li>攻撃の目的に沿った偵察と情報収集：第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>集めた情報から、実際にどの入口が開いているかを確かめます。次の節では、ポートとサービスの確認を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ASM（Attack Surface Management）導入ガイダンス～外部から把握出来る情報を用いて自組織のIT資産を発見し管理する～」（経済産業省、2023年5月、https://www.meti.go.jp/policy/netsecurity/wg1/ASMguidance.pdf）：経済産業省のWebサイトは確認の道具で開けなかったため、題名と公表時期は検索結果と次の資料で確かめ、ASMの定義は次の資料に引かれた定義で確かめた</li>
+            <li>「ASM導入検討を進めるためのガイダンス（基礎編）」（日本ネットワークセキュリティ協会 日本セキュリティオペレーション事業者協議会（ISOG-J）WG1、https://wg1.isog-j.org/ASMGuidance/、2026年12月10日確認）：ASMの定義を経済産業省のガイダンスと同じものとし、アタックサーフェスを組織の外部（インターネット）から届くIT資産としていること。経済産業省のガイダンスが外から届く資産のASMに注目していること</li>
+            <li>「OWASP Web Security Testing Guide」（OWASP Foundation、安定版4.2、https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/、2026年12月10日確認）：情報収集（4.1）の10の項目。確認時点で5.0を開発中であること（https://github.com/OWASP/www-project-web-security-testing-guide）</li>
+            <li>表28-9と表28-10、ASMの流れの四つの段階は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-02.html"><small>PREV</small>28.2 対象範囲の決定</a>
+          <a class="next" href="ch28-04.html"><small>NEXT</small>28.4 ポートとサービスの確認</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

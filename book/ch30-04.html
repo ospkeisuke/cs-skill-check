@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.4 パープルチームによる改善 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パープルチームの進め方（レッドが一つの手順を行い、ブルーが記録と知らせを確かめ、一緒に理由を探し、直して確かめ直す）、知らせない演習との組み合わせ方、特定の手順だけに合わせて直す落とし穴を学び、あおば商事が決めたパープルの会の進め方を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.4 パープルチームによる改善</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.4</span>
+        </div>
+        <h1 class="article-hero__title">パープルチームによる改善</h1>
+        <p class="article-hero__lead">知らせない演習は、気付きと対応の本当の力を映します。しかし、それだけでは、気付けなかった理由まではわかりません。パープルの進め方では、レッドとブルーが同じ机に着き、一つの手順ごとに記録と知らせを見比べ、その場で直して確かめ直します。この節では、その進め方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">パープルの進め方</a></li>
+            <li><a href="#combine">知らせない演習と、パープルを組み合わせる</a></li>
+            <li><a href="#overfit">特定の手順だけに合わせない</a></li>
+            <li><a href="#aoba">あおば商事のパープルの会の進め方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">パープルの進め方</h2></div>
+        <div class="article-content">
+          <p>パープルの進め方の基本は、<span class="marker">一つの手順ごとに、行う、見る、直す、もう一度行う</span>の繰り返しです。</p>
+          <ol class="steps">
+          <li><div><b>レッドが一つの手順を行う</b><span>何を、いつ、どの足場から行ったかを、その場で伝える</span></div></li>
+          <li><div><b>ブルーが記録と知らせを確かめる</b><span>その手順の記録が届いたか、知らせが出たか、出なかったならどこで止まったかを、SIEMやEDRの画面で一緒に見る</span></div></li>
+          <li><div><b>一緒に理由を探す</b><span>記録がないのか、ルールの条件が合わないのか、見極めの手順が足りないのかを分ける（30.6）</span></div></li>
+          <li><div><b>直す</b><span>記録の設定、ルールの条件、手順書を直す。すぐ直せないものは、改善の計画に載せる（30.9）</span></div></li>
+          <li><div><b>もう一度行う</b><span>同じ手順と、やり方を少し変えた手順で、知らせが出るかを確かめる</span></div></li>
+          </ol>
+          <p>Purple Team Exercise Framework（PTEF）は、パープルの演習に、脅威の情報の担当、レッド、ブルーが一緒に加わり、計画、実施、教訓のまとめの段階で進めることを示しています。小さな会社では、脅威の情報は相談先と事業者が持ち寄り、ホワイトチームが進行役を務める形で十分に始められます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="combine" aria-labelledby="h-combine">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-combine">知らせない演習と、パープルを組み合わせる</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表30-8　三つの進め方の比べ方</caption>
+          <thead><tr><th scope="col">進め方</th><th scope="col">わかること</th><th scope="col">わからないこと</th><th scope="col">向いている場面</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">知らせないレッドチーム演習</th><td>ふだんの体制で、本当に気付き、対応できるか。夜間や休日の動き</td><td>気付けなかった理由の細部。その場での直し</td><td>体制が一通りそろった後に、実力を確かめる</td></tr>
+          <tr><th scope="row">パープルの会</th><td>手順ごとに、どこで止まったか。直した結果がすぐわかる</td><td>知らせを待っている人が、本当に気付くか（全員が知っているため）</td><td>ルールと手順を作り込む。守りを止める手口など、知らせずには試せないものを確かめる</td></tr>
+          <tr><th scope="row">組み合わせ</th><td>知らせない演習で実力を測り、パープルで理由を探して直し、次の演習で確かめる</td><td>（両方の手間がかかる）</td><td>続けて改善する体制（30.10）</td></tr>
+          </tbody></table></div>
+          <p>知らせない演習は「試験」、パープルは「授業」にたとえられます。試験だけでは何を直せばよいかがわからず、授業だけでは本番の力が測れません。多くの会社では、<b>知らせない演習の後に、同じ手順でパープルの会を開く</b>組み合わせが、学びを大きくします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="overfit" aria-labelledby="h-overfit">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-overfit">特定の手順だけに合わせない</h2></div>
+        <div class="article-content">
+          <p>パープルの会では、レッドが行った手順が目の前にあります。そのため、その手順の細部（道具の名前、ファイル名、送り元のアドレス）だけに合わせたルールを作りがちです。これでは、攻撃者がやり方を少し変えただけで、すり抜けられます。</p>
+          <ul class="dot-list">
+          <li><b>振る舞いに合わせる</b>：ファイル名やハッシュ値ではなく、「利用者のフォルダーの下のプログラムを動かす予定の登録」のように、手口の振る舞いで書く（23.10のPyramid of Painの上の段）</li>
+          <li><b>変えて確かめる</b>：直した後は、同じ手順だけでなく、速さ、時間帯、道具を変えた手順でも試す</li>
+          <li><b>誤検知と比べる</b>：ふだんの業務で、どのくらい知らせが出るかを確かめる（23.8）。業務の予定表（表23-19）と照らす</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「パープルの会で、レッドの手順がすべて知らせになった。これで同じ攻撃は全部止まる」は、誤りです。確かめたのは、その手順と、変えて試した範囲だけです。攻撃者のやり方は一つではありません。どの範囲で確かめたかを記録し、続けて確かめます（30.10）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のパープルの会の進め方</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">知らせない演習の後に、同じ机で確かめ直す</p>
+          <p>ホワイトチームは、知らせない演習（30.5、30.6）の後に、パープルの会を開くことを計画に入れました。23.12で半年ごとに行うと決めていた検知ルールの見逃しの確かめ（AB-01〜AB-05）も、この会にまとめることにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-9　あおば商事のパープルの会の進め方</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">時期と長さ</th><td>知らせない演習の結果を突き合わせた翌週に半日。直した後の確かめ直しに、2週間後にもう半日</td></tr>
+          <tr><th scope="row">参加者</th><td>事業者（レッド）、相談先のアナリストと管理者、担当者（ブルー）、総務部長（進行役）</td></tr>
+          <tr><th scope="row">場所と足場</th><td>本番で、演習と同じ足場（演習用の端末と架空のアカウント）を使う。日時を前もって業務の予定表に「検証の日」として載せる（27.6）</td></tr>
+          <tr><th scope="row">進め方</th><td>演習の手順を一つずつ、行う・見る・理由を探す・直す・もう一度行うで進める。直したルールは、速さと時間帯を変えた手順でも確かめる</td></tr>
+          <tr><th scope="row">知らせずには試せないもの</th><td>記録を消す・守りを止める手口（AB-04）は、知らせた上で、演習用の端末だけで行う</td></tr>
+          <tr><th scope="row">残すもの</th><td>手順ごとの結果、直したこと、変えて試した範囲。個人の名前ではなく、仕組みの言葉で書く</td></tr>
+          </tbody></table></div>
+          <p>相談先の管理者は、「当番のアナリストが会に出ると、次の知らせない演習で手の内がわかるのではないか」と心配しました。総務部長は、「わかって困るのは手順の細部で、振る舞いのルールが身に付くのは望ましいこと。次の演習では、別の手順を使う」と答え、レッドの事業者もそれに合わせることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>パープルの進め方は、一つの手順ごとに、レッドが行い、ブルーが記録と知らせを確かめ、一緒に理由を探し、直し、もう一度行う繰り返し</li>
+            <li>知らせない演習は実力を、パープルは理由と直し方を教える。演習の後に同じ手順でパープルの会を開く組み合わせが学びを大きくする</li>
+            <li>守りを止める手口など、知らせずには試せないものは、パープルの会で知らせた上で確かめる</li>
+            <li>手順の細部だけに合わせたルールは、やり方を少し変えるとすり抜けられる。振る舞いで書き、変えて確かめ、誤検知と比べる</li>
+            <li>確かめたのはその手順と変えた範囲だけ。範囲を記録し、続けて確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>パープルの会<small>purple team exercise</small></dt><dd>レッドとブルーが同じ机で、一つの手順ごとに記録と知らせを見比べ、直して確かめ直す集まり。</dd></div>
+            <div class="terms__item"><dt>確かめ直し<small>retest</small></dt><dd>直した後に、同じ手順と、やり方を変えた手順で、知らせが出るかを確かめること。<span class="terms__ref">→ 30.9を参照</span></dd></div>
+            <div class="terms__item"><dt>手順への合わせすぎ<small>overfitting to a procedure</small></dt><dd>演習の手順の細部だけに合わせたルールを作り、やり方を少し変えるとすり抜けられる状態。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+            <div class="terms__item"><dt>Purple Team Exercise Framework<small>PTEF</small></dt><dd>脅威の情報の担当、レッド、ブルーが協力する演習の計画と進め方をまとめた、公開の枠組み。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">パープルの進め方の基本として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>レッドが報告書を書いてブルーに渡し、ブルーが後で読む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>一つの手順ごとに、行う・見る・理由を探す・直す・もう一度行うを繰り返す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ブルーが攻撃の手順を考え、レッドが監視する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同じ机で手順と記録を並べて見るのが、パープルの進め方です。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">知らせないレッドチーム演習だけでは、わかりにくいことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ふだんの体制で、本当に気付けるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>夜間や休日の動き</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>気付けなかった理由の細部と、その場での直し</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　理由と直し方は、パープルの会で一緒に探します。<a href="#combine">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">パープルの会で、レッドが使ったファイル名に当たる検知ルールを作ろうという意見が出ました。最も適切な考え方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ファイル名ではなく手口の振る舞いで書き、速さや時間帯を変えた手順でも確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ファイル名で書けば、同じ攻撃は全部止まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ルールは作らず、次の演習を待つ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　手順の細部だけに合わせると、やり方を少し変えるとすり抜けられます。<a href="#overfit">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、記録を消す・守りを止める手口（AB-04）を確かめる方法として決めたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>知らせない演習の中で、社員の本物の端末で行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>パープルの会で、知らせた上で、演習用の端末だけで行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>危ないので一度も確かめない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　知らせずには試せないものは、パープルの会で確かめます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検知ルールの作り方と確かめ方：<a href="ch23-07.html">23.7 検知ルール</a></li>
+              <li>痕跡の変えにくさ（Pyramid of Pain）：<a href="ch23-10.html">23.10 脅威インテリジェンス</a></li>
+              <li>本番の中で試す日と業務の予定表：<a href="ch27-06.html">27.6 ログ収集環境の準備</a></li>
+            </ul>
+            <p>レッドが行う手順は、どこから、どう選べばよいのでしょうか。次の節では、攻撃シナリオの作成を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Purple Team Exercise Framework（PTEF）」（SCYTHE、v4、https://github.com/scythe-io/purple-team-exercise-framework、2026年12月10日確認）：脅威インテリジェンス、レッド、ブルーが協力する演習であること、計画・実施・教訓の段階、続けて行うパープルと自動の回帰の確かめ。会社名と製品名は、考え方を理解するための例として挙げています</li>
+            <li>「What is TIBER-EU?」（European Central Bank、https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html、2026年12月10日確認）：テストの段階または終わりの段階でパープルの進め方を取り入れる手引きがあること</li>
+            <li>表30-8、表30-9は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-03.html"><small>PREV</small>30.3 ブルーチームによる検知と対応</a>
+          <a class="next" href="ch30-05.html"><small>NEXT</small>30.5 攻撃シナリオの作成</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

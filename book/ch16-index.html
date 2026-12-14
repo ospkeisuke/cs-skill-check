@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="会社のメールとドメインの守りを、届く道・名乗り・中身・土台の四つの層で学びます。メール配送の仕組み、SMTP・POP・IMAP、SPF、DKIM、DMARC、メールの暗号化、添付ファイル対策、URL検査、なりすまし対策、メールゲートウェイ、DNSとドメインの管理、レジストラとDNS事業者の保護の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第16章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 16</span>
+        </div>
+        <h1 class="ch-hero__title">メールとドメインのセキュリティ</h1>
+        <p class="ch-hero__lead">第15章では、ネットワークの通り道に守りを置きました。しかし、メールは、ファイアウォールが通してよいと決めた通信の中で、毎日社員の手元に届きます。そして、自社のドメインは、メールもWebサイトも支える土台です。この章では、メールとドメインの守りを、出入口と通り道を守る「届く道」、差出人のドメインを確かめる「名乗り」、添付ファイルやリンクやなりすましを確かめる「中身」、DNSとドメインの登録を守る「土台」の四つの層で学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「迷惑メールのフィルターもあるし、DMARCも設定した」</h2>
+          <p>あおば商事では、13.11で決めた四半期ごとの相談先のセキュリティ会社との見直しで、今回はメールとドメインを取り上げました。7.3で、自社を名乗るなりすましメールの問い合わせを受けて、DMARCを報告を受け取るだけの設定で公開してから、半年がたっていました。</p>
+          <p>一緒に確かめると、DMARCの報告は専用のアドレスに毎日届いていましたが、誰も開いていませんでした。開いてみると、見知らぬ海外のサーバーから、あおば商事のドメインを名乗るメールが送られていました。一方で、受注管理のクラウドサービスから取引先に届く請求書の通知や、Webサイトの問い合わせフォームの自動の返信は、認証に失敗していました。社員から報告された不審なメールの中には、パスワード付きの圧縮ファイルが検査されないまま受信箱に届いたものがありました。メールの管理の画面では、パスワードだけで入れる古い受け取り口が全社員に有効で、ある社員のメールは、本人の私用のアドレスに自動で転送されていました。</p>
+          <p>ドメインの更新は、総務部の一人の社員が案内のメールを受けて、手作業で行っていました。支払いのカードは翌月で期限が切れる予定で、数年前の展示会のために取った別のドメインも、翌月が更新の期限でした。担当者が報告すると、社長は言いました。「メールはクラウドのサービスに任せているし、迷惑メールのフィルターもある。DMARCも第7章で設定したじゃないか。ドメインも毎年更新しているのだから、何が問題なんだ」。</p>
+          <p class="question"><small>この章の問い</small>自社のメールとドメインは、どこで偽られ、どこで狙われるのでしょうか。事業者に任せられることと、自社で決めて続けなければならないことは、何でしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>メールが届くまでの流れと二つの差出人、SMTP・POP・IMAPの役割と、多要素認証をすり抜ける古い受け取り口の閉じ方を説明できる</li>
+            <li>SPF・DKIM・DMARCがそれぞれ何を確かめ、どう組み合わさり、報告を読みながらどう段階的に強めるかを説明できる</li>
+            <li>通り道の暗号化と本文の暗号化の違い、添付ファイルとURLの検査の仕組みと限界を説明できる</li>
+            <li>なりすましとアカウントの乗っ取りに備える受け取る側の仕組みと、メールゲートウェイの置き方と運用を説明できる</li>
+            <li>自社のDNSのレコード、ドメインの登録、レジストラとDNS事業者のアカウントの守り方と、ドメインを手放すときの危険を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch03-08.html">第3章 3.8 DNSの仕組み</a></li>
+              <li><a href="ch04-03.html">第4章 4.3 URL・ドメイン・DNSの関係</a></li>
+              <li><a href="ch05-08.html">第5章 5.8 パスキー</a></li>
+              <li><a href="ch07-02.html">第7章 7.2 ビジネスメール詐欺</a></li>
+              <li><a href="ch07-03.html">第7章 7.3 なりすましメール</a></li>
+              <li><a href="ch07-04.html">第7章 7.4 不審なURLと添付ファイル</a></li>
+              <li><a href="ch08-06.html">第8章 8.6 電子署名</a></li>
+              <li><a href="ch08-09.html">第8章 8.9 TLSとHTTPS</a></li>
+              <li><a href="ch09-07.html">第9章 9.7 攻撃対象領域</a></li>
+              <li><a href="ch11-03.html">第11章 11.3 DNSを狙う攻撃</a></li>
+              <li><a href="ch15-07.html">第15章 15.7 DNSフィルタリング</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch16-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">メール配送の仕組み</span><span class="lesson__desc">メールが届くまでの流れ、封筒と便箋にあたる二つの差出人、ヘッダーの読み方を学び、四つの層で章全体の地図を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">SMTP・POP・IMAP</span><span class="lesson__desc">送る・受け取る決まりとポート番号、パスワードだけで入れる古い受け取り口が多要素認証をすり抜ける理由と、閉じ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">SPF</span><span class="lesson__desc">送ってよいサーバーの一覧を公開して確かめる仕組み、問い合わせの回数の上限と記録を一つにする決まり、SPFで確かめられないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">DKIM</span><span class="lesson__desc">メールに付ける電子署名の仕組み、転送に強くメーリングリストに弱い理由、鍵の長さと入れ替えなどの運用を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">DMARC</span><span class="lesson__desc">見える差出人のドメインとの一致を確かめる仕組み、2026年5月のRFC 9989での変更、報告の読み方と扱いの強め方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">メールの暗号化</span><span class="lesson__desc">暗号化を三つの区間に分け、STARTTLSの弱さとMTA-STS、S/MIMEの利点と負担、機密のファイルの渡し方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">添付ファイル対策</span><span class="lesson__desc">形で止める、調べる、動かして調べる、作り直す、開いた後に守るの段階と、パスワード付きの圧縮ファイルと検疫の扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">URL検査</span><span class="lesson__desc">リンクを届いたときとクリックしたときに確かめる仕組み、書き換えの副作用、検査しにくいリンクと、ほかの守りとの重ね方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">なりすまし対策</span><span class="lesson__desc">なりすましの形ごとに効く仕組み、乗っ取りに気付くための転送と受信のルールの管理、自社がなりすまされないための備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">メールゲートウェイ</span><span class="lesson__desc">メールをまとめて確かめる仕組みの置き方の違いと迂回の注意、届いた後の削除、許可の一覧と報告の運用を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">DNSとドメインの安全な管理</span><span class="lesson__desc">レコードの一覧と使い終わった設定の削除、DNSSECの注意、証明書の発行の見張り、送らないドメインと手放すドメインの扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch16-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">レジストラとDNS事業者の保護</span><span class="lesson__desc">ドメインを支える事業者の関係、乗っ取りの道、管理画面と連絡先と更新の守り方、ロックと緊急時の備えを、章のまとめとして学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch16-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第16章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-summary.html"><small>PREV</small>第15章 章末</a>
+          <a class="next" href="ch16-01.html"><small>NEXT</small>16.1 メール配送の仕組み</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

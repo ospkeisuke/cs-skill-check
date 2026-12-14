@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.9 改善計画への反映 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="演習で見つかった検知ギャップを、すき間の種類ごとに直す計画に変える方法（持ち主、期限、確かめ方）、急ぐ順の決め方、パープルの会での確かめ直し、監視の対応表とプレイブックと規程への反映、残すすき間を経営の判断に回す方法を学び、あおば商事の改善の計画と確かめ直しの結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.9 改善計画への反映</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.9</span>
+        </div>
+        <h1 class="article-hero__title">改善計画への反映</h1>
+        <p class="article-hero__lead">演習の報告書が棚に置かれたままでは、守りは何も変わりません。見つかったすき間は、持ち主と期限と確かめ方を決めた改善の計画に変え、直した後にもう一度確かめます。この節では、その進め方と、あおば商事のパープルの会の結果を見ます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#plan">すき間を、改善の計画に変える</a></li>
+            <li><a href="#priority">急ぐ順を決める</a></li>
+            <li><a href="#reflect">決まりと手順書に反映する</a></li>
+            <li><a href="#aoba">あおば商事の改善の計画と、確かめ直し</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="plan" aria-labelledby="h-plan">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-plan">すき間を、改善の計画に変える</h2></div>
+        <div class="article-content">
+          <p>改善の計画は、すき間ごとに、次の項目で書きます。第28章の三つの層（その場所、同じ種類、仕組み。28.9）と、第24章の対策の一覧（表24-35）の書き方を、演習にも使います。</p>
+          <ul class="dot-list">
+          <li><b>すき間</b>：どの手順の、どの段か（30.6の種類）</li>
+          <li><b>直すこと</b>：その場所（ルールの条件）、同じ種類（ほかのルールに同じ前提がないか）、仕組み（ルールの作り方や見極めの手順書）</li>
+          <li><b>持ち主</b>：誰が直すか。相談先に頼むものも、あおば商事の側の持ち主を決める</li>
+          <li><b>期限</b>：いつまでに直すか</li>
+          <li><b>確かめ方</b>：直した後、どの手順で、どう確かめ直すか。<span class="marker">確かめ方が書けない改善は、終わったかどうかが判断できません</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="priority" aria-labelledby="h-priority">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-priority">急ぐ順を決める</h2></div>
+        <div class="article-content">
+          <p>すき間のすべてを、一度には直せません。急ぐ順は、次の点を重ねて決めます。</p>
+          <ul class="dot-list">
+          <li><b>重いシナリオにつながるか</b>：表22-4の影響の大きいシナリオの手順か</li>
+          <li><b>ほかの守りで補えているか</b>：予防で止まる、別のルールで気付ける、といった重なりがあるか（22.4の多層防御）</li>
+          <li><b>直す手間と費用</b>：ルールの条件の変更はすぐできる。記録を新しく送るには費用がかかる（23.3）</li>
+          <li><b>前から決めていた改善か</b>：振り返りで決めたのに終わっていない改善（24.12）は、すき間が実際に確かめられた以上、先に進める</li>
+          </ul>
+          <p>すぐに直せないすき間や、直す費用が見合わないすき間は、そのまま置いておくのではなく、残すリスクとして書き出し、経営の判断に回します。受け入れる、別の方法で減らす、などの判断の考え方は、第31章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reflect" aria-labelledby="h-reflect">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-reflect">決まりと手順書に反映する</h2></div>
+        <div class="article-content">
+          <p>直したことは、ルールの画面の中だけでなく、会社の決まりと手順書に戻します。そうしないと、担当が替わったときに理由がわからなくなります。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-18　演習の結果を反映する先</caption>
+          <thead><tr><th scope="col">反映する先</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">監視の対応表（23.1）</th><td>シナリオの行に、演習で確かめた手順、ルールの番号、確かめた日</td></tr>
+          <tr><th scope="row">検知ルールの一覧（23.7）</th><td>新しいルールと、変えた条件、変えた理由、確かめた手順</td></tr>
+          <tr><th scope="row">記録の設計表（22.8、23.3）</th><td>新しく送る記録と、答えられる問い</td></tr>
+          <tr><th scope="row">相談先の手順書と分担の表（表23-23）</th><td>見極めで見る範囲、夜間の連絡の条件</td></tr>
+          <tr><th scope="row">プレイブック（24.14）</th><td>迷った手順、書いていなかった手順</td></tr>
+          <tr><th scope="row">四半期ごとの見直しの項目（13.11）</th><td>改善の計画の進み具合と、確かめ直しの結果</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の改善の計画と、確かめ直し</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">パープルの会で直し、2週間後に確かめ直す</p>
+          <p>演習の翌週、パープルの会（表30-9）が開かれました。事業者が演習の手順を一つずつ行い、相談先のアナリストと担当者が、記録と知らせを画面で確かめました。会の中で直せたものはその場で直し、残りは次の計画にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-19　あおば商事の演習の改善の計画（抜粋）</caption>
+          <thead><tr><th scope="col">すき間</th><th scope="col">直すこと</th><th scope="col">持ち主・期限</th><th scope="col">確かめ方と結果</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">S1-1 見極めの範囲</th><td>知らせの端末の前後1時間の通信とプロセスの記録を見ることを、相談先の見極めの手順書に加える</td><td>相談先の管理者、2週間</td><td>S1-1とS1-2を続けて行い、アナリストが探索の跡まで見た（済）</td></tr>
+          <tr><th scope="row">S1-2 ルールがない</th><td>EDRの通信の記録から、一台が短い時間に同じ区画の多くの端末の管理用のポートにつなぐ動きを知らせる新しいルールAB-08を作る</td><td>担当者（持ち主）・相談先（条件の式）、1か月</td><td>2週間の記録だけの段階の後に有効にし、速さを変えた二つの手順で知らせが出た（済）。誤検知は、端末管理の仕組みの配布の時間帯を例外にした</td></tr>
+          <tr><th scope="row">S1-3 条件が狭い</th><td>AB-01に、「1時間に、一台からサーバーと管理の区画へ5つ以上の宛先に拒否」の条件を加える。同じ種類として、ほかのルールのしきい値が短い時間の幅だけになっていないかを点検する</td><td>担当者・相談先、2週間</td><td>ゆっくりした手順で知らせが出た（済）。点検でAB-05には問題がなかった</td></tr>
+          <tr><th scope="row">S2-1・S2-2 条件が狭い、見極めと連絡</th><td>24.12で検討としていた「初めて見るクラウドの事業者のアドレスからのサインイン」をAB-02の条件に加える。さらに「請求」「振込」などの言葉でメールを移す・消す規則の作成だけで「高」とする新しいルールAB-09を作り、夜間でも担当者に電話する</td><td>担当者・相談先、2週間</td><td>夜間の時間帯に確かめ直し、AB-09で相談先から担当者に電話がつながった（済）</td></tr>
+          <tr><th scope="row">S2-4 記録のすき間</th><td>メールの検索などの操作の監査の記録を、相談先のSIEMに送る。記録の設計表に「答えられる問い：乗っ取られたアカウントで何を探したか」を加える</td><td>担当者、次の月（費用は社長の承認）</td><td>送り始めた後に、検索の跡がSIEMで見えることを確かめる（予定）</td></tr>
+          <tr><th scope="row">PB-03 端末の回収</th><td>営業所の端末を隔離した後の回収と代わりの端末の手順を書く</td><td>担当者・総務部長、1か月</td><td>次の連絡網の訓練で読み合わせる（予定）</td></tr>
+          <tr><th scope="row">総務部長の判断が確かめられていない</th><td>次の演習では社長をホワイトチームにし、総務部長はブルーとして加わる</td><td>ホワイトチーム、次の演習</td><td>次の演習の計画で確かめる（予定）</td></tr>
+          </tbody></table></div>
+          <p>パープルの会では、知らせずには試せない手口も確かめました。演習用の端末で、記録を消す操作と、架空のデータを置いた演習用のフォルダーでのファイルの大量の書き換えを、相談先に知らせた上で行い、AB-04とAB-03の知らせが出ることを確かめました（23.12の半年ごとの見逃しの確かめを兼ねた）。</p>
+          <p>2週間後の確かめ直しの会で、ホワイトチームは、改善した手順を、速さと時間帯を変えて行い、表30-19の「済」の5件で知らせが出たことを確かめました。総務部長は、監視の対応表を第2版にし、検知ルールの一覧にAB-08とAB-09を加え、相談先との分担の表に「規則の作成の知らせは夜間でも電話」を書き加えました。社長は、メールの監査の記録を送る費用を承認しました。</p>
+          <p>同じ区画の中の探索は、AB-08で気付けるようになったものの、EDRの入っていない機器（複合機や防犯カメラの録画機）からの探索には気付けないことが、会で話題になりました。担当者は、これを残すリスクとして書き出し、第31章の方法で評価することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>見つかったすき間は、直すこと（その場所・同じ種類・仕組み）、持ち主、期限、確かめ方を決めた改善の計画に変える。確かめ方が書けない改善は、終わったか判断できない</li>
+            <li>急ぐ順は、重いシナリオへのつながり、ほかの守りでの補い、直す手間と費用、前から決めていたかで決める</li>
+            <li>すぐ直せない、費用が見合わないすき間は、残すリスクとして書き出し、経営の判断に回す</li>
+            <li>直したことは、監視の対応表、ルールの一覧、記録の設計表、手順書、プレイブック、四半期ごとの見直しに反映する</li>
+            <li>直した後は、同じ手順と、やり方を変えた手順で確かめ直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>改善の計画<small>remediation plan</small></dt><dd>すき間ごとに、直すこと、持ち主、期限、確かめ方を決めたもの。<span class="terms__ref">→ 第28章を参照</span></dd></div>
+            <div class="terms__item"><dt>確かめ方<small>verification method</small></dt><dd>直した後に、どの手順で、どう確かめ直すか。改善が終わったかを判断する基準になる。</dd></div>
+            <div class="terms__item"><dt>残すリスク<small>residual risk</small></dt><dd>すぐに直せない、または費用が見合わないために残すすき間。書き出して経営の判断に回す。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>反映<small>feedback into documents</small></dt><dd>直したことを、監視の対応表、ルールの一覧、手順書、プレイブックなどの会社の決まりに戻すこと。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習の改善の計画に、必ず書くべき項目の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>見逃したアナリストの名前と、反省の文</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>演習で使った道具の名前だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>すき間、直すこと、持ち主、期限、確かめ方</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確かめ方が書けない改善は、終わったかどうかが判断できません。<a href="#plan">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">すき間の急ぐ順を決めるときに重ねる点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>重いシナリオにつながるか、ほかの守りで補えているか、直す手間と費用、前から決めていた改善か</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>レッドの事業者が直してほしいと言った順</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>見つかった時刻の早い順</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　影響、守りの重なり、手間と費用、決めていた改善かを重ねて決めます。<a href="#priority">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">すぐに直せないすき間は、次の演習までそのまま置いておけばよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　残すリスクとして書き出し、経営の判断に回します（第31章）。<a href="#priority">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">パープルの会で検知ルールの条件を直しました。次にすることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>同じ手順と、速さや時間帯を変えた手順で確かめ直し、監視の対応表やルールの一覧に理由とともに反映する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>直したので、確かめ直しは要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ルールの画面の中だけを直し、決まりや手順書には書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　確かめ直して、会社の決まりと手順書に戻します。<a href="#reflect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、S2-1・S2-2のすき間に対して行った改善として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>夜間の当番を減らした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>AB-02に初めて見るクラウドの事業者のアドレスの条件を加え、メールを隠す規則の作成だけで「高」とするAB-09を作り、夜間でも担当者に電話することにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社外への自動の転送の禁止をやめた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　24.12で検討としていた改善も、すき間が確かめられたため実施しました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>三つの層で直す改善：<a href="ch28-09.html">28.9 改善提案</a></li>
+              <li>対策の一覧と振り返り：<a href="ch24-12.html">24.12 再発防止</a></li>
+              <li>プレイブック：<a href="ch24-14.html">24.14 プレイブックの作成</a></li>
+              <li>残すリスクの評価と受け入れ：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>一度の演習と改善で、守りが完成するわけではありません。最後の節では、演習を続ける体制を学び、第30章を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-53 Rev. 5」（NIST、2020年9月、2020年12月10日までの更新を含む）のCA-8(2)（csf.toolsの掲載で確認、https://csf.tools/reference/nist-sp-800-53/r5/ca/ca-8/ca-8-2/、2026年12月10日確認）：レッドチーム演習の結果を、教育と訓練の改善、管理策の効き目の評価に使えること</li>
+            <li>表30-18、表30-19は、この本で整理したものです。CASEは、説明のための架空の会社の例で、ルールの条件の数は説明のための例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-08.html"><small>PREV</small>30.8 演習結果の測定</a>
+          <a class="next" href="ch30-10.html"><small>NEXT</small>30.10 継続的な演習体制</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

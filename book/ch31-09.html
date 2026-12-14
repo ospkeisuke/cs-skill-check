@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.9 経営判断とのつなげ方 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスクをどこまで取るかの方針（リスクアペタイトとリスク許容度）を業務の言葉で書く方法、段階ごとの受け入れの基準と権限、経営層への報告の一枚に入れる項目、サイバーセキュリティのリスクを会社のほかのリスクと並べて判断する考え方を学び、あおば商事の部長会が方針と基準を決め、社長が初めての報告を受ける場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.9 経営判断とのつなげ方</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.9</span>
+        </div>
+        <h1 class="article-hero__title">経営判断とのつなげ方</h1>
+        <p class="article-hero__lead">22.12では、設計で残るリスクを経営層に説明し、受け入れてもらう方法を学びました。この節では、それを一回の説明で終わらせず、会社の決まりとして続ける方法を学びます。どこまでのリスクを取るかを経営層が先に決めておけば、所有者は毎回社長に尋ねなくても判断でき、社長は本当に決めるべきことに時間を使えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#appetite">どこまでのリスクを取るか</a></li>
+            <li><a href="#criteria">受け入れの基準と権限</a></li>
+            <li><a href="#report">経営層への報告の一枚</a></li>
+            <li><a href="#erm">会社のほかのリスクと並べる</a></li>
+            <li><a href="#aoba">あおば商事の方針と基準</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="appetite" aria-labelledby="h-appetite">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-appetite">どこまでのリスクを取るか</h2></div>
+        <div class="article-content">
+          <p>会社は、リスクをゼロにするために事業をしているわけではありません。新しいサービスを使えば業務は速くなり、取引先とつながれば売上は増えますが、そのぶん新しいリスクも生まれます。そこで、経営層は、<b>事業の目的のために、どんなリスクを、どれくらいまで取るか</b>を決めます。</p>
+          <ul class="dot-list">
+          <li><b>リスクアペタイト</b>（risk appetite）：目的を追うために、大まかにどんな種類と量のリスクを取る用意があるか。会社の方針として書く</li>
+          <li><b>リスク許容度</b>（risk tolerance）：対応した後に残るリスクを、目的のために背負う用意がどこまであるか。NIST IR 8286の考え方では、方針をより具体的な目標ごとの範囲にしたもの</li>
+          </ul>
+          <p>NIST CSF 2.0は、統治の機能のGV.RM-02で、リスクアペタイトとリスク許容度の表明を決め、伝え、維持することを挙げています。あわせて、GV.RM-04では、適切なリスク対応の選択肢を示す戦略の方向を決めて伝えること、GV.RM-07では、良い方向のリスク（機会）も話し合いに含めることを挙げています。</p>
+          <p>方針は、技術の言葉ではなく、業務の言葉で書きます。「CVSS 7.0以上を許さない」ではなく、「顧客と取引先から預かった情報の大量の漏えいにつながるリスクは、できるだけ小さくする」のように書きます。技術の決まり（13.10の優先順位の決まりなど）は、この方針を実現するための道具として、その下に置きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="criteria" aria-labelledby="h-criteria">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-criteria">受け入れの基準と権限</h2></div>
+        <div class="article-content">
+          <p>方針をもとに、リスクの大きさの段階ごとに、誰が、どんな条件で受け入れてよいかを決めます。これが<strong>受け入れの基準</strong>です。ISO 31000:2018も、流れの初めに、リスクの大きさを測り、受け入れられるかを判断するための基準を決めることを示しています（31.1）。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-22　リスクの受け入れの基準（あおば商事の例）</caption>
+          <thead><tr><th scope="col">大きさ</th><th scope="col">受け入れの扱い</th><th scope="col">受け入れられる人</th><th scope="col">期限と報告</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">重大</th><td>受け入れない。下げる対策を急ぐ</td><td>なし（所有者は1か月以内に対応の計画を社長に出す）</td><td>毎月、社長に進み具合を報告</td></tr>
+          <tr><th scope="row">高</th><td>期限と条件を付けた場合だけ受け入れる</td><td>社長</td><td>最長1年。四半期ごとに報告</td></tr>
+          <tr><th scope="row">中</th><td>期限を付けて受け入れられる</td><td>リスク所有者の部長</td><td>最長1年。受け入れたことを社長に報告</td></tr>
+          <tr><th scope="row">低</th><td>記録して受け入れられる</td><td>リスク所有者</td><td>年1回の全体の見直しで確かめる</td></tr>
+          </tbody></table></div>
+          <p>段階のほかに、方針から来る条件を加えることもあります。たとえば、「法令や契約で求められる守りは、受け入れの対象にしない」「顧客と取引先から預かった情報の漏えいにつながるリスクは、段階が中でも社長が受け入れる」などです。受け入れの基準と例外の申請の手続きを規程にする方法は、第32章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>経営層は、担当者がまとめた結果に、最後に判を押せばよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>どこまでのリスクを取るか、どの大きさを誰が受け入れるかを決めるのは、経営層です。経営層が方針と基準を先に決めておくことで、所有者が判断でき、判を押す場面では、本当に決めるべきことだけが上がってきます。経済産業省とIPAの「サイバーセキュリティ経営ガイドライン Ver 3.0」も、重要10項目の指示4で、サイバーセキュリティのリスクの把握と、リスク対応に関する計画の策定を、経営者が責任者に指示すべきこととしています。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">経営層への報告の一枚</h2></div>
+        <div class="article-content">
+          <p>経営層への報告は、毎回、同じ形と同じ物差しで行います。前回からの変化が見えるからです。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-23　リスクの報告の一枚に入れる項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">決めてほしいこと</th><td>今回、経営層に決めてほしいことを、最初に一文で</td></tr>
+          <tr><th scope="row">上位のリスクと変化</th><td>「重大」「高」のリスクと、前回から上がった・下がった・新しく加わったもの、その理由</td></tr>
+          <tr><th scope="row">受け入れの期限が来るもの</th><td>期限の近い受け入れと例外。延ばすか、対策するか</td></tr>
+          <tr><th scope="row">対策の進み具合</th><td>遅れている対策と、その理由、要るもの（予算、人、業務の変更）</td></tr>
+          <tr><th scope="row">確かさ</th><td>確かめられていないリスクと、確かめる予定</td></tr>
+          <tr><th scope="row">付録</th><td>登録簿の全体、技術の詳しい説明</td></tr>
+          </tbody></table></div>
+          <p>22.12で学んだように、根拠のない確率の数字を作らず、選択肢と何もしない場合を並べ、不安をあおらずに伝えます。リスクの兆しを数で示す指標（KRI）と、取締役会への報告の仕方は、第41章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="erm" aria-labelledby="h-erm">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-erm">会社のほかのリスクと並べる</h2></div>
+        <div class="article-content">
+          <p>会社には、セキュリティ以外にも、取引先の倒産、災害、法令の改正、人材の不足など、多くのリスクがあります。サイバーセキュリティのリスクだけを別の会議で、別の物差しで話していると、予算や人の配り方が、会社全体で釣り合わなくなります。</p>
+          <p>NIST CSF 2.0のGV.RM-03は、サイバーセキュリティのリスク管理の活動と結果を、会社全体のリスク管理（ERM）の進め方に含めることを挙げています。NIST IR 8286 Rev. 1（2025年12月）も、サイバーセキュリティのリスクの情報を、会社全体のリスクの判断に組み込む方法を示しています。中小企業では、全社のリスクを扱う決まった仕組みがないことも多いでしょう。その場合でも、部長会などの経営の会議で、ほかの経営の課題と同じ席で、同じ言葉（業務、お金、取引先）で話すことから始められます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の方針と基準</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「判を押すだけ」から「先に決める」へ</p>
+          <p>担当者は、部長会に、方針の案と、表31-22の基準の案を出しました。社長と部長たちは、1時間かけて話し合いました。営業部長は「新しいサービスを全部止められたら、商売にならない」と言い、総務部長は「預かった情報が漏れたら、商売そのものができなくなる」と言いました。話し合いの結果、社長は、次の方針を会社の決まりにしました。</p>
+          <p class="question"><small>あおば商事のリスクの方針</small>あおば商事は、新しいサービスや取引先とのつながりで業務を速くすることには前向きに取り組む。ただし、顧客と取引先から預かった情報の大量の漏えいと、受注が3日を超えて止まることにつながるリスクは、できるだけ小さくする。法令と契約で求められる守りは、受け入れの対象にしない。</p>
+          <p>あわせて、表31-22の基準と、「顧客と取引先から預かった情報の漏えいにつながるリスクは、段階が中でも社長が受け入れる」という条件を決めました。22.12で社長が署名した三つの残るリスクは、新しい基準で確かめ直し、R-05（低）とR-12（中）を総務部長が所有者として受け入れ直し、録画機の更新の件はR-09の条件にまとめました。</p>
+          <p>翌週、担当者は、表31-23の形で、初めての報告を行いました。決めてほしいことは二つでした。「高」のR-01の対策の進め方を承認すること、R-11のために相談先と結ぶ取り決めの費用を承認することです。R-10は、段階は中でしたが、預かった情報に関わるため、社長が「委託先の守りを確かめるまで、受け入れはしない」と決めました。</p>
+          <p>報告の後、社長は言いました。「判を押すだけでいいと言ったのは間違いだった。どこまでなら任せるかを先に決めておけば、私は、本当に決めるべき二つ三つに集中できる」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>経営層は、事業の目的のためにどんなリスクをどこまで取るかを、リスクアペタイト（方針）とリスク許容度（目標ごとの範囲）として、業務の言葉で決める。NIST CSF 2.0のGV.RM-02は、その表明を決め、伝え、維持することを挙げている</li>
+            <li>方針をもとに、大きさの段階ごとに、受け入れの扱い、受け入れられる人、期限と報告を決めた受け入れの基準を作る。方針から来る条件も加える</li>
+            <li>経営層への報告は、決めてほしいこと、上位のリスクと変化、期限の来る受け入れ、対策の進み具合、確かさを、同じ形と同じ物差しで示す</li>
+            <li>サイバーセキュリティのリスクは、会社のほかのリスクと同じ席で、同じ言葉で話す。GV.RM-03は、全社のリスク管理に含めることを挙げている</li>
+            <li>経営者が方針と基準を先に決めると、所有者が判断でき、経営者は本当に決めるべきことに集中できる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>リスクアペタイト<small>risk appetite</small></dt><dd>目的を追うために、大まかにどんな種類と量のリスクを取る用意があるか。会社の方針として書く。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスク許容度<small>risk tolerance</small></dt><dd>対応した後に残るリスクを、目的のために背負う用意がどこまであるか。目標ごとの範囲として示す。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>受け入れの基準<small>risk acceptance criteria</small></dt><dd>リスクの大きさの段階ごとに、受け入れの扱い、受け入れられる人、期限と報告を決めたもの。<span class="terms__ref">→ 第32章・第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>全社的リスクマネジメント<small>enterprise risk management (ERM)</small></dt><dd>会社のさまざまなリスクを、同じ仕組みで見渡し、判断すること。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">リスクの方針（リスクアペタイト）の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>CVSSの値の上限を、技術の言葉で書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>すべてのリスクをゼロにすると書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>事業の目的のために取るリスクと、できるだけ小さくするリスクを、業務の言葉で書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　技術の決まりは、方針を実現するための道具として、その下に置きます。<a href="#appetite">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">受け入れの基準に決めておくこととして、最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>大きさの段階ごとの受け入れの扱い、受け入れられる人、期限と報告</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>対策の製品名と価格</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>相談先の担当者の名前と連絡先</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　基準があれば、所有者は毎回社長に尋ねなくても判断できます。<a href="#criteria">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">経営層の役割は、担当者がまとめたリスクの評価の結果に、最後に判を押すことである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　どこまでのリスクを取り、誰が何を受け入れるかを先に決めるのが経営層の役割です。<a href="#criteria">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">セキュリティのリスクを、ほかの経営の課題とは別の会議で、別の物差しで話しています。改善として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>部長会などの経営の会議で、ほかの経営の課題と同じ席で、業務・お金・取引先の同じ言葉で話す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>セキュリティのリスクは専門的なので、今後も別の会議にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>会議をやめて、登録簿をメールで送るだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　別々の物差しでは、予算や人の配り方が会社全体で釣り合わなくなります。<a href="#erm">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、R-10（配送の委託先からの漏えい）について社長が決めたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>段階が中なので、総務部長が受け入れた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>預かった情報に関わるため、委託先の守りを確かめるまで受け入れないと決めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>委託先との契約をすぐに解約した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　方針から来る条件で、中の段階でも社長が判断しました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>経営層への説明の一枚：<a href="ch22-12.html">22.12 経営層への設計説明</a></li>
+              <li>費用と効果の説明：<a href="ch01-06.html">1.6 セキュリティ対策の費用対効果</a></li>
+              <li>規程と例外の申請：第32章「セキュリティポリシーと規程」</li>
+              <li>KPI・KRIと取締役会への報告：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>方針と基準と登録簿がそろっても、会社とまわりは変わり続けます。最後の節では、リスクの評価を続ける仕組みを学び、第31章を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月、https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final）：GV.RM-02（リスクアペタイトとリスク許容度の表明）、GV.RM-03（全社のリスク管理への組み込み）、GV.RM-04（リスク対応の選択肢を示す戦略の方向）、GV.RM-07（良い方向のリスク）。小分類の文はcsf.toolsの掲載で確認（https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-rm/、2026年12月10日確認）</li>
+            <li>「risk tolerance」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/risk_tolerance）：対応した後に残るリスクを目的のために背負う用意（SP 800-161r1-upd1。NISTIR 8286から改変）</li>
+            <li>「NIST IR 8286 Rev. 1 Integrating Cybersecurity and Enterprise Risk Management (ERM)」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/r1/final）：サイバーセキュリティのリスクの情報を全社のリスク管理に組み込むこと。リスクアペタイトとリスク許容度</li>
+            <li>「サイバーセキュリティ経営ガイドライン Ver 3.0」（経済産業省・IPA、2023年3月、https://www.meti.go.jp/policy/netsecurity/mng_guide.html）：重要10項目の指示4「サイバーセキュリティリスクの把握とリスク対応に関する計画の策定」（経済産業省のWebサイトは確認時点で直接は開けなかったため、ガイドラインの本文の検索結果と英語版の目次で確認）</li>
+            <li>「ISO 31000:2018 Risk management — Guidelines」（ISO、2018年2月、https://www.iso.org/standard/65694.html）：流れの初めに、リスクの基準を決めること</li>
+            <li>表31-22、表31-23は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-08.html"><small>PREV</small>31.8 リスク所有者</a>
+          <a class="next" href="ch31-10.html"><small>NEXT</small>31.10 継続的なリスク評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

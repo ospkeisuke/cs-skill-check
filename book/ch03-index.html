@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="LAN・WAN・インターネット、階層モデル、IPアドレス、MACアドレス、TCPとUDP、ポート番号、DNS、DHCP、HTTPS、ネットワーク機器、VPN、パケットの観察、構成図の読み方など、通信の仕組みを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+            <li aria-current="page">第3章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第1部 ITとセキュリティの基礎</span>
+          <span class="ch-hero__chapter">CHAPTER 03</span>
+        </div>
+        <h1 class="ch-hero__title">ネットワークの基礎</h1>
+        <p class="ch-hero__lead">攻撃の多くは、ネットワークを通じてやって来ます。守る側も、通信がどんな仕組みで届くのかを知らなければ、どこで止め、どこで気付けばよいのかを判断できません。この章では、コンピューターどうしが通信する仕組みを、セキュリティに必要な範囲で学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「社内からしか見られない」はずのファイル</h2>
+          <p>あおば商事では、本社のファイルサーバーに顧客の資料を置いています。営業所の社員も、テレワーク中の社員も、そのファイルを開いて仕事をしています。</p>
+          <p>ある日、社長が情報システム担当者に尋ねました。「ファイルサーバーは社内にあるのだから、外からは見られないんだよね。営業所や自宅からは、どうやってつながっているの？」。担当者は、図を描いて説明しようとしましたが、通信がどこを通っているのかを、うまく説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>ある端末から別の端末へ通信が届くまでに、データはどこを通り、どこで守ったり、気付いたりできるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>IPアドレス、MACアドレス、ポート番号を区別し、それぞれが何を示すかを説明できる</li>
+            <li>DNSやDHCPなど、通信を支える仕組みの役割と、狙われたときの影響を説明できる</li>
+            <li>HTTPSで守れることと守れないこと、VPNの役割と限界を説明できる</li>
+            <li>ルーター、スイッチ、アクセスポイントの役割を、構成図の上で読み取れる</li>
+            <li>通信を観察するときの安全上・法律上の注意を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-09.html">第1章 1.9 ゼロトラストの基本</a></li>
+              <li><a href="ch02-04.html">第2章 2.4 プロセスとサービス</a></li>
+              <li><a href="ch02-09.html">第2章 2.9 コマンドラインの基本</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch03-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">ネットワークとは何か</span><span class="lesson__desc">データが小さな単位に分けられて届く仕組みと、通信の決まりごとを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">LAN・WAN・インターネット</span><span class="lesson__desc">ネットワークの広さによる違いと、それぞれの守り方の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">OSI参照モデルとTCP/IP</span><span class="lesson__desc">通信を層に分けて考える方法を、暗記ではなく、問題の切り分けに使う道具として学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">IPアドレスとサブネット</span><span class="lesson__desc">通信の宛先を示す住所と、ネットワークの区切り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">MACアドレスとARP</span><span class="lesson__desc">同じネットワークの中で機器を区別する番号と、それを調べる仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">TCPとUDP</span><span class="lesson__desc">確実に届けるやり方と、速く届けるやり方の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ポート番号</span><span class="lesson__desc">通信相手の「どのサービスか」を示す番号と、開いているポートの意味を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">DNSの仕組み</span><span class="lesson__desc">名前からIPアドレスを調べる仕組みと、それが狙われたときの影響を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">DHCPの仕組み</span><span class="lesson__desc">ネットワークにつないだ端末に、設定を自動で配る仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">HTTPとHTTPS</span><span class="lesson__desc">Webの通信の仕組みと、HTTPSで守れること、守れないことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">ルーター・スイッチ・アクセスポイント</span><span class="lesson__desc">ネットワークをつなぐ機器の役割と、機器そのものの守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">VPNの基本</span><span class="lesson__desc">離れた場所を安全につなぐ仕組みと、VPNが万能ではない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-13.html"><span class="lesson__no">13</span><span><span class="lesson__title">パケット通信を観察する</span><span class="lesson__desc">実際の通信の中身を見る方法と、観察してよい範囲を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch03-14.html"><span class="lesson__no">14</span><span><span class="lesson__title">ネットワーク構成図の読み方</span><span class="lesson__desc">構成図から、境界、外に見えている部分、データの通り道を読み取ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch03-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第3章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-summary.html"><small>PREV</small>第2章 章末</a>
+          <a class="next" href="ch03-01.html"><small>NEXT</small>3.1 ネットワークとは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.3 BIA | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="業務が止まったときの影響を時間の経過で調べる事業影響度分析（BIA）を学びます。リスクアセスメントとの違い、影響の種類と時期による変化、最大許容停止時間、業務が頼っている人・場所・IT・データ・外の相手の書き出し方を確かめ、あおば商事が部長たちとBIAを行う場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.3 BIA</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.3</span>
+        </div>
+        <h1 class="article-hero__title">BIA</h1>
+        <p class="article-hero__lead">八つの場面のどれでも、受注の業務は止まりました。けれども、受注、出荷、支払い、給与のうち、どれを先に戻すべきかは、まだ決まっていません。この節では、業務が止まったときの影響を時間の流れで調べ、戻す順番と、業務が何に頼っているかを明らかにするBIAを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">BIAとは</a></li>
+            <li><a href="#impact">影響を、時間の流れで見る</a></li>
+            <li><a href="#depend">業務が頼っているものを書き出す</a></li>
+            <li><a href="#aoba">あおば商事のBIA</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">BIAとは</h2></div>
+        <div class="article-content">
+          <p><strong>事業影響度分析</strong>（Business Impact Analysis：BIA）は、業務が止まったとき、会社にどのような影響が、時間とともにどう増えていくかを調べ、どの業務を、どの順で、どれだけの時間で戻すべきかを決めるための分析です。</p>
+          <p>NISTのSP 800-34 Rev. 1は、BIAを、業務とそれを支えるシステムの要件、働き、依存の関係を分析して、大きな中断のときの復旧の要件と優先順位を明らかにするものとして説明しています。手順として、業務の重要さと許される停止の時間を決める、必要な資源を明らかにする、システムの資源の復旧の優先順位を決める、の三つを挙げています。</p>
+          <h3 class="article-h3">リスクアセスメントとの違い</h3>
+          <p>第31章のリスクアセスメントは、「何が起きそうで、起きたらどれだけ困るか」を見積もりました。BIAは、<b>原因を問わず「この業務が止まったら、時間とともにどれだけ困るか」</b>を調べます。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-5　リスクアセスメントとBIAの違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">リスクアセスメント（第31章）</th><th scope="col">BIA</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">出発点</th><td>起きうる出来事（原因、出来事、影響）</td><td>会社の業務</td></tr>
+          <tr><th scope="row">問い</th><td>どれくらい起きやすく、起きたらどれくらい困るか</td><td>止まったら、時間とともにどれだけ困るか。何に頼っているか</td></tr>
+          <tr><th scope="row">結果</th><td>リスクの大きさと扱い方（リスク登録簿）</td><td>業務の優先順位、許される停止の時間、必要な資源</td></tr>
+          <tr><th scope="row">使い道</th><td>どのリスクに、どの対策を打つか</td><td>どの業務を先に戻し、どれだけの備えが要るか</td></tr>
+          </tbody></table></div>
+          <p>二つは補い合います。BIAで「止まると困る業務」がわかれば、リスクアセスメントの影響度を確かな根拠で見積もれます。リスクアセスメントで「起きやすい出来事」がわかれば、BIAの結果をどの場面で使うかが決まります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">影響を、時間の流れで見る</h2></div>
+        <div class="article-content">
+          <p>業務が止まったときの影響は、一つの種類だけではありません。主に次の種類を、時間の区切り（数時間、1日、3日、1週間、1か月など）ごとに書き出します。</p>
+          <ul class="dot-list">
+          <li><b>売上と資金</b>：受注を失う、入金が遅れる、支払いが遅れる</li>
+          <li><b>取引先と顧客</b>：納期に遅れる、取引先がほかの会社に注文を移す</li>
+          <li><b>法令と契約</b>：決められた期限に間に合わない、約束した連絡の期限を守れない（33.5）</li>
+          <li><b>信用</b>：問い合わせや苦情が増える、評判が下がる</li>
+          <li><b>社員</b>：給与が遅れる、働く場所がない、負担が一人に集まる</li>
+          </ul>
+          <p>影響は、止まる時期によっても変わります。月末の支払いの日、給与の振り込みの日、決算の時期、繁忙期には、同じ業務でも許される停止の時間が短くなります。BIAでは、最も困る時期を基準にするか、時期ごとに分けて書きます。</p>
+          <p>ある時点を過ぎると、会社にとって取り返しのつかない影響になる停止の長さを、<strong>最大許容停止時間</strong>（Maximum Tolerable Downtime：MTD）と呼びます。NISTは、業務が、組織の使命に大きな害を与えずに中断していられる時間と説明しています。MTDは、次の35.4で決める目標の上限になります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>すべての業務を、できるだけ早く戻すのが正しい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>止まったときは、人も時間も足りません。すべてを同じように急ぐと、本当に先に戻すべき業務が遅れます。BIAは、急ぐ業務と、しばらく待てる業務を分けるための分析です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="depend" aria-labelledby="h-depend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-depend">業務が頼っているものを書き出す</h2></div>
+        <div class="article-content">
+          <p>業務ごとに、続けるために必要な資源を書き出します。35.2の四つの「失うもの」に、データと道具を分けて加えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-6　BIAの聞き取りで尋ねること</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">尋ねること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">業務の流れ</th><td>何をきっかけに始まり、誰が、何を作り、誰に渡すか</td></tr>
+          <tr><th scope="row">止まったときの影響</th><td>数時間、1日、3日、1週間で、何が起きるか。困る時期はいつか</td></tr>
+          <tr><th scope="row">人</th><td>何人いれば続けられるか。代われる人はいるか</td></tr>
+          <tr><th scope="row">場所</th><td>どこで行うか。ほかの拠点や自宅でも行えるか</td></tr>
+          <tr><th scope="row">ITとデータ</th><td>どのシステムとデータを使うか。どの時点のデータまであれば続けられるか</td></tr>
+          <tr><th scope="row">外の相手</th><td>どの委託先、事業者に頼るか（委託先の台帳、34.1）</td></tr>
+          <tr><th scope="row">道具と書類</th><td>専用の端末、電子証明書、印鑑、紙の様式、電話番号の一覧など</td></tr>
+          <tr><th scope="row">代わりの手順</th><td>システムがなくても、紙や電話で続けられるか。どれくらいの期間なら続けられるか</td></tr>
+          </tbody></table></div>
+          <p>聞き取りでは、ふだん意識していない頼り先が見つかることがあります。会社のアカウントの仕組み（IdP）、インターネットの回線、電源、印刷、特定の1台の端末、特定の一人の記憶などです。22.6の単一障害点を、業務の側から見つける作業でもあります。</p>
+          <p>BIAの結果には、どの業務がどのシステムとデータに頼り、どれだけの時間で困るかが書かれます。攻撃者から見れば、会社の弱いところの地図でもあります。BIAの結果は「機密」として扱い（19.1）、見られる人を絞ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のBIA</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">止まって困り始めるのは、いつか</p>
+          <p>総務部長は、表35-6の聞き取り票を部長たちに配り、各部の担当の社員と一緒に書いてもらいました。情報システム担当者は、それぞれの業務が使うシステムを、委託先の台帳とバックアップの一覧（19.7）から書き足しました。部長会で突き合わせた結果は、表35-7のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-7　あおば商事のBIAの結果（主な業務）</caption>
+          <thead><tr><th scope="col">業務（持ち主）</th><th scope="col">止まって困り始める</th><th scope="col">最大許容停止時間</th><th scope="col">困る時期</th><th scope="col">優先</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受注（営業部長）</th><td>半日で取引先から問い合わせが増える</td><td>3日（取引先が注文をほかの会社に移し始める）</td><td>月末と年度末</td><td>1</td></tr>
+          <tr><th scope="row">出荷（営業部長、配送の委託先）</th><td>1日で納期に遅れ始める</td><td>3日</td><td>月末と年度末</td><td>1</td></tr>
+          <tr><th scope="row">支払いと入金の確認（経理部長）</th><td>支払いの日の前日</td><td>支払いの日の前は1日、それ以外は1週間</td><td>月末</td><td>2</td></tr>
+          <tr><th scope="row">給与（総務部長、社会保険労務士の事務所）</th><td>振り込みの日の数日前</td><td>振り込みの日の前の週は2日、それ以外は2週間</td><td>毎月の振り込みの日の前</td><td>2</td></tr>
+          <tr><th scope="row">見積もりと顧客対応（営業部長）</th><td>2日で回答の遅れが目立つ</td><td>1週間</td><td>なし</td><td>3</td></tr>
+          <tr><th scope="row">Webサイトとマイページ（営業部長、制作会社）</th><td>マイページの見積もり依頼は受注と同じ。会社案内は1週間</td><td>マイページは3日、会社案内は2週間</td><td>なし</td><td>3</td></tr>
+          <tr><th scope="row">勤怠と採用（総務部長）</th><td>2週間</td><td>1か月（紙で記録して後で入力）</td><td>なし</td><td>4</td></tr>
+          </tbody></table></div>
+          <p>受注の最大許容停止時間の3日は、31.9のリスクの方針と、34.1の委託先の区分Aの条件（受注や出荷が3日を超えて止まる）と同じ数でした。営業部長は「3日を超えると、大口の取引先は別の仕入れ先に注文を回し始める。一度移った注文は、なかなか戻らない」と説明しました。</p>
+          <p>受注の業務が頼っているものを書き出すと、次のことがわかりました。</p>
+          <ul class="dot-list">
+          <li>注文はメール、電話、マイページから届き、受注管理のサービスに入力する。どれも会社のアカウントの仕組み（IdP）に頼っている</li>
+          <li>注文の確認書のひな形が、本社のファイルサーバーの営業部のフォルダーにしかない</li>
+          <li>在庫の確認は受注管理のサービスで行い、出荷の指示は配送の委託先に毎日送っている（34.5）</li>
+          </ul>
+          <p>経理部の聞き取りでは、インターネットバンキングの電子証明書が、経理部の1台のパソコンにだけ入っていることがわかりました。そのパソコンが使えなくなると、月末の支払いができません。経理部長は、銀行に、2台めの端末への証明書の発行の手続きを問い合わせることにしました。</p>
+          <p>総務部長は、BIAの結果を「機密」のフォルダーに置き、部長会の参加者と担当者だけが開けるようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>BIAは、業務が止まったときの影響が時間とともにどう増えるかを調べ、戻す順番と許される停止の時間と必要な資源を明らかにする分析である</li>
+            <li>リスクアセスメントは起きうる出来事から、BIAは業務から出発する。二つは補い合う</li>
+            <li>影響は、売上と資金、取引先と顧客、法令と契約、信用、社員に分けて、時間の区切りごとに書く。止まる時期によって許される停止の時間は変わる</li>
+            <li>取り返しのつかない影響になる停止の長さを、最大許容停止時間（MTD）と呼ぶ。次に決める目標の上限になる</li>
+            <li>業務が頼る人、場所、ITとデータ、外の相手、道具を書き出すと、ふだん気付かない単一障害点が見つかる。BIAの結果は機密として扱う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>事業影響度分析<small>Business Impact Analysis：BIA</small></dt><dd>業務が止まったときの影響を時間の経過で調べ、戻す順番、許される停止の時間、必要な資源を明らかにする分析。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>最大許容停止時間<small>Maximum Tolerable Downtime：MTD</small></dt><dd>業務が、会社に取り返しのつかない害を与えずに止まっていられる最も長い時間。</dd></div>
+            <div class="terms__item"><dt>重要業務<small>critical business function</small></dt><dd>止まったときの影響が大きく、優先して続けたり戻したりする業務。</dd></div>
+            <div class="terms__item"><dt>依存関係<small>dependency</small></dt><dd>業務が続くために頼っている人、場所、システム、データ、外の相手、道具のつながり。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>困る時期</dt><dd>月末の支払い、給与の振り込み、繁忙期など、同じ業務でも許される停止の時間が短くなる時期。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">BIAの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>業務が止まったときの影響が時間とともにどう増えるかを調べ、戻す順番と必要な資源を明らかにする分析</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が使う道筋を、段階ごとに書き出す分析</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>製品の価格と機能を比べる分析</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　NISTのSP 800-34 Rev. 1は、許される停止の時間、必要な資源、復旧の優先順位を決める手順を示しています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">リスクアセスメントとBIAの出発点の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>リスクアセスメントは会社の業務、BIAは起きうる出来事</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>リスクアセスメントは起きうる出来事、BIAは会社の業務</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>どちらも、会社が持つ機器の一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　BIAは、原因を問わず「この業務が止まったら困るか」を調べます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">業務の最大許容停止時間は、止まる時期によって変わることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　月末の支払いや給与の振り込みの前などは、同じ業務でも許される停止の時間が短くなります。<a href="#impact">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">BIAの聞き取りで見つかりやすい、ふだん意識していない頼り先の例として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>会社の名前の由来</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社員の趣味</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>会社のアカウントの仕組み、特定の1台の端末、特定の一人の記憶</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　業務の側から、単一障害点を見つける作業でもあります。<a href="#depend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のBIAで、経理部の聞き取りから見つかったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>支払いの業務は、1か月止まっても困らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>支払いは、すべて紙の小切手で行っている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>インターネットバンキングの電子証明書が、経理部の1台のパソコンにだけ入っている</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　経理部長は、2台めの端末への証明書の発行の手続きを銀行に問い合わせることにしました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>リスクの見積もりの物差し：<a href="ch31-03.html">31.3 発生可能性と影響度</a></li>
+              <li>委託先の台帳の「止まったとき」の欄：<a href="ch34-01.html">34.1 委託先管理の重要性</a></li>
+              <li>単一障害点：<a href="ch22-06.html">22.6 可用性と冗長化</a></li>
+            </ul>
+            <p>業務ごとに、許される停止の時間がわかりました。次の節では、それをもとに、どれだけの時間で、どの時点のデータまで、どの水準まで戻すかという目標を決めます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems」（NIST、2010年5月・2010年11月11日更新、https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final）：BIAの目的と三つの手順</li>
+            <li>「Maximum Tolerable Downtime」（NIST CSRC Glossary、出典はSP 800-34 Rev. 1、2026年12月11日確認、https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime）：業務が組織の使命に大きな害を与えずに中断していられる時間</li>
+            <li>表35-5〜表35-7は、この本で整理したものです。CASEは、説明のための架空の会社の例で、時間の数は架空です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-02.html"><small>PREV</small>35.2 災害・障害・攻撃の違い</a>
+          <a class="next" href="ch35-04.html"><small>NEXT</small>35.4 RTOとRPO</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

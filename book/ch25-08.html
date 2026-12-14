@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.8 タイムライン分析 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="出どころの違う記録の出来事を、時刻の基準をそろえて一本の時間の流れに並べるタイムライン分析を学びます。記録の時刻・ファイルシステムの時刻・ファイルの中の時刻などの種類と注意、協定世界時と日本時間と時計のずれのそろえ方、作り方と絞り方、空白・矛盾・順番の読み方と時刻の書き換えへの注意を確かめ、あおば商事の金曜日から月曜日までのタイムラインを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.8 タイムライン分析</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.8</span>
+        </div>
+        <h1 class="article-hero__title">タイムライン分析</h1>
+        <p class="article-hero__lead">24.4では、記録を時刻の順に並べたタイムラインで、空白と矛盾が見えることを学びました。フォレンジックでは、端末の写しの中の記録、通信の記録、サーバーの記録、人の話までを一本に並べます。この節では、時刻の種類と、そろえ方、読み方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">タイムライン分析とは</a></li>
+            <li><a href="#times">時刻の種類と注意</a></li>
+            <li><a href="#align">時刻をそろえる</a></li>
+            <li><a href="#build">作り方</a></li>
+            <li><a href="#read">読み方と、時刻の書き換え</a></li>
+            <li><a href="#aoba">金曜日から月曜日まで</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">タイムライン分析とは</h2></div>
+        <div class="article-content">
+          <p><b>タイムライン分析</b>は、出どころの違う記録の出来事を、時刻の基準をそろえて一本の時間の流れに並べ、何がどの順で起きたかを明らかにすることです。並べることで、次のことが見えてきます。</p>
+          <ul class="dot-list">
+          <li><b>順番</b>：入口、居座りの仕掛け、操作、持ち出しが、どの順で起きたか</li>
+          <li><b>空白</b>：説明のつかない時間。まだ調べていない記録や、消された記録があるかもしれない</li>
+          <li><b>矛盾</b>：ある記録では先、別の記録では後になっている出来事。時計のずれや、書き換えられた時刻かもしれない</li>
+          <li><b>つながり</b>：別々の仕組みの記録が、同じ出来事を指していること</li>
+          </ul>
+          <figure class="figure figure--image" data-img="images/ch25/ch25-08-timeline.png">
+          <figcaption><span>図25-3</span>出どころの違う記録を、一本の時間の流れに並べる</figcaption>
+          <div class="figure__ph" role="img" aria-label="長い机の上に、横に長い一本の帯が敷かれ、帯には等間隔の目盛りが付いている。机のまわりの人たちが、色の違う短い紙片を、それぞれの束から取り出して帯の上に並べている。束の横には、それぞれ少しずつ違う時刻を指す置き時計があり、一人が基準の大きな時計と見比べながら紙片の位置を少しずらしている。帯の途中に、紙片のない空いた区間がある。"><span class="en">IMAGE</span>画像準備中：ch25-08-timeline.png</div>
+          <p class="figure__note">記録ごとに時計と時刻の書き方が違うため、基準にそろえてから並べます。並べると、紙片のない空白の区間や、順番の合わない紙片が見えてきます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="times" aria-labelledby="h-times">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-times">時刻の種類と注意</h2></div>
+        <div class="article-content">
+          <p>タイムラインに並べる時刻には、表25-19の種類があります。<span class="marker">同じ「時刻」でも、何が起きた時刻なのか、誰の時計の時刻なのかが違います</span>。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-19　タイムラインに並べる主な時刻と注意</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">示すこと</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">出来事の記録の時刻</th><td>OS、EDR、IdP、サーバーが出来事を記録した時刻</td><td>機器の時計のずれ。協定世界時か日本時間か</td></tr>
+          <tr><th scope="row">ファイルシステムの時刻</th><td>ファイルが作られた、中身が変わった、アクセスされた、情報が変わった時刻</td><td>写す、開く、道具を使う操作で変わる。最後にアクセスした時刻は、記録しない設定や、記録が遅れることがある。攻撃者が書き換えられる</td></tr>
+          <tr><th scope="row">変更ジャーナル</th><td>ファイルやフォルダーの変更の順番と内容</td><td>決まった量を超えると古いものから上書きされる</td></tr>
+          <tr><th scope="row">ファイルの中の時刻</th><td>文書のプロパティ、メールのヘッダーなどに書かれた時刻</td><td>作った側や送った側の時計。書き換えられる</td></tr>
+          <tr><th scope="row">通信の記録の時刻</th><td>通信の始まりと終わり</td><td>機器ごとの時計。始まりか終わりのどちらで記録するかが違う</td></tr>
+          <tr><th scope="row">人の話の時刻</th><td>社員が覚えている、だいたいの時刻</td><td>ずれやすい。記録の時刻で確かめる</td></tr>
+          </tbody></table></div>
+          <p>Microsoftの説明では、NTFSは、最後にアクセスした時刻の記録を、最大1時間まで遅らせることがあり、記録しない設定にもできます。一方で、NTFSには、ファイルやフォルダーが変わるたびに、その内容と名前を順に書き残す<b>変更ジャーナル</b>（USN変更ジャーナル）があります。一つの時刻だけに頼らず、複数の時刻を比べます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="align" aria-labelledby="h-align">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-align">時刻をそろえる</h2></div>
+        <div class="article-content">
+          <p>23.4で学んだとおり、記録の時刻は、仕組みごとに、協定世界時（UTC）で書くものと、日本時間（UTC+9時間）で書くものがあります。タイムラインでは、すべてを一つの基準にそろえてから並べます。</p>
+          <ol class="steps">
+          <li><div><b>記録ごとに、時刻の書き方を確かめる</b><span>UTCか日本時間か。時刻に時差の情報（たとえば「+09:00」）が付いているか。RFC 3339は、時差を付けて時刻を書く形を定めている。</span></div></li>
+          <li><div><b>機器ごとの時計のずれを確かめる</b><span>写しを取るときに、機器の時計と、基準の時計との差を記録しておく（RFC 3227）。ずれがあれば、その分を直して並べる。</span></div></li>
+          <li><div><b>一つの基準にそろえる</b><span>並べるときは、元の時刻と、そろえた後の時刻の両方を残す。読む人に合わせて、報告では日本時間で示す。</span></div></li>
+          <li><div><b>そろえ方を書いておく</b><span>どの記録をどれだけ直したかを、作業の記録に書く。後から別の人が確かめられるようにする。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="build" aria-labelledby="h-build">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-build">作り方</h2></div>
+        <div class="article-content">
+          <p>タイムラインの作り方には、大きく二つあります。</p>
+          <ul class="dot-list">
+          <li><b>出来事の表</b>：調べて確かめた出来事を、人が一つずつ表に書く。24.4の表24-13がこの形。読む人にわかりやすく、報告書に向く</li>
+          <li><b>すべての時刻を集めた表</b>：ディスクの写しの中のファイルシステムの時刻、OSの記録、ブラウザーの履歴などを、道具で機械的にすべて取り出して一つに並べる。とても大きくなるが、人が気付かなかった出来事が見つかる</li>
+          </ul>
+          <p>すべての時刻を集めた表は、数十万から数百万の行になることがあります。<span class="marker">知りたい問いと、確かめた出来事の時刻を手がかりに、前後の時間帯と、関係するアカウントやフォルダーに絞って読みます</span>。絞って見つけた出来事を、出来事の表に移していきます。</p>
+          <p>出来事の表には、行ごとに、時刻、出来事、確かめた記録、確からしさ（確かめた、推測、25.10）を書きます。一つの出来事を複数の記録で確かめたら、すべての記録を書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="read" aria-labelledby="h-read">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-read">読み方と、時刻の書き換え</h2></div>
+        <div class="article-content">
+          <p>並べた後は、空白、矛盾、順番を確かめます。</p>
+          <ul class="dot-list">
+          <li><b>空白</b>：攻撃者が操作していたはずなのに、記録のない時間はないか。あれば、まだ調べていない記録を探す（25.7）</li>
+          <li><b>矛盾</b>：結果が原因より前に来ていないか。たとえば、ファイルが作られた時刻が、そのファイルを含む圧縮ファイルをダウンロードした時刻より前になっていないか</li>
+          <li><b>順番</b>：入口、居座り、操作、持ち出しの順番は、ATT&amp;CKの戦術（9.9）に当てはめて自然か。抜けている段階はないか</li>
+          </ul>
+          <p>矛盾の原因の一つに、攻撃者による時刻の書き換えがあります。MITRE ATT&amp;CKは、ファイルの作成や変更の時刻を書き換えて、同じフォルダーのほかのファイルに紛れ込ませる手口を、Timestomp（T1070.006）として整理しています。ファイルシステムの時刻のうち、書き換えられやすいものと、変更ジャーナルやEDRなど端末の外の記録の時刻を比べると、書き換えに気付けることがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">金曜日から月曜日まで</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「2019年に作られた」プログラム</p>
+          <p>相談先は、25.4〜25.7でわかったことを、表25-20の出来事の表にまとめました。EDRとSIEMの記録はUTCで保存されていたため、日本時間にそろえました。取得のときに記録した機器の時計のずれは、パソコン、ファイルサーバー、営業所のルーター、出入口の機器のどれも1秒未満でした。23.4で、社内の機器の時刻を一つの元に合わせていたためです。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-20　営業所のパソコンのタイムライン（日本時間、抜粋）</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">出来事</th><th scope="col">確かめた記録</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">金 16:18</th><td>検索結果の広告から、有名なPDFのソフトに似せたサイトを開く</td><td>ブラウザーの履歴、DNS</td></tr>
+          <tr><th scope="row">金 16:21</th><td>圧縮ファイルをダウンロード（インターネットから来た印あり）</td><td>ファイルシステム、ブラウザーの履歴</td></tr>
+          <tr><th scope="row">金 16:22</th><td>圧縮ファイルからプログラムが取り出される</td><td>変更ジャーナル、EDR</td></tr>
+          <tr><th scope="row">金 16:23</th><td>社員の操作でプログラムが起動。許可リストの記録だけの段階で「強制していれば止めた」記録</td><td>イベントログ、アプリケーション制御の記録、EDR</td></tr>
+          <tr><th scope="row">金 16:24</th><td>OSの予定の仕組みに、ログインのたびに動く登録が作られる</td><td>ディスクの写し、EDR</td></tr>
+          <tr><th scope="row">金 16:31</th><td>ドメインAとの約10分ごとの通信が始まる（月 02:06まで）</td><td>DNS、EDR、ルーター</td></tr>
+          <tr><th scope="row">金 16:40</th><td>ブラウザーが保存しているログインの情報のファイルが読まれる</td><td>EDR、解析の結果（25.9）</td></tr>
+          <tr><th scope="row">土 10:12〜10:20</th><td>海外のアドレスから、社員のセッションを使ったとみられるログインが3回試され、拒否される</td><td>IdP</td></tr>
+          <tr><th scope="row">月 01:38</th><td>攻撃者の手による操作が始まる。共有フォルダーの一覧を調べる</td><td>イベントログ、メモリ</td></tr>
+          <tr><th scope="row">月 01:41〜01:49</th><td>営業所の案件のフォルダーの214件のファイルを開いて写す</td><td>ファイルサーバー、EDR</td></tr>
+          <tr><th scope="row">月 01:50</th><td>一時フォルダーに約46メガバイトの圧縮ファイルを作る</td><td>EDR、メモリ、ファイルシステム</td></tr>
+          <tr><th scope="row">月 01:51〜01:58</th><td>ドメインBを調べ、そのアドレスへ約47メガバイトを送る</td><td>DNS、ルーター、EDR</td></tr>
+          <tr><th scope="row">月 01:59</th><td>圧縮ファイルと写したファイルを消す</td><td>EDR、ファイルシステム</td></tr>
+          <tr><th scope="row">月 02:02〜02:06</th><td>本社のサーバーの区画へつなごうとして拒否される。AB-01の知らせ、EDRの知らせと自動の隔離</td><td>出入口の機器、SIEM、EDR</td></tr>
+          </tbody></table></div>
+          <p>並べてみると、一つの矛盾が見つかりました。取り出されたプログラムのファイルシステムの作成と変更の時刻は「2019年」で、OSの正規のファイルと同じ日付になっていました。しかし、そのプログラムを含む圧縮ファイルをダウンロードしたのは金曜日16:21で、変更ジャーナルとEDRの記録は、プログラムが金曜日16:22に作られたことを示していました。相談先は、プログラムが自分のファイルの時刻を書き換えていたと判断しました（T1070.006）。ファイルの時刻だけを見ていたら、「2019年から入っていた」と誤るところでした。</p>
+          <p>土曜日から月曜日の深夜までの間には、約10分ごとの通信のほかに、攻撃者の操作の記録はありませんでした。相談先は、この空白を、攻撃者が深夜まで手で操作しなかった時間と判断し、その間の記録に欠けがないことを、端末の中と外の記録を比べて確かめました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>タイムライン分析は、出どころの違う記録の出来事を、時刻の基準をそろえて一本に並べ、順番、空白、矛盾、つながりを明らかにする</li>
+            <li>記録の時刻、ファイルシステムの時刻、変更ジャーナル、ファイルの中の時刻、通信の時刻、人の話の時刻は、示すことと注意が違う。一つの時刻だけに頼らない</li>
+            <li>記録ごとの時刻の書き方と時計のずれを確かめ、一つの基準にそろえ、元の時刻とそろえ方を残す。報告では読む人に合わせて日本時間で示す</li>
+            <li>確かめた出来事の表と、すべての時刻を集めた表を使い分け、問いと出来事の時刻を手がかりに絞って読む。行ごとに記録と確からしさを書く</li>
+            <li>空白、矛盾、順番を確かめる。時刻の書き換え（Timestomp）は、変更ジャーナルや端末の外の記録と比べると気付けることがある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>タイムライン分析<small>timeline analysis</small></dt><dd>出どころの違う記録の出来事を、時刻の基準をそろえて一本に並べ、何がどの順で起きたかを明らかにすること。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ファイルシステムの時刻<small>file system timestamps</small></dt><dd>ファイルの作成、変更、アクセス、情報の変更などの時刻。操作で変わり、書き換えられることがある。</dd></div>
+            <div class="terms__item"><dt>変更ジャーナル<small>USN change journal</small></dt><dd>NTFSで、ファイルやフォルダーの変更の内容と名前を順に書き残す仕組み。</dd></div>
+            <div class="terms__item"><dt>Timestomp<small>timestomp</small></dt><dd>攻撃者がファイルの時刻を書き換えて、ほかのファイルに紛れ込ませる手口。MITRE ATT&amp;CKのT1070.006。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>時計のずれ<small>clock skew</small></dt><dd>機器の時計と、基準の時計との差。写しを取るときに記録し、そろえるときに直す。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">タイムラインを作るときの時刻の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>記録ごとの書き方（UTCか日本時間か）と時計のずれを確かめて一つの基準にそろえ、元の時刻とそろえ方も残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>記録に書かれた時刻を、そのまま並べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>時刻の書き方が違う記録は、タイムラインに入れない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　後から別の人が確かめられるように、どの記録をどれだけ直したかを書いておきます。<a href="#align">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイルシステムに残る「最後にアクセスした時刻」は、ファイルを開くたびに必ずすぐ記録されるため、いつ開かれたかを正確に示す。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　NTFSは、最後にアクセスした時刻の記録を遅らせることがあり、記録しない設定にもできます。<a href="#times">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">すべての時刻を集めた表が、数百万の行になりました。読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>最初の行から順にすべて読む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>行が多すぎるので、使わない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>調査の問いと、確かめた出来事の時刻を手がかりに、前後の時間帯と関係するアカウントやフォルダーに絞って読む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　絞って見つけた出来事を、出来事の表に移していきます。<a href="#build">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">タイムラインで、あるファイルの作成の時刻が、そのファイルを含む圧縮ファイルをダウンロードした時刻より前になっていました。考えられることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ダウンロードより前からファイルがあったことが確かめられた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>時計のずれや、攻撃者による時刻の書き換えのおそれがあるため、変更ジャーナルや端末の外の記録の時刻と比べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>タイムラインの作り方が誤っているので、作り直さずに報告から外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　結果が原因より前に来ている矛盾は、書き換えに気付く手がかりになります。<a href="#read">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の調査で、プログラムのファイルの時刻は「2019年」でした。相談先が、金曜日に作られたと判断した根拠として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>圧縮ファイルのダウンロードの時刻と、変更ジャーナルとEDRの記録が、金曜日に作られたことを示していたから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員が、2019年にはそのソフトを使っていなかったと話したから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>2019年の日付のファイルは、すべてマルウェアだと決まっているから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ファイルの時刻だけを見ていたら、「2019年から入っていた」と誤るところでした。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>時刻の基準と時刻同期：<a href="ch23-04.html">23.4 タイムスタンプと時刻同期</a></li>
+              <li>出来事の表の例：<a href="ch24-04.html">24.4 検知と分析</a></li>
+              <li>ATT&amp;CKの戦術への当てはめ：<a href="ch09-09.html">9.9 MITRE ATT&amp;CKの考え方</a></li>
+            </ul>
+            <p>タイムラインで流れがわかると、残る問いは「このプログラムは、ほかに何ができるのか」です。その答えは、プログラムそのものを調べなければわかりません。次の節では、マルウェア解析との連携を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「fsutil behavior」（Microsoft Learn、2026年10月21日更新、https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior）：最後にアクセスした時刻の記録を、NTFSが最大1時間遅らせることがあること、記録しない設定</li>
+            <li>「Change Journals」（Microsoft Learn、2025年3月12日更新、https://learn.microsoft.com/en-us/windows/win32/fileio/change-journals）：NTFSのUSN変更ジャーナルが、ファイルやフォルダーの変更の内容と名前を記録すること</li>
+            <li>「Creating, Modifying, and Deleting a Change Journal」（Microsoft Learn、2025年3月12日更新、https://learn.microsoft.com/en-us/windows/win32/fileio/creating-modifying-and-deleting-a-change-journal）：変更ジャーナルが決めた大きさを超えると先頭から切り詰められること、管理者が削除できること</li>
+            <li>「Indicator Removal: Timestomp（T1070.006）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1070/006/）：ファイルの作成や変更の時刻を書き換える手口と、その例</li>
+            <li>「Date and Time on the Internet: Timestamps」（RFC 3339、2002年7月、https://www.rfc-editor.org/rfc/rfc3339）：時差を付けて時刻を書く形</li>
+            <li>「Guidelines for Evidence Collection and Archiving」（RFC 3227、BCP 55、2002年2月、https://www.rfc-editor.org/rfc/rfc3227）：集めた機器の時計のずれを記録すること</li>
+            <li>表25-19、表25-20は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-07.html"><small>PREV</small>25.7 ログ分析</a>
+          <a class="next" href="ch25-09.html"><small>NEXT</small>25.9 マルウェア解析との連携</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

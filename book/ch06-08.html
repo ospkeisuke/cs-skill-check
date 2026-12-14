@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.8 公衆Wi-Fiを安全に利用する | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="公衆Wi-Fiに潜む偽アクセスポイント、暗号化の違い、共有設定のリスク、HTTPSで守れることと守れないこと、VPNとテザリングの比較を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.8 公衆Wi-Fiを安全に利用する</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.8</span>
+        </div>
+        <h1 class="article-hero__title">公衆Wi-Fiを安全に利用する</h1>
+        <p class="article-hero__lead">カフェや駅、ホテルなどで使える公衆Wi-Fiは便利ですが、同じネットワークを見知らぬ人と共有することになります。この節では、公衆Wi-Fiのリスクを整理し、つなぐ前と、つないでいる間に気を付けることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#risks">公衆Wi-Fiの主なリスク</a></li>
+            <li><a href="#https">HTTPSで守れること、守れないこと</a></li>
+            <li><a href="#settings">つなぐ前と、つないでいる間の設定</a></li>
+            <li><a href="#vpn">VPNとテザリング</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="risks" aria-labelledby="h-risks">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risks">公衆Wi-Fiの主なリスク</h2></div>
+        <div class="article-content">
+          <p>第3章で学んだように、Wi-Fiでは、端末が<strong>アクセスポイント</strong>と無線で通信し、そこからインターネットにつながります。Wi-Fiのネットワークには、SSIDと呼ばれる名前が付いています。公衆Wi-Fiには、主に次のリスクがあります。</p>
+
+          <h3 class="article-h3">偽のアクセスポイント</h3>
+          <p>攻撃者が、本物と同じSSIDや、本物らしい名前のアクセスポイントを用意することがあります。これを<strong>偽アクセスポイント</strong>と呼びます。利用者が気付かずにつなぐと、通信がすべて攻撃者の機器を通ることになり、偽のWebサイトに誘導されたり、通信の内容を見られたりするおそれがあります。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-7</span>本物のアクセスポイントと、偽のアクセスポイント</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-08-evil-twin.png" width="1600" height="900" alt="カフェの店内で、利用者のスマートフォンに同じ名前のWi-Fiが二つ表示されている。一つは店の天井に設置された本物のアクセスポイント、もう一つは別の客のかばんの中にある小型の機器から出ている偽のアクセスポイントであることを示している。">
+            <p class="figure__note">名前（SSID）は誰でも自由に付けられます。名前が同じでも、本物とは限りません。</p>
+          </figure>
+
+          <h3 class="article-h3">暗号化されていない、または鍵が共有されている</h3>
+          <p>パスワードなしでつながるWi-Fiでは、端末とアクセスポイントの間の無線通信が暗号化されない場合があります。また、店内に掲示されたパスワードでつなぐWi-Fiは、多くの人が同じパスワードを知っています。暗号化の方式によっては、同じパスワードを知る人に通信を読み取られる可能性があり、暗号化の効果は限られます。</p>
+
+          <h3 class="article-h3">同じネットワークにいる端末からのアクセス</h3>
+          <p>公衆Wi-Fiでは、同じネットワークに見知らぬ人の端末がつながっています。ファイル共有などの機能が有効になっていると、ほかの端末からアクセスされるおそれがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="https" aria-labelledby="h-https">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-https">HTTPSで守れること、守れないこと</h2></div>
+        <div class="article-content">
+          <p>第3章で学んだ<strong>HTTPS</strong>は、ブラウザーとWebサーバーの間の通信を暗号化します。公衆Wi-Fiが暗号化されていなくても、HTTPSで接続していれば、ページの中身や入力したパスワードを途中で読まれることを防げます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-17　HTTPSで守れること、守れないこと</caption>
+              <thead>
+                <tr><th scope="col">守れること</th><th scope="col">守れないこと</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>やり取りするページの中身や、入力した情報を途中で読まれること</td><td>接続先のWebサイトが偽物かどうかの判断。偽サイトもHTTPSを使える</td></tr>
+                <tr><td>途中で内容を書き換えられること</td><td>どのWebサイトに接続しているかを、ある程度知られること</td></tr>
+                <tr><td></td><td>HTTPSを使っていないアプリや通信</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>アドレスが「https」で始まり、鍵のマークが付いていれば、そのWebサイトは安全だ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>HTTPSは、通信の途中を守る仕組みです。接続先が本物かどうかや、サイトの運営者が信頼できるかどうかを保証するものではありません。偽アクセスポイントから偽サイトに誘導される場合もあります。</p></div>
+            </div>
+          </div>
+          <p>HTTPSで使われる証明書の仕組みと、証明書エラーの読み方は、第8章で学びます。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>公衆Wi-Fiにつないでいるときに、ブラウザーに証明書のエラーや警告が表示されたら、その先に進まないでください。偽アクセスポイントなどで通信が横取りされている可能性があります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="settings" aria-labelledby="h-settings">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-settings">つなぐ前と、つないでいる間の設定</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">つなぐ前</h3>
+          <ul class="dot-list">
+            <li>店内の掲示や店員への確認で、正しいSSIDを確かめる</li>
+            <li>一度つないだWi-Fiに自動でつながる設定を、必要なもの以外は外しておく</li>
+            <li>Windowsでは、ネットワークの種類を「パブリック」にする（6.3）</li>
+          </ul>
+
+          <h3 class="article-h3">つないでいる間</h3>
+          <ul class="dot-list">
+            <li>ファイル共有や、近くの端末とファイルをやり取りする機能（AirDropなど）を、誰からでも受け取れる設定にしない</li>
+            <li>証明書のエラーが出たら、先に進まない</li>
+            <li>会社の機密情報を扱う作業や、重要な手続きは、できるだけ避ける</li>
+            <li>画面をのぞき見されない位置に座る。公共の場所では、画面そのものも情報の漏れ口になる</li>
+          </ul>
+
+          <h3 class="article-h3">使い終わったら</h3>
+          <p>使い終わったら接続を切り、今後使う予定のないネットワークは、端末に保存された一覧から削除しておきます。保存したままにしておくと、同じ名前の偽アクセスポイントに自動でつながるおそれがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="vpn" aria-labelledby="h-vpn">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vpn">VPNとテザリング</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">VPNは万能ではない</h3>
+          <p>第3章で学んだ<strong>VPN</strong>は、端末とVPNの接続先（VPNサーバー）の間に、暗号化された通り道を作る仕組みです。公衆Wi-Fiの上でVPNを使うと、同じネットワークにいる人から通信を読まれにくくなります。</p>
+          <p>ただし、VPNで守れるのは、端末とVPNサーバーの間の通信です。フィッシングサイトに自分でパスワードを入力すること、端末に入り込んだマルウェア、VPNサーバーから先の通信までは守れません。また、通信はVPNの提供者を通るため、<span class="marker">信頼できる提供者のVPNを使うことが前提</span>になります。会社の端末では、会社が用意したVPNを、決められた方法で使います。</p>
+
+          <h3 class="article-h3">テザリングという選択肢</h3>
+          <p><strong>テザリング</strong>は、スマートフォンのモバイル回線を、パソコンなどほかの端末と共有する機能です。自分のスマートフォンをアクセスポイントとして使うため、見知らぬ人と同じネットワークを共有せずに済みます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-18　外出先での接続方法の比較</caption>
+              <thead>
+                <tr><th scope="col">方法</th><th scope="col">良い点</th><th scope="col">注意点</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">公衆Wi-Fi</th><td>多くの場所で使え、費用がかからないことが多い</td><td>偽アクセスポイント、暗号化の弱さ、ほかの端末からのアクセス</td></tr>
+                <tr><th scope="row">公衆Wi-Fi＋VPN</th><td>同じネットワークの人から通信を読まれにくくなる</td><td>VPNの提供者を信頼できることが前提。フィッシングやマルウェアは防げない</td></tr>
+                <tr><th scope="row">テザリング</th><td>見知らぬ人とネットワークを共有しない</td><td>スマートフォンの電池とデータ通信量を使う。テザリングのパスワードは推測されにくいものにする</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">外出先からのアクセスのルールを決める</p>
+              <p>営業担当者は、取引先を回る合間に、カフェで顧客管理のクラウドサービスを使うことがありました。情報システム担当者は、公衆Wi-Fiを一律に禁止すると、かえって社員が隠れて使うようになると考えました。</p>
+              <p>そこで、会社のスマートフォンのテザリングを基本とし、やむを得ず公衆Wi-Fiを使うときは会社のVPNを必ず使う、というルールを決めました。あわせて、データ通信量の上限を見直し、テザリングを使いやすくしました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>公衆Wi-Fiには、偽アクセスポイント、暗号化の弱さ、同じネットワークの端末からのアクセスというリスクがある</li>
+            <li>HTTPSは通信の途中を守るが、接続先が本物かどうかは保証しない</li>
+            <li>正しいSSIDを確かめ、パブリックを選び、共有機能を制限し、証明書エラーが出たら進まない</li>
+            <li>VPNは端末とVPNサーバーの間を守る仕組みで、フィッシングやマルウェアは防げない</li>
+            <li>テザリングは、見知らぬ人とネットワークを共有せずに済む選択肢である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SSID</dt><dd>Wi-Fiのネットワークに付けられた名前。誰でも自由に付けられる。</dd></div>
+            <div class="terms__item"><dt>偽アクセスポイント</dt><dd>本物と同じか、本物らしい名前を付けた攻撃者のアクセスポイント。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>HTTPS</dt><dd>ブラウザーとWebサーバーの間の通信を暗号化する仕組み。接続先が本物かどうかは保証しない。<span class="terms__ref">→ 第8章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>VPN</dt><dd>端末とVPNサーバーの間に、暗号化された通り道を作る仕組み。万能な対策ではない。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>テザリング</dt><dd>スマートフォンのモバイル回線を、ほかの端末と共有する機能。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">カフェで、店名と同じ名前のWi-Fiが二つ表示されています。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>電波が強いほうにつなぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>パスワードなしでつながるほうにつなぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>店員や店内の掲示で正しいネットワークを確かめ、わからなければテザリングを使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　SSIDは誰でも自由に付けられるため、同じ名前でも本物とは限りません。電波の強さも、本物かどうかの判断材料にはなりません。<a href="#risks">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">HTTPSで接続しているWebサイトは、運営者が信頼できる本物のサイトであると保証されている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　HTTPSは通信の途中を守る仕組みです。偽サイトもHTTPSを使えます。<a href="#https">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">公衆Wi-Fiの上でVPNを使っても防げないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>自分でフィッシングサイトにパスワードを入力してしまうこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>同じネットワークにいる人に、通信の中身を読まれること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　VPNは端末とVPNサーバーの間の通信を守ります。利用者が偽サイトに入力した情報は、VPNを通っても相手に届いてしまいます。<a href="#vpn">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ホテルのWi-Fiにつないでメールを確認しようとしたところ、証明書のエラーが表示されました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>よくあることなので、警告を無視して進む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>先に進まず、接続を切る。必要ならテザリングなど別の方法でつなぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>別のブラウザーで同じページを開き、警告が出なければ入力する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　証明書のエラーは、通信が横取りされている兆候の可能性があります。公衆Wi-Fiでは特に、先に進まないことが基本です。<a href="#https">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">使い終わった公衆Wi-Fiを、端末に保存された一覧から削除しておく理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>端末の空き容量を増やすため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>次に使うときの通信速度を上げるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>同じ名前の偽アクセスポイントに、自動でつながるのを防ぐため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　保存したネットワークには自動でつながることがあります。同じ名前を付けた偽アクセスポイントに、気付かずにつながるおそれがあります。<a href="#settings">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>TLS、証明書、証明書エラーの読み方：第8章「暗号技術の基本」</li>
+              <li>盗聴、中間者攻撃、無線LANへの攻撃：第11章「ネットワーク攻撃」</li>
+              <li>安全なリモートアクセスの設計：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>外に持ち出す端末は、なくしたり盗まれたりする可能性もあります。次の節では、端末を紛失・盗難したときの対応を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>AirDropは、近くの端末とファイルをやり取りする機能の例として挙げています。設定の名前や選択肢は、OSの版によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-07.html"><small>PREV</small>6.7 バックアップの取り方</a>
+          <a class="next" href="ch06-09.html"><small>NEXT</small>6.9 紛失・盗難時の対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

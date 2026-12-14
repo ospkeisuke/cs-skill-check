@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.2 アンチウイルス | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="6.2で学んだウイルス対策ソフトを、組織で運用する視点から学び直します。検出の仕組みの組み合わせ、全台で確かめること、検査の対象外（除外）を広げる危険、設定を勝手に変えさせない改ざん防止、知らせを受けたときに確かめることを整理します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.2 アンチウイルス</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.2</span>
+        </div>
+        <h1 class="article-hero__title">アンチウイルス</h1>
+        <p class="article-hero__lead">6.2では、ウイルス対策ソフトが何をしていて、何ができないのかを学びました。会社では、すべての端末で同じように動き続けていることを確かめ、知らせを受け取って判断する人を決めなければ、入れてあるだけの道具になります。この節では、アンチウイルスを組織で運用するときに確かめることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">アンチウイルスの役割を確かめる</a></li>
+            <li><a href="#operate">全台で確かめること</a></li>
+            <li><a href="#exclusion">除外を広げない</a></li>
+            <li><a href="#tamper">設定を勝手に変えさせない</a></li>
+            <li><a href="#alert">知らせを受けたら、確かめること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">アンチウイルスの役割を確かめる</h2></div>
+        <div class="article-content">
+          <p><strong>アンチウイルス</strong>は、マルウェアを見つけて実行を止め、隔離するソフトウェアです。6.2で学んだウイルス対策ソフトと同じものを指します。6.2で学んだように、一つの方法だけに頼らず、いくつかの方法を組み合わせてマルウェアを見つけます。組織で使う製品では、次のような仕組みも組み合わされています。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-3　アンチウイルスの検出の仕組みと、組織での注意</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">していること</th><th scope="col">組織で注意すること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パターン照合</th><td>既知のマルウェアの特徴と照らし合わせる（6.2）</td><td>定義ファイルの更新が止まった端末を見つける</td></tr>
+          <tr><th scope="row">振る舞い検知</th><td>プログラムの動きを見て、怪しい動作を止める（6.2）</td><td>業務アプリが誤って止められたときの相談の窓口を決める</td></tr>
+          <tr><th scope="row">クラウドへの照会</th><td>見慣れないファイルの情報を提供元のクラウドに問い合わせ、最新の判定を使う</td><td>端末から提供元のクラウドへの通信を止めない</td></tr>
+          <tr><th scope="row">スクリプトの検査</th><td>スクリプトの内容を、実行の直前に検査する（10.9のAMSI）</td><td>ファイルを置かずに動くマルウェアへの備えとして、無効にしない</td></tr>
+          <tr><th scope="row">リアルタイムの検査</th><td>ファイルを開く、保存する、実行するときに、その場で調べる</td><td>動作が重いという理由で、利用者に止めさせない</td></tr>
+          </tbody></table></div>
+          <p>WindowsのMicrosoft Defender ウイルス対策のように、OSに標準で組み込まれたアンチウイルスもあります（6.2）。組織では、標準のものを使う場合も、別の製品を入れる場合も、<span class="marker">全台で動いていることを、管理の画面で確かめられる</span>ようにしておくことが大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="operate" aria-labelledby="h-operate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-operate">全台で確かめること</h2></div>
+        <div class="article-content">
+          <p>アンチウイルスは、入れた日がいちばん強く、確かめなければ少しずつ弱くなります。更新が止まる、利用者が設定を変える、業務アプリのために例外を作る、といったことが、端末ごとに少しずつ起きるからです。組織では、次のことを、端末管理の仕組みやアンチウイルスの管理の画面で、定期的に確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-4　アンチウイルスを運用するときに確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">崩れていると起きること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">全台に入っていて、有効になっているか</th><td>入っていない端末、止まっている端末が、守りの穴になる</td></tr>
+          <tr><th scope="row">定義と検査の部品が新しいか</th><td>新しいマルウェアを見つけられない。長く電源を入れていない端末で起きやすい</td></tr>
+          <tr><th scope="row">リアルタイムの検査が有効か</th><td>ファイルを開いても、その場で調べられない</td></tr>
+          <tr><th scope="row">改ざん防止が有効か</th><td>マルウェアや利用者が、設定を無効にできてしまう</td></tr>
+          <tr><th scope="row">除外の一覧が必要な分だけか</th><td>除外した場所に置かれたマルウェアを見つけられない</td></tr>
+          <tr><th scope="row">知らせが、決めた人に届いているか</th><td>検出しても、誰も気付かず、判断されない</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="exclusion" aria-labelledby="h-exclusion">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-exclusion">除外を広げない</h2></div>
+        <div class="article-content">
+          <p>業務アプリが動かない、動作が遅いといった理由で、特定のファイルやフォルダーを検査の対象から外すことがあります。これを<strong>除外</strong>と呼びます。除外した場所は、アンチウイルスが調べなくなるため、<span class="marker">攻撃者にとっては、マルウェアを置いても見つからない場所</span>になります。</p>
+          <p>Microsoftは、除外は端末の守りを弱めると注意し、除外してはいけない例を示しています。たとえば、ドライブ全体（C:\）、利用者のフォルダー全体（C:\Users\）、一時ファイルを置くフォルダー（C:\Temp\やC:\Windows\Temp\）、PowerShellなどのOSの管理の道具です。また、ファイル名だけでなく、完全な場所（パス）を指定して、意図したファイルだけを外すよう勧めています。プログラム単位で除外すると、そのプログラムの動きを調べる、ほかの守りの機能まで働かなくなることもあります。</p>
+          <ul class="dot-list">
+          <li><b>本当に除外が要るかを先に確かめる</b>：提供元の公式の案内で、必要な除外が示されているかを確かめる</li>
+          <li><b>最小の範囲にする</b>：フォルダー全体ではなくファイル、名前ではなく完全な場所で指定する</li>
+          <li><b>記録して見直す</b>：誰が、何のために、いつ作ったかを記録し、要らなくなったら外す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="tamper" aria-labelledby="h-tamper">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tamper">設定を勝手に変えさせない</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、端末に入り込むと、まずセキュリティの機能を止めようとします。Microsoftは、攻撃の途中で、攻撃者がセキュリティの機能を無効にしたり変えたりしようとすることが多いと説明しています。そこで、アンチウイルスの重要な設定を、端末の上からは変えられないようにする機能があります。これを<strong>改ざん防止</strong>（tamper protection）と呼びます。</p>
+          <p>MicrosoftのDefenderの改ざん防止では、有効にすると、リアルタイムの検査、振る舞いの監視、クラウドへの照会、定義の更新などが、端末の上では止められなくなり、除外を加えたり変えたりすることもできなくなります。設定を変える必要があるときは、管理の画面から、決められた手順で行います。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>管理者の権限を持つ人なら、端末の上でアンチウイルスを一時的に止めても問題ない。動作が軽くなって、作業がはかどる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>端末の上で止められるなら、その端末に入り込んだ攻撃者も止められます。止める必要があるときは、改ざん防止を有効にしたまま、管理の画面から理由と期間を決めて行い、元に戻したことを確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="alert" aria-labelledby="h-alert">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-alert">知らせを受けたら、確かめること</h2></div>
+        <div class="article-content">
+          <p>10.12で学んだように、「脅威を検出し、削除しました」という知らせは、終わりではなく始まりの合図です。アンチウイルスが止めたのは、見つけた一つのファイルだけかもしれません。知らせを受けた担当者は、次のことを確かめます。</p>
+          <ol class="steps">
+          <li><div><b>何が、どこで見つかったか</b><span>ファイルの名前と場所、検出の名前、端末と利用者、時刻を記録します。</span></div></li>
+          <li><div><b>どこから来たか</b><span>メールの添付ファイル、Webサイトからのダウンロード、外部媒体など、届いた経路を確かめます（10.10）。</span></div></li>
+          <li><div><b>ほかの端末にも届いていないか</b><span>同じファイルや同じメールが、ほかの社員にも届いていないかを確かめます（6.2のCASE）。</span></div></li>
+          <li><div><b>まだ動いているものがないか</b><span>見慣れない宛先への通信や、再起動の後も動く登録が残っていないかを確かめます（10.11）。ここから先は、アンチウイルスだけでは見えないことが多く、次の節のEDRが役に立ちます。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「全台に入っている」を確かめる</p>
+          <p>社長は「ウイルス対策ソフトは全台に入っている」と言っていました。情報システム担当者が管理の画面で確かめると、入っていることは確かでしたが、3台で定義の更新が数週間止まっていました。2台は棚にしまわれていた予備のパソコンで、1台は出張が続いて電源を入れていなかったパソコンでした。担当者は、予備のパソコンは、貸し出す前に更新してから渡すことにし、更新が7日以上止まった端末を、毎週月曜日に管理の画面で確かめることにしました。</p>
+          <p>さらに、受注の業務アプリが入った数台で、アプリのフォルダー全体が検査の対象から外されていることに気付きました。数年前に、アプリの導入業者が「動作が遅い」という理由で設定したもので、記録は残っていませんでした。担当者は、導入業者に提供元の案内を確かめてもらい、除外を、案内に示された二つのファイルだけに絞りました。そのうえで、改ざん防止を全台で有効にし、除外を作るときは、理由と作った人を記録する決まりにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>アンチウイルスは、パターン照合、振る舞い検知、クラウドへの照会、スクリプトの検査などを組み合わせて、マルウェアを見つけて止める</li>
+            <li>組織では、全台で有効か、定義が新しいか、改ざん防止と除外の状態、知らせの届き先を、定期的に確かめる</li>
+            <li>除外した場所はマルウェアの隠れ場所になる。必要かを確かめ、最小の範囲で指定し、記録して見直す</li>
+            <li>改ざん防止を有効にし、重要な設定を端末の上で変えられないようにする</li>
+            <li>検出の知らせは終わりではない。経路、ほかの端末への広がり、まだ動いているものを確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>アンチウイルス<small>antivirus</small></dt><dd>マルウェアを見つけて実行を止め、隔離するソフトウェア。6.2のウイルス対策ソフトと同じもの。<span class="terms__ref">→ 6.2を参照</span></dd></div>
+            <div class="terms__item"><dt>クラウドへの照会<small>cloud-delivered protection</small></dt><dd>見慣れないファイルの情報を提供元のクラウドに問い合わせ、最新の判定を使う仕組み。</dd></div>
+            <div class="terms__item"><dt>除外<small>exclusion</small></dt><dd>特定のファイルやフォルダーを検査の対象から外すこと。広げるとマルウェアの隠れ場所になる。</dd></div>
+            <div class="terms__item"><dt>改ざん防止<small>tamper protection</small></dt><dd>アンチウイルスの重要な設定を、端末の上から無効にしたり変えたりできないようにする機能。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">アンチウイルスを組織で運用するとき、定期的に確かめることとして、最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>端末の画面の明るさと、壁紙の設定</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>利用者がアンチウイルスを好きな製品に入れ替えているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>全台で有効か、定義が新しいか、改ざん防止と除外の状態、知らせの届き先</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　入れた日のままでは守りは保てません。更新の停止や設定の変更は、端末ごとに少しずつ起きます。<a href="#operate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">除外の作り方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>提供元の案内で必要かを確かめ、完全な場所を指定して最小の範囲にし、理由と作った人を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>業務アプリが遅いときは、利用者のフォルダー全体を除外する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>一時ファイルのフォルダーは問題が起きやすいので、まとめて除外する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　除外した場所は、攻撃者にとってマルウェアを置いても見つからない場所になります。<a href="#exclusion">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">改ざん防止を有効にしても、端末の上からアンチウイルスのリアルタイムの検査を止めることができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　改ざん防止は、重要な設定を端末の上では変えられないようにする機能です。変更は管理の画面から行います。<a href="#tamper">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ある端末で、アンチウイルスが「脅威を検出し、削除しました」と知らせてきました。担当者の対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>削除されたので、記録も残さずに終わりにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>利用者に、アンチウイルスを一時的に止めて作業を続けてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>届いた経路、ほかの端末への広がり、まだ動いているものがないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　止めたのは見つけた一つのファイルだけかもしれません。検出は始まりの合図です。<a href="#alert">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事で、出張が続いて電源を入れていなかったパソコンの定義の更新が、数週間止まっていました。仕組みで再発を防ぐ対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>更新が一定の日数止まった端末を、決めた曜日に管理の画面で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>出張の多い社員に、更新を忘れないよう注意する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>出張の多い社員には、パソコンを貸与しない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　個人の注意に頼らず、止まった端末を見つける仕組みを決めます。<a href="#alert">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>知らせを受けたときの調べ方と対応：第24章「インシデントレスポンス」</li>
+              <li>アンチウイルスの記録の集め方：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>アンチウイルスは、マルウェアのファイルや動きを見つけて止めます。しかし、正規の道具を使う攻撃や、止めた後に残った動きは、見えにくいことがあります。次の節では、侵入を防ぐ守りと、侵入の後に気付いて対応する仕組みの違いを、EPP、EDR、XDRとして学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Tamper protection overview」（Microsoft Learn、2026年11月17日更新、https://learn.microsoft.com/en-us/defender-endpoint/prevent-changes-to-security-settings-with-tamper-protection）：攻撃者がセキュリティの機能を無効にしようとすること、改ざん防止で守られる設定（リアルタイムの検査、振る舞いの監視、クラウドの保護、定義の更新、除外の追加と変更の禁止など）</li>
+            <li>「Exclusions to avoid in Microsoft Defender Antivirus and Defender for Endpoint」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/common-exclusion-mistakes-microsoft-defender-antivirus）：除外が守りを弱めること、除外してはいけないフォルダーとプログラムの例、完全な場所で指定すること、プログラムの除外がほかの機能にも及ぶこと</li>
+            <li>「ASR rules overview」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview）：クラウドの保護が機能に重要であることと、定義などの部品を新しく保つこと</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-01.html"><small>PREV</small>14.1 エンドポイント防御の全体像</a>
+          <a class="next" href="ch14-03.html"><small>NEXT</small>14.3 EPP・EDR・XDR</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

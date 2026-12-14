@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.2 ビジネスメール詐欺 | 第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="取引先や経営者になりすまして送金させるビジネスメール詐欺の手口、本物のアドレスから届く場合があること、メール以外の経路で確かめる手順と送金のルールによる防ぎ方、送金してしまったときの最初の行動を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch07-index.html">第7章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch07-index.html">第7章 メール・Web・SNSの安全な利用</a></li>
+          <li aria-current="page">7.2 ビジネスメール詐欺</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第7章 メール・Web・SNSの安全な利用</span>
+          <span class="article-hero__no">SECTION 7.2</span>
+        </div>
+        <h1 class="article-hero__title">ビジネスメール詐欺</h1>
+        <p class="article-hero__lead">「振込先の口座が変わりました」「至急、この口座に送金してほしい」。取引先や社長になりすましたメールでお金を振り込ませる手口が、ビジネスメール詐欺です。この節では、手口の種類と、本物のアドレスから届くことさえある理由を学び、個人の注意ではなく、会社の手順で防ぐ方法を考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ビジネスメール詐欺とは</a></li>
+            <li><a href="#types">主な手口</a></li>
+            <li><a href="#real">本物のアドレスから届くこともある</a></li>
+            <li><a href="#defense">手順で防ぐ</a></li>
+            <li><a href="#paid">送金してしまったら</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ビジネスメール詐欺とは</h2></div>
+        <div class="article-content">
+          <p><strong>ビジネスメール詐欺</strong>（Business Email Compromise：BEC）は、取引先や自社の経営者などになりすましてメールを送り、攻撃者が用意した口座にお金を振り込ませる詐欺です。警察庁は、振込先として海外の口座が指定されることが多く、一度送金すると取り戻すのは非常に難しいと注意しています。</p>
+          <p>7.1のフィッシングとの違いは、狙うものと、だまし方にあります。</p>
+          <ul class="dot-list">
+          <li><b>狙うもの</b>：パスワードではなく、会社のお金そのもの</li>
+          <li><b>だまし方</b>：多くの人に同じメールを送るのではなく、特定の会社の取引や人間関係に合わせて、本物の業務連絡のように見せる</li>
+          <li><b>使う道具</b>：リンクや添付ファイルがなく、文章だけのこともある。そのため、ウイルス対策ソフトでは止められないことが多い（<a href="ch06-02.html#limits">6.2</a>）</li>
+          </ul>
+          <p>IPAの「情報セキュリティ10大脅威 2026」でも、ビジネスメール詐欺は組織向けの脅威の一つに選ばれています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">主な手口</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表7-3　ビジネスメール詐欺の主な手口</caption>
+          <thead><tr><th scope="col">なりすます相手</th><th scope="col">よくある依頼</th><th scope="col">特徴</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">取引先</th><td>「振込先の口座が変わったので、今回からこちらへ」</td><td>実際の請求の時期に合わせて届く。請求書の体裁も本物とそっくり</td></tr>
+          <tr><th scope="row">自社の経営者</th><td>「極秘の案件で、至急送金が必要」「業務用のSNSグループを作ってほしい」</td><td>社内の確認を飛ばすよう求める。口外しないよう念を押す</td></tr>
+          <tr><th scope="row">弁護士など権威のある第三者</th><td>「買収の手続きのため、指示どおり送金を」</td><td>専門用語と秘密保持を理由に、相談させない</td></tr>
+          <tr><th scope="row">（下調べ）</th><td>「経理のご担当者のお名前と連絡先を教えてください」</td><td>本番の詐欺の前に、誰に送ればよいかを調べる</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">社長を名乗り、SNSグループへ誘う手口</h3>
+          <p>警察庁は2026年2月、経営者になりすました「ニセ社長詐欺」に注意を呼びかけました。公開されている会社のメールアドレスに社長を名乗るメールが届き、業務を装って「SNSのグループを作り、招待用のQRコードを返信してほしい」と指示されます。グループの中で会社の口座の残高を答えさせた後、「事業資金が至急必要だ」などとして送金させる流れです。実在する社長名や会社名が使われるため、気付きにくいとされています。</p>
+          <p>メールからSNSへと<span class="marker">連絡の場所を移させるのは、会社のメールの記録や確認の仕組みから外れさせるため</span>と考えられます。業務の連絡を、会社が決めていない場所に移すよう求められたら、それだけで注意の合図です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="real" aria-labelledby="h-real">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-real">本物のアドレスから届くこともある</h2></div>
+        <div class="article-content">
+          <p>ビジネスメール詐欺では、取引先の本物のメールアカウントが乗っ取られていることがあります。この場合、差出人のアドレスは本物で、過去のやり取りの続きとして届くため、差出人を見ても見分けられません。</p>
+          <ol class="steps">
+          <li><div><b>取引先のメールアカウントが乗っ取られる</b><span>フィッシングやパスワードの使い回し（5.3）で、取引先の担当者のアカウントに入られます。</span></div></li>
+          <li><div><b>やり取りを盗み見る</b><span>攻撃者は、誰と、いつ、どんな請求のやり取りをしているかを調べます。転送の設定を仕掛け、メールを外に送らせることもあります（<a href="ch05-10.html#verify">5.10</a>）。</span></div></li>
+          <li><div><b>請求のタイミングで割り込む</b><span>本物の請求書のメールに続けて、「口座が変わりました」と送ります。似たドメイン名のアドレスに切り替えて、やり取りを続けることもあります（7.3）。</span></div></li>
+          <li><div><b>送金させる</b><span>支払う側は、いつもの取引だと思って振り込みます。被害に気付くのは、本物の取引先から「入金がない」と連絡が来たときです。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>差出人のアドレスがいつもの取引先と同じなら、振込先の変更の依頼は本物だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>取引先のアカウントが乗っ取られていれば、本物のアドレスから偽の依頼が届きます。お金に関わる変更は、アドレスではなく、メール以外の経路で確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defense" aria-labelledby="h-defense">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defense">手順で防ぐ</h2></div>
+        <div class="article-content">
+          <p>ビジネスメール詐欺は、担当者一人の注意力で見抜くものではありません。<span class="marker">「この依頼は必ず別の経路で確かめる」という手順を、会社として先に決めておく</span>ことで防ぎます。</p>
+          <h3 class="article-h3">メール以外の経路で確かめる</h3>
+          <p>依頼の内容を、電話などメール以外の方法で、相手に直接確かめます。このとき使う連絡先は、名刺や社内の取引先台帳など、以前から登録しているものです。<b>依頼のメールに書かれた電話番号は使いません</b>。その番号も、攻撃者が用意したものかもしれないからです。返信で「本当ですか」と尋ねても、乗っ取られたアカウントなら攻撃者が答えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-4　送金に関する社内のルールの例</caption>
+          <thead><tr><th scope="col">ルール</th><th scope="col">防げること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">振込先の変更は、登録済みの連絡先への電話で確かめてから受け付ける</th><td>取引先を装った口座の変更</td></tr>
+          <tr><th scope="row">新しい振込先への送金と高額の送金は、二人以上で確認して承認する</th><td>一人の判断ミスで、そのまま送金されること</td></tr>
+          <tr><th scope="row">経営者からの指示でも、承認の手順は省略しない。経営者自身がこのルールを全社に示す</th><td>「社長の指示だから」と確認を飛ばすこと</td></tr>
+          <tr><th scope="row">業務の連絡を、会社が認めていないSNSや個人の連絡先に移さない</th><td>ニセ社長詐欺のように、記録や確認から外れたやり取り</td></tr>
+          <tr><th scope="row">怪しい依頼は、断っても責められないことを明文化する</th><td>「急ぎ」「極秘」の圧力で、相談できなくなること</td></tr>
+          </tbody></table></div>
+          <p>警察庁も、送金に関するルールの再確認と、手口の社内での共有を対策として挙げています。一人が気付いても、攻撃者は別の社員に同じ手口を試すことがあるからです。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「口座が変わりました」の電話一本</p>
+          <p>第7章の導入で見た、取引先を名乗る振込先の変更の依頼です。経理担当者は、差出人のアドレスも件名も、いつもの請求のやり取りと同じことを確かめました。それでも、口座の変更は大きな話だと考え、名刺にある取引先の担当者の電話番号に電話をかけました。担当者は「口座は変えていない」と驚きました。</p>
+          <p>取引先が調べると、担当者のメールアカウントが乗っ取られ、転送の設定が仕掛けられていました。あおば商事の情報システム担当者は、経理担当者の判断を全社に紹介したうえで、表7-4のルールを社長の名前で定めました。「確かめた人が正しかった」と、経営者が示すことを大切にしたのです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="paid" aria-labelledby="h-paid">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-paid">送金してしまったら</h2></div>
+        <div class="article-content">
+          <p>送金した後で詐欺に気付いた場合は、時間との勝負です。警察庁は、次のような行動を案内しています。</p>
+          <ul class="dot-list">
+          <li><b>すぐに銀行へ連絡する</b>：送金に使った銀行に、送金の取り消しや<strong>組戻し</strong>（振り込んだお金を戻してもらう手続き）を依頼する</li>
+          <li><b>記録を残す</b>：攻撃者のメールを、メールヘッダーも含めて削除せずに保存し、経緯を時系列にまとめる</li>
+          <li><b>取引先にも知らせる</b>：取引先のアカウントが乗っ取られている可能性を伝え、調べてもらう</li>
+          <li><b>警察に相談する</b>：保存したメールなどを持って、警察に通報・相談する</li>
+          </ul>
+          <p>会社では、これらを担当者一人で進めず、決められた窓口と経営者に報告して、会社として判断します。被害に遭ったときの初動は7.11で、組織としての対応の流れは第24章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ビジネスメール詐欺は、取引先や経営者になりすまして、会社のお金を振り込ませる詐欺である</li>
+            <li>振込先の変更、極秘の至急の送金、業務を装ったSNSグループへの誘導などの手口がある</li>
+            <li>取引先のアカウントが乗っ取られていると、本物のアドレスから偽の依頼が届く</li>
+            <li>お金に関わる依頼は、登録済みの連絡先を使い、メール以外の経路で確かめる。メールに書かれた番号は使わない</li>
+            <li>二人以上での承認など、送金のルールを会社として決め、経営者もそれに従う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ビジネスメール詐欺<small>Business Email Compromise：BEC</small></dt><dd>取引先や経営者になりすまして、会社のお金を振り込ませる詐欺。<span class="terms__ref">→ 第16章・第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ニセ社長詐欺</dt><dd>経営者になりすましたメールで、業務を装ってSNSグループを作らせ、送金させる手口。</dd></div>
+            <div class="terms__item"><dt>別の経路での確認</dt><dd>依頼が届いた経路とは別の、以前から登録している連絡先を使って、相手に直接確かめること。</dd></div>
+            <div class="terms__item"><dt>組戻し</dt><dd>振り込んだお金を、銀行を通じて戻してもらう手続き。</dd></div>
+            <div class="terms__item"><dt>アカウントの乗っ取り</dt><dd>攻撃者が他人のアカウントを使える状態になること。本物のアドレスから偽のメールが届く原因になる。<span class="terms__ref">→ 5.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ビジネスメール詐欺のメールは、必ず不審な添付ファイルかリンクを含むため、ウイルス対策ソフトで止められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　文章だけで送金を依頼するものも多く、ウイルス対策ソフトでは止められないことがあります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先から「振込先が変わりました。確認は下記の番号へ」と電話番号付きのメールが届きました。最も適切な確かめ方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>メールに書かれた番号に電話する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>メールに返信して、本当かどうか尋ねる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>名刺や取引先台帳に登録している番号に電話して確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　メールに書かれた番号も、攻撃者が用意したものかもしれません。以前から登録している連絡先を使います。<a href="#defense">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">差出人のアドレスがいつもの取引先と同じなのに、偽の振込先の変更が届くことがある理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>取引先のメールアカウントが乗っ取られ、本物のアカウントから送られている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>メールは送信の途中で必ず書き換えられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>受信した側のパソコンが、アドレスを自動で変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　攻撃者は乗っ取ったアカウントでやり取りを盗み見て、請求の時期に合わせて割り込みます。<a href="#real">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社員に、社長を名乗るメールで「新しいプロジェクト用にSNSのグループを作り、招待用のQRコードを返信してほしい」と届きました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>社長の指示なので、すぐにグループを作って返信する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>返信せず、社内の知っている連絡先で社長本人か窓口に確かめ、報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自分の個人のSNSでグループを作って返信する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　警察庁が注意を呼びかけている「ニセ社長詐欺」の手口です。会社の連絡の仕組みの外に移させようとする依頼は、注意の合図です。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ビジネスメール詐欺を防ぐための社内のルールとして、最も効果が期待できるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>経理担当者に、差出人のアドレスを毎回よく見るよう注意する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社長からの指示だけは、承認の手順を省いて早く処理する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>振込先の変更は登録済みの連絡先で確かめ、新しい振込先への送金は二人以上で承認する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　個人の注意力に頼らず、確かめる手順と承認の仕組みで防ぎます。経営者の指示も例外にしません。<a href="#defense">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>メールのアカウントの乗っ取りへの対応：<a href="ch05-10.html">5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li>組織としてのインシデント対応と、取引先への連絡：第24章「インシデントレスポンス」</li>
+              <li>取引先や委託先と一緒に進めるセキュリティ：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>ビジネスメール詐欺では、差出人の表示を偽ったり、似たアドレスを使ったりする手口が使われます。次の節では、メールの差出人がなぜ偽れるのかと、それを確かめる仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ビジネスメール詐欺に注意！」（警察庁、https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html）：ビジネスメール詐欺の定義、手口、被害に遭ったときの対応（組戻しの依頼、メールヘッダーの保存、警察への相談）、メール以外の方法での確認</li>
+            <li>「法人を対象とした詐欺（ニセ社長詐欺）に注意！」（警察庁 SOS47特殊詐欺対策ページ、2026年2月13日、https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/260213/01.html）：ニセ社長詐欺の手口の流れと対策</li>
+            <li>「ビジネスメール詐欺（BEC）対策」（情報処理推進機構、https://www.ipa.go.jp/security/bec/）</li>
+            <li>「情報セキュリティ10大脅威 2026」（情報処理推進機構、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：組織向けの脅威として「ビジネスメール詐欺」が選ばれていること</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-01.html"><small>PREV</small>7.1 フィッシングメールの見分け方</a>
+          <a class="next" href="ch07-03.html"><small>NEXT</small>7.3 なりすましメール</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

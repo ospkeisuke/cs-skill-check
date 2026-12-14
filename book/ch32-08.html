@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32.8 インシデント対応規程 | 第32章 セキュリティポリシーと規程 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデント対応規程と手引き・プレイブックの役割の違い、規程に書くこと（定義、報告の義務、体制と権限、社外への報告の決定、記録と証拠、社員を調べること、検体を扱わないこと、訓練と見直し）、全員に求める報告、前もって決める権限を学び、あおば商事が第24章の夜の教訓から規程を定める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch32-index.html">第32章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch32-index.html">第32章 セキュリティポリシーと規程</a></li>
+          <li aria-current="page">32.8 インシデント対応規程</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第32章 セキュリティポリシーと規程</span>
+          <span class="article-hero__no">SECTION 32.8</span>
+        </div>
+        <h1 class="article-hero__title">インシデント対応規程</h1>
+        <p class="article-hero__lead">第24章では、インシデントの手引きとプレイブックを作り、表24-38で、規程は「会社としての決まり：定義、責任、権限、報告の義務」を書く文書だと整理しました。この節では、その規程に何を書くかを学びます。手引きが「どう動くか」を書くのに対し、規程は「誰が、何をしなければならず、何を決めてよいか」を会社として約束します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">規程が受け持つこと</a></li>
+            <li><a href="#items">規程に書くこと</a></li>
+            <li><a href="#report">全員に求める報告</a></li>
+            <li><a href="#authority">前もって決める権限</a></li>
+            <li><a href="#aoba">あおば商事のインシデント対応規程</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">規程が受け持つこと</h2></div>
+        <div class="article-content">
+          <p><strong>インシデント対応規程</strong>は、情報セキュリティのインシデントについて、会社としての定義、全員の報告の義務、対応の体制と権限、社外への報告と公表を決める人などを定めた規程です。ISO/IEC 27002:2022は、インシデントの管理の計画と準備（管理策5.24）として、手順と役割と責任を決めておくことを示しています。</p>
+          <p>手引きやプレイブックがあれば、規程は要らないように見えます。しかし、手引きは担当者や相談先が使う、動き方の文書です。次のことは、手引きでは決められません。</p>
+          <ul class="dot-list">
+          <li><b>全員の義務</b>：営業部や経理部の社員にも、気付いたらすぐに報告する義務があること</li>
+          <li><b>前もって与える権限</b>：夜中でも、担当者がアカウントを止め、総務部長が業務を止めてよいこと。止めたことで業務に影響が出ても、決まりに沿った判断であること</li>
+          <li><b>会社として決める人</b>：社外への報告、取引先への連絡、公表を、誰が決めるか</li>
+          <li><b>ほかの規程とのつながり</b>：社員の端末を調べること（32.4）、記録の保管（19.9）、委託先に求めること（第34章）</li>
+          </ul>
+          <p>IPAは、「中小企業の情報セキュリティ対策ガイドライン」第4.0版の付録8として、「中小企業のためのセキュリティインシデント対応の手引き」を公開しています。手引きを作るときの参考になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">規程に書くこと</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表32-17　インシデント対応規程に書く主なこと</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">規程に書く決まり</th><th scope="col">手引きやプレイブックに回すこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的と対象</th><td>何のための規程か。役員、社員、委託先の人が対象</td><td>—</td></tr>
+          <tr><th scope="row">定義</th><td>インシデントと、その疑いの定義。重さの段階を設けること</td><td>重さの段階の表（表24-3）</td></tr>
+          <tr><th scope="row">報告の義務</th><td>疑いでもすぐに報告する。窓口。報告した人の扱い</td><td>窓口の連絡先と時間</td></tr>
+          <tr><th scope="row">体制と権限</th><td>指揮をする人と代わりの人、止める判断をしてよい人</td><td>対応チームの表（表24-6）、連絡先の一覧</td></tr>
+          <tr><th scope="row">社外への報告と公表</th><td>機関への報告、取引先や本人への連絡、公表を決める人</td><td>報告の期限と様式、文のひな形</td></tr>
+          <tr><th scope="row">記録と証拠</th><td>対応の記録と証拠を残すこと、保管の期間と見られる人</td><td>記録の様式、保全の一覧（24.8）</td></tr>
+          <tr><th scope="row">社員を調べること</th><td>端末利用規程の調べる範囲と手続きに従うこと</td><td>—</td></tr>
+          <tr><th scope="row">検体の扱い</th><td>社内で検体を開いたり動かしたりしないこと。渡すときの決まり</td><td>担当者がすることとしないこと（表26-7）</td></tr>
+          <tr><th scope="row">委託先</th><td>委託先にも報告と協力を求めること</td><td>委託先の連絡先、契約の条項（第34章）</td></tr>
+          <tr><th scope="row">訓練と見直し</th><td>訓練を行い、対応の後と年1回見直すこと</td><td>訓練の計画、プレイブックの持ち主と版</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">全員に求める報告</h2></div>
+        <div class="article-content">
+          <p>規程のうち、全社員に最も関わるのは、報告の義務です。インシデントは、多くの場合、社員の「何かおかしい」という気付きから見つかります。規程には、次のことを書きます。</p>
+          <ul class="dot-list">
+          <li><b>疑いの段階で報告する</b>：インシデントかどうかを自分で確かめてから報告するのではなく、疑いの段階で報告する。判断は受けた側が行う</li>
+          <li><b>自分の失敗も報告する</b>：メールの誤送信、不審なリンクを開いた、パスワードを入れてしまった、媒体をなくした、なども報告の対象である</li>
+          <li><b>報告の窓口と手段</b>：昼と夜の窓口。会社のアカウントが使われた疑いがあるときの別の連絡手段</li>
+          <li><b>報告した人の扱い</b>：すぐに報告したことを理由に、不利な扱いをしない</li>
+          </ul>
+          <p>規程に「責めない」と書いても、報告した人が実際に責められれば、次からは報告されません。報告しやすい文化の作り方は、第36章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>間違った報告で担当者の手をわずらわせないよう、インシデントだと確かめてから報告するように決めるのがよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>社員が自分で確かめようとすると、報告が遅れ、ときには証拠を消してしまいます。疑いの段階で報告してもらい、何もなかったときは「何もなかった」と記録して終えます。報告の数が多いことは、気付きが届いている証拠です。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="authority" aria-labelledby="h-authority">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-authority">前もって決める権限</h2></div>
+        <div class="article-content">
+          <p>インシデントの対応で時間がかかるのは、作業よりも判断です。止めると業務に影響が出る判断ほど、誰も決めないまま時間が過ぎます。規程で、<span class="marker">判断の種類ごとに、決めてよい人と、その人につながらないときの代わりの人</span>を決めておきます。</p>
+          <p>大切なのは、権限を前もって与えたことを、規程として社長が承認していることです。夜中に業務を止める判断をした総務部長が、翌朝「なぜ勝手に止めたのか」と問われるのでは、次から誰も止められなくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のインシデント対応規程</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">第24章の夜に、決まっていなかったこと</p>
+          <p>第24章のインシデントの夜、担当者は社員のアカウントを止めましたが、総務部長の夜間の番号を知らず、社長に知らせるか、取引先に今夜知らせるかの決まりがなく、判断を翌朝まで持ち越しました。その後、対応チーム（表24-6）と手引きを作りましたが、権限は手引きの中に書いてあるだけで、規程として承認されていませんでした。</p>
+          <p>担当者は、手引きの中から、会社としての決まりにあたる部分を取り出して規程の本文に移し、手引きには動き方だけを残しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表32-18　あおば商事のインシデント対応規程で決めた権限</caption>
+          <thead><tr><th scope="col">判断</th><th scope="col">決めてよい人</th><th scope="col">つながらないとき</th><th scope="col">関係する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">アカウントを止める</th><td>担当者（総務部長に電話で伝える）</td><td>相談先が知らせに沿って止める</td><td>24.2</td></tr>
+          <tr><th scope="row">端末を隔離する</th><td>担当者。夜間と休日は相談先</td><td>—</td><td>14.3</td></tr>
+          <tr><th scope="row">業務を止める</th><td>社長</td><td>15分つながらなければ総務部長</td><td>24.2</td></tr>
+          <tr><th scope="row">機関への報告と相談</th><td>社長（総務部長が準備）</td><td>総務部長</td><td>24.9</td></tr>
+          <tr><th scope="row">取引先や本人への連絡</th><td>社長の承認で、営業部長と総務部長</td><td>総務部長</td><td>24.10</td></tr>
+          <tr><th scope="row">公表</th><td>社長。取材への最初の答えは総務部長</td><td>総務部長</td><td>24.11</td></tr>
+          <tr><th scope="row">身代金を求められたとき</th><td>会社だけで判断せず、警察と専門の機関に相談する</td><td>—</td><td>24.13</td></tr>
+          </tbody></table></div>
+          <p>報告の義務には、自分の失敗も報告の対象であることと、すぐに報告した人を不利に扱わないことを書きました。基本方針（32.1）の「報告した人を責めない」を、規程の言葉にしたものです。検体の扱いは表26-7を、社員を調べることは端末利用規程の表32-11を参照し、記録は24.8の「インシデントの記録」のフォルダーに残すことにしました。</p>
+          <p>部長会で、営業部長が「取引先への連絡を私が決めてよいのか」と尋ねました。社長は、「連絡するかどうかは私が決める。誰にどう伝えるかは、営業部長と総務部長に任せる」と答え、表の書き方をそのとおりに直しました。規程は社長が承認し、全社員には、報告の義務と窓口を一枚にまとめて伝えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>インシデント対応規程は、会社としての定義、全員の報告の義務、体制と権限、社外への報告と公表を決める人などを定める。動き方は手引きとプレイブックに回す</li>
+            <li>規程が要るのは、全員の義務、前もって与える権限、会社として決める人、ほかの規程とのつながりを、手引きでは決められないから</li>
+            <li>報告は疑いの段階で行い、自分の失敗も対象にする。すぐに報告した人を不利に扱わないと書き、実際にそう扱う</li>
+            <li>判断の種類ごとに、決めてよい人と、つながらないときの代わりの人を決め、経営者が規程として承認する</li>
+            <li>検体の扱い、社員を調べること、記録の保管、委託先への求めは、ほかの規程や表とつなげる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>インシデント対応規程<small>incident response rule</small></dt><dd>インシデントの定義、報告の義務、体制と権限、社外への報告と公表を決める人を定めた規程。<span class="terms__ref">→ 24.14を参照</span></dd></div>
+            <div class="terms__item"><dt>報告の義務</dt><dd>インシデントやその疑い、自分の失敗に気付いた全員が、すぐに報告しなければならないという決まり。<span class="terms__ref">→ 第36章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>前もって与える権限</dt><dd>夜間などでも判断を遅らせないよう、判断の種類ごとに決めてよい人と代わりの人を規程で決めること。<span class="terms__ref">→ 24.2を参照</span></dd></div>
+            <div class="terms__item"><dt>インシデントの管理の計画と準備<small>incident management planning and preparation</small></dt><dd>ISO/IEC 27002の管理策5.24。手順、役割、責任を前もって決めておくこと。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">インシデント対応規程と手引きの違いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>規程は担当者だけが読み、手引きは全社員が読む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>規程は定義、報告の義務、体制と権限などの会社としての決まりで、手引きはどの場面にも共通する動き方や連絡先を書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>規程と手引きは同じものなので、どちらか一つあればよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　表24-38で整理したとおり、規程は会社としての決まりを、手引きは動き方を書きます。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">社員には、インシデントかどうかを自分で確かめてから報告するように決めるのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　自分で確かめようとすると、報告が遅れ、証拠を消すこともあります。疑いの段階で報告してもらいます。<a href="#report">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">判断の種類ごとに、決めてよい人を前もって規程で決めておく理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>担当者の仕事を減らすため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社長が判断しなくて済むようにするため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>夜間や休日に判断する人につながらなくても、決めた人が止める判断を遅らせずに行え、その判断が会社の決まりに沿ったものになるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　止めると業務に影響が出る判断ほど、誰も決めないまま時間が過ぎます。<a href="#authority">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">経理部の社員が、取引先に送るはずのファイルを、別の会社の担当者に送ってしまったことに気付きました。規程に沿った行動として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自分の失敗も報告の対象なので、すぐに報告の窓口に報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>相手が気付かないかもしれないので、しばらく様子を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自分で相手に削除を頼み、誰にも伝えずに済ませる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自分の失敗も報告の対象です。取引先や本人に知らせるかは、規程で決めた人が判断します。<a href="#report">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のインシデント対応規程で、重大なインシデントの夜に社長に15分つながらないとき、業務を止める判断をしてよい人は誰ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>判断は翌朝まで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>総務部長</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>最初に気付いた社員</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　表32-18のとおり、社長に15分つながらなければ総務部長が業務を止める判断まで行えます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>インシデント対応の文書の違い：<a href="ch24-14.html">24.14 プレイブックの作成</a></li>
+              <li>対応体制：<a href="ch24-02.html">24.2 対応体制と役割分担</a></li>
+              <li>準備と手引き：<a href="ch24-03.html">24.3 準備</a></li>
+              <li>報告しやすい文化：第36章「セキュリティ教育と組織文化」</li>
+              <li>委託先での事故：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>どの規程にも、守れない場面があります。次の節では、決まりを守れないときに、黙って破るのではなく、理由と期限と代わりの守りを決めて認める、例外申請の管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ISO/IEC 27002:2022 Information security, cybersecurity and privacy protection — Information security controls」（ISO/IEC、2022年2月、https://www.iso.org/standard/75652.html）：管理策5.24（情報セキュリティインシデント管理の計画と準備）。ISMS.onlineの管理策の一覧（https://www.isms.online/iso-27001/annex-a-2022/）で確認</li>
+            <li>「中小企業の情報セキュリティ対策ガイドライン」（IPA、第4.0版、最終更新日2026年9月30日、https://www.ipa.go.jp/security/guide/sme/about.html）：付録8「中小企業のためのセキュリティインシデント対応の手引き」</li>
+            <li>表32-17、表32-18は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch32-07.html"><small>PREV</small>32.7 外部媒体の利用規程</a>
+          <a class="next" href="ch32-09.html"><small>NEXT</small>32.9 例外申請の管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

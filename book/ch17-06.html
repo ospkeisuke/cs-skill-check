@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.6 シングルサインオン | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="5.9で学んだシングルサインオンを、会社として導入するときの進め方を学びます。SaaSごとにつなぐ前に確かめること、IdPとアプリの二つのセッションと止めたときの残り方、再認証の間隔、つないだ後も残る裏口と、つなげないSaaSの扱いを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.6 シングルサインオン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.6</span>
+        </div>
+        <h1 class="article-hero__title">シングルサインオン</h1>
+        <p class="article-hero__lead">5.9では、シングルサインオンの仕組みと、入口を一つにまとめる利点と集中のリスクを学びました。この節では、利用者の立場から一歩進んで、会社の情報システム担当者として、どのSaaSを、どの順に、何を確かめてつなぐかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">会社にとってのシングルサインオン</a></li>
+            <li><a href="#checklist">つなぐ前に確かめること</a></li>
+            <li><a href="#session">二つのセッション</a></li>
+            <li><a href="#backdoor">裏口と、つなげないSaaS</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">会社にとってのシングルサインオン</h2></div>
+        <div class="article-content">
+          <p>5.9のとおり、<strong>シングルサインオン</strong>（Single Sign-On：SSO）は、ログインの確認をIdPに任せ、一度のログインで複数のサービスを使えるようにする仕組みです。会社にとっての大きな利点は、社員のパスワードが減ることだけではありません。</p>
+          <ul class="dot-list">
+          <li><b>守りを一か所で決められる</b>：多要素認証、フィッシング耐性のある方式、端末の条件（17.9）を、IdPで全SaaSにまとめて求められる</li>
+          <li><b>止めるのが一か所で済む</b>：退職のときに、IdPでアカウントを止めれば、つながるSaaSに新しくログインできなくなる（17.11）</li>
+          <li><b>記録が一か所に集まる</b>：誰が、いつ、どこから、どのSaaSにログインしたかを、IdPで確かめられる</li>
+          </ul>
+          <p>その一方で、5.9の表5-18で見た集中のリスクは、会社では一層大きくなります。IdPと、その管理者（17.5）、連携の設定（17.7）が、会社全体の鍵になるからです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="checklist" aria-labelledby="h-checklist">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-checklist">つなぐ前に確かめること</h2></div>
+        <div class="article-content">
+          <p>SaaSをIdPにつなぐ前に、SaaSごとに次のことを確かめます。5.9のCASEでは、使っているSaaSの一覧を作るところまで進めました。ここでは、その一覧に欄を足していきます。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-12　SaaSをシングルサインオンにつなぐ前の確認表</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">対応する方式（SAML、OpenID Connect）</th><td>IdPとの受け渡しの方式を決める（17.8）。料金のプランによって使えないことがある</td></tr>
+          <tr><th scope="row">アカウントを自動で作り、止められるか（SCIMなど）</th><td>ログインはIdPで止まっても、SaaSのアカウントが残ると、裏口や費用の無駄になる（17.2）</td></tr>
+          <tr><th scope="row">パスワードだけで入れる入口を止められるか</th><td>つないだ後もSaaSのパスワードで入れると、IdPの守りを通らない裏口になる（5.9）</td></tr>
+          <tr><th scope="row">SaaSの側の緊急用の管理者</th><td>IdPが止まったときに、SaaSの設定を直せる管理者を、IdPを通さずに残すか。残すなら強く認証し、人数を絞る（17.5）</td></tr>
+          <tr><th scope="row">セッションの長さと、止めたときの扱い</th><td>IdPでアカウントを止めても、SaaSのセッションがどれだけ残るか（Section 03）</td></tr>
+          <tr><th scope="row">IdPから受け取る属性と、SaaSの役割</th><td>グループや所属を、SaaSのどの役割に結びつけるか（17.3）</td></tr>
+          <tr><th scope="row">ログインの記録</th><td>SaaSの側の記録と、IdPの記録をどう見比べるか（第23章）</td></tr>
+          </tbody></table></div>
+          <p>つなぐ順は、<b>情報の重要さ</b>と<b>使う人の多さ</b>で決めます。顧客の情報を持つSaaSや、全社員が使うSaaSを先にし、試しの部署で確かめてから全社に広げます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="session" aria-labelledby="h-session">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-session">二つのセッション</h2></div>
+        <div class="article-content">
+          <p>シングルサインオンでは、セッションが二層になります。利用者がIdPにログインして始まる<b>IdPのセッション</b>と、各SaaSがIdPの証明を受け取って始める<b>アプリのセッション</b>です（4.4）。</p>
+          <figure class="figure">
+          <figcaption><span>図17-3</span>IdPのセッションと、アプリのセッション</figcaption>
+          <pre class="code"><code> [User] --(1) sign in--> [IdP]  ... IdP session (e.g. 8 hours)
+                            |
+                            +--(2) assertion--> [SaaS A]  ... app session A
+                            +--(2) assertion--> [SaaS B]  ... app session B
+
+ When the account is disabled at the IdP:
+   - new sign-ins to A and B: blocked
+   - app sessions already started: may continue until they expire
+     (unless the SaaS checks again or the session is revoked)</code></pre>
+          <p class="figure__note">IdPでアカウントを止めると、新しいログインは止まります。すでに始まっているアプリのセッションは、SaaSがもう一度確かめるか、セッションを無効にするまで、残ることがあります。</p>
+          </figure>
+          <p>5.9で「IdPでアカウントを止めても、各サービスのセッションがすぐには切れない場合がある」と学んだのは、このためです。退職や乗っ取りのときは、IdPでアカウントを止めるのに加えて、<span class="marker">IdPとつながるSaaSのセッションを無効にする操作</span>を手順に入れます（17.11）。止めたことをすぐに各サービスに伝える仕組みは、17.12で学びます。</p>
+          <p>セッションの長さは、使いやすさと守りの釣り合いで決めます。NISTのSP 800-63B-4（2025年7月）は、多要素認証の段階（AAL2）では、ログインからの全体の期限をおおむね24時間以内、操作がないときの期限をおおむね1時間以内にすることを勧めています。ただし、これは米国の政府機関向けの指針の値で、会社では、扱う情報の重要さに合わせて決めます。11.7では、顧客管理のクラウドサービスのログインしたままの期間を7日に短くし、一括の書き出しの前に再認証を求めました。重要な操作の前の再認証は、17.9で扱います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="backdoor" aria-labelledby="h-backdoor">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-backdoor">裏口と、つなげないSaaS</h2></div>
+        <div class="article-content">
+          <p>つないだ後に、最も多く残る問題が<b>裏口</b>です。SaaSによっては、シングルサインオンを有効にしても、元のIDとパスワードでのログインや、メールのアプリなどの古い入口（16.2）が残ります。裏口から入られると、IdPの多要素認証や端末の条件を通りません。</p>
+          <ul class="dot-list">
+          <li>つないだ後に、SaaSの設定で、パスワードだけのログインを止められるかを確かめる</li>
+          <li>止められない場合は、SaaSの側のパスワードを、利用者が知らない長いものにして、多要素認証も設定する</li>
+          <li>SaaSの側に残した緊急用の管理者は、使ったら知らせが届くようにする</li>
+          </ul>
+          <p>どうしてもつなげないSaaSもあります。対応していない、上位の料金のプランでしか使えない、といった理由です。その場合は、SaaSごとに多要素認証を設定し、17.2の手作業の一覧に残し、17.10の見直しの対象にします。<b>つなげないSaaSを一覧で見えるようにしておくこと</b>が、シングルサインオンを入れた後の抜けを防ぎます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>シングルサインオンにつないだSaaSは、IdPでアカウントを止めれば、それで退職の手続きは終わる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>アプリのセッション、SaaSの側のアカウントとパスワードの裏口、連携アプリに渡したトークン（17.8）が残ることがあります。IdPで止めることに加えて、セッションの無効化と、SaaSの側のアカウントの停止を手順に入れます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">顧客管理から順に、つなぐ</p>
+          <p>情報システム担当者は、5.9で作ったSaaSの一覧に、表17-12の欄を足して確かめました。顧客管理、受注管理、勤怠管理、ファイル共有のクラウドサービスは、SAMLかOpenID Connectに対応し、SCIMでアカウントを自動で作り、止められました。名刺管理のサービスは、シングルサインオンが上位の料金のプランだけでした。</p>
+          <p>担当者は、顧客の情報を持つ顧客管理のクラウドサービスから始め、営業部の一つの課で2週間試しました。試しの間に、営業所の共用の端末で、ログインしたままのブラウザーから別の社員が使える状態になっていたことがわかり、共用の端末では、ブラウザーを閉じるとIdPのセッションが終わる設定にしました。顧客管理のサービスでは、つないだ後に、元のパスワードでのログインを止め、サービスの側の緊急用の管理者を1つだけ残して、セキュリティキーで守りました。</p>
+          <p>受注管理、勤怠管理、ファイル共有を順につないだ後、名刺管理のサービスは、費用と比べて、今はつながずに多要素認証を設定し、手作業の一覧に残すことにしました。顧客の連絡先を含むため、次の契約の更新のときに、上位のプランへの切り替えを改めて判断します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>会社にとってのシングルサインオンの利点は、守りを一か所で決め、一か所で止め、記録が一か所に集まること。IdPと管理者と連携の設定が会社全体の鍵になる</li>
+            <li>つなぐ前に、方式、自動で作り止める仕組み、裏口、SaaSの側の緊急用の管理者、セッション、属性と役割、記録を確かめる</li>
+            <li>セッションは、IdPのセッションとアプリのセッションの二層。IdPで止めても、始まっているアプリのセッションは残ることがある</li>
+            <li>セッションの長さは扱う情報の重要さで決め、重要な操作の前には再認証を求める</li>
+            <li>つないだ後も裏口が残らないかを確かめ、つなげないSaaSは一覧に残して見直しの対象にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>シングルサインオン<small>Single Sign-On：SSO</small></dt><dd>ログインの確認をIdPに任せ、一度のログインで複数のサービスを使えるようにする仕組み。</dd></div>
+            <div class="terms__item"><dt>IdPのセッション</dt><dd>利用者がIdPにログインして始まるセッション。これがあると、ほかのサービスにログインの確認なしで入れる。</dd></div>
+            <div class="terms__item"><dt>アプリのセッション</dt><dd>各サービスがIdPの証明を受け取って始めるセッション。IdPで止めても、すぐには切れないことがある。<span class="terms__ref">→ 17.12で詳しく</span></dd></div>
+            <div class="terms__item"><dt>裏口</dt><dd>シングルサインオンにつないだ後もサービスに残る、パスワードだけで入れる別の入口。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社がシングルサインオンを入れる利点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>多要素認証や端末の条件を、IdPで全SaaSにまとめて求められる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>IdPの管理者のアカウントを守る必要がなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>各SaaSの役割の設定が要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　守りを一か所で決められる一方、IdPと管理者は会社全体の鍵になります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SaaSをシングルサインオンにつなぐ前に確かめることとして、適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>つないだ後も、パスワードだけで入れる入口が残らないか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>アカウントを自動で作ったり止めたりできるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>社員がそのSaaSで使っているパスワードの文字の種類</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確かめるのは、方式、自動で作り止める仕組み、裏口、緊急用の管理者、セッション、属性と役割、記録です。<a href="#checklist">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">IdPでアカウントを止めると、つながるSaaSで始まっているセッションも、必ずその瞬間に終わる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　始まっているアプリのセッションは、SaaSがもう一度確かめるか、無効にするまで残ることがあります。<a href="#session">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">名刺管理のサービスは、シングルサインオンが上位の料金のプランでしか使えません。今はつながないと決めたときの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>つながないサービスなので、退職のときに止める必要はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サービスごとに多要素認証を設定し、手作業で止める一覧と見直しの対象に残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員全員で一つのアカウントを使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　つなげないサービスを一覧で見えるようにしておくことが、抜けを防ぎます。<a href="#backdoor">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>シングルサインオンの仕組みと、集中のリスク：<a href="ch05-09.html">5.9 シングルサインオン</a></li>
+              <li>セッションの作り方：第20章「安全な設計と開発」</li>
+              <li>IdPのログインの記録の監視：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>シングルサインオンは、IdPとSaaSが互いを信頼することで成り立っています。次の節では、別々に運営される仕組みの間で信頼を結ぶID連携と、その信頼そのものを守る方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-63B-4 Digital Identity Guidelines: Authentication and Authenticator Management」（NIST、2025年7月、https://pages.nist.gov/800-63-4/sp800-63b.html）：再認証の全体の期限と操作がないときの期限（AAL1は30日以内、AAL2は24時間以内と1時間以内、AAL3は12時間以内と15分以内）</li>
+            <li>「SP 800-63C-4 Digital Identity Guidelines: Federation and Assertions」（NIST、2025年7月、https://pages.nist.gov/800-63-4/sp800-63c.html）：IdPがアサーションを作ってRPに渡すこと、ログインがセッションを始めること</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-05.html"><small>PREV</small>17.5 特権アクセス管理</a>
+          <a class="next" href="ch17-07.html"><small>NEXT</small>17.7 ID連携</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第26章 マルウェア解析とリバースエンジニアリング | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="静的解析と動的解析、安全な解析環境、ファイル形式、文字列・ハッシュ・メタデータ、サンドボックス、プロセスと通信の観察、アセンブリ言語とデバッガーの基礎、難読化とパッキング、IOCの作成と検知ルールへの反映を、守る側の視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+            <li aria-current="page">第26章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第6部 監視・検知・インシデント対応</span>
+          <span class="ch-hero__chapter">CHAPTER 26</span>
+        </div>
+        <h1 class="ch-hero__title">マルウェア解析とリバースエンジニアリング</h1>
+        <p class="ch-hero__lead">第25章では、マルウェアが見つかった端末で何が起きたかを、写しと記録から明らかにし、取り出したプログラムを解析の担当に渡して、その結果で範囲を確かめ直しました。この章では、解析の担当が、そのプログラムを安全に調べ、何ができるかと、どう見分けるかを明らかにする方法を学びます。動かさずに調べる方法と動かして調べる方法、そのための隔離した環境、ファイルの形式と表面の手がかり、動きの観察、命令を読む基礎、中身を隠す加工、そして解析の結果を、次に気付くための印と規則に変えるまでを扱います。この章の目的は、読者が自分でマルウェアを解析できるようになることではありません。解析の結果を読み、守りに生かせるようになることです。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「次は担当者が、仮想マシンで動かしてみればいい」</h2>
+          <p>営業所のパソコンの遠隔操作のインシデント（第25章）から数週間後、あおば商事の四半期ごとの見直しの日に、相談先のセキュリティ会社から、マルウェアの解析の担当が書いた「解析報告書」の最終版が届きました。25.9で調査に使った3日後の結果を、検体の形式、表面の手がかり、隔離した環境での動き、命令を読んでわかった機能、IOCの一覧の順にまとめたものでした。</p>
+          <p>報告書をめくりながら、社長は言いました。「検体のハッシュ値は、EDRの止める一覧に入れたんだろう。それなら、同じものはもう入ってこない。解析に3日もかけて、わかったのは通信先の名前くらいじゃないか。次からは、担当者が自分のパソコンに仮想マシンを作って、届いた怪しいファイルを動かしてみればいい。そのほうが早いし、安上がりだ」。</p>
+          <p>情報システム担当者は、報告書の「パッキングされている」「解析の環境かどうかを確かめる処理がある」「ブラウザーのログインの情報を集める機能がある」という言葉の意味を、まだ自分の言葉で説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>見つかったマルウェアを、安全に調べて、何ができるかを確かめ、その結果を、同じ攻撃や形を変えた攻撃に気付くための印と規則に変えるには、誰が、どこで、何を、どの順に調べ、どう書き残し、どう守りに戻せばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>動かさずに調べる静的解析と、動かして調べる動的解析の違い、進める順番、解析で答える問いを説明できる</li>
+            <li>安全な解析環境の条件と、検体の扱い、法令と規程の注意を説明し、業務の端末で検体を動かしてはいけない理由を説明できる</li>
+            <li>ファイル形式、文字列・ハッシュ・メタデータ、サンドボックス、プロセスと通信の観察から、わかることとわからないことを区別できる</li>
+            <li>アセンブリ言語、デバッガー、難読化とパッキングの基本を知り、解析報告書の言葉を読み取れる</li>
+            <li>解析の結果から、確かさと期限を付けたIOCと振る舞いの説明を作り、YARAやSigmaなどの検知ルールに反映して、安全に確かめられる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-04.html">第2章 2.4 プロセスとサービス</a></li>
+              <li><a href="ch02-05.html">第2章 2.5 ファイルとディレクトリ</a></li>
+              <li><a href="ch02-08.html">第2章 2.8 仮想化とコンテナ</a></li>
+              <li><a href="ch08-05.html">第8章 8.5 ハッシュ関数</a></li>
+              <li><a href="ch10-13.html">第10章 10.13 マルウェア解析の概要</a></li>
+              <li><a href="ch14-03.html">第14章 14.3 EPP・EDR・XDR</a></li>
+              <li><a href="ch16-07.html">第16章 16.7 添付ファイル対策</a></li>
+              <li><a href="ch23-07.html">第23章 23.7 検知ルール</a></li>
+              <li><a href="ch23-10.html">第23章 23.10 脅威インテリジェンス</a></li>
+              <li><a href="ch25-05.html">第25章 25.5 メモリフォレンジック</a></li>
+              <li><a href="ch25-09.html">第25章 25.9 マルウェア解析との連携</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch26-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">静的解析と動的解析</span><span class="lesson__desc">解析で答える問い、動かさずに調べる方法と動かして調べる方法の違い、進める順番と止めどき、解析報告書に書かれることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">安全な解析環境</span><span class="lesson__desc">解析の環境を業務から分ける理由と条件、仮想マシンの限界、検体の受け取りから廃棄までの扱い、法令と規程の注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ファイル形式の理解</span><span class="lesson__desc">拡張子ではなく中身で種類を見分ける方法、Windowsのプログラムの形式（PE）の主な部分、文書やスクリプトなどの形式を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">文字列・ハッシュ・メタデータ</span><span class="lesson__desc">ハッシュ値の種類と照らし方、文字列から読み取れる手がかり、署名や時刻などのメタデータと、その限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">サンドボックス</span><span class="lesson__desc">隔離した環境で自動で動かして記録する仕組み、報告の読み方、解析の環境に気付いて動きを変えるマルウェアへの備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">プロセスと通信の観察</span><span class="lesson__desc">プロセス、ファイル、登録、居座りの仕掛け、通信を観察する方法と、本物の相手につながずに通信を確かめる工夫を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">アセンブリ言語の基礎</span><span class="lesson__desc">機械語とアセンブリ言語、レジスタとスタック、よく見る命令、関数の呼び出しの読み方を、解析報告書を読むのに必要な範囲で学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">デバッガーの基礎</span><span class="lesson__desc">プログラムを止めながら中を確かめるデバッガーの基本の操作、ブレークポイントの種類、デバッガーに気付く仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">難読化とパッキング</span><span class="lesson__desc">中身を読みにくくする加工と、プログラムを包み直す加工の見分け方、中身を取り出す考え方、ハッシュ値が変わる理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">IOCの作成</span><span class="lesson__desc">解析の結果を、確かさ、期限、使う場所を付けたIOCと、ATT&amp;CKで表した振る舞いの説明にまとめる方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch26-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">検知ルールへの反映</span><span class="lesson__desc">IOCと振る舞いを、DNSフィルタリング、EDR、SIEMに反映する方法、YARAとSigmaの書き方、安全な確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch26-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第26章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-summary.html"><small>PREV</small>第25章 章末</a>
+          <a class="next" href="ch26-01.html"><small>NEXT</small>26.1 静的解析と動的解析</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

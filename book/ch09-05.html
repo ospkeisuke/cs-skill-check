@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.5 サプライチェーン攻撃 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="狙う組織が使う製品やサービス、取引先や委託先の弱いところを足がかりにするサプライチェーン攻撃の三つの道筋、自社が被害者にも踏み台にもなること、信頼している相手との間に確かめる仕組みを置く方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.5 サプライチェーン攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.5</span>
+        </div>
+        <h1 class="article-hero__title">サプライチェーン攻撃</h1>
+        <p class="article-hero__lead">守りの固い組織を直接攻めるのは、攻撃者にとっても手間がかかります。そこで、その組織が信頼して使っている製品やサービス、つながりのある取引先や委託先から入り込む方法がとられます。この節では、サプライチェーン攻撃の道筋を整理し、あおば商事が「守られる側」であると同時に「足がかりにされる側」でもあることを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">サプライチェーン攻撃とは</a></li>
+            <li><a href="#types">三つの道筋</a></li>
+            <li><a href="#both">守られる側でもあり、足がかりにもなる</a></li>
+            <li><a href="#defense">信頼の上に、確かめる仕組みを置く</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">サプライチェーン攻撃とは</h2></div>
+        <div class="article-content">
+          <p><strong>サプライチェーン</strong>は、もともと、原材料の調達から製品が届くまでの、企業どうしのつながりを指す言葉です。ITでは、組織が使うソフトウェア、クラウドサービス、機器の保守、業務の委託など、外部の製品やサービスとのつながり全体を指します。</p>
+          <p><strong>サプライチェーン攻撃</strong>は、本当の狙いの組織を直接攻めるのではなく、その組織が使う製品やサービスのつながりの中の弱いところを突いて、入り込む攻撃です。IPAの「情報セキュリティ10大脅威 2026」の組織向けの脅威では、「サプライチェーンや委託先を狙った攻撃」が2位に選ばれています。</p>
+          <p>この攻撃の特徴は、<span class="marker">信頼している相手から、正規の経路を通ってやって来る</span>ことです。信頼しているほど、確かめずに受け入れやすく、気付きにくくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">三つの道筋</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表9-9　サプライチェーン攻撃の三つの道筋</caption>
+          <thead><tr><th scope="col">道筋</th><th scope="col">内容</th><th scope="col">あおば商事に当てはめた例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">取引先・委託先を経由する</th><td>委託先が持つ接続や権限、委託先のアカウントを乗っ取って、信頼関係を通って入る。委託先には、管理のために強い権限が与えられていることが多い</td><td>保守業者の遠隔接続（<a href="ch03-07.html#scan">3.7</a>）、制作会社が使うWebサイトの管理画面（<a href="ch04-10.html#answer">4.10</a>）、乗っ取られた取引先のメール（<a href="ch07-02.html#real">7.2</a>）</td></tr>
+          <tr><th scope="row">ソフトウェアや更新の仕組みを経由する</th><td>正規のソフトウェアの更新や配布の仕組み、開発の環境、多くのソフトウェアが使うオープンソースの部品に、不正なコードを紛れ込ませる</td><td>社員の端末に入れている業務用のソフトウェア、自社のWebサイトが読み込む外部のJavaScript（<a href="ch04-01.html#thirdparty">4.1</a>）</td></tr>
+          <tr><th scope="row">サービスを経由する</th><td>多くの組織が使うクラウドサービスやITの運用代行の側が侵入され、そこを使う多くの利用者に同時に被害が広がる</td><td>顧客管理と受注管理のSaaS、勤怠管理のSaaS</td></tr>
+          </tbody></table></div>
+          <p>二つ目の道筋では、攻撃者が、改ざんしたソフトウェアを多くの利用者に配ったうえで、その中から狙いの組織だけに次の攻撃を進めることがあります。正規の更新として届くため、利用者の側で見分けることは困難です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="both" aria-labelledby="h-both">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-both">守られる側でもあり、足がかりにもなる</h2></div>
+        <div class="article-content">
+          <p>サプライチェーンは、一方通行ではありません。あおば商事は、SaaSの事業者、制作会社、保守業者を頼る側であると同時に、大口の取引先にとっては、商品を納める取引先の一社です。</p>
+          <p>大きな組織への攻撃が難しいとき、攻撃者は、その組織とつながりのある、守りが比較的弱い組織を先に狙うことがあります。取引先どうしのメールのやり取りや、取引先のシステムへの接続は、攻撃者にとって間接的な入口になります。<span class="marker">自社が被害に遭うだけでなく、取引先への攻撃の足がかりにされるおそれがある</span>のです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>自社がしっかり対策していれば、委託先や取引先の対策は自社には関係ない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>委託先の接続や、取引先とのやり取りは、自社への入口になります。また、自社の弱さが、取引先への入口になることもあります。4.9で学んだように、委託先に任せた部分も、契約と確認で守ります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defense" aria-labelledby="h-defense">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defense">信頼の上に、確かめる仕組みを置く</h2></div>
+        <div class="article-content">
+          <p>取引先や委託先との信頼関係をなくすことはできません。大切なのは、信頼している相手との間にも、確かめる仕組みを置くことです。1.9で学んだゼロトラストの考え方は、ここでも役立ちます。</p>
+          <ul class="dot-list">
+          <li><b>つながりの一覧を作る</b>：どの委託先が、どのシステムに、どの方法で接続でき、どんな権限を持っているかを書き出す</li>
+          <li><b>接続を必要なときだけにする</b>：委託先の遠隔接続は、作業の期間だけ有効にし、多要素認証を使う</li>
+          <li><b>アカウントを個人ごとにする</b>：委託先の担当者ごとにアカウントを分け、担当者が替わったら知らせてもらう</li>
+          <li><b>契約で決める</b>：守る内容、事故が起きたときの連絡、契約が終わるときのデータの扱いを決める（4.9）</li>
+          <li><b>正規の経路から更新する</b>：ソフトウェアは公式の配布元から入れ、署名を確かめる仕組みを使う（8.6）</li>
+          <li><b>使っている部品を把握する</b>：自社のWebサイトが読み込む外部の部品を、制作会社と一緒に一覧にする</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">取引先から届いた質問票</p>
+          <p>あおば商事に、大口の取引先から、セキュリティの取り組みについての質問票が届きました。委託先の管理や、退職者のアカウントの扱いなどを尋ねるものでした。取引先の担当者は、「取引先を経由した攻撃が増えているので、すべての取引先にお願いしています」と話していました。</p>
+          <p>情報システム担当者は、回答の準備のために、委託先の接続とアカウントの一覧を作りました。すると、Webサイトの管理画面に、制作会社のすでに退職した担当者のアカウントが残っていることがわかりました。担当者は、制作会社と確かめてそのアカウントを削除し、制作会社の担当者が替わるときは知らせてもらう取り決めを結びました。</p>
+          <p>質問票には、見つかったことと直したことも含めて、ありのままに回答しました。取引先からは、改善を続ける姿勢を評価する返事がありました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>サプライチェーン攻撃は、狙う組織が使う製品やサービス、取引先や委託先の弱いところを突いて入り込む攻撃である</li>
+            <li>道筋には、取引先・委託先を経由するもの、ソフトウェアや更新の仕組みを経由するもの、サービスを経由するものがある</li>
+            <li>信頼している相手から正規の経路を通って来るため、気付きにくい</li>
+            <li>自社は被害者になるだけでなく、取引先への攻撃の足がかりにもされうる</li>
+            <li>つながりの一覧、必要なときだけの接続、個人ごとのアカウント、契約、正規の経路からの更新で、信頼の上に確かめる仕組みを置く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>サプライチェーン攻撃<small>supply chain attack</small></dt><dd>狙う組織が使う製品やサービスのつながりの中の弱いところを突いて、入り込む攻撃。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>委託先</dt><dd>組織が業務の一部を任せている外部の企業。管理のための強い権限を持つことがある。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>信頼関係の悪用</dt><dd>取引先や委託先に与えている接続や権限を、攻撃者が乗っ取って使うこと。</dd></div>
+            <div class="terms__item"><dt>ソフトウェアサプライチェーン</dt><dd>ソフトウェアが作られ、部品が集められ、配布されて届くまでのつながり。<span class="terms__ref">→ 第20章・第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>質問票</dt><dd>取引先や委託先のセキュリティの取り組みを確かめるための、質問の一覧。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サプライチェーン攻撃の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>狙う組織が使う製品やサービス、取引先や委託先の弱いところを突いて入り込む攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>物流の倉庫に忍び込んで、商品を盗む攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>不特定多数に同じメールを送る攻撃</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　信頼している相手から、正規の経路を通ってやって来るのが特徴です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の例と、サプライチェーン攻撃の道筋の組み合わせとして、正しいものはどれですか。<br>① 保守業者の遠隔接続のアカウントが乗っ取られる　② 正規のソフトウェアの更新に不正なコードが混ぜられる　③ 多くの会社が使うクラウドサービスの側が侵入される</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① サービスを経由　② 取引先・委託先を経由　③ ソフトウェアを経由</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① ソフトウェアを経由　② サービスを経由　③ 取引先・委託先を経由</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 取引先・委託先を経由　② ソフトウェアを経由　③ サービスを経由</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　三つの道筋は、どれも信頼しているつながりを通って入ってきます。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">自社がしっかり対策していれば、委託先や取引先の対策は自社には関係ない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　委託先の接続は自社への入口になり、自社の弱さは取引先への入口になります。<a href="#both">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のWebサイトの管理画面に、制作会社の退職した担当者のアカウントが残っていることがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>制作会社のアカウントなので、あおば商事は何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>制作会社と確かめて削除し、担当者が替わるときは知らせてもらう取り決めを結ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>管理画面のパスワードを全員で共有する一つのアカウントにまとめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　委託先のアカウントは個人ごとに分け、担当者が替わったら知らせてもらいます。管理画面のアカウントは、あおば商事が守るものでした（4.10）。<a href="#defense">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>委託先の管理と、取引先から求められる確認：第34章「サードパーティーとサプライチェーン」</li>
+              <li>ソフトウェアの部品の把握とソフトウェアサプライチェーン：第20章「安全な設計と開発」、第21章「DevSecOps」</li>
+            </ul>
+            <p>サプライチェーン攻撃では、外の組織に与えた信頼が悪用されました。次の節では、組織の内部の人が、与えられた権限を不正に使う内部不正を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「情報セキュリティ10大脅威 2026」（独立行政法人情報処理推進機構（IPA）、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：組織向けの脅威の2位「サプライチェーンや委託先を狙った攻撃」</li>
+            <li>「supply chain attack」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/supply_chain_attack）：サプライチェーン攻撃の定義（CNSSI 4009-2022による）</li>
+            <li>「Supply Chain Compromise, Technique T1195」「Trusted Relationship, Technique T1199」（MITRE ATT&amp;CK v20、https://attack.mitre.org/techniques/T1195/ 、https://attack.mitre.org/techniques/T1199/）：更新や配布の仕組み、オープンソースの部品の改ざん、狙いの組織だけに次の攻撃を進めること、委託先の接続と権限の悪用</li>
+            <li>「An introduction to the cyber threat environment」（Canadian Centre for Cyber Security、2022年、https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment）：組織間の信頼と情報の流れが、第三者を経由した間接的な入口になること</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-04.html"><small>PREV</small>9.4 標的型攻撃</a>
+          <a class="next" href="ch09-06.html"><small>NEXT</small>9.6 内部不正</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

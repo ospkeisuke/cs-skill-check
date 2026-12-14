@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドで利用者が守るものを、どう決め、保ち、何かあったときにどう動くかを学びます。責任分界、クラウドIAM、ストレージの公開設定、ネットワーク設定、暗号化と鍵管理、ログと監視、シークレット管理、CSPM・CWPP・CNAPP、SaaSのセキュリティ、マルチクラウド環境、設定ミスへの対応、クラウドインシデント対応の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+            <li aria-current="page">第18章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第4部 防御技術を身につける</span>
+          <span class="ch-hero__chapter">CHAPTER 18</span>
+        </div>
+        <h1 class="ch-hero__title">クラウドセキュリティ</h1>
+        <p class="ch-hero__lead">第4章では、クラウドを守る責任を事業者と利用者で分け合う共有責任モデルを学びました。第17章では、社員がSaaSに入る入口と権限を整えました。この章では、利用者の側に残る仕事を一つずつ具体的にします。クラウドのアカウントを誰が持ち、中のリソースに誰が何をでき、どこまで届き、データと鍵をどう守り、何が記録され、設定をどう保ち、事故のときにどう動くかを学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「大手のクラウドなんだから、危ない設定なら止めてくれるだろう？」</h2>
+          <p>あおば商事では、13.11で決めた四半期ごとの相談先のセキュリティ会社との見直しで、今回はクラウドを取り上げました。17.12で書き出した「まだ足りないこと」には、クラウドの中の人以外のIDの権限が残っていました。12.13で公開を1か月遅らせたWebサイトのリニューアルも、制作会社が契約したクラウドで動き始めていました。</p>
+          <p>相談先と制作会社の画面を一緒に確かめると、Webサイトが動くクラウドのアカウントは制作会社の名前で契約され、最上位の管理者には多要素認証がありませんでした。開発のときに作られた検証用の保存先が誰でも読める設定のまま残り、取引先から届いた本物の図面が入っていました。Webアプリのサーバーの権限は、ほかの権限まで付け替えられるほど広く、管理者の鍵が設定ファイルに書かれ、操作の記録は90日で消える初めの状態のままでした。SaaSの側では、ファイル共有のサービスに「リンクを知っている全員」の共有が300以上あり、営業部の社員が、会社が知らない無料のサービスに、展示会の来場者の名刺の情報を入れていました。</p>
+          <p>担当者が報告すると、社長は言いました。「大手のクラウドを使っているんだから、危ない設定になっていたら、事業者が止めるか、教えてくれるはずだろう。いっそ、ファイルサーバーも全部クラウドに移せば、安全になるんじゃないか」。</p>
+          <p class="question"><small>この章の問い</small>クラウドで、利用者が守らなければならないものは何でしょうか。設定がすぐに変わり、いくつものサービスにまたがる中で、それをどう保ち、何かあったときにどう気付き、どう動けばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>クラウドの責任分界を、委託先を含めた作業の分担表と、アカウントの持ち主と最上位の管理者の守り方に落とし込める</li>
+            <li>クラウドIAMとシークレットの仕組みと、人やサーバーに一時的な認証情報を使わせる理由を説明できる</li>
+            <li>保存先の公開設定、クラウドの中のネットワーク、暗号化と鍵の持ち方の要点と、よくある誤りを説明できる</li>
+            <li>クラウドとSaaSの記録の種類と初めの状態、設定を自動で確かめるCSPM・CWPP・CNAPP・SSPMの役割を説明できる</li>
+            <li>複数のクラウドのそろえ方と、設定の誤りやクラウドの事故が見つかったときの手順を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch04-07.html">第4章 4.7 クラウドサービスとは何か</a></li>
+              <li><a href="ch04-08.html">第4章 4.8 IaaS・PaaS・SaaS</a></li>
+              <li><a href="ch04-09.html">第4章 4.9 共有責任モデル</a></li>
+              <li><a href="ch04-10.html">第4章 4.10 オンプレミスとクラウドの違い</a></li>
+              <li><a href="ch08-11.html">第8章 8.11 暗号鍵の管理</a></li>
+              <li><a href="ch12-11.html">第12章 12.11 サーバーサイドリクエストフォージェリ</a></li>
+              <li><a href="ch13-03.html">第13章 13.3 設定ミス</a></li>
+              <li><a href="ch14-09.html">第14章 14.9 セキュリティベースライン</a></li>
+              <li><a href="ch15-03.html">第15章 15.3 ファイアウォール</a></li>
+              <li><a href="ch15-10.html">第15章 15.10 SASE・SSE</a></li>
+              <li><a href="ch17-04.html">第17章 17.4 最小権限の原則</a></li>
+              <li><a href="ch17-05.html">第17章 17.5 特権アクセス管理</a></li>
+              <li><a href="ch17-07.html">第17章 17.7 ID連携</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch18-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">クラウドにおける責任分界</span><span class="lesson__desc">サービスごとに違う分界、CSAの2026年の調査、委託先を含めた三者の分担表、クラウドのアカウントの持ち主と最上位の管理者の守り方を学び、章全体の地図を作ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">クラウドIAM</span><span class="lesson__desc">誰が・何に・何をのポリシー、明示的な拒否、階層とガードレール、人とサーバーに一時的な認証情報を使わせる役割を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ストレージの公開設定</span><span class="lesson__desc">保存先や共有のリンクが誰でも読めるようになる道、初めは閉じている設定と上の段階での公開の禁止、読まれたかどうかが記録に残らない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">ネットワーク設定</span><span class="lesson__desc">仮想のネットワークとサブネット、セキュリティグループとネットワークACL、管理の通り道を開けない方法、外へ出る通信と通信の記録を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">暗号化と鍵管理</span><span class="lesson__desc">保存時の暗号化が守るものと守らないもの、鍵の持ち方、エンベロープ暗号化、鍵の権限の分離と取り消せない削除を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ログと監視</span><span class="lesson__desc">クラウドとSaaSの記録の種類と初めの状態、記録を止められない・消されない形で残す方法、知らせを出す操作を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">シークレット管理</span><span class="lesson__desc">シークレットが散らばる場所、持たずに済ませる方法、保管庫に集める方法、入れ替えと取り消しの考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">CSPM・CWPP・CNAPP</span><span class="lesson__desc">設定を基準と照らし合わせるCSPM、動いているものを守るCWPP、まとめて道筋で順位を付けるCNAPPと、入れた後に決めることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">SaaSのセキュリティ</span><span class="lesson__desc">SaaSで利用者が決める設定、SaaSごとの設定の基準とSCuBA、SSPM、会社が知らないSaaSの見つけ方と向き合い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">マルチクラウド環境</span><span class="lesson__desc">事業者ごとに違う名前と初めの設定、会社として共通にするもの、やめ方と事業者が止まったときの備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">クラウド設定ミスへの対応</span><span class="lesson__desc">設定の誤りが起きやすい理由と予防、閉じる・残す・調べる・知らせる・直す・防ぐの手順を、章の導入の保存先の例で学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch18-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">クラウドインシデント対応</span><span class="lesson__desc">オンプレミスとの違い、事故の前の用意、奪われた認証情報の止め方、復旧、机上の訓練を、章のまとめとして学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch18-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第18章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-summary.html"><small>PREV</small>第17章 章末</a>
+          <a class="next" href="ch18-01.html"><small>NEXT</small>18.1 クラウドにおける責任分界</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

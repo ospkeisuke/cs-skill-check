@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第5章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第5章「パスワードと認証」の内容を振り返り、章全体の重要用語、確認問題、自分のアカウントの設定を表示して確かめる実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch05-index.html">第5章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch05-index.html">第5章 パスワードと認証</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第5章 パスワードと認証</span>
+          <span class="article-hero__no">CHAPTER 05 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第5章のまとめと確認</h1>
+        <p class="article-hero__lead">第5章では、本人だけがアカウントを使えるようにする認証を、パスワードから多要素認証、パスキー、シングルサインオン、乗っ取られたときの対応まで学びました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch05-01.html"><span class="recap__no">5.1</span><span class="recap__title">認証と認可の違い</span><span class="recap__text">識別は名乗ること、身元確認は実在する本人かの確認、認証は登録された本人かの確認、認可は操作の許可。認証はライフサイクルで考え、最も弱い入口に注意する。</span></a></li>
+            <li><a href="ch05-02.html"><span class="recap__no">5.2</span><span class="recap__title">安全なパスワードの考え方</span><span class="recap__text">複雑さより長さ。個人の情報、よくある形、漏えいした文字列を避ける。機械的な定期変更はせず、漏れた疑いがあるときにすぐ変える。</span></a></li>
+            <li><a href="ch05-03.html"><span class="recap__no">5.3</span><span class="recap__title">パスワードの使い回しが危険な理由</span><span class="recap__text">一か所から漏れたパスワードは、ほかのサービスで試される。サービスごとに違うパスワードにし、メールのアカウントから優先して守る。</span></a></li>
+            <li><a href="ch05-04.html"><span class="recap__no">5.4</span><span class="recap__title">パスワードマネージャー</span><span class="recap__text">長く一意のパスワードを、保存、生成、自動入力する。自動入力されないときは偽サイトを疑う。金庫の鍵を、マスターパスワードと多要素認証で守る。</span></a></li>
+            <li><a href="ch05-05.html"><span class="recap__no">5.5</span><span class="recap__title">多要素認証</span><span class="recap__text">知識、所持、生体のうち異なる要素を組み合わせる。二段階認証とは区別する。万能ではないので、予備の手段と復旧の手順も用意する。</span></a></li>
+            <li><a href="ch05-06.html"><span class="recap__no">5.6</span><span class="recap__title">ワンタイムパスワード</span><span class="recap__text">秘密の値と時刻からコードを作る。偽サイトでその場で中継されると防げず、フィッシング耐性はない。コードは誰にも伝えない。</span></a></li>
+            <li><a href="ch05-07.html"><span class="recap__no">5.7</span><span class="recap__title">生体認証</span><span class="recap__text">似ている程度で判断し、二つの誤りがある。生体テンプレートも個人情報。端末の中で照合する方式が多く、予備のPINの強さが守りを決める。</span></a></li>
+            <li><a href="ch05-08.html"><span class="recap__no">5.8</span><span class="recap__title">パスキー</span><span class="recap__text">秘密鍵は端末に残り、サービスには公開鍵だけを預ける。ドメイン名と結びつくため、フィッシング耐性がある。予備と、残ったほかのログイン方法に注意する。</span></a></li>
+            <li><a href="ch05-09.html"><span class="recap__no">5.9</span><span class="recap__title">シングルサインオン</span><span class="recap__text">ログインの確認をIdPに任せ、入口を一つにする。守りを集中できる一方、IdPが破られたり止まったりしたときの影響が大きい。</span></a></li>
+            <li><a href="ch05-10.html"><span class="recap__no">5.10</span><span class="recap__title">アカウントが乗っ取られたときの対応</span><span class="recap__text">会社のアカウントはまず報告する。パスワードの変更に加えて、セッション、認証器、回復用の連絡先、連携アプリ、転送の設定を確かめる。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>アカウントを本人だけが使える状態に保つには、パスワードのほかに、何をそろえればよいのでしょうか。</p>
+          <p>章の導入で、社長は「もっと複雑なパスワードにさせるか、毎月変えさせるべきか」と考えました。しかし、社員のアカウントに入られた原因は、複雑さや変更の間隔ではなく、使い回しでした。答えは、<span class="marker">パスワードを強くするだけでなく、アカウントの登録から削除までの各段階に、それぞれの備えを置く</span>ことです。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表5-21　アカウントのライフサイクルの段階ごとにそろえる備え</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">そろえる備え</th><th scope="col">学んだ節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">登録</th><td>本人を確かめてアカウントを作る。長く一意のパスワードをパスワードマネージャーで作る。多要素認証かパスキーと、予備の認証方法を登録する</td><td>5.1、5.2、5.4、5.5、5.8</td></tr>
+                <tr><th scope="row">利用</th><td>サービスごとに違うパスワードを使う。自動入力されないときは偽サイトを疑う。フィッシング耐性のある方式を選ぶ。入口をシングルサインオンでまとめ、IdPを強く守る</td><td>5.3、5.4、5.6、5.8、5.9</td></tr>
+                <tr><th scope="row">復旧</th><td>回復用のコードを認証器と分けて保管する。会社では、本人を確かめてから認証器を付け替える手順を決める</td><td>5.1、5.5</td></tr>
+                <tr><th scope="row">失効</th><td>漏れた疑いがあればすぐに変える。セッションを終了させ、認証器、連絡先、連携アプリを確かめる</td><td>5.2、5.10</td></tr>
+                <tr><th scope="row">削除</th><td>退職のときに、IdPと、つながっていないサービスの両方でアカウントを止める</td><td>5.9、第17章</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>どの備えも、一つだけで万能になるものではありません。多要素認証にもすり抜ける手口があり、パスキーにも予備の備えが必要で、シングルサインオンには集中のリスクがあります。認証の守りを重ね、乗っ取られたときに素早く気付き、追い出せるようにしておくことが、アカウントを守る出発点になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>識別・認証・認可</dt><dd>名乗ること、登録された本人かを確かめること、操作を許すこと。<span class="terms__ref"><a href="ch05-01.html#four">5.1</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>認証器</dt><dd>パスワード、認証アプリ、パスキーなど、本人であることを示すために使うもの。<span class="terms__ref"><a href="ch05-01.html#four">5.1</a></span></dd></div>
+            <div class="terms__item"><dt>ライフサイクル</dt><dd>アカウントと認証器の、登録、利用、復旧、失効、削除までの流れ。<span class="terms__ref"><a href="ch05-01.html#lifecycle">5.1</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>ブロックリスト</dt><dd>よく使われる文字列や漏えいした文字列の一覧。サービスがパスワードの登録時に照らし合わせる。<span class="terms__ref"><a href="ch05-02.html#avoid">5.2</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>パスワードリスト攻撃</dt><dd>ほかのサービスから漏れたIDとパスワードを、別のサービスで試す攻撃。<span class="terms__ref"><a href="ch05-03.html#stuffing">5.3</a> → 第11章</span></dd></div>
+            <div class="terms__item"><dt>パスワードマネージャー</dt><dd>パスワードを暗号化して保存し、生成や自動入力を行う道具。<span class="terms__ref"><a href="ch05-04.html#what">5.4</a></span></dd></div>
+            <div class="terms__item"><dt>多要素認証（MFA）</dt><dd>知識、所持、生体のうち、異なる種類の要素を二つ以上組み合わせる認証。<span class="terms__ref"><a href="ch05-05.html#mfa">5.5</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>二段階認証</dt><dd>確認を二回に分けて行う認証。要素の種類は問わない。<span class="terms__ref"><a href="ch05-05.html#mfa">5.5</a></span></dd></div>
+            <div class="terms__item"><dt>フィッシング耐性</dt><dd>偽サイトにだまされても、認証の情報を攻撃者に使われない性質。<span class="terms__ref"><a href="ch05-05.html#methods">5.5</a>・<a href="ch05-08.html#phish">5.8</a></span></dd></div>
+            <div class="terms__item"><dt>ワンタイムパスワード（OTP）</dt><dd>一度だけ、または短い時間だけ使えるパスワード。フィッシング耐性はない。<span class="terms__ref"><a href="ch05-06.html#what">5.6</a> → 第11章</span></dd></div>
+            <div class="terms__item"><dt>生体テンプレート</dt><dd>生体画像から、照合に必要な特徴だけを取り出したデータ。個人情報として扱う。<span class="terms__ref"><a href="ch05-07.html#template">5.7</a> → 第19章</span></dd></div>
+            <div class="terms__item"><dt>パスキー</dt><dd>秘密鍵と公開鍵の対を使い、パスワードの代わりにログインできる認証器。<span class="terms__ref"><a href="ch05-08.html#what">5.8</a> → 第8章・第17章</span></dd></div>
+            <div class="terms__item"><dt>シングルサインオン（SSO）</dt><dd>一度のログインで、複数のサービスを使えるようにする仕組み。<span class="terms__ref"><a href="ch05-09.html#what">5.9</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>IdP</dt><dd>ログインの確認を引き受け、その結果をほかのサービスに渡す仕組み。<span class="terms__ref"><a href="ch05-09.html#what">5.9</a> → 第17章</span></dd></div>
+            <div class="terms__item"><dt>セッションの終了</dt><dd>ログイン中の端末の一覧から、自分以外のセッションを終わらせること。<span class="terms__ref"><a href="ch05-10.html#verify">5.10</a> → 第24章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第5章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の確認と、言葉の組み合わせとして、正しいものはどれですか。<br>① ユーザーIDを入力する　② パスキーで本人であることを示す　③ 顧客情報の削除を許すかを確かめる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 認証　② 認可　③ 識別</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 認可　② 識別　③ 認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 識別　② 認証　③ 認可</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　名乗ることが識別、登録された本人かを確かめることが認証、操作を許すかを決めることが認可です。<a href="ch05-01.html#four">→ 5.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">漏えいなどの疑いがなければ、パスワードを決まった期間ごとに機械的に変更する必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　変更を強制すると、予測しやすい変え方が増えます。大切なのは、十分な長さと一意性で、漏れた疑いがあるときにすぐ変えることです。<a href="ch05-02.html#change">→ 5.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ほかのサービスのアカウントへの影響を考えたとき、最も優先して、ほかでは使っていないパスワードと多要素認証で守るべきアカウントはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>一度だけ使った、アンケートのサイトのアカウント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ほかのサービスのパスワードの再設定に使っている、メールのアカウント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>天気予報のアプリの、無料の会員アカウント</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　メールのアカウントを乗っ取られると、ほかのサービスのパスワードも再設定されてしまうおそれがあります。<a href="ch05-03.html#mail">→ 5.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次の認証の方式のうち、フィッシング耐性があるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>SMSで届く確認コード</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>パスキー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>認証アプリに表示されるワンタイムパスワード</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パスキーはドメイン名と結びつき、偽サイトでは使われません。利用者が読んで入力するコードは、偽サイトで中継されます。<a href="ch05-06.html#relay">→ 5.6</a>・<a href="ch05-08.html#phish">5.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、複数のSaaSをシングルサインオンでまとめることにしました。集中のリスクに備えるために、最も優先すべき対策はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>IdPの管理者のアカウントをセキュリティキーなどフィッシング耐性のある方式で守り、管理者の人数を絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ログインを楽にするため、IdPの多要素認証を外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>各SaaSのパスワードだけで入れる入口は、念のためすべて残しておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　IdPとその管理者のアカウントが破られると、つながるすべてのサービスに影響します。裏口が残っていると、IdPの守りを通らずに入られます。<a href="ch05-09.html#risk">→ 5.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">個人のメールのアカウントが乗っ取られたため、安全な端末からパスワードを変え、ほかのセッションを終了させました。次に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>パスワードを変えたので、ほかには何も確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>念のため、受信したメールをすべて削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>見覚えのない認証器、回復用の連絡先、連携アプリ、メールの転送の設定がないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　攻撃者は、パスワードを変えられても入り続けられるように、仕掛けを残すことがあります。メールを消すと、何が起きたかを確かめる手がかりもなくなります。<a href="ch05-10.html#verify">→ 5.10を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が個人で管理しているアカウント</b>だけで行うことを前提にしています。どの課題も、設定画面を表示して確かめるだけで、パスワードの変更、認証器の追加や削除、セッションの終了などの操作は行いません。変更が必要だと思ったものは、書き出しておき、各節の内容を読み直してから、落ち着いて見直しましょう。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のアカウントで行う場合は、事前に情報システム担当者の許可を得てください。書き出すメモには、パスワード、回復用のコード、確認コードを書かないでください。設定画面のスクリーンショットには、メールアドレス、電話番号、端末名、ログインした場所が写ることがあるため、ほかの人に見せたり公開したりしないようにしましょう。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>大切なアカウントの守りを一覧にする</h3></div>
+            <dl>
+              <dt>目的</dt><dd>優先して守るアカウントと、その守りの状態を知る（5.3、5.5）</dd>
+              <dt>対象</dt><dd>自分が個人で使っている、メール、スマートフォンのOSの提供元、パスワードマネージャー、金融・決済などのアカウント（表5-7）</dd>
+              <dt>手順</dt><dd>①対象のアカウントを五つまで書き出す　②それぞれについて、「ほかのサービスと同じパスワードを使っている」かどうかを、「はい・いいえ」だけで書く　③各サービスのセキュリティの設定画面を開き、設定されている多要素認証の方式（SMS、認証アプリ、パスキーなど）を書き出す</dd>
+              <dt>確認すること</dt><dd>②で「はい」になったもの、つまりほかと同じパスワードのものがあるか。多要素認証を設定していないものや、SMSだけのものはどれか。表5-12で、それぞれの方式の注意点を確かめる</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>ログイン中の端末と、連携アプリの一覧を見る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>乗っ取りの後に確かめる項目が、どこに表示されるかを、ふだんのうちに知っておく（5.10、4.5）</dd>
+              <dt>対象</dt><dd>自分が個人で使っているメールのアカウント一つ</dd>
+              <dt>手順</dt><dd>①ブックマークか公式のアプリから、アカウントの設定画面を開く　②ログイン中の端末（セッション）の一覧を表示する　③アクセスを許可した連携アプリの一覧を表示する　④パスワードの再設定に使う、回復用のメールアドレスと電話番号を表示する</dd>
+              <dt>確認すること</dt><dd>見覚えのない端末や連携アプリがないか。回復用の連絡先が、今も自分が使っているものか。どれも、どの画面にあるかを書き出しておく。見覚えのないものがあった場合は、5.10の手順を読み直してから対応する</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>予備の手段と、パスキーの登録を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>認証器をなくしたときに、自分がログインできるかを確かめる（5.5、5.8）</dd>
+              <dt>対象</dt><dd>TASK 01で書き出したアカウントのうち、多要素認証を設定しているもの</dd>
+              <dt>手順</dt><dd>①セキュリティの設定画面で、登録されている認証器の数を確かめる　②回復用のコードを発行したことがあるか、発行していれば認証器とは別の場所に保管しているかを確かめる　③そのサービスがパスキーに対応しているか、登録済みのパスキーがあるかを表示する</dd>
+              <dt>確認すること</dt><dd>認証器が一つだけのアカウントはどれか。そのスマートフォンをなくしたら、どうやってログインするか。パスキーを登録している場合、それが同期されるものか、端末に固定されるものか（表5-16）</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第6章　パソコンとスマートフォンを守る</p>
+            <p>第5章では、アカウントを守る認証を学びました。パスキーや認証アプリ、生体認証は、どれも手元のパソコンやスマートフォンの中にあります。乗っ取りに使われる情報が、端末のマルウェアから盗まれることも見てきました。</p>
+            <p>第6章では、その端末そのものを守る方法を学びます。更新、ウイルス対策、画面ロックと暗号化、バックアップ、そして端末をなくしたときに、セッションや認証器をどう扱うかまで、5.10で学んだことともつながります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch05-10.html"><small>PREV</small>5.10 アカウントが乗っ取られたときの対応</a>
+          <a class="next" href="ch06-index.html"><small>NEXT</small>第6章 パソコンとスマートフォンを守る</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

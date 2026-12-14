@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22.6 可用性と冗長化 | 第22章 セキュリティアーキテクチャ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="可用性と冗長化の設計を学びます。故障だけでなく攻撃、設定の誤り、事業者の障害、期限切れ、人の不在でも止まること、NISTのサイバーレジリエンスの四つの目標、一か所に集まるところの書き出し方、冗長化の形と、同じ原因で一度に止まる共通の原因、冗長化とバックアップの違いを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch22-index.html">第22章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch22-index.html">第22章 セキュリティアーキテクチャ</a></li>
+          <li aria-current="page">22.6 可用性と冗長化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第22章 セキュリティアーキテクチャ</span>
+          <span class="article-hero__no">SECTION 22.6</span>
+        </div>
+        <h1 class="article-hero__title">可用性と冗長化</h1>
+        <p class="article-hero__lead">22.5で、判断がIdPや一つの機器に集まることを見ました。集まる場所が止まると、多くの業務が同時に止まります。この節では、どこが止まると何が止まるかを書き出し、冗長化の形と、その落とし穴を学びます。止まった業務を戻す計画の全体は、第35章で学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">可用性を、設計で決める</a></li>
+            <li><a href="#spof">一か所に集まるところ</a></li>
+            <li><a href="#forms">冗長化の形と、共通の原因</a></li>
+            <li><a href="#aoba">あおば商事の判断</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">可用性を、設計で決める</h2></div>
+        <div class="article-content">
+          <p>可用性は、使いたいときに使える性質です（1.3）。設計の場面では、<b>どこが止まると、何の業務が、どれだけ止まり、どれだけ待てるか</b>を決めます。止まる原因は、機器の故障だけではありません。</p>
+          <ul class="dot-list">
+          <li><b>攻撃</b>：DDoS（11.4）、ランサムウェア（10.4）、管理者のアカウントの乗っ取り</li>
+          <li><b>設定の誤り</b>：規則の変更の誤り、更新の失敗</li>
+          <li><b>事業者の障害</b>：SaaS、クラウド、DNS、回線の事業者の障害（16.11、18.10）</li>
+          <li><b>期限切れ</b>：証明書やドメインの期限（8.11、16.12）</li>
+          <li><b>人の不在</b>：一人しか手順を知らない、鍵を持つ人が出張中</li>
+          </ul>
+          <p>NISTのSP 800-160 Vol. 2 Rev. 1「Developing Cyber-Resilient Systems」（2021年12月）は、攻撃を受けても役目を果たし続けるための目標として、<b>予期する</b>（anticipate）、<b>耐える</b>（withstand）、<b>回復する</b>（recover）、<b>適応する</b>（adapt）の四つを示しています。冗長化は主に「耐える」を支える手段の一つで、それだけでは「回復する」「適応する」は満たせません。</p>
+          <p>止まってよい時間（RTO）、失ってよいデータの範囲（RPO）、業務への影響の分析（BIA）は、第35章で詳しく学びます。この節では、設計で決める一か所に集まるところと、冗長化の形を扱います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="spof" aria-labelledby="h-spof">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-spof">一か所に集まるところ</h2></div>
+        <div class="article-content">
+          <p>そこが止まると全体が止まる部品を、<strong>単一障害点</strong>（Single Point of Failure：SPOF）と呼びます。機器だけでなく、事業者、アカウント、人も単一障害点になります。</p>
+          <div class="table-wrap"><table>
+          <caption>表22-12　あおば商事の一か所に集まるところ</caption>
+          <thead><tr><th scope="col">集まるところ</th><th scope="col">止まると止まるもの</th><th scope="col">今の備え</th><th scope="col">足りないこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">本社の出入口の機器</th><td>本社のインターネット、テレワークの接続、拠点間の接続、区画の間の通信</td><td>翌営業日の交換の保守、毎月の設定の控え（15.12）</td><td>止まったときの業務の手順</td></tr>
+          <tr><th scope="row">本社のインターネット回線</th><td>出入口の機器と同じ</td><td>なし</td><td>回線は1本だけ</td></tr>
+          <tr><th scope="row">IdP</th><td>SaaSへのログイン、社員用のWi-Fiの認証</td><td>緊急用のアカウント（17.5）、各SaaSの緊急用の管理者（17.6）</td><td>社員が使えないときの連絡と判断</td></tr>
+          <tr><th scope="row">DNSとレジストラ</th><td>メール、Webサイト、すべての名前</td><td>ロックと自動更新（16.12）</td><td>事業者が止まったときの確かめ方</td></tr>
+          <tr><th scope="row">CDNとWAF</th><td>Webサイトとマイページ</td><td>お知らせの文面と連絡先の一覧（11.4）</td><td>制作会社との止まったときの連絡</td></tr>
+          <tr><th scope="row">情報システム担当者</th><td>判断、知らせへの対応、手順の多く</td><td>相談先の24時間の監視（14.3）</td><td>不在のときに代わる人と手順書の置き場所</td></tr>
+          </tbody></table></div>
+          <p>表を作るときは、22.2のシナリオと同じく、<span class="marker">故障だけでなく、乗っ取られたとき、期限が切れたときも止まる</span>ことを書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="forms" aria-labelledby="h-forms">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-forms">冗長化の形と、共通の原因</h2></div>
+        <div class="article-content">
+          <p><strong>冗長化</strong>は、同じ役目を果たせる部品や道を複数用意し、一つが止まっても続けられるようにすることです。形によって、戻るまでの時間と費用が違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表22-13　冗長化の主な形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">内容</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">予備と交換の取り決め</th><td>予備の機器を置くか、保守の業者が決めた時間で交換する</td><td>交換までは止まる。設定の控えから戻せるか</td></tr>
+          <tr><th scope="row">二台で待機（アクティブ・スタンバイ）</th><td>一台が動き、もう一台が待っていて、止まると切り替わる</td><td>切り替わることを試しているか。待つ側の更新を忘れやすい</td></tr>
+          <tr><th scope="row">二台で分担（アクティブ・アクティブ）</th><td>二台以上で同時に処理し、一台が止まっても残りで続ける</td><td>一台で全体を支えられる力があるか</td></tr>
+          <tr><th scope="row">場所や事業者を分ける</th><td>別の建物、別の地域、別の通信事業者を使う</td><td>そろえる仕組みがないと、すき間が増える（18.10）</td></tr>
+          <tr><th scope="row">人を分ける</th><td>代わる人を決め、手順書を残す</td><td>手順書と鍵の置き場所を、代わる人が知っているか</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">同じ原因で、一度に止まる</h3>
+          <p>二つあっても、同じ原因で同時に止まるなら、冗長化の効き目はありません。22.4の<strong>共通の原因</strong>と同じ考え方です。</p>
+          <ul class="dot-list">
+          <li>二台の機器が同じ版で動いていて、<b>同じ脆弱性</b>を同時に突かれる</li>
+          <li>二台の設定を自動で写し合っていて、<b>誤った設定も同時に</b>写る</li>
+          <li>二台を同じ一つの<b>管理者のアカウント</b>で管理している</li>
+          <li>二台が同じ建物の同じ電源、同じ回線、同じ事業者の地域につながっている</li>
+          </ul>
+          <figure class="figure figure--image" data-img="images/ch22/ch22-06-bridge.png">
+          <figcaption><span>図22-5</span>二本の橋と、一本の柱</figcaption>
+          <div class="figure__ph" role="img" aria-label="川に二本の橋が並んで架かっている。一見すると二本あって安心に見えるが、二本の橋は川の真ん中で、同じ一本の太い柱に支えられている。少し離れた場所には、別々の柱で支えられた、もう一組の二本の橋が架かっていて、人々はそちらを落ち着いて渡っている。"><span class="en">IMAGE</span>画像準備中：ch22-06-bridge.png</div>
+          <p class="figure__note">橋が二本あっても、同じ一本の柱に支えられていれば、柱が倒れると二本とも渡れません。冗長化では、何を共有しているかを確かめます。</p>
+          </figure>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>冗長化しているので、バックアップは要らない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>冗長化は、止まらずに続けるための仕組みで、書き換えや削除も、もう一方にすぐ写ります。ランサムウェアの暗号化や、誤った削除からは戻せません。前の状態に戻すには、別に守ったバックアップが要ります（19.7、19.8）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の判断</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">止まったら、何が困るのか</p>
+          <p>担当者は、表22-12の一行め、本社の出入口の機器が止まった場面を、部長たちと一緒にたどりました。受注、メール、顧客管理は、どれもSaaSです。会社のノートパソコンを会社のスマートフォンのテザリングにつなげば、条件付きアクセスの条件（会社の端末であること）は満たしたまま使えます（17.9）。止まるのは、本社のファイルサーバー、本社の複合機、営業所からの拠点間の接続、テレワークのVPNでした。ファイルサーバーは、19.10の計画で、部署ごとにファイル共有のサービスへ移る途中です。</p>
+          <p>あおば商事は、出入口の機器を2台にする案は、今回は見送ることにしました。代わりに、次のことを決めました。</p>
+          <ul class="dot-list">
+          <li>本社のインターネット回線を、別の通信事業者の2本にする（回線の故障と、一つの事業者の障害に備える）</li>
+          <li>翌営業日の交換の保守と毎月の設定の控えを続け、入れ替えの日に、控えから新しい機器に戻す試験を行う</li>
+          <li>「出入口の機器が止まったときの手順」（テザリングへの切り替え、急ぐ印刷とファイルの扱い、社員への連絡）を作り、年1回試す</li>
+          <li>担当者が不在のときに代わる人として総務部長を決め、相談先と導入業者の連絡先と手順書を本社の金庫にも置く</li>
+          </ul>
+          <p>IdPが止まったときは、社員はSaaSに入れません。担当者は、事業者の障害の情報の確かめ方と社員への連絡の手順を作りましたが、別のIdPを用意することは費用と管理のすき間が大きいとして行わず、残るリスクとして22.12で社長に説明することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>可用性の設計では、どこが止まると、何の業務が、どれだけ止まり、どれだけ待てるかを決める。止まる原因は、故障、攻撃、設定の誤り、事業者の障害、期限切れ、人の不在である</li>
+            <li>NISTのSP 800-160 Vol. 2 Rev. 1は、予期する、耐える、回復する、適応するの四つの目標を示している。冗長化は主に耐えることを支える</li>
+            <li>単一障害点は、機器だけでなく、事業者、アカウント、人にもある。一か所に集まるところを表に書き出す</li>
+            <li>冗長化には、予備と交換、二台で待機、二台で分担、場所や事業者を分ける、人を分けるなどの形がある。同じ脆弱性、同じ設定、同じアカウント、同じ電源を共有すると、一度に止まる</li>
+            <li>冗長化は止まらずに続ける仕組みで、書き換えも写る。前の状態に戻すにはバックアップが要る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>単一障害点<small>Single Point of Failure：SPOF</small></dt><dd>そこが止まると全体が止まる部品。機器だけでなく、事業者、アカウント、人もなりうる。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>冗長化<small>redundancy</small></dt><dd>同じ役目を果たせる部品や道を複数用意し、一つが止まっても続けられるようにすること。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アクティブ・スタンバイ<small>active-standby</small></dt><dd>一台が動き、もう一台が待っていて、止まると切り替わる冗長化の形。</dd></div>
+            <div class="terms__item"><dt>サイバーレジリエンス<small>cyber resiliency</small></dt><dd>攻撃や障害を受けても、予期し、耐え、回復し、適応して、役目を果たし続ける力。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>共通の原因による停止</dt><dd>同じ脆弱性、同じ設定、同じアカウント、同じ電源などを共有していて、冗長化した部品が同時に止まること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">機器を冗長化していれば、ランサムウェアへの備えとして、バックアップは要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　冗長化では、暗号化や削除ももう一方にすぐ写ります。前の状態に戻すにはバックアップが要ります。<a href="#forms">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">冗長化した二台が、同じ原因で同時に止まる例として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>二台が同じ版で動いていて、同じ脆弱性を同時に突かれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>二台を、別の建物の別の電源につないでいる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>二台を、別の人が別のアカウントで管理している</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　同じものを共有していると、冗長化の効き目がなくなります。<a href="#forms">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">限られた予算で、何から冗長化するかを決めたいと考えています。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>すべての機器を、同じように2台ずつにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>値段の安い機器から順に、2台にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>どこが止まると何の業務がどれだけ止まり、どれだけ待てるかを書き出し、影響の大きいものから備える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　機器だけでなく、事業者、アカウント、人も、一か所に集まるところになります。<a href="#spof">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NISTのSP 800-160 Vol. 2 Rev. 1が示すサイバーレジリエンスの四つの目標として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>隠す、ごまかす、逃げる、忘れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>予期する、耐える、回復する、適応する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>買う、入れる、任せる、待つ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　冗長化は、主に耐えることを支える手段の一つです。<a href="#what">→ Section 01</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DDoS攻撃と止まることを前提にした備え：第11章 11.4「DoS・DDoS攻撃」</li>
+              <li>バックアップと復元：第19章 19.7「バックアップと復元」</li>
+              <li>RTOとRPO、BIA、冗長化とディザスタリカバリー：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>止まったときに、守りの仕組みが通信を通すのか止めるのかは、まだ決めていません。次の節では、失敗したときの振る舞いを、設計で先に決める方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-160 Vol. 2 Rev. 1 Developing Cyber-Resilient Systems: A Systems Security Engineering Approach」（NIST、2021年12月、https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final）：サイバーレジリエンスの目標（anticipate、withstand、recover、adapt）</li>
+            <li>表22-12、表22-13は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch22-05.html"><small>PREV</small>22.5 ゼロトラストアーキテクチャ</a>
+          <a class="next" href="ch22-07.html"><small>NEXT</small>22.7 フェイルセーフ設計</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

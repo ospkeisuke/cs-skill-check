@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38.8 データベース | 第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="多くのシステムの中心にあるデータベースを扱う技術として、表と問い合わせ、アカウントと権限、接続の入口、暗号化、バックアップと復元、監査の記録で知ることと、SQLの読み書きの基礎、権限の付け方、復元の試験の進め方を学びます。あおば商事が、マイページのデータベースの権限と復元を制作会社と確かめる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch38-index.html">第38章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch38-index.html">第38章 プロに必要な技術力</a></li>
+          <li aria-current="page">38.8 データベース</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第38章 プロに必要な技術力</span>
+          <span class="article-hero__no">SECTION 38.8</span>
+        </div>
+        <h1 class="article-hero__title">データベース</h1>
+        <p class="article-hero__lead">取引先の見積もり、注文、アカウントの情報など、守りたいデータの多くはデータベースに入っています。記録の分析でも、データベースと同じ問い合わせの考え方を使います。この節では、4.6で学んだデータベースの基礎の上に、専門職がデータベースを扱うときの技術を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">データベースで知ること</a></li>
+            <li><a href="#sql">SQLを読み書きする</a></li>
+            <li><a href="#protect">権限を絞り、戻せることを確かめる</a></li>
+            <li><a href="#aoba">マイページのデータベースを確かめる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">データベースで知ること</h2></div>
+        <div class="article-content">
+          <p>多くの業務のシステムは、表の形でデータを持つ<strong>リレーショナルデータベース</strong>を使い、SQLという言葉で、データを問い合わせ、加え、変えます（4.6）。キーと値の組や、JSONのような文書の形でデータを持つデータベースもあり、まとめてNoSQLと呼ばれます。どちらでも、守りで確かめることは共通です。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-19　データベースで知ること</caption>
+          <thead><tr><th scope="col">領域</th><th scope="col">知ること</th><th scope="col">守りとの関係</th><th scope="col">本書の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">表と問い合わせ</th><td>表、行、列。SELECT、WHERE、JOIN、GROUP BY</td><td>攻撃の影響の範囲を読む。記録の分析にも使う</td><td>4.6、38.9</td></tr>
+          <tr><th scope="row">アカウントと権限</th><td>データベースのアカウント（ロール）、持ち主、GRANTとREVOKE</td><td>アプリのアカウントに必要な分だけの権限を付ける</td><td>12.3</td></tr>
+          <tr><th scope="row">接続の入口</th><td>どこから、どのアカウントで接続できるか</td><td>インターネットから直接届かないようにする</td><td>18.4</td></tr>
+          <tr><th scope="row">暗号化</th><td>保存時と通信時の暗号化、鍵の持ち主</td><td>盗まれた記憶装置や通信から読まれない</td><td>18.5、19.3</td></tr>
+          <tr><th scope="row">バックアップと復元</th><td>世代、消せない写し、戻すのにかかる時間</td><td>壊されたり暗号化されたりしても戻せる</td><td>19.7、19.8</td></tr>
+          <tr><th scope="row">監査の記録</th><td>誰が、いつ、何を見て、何を変えたか</td><td>不正な読み出しや変更に気付き、範囲を調べる</td><td>19.4、25.7</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="sql" aria-labelledby="h-sql">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sql">SQLを読み書きする</h2></div>
+        <div class="article-content">
+          <p>専門職がSQLを書く場面の多くは、データを<b>読む</b>ことです。次の例は、架空のログオンの記録の表から、1日のログオンの失敗を、アカウントごとに数える問い合わせです。データを変えません。</p>
+          <p class="code-label">SQL（読み取りだけの問い合わせの例。表と列の名前は架空のもの）</p>
+          <pre class="code"><code>-- Count failed logins per account in one day (UTC)
+SELECT user_name, COUNT(*) AS failures
+FROM   login_events
+WHERE  result = 'failure'
+  AND  event_time &gt;= '2026-12-01T00:00:00Z'
+  AND  event_time &lt;  '2026-12-02T00:00:00Z'
+GROUP  BY user_name
+ORDER  BY failures DESC;</code></pre>
+          <ul class="dot-list">
+          <li><b>SELECT と FROM</b>：どの表の、どの列を取り出すか</li>
+          <li><b>WHERE</b>：条件で行を絞る。時刻の範囲は、始まりを含み終わりを含まない形にすると、日の境目で数え漏れや重なりが起きない</li>
+          <li><b>GROUP BY と COUNT</b>：値ごとにまとめて数える。記録の分析の基本の形（38.9）</li>
+          </ul>
+          <p>SIEMや記録を集める仕組みには、SQLとは別の問い合わせの言葉を使うものもあります。たとえば、Microsoftの記録の分析に使われるKQLは、データベース、表、列というSQLに似た階層で、データを問い合わせます。SQLの考え方を身につけると、ほかの問い合わせの言葉も覚えやすくなります。</p>
+          <h3 class="article-h3">権限の付け方</h3>
+          <p>データベースのアカウントの権限は、GRANTで付け、REVOKEで外します。PostgreSQLの文書によると、表などを作ると、作ったアカウントが持ち主になり、初めは持ち主（と最も強い管理者）だけが操作できます。ほかのアカウントに使わせるには、権限を付けます。特別な名前のPUBLICに付けた権限は、すべてのアカウントに及びます。</p>
+          <p class="code-label">SQL（権限の例。12.3のように表ごとにアカウントを分ける形）</p>
+          <pre class="code"><code>-- The product search account may only read the products table
+GRANT SELECT ON products TO webapp_search;
+
+-- The quote form account may only add new quote requests
+GRANT INSERT ON quote_requests TO webapp_quote;
+
+-- Nobody else gets access through PUBLIC
+REVOKE ALL ON quote_requests FROM PUBLIC;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="protect" aria-labelledby="h-protect">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-protect">権限を絞り、戻せることを確かめる</h2></div>
+        <div class="article-content">
+          <p>OWASPは、SQLインジェクションの被害を小さくする備えとして、データベースのアカウントの権限を最小にすることを挙げ、アプリのアカウントに、データベースの管理者の権限を与えないよう強く勧めています。外す権限を探すのではなく、何も持たない状態から、要る権限だけを足していく考え方です。表の一部だけを見せればよいときは、その部分だけを見せるビューを作り、ビューにだけ権限を付ける方法もあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>データベースを暗号化しているので、アプリのアカウントの権限は広くても問題ない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>保存時の暗号化は、記憶装置が盗まれたときに読まれないための守りです。アプリのアカウントで問い合わせれば、データは復号された状態で返ります。アプリの不備を突かれたときに取り出される範囲は、アカウントの権限で決まります。</p></div>
+          </div></div>
+          <h3 class="article-h3">復元の試験</h3>
+          <p>バックアップは、戻せて初めて役に立ちます（19.7）。データベースの復元は、ファイルのコピーより手順が多く、戻した後に、アプリから使える状態かも確かめます。</p>
+          <ol class="steps">
+          <li><div><b>戻す先を本番と分ける</b><span>本番のデータベースに上書きしない。戻す先へのアクセスも、本番と同じように絞る。</span></div></li>
+          <li><div><b>中身を確かめる</b><span>表ごとの件数、最も新しいデータの時刻、壊れていないかを確かめる。</span></div></li>
+          <li><div><b>かかった時間を測る</b><span>決めた目標の時間（35.4）に間に合うかを確かめる。</span></div></li>
+          <li><div><b>戻した写しを消す</b><span>本物のデータの写しを残さない。消したことを記録する。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">マイページのデータベースを確かめる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「報告の集計のアカウントが、書き込みまでできた」</p>
+          <p>推進役の会でデータベースを紹介する準備をしていた担当者は、マイページのデータベース（18.4、18.5）について、自分が答えられない問いがあることに気付きました。どのアカウントが、どの表に、何をできるのか。写し（19.8）から本当に戻せるのか。担当者は、制作会社に確かめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-20　マイページのデータベースについて、制作会社に確かめたこと</caption>
+          <thead><tr><th scope="col">確かめたこと</th><th scope="col">結果</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">アカウントごとの権限の一覧</th><td>Webアプリのアカウントは表ごとに分かれていた（12.3）。毎月の報告の件数を集計するアカウントが、集計に使う表に書き込む権限も持っていた</td><td>集計に要る列だけを見せるビューを作り、読み取りの権限だけをそのビューに付けた。権限の一覧を毎月の報告に加えた</td></tr>
+          <tr><th scope="row">管理者の権限で接続できる人</th><td>「設定の変更」の役割（18.2）を承認で引き受けた人だけ</td><td>変えない</td></tr>
+          <tr><th scope="row">写しからの復元</th><td>写しは毎日作られていたが、戻す試験は一度もしていなかった</td><td>半年に1回、本番のアカウントの中の別のデータベースに戻し、件数と時刻とかかった時間を報告し、確かめた後に消す</td></tr>
+          </tbody></table></div>
+          <p>復元の試験は、検証のアカウントには本物のデータを置かない決まり（18.11）があるため、本番のアカウントの中で、担当者の承認を得て行うことにしました。最初の試験では、戻すのに約2時間かかり、件数と最も新しいデータの時刻は写しを作った時点と合っていました。戻したデータベースは、確かめた当日に消し、消したことを記録しました。</p>
+          <p>技術の表の8行目には、「データベース：読み取りだけのSQLで数える。権限の一覧と復元の結果を読む。練習は検証環境の架空のデータで」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>データベースでは、表と問い合わせ、アカウントと権限、接続の入口、暗号化、バックアップと復元、監査の記録を知る</li>
+            <li>専門職がSQLを書く場面の多くはデータを読むこと。WHEREで絞り、GROUP BYとCOUNTで数える形は、記録の分析の基本でもある</li>
+            <li>権限はGRANTで付けREVOKEで外す。PUBLICに付けた権限はすべてのアカウントに及ぶ。アプリのアカウントには管理者の権限を与えず、要る権限だけを足す</li>
+            <li>保存時の暗号化は、アプリのアカウントからの問い合わせを止めない。取り出される範囲は権限で決まる</li>
+            <li>復元は、本番と分けた先に戻し、中身とかかった時間を確かめ、戻した写しを消すまでを試験する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>リレーショナルデータベース<small>relational database</small></dt><dd>表の形でデータを持ち、SQLで問い合わせるデータベース。</dd></div>
+            <div class="terms__item"><dt>SQL<small>Structured Query Language</small></dt><dd>リレーショナルデータベースのデータを問い合わせ、加え、変えるための言葉。</dd></div>
+            <div class="terms__item"><dt>GRANT・REVOKE</dt><dd>データベースのアカウントに権限を付ける命令と、外す命令。</dd></div>
+            <div class="terms__item"><dt>ビュー<small>view</small></dt><dd>表の一部の行や列だけを見せる仕組み。ビューにだけ権限を付けて、見せる範囲を絞れる。</dd></div>
+            <div class="terms__item"><dt>復元の試験<small>restore test</small></dt><dd>バックアップから実際に戻し、中身とかかった時間を確かめること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">時刻の範囲で1日分の記録を数えるときの条件として、本文の説明に合う書き方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>始まりも終わりも含まない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>始まりを含み、終わりを含まない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>終わりだけを含む</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　始まりを含み終わりを含まない形にすると、日の境目で数え漏れや重なりが起きません。<a href="#sql">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">PostgreSQLでは、特別な名前のPUBLICに付けた権限は、すべてのアカウントに及ぶ。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　そのため、PUBLICからは不要な権限を外します。<a href="#sql">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">WebアプリがSQLインジェクションの不備を突かれた場合の被害を小さくするための、データベースのアカウントの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>アプリが止まらないように、管理者の権限を与えておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>保存時の暗号化をしているので、権限は気にしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>何も持たない状態から、要る権限だけを足し、管理者の権限は与えない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　取り出される範囲は、アカウントの権限で決まります。<a href="#protect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">データベースの復元の試験として、本文の順番に並べたものはどれですか。①かかった時間を測る　②戻す先を本番と分ける　③戻した写しを消す</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>②→①→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>①→②→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③→②→①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　本番と分けた先に戻し、中身と時間を確かめ、最後に戻した写しを消します。<a href="#protect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が制作会社に確かめて見つかったことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>Webアプリのアカウントが、すべての表の管理者の権限を持っていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>毎月の報告の件数を集計するアカウントが、集計に使う表に書き込む権限も持っていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>写しが一度も作られていなかった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　集計に要る列だけのビューを作り、読み取りの権限だけを付けました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>データベースの基礎：<a href="ch04-06.html">4.6 データベースの基礎</a></li>
+              <li>SQLインジェクションとアカウントの分け方：<a href="ch12-03.html">12.3 SQLインジェクション</a></li>
+              <li>バックアップと復元：<a href="ch19-07.html">19.7 バックアップと復元</a>、<a href="ch35-04.html">35.4 RTOとRPO</a></li>
+            </ul>
+            <p>次の節では、データベースと同じ問い合わせの考え方を使って、記録から事実を読み取るログ分析の技術を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Privileges」（PostgreSQL Documentation、PostgreSQL Global Development Group、2026年12月11日確認、https://www.postgresql.org/docs/current/ddl-priv.html）：作ったアカウントが持ち主になり初めは持ち主だけが操作できること、GRANTとREVOKE、PUBLICがすべてのアカウントに及ぶこと、権限の種類</li>
+            <li>「SQL Injection Prevention Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月11日確認、https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html）：最小権限、アプリのアカウントに管理者の権限を与えないこと、要る権限から考えること、ビューで見せる範囲を絞ること</li>
+            <li>「Kusto Query Language (KQL) overview」（Microsoft Learn、2026年7月23日更新、https://learn.microsoft.com/en-us/kusto/query/）：KQLがデータベース、表、列というSQLに似た階層でデータを問い合わせること</li>
+            <li>表38-19、表38-20は、この資料で整理したものです。SQLの例の表と列とアカウントの名前は、説明のための架空のものです。製品名（PostgreSQL、Microsoft）は、仕組みを理解するための例として扱っています。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch38-07.html"><small>PREV</small>38.7 スクリプトによる自動化</a>
+          <a class="next" href="ch38-09.html"><small>NEXT</small>38.9 ログ分析</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

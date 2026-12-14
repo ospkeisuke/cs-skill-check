@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.3 トロイの木馬 | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="役に立つソフトウェアのふりをして、利用者自身に入れさせるトロイの木馬の仕組み、偽の更新や無料ツールなどの見せかけ方、ダウンローダー・バックドア・RATなどの働き、正規の遠隔操作ソフトが悪用される例と、入手先と権限による備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.3 トロイの木馬</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.3</span>
+        </div>
+        <h1 class="article-hero__title">トロイの木馬</h1>
+        <p class="article-hero__lead">ギリシャ神話のトロイの木馬は、贈り物の木馬の中に兵士が隠れていました。マルウェアのトロイの木馬も、役に立つソフトウェアの姿で届き、利用者が自分の手で中に招き入れます。この節では、どのような姿で届き、入った後に何をするのかを学び、「入れる前」に止める備えを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">役に立つふりをして入る</a></li>
+            <li><a href="#roles">入った後にすること</a></li>
+            <li><a href="#remote">正規の遠隔操作ソフトの悪用</a></li>
+            <li><a href="#defend">入れる前に止める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">役に立つふりをして入る</h2></div>
+        <div class="article-content">
+          <p><strong>トロイの木馬</strong>は、役に立つ機能を持つように見せかけて、隠れた悪い機能を持つプログラムです。NISTの用語集でも、有用に見えるプログラムに、隠された悪意のある機能が含まれるものと説明されています。</p>
+          <p>ウイルスやワーム（10.2）と違い、トロイの木馬は自分で複製を作って広がりません。その代わり、<span class="marker">利用者自身に「入れたい」と思わせて、自分の手で実行させます</span>。利用者が自分で許可して入れるため、OSの警告や確認の画面も、利用者が自分で通り抜けてしまいます。</p>
+          <p>見せかけの姿には、次のようなものがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-4　トロイの木馬の主な見せかけ方</caption>
+          <thead><tr><th scope="col">見せかけ</th><th scope="col">例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">偽の更新</th><td>「ブラウザーが古くなっています」「再生にはプラグインの更新が必要です」と表示し、更新に見せかけて入れさせる</td><td>6.1、7.6</td></tr>
+          <tr><th scope="row">無料のツール</th><td>PDFの変換、動画の保存、パソコンの高速化などの便利な道具。検索結果の広告から偽のダウンロードのページに誘導することもある</td><td>7.6</td></tr>
+          <tr><th scope="row">有料ソフトの不正コピー</th><td>正規の料金を払わずに使えるとうたうソフトウェアや、その認証を外す道具</td><td>この節</td></tr>
+          <tr><th scope="row">業務の文書</th><td>請求書や見積書に見えるファイル。実際には実行できるファイルやショートカット</td><td>7.4、10.10</td></tr>
+          <tr><th scope="row">スマートフォンのアプリ</th><td>便利なアプリ、配送の通知を見るためのアプリなどに見せかけた不正なアプリ</td><td>6.2</td></tr>
+          <tr><th scope="row">ブラウザーの拡張機能</th><td>便利な機能をうたう拡張機能。閲覧の内容や入力を読み取れる権限を求める</td><td>6.4</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch10/ch10-03-trojan.png">
+          <figcaption><span>図10-2</span>役に立つふりをして届くトロイの木馬</figcaption>
+          <div class="figure__ph" role="img" aria-label="利用者が、リボンの付いた贈り物の箱をパソコンの中に招き入れている。箱の表には便利な道具の絵が描かれているが、箱の中には、鍵を開ける道具と、外へ伸びる細い糸が隠れている。"><span class="en">IMAGE</span>画像準備中：ch10-03-trojan.png</div>
+          <p class="figure__note">トロイの木馬は、利用者自身が「入れたい」と思って招き入れます。中に何が入っているかは、見た目からはわかりません。</p>
+          </figure>
+          <p>IPAの「情報セキュリティ10大脅威 2026」の個人向けにも、「不正アプリによるスマートフォン利用者への被害」が選ばれています。パソコンだけでなく、スマートフォンでも同じ考え方が当てはまります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="roles" aria-labelledby="h-roles">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-roles">入った後にすること</h2></div>
+        <div class="article-content">
+          <p>トロイの木馬は、入った後にする仕事によって、さらに呼び名が分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-5　トロイの木馬が入った後にする主な仕事</caption>
+          <thead><tr><th scope="col">呼び名</th><th scope="col">すること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ダウンローダー</th><td>攻撃者のサーバーから、別のマルウェアを取ってきて動かす（10.1）</td></tr>
+          <tr><th scope="row">バックドア</th><td>攻撃者が後から入り込めるように、正規の認証を通らない裏口を作る</td></tr>
+          <tr><th scope="row">RAT</th><td>Remote Access Trojan（遠隔操作型のトロイの木馬）。攻撃者が離れた場所から、端末を思いどおりに操作できるようにする</td></tr>
+          <tr><th scope="row">情報窃取型</th><td>保存されたパスワードやCookieなどを盗み出す（10.5）</td></tr>
+          </tbody></table></div>
+          <p>JPCERT/CCは、メールなどで感染したRATなどの端末は、定期的に外部のサーバーに接続し、サーバーから受け取った操作が行われると説明しています。端末の中から外へ接続するため、外からの接続を止めるファイアウォール（6.3）だけでは止めにくいのが特徴です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="remote" aria-labelledby="h-remote">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-remote">正規の遠隔操作ソフトの悪用</h2></div>
+        <div class="article-content">
+          <p>離れた場所から端末を操作する機能は、トロイの木馬だけのものではありません。会社のサポートや、家族の手助けのために使われる、正規の遠隔操作のソフトもあります。</p>
+          <p>7.6で学んだサポート詐欺では、偽の警告で電話をかけさせ、こうした正規の遠隔操作のソフトを利用者自身に入れさせます。ソフトそのものは正規でも、<span class="marker">操作しているのが見知らぬ相手なら、結果はRATを入れたのと同じ</span>です。正規のソフトであるため、ウイルス対策ソフトが止めないこともあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>有名な会社のソフトウェアなら、誰に言われて入れても安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ソフトウェアが本物でも、使い方を決めるのは操作する人です。電話やWebページで知らない相手から「入れてください」と言われたソフトは、入れません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">入れる前に止める</h2></div>
+        <div class="article-content">
+          <p>トロイの木馬は、利用者が自分で入れるときに止めるのが最も効果的です。</p>
+          <ul class="dot-list">
+          <li><b>入手先を確かめる</b>：ソフトウェアは開発元の公式サイトや、公式のアプリストアから入れます。検索結果の広告やメールのリンクから入れません（7.6）</li>
+          <li><b>発行元を確かめる</b>：2.4で学んだように、プログラムに正規の開発元の電子署名（8.6）が付いているかは手がかりになります。ただし、署名だけで安全とは言い切れません</li>
+          <li><b>普段は管理者権限を使わない</b>：管理者権限がなければ、多くのソフトウェアは端末全体に入れられません（2.7）</li>
+          <li><b>会社では、使ってよいソフトを決める</b>：許可したソフトウェアだけを動かす仕組み（アプリケーション制御）は、第14章で学びます</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">入らなかった無料ツール</p>
+          <p>総務部の社員が、複数のPDFを一つにまとめたいと考え、検索で見つけた無料のツールを会社のパソコンに入れようとしました。ところが、管理者のパスワードを求める画面が出て、入れられませんでした。社員は情報システム担当者に相談しました。</p>
+          <p>担当者がダウンロード元を確かめると、そのページはツールの開発元のものではなく、検索結果の広告から誘導された別のサイトでした。担当者は、社員の相談に感謝し、会社で使っているPDFのソフトにまとめる機能があることを案内しました。そして、よく相談される作業ごとに、会社で使ってよいソフトの一覧を作り、社内のポータルに載せました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>トロイの木馬は、役に立つふりをして、利用者自身に入れさせ、実行させるマルウェアで、自分で複製を作って広がらない</li>
+            <li>偽の更新、無料のツール、不正コピー、業務の文書、スマートフォンのアプリ、拡張機能などの姿で届く</li>
+            <li>入った後には、ダウンローダー、バックドア、RAT、情報窃取型などとして働く</li>
+            <li>正規の遠隔操作のソフトでも、見知らぬ相手に操作させれば、RATを入れたのと同じ結果になる</li>
+            <li>公式の入手先から入れ、普段は管理者権限を使わず、会社では使ってよいソフトを決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>トロイの木馬<small>Trojan Horse</small></dt><dd>役に立つふりをして利用者自身に入れさせ、隠れた悪い機能を実行するマルウェア。</dd></div>
+            <div class="terms__item"><dt>バックドア<small>Backdoor</small></dt><dd>攻撃者が後から入り込めるように作られた、正規の認証を通らない裏口。</dd></div>
+            <div class="terms__item"><dt>RAT<small>Remote Access Trojan</small></dt><dd>攻撃者が離れた場所から端末を操作できるようにする、遠隔操作型のトロイの木馬。<span class="terms__ref">→ 10.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>不正アプリ</dt><dd>便利なアプリに見せかけて、情報を盗むなどの悪い動きをするスマートフォンのアプリ。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アプリケーション制御<small>Application Control</small></dt><dd>許可したソフトウェアだけを端末で動かせるようにする仕組み。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">トロイの木馬は、ワームと同じように、ネットワークを通じて自分で複製を作って広がる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　トロイの木馬は自分では広がらず、利用者自身に入れさせます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">攻撃者が離れた場所から端末を思いどおりに操作できるようにするトロイの木馬を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>RAT</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ダウンローダー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>マクロウイルス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　RATはRemote Access Trojanの略で、遠隔操作型のトロイの木馬です。<a href="#roles">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">電話で「パソコンのサポートの者です。この有名な会社の遠隔操作ソフトを入れてください」と言われました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>有名な会社のソフトなので、指示どおりに入れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>入れた後で、怪しければアンインストールする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>入れずに電話を切り、会社の端末なら情報システム担当者に知らせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ソフトが本物でも、操作するのが見知らぬ相手なら、RATを入れたのと同じ結果になります。<a href="#remote">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">トロイの木馬を「入れる前」に止める備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ウイルス対策ソフトがあるので、どこから入手してもよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>公式の入手先から入れ、普段は管理者権限を使わない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>無料のツールは、評判のよいものなら広告から入れてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　公式の入手先と、管理者権限を普段使わないことが、入れる前の大きな守りになります。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>許可したソフトだけを動かす仕組み：第14章「エンドポイントセキュリティ」</li>
+              <li>コード署名とソフトウェアの供給：第21章「DevSecOps」</li>
+            </ul>
+            <p>ここまでは、マルウェアの広がり方を見てきました。次の節からは、入った後に「何をするか」を見ていきます。最初は、組織の業務を止めるほどの被害を出すランサムウェアです。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Trojan horse」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/trojan_horse）：トロイの木馬の定義</li>
+            <li>「侵入型ランサムウェア攻撃を受けたら読むFAQ」（JPCERT/CC、2022年1月初版・2026年6月18日更新、https://www.jpcert.or.jp/magazine/security/ransom-faq.html）：RATなどに感染した端末が外部のサーバーに定期的に接続し、受け取った操作が行われること</li>
+            <li>「情報セキュリティ10大脅威 2026」（IPA、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：個人向けの「不正アプリによるスマートフォン利用者への被害」</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-02.html"><small>PREV</small>10.2 ウイルスとワーム</a>
+          <a class="next" href="ch10-04.html"><small>NEXT</small>10.4 ランサムウェア</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

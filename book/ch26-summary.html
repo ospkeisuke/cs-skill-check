@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第26章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第26章「マルウェア解析とリバースエンジニアリング」の内容を振り返り、章全体の重要用語、確認問題と、自分のファイルの形式を先頭のバイトで確かめる課題、自分のパソコンのプログラムの署名とメタデータを確かめる課題、架空の解析報告書からIOCの一覧と検知ルールの表を書く課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch26-index.html">第26章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch26-index.html">第26章 マルウェア解析とリバースエンジニアリング</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第26章 マルウェア解析とリバースエンジニアリング</span>
+          <span class="article-hero__no">CHAPTER 26 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第26章のまとめと確認</h1>
+        <p class="article-hero__lead">第26章では、見つかったマルウェアを安全に調べ、何ができるかと、どう見分けるかを明らかにし、その結果を守りに戻す方法を学びました。静的解析と動的解析、安全な解析環境、ファイル形式の理解、文字列・ハッシュ・メタデータ、サンドボックス、プロセスと通信の観察、アセンブリ言語の基礎、デバッガーの基礎、難読化とパッキング、IOCの作成、そして検知ルールへの反映です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch26-01.html"><span class="recap__no">26.1</span><span class="recap__title">静的解析と動的解析</span><span class="recap__text">問いを先に決める。動かさずに表面から、動かして観察、足りないところだけ命令を読む。止めどきと調べていない範囲を書く。</span></a></li>
+            <li><a href="ch26-02.html"><span class="recap__no">26.2</span><span class="recap__title">安全な解析環境</span><span class="recap__text">業務とつながらず、出口を管理し、元に戻せ、本物の情報を置かない。仮想マシンは完全な壁ではない。検体は台帳で扱う。</span></a></li>
+            <li><a href="ch26-03.html"><span class="recap__no">26.3</span><span class="recap__title">ファイル形式の理解</span><span class="recap__text">名前ではなく中身で。先頭の「MZ」「PK」「%PDF」。PE形式のヘッダー、セクション、インポート、リソース、署名。</span></a></li>
+            <li><a href="ch26-04.html"><span class="recap__no">26.4</span><span class="recap__title">文字列・ハッシュ・メタデータ</span><span class="recap__text">ハッシュ値は名札、一致しないことは安全ではない。似たものはファジーハッシュ。文字列も署名も時刻も偽れる候補。</span></a></li>
+            <li><a href="ch26-05.html"><span class="recap__no">26.5</span><span class="recap__title">サンドボックス</span><span class="recap__text">自動で動かして記録する。判定より記録を読む。気付く、待つ検体がある。何も起きないことは無害の証明ではない。</span></a></li>
+            <li><a href="ch26-06.html"><span class="recap__no">26.6</span><span class="recap__title">プロセスと通信の観察</span><span class="recap__text">プロセスの木、ファイル、登録、居座り、入り込み、通信。本物につながず模した仕組みで受け止める。</span></a></li>
+            <li><a href="ch26-07.html"><span class="recap__no">26.7</span><span class="recap__title">アセンブリ言語の基礎</span><span class="recap__text">機械語を読める言葉に。RCX・RDX・R8・R9で渡しRAXで返す。呼ぶ関数、渡す値、分かれ道、繰り返しを読む。</span></a></li>
+            <li><a href="ch26-08.html"><span class="recap__no">26.8</span><span class="recap__title">デバッガーの基礎</span><span class="recap__text">決めた場所で止めて値を見る。ブレークポイントの種類。進めた分は本当に動く。デバッガーに気付く検体もある。</span></a></li>
+            <li><a href="ch26-09.html"><span class="recap__no">26.9</span><span class="recap__title">難読化とパッキング</span><span class="recap__text">隠したものは使う直前に戻る。パッキングだけではマルウェアと言えない。包み直せばハッシュ値は変わる。</span></a></li>
+            <li><a href="ch26-10.html"><span class="recap__no">26.10</span><span class="recap__title">IOCの作成</span><span class="recap__text">値に、意味、確かさ、期限、使い方、共有の範囲、持ち主を付ける。照らせる記録で使い分ける。振る舞いは特有のやり方で書く。</span></a></li>
+            <li><a href="ch26-11.html"><span class="recap__no">26.11</span><span class="recap__title">検知ルールへの反映</span><span class="recap__text">印ごとに反映先を選ぶ。YARAで中身の特徴、Sigmaで振る舞い。解析の環境、正規のもの、記録だけの段階で確かめる。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>見つかったマルウェアを、安全に調べて、何ができるかを確かめ、その結果を、同じ攻撃や形を変えた攻撃に気付くための印と規則に変えるには、誰が、どこで、何を、どの順に調べ、どう書き残し、どう守りに戻せばよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">解析は、検体を読み尽くすことではなく、決めた問いに答え、その答えを次に気付くための印と規則に変えること</span>です（26.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表26-36　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">誰が</th><td>専門の知識と環境を持つ解析の担当。社内の担当者は、材料をそろえ、報告書を読み、守りに生かす</td><td>検体は相談先に頼み、担当者がすること・しないこと（表26-7）を手引きに加えた</td><td>26.1、26.2</td></tr>
+                <tr><th scope="row">どこで</th><td>業務とつながらず、出口を管理し、元に戻せ、本物の情報を置かない解析の環境。仮想マシンは完全な壁ではない</td><td>担当者のパソコンの仮想マシンで動かす案を取りやめた</td><td>26.2</td></tr>
+                <tr><th scope="row">何を、どの順に</th><td>形式、ハッシュ値、文字列、メタデータを動かさずに。次にサンドボックスと人の観察で動きを。足りないところだけ命令を読み、デバッガーで値を確かめる。隠す加工を見分けて中身を取り出す</td><td>3日間の計画（表26-4）。5分では見えなかった動きを、時間と環境と通信のさせ方を変えて確かめ、ドメインBの使われ方と、ほかの通信先がないことを命令とデバッガーで確かめた</td><td>26.3〜26.9</td></tr>
+                <tr><th scope="row">どう書き残すか</th><td>わかったことと、調べていない範囲を分ける。IOCに意味、確かさ、期限、使い方、共有の範囲、持ち主を付け、振る舞いは特有のやり方で書く</td><td>IOCの一覧（表26-32）と振る舞いの説明（表26-33）。照らせない印は共有の一覧だけに残した</td><td>26.1、26.10</td></tr>
+                <tr><th scope="row">どう守りに戻すか</th><td>変えやすい印は止める一覧と過去の探索に、変えにくい特徴と振る舞いは検知ルールに。確かめてから使い、期限で見直す</td><td>YR-01、YR-02、AB-06、AB-07（表26-35）を加え、「端末の設定の基準」を第4版にし、四半期ごとの見直しの項目にした</td><td>26.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「検体のハッシュ値はEDRの止める一覧に入れた。同じものはもう入ってこない。次からは担当者が仮想マシンで動かせばいい」と言いました。1か月後に届いた仲間の検体は、包み直されてハッシュ値が違い、止める一覧には当たりませんでした（26.9、26.11）。止めたのは発行元の署名を条件にした許可リストで、数時間で同じ仲間だとわかったのは、解析で得た包み方と中身の特徴をルールにしていたからです。担当者のパソコンの仮想マシンで動かしていれば、ブラウザーのログインの情報を集める検体に、もう一度それを渡すおそれがありました（26.2）。</p>
+          <p><b>決めた問いに答えるところまで、業務から切り離した環境で、動かさずに調べる方法と動かして調べる方法を行き来しながら確かめ、わかったことと調べていない範囲を分けて書き残し、変えやすい印は期限付きで止める一覧に、変えにくい特徴と振る舞いは確かめた検知ルールにして、守りに戻す</b>ことが、この章の答えです。マルウェア解析は、ハッシュ値を得るための作業ではなく、攻撃者が形を変えて来たときにも気付くための材料を得る作業です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>静的解析・動的解析</dt><dd>検体を動かさずに調べる方法と、隔離した環境で動かして観察する方法。静的解析には、表層解析と命令を読む方法がある。<span class="terms__ref"><a href="ch26-01.html#methods">26.1</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>リバースエンジニアリング</dt><dd>プログラムの命令を読み解いて、どう作られ、どう動くかを明らかにすること。<span class="terms__ref"><a href="ch26-01.html#methods">26.1</a> → 第33章・第38章</span></dd></div>
+            <div class="terms__item"><dt>解析環境</dt><dd>マルウェアを安全に調べるために、業務から切り離し、出口を管理し、元に戻せるように作った環境。<span class="terms__ref"><a href="ch26-02.html#requirements">26.2</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>検体の台帳</dt><dd>受け取った検体のハッシュ値、日時、渡した人、扱いと廃棄を記録する一覧。<span class="terms__ref"><a href="ch26-02.html#handling">26.2</a></span></dd></div>
+            <div class="terms__item"><dt>PE形式</dt><dd>Windowsのプログラムやライブラリの形式。先頭が「MZ」で、ヘッダー、セクション、インポート、リソース、証明書の表を持つ。<span class="terms__ref"><a href="ch26-03.html#pe">26.3</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>ファジーハッシュ</dt><dd>一部が違っても、似たファイルかどうかを照らせるハッシュ。似ていることは手がかりで、証明ではない。<span class="terms__ref"><a href="ch26-04.html#hash">26.4</a></span></dd></div>
+            <div class="terms__item"><dt>サンドボックスの回避</dt><dd>解析の環境に気付く、人がいるかを確かめる、時間や指示を待つなどして、解析を避ける手口。T1497。<span class="terms__ref"><a href="ch26-05.html#evasion">26.5</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>通信の相手を模した仕組み</dt><dd>解析の環境の中で、DNSやWebの通信に応えて記録し、本物の相手につながずに通信を確かめる仕組み。<span class="terms__ref"><a href="ch26-06.html#network">26.6</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>居座りの仕掛け</dt><dd>ログオンや起動で動く登録、予定の仕組み、サービスなどに残す仕掛け。利用者の権限で置けるものもある。<span class="terms__ref"><a href="ch26-06.html#persistence">26.6</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>アセンブリ言語</dt><dd>機械語の命令を、人が読める短い言葉に置き換えたもの。CPUの種類ごとに違う。<span class="terms__ref"><a href="ch26-07.html#why">26.7</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>デバッガー</dt><dd>プログラムを動かしながら決めた場所で止め、レジスタやメモリの値を確かめる道具。進めた分の命令は本当に動く。<span class="terms__ref"><a href="ch26-08.html#what">26.8</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>パッキング</dt><dd>プログラム全体を圧縮や暗号化で包み直し、動くときに自分で元に戻す加工。包み直すとハッシュ値が変わる。T1027.002。<span class="terms__ref"><a href="ch26-09.html#packing">26.9</a></span></dd></div>
+            <div class="terms__item"><dt>IOCの一覧</dt><dd>解析の結果から作る、記録と照らせる値の一覧。意味、確かさ、期限、使い方、共有の範囲、持ち主を付ける。<span class="terms__ref"><a href="ch26-10.html#fields">26.10</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>YARA</dt><dd>文字やバイトの並びと条件の組み合わせで、ファイルやメモリの特徴を書いて調べる道具とその形式。<span class="terms__ref"><a href="ch26-11.html#yara">26.11</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>振る舞いの検知ルール</dt><dd>何を使ったかではなく、何をしたかを記録から見つけるルール。Sigmaの形式で書いて変換できる。<span class="terms__ref"><a href="ch26-11.html#sigma">26.11</a> → 第30章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第26章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">新しい検体の解析を進める順番として、最も適切なものはどれですか。<br>① 足りないところだけ命令を読み、デバッガーで値を確かめる　② ハッシュ値、形式、文字列、署名を動かさずに調べる　③ サンドボックスと人の観察で、動かしたときの動きを見る</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① → ③ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　短い時間でわかる表層解析から始め、動きを観察し、答えが足りないところだけ命令を読みます。わかったことで前の段をやり直すこともあります。<a href="ch26-01.html#order">→ 26.1</a>・<a href="ch26-08.html#aoba">26.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">仮想マシンの中で動かせば、マルウェアは外に影響を与えられないため、会社のパソコンの上の仮想マシンで検体を動かしてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　共有の機能、ネットワークの設定、仮想化の仕組みの脆弱性が道になります。会社のパソコンの上では、ホストに業務のデータがあり、ホストのネットワークは業務のネットワークです。<a href="ch26-02.html#vm">→ 26.2</a>・<a href="ch02-08.html">2.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検体の表層解析で、インポートが十数個だけで、一つのセクションのエントロピーが最大に近く、意味のある文字列がほとんどありませんでした。この結果の読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>できることが少ない、無害なプログラムである</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>パッキングされているので、必ずマルウェアである</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>パッキングや難読化の兆候で、このままでは中身が読めないため、解析の環境で動かして元に戻った中身を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　パッキングは正規のソフトウェアでも使われるため、それだけではマルウェアと判断できません。隠したものは、使う直前にメモリの中で元に戻ります。<a href="ch26-09.html#signs">→ 26.9</a>・<a href="ch26-03.html#pe">26.3</a>・<a href="ch26-04.html#strings">26.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">サンドボックスで5分間動かした報告の判定が「問題なし」でした。ただし、記録には、利用者のログオンで動く予定の登録が一つ作られていました。次に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>判定より記録を優先し、動かす時間と環境と通信のさせ方を変えて動かし直し、必要なら命令を読んで確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>判定が「問題なし」なので、解析を終える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>解析の環境をインターネットにつないで、本物の通信相手と通信させて確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　時間を待つ、環境を確かめるなどの手口があり、何も起きなかったことは無害の証明になりません。本物の相手には、つながずに確かめます。<a href="ch26-05.html#evasion">→ 26.5</a>・<a href="ch26-06.html#network">26.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">解析の結果から、次の三つを守りに反映します。反映先の組み合わせとして、最も適切なものはどれですか。<br>① 指示を受ける通信先のドメイン名　② 包み方と中身の命令の並びの特徴　③ 利用者のフォルダーの下のプログラムを予定の仕組みで動かす振る舞い</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>① IPSのシグネチャ　② DNSフィルタリング　③ EDRのハッシュ値の止める一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>① EDRのハッシュ値の止める一覧　② SIEMの検知ルール　③ DNSフィルタリング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>① 期限付きでDNSフィルタリングの止める一覧　② YARAのルール　③ SigmaなどのSIEMの検知ルール</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　変えやすい印は期限付きで止める一覧に、変えにくい特徴と振る舞いは、確かめた検知ルールにします。<a href="ch26-11.html#where">→ 26.11</a>・<a href="ch26-10.html#fields">26.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「検体のハッシュ値はEDRの止める一覧に入れた。同じものはもう入ってこない。解析に3日もかける必要はなかった」と言いました。1か月後の出来事を踏まえた、担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>社長の言うとおりで、1か月後の検体も、ハッシュ値の止める一覧で止まった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>1か月後の検体は包み直されてハッシュ値が違い、止める一覧には当たらなかった。止めたのは許可リストで、すぐに仲間だとわかったのは、解析で得た特徴をルールにしていたからである</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>解析はハッシュ値を得るための作業なので、次からは担当者が仮想マシンで動かせば足りる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　解析は、攻撃者が形を変えて来たときにも気付くための材料を得る作業です。担当者のパソコンで動かす案は、26.2で取りやめました。<a href="ch26-11.html#aoba">→ 26.11</a>・<a href="ch26-09.html#defense">26.9</a>・<a href="ch26-02.html#aoba">26.2を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコン</b>の<b>無害なファイル</b>と、<b>紙の上の架空の報告書</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。マルウェアの検体を手に入れたり、解析の道具を入れたり、ファイルの名前や中身を変えたり、設定を変えたりはしません。ほかの人のパソコンや、会社のパソコンでは行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1と課題2は、自分が持ち主で、自分で管理している個人のパソコンだけで行ってください。会社のパソコンで試したいときは、情報システム担当者の承認を得てください。対象にするのは、自分で作った文書と、Windowsに付いてくるプログラムや自分で入れた正規のソフトウェアだけです。メールの添付ファイルやダウンロードしたばかりのファイルなど、出どころのわからないファイルを対象にしないでください。表示したハッシュ値やファイルの場所には、使っているソフトやフォルダーの名前が含まれます。画面の写しを人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のファイルの形式を、先頭のバイトで確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ファイルの種類が、名前の拡張子ではなく中身の先頭の印でも確かめられることを、自分のファイルで体験する（26.3）</dd>
+              <dt>対象</dt><dd>自分のパソコンにある、自分で作ったPDFのファイル一つ、自分で作ったWordかExcelのファイル（.docx か .xlsx）一つ、Windowsに付いてくるメモ帳（C:\Windows\System32\notepad.exe）。中身に個人の情報や秘密の情報がない文書を選ぶ</dd>
+              <dt>手順</dt><dd>①PowerShellを開き、PDFのファイルに対して <code>Format-Hex -Path "ファイルの場所" | Select-Object -First 1</code> を実行して、先頭の4バイトの値と、右の列の文字を紙に書く　②WordかExcelのファイルと、メモ帳にも同じことを行う　③三つの結果を、表26-8と比べる</dd>
+              <dt>確認すること</dt><dd>PDFは「%PDF」、WordやExcelのファイルは「PK」、メモ帳は「MZ」で始まっていたか。WordやExcelのファイルがZIP形式の入れ物であることを、自分の言葉で一文に書けたか。この課題では、ファイルの名前や拡張子を変えたり、ファイルを編集したりしない（Windows PowerShell 5.1では、Format-Hexに -Count はないため、Select-Object で行数を絞る）</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分のパソコンのプログラムの、署名とメタデータを確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>表層解析で見るハッシュ値、電子署名、版の情報が、どこに表示され、何を示し、何を示さないかを、正規のプログラムで確かめる（26.4）</dd>
+              <dt>対象</dt><dd>メモ帳（C:\Windows\System32\notepad.exe）と、自分で入れた正規のソフトウェアのプログラム一つ。表示だけを行う</dd>
+              <dt>手順</dt><dd>①PowerShellで <code>Get-AuthenticodeSignature -FilePath "プログラムの場所" | Format-List Status,SignatureType,SignerCertificate</code> を実行し、Status（状態）、SignatureType（種類）、署名した者の名前（CN=の後ろ）を紙に書く　②<code>Get-FileHash -Path "プログラムの場所"</code> で、SHA-256のハッシュ値の先頭の8文字を書く　③エクスプローラーでプログラムのプロパティを開き、「詳細」の欄の会社名、製品名、ファイルのバージョンを書く　④二つのプログラムの結果を比べる</dd>
+              <dt>確認すること</dt><dd>メモ帳の署名の種類が「Catalog」、自分で入れたソフトウェアは「Authenticode」など、違いがあったか。署名した者の名前と、「詳細」の欄の会社名は一致していたか。「署名がある」ことと「安全である」ことの違いを、26.4のMISTAKEの枠を参考に一文で書けたか。この課題では、署名や設定を変えたり、プログラムを動かしたりしない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の解析報告書から、IOCの一覧と検知ルールの表を書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>解析の結果を、確かさと期限と使い方を付けたIOCと、振る舞いの検知ルールに書き分ける練習をする（26.10、26.11）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員15名の架空の設計事務所。相談先から次の解析の結果を受け取ったとする。検体は署名のないプログラムで、外側のファイルのハッシュ値が一つ、メモリの中で元に戻った中身のハッシュ値が一つある。起動後、利用者のフォルダーの下に写しを置き、ログオンで動くレジストリの登録を作る。約15分ごとに「cmd.example」という名前に問い合わせ、HTTPSで通信する。そのときのIPアドレスは、多くの利用者が共有するクラウドの事業者のもの。指示があれば、保存された写真のファイルを集めて「upload.example」へ送る。通信の確認のために、正規の大きな検索サービスの名前にも問い合わせる。事務所は、DNSフィルタリングとEDRとSIEMを使い、TLSの検査はしていない</dd>
+              <dt>手順</dt><dd>①表26-30の項目（番号と種類、値、意味、確かさ、期限、使い方、共有の範囲）で、IOCの一覧を書く。値は「cmd[.]example」のように、点を [.] に替えて書く　②一覧の各行を、Pyramid of Pain（図23-8）のどの段に当たるかで分ける　③IOCにしないものと、その理由を書く　④振る舞いを一つ選び、表23-14の項目（目的、記録、条件、例外、重さ、見た後の手順、持ち主と見直す日）で検知ルールの表を書く</dd>
+              <dt>確認すること</dt><dd>共有のクラウドのIPアドレスを「止める」ではなく「探すだけ、短い期限」にできたか。正規の大きな検索サービスの名前をIOCにしなかったか。メモリの中の中身のハッシュ値を、EDRのファイルの止める一覧では効かないものとして扱えたか。検知ルールが、ファイル名やハッシュ値ではなく、振る舞いを条件にしていたか。この課題では、例の名前（.example）を実際にブラウザーで開いたり、調べるサービスで問い合わせたりしない。実在の組織やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第27章　セキュリティ検証環境の構築</p>
+            <p>第26章では、マルウェアの解析も、検知ルールの確かめも、業務から切り離した環境で行うことを、繰り返し学びました。26.2では解析の環境が満たすべき条件を、26.5と26.6ではサンドボックスと通信の相手を模した仕組みを、26.11では振る舞いのルールを無害なテスト用のプログラムで確かめることを学びました。しかし、その環境をどう作り、どう保ち、どう扱うかは、まだ学んでいません。</p>
+            <p>第27章から始まる第7部では、守りを実際に試して確かめる方法を学びます。最初の第27章では、実験環境を分離する理由、仮想マシンの構築、スナップショット、検証用ネットワーク、攻撃対象環境の準備、ログ収集環境の準備、安全なツール管理、実験データの取り扱い、法的・倫理的な注意点を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「Format-Hex」（Microsoft Learn、2026年6月16日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/format-hex）：実践課題1で使うコマンド。ファイルをバイトの値で表示し、先頭の値から種類を判断できること。Windows PowerShell 5.1で、Select-Object で行数を絞って表示できることは、この本の確認に使ったパソコンで確かめた。</li>
+            <li>「Get-AuthenticodeSignature」（Microsoft Learn、2026年6月15日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature）：実践課題2で使うコマンド。署名がなければ欄が空になること、ファイルとカタログの両方で署名されていればカタログの署名を使うこと。</li>
+            <li>「Get-FileHash」（Microsoft Learn、2025年3月24日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash）：実践課題2で使うコマンド。初めの設定でSHA-256を使うこと。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch26-11.html"><small>PREV</small>26.11 検知ルールへの反映</a>
+          <a class="next" href="ch27-index.html"><small>NEXT</small>第27章 セキュリティ検証環境の構築</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34.3 契約に含めるセキュリティ条項 | 第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="委託先との契約に含めるセキュリティの条項（目的と範囲、守りの要件、アカウントと接続、再委託、事故の連絡、報告と監査、脆弱性、記録、データの所在、事業継続、終了時の扱い、責任）、取引先と約束した期限を委託先につなぐ考え方、中小の委託先に求めるときの配慮を学び、あおば商事が制作会社との取り決めを作り直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">34.3 契約に含めるセキュリティ条項</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">SECTION 34.3</span>
+        </div>
+        <h1 class="article-hero__title">契約に含めるセキュリティ条項</h1>
+        <p class="article-hero__lead">33.5では、取引先から求められた要件に答える側の立場で、契約の条項を読みました。この節では立場を逆にして、あおば商事が委託先に求める条項を書きます。チェックシートで確かめたことも、直してもらうと決めたことも、契約に書かなければ、担当者が替わったときに消えてしまいます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">確かめたことを、約束にする</a></li>
+            <li><a href="#clauses">契約に含める主な条項</a></li>
+            <li><a href="#flowdown">取引先との約束を、委託先にもつなぐ</a></li>
+            <li><a href="#fair">相手に求めるときの配慮</a></li>
+            <li><a href="#aoba">制作会社との取り決めの別紙</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">確かめたことを、約束にする</h2></div>
+        <div class="article-content">
+          <p>個人情報保護委員会のガイドラインは、委託先の監督の一つとして委託契約の締結を挙げ、必要かつ適切な安全管理措置として双方が同意した内容と、委託先での取扱いの状況を委託元が把握できることを、契約に盛り込むことが望ましいとしています（34.1）。ISO/IEC 27001:2022の附属書Aにも、供給者との合意に情報セキュリティの要求事項を入れる管理策（5.20 Information security in supplier agreements）があり、NIST CSF 2.0も、サプライチェーンのリスクに対応する要件を契約などの取り決めに組み込むことを挙げています（GV.SC-05）。</p>
+          <p>実務では、契約の本体とは別に、セキュリティの取り決めを<b>別紙</b>にすることがよくあります。本体を結び直さなくても、別紙だけを見直せるからです。別紙には、自社の基準（14.9の端末の設定の基準など）の名前と版を書いて参照すると、基準を改めたときに合わせやすくなります。</p>
+          <p>ただし、大手のクラウドサービスのように、事業者が決めた利用規約でしか契約できない相手もいます。その場合は、条項を足すことはできないため、規約と公開の資料を読んで、足りない分を自社の側で補います（34.4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="clauses" aria-labelledby="h-clauses">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-clauses">契約に含める主な条項</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表34-7　委託先との契約に含める主な条項</caption>
+          <thead><tr><th scope="col">条項</th><th scope="col">決めること</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的と範囲</th><td>任せる業務、渡すデータ、目的の外で使わないこと、業務に要らないデータを受け取らないこと</td><td>19.1、33.2</td></tr>
+          <tr><th scope="row">守りの要件</th><td>守ってほしい基準（名前と版）、秘密を守る義務を社員にも負わせること</td><td>14.9、32.4</td></tr>
+          <tr><th scope="row">アカウントと接続</th><td>人ごとのアカウント、多要素認証、作業に使う端末の条件、担当者が替わったときの知らせ</td><td>9.5、17.7、22.3</td></tr>
+          <tr><th scope="row">再委託</th><td>前もって承諾を得ること、同じ義務を再委託先にも負わせること、再委託先の一覧を出すこと</td><td>34.5</td></tr>
+          <tr><th scope="row">事故の連絡</th><td>何を事故とするか、気付いてから第一報までの時間、連絡する人、調査への協力、記録の保全</td><td>24.10、34.7</td></tr>
+          <tr><th scope="row">報告と監査</th><td>年1回のチェックシートの回答、根拠の提出、訪問の条件（予告、範囲、秘密保持）</td><td>33.11、34.8</td></tr>
+          <tr><th scope="row">脆弱性と更新</th><td>使っている製品と部品の脆弱性に対応する期限、報告の様式</td><td>13.7、13.10、34.6</td></tr>
+          <tr><th scope="row">記録</th><td>残す記録の種類と期間、求められたときに渡すこと</td><td>22.8、23.5</td></tr>
+          <tr><th scope="row">データの所在</th><td>データを置く国と地域、変えるときの知らせ</td><td>19.10</td></tr>
+          <tr><th scope="row">事業継続</th><td>止まったときの連絡と、代わりの手段、復旧の目安</td><td>第35章</td></tr>
+          <tr><th scope="row">終了時の扱い</th><td>データの返却と消去、消したことを示す書類、プログラムと設定の引き渡し、アカウントの停止</td><td>19.9、33.4、34.9</td></tr>
+          <tr><th scope="row">責任</th><td>損害賠償の範囲と上限、保険、契約の解除の条件</td><td>31.5、33.5</td></tr>
+          </tbody></table></div>
+          <p>条項は、具体的な数と言葉で書きます。「速やかに報告する」ではなく、「気付いてから12時間以内に、疑いの段階でも第一報を入れる」と書きます。「適切に消去する」ではなく、「契約の終了から30日以内に、バックアップを含むすべての写しを消し、消した対象と日付を書いた書類を出す」と書きます。数と言葉があいまいだと、事故が起きてから「速やか」の意味で争うことになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="flowdown" aria-labelledby="h-flowdown">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flowdown">取引先との約束を、委託先にもつなぐ</h2></div>
+        <div class="article-content">
+          <p>あおば商事は、大口の取引先と、取引先の情報に影響するおそれのある事態は、知ってから24時間以内に第一報を入れると約束しました（33.5）。ところが、その事態が委託先の中で起きたら、あおば商事が知るのは委託先から連絡が来たときです。委託先との契約に期限がなければ、取引先との約束は守れません。</p>
+          <ol class="steps">
+          <li><div><b>取引先との約束を書き出す</b><span>法令と約束の一覧（表33-3）のK-01の行から、第一報の期限、再委託の知らせ、終了時の消去の証明など、委託先にも関わる約束を抜き出す</span></div></li>
+          <li><div><b>関わる委託先を決める</b><span>委託先の台帳（34.1）で、取引先の情報を預けている、またはつながりのある委託先を選ぶ</span></div></li>
+          <li><div><b>短い期限で約束する</b><span>自社が調べて判断する時間を残すため、自社が約束した期限より短い期限を、委託先と約束する</span></div></li>
+          <li><div><b>同じ義務を先へ伝えてもらう</b><span>委託先が再委託するときも、同じ義務を再委託先に負わせてもらう（34.5）</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p><span class="marker">取引先と約束した期限は、委託先との約束の期限で決まります。</span>自社が24時間で第一報を入れると約束したなら、委託先には、それより短い時間で、疑いの段階でも知らせてもらう必要があります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="fair" aria-labelledby="h-fair">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-fair">相手に求めるときの配慮</h2></div>
+        <div class="article-content">
+          <p>委託先の多くは、自社より小さな会社です。求める守りが重すぎると、相手は無理をして「はい」と答えるか、取引をやめるかを選ぶことになります。どちらも、自社にとってよい結果ではありません。</p>
+          <p>経済産業省と公正取引委員会は、2022年10月28日に「サプライチェーン全体のサイバーセキュリティ向上のための取引先とのパートナーシップの構築に向けて」を公表しました。取引先に守りを支援し、求めるときの、独占禁止法と下請法の考え方を整理した文書です。たとえば、取引の上で優越した地位にある会社が、取引先に有料のセキュリティのサービスの利用や認証の取得を求めながら、費用が増えた分を取引の価格にどう反映するかを明示的に話し合わずに、価格を据え置くことは、独占禁止法上の問題となるおそれがあると示しています。下請法は2026年1月1日から、改正されて「中小受託取引適正化法」（取適法）として施行されました。その後、経済産業省と公正取引委員会は、SCS評価制度に基づく対策を取引先に求める場面を想定し、独占禁止法と取適法との関係を整理して、問題とならない進め方の事例と解説を加えています。</p>
+          <ul class="dot-list">
+          <li><b>理由を伝える</b>：なぜその守りが必要か、どのデータとつながりのためかを説明する</li>
+          <li><b>時間を渡す</b>：すぐにできないことは、期限を決めて段階的に進めてもらう</li>
+          <li><b>道具を分ける</b>：自社の手順の例や、公的な機関の資料を紹介する</li>
+          <li><b>費用を話し合う</b>：求めることで相手の費用が増えるなら、価格の交渉の場で話し合う</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>この節は、法的な助言ではありません。取引の条件や価格に関わる求め方は、取引の大きさや相手との関係で判断が変わります。契約の条項を決めるときは、顧問の弁護士などの専門家に確かめてください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">制作会社との取り決めの別紙</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ばらばらの取り決めを、一枚の別紙にまとめる</p>
+          <p>制作会社との契約（法令と約束の一覧のK-03）の更新の時期が来ました。担当者が振り返ると、制作会社との約束は、第12章から第33章まで、章ごとの取り決めとして増えてきたものでした。担当者は、表34-7の順に並べ直し、「セキュリティの取り決め（別紙）」の案を作りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-8　制作会社との取り決めの別紙（要約）</caption>
+          <thead><tr><th scope="col">条</th><th scope="col">内容</th><th scope="col">もとになった節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">第1条 守りの要件</th><td>改修の確認項目、OWASP Top 10:2025の分類ごとの確認表、クレジットカード・セキュリティガイドラインの脆弱性対策の五つの項目の確認と報告</td><td>12.13、33.9</td></tr>
+          <tr><th scope="row">第2条 アカウントと端末</th><td>IdPのゲストから「運用」と期限付きの「設定の変更」の役割で入る。作業する端末のEDRと画面ロックを報告する。担当者の交代を知らせる</td><td>9.5、18.2、18.12</td></tr>
+          <tr><th scope="row">第3条 データ</th><td>検証には架空のデータを使い、本物が必要なときは担当者の承認と期限を決める。シークレットをメールやチャットで送らない</td><td>18.7、18.11、19.6</td></tr>
+          <tr><th scope="row">第4条 受け取る物</th><td>リリースごとのSBOM、署名、来歴、VEX、毎月の検査の結果の要約</td><td>21.11</td></tr>
+          <tr><th scope="row">第5条 脆弱性</th><td>部品の脆弱性の知らせに、使っているかを2営業日以内に返事する。確認票（表13-17）で報告する</td><td>13.7、20.11</td></tr>
+          <tr><th scope="row">第6条 再委託</th><td>あおば商事の環境やデータに触れる業務を任せるときは、前もって書面で承諾を得る</td><td>34.5</td></tr>
+          <tr><th scope="row">第7条 事故の連絡</th><td>あおば商事の環境やデータに影響するおそれのある事態は、気付いてから12時間以内に、疑いの段階でも第一報を入れ、調査に協力し記録を残す</td><td>33.5、34.7</td></tr>
+          <tr><th scope="row">第8条 報告と確かめ</th><td>年1回の区分A用のチェックシートの回答、WAFの例外の報告、四半期ごとの打ち合わせ</td><td>15.4、34.2</td></tr>
+          <tr><th scope="row">第9条 終了時</th><td>プログラムと設定の引き渡し、データの返却と消去、消したことを示す書類、アカウントの停止の確認</td><td>33.4、34.9</td></tr>
+          </tbody></table></div>
+          <p>制作会社からは、二つの意見が出ました。一つは、12時間の第一報を夜間にも行うには当番が要るため、夜間は相談先のSOC（23.11）にも同時に知らせる形にしてほしいというものでした。もう一つは、SBOMやVEXを版ごとに作る作業が増えた分の費用でした。担当者と総務部長は、夜間は相談先と担当者の両方に知らせる形にし、費用は見積もりを見て話し合い、月々の保守の料金に一部を上乗せすることで合意しました。</p>
+          <p>33.4で交渉することにしていた権利の扱いは、顧問の弁護士の助言を受けて、あおば商事のために作った部分の改変の許しと、別の会社に保守を任せることの許しを、契約の本体に書くことで合意しました。</p>
+          <p>配送の委託先との契約の更新でも、同じ形の別紙を作り、34.2で約束してもらったメールの多要素認証の期限、出荷先の一覧を配達の後30日で消すこと、再委託の事前の承諾、12時間以内の第一報を書き込みました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>個人情報保護委員会のガイドライン、ISO/IEC 27001の附属書A 5.20、NIST CSFのGV.SC-05は、委託先との取り決めに守りの要件を入れることを求めている</li>
+            <li>条項には、目的と範囲、守りの要件、アカウントと接続、再委託、事故の連絡、報告と監査、脆弱性、記録、データの所在、事業継続、終了時の扱い、責任を入れ、具体的な数と言葉で書く</li>
+            <li>セキュリティの取り決めを別紙にし、自社の基準を名前と版で参照すると、見直しやすい</li>
+            <li>取引先と約束した期限は、委託先との約束で決まる。委託先には、自社の期限より短い期限で、疑いの段階でも知らせてもらう</li>
+            <li>小さな委託先に求めるときは、理由を伝え、時間を渡し、道具を分け、費用を話し合う。取引の上で強い立場から一方的に負担を押し付けない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティの取り決め<small>security addendum</small></dt><dd>契約の本体とは別に、守りの要件をまとめた別紙。本体を結び直さずに見直せる。</dd></div>
+            <div class="terms__item"><dt>事故の連絡の条項<small>incident notification clause</small></dt><dd>何を事故とし、気付いてから何時間で、誰が、何を知らせるかを決めた条項。<span class="terms__ref">→ 34.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>再委託の承諾<small>consent to subcontracting</small></dt><dd>委託先がほかの会社に業務を任せる前に、委託元の承諾を得ることを決めた条項。<span class="terms__ref">→ 34.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>取適法</dt><dd>中小受託取引適正化法の通称。下請法を改正し、2026年1月1日から施行された、中小の受託事業者との取引を公正にするための法律。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先との契約の、事故の連絡の条項の書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>事故が起きたら、速やかに報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>当社の環境やデータに影響するおそれのある事態は、気付いてから12時間以内に、疑いの段階でも第一報を入れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>事故の報告は、原因がすべて分かってから行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　何を事故とするか、起算点、時間、段階を具体的に書きます。<a href="#clauses">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先と「24時間以内に第一報を入れる」と約束した場合、取引先の情報を預ける委託先には、それより短い時間で知らせてもらう約束が必要になる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　自社が調べて判断する時間を残すため、委託先とは短い期限で約束します。<a href="#flowdown">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">小さな委託先に、新しく多要素認証と年1回の報告を求めることになりました。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>理由は伝えず、来週までにすべて対応しなければ取引をやめると伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>費用が増えても価格の話はせず、対応だけを求める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>理由を伝え、期限を決めて段階的に進めてもらい、増える費用は価格の交渉の場で話し合う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　一方的に負担を押し付けるやり方は、独占禁止法上の問題となるおそれもあります。<a href="#fair">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュリティの取り決めを契約の本体とは別の別紙にする主な利点はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>本体を結び直さなくても、別紙だけを見直せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>別紙にすれば、守らなくてもよくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>別紙にすると、委託先の責任がすべて委託元に移る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自社の基準を名前と版で参照しておくと、基準を改めたときにも合わせやすくなります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">制作会社が、12時間以内の第一報を夜間にも行うことについて意見を出しました。あおば商事が合意した内容として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>夜間の事故は、翌朝まで知らせなくてよいことにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>夜間は、相談先のSOCと担当者の両方に知らせる形にした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>12時間の期限をやめ、期限を書かないことにした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　相手が守れる形を話し合い、費用も見積もりを見て合意しました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>取引先から求められる側の条項：<a href="ch33-05.html">33.5 契約上のセキュリティ要件</a></li>
+              <li>作ってもらったものの権利：<a href="ch33-04.html">33.4 著作権とライセンス</a></li>
+              <li>受け取る物と来歴：<a href="ch21-11.html">21.11 ソフトウェアサプライチェーン</a></li>
+              <li>相手が止まったときの取り決め：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>条項を足せない相手もいます。次の節では、事業者が決めた規約で使うSaaSやクラウドサービスを、何を材料にして評価するかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-4-4（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：委託契約に、双方が同意した安全管理措置と、委託先における取扱状況を委託元が合理的に把握することを盛り込むことが望ましいこと</li>
+            <li>「ISO/IEC 27001 Annex A supplier controls: what 5.19-5.23 actually require」（Rescana、2026年12月10日確認、https://www.rescana.com/learn/compliance/iso-27001-supplier-controls/）：附属書Aの5.19〜5.23の名前と要求の要約（5.20 Information security in supplier agreements）。管理策の名前は英語の名前で示し、説明はこの本での訳</li>
+            <li>「NIST Cybersecurity Framework 2.0」GV.SC-05（細分類の文はCSF Toolsの掲載で2026年12月10日確認、https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-sc/）</li>
+            <li>「サプライチェーン全体のサイバーセキュリティ向上のための取引先とのパートナーシップの構築に向けて」（経済産業省・公正取引委員会、令和4年10月28日、https://www.meti.go.jp/policy/netsecurity/hontai_1028.pdf）：取引先への支援と要請についての独占禁止法と下請法の考え方。費用の増加を価格に反映する必要を明示的に協議せずに価格を据え置くことが問題となるおそれの例は、解説記事（ニュートン・コンサルティング「サイバー/デジタルリスクNavi」、https://www.newton-consulting.co.jp/itilnavi/flash/id=6187）で確かめた。SCS評価制度に基づく要請を想定した想定事例と解説の追加は、経済産業省のページ（https://www.meti.go.jp/policy/netsecurity/partnership2.html）が確認時点で直接は開けなかったため、検索結果で確かめた</li>
+            <li>「2026年1月から下請法が「取適法」に！委託取引のルールが大きく変わります」（政府広報オンライン、2025年11月、https://www.gov-online.go.jp/article/202511/entry-9983.html）：令和8年（2026年）1月1日からの施行と、中小受託取引適正化法の名前</li>
+            <li>表34-7と表34-8は、この本で整理したものです。CASEは、説明のための架空の会社の例で、期限の時間と合意の内容は架空です。この節は法的な助言ではありません。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-02.html"><small>PREV</small>34.2 セキュリティチェックシート</a>
+          <a class="next" href="ch34-04.html"><small>NEXT</small>34.4 SaaS・クラウドサービスの評価</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

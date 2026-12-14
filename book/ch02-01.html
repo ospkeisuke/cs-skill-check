@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.1 ハードウェアとソフトウェア | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="コンピューターを形づくるハードウェアとソフトウェア、その間をつなぐファームウェアとOS、各層とセキュリティの関係、パソコン以外のコンピューターについて学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.1 ハードウェアとソフトウェア</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.1</span>
+        </div>
+        <h1 class="article-hero__title">ハードウェアとソフトウェア</h1>
+        <p class="article-hero__lead">コンピューターは、手で触れられる部品と、その部品を動かす命令の組み合わせでできています。この節では、二つの要素と、その間をつなぐ仕組みを整理し、それぞれがセキュリティとどう関わるのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#two">コンピューターを形づくる二つの要素</a></li>
+            <li><a href="#layers">二つをつなぐ層</a></li>
+            <li><a href="#security">各層とセキュリティ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="two" aria-labelledby="h-two">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-two">コンピューターを形づくる二つの要素</h2></div>
+        <div class="article-content">
+          <p><strong>ハードウェア</strong>は、コンピューターを形づくる、手で触れられる部品や機器のことです。<strong>ソフトウェア</strong>は、ハードウェアに何をさせるかを指示する命令（プログラム）の集まりです。ハードウェアだけでは何もできず、ソフトウェアだけでは動く場所がありません。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表2-1　ハードウェアの主な部品</caption>
+              <thead>
+                <tr><th scope="col">部品</th><th scope="col">役割</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">CPU</th><td>命令に従って計算や処理を行う（2.2）</td></tr>
+                <tr><th scope="row">メモリ</th><td>処理中のデータを一時的に置いておく（2.2）</td></tr>
+                <tr><th scope="row">ストレージ</th><td>データを長く保存しておく（2.2）</td></tr>
+                <tr><th scope="row">入出力の機器</th><td>キーボード、マウス、画面、カメラ、マイク、USB端子など</td></tr>
+                <tr><th scope="row">通信の部品</th><td>Wi-Fiや有線のネットワークにつなぐ（第3章）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">ソフトウェアの二つの種類</h3>
+          <p>ソフトウェアは、役割によって大きく二つに分けられます。</p>
+          <ul class="dot-list">
+            <li><b>システムソフトウェア</b>：コンピューターそのものを動かし、管理するソフトウェア。OS、ドライバー、ファームウェアなど</li>
+            <li><b>アプリケーションソフトウェア（アプリ）</b>：利用者の目的のために使うソフトウェア。ブラウザー、表計算ソフト、業務アプリなど</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">二つをつなぐ層</h2></div>
+        <div class="article-content">
+          <p>アプリは、ハードウェアを直接操作するわけではありません。間にいくつかの層があり、それぞれが下の層の細かい違いを隠して、上の層が使いやすいようにしています。</p>
+
+          <figure class="figure">
+            <figcaption><span>図2-1</span>ハードウェアからアプリまでの層</figcaption>
+            <div class="layers">
+              <div class="layer" style="--lv:5"><b>アプリ</b><span>ブラウザー、業務アプリなど。利用者が直接操作する</span></div>
+              <div class="layer" style="--lv:4"><b>OS</b><span>ハードウェアを管理し、アプリが動く土台になる（2.3）</span></div>
+              <div class="layer" style="--lv:3"><b>ドライバー</b><span>OSが、個々の機器を動かすためのソフトウェア</span></div>
+              <div class="layer" style="--lv:2"><b>ファームウェア</b><span>機器に組み込まれ、電源を入れたときの起動や、機器の基本的な動作を制御する</span></div>
+              <div class="layer" style="--lv:0"><b>ハードウェア</b><span>CPU、メモリ、ストレージなどの部品</span></div>
+            </div>
+            <p class="figure__note">上の層は、下の層の上に成り立っています。下の層に問題があると、その上のすべての層が影響を受けます。</p>
+          </figure>
+
+          <h3 class="article-h3">電源を入れてから使えるようになるまで</h3>
+          <p>パソコンの電源を入れると、まずファームウェアが動き、部品を確かめてから、ストレージにあるOSを読み込みます。OSが起動すると、ドライバーを使って機器を動かせるようになり、最後にアプリが使えるようになります。</p>
+          <p>パソコンのファームウェアの多くはUEFIと呼ばれる仕組みで、起動するソフトウェアが正規のものかを確かめる<strong>セキュアブート</strong>という機能を持つものがあります。起動の途中に不正なプログラムが入り込むのを防ぐための機能です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="security" aria-labelledby="h-security">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-security">各層とセキュリティ</h2></div>
+        <div class="article-content">
+          <p>第1章で学んだ脆弱性は、どの層にも存在しえます。層ごとに、起こりうる問題の例を見てみましょう。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-2　層ごとの問題の例</caption>
+              <thead>
+                <tr><th scope="col">層</th><th scope="col">起こりうる問題の例</th><th scope="col">関連する章</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">アプリ</th><td>アプリの脆弱性を突かれる、不正なアプリを入れてしまう</td><td>第6章、第12章</td></tr>
+                <tr><th scope="row">OS</th><td>OSの脆弱性を突かれ、端末全体を乗っ取られる</td><td>第6章、第13章</td></tr>
+                <tr><th scope="row">ドライバー・ファームウェア</th><td>見つけにくく、OSを入れ直しても残る不正なプログラムを仕込まれる</td><td>第6章、第14章</td></tr>
+                <tr><th scope="row">ハードウェア</th><td>盗難、部品の取り外し、不正な部品のすり替え</td><td>第6章、第34章</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>下の層ほど、問題が起きたときの影響は大きく、見つけるのも難しくなります。だからこそ、<span class="marker">アプリやOSだけでなく、ファームウェアまで含めて更新する</span>ことが大切です。更新の具体的な方法は、第6章で学びます。</p>
+
+          <h3 class="article-h3">パソコンだけがコンピューターではない</h3>
+          <p>スマートフォン、プリンターや複合機、ネットワーク機器、防犯カメラも、中にはCPU、メモリ、ストレージ、ソフトウェアを持つコンピューターです。どれも脆弱性を抱える可能性があり、守る対象になります。インターネットにつながる機器の守り方は、第43章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">一度も更新されていなかった複合機</p>
+              <p>情報システム担当者が、1.2で作った情報資産台帳を見直していると、営業所の複合機が抜けていることに気付きました。複合機は、スキャンした書類を一時的に保存し、社内ネットワークにもつながっています。</p>
+              <p>調べてみると、複合機のファームウェアは、導入してから一度も更新されていませんでした。担当者は、複合機を台帳に加え、メーカーの公式情報で更新の有無を定期的に確認する作業を、パソコンの更新と同じ手順に組み込みました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ハードウェアは手で触れられる部品、ソフトウェアはハードウェアに何をさせるかを指示する命令の集まり</li>
+            <li>ソフトウェアには、OSなどのシステムソフトウェアと、利用者が目的のために使うアプリがある</li>
+            <li>ハードウェアとアプリの間には、ファームウェア、ドライバー、OSの層がある</li>
+            <li>下の層の問題ほど影響が大きく見つけにくいため、ファームウェアまで含めて守る</li>
+            <li>プリンターやネットワーク機器なども、中身はコンピューターであり、守る対象になる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ハードウェア</dt><dd>CPU、メモリ、ストレージなど、手で触れられる部品や機器。</dd></div>
+            <div class="terms__item"><dt>ソフトウェア</dt><dd>ハードウェアに何をさせるかを指示する命令（プログラム）の集まり。</dd></div>
+            <div class="terms__item"><dt>ファームウェア</dt><dd>機器に組み込まれ、起動や基本的な動作を制御するソフトウェア。<span class="terms__ref">→ 第6章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ドライバー</dt><dd>OSが個々の機器を動かすためのソフトウェア。</dd></div>
+            <div class="terms__item"><dt>セキュアブート</dt><dd>起動するソフトウェアが正規のものかを確かめ、不正なプログラムの起動を防ぐ機能。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">次のうち、システムソフトウェアにあたるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>表計算ソフト</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>OS</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ブラウザー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　OS、ドライバー、ファームウェアは、コンピューターそのものを動かすシステムソフトウェアです。<a href="#two">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">パソコンの電源を入れてから使えるようになるまでに動く順番として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>アプリ → OS → ファームウェア</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>OS → ファームウェア → アプリ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>ファームウェア → OS → アプリ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　まずファームウェアが動き、OSを読み込み、その後でアプリが使えるようになります。<a href="#layers">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ファームウェアに不正なプログラムを仕込まれた場合の特徴として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>見つけにくく、OSを入れ直しても残ることがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>アプリを一つ削除すれば、必ず取り除ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>影響はそのファームウェアの上の層には及ばない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　下の層の問題ほど、影響が大きく見つけにくくなります。<a href="#security">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">複合機やネットワーク機器はパソコンではないため、脆弱性を心配する必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　複合機やネットワーク機器も、中身はCPUやソフトウェアを持つコンピューターです。<a href="#security">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>OS、ドライバー、ファームウェアの更新：第6章「パソコンとスマートフォンを守る」</li>
+              <li>セキュアブートなどの端末の守り：第14章「エンドポイントセキュリティ」</li>
+              <li>インターネットにつながる機器の守り方：第43章「IoT・OT・制御システムのセキュリティ」</li>
+            </ul>
+            <p>次の節では、ハードウェアの中心となるCPU、メモリ、ストレージの役割と、それぞれのセキュリティ上の注意を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>UEFIとセキュアブートの有無や設定は、機種によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-index.html"><small>PREV</small>第2章 コンピューターの仕組み</a>
+          <a class="next" href="ch02-02.html"><small>NEXT</small>2.2 CPU・メモリ・ストレージ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

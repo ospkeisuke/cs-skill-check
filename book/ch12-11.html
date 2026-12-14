@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.11 サーバーサイドリクエストフォージェリ | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリのサーバーに、攻撃者の代わりに社内やクラウドの内側へリクエストを送らせるサーバーサイドリクエストフォージェリ（SSRF）の仕組み、狙われる宛先（内部の管理画面、クラウドのメタデータの窓口など）、宛先を許可したものに限る対策と、ネットワークとクラウドの設定による対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.11 サーバーサイドリクエストフォージェリ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.11</span>
+        </div>
+        <h1 class="article-hero__title">サーバーサイドリクエストフォージェリ</h1>
+        <p class="article-hero__lead">12.5のクロスサイトリクエストフォージェリでは、利用者のブラウザーに、本人の意図しないリクエストを送らせました。この節で学ぶサーバーサイドリクエストフォージェリでは、リクエストを送らされるのは、Webアプリのサーバーです。サーバーは、インターネットからは届かない社内やクラウドの内側にも届くため、攻撃者はサーバーを「中継役」にして、外からは見えない場所に手を伸ばします。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">サーバーに、リクエストを送らせる</a></li>
+            <li><a href="#targets">狙われる宛先</a></li>
+            <li><a href="#defend">宛先を許可したものに限る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">サーバーに、リクエストを送らせる</h2></div>
+        <div class="article-content">
+          <p>Webアプリには、利用者が入力したURLを使って、サーバーが別のサーバーへリクエストを送る機能がよくあります。</p>
+          <ul class="dot-list">
+          <li>プロフィールの画像を、URLを指定して取り込む</li>
+          <li>入力されたURLのページの題名や、小さな画像（プレビュー）を表示する</li>
+          <li>HTMLからPDFを作るときに、文書の中のURLの画像や部品を取りに行く</li>
+          <li>利用者が登録したURLへ、Webhook（<a href="ch04-05.html#webapi">4.5</a>）の知らせを送る</li>
+          </ul>
+          <p>この宛先を確かめずにリクエストを送る作りでは、攻撃者は、URLの欄に社内やクラウドの内側の宛先を入れて、サーバーにリクエストを送らせることができます。これを<strong>サーバーサイドリクエストフォージェリ</strong>（Server-Side Request Forgery：SSRF）と呼びます。OWASPの手引きは、SSRFを、アプリケーションを悪用して、内部や外部のネットワーク、またはそのサーバー自身とやり取りさせる攻撃と説明しています。</p>
+          <figure class="figure figure--image" data-img="images/ch12/ch12-11-ssrf.png">
+          <figcaption><span>図12-4</span>外の人が、受付係に建物の奥の書類を取りに行かせる</figcaption>
+          <div class="figure__ph" role="img" aria-label="建物の受付の窓口で、外から来た人が、メモを受付係に渡している。受付係は、メモに書かれた場所へ書類を取りに行き、外の人が入れない建物の奥の部屋から書類を持ち出している。奥の部屋の扉は、外からは鍵がかかっているが、受付係は社員証で開けられる。"><span class="en">IMAGE</span>画像準備中：ch12-11-ssrf.png</div>
+          <p class="figure__note">外の人は建物の奥に入れませんが、受付係（Webアプリのサーバー）は入れます。受付係が、メモの宛先を確かめずに動くことが問題です。</p>
+          </figure>
+          <p>OWASP Top 10:2025では、SSRF（CWE-918）は、アクセス制御の不備（A01 Broken Access Control）の分類にまとめられました。サーバーが持つ「内側に届く力」を、外の人が使えてしまう不備だからです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="targets" aria-labelledby="h-targets">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-targets">狙われる宛先</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表12-22　SSRFで狙われる主な宛先</caption>
+          <thead><tr><th scope="col">宛先</th><th scope="col">起こりうること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">クラウドの仮想サーバーのメタデータの窓口</th><td>クラウドの仮想サーバーには、そのサーバー自身の設定や、クラウドの操作に使う一時的な認証情報を返す、内側からだけ使える窓口がある。これを読まれると、その認証情報で、クラウドのストレージなどを操作されることがある</td></tr>
+          <tr><th scope="row">社内やクラウドの内側の管理画面</th><td>インターネットからは開けないようにした管理画面や、認証のない内部の仕組みを操作される</td></tr>
+          <tr><th scope="row">そのサーバー自身</th><td>サーバーの中だけで動いているサービスや、ファイルを読まれる（URLの種類によっては、ファイルを指せる）</td></tr>
+          <tr><th scope="row">社内のほかの機器</th><td>どの宛先が応答するかを調べられ、社内の構成を知られる（<a href="ch11-05.html">11.5</a>）</td></tr>
+          <tr><th scope="row">外部の第三者のサーバー</th><td>自社のサーバーが、第三者への攻撃の送り主にされる</td></tr>
+          </tbody></table></div>
+          <p>SSRFが問題になるのは、<span class="marker">「内側からのリクエストは信頼する」という作りが、内側に多く残っている</span>からです。ファイアウォールやVPNで外からの接続を止めていても、内側にあるサーバーから送られたリクエストは止まりません。OWASPのAPIのセキュリティの資料も、SSRFは、ファイアウォールやVPNで守られていても、思わぬ宛先へリクエストを送らせられると説明しています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>管理画面は社内からだけ開けるようにしてあるので、インターネットからは操作されない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>社内やクラウドの内側にあるWebアプリのサーバーにSSRFの不備があると、そのサーバーを中継役にして、内側から管理画面にリクエストを送られます。「社内からだけ」は、内側の機器を信頼しすぎない設計（<a href="ch01-09.html">1.9</a>）と組み合わせて意味を持ちます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">宛先を許可したものに限る</h2></div>
+        <div class="article-content">
+          <p>OWASPの手引きは、場合を二つに分けて考えます。サーバーが送る宛先が決まっている場合と、利用者が指定する任意の宛先へ送る必要がある場合です。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-23　SSRFへの対策</caption>
+          <thead><tr><th scope="col">層</th><th scope="col">対策</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">機能</th><td>利用者が指定したURLへサーバーがリクエストを送る機能が、本当に必要かを見直す。必要なければ作らない</td></tr>
+          <tr><th scope="row">アプリケーション</th><td>宛先が決まっている場合は、許可した宛先の一覧から選ぶ（12.2）。利用者にURLそのものを入力させない</td></tr>
+          <tr><th scope="row">アプリケーション</th><td>任意の宛先が必要な場合は、使ってよいURLの種類（httpsなど）に限り、名前を調べた後のIPアドレスが内側のアドレスでないかを確かめる。転送の指示（リダイレクト）に自動で従わない。取ってきた応答を、そのまま利用者に返さない</td></tr>
+          <tr><th scope="row">ネットワーク</th><td>サーバーから送れる宛先を、ファイアウォールなどで必要なものだけに絞る（12.6、第15章）</td></tr>
+          <tr><th scope="row">クラウド</th><td>メタデータの窓口を、事前にトークンを取得しないと使えない方式にする。仮想サーバーに与える権限を、業務に必要な最小限にする（第18章）</td></tr>
+          </tbody></table></div>
+          <p>たとえば、AWSの仮想サーバーのメタデータの窓口には、決まった手順で先にトークンを取得してから使う方式（IMDSv2）があります。AWSは、この方式を、SSRFなどへの多層防御として説明しており、仮想サーバーごとに、この方式だけを受け付けるように設定できます。ほかのクラウドにも、同じような仕組みがあります。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「参考URL」のプレビューは必要か</p>
+          <p>リニューアルの設計では、見積もり依頼のフォームに「参考にしたい製品のページのURL」の欄があり、入力されたURLのページの小さな画像を、サーバーが取りに行って管理画面に表示する計画でした。</p>
+          <p>情報システム担当者は、Webサイトが制作会社の契約したクラウドの仮想サーバーで動いていること（<a href="ch04-10.html#answer">4.10</a>）を踏まえ、この機能がSSRFの入口になりうることを制作会社に伝えました。営業部に確かめると、プレビューがなくても、URLが文字で表示されれば業務には困らないとのことでした。そこで、サーバーがURLを取りに行く機能は作らないことにしました。あわせて、仮想サーバーのメタデータの窓口を、トークンを取得しないと使えない方式だけにする設定と、仮想サーバーに与えているクラウドの権限が必要な範囲に限られているかの確認を、制作会社に依頼しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SSRFは、Webアプリのサーバーに、攻撃者の代わりに社内やクラウドの内側、サーバー自身へリクエストを送らせる攻撃である</li>
+            <li>URLの取り込み、プレビュー、PDFの作成、Webhookなど、サーバーがURLへリクエストを送る機能が入口になる</li>
+            <li>クラウドのメタデータの窓口、内側の管理画面、サーバー自身などが狙われる。「内側からなら信頼する」作りが被害を広げる</li>
+            <li>機能の必要性を見直し、宛先を許可した一覧から選び、任意の宛先では内側のアドレスを拒否し、応答をそのまま返さない</li>
+            <li>ネットワークで送れる宛先を絞り、クラウドではメタデータの窓口をトークンが必要な方式にし、権限を最小限にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SSRF<small>Server-Side Request Forgery</small></dt><dd>Webアプリのサーバーに、攻撃者の代わりに内側の宛先などへリクエストを送らせる攻撃。<span class="terms__ref">→ 第18章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>メタデータの窓口</dt><dd>クラウドの仮想サーバーが、自身の設定や一時的な認証情報を受け取るための、内側からだけ使える窓口。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>IMDSv2<small>Instance Metadata Service Version 2</small></dt><dd>AWSの仮想サーバーで、先にトークンを取得しないとメタデータの窓口を使えない方式。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リダイレクト<small>Redirect</small></dt><dd>別のURLへ移るよう指示する応答（4.2の3xx）。SSRFでは、確認をすり抜ける手口に使われる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SSRFで、リクエストを送らされるのは誰ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>Webサイトを見ている利用者のブラウザー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>Webアプリのサーバー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>攻撃者のパソコン</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　利用者のブラウザーに送らせるのはCSRF（12.5）です。SSRFでは、内側に届くサーバーが中継役にされます。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">管理画面を社内からだけ開けるようにしておけば、SSRFの不備があっても、管理画面を操作されることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　内側にあるサーバーを中継役にされると、内側から管理画面にリクエストが送られます。<a href="#targets">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">サーバーが送る宛先が決まっている機能での、SSRFへの対策として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>利用者に宛先のURLを自由に入力させ、応答をそのまま表示する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>宛先のURLの文字に「社内」と入っていたら拒否する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>許可した宛先の一覧から選ぶ作りにし、利用者にURLそのものを入力させない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　宛先が決まっているなら、許可リストで選ばせます。文字を探して拒否する方法は、見落としが生まれます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">クラウドの仮想サーバーで動くWebアプリに、URLを指定して画像を取り込む機能があります。クラウドの設定として、あわせて行うことが最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>メタデータの窓口を、事前にトークンを取得しないと使えない方式にし、仮想サーバーの権限を最小限にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>仮想サーバーに、クラウドのすべての操作の権限を与える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>仮想サーバーの名前を、推測しにくいものに変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　メタデータの窓口の認証情報が読まれたときの被害を、方式と権限の両方で小さくします。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>クラウドのメタデータ、仮想サーバーの権限、クラウドIAM：第18章「クラウドセキュリティ」</li>
+              <li>サーバーから外への通信の制限：第15章「ネットワークセキュリティ」</li>
+              <li>内側の機器を信頼しすぎない設計：第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>SSRFは、APIでもよく見られる問題です。次の節では、画面とは別の入口であるAPIを狙う攻撃を、OWASPのAPIのセキュリティの資料に沿って学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Server Side Request Forgery Prevention Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html）：SSRFの定義、画像の取り込み・HTMLからのPDFの作成・Webhookなどの入口、宛先が決まっている場合と任意の場合の対策、アプリケーションとネットワークの両方の層での対策</li>
+            <li>「A01:2025 Broken Access Control」（OWASP Top 10:2025、2026年12月7日確認、https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/）：SSRF（CWE-918）がA01にまとめられたこと</li>
+            <li>「API7:2023 Server Side Request Forgery」（OWASP API Security Top 10 2023、https://api-security.owasp.org/editions/2023/en/0x11-t10/）：ファイアウォールやVPNで守られていても思わぬ宛先へ送らせられること</li>
+            <li>「Use the Instance Metadata Service to access instance metadata」（Amazon EC2 User Guide、AWS、2026年12月7日確認、https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html）：IMDSv2がセッションのトークンを使う方式であること、IMDSv2だけを受け付ける設定、SSRFなどへの多層防御としての説明</li>
+            <li>「Retrieve security credentials from instance metadata」（Amazon EC2 User Guide、AWS、2026年12月7日確認、https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html）：メタデータの窓口から、仮想サーバーに割り当てた役割の一時的な認証情報を受け取れること</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-10.html"><small>PREV</small>12.10 セッション管理の不備</a>
+          <a class="next" href="ch12-12.html"><small>NEXT</small>12.12 APIに対する攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

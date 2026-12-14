@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35.9 緊急連絡網 | 第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="緊急のときに人と人をつなぐ緊急連絡網を学びます。安否の確認、対応の連絡、社外への連絡の三つの違い、会社のメールやIdPに頼らない道を重ねる考え方、災害用伝言ダイヤル（171）、連絡の順番と返事の集め方、個人の連絡先の扱いと正しく保つ方法を確かめ、あおば商事が連絡網を作り直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch35-index.html">第35章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch35-index.html">第35章 事業継続と災害対策</a></li>
+          <li aria-current="page">35.9 緊急連絡網</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第35章 事業継続と災害対策</span>
+          <span class="article-hero__no">SECTION 35.9</span>
+        </div>
+        <h1 class="article-hero__title">緊急連絡網</h1>
+        <p class="article-hero__lead">24.3では、インシデントの対応チームの夜間を含む連絡先の一覧を作り、会社のメールが信用できないときの別の連絡手段を決めました。災害のときは、対応チームだけでなく、全社員の安否を確かめ、取引先と委託先にも連絡しなければなりません。この節では、どんな場面でもつながる緊急連絡網の作り方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#kinds">三つの連絡</a></li>
+            <li><a href="#channels">一つの道に頼らない</a></li>
+            <li><a href="#tree">連絡の回し方</a></li>
+            <li><a href="#keep">正しく保つ</a></li>
+            <li><a href="#aoba">あおば商事の緊急連絡網</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">三つの連絡</h2></div>
+        <div class="article-content">
+          <p>緊急のときの連絡には、目的の違う三つがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-19　緊急のときの三つの連絡</caption>
+          <thead><tr><th scope="col">連絡</th><th scope="col">目的</th><th scope="col">相手</th><th scope="col">主に使う場面</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">安否の確認</th><td>社員とその家族が無事か、出社や作業ができるかを確かめる</td><td>全社員</td><td>災害、広い地域の停電や交通の停止</td></tr>
+          <tr><th scope="row">対応の連絡</th><td>判断する人と作業する人を集め、決めたことを伝える</td><td>対応チーム、BCPの役割の人、相談先、委託先（24.3）</td><td>すべての場面</td></tr>
+          <tr><th scope="row">社外への連絡</th><td>取引先、顧客、委託先に、影響と見込みと頼みたいことを伝える</td><td>取引先、顧客、委託先、保険会社など</td><td>業務の停止や遅れが社外に及ぶとき（24.10）</td></tr>
+          </tbody></table></div>
+          <p>三つは、連絡する人も、使う道も、伝える内容も違います。一つの一覧に混ぜると、緊急のときに誰に何を送るかで迷います。目的ごとに、一覧と手順を分けておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="channels" aria-labelledby="h-channels">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-channels">一つの道に頼らない</h2></div>
+        <div class="article-content">
+          <p>緊急のときは、ふだんの連絡の道が使えないことがあります。災害のときは電話がつながりにくくなり、停電で機器が止まります。IdPの障害のときは、会社のメールとチャットに入れません。攻撃のときは、会社のメールが攻撃者に読まれているおそれがあります（24.3）。そこで、性質の違う道を重ねておきます。</p>
+          <figure class="figure">
+          <figcaption><span>図35-4</span>緊急連絡の道の重ね方</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:5"><b>会社のメールとチャット</b><span>ふだんの道。IdPの障害、攻撃、停電のときは使えないか、信用できない</span></div>
+          <div class="layer" style="--lv:4"><b>会社のスマートフォンの電話とSMS</b><span>IdPに頼らない。番号の一覧を、端末と紙の両方に持つ</span></div>
+          <div class="layer" style="--lv:3"><b>安否確認の仕組み</b><span>一斉に知らせを送り、返事を集める。会社のIdPとは別のログインで使えるものを選ぶ</span></div>
+          <div class="layer" style="--lv:2"><b>災害用伝言ダイヤル（171）と災害用伝言板</b><span>災害で電話が混み合うとき、社員と家族が安否を残して確かめ合う</span></div>
+          <div class="layer" style="--lv:1"><b>紙のカードと、集まる場所</b><span>何も通じないときの最後の道。連絡の順番、集まる場所、自分の役割を書いて持ち歩く</span></div>
+          </div>
+          <p class="figure__note">上の道が使えないときは、一つ下の道を使います。どの道も、緊急のときにだけ使うのではなく、訓練でふだんから使い慣れておきます。</p>
+          </figure>
+          <p>災害用伝言ダイヤル（171）は、地震などの災害で被災地への電話がつながりにくくなったときに提供が始まる、声の伝言の仕組みです。NTT東日本とNTT西日本は、使い方に慣れるための体験利用日を設けていて、毎月1日と15日、正月三が日、防災週間（8月30日〜9月5日）、防災とボランティア週間（1月15日〜21日）に、伝言を録音して聞く練習ができます。携帯電話の事業者も、文字で安否を残す災害用伝言板を提供しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tree" aria-labelledby="h-tree">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tree">連絡の回し方</h2></div>
+        <div class="article-content">
+          <p>連絡網には、順に回す形と、一斉に送る形があります。</p>
+          <ul class="dot-list">
+          <li><b>順に回す</b>：上の人が下の人に電話し、下の人がさらに次の人に電話する。少ない人数なら確実だが、途中で一人つながらないと止まる</li>
+          <li><b>一斉に送る</b>：安否確認の仕組みなどで全員に同時に知らせを送り、返事を集める。速いが、返事のない人をたどる手順が要る</li>
+          </ul>
+          <p>どちらの形でも、次のことを決めておきます。</p>
+          <ol class="steps">
+          <li><div><b>誰が始めるか</b><span>連絡網を動かすと決める人と、その代わりの人。災害のときは、決まった揺れの強さなどで自動で始めることもある。</span></div></li>
+          <li><div><b>つながらないときに移る時間</b><span>24.13の訓練で決めた「10分つながらなければ次の人に移る」のように、待つ時間を決める。</span></div></li>
+          <li><div><b>何を返してもらうか</b><span>無事か、けがはあるか、出社や在宅の作業ができるか、どこにいるか。項目は少なくする。</span></div></li>
+          <li><div><b>返事のない人をたどる</b><span>誰が、いつまでに、どの道でたどるか。部署ごとに受け持つ人を決める。</span></div></li>
+          <li><div><b>集めた結果をどこに報告するか</b><span>BCPの責任者と事務局に、何時に報告するか。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keep" aria-labelledby="h-keep">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keep">正しく保つ</h2></div>
+        <div class="article-content">
+          <p>連絡網は、作った日から古くなります。24.13の連絡網の訓練では、営業所の所長の番号が古くなっていました。次の機会に直すことを決めておきます。</p>
+          <ul class="dot-list">
+          <li>入社、退職、異動、番号の変更のときに直す。退職・異動の手続きの一覧に、連絡網を加える</li>
+          <li>四半期ごとの見直しで、一覧の最後に確かめた日を見る（24.3）</li>
+          <li>半年に1回の連絡網の訓練で、実際につながるかを確かめる（24.13）</li>
+          </ul>
+          <h3 class="article-h3">個人の連絡先の扱い</h3>
+          <p>安否の確認のために、社員の私用の電話番号やメールアドレス、家族の連絡先を預かることがあります。これは社員の個人情報です。<b>何のために使うかを本人に説明し、登録は本人が選べるようにし、見られる人を絞り、退職したら消す</b>ことを決めます。安否確認の仕組みを使うときは、その事業者も委託先の台帳に載せ（34.1）、データの置き場所と消し方を確かめます。紙の一覧は「機密」として扱い、古い紙は裁断します。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>会社のチャットで全社員に連絡できるので、緊急連絡網は要らない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>会社のチャットは、IdPの障害、停電、攻撃のときに使えないか、信用できなくなります。連絡網は、ふだんの道が使えないときのために、性質の違う道を重ねておくものです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の緊急連絡網</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">10年前の電話の連絡網</p>
+          <p>防災マニュアルの電話の連絡網は10年前に作ったもので、営業所の番号のいくつかは使われていませんでした。24.3の夜間の連絡先の一覧は、対応チームの数人だけのものでした。総務部長は、表35-19の三つの連絡ごとに、一覧と手順を作り直しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表35-20　あおば商事の緊急連絡網</caption>
+          <thead><tr><th scope="col">連絡</th><th scope="col">決めたこと</th><th scope="col">持ち主</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">安否の確認</th><td>安否確認の仕組みを契約した。会社のIdPとは別のログインで使え、会社のスマートフォンに知らせが届く。私用のメールアドレスの登録は、目的を書いた案内を読んだうえで本人が選ぶ。返事は部長が部署ごとに見て、返事のない人には部長が電話でたどる。事業者は委託先の台帳に区分Bで載せた</td><td>総務部長</td></tr>
+          <tr><th scope="row">対応の連絡</th><td>24.3の連絡先の一覧に、BCPの役割の人（表35-2）、営業所の副担当（35.6）、代わりの運送の事業者（35.6）を加えた。会社のスマートフォンの連絡先と、本社と営業所の金庫の紙に置く</td><td>情報システム担当者</td></tr>
+          <tr><th scope="row">社外への連絡</th><td>大口の取引先は、35.5で毎週印刷する担当者の連絡先の一覧を使い、営業部長と営業の担当者が電話する。委託先は、委託先の台帳の区分Aの相手の夜間の連絡先を、対応の連絡の一覧にも写した</td><td>営業部長、総務部長</td></tr>
+          </tbody></table></div>
+          <p>総務部長は、全社員に、名刺の大きさの紙のカードを配りました。カードには、本社と各営業所の集まる場所、自分の部署の部長と副の人の会社の電話番号、171の使い方と家族と決めておく電話番号の欄を書きました。社員の私用の番号や家族の番号は、会社の一覧には書かず、カードの本人の欄にだけ書くようにしました。</p>
+          <p>総務部長は、毎年9月の防災週間の体験利用日に、社員が家族と171を試してみることを、全社員への案内に入れました。会社として確かめるのは、安否確認の仕組みの訓練（35.10）の返事だけにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>緊急のときの連絡には、安否の確認、対応の連絡、社外への連絡の三つがあり、相手、道、内容が違う。目的ごとに一覧と手順を分ける</li>
+            <li>ふだんの道は、災害、IdPの障害、停電、攻撃で使えないか信用できなくなる。会社のスマートフォンの電話とSMS、安否確認の仕組み、災害用伝言ダイヤル（171）と伝言板、紙のカードを重ねる</li>
+            <li>171には、毎月1日と15日などの体験利用日がある。どの道も訓練でふだんから使い慣れておく</li>
+            <li>連絡網では、始める人、つながらないときに移る時間、返してもらう項目、返事のない人のたどり方、報告先を決める</li>
+            <li>連絡網は入社・退職・異動で直し、定期に確かめる。私用の連絡先は社員の個人情報として、目的の説明、本人の選択、見られる人の制限、退職時の消去を決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>緊急連絡網<small>emergency contact network</small></dt><dd>緊急のときに、安否の確認、対応の連絡、社外への連絡を行うための、相手、道、順番を決めたもの。</dd></div>
+            <div class="terms__item"><dt>安否確認<small>safety confirmation</small></dt><dd>災害などのときに、社員とその家族が無事か、作業ができるかを確かめること。</dd></div>
+            <div class="terms__item"><dt>災害用伝言ダイヤル（171）</dt><dd>災害で被災地への電話がつながりにくいときに提供される声の伝言の仕組み。体験利用日に練習できる。</dd></div>
+            <div class="terms__item"><dt>別の連絡手段<small>out-of-band communication</small></dt><dd>会社のメールやチャットなど、ふだんの道が使えないか信用できないときに使う、性質の違う連絡の道。<span class="terms__ref">→ 24.3を参照</span></dd></div>
+            <div class="terms__item"><dt>返事のない人のたどり方</dt><dd>一斉の知らせに返事のない人を、誰が、いつまでに、どの道で確かめるかの決まり。<span class="terms__ref">→ 35.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の連絡と主な相手の組み合わせとして、最も適切なものはどれですか。<br>① 安否の確認　② 対応の連絡　③ 社外への連絡</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 取引先と顧客　② 全社員　③ 対応チーム</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 全社員　② 対応チームとBCPの役割の人　③ 取引先、顧客、委託先</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 対応チーム　② 取引先と顧客　③ 全社員</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　三つは連絡する人も道も内容も違うため、目的ごとに一覧と手順を分けます。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社のIdPの障害で、会社のメールとチャットに入れません。社員に連絡する道として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>会社のメールで全社員に送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>会社のチャットの全社のチャンネルに書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>会社のスマートフォンの電話とSMS、会社のIdPとは別のログインの安否確認の仕組みを使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　性質の違う道を重ね、上の道が使えないときは一つ下の道を使います。<a href="#channels">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">災害用伝言ダイヤル（171）は、災害のときだけでなく、毎月1日と15日などの体験利用日に、伝言を録音して聞く練習ができる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　正月三が日、防災週間、防災とボランティア週間にも体験利用日があります。<a href="#channels">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">一斉に知らせを送る形の連絡網で、前もって決めておくこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>返事のない人を、誰が、いつまでに、どの道でたどるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>返事のない人は、無事だとみなすこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>知らせの文の書体と色</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　一斉の知らせは速いですが、返事のない人をたどる手順が要ります。<a href="#tree">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、社員の私用の電話番号や家族の番号について決めたこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すべての社員の私用の番号と家族の番号を、会社の一覧に書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>会社の一覧には書かず、紙のカードの本人の欄にだけ書く。私用のメールアドレスの安否確認の仕組みへの登録は本人が選ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>家族の番号は、総務部の掲示板に貼る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　私用の連絡先は社員の個人情報として扱います。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>連絡先の一覧と、別の連絡手段：<a href="ch24-03.html">24.3 準備</a></li>
+              <li>取引先への連絡：<a href="ch24-10.html">24.10 顧客・取引先への連絡</a></li>
+              <li>公表と危機広報：<a href="ch24-11.html">24.11 公表と危機広報</a></li>
+              <li>報告しやすい文化と相談の経路：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>計画、手順、連絡網がそろいました。けれども、使ったことのない計画が、本番で動くとは限りません。次の節では、事業継続の計画を試す復旧訓練を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「災害用伝言ダイヤル（171）」（NTT東日本、2026年12月11日確認、https://www.ntt-east.co.jp/saigai/voice171/）：災害で被災地への通信がつながりにくくなったときに提供が始まる声の伝言であること</li>
+            <li>「体験利用のご案内 災害用伝言ダイヤル（171）」（NTT西日本、2026年12月11日確認、https://www.ntt-west.co.jp/dengon/taiken/）：体験利用日（毎月1日・15日、正月三が日、防災週間（8月30日〜9月5日）、防災とボランティア週間（1月15日〜21日））、伝言の録音時間。時刻の区切りは同ページを参照</li>
+            <li>表35-19、表35-20、図35-4は、この本で整理したものです。CASEは、説明のための架空の会社の例です。サービスの名前は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch35-08.html"><small>PREV</small>35.8 ランサムウェア対応</a>
+          <a class="next" href="ch35-10.html"><small>NEXT</small>35.10 復旧訓練</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

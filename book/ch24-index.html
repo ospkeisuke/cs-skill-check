@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントに気付いた後、誰が、何を基準に判断し、どの順で動くかを学びます。セキュリティインシデントとは何か、対応体制と役割分担、準備、検知と分析、封じ込め、根絶、復旧、証拠保全、関係部署・経営層への報告、顧客・取引先への連絡、公表と危機広報、再発防止、インシデント対応訓練、プレイブックの作成の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+            <li aria-current="page">第24章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第6部 監視・検知・インシデント対応</span>
+          <span class="ch-hero__chapter">CHAPTER 24</span>
+        </div>
+        <h1 class="ch-hero__title">インシデントレスポンス</h1>
+        <p class="ch-hero__lead">第23章では、記録を集めて知らせに変え、外部のSOCと分担して見極める仕組みを作りました。監視の流れの最後は「伝えて引き継ぐ」でした。この章では、引き継いだ後、インシデントとして宣言し、決めた体制で、広がりを止め、原因と攻撃者が残した道を取り除き、安全を確かめて業務を戻すまでを学びます。その間に手がかりを残し、経営層と取引先と関係する機関に、正確に早く伝える方法、公表の判断、振り返りと訓練、場面ごとのプレイブックまでを扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「相手は締め出したんだから、もう終わったことだ」</h2>
+          <p>ある火曜日の夜10時過ぎ、あおば商事の情報システム担当者の携帯電話が鳴りました。相談先のセキュリティ会社からでした。「営業部の社員の方のアカウントで、危険なサインインの後に、受信箱の規則が作られました。セッションを取り消してよいですか」。第23章で作った検知ルールAB-02の知らせでした。担当者は承認し、社員本人に電話をかけ、アカウントを止めました。</p>
+          <p>その後、担当者は迷いました。総務部長の夜間の電話番号は知りません。社長を起こすべきかもわかりません。記録には、その社員の名前で取引先26人にメールが送られた跡がありましたが、取引先の連絡先は顧客管理のサービスの中にあり、担当者の権限では見られませんでした。担当者は、紙にメモを取り、翌朝まで判断を持ち越しました。</p>
+          <p>翌朝、報告を聞いた社長は言いました。「アカウントは止めて、パスワードも変えたんだろう？相手は締め出したんだから、もう終わったことだ。取引先にわざわざ知らせたら、うちの信用が落ちるだけじゃないか」。</p>
+          <p class="question"><small>この章の問い</small>インシデントに気付いた後、被害を小さくし、事業を戻し、関係者の信頼を保つには、誰が、何を基準に判断し、どの順で動き、何を残し、誰にどう伝え、次にどう備えればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>インシデントを知らせやイベントと区別し、重さの段階と宣言の考え方、NISTとIPAが示す対応の流れを説明できる</li>
+            <li>対応チームの役割と代わりの人、判断の分け方、起きる前に用意する連絡先・記録・権限・手順を整理できる</li>
+            <li>検知と分析、封じ込め、根絶、復旧を、業務と証拠への影響を比べながら進め、インシデントを閉じる条件を決められる</li>
+            <li>証拠を変えずに残し、経営層への報告、法令に基づく報告、取引先への連絡、公表の判断を、事実と推測を分けて行える</li>
+            <li>振り返りで仕組みを直し、訓練で穴を見つけ、場面ごとのプレイブックを作って試し続けられる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch05-10.html">第5章 5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li><a href="ch07-02.html">第7章 7.2 ビジネスメール詐欺</a></li>
+              <li><a href="ch07-11.html">第7章 7.11 被害に遭った場合の初動</a></li>
+              <li><a href="ch10-12.html">第10章 10.12 感染時の初動対応</a></li>
+              <li><a href="ch14-03.html">第14章 14.3 EPP・EDR・XDR</a></li>
+              <li><a href="ch17-09.html">第17章 17.9 条件付きアクセス</a></li>
+              <li><a href="ch18-12.html">第18章 18.12 クラウドインシデント対応</a></li>
+              <li><a href="ch19-02.html">第19章 19.2 個人情報と機密情報</a></li>
+              <li><a href="ch19-08.html">第19章 19.8 ランサムウェアに強いバックアップ</a></li>
+              <li><a href="ch22-08.html">第22章 22.8 ログ設計</a></li>
+              <li><a href="ch23-06.html">第23章 23.6 SOAR</a></li>
+              <li><a href="ch23-11.html">第23章 23.11 SOCの役割</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch24-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">セキュリティインシデントとは何か</span><span class="lesson__desc">インシデントの意味と種類、対応の目的、NISTとIPAが示す対応の流れ、インシデントの重さと宣言の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">対応体制と役割分担</span><span class="lesson__desc">一人では対応できない理由、CSIRTの形、指揮や記録などの役割と代わりの人、誰が何を決めるかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">準備</span><span class="lesson__desc">起きる前に用意するもの、連絡先の一覧と相談・届け出の窓口、攻撃者に読まれない連絡手段、対応の記録の様式を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">検知と分析</span><span class="lesson__desc">気付くきっかけ、見極めから宣言まで、範囲を確かめる問いとタイムライン、事実と推測とわからないことの分け方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">封じ込め</span><span class="lesson__desc">封じ込め・根絶・復旧の違い、手段ごとの業務と証拠への影響、まとめて止める判断、取引先への早い警告を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">根絶</span><span class="lesson__desc">居座りの仕掛けが残りやすい場所、入口の塞ぎ方と根本の原因、直すか作り直すか、取り除けたことの確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">復旧</span><span class="lesson__desc">戻す順番、侵入より前の時点の材料、つなぐ前の確かめ、段階的に戻して見張ること、インシデントを閉じる条件を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">証拠保全</span><span class="lesson__desc">残す目的と残すもの、記録が消える前に延ばすこと、揮発性の順番、ハッシュ値と受け渡しの記録、誰が行うかを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">関係部署・経営層への報告</span><span class="lesson__desc">社内への伝え方、経営層への1枚の報告と決めてもらうこと、個人情報保護委員会への速報と確報、警察とIPAへの相談と届け出を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">顧客・取引先への連絡</span><span class="lesson__desc">連絡の相手と目的、本人への通知のタイミングと内容、登録済みの連絡先を使う伝え方、出どころの取引先への伝え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">公表と危機広報</span><span class="lesson__desc">情報共有と被害の公表の違い、公表を考える場面、第1報から最終報までの書き方、報道とSNSへの対応を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">再発防止</span><span class="lesson__desc">個人を責めない振り返りの会、対応の速さの指標、技術・運用・人・契約に分けた対策と持ち主と期限を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-13.html"><span class="lesson__no">13</span><span><span class="lesson__title">インシデント対応訓練</span><span class="lesson__desc">訓練の目的と種類、机上の訓練の作り方と公的な教材、訓練を安全に行うための注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch24-14.html"><span class="lesson__no">14</span><span><span class="lesson__title">プレイブックの作成</span><span class="lesson__desc">規程や手引きとの違い、書く項目と書き方のこつ、どの場面から作るかを学び、章全体を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch24-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第24章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-summary.html"><small>PREV</small>第23章 章末</a>
+          <a class="next" href="ch24-01.html"><small>NEXT</small>24.1 セキュリティインシデントとは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

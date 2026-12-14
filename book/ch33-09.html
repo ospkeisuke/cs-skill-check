@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33.9 PCI DSS | 第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="カード会員のデータを守る国際的な基準PCI DSS v4.0.1の対象と六つの目標・12の要件、範囲の考え方、日本の割賦販売法とクレジットカード・セキュリティガイドラインが加盟店に求める非保持化・脆弱性対策・不正利用対策、カードの情報を持たない受け付け方の違いを学び、あおば商事がマイページでカードの支払いを受け付ける方法を決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch33-index.html">第33章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch33-index.html">第33章 法令・規格・コンプライアンス</a></li>
+          <li aria-current="page">33.9 PCI DSS</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第33章 法令・規格・コンプライアンス</span>
+          <span class="article-hero__no">SECTION 33.9</span>
+        </div>
+        <h1 class="article-hero__title">PCI DSS</h1>
+        <p class="article-hero__lead">章の導入で、営業部からマイページでクレジットカードの支払いを受け付けたいという提案がありました。カードの情報は、盗まれるとすぐにお金の被害につながるため、業界の基準と日本の法律の両方が、扱う会社に守りを求めています。この節では、その二つの関係と、カードの情報を自社で持たない受け付け方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#pcidss">PCI DSSとは</a></li>
+            <li><a href="#japan">日本の割賦販売法と、クレジットカード・セキュリティガイドライン</a></li>
+            <li><a href="#scope">カードの情報を持たない受け付け方</a></li>
+            <li><a href="#aoba">あおば商事の決めたこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="pcidss" aria-labelledby="h-pcidss">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pcidss">PCI DSSとは</h2></div>
+        <div class="article-content">
+          <p><strong>PCI DSS</strong>（Payment Card Industry Data Security Standard）は、国際的なカードのブランドが設立したPCI SSC（PCI Security Standards Council）が定める、カード会員のデータを守るための基準です。カード会員のデータや認証に使うデータを保存、処理、送信する組織と、そのデータの安全に影響を与えうる組織が対象です。</p>
+          <p>確認時点の版は<b>v4.0.1</b>（2024年6月）です。v4.0.1は表記や意図を明確にした小さな改訂で、要件の追加や削除はなく、v4.0は2024年12月31日に役目を終えました。v4.0で「将来の日付」付きとされていた新しい要件は、2025年3月31日から当てはまっています。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-21　PCI DSSの六つの目標と12の要件（要約）</caption>
+          <thead><tr><th scope="col">目標</th><th scope="col">要件</th><th scope="col">この本で</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">安全なネットワークとシステムを作り、保つ</th><td>1 ネットワークの守りの仕組みを入れて保つ　2 すべての構成要素に安全な設定を当てる</td><td>第15章、14.9</td></tr>
+          <tr><th scope="row">アカウントのデータを守る</th><td>3 保存したアカウントのデータを守る　4 公開のネットワークで送るカード会員のデータを強い暗号で守る</td><td>19.3、第8章</td></tr>
+          <tr><th scope="row">脆弱性の管理の仕組みを保つ</th><td>5 すべてのシステムとネットワークを悪意のあるソフトウェアから守る　6 安全なシステムとソフトウェアを作り、保つ</td><td>第10章、第13章、第20章</td></tr>
+          <tr><th scope="row">強いアクセス制御を入れる</th><td>7 業務で知る必要に応じてアクセスを絞る　8 利用者を識別し、アクセスを認証する　9 物理的なアクセスを絞る</td><td>第5章、第17章</td></tr>
+          <tr><th scope="row">ネットワークを定期的に監視し、試す</th><td>10 すべてのアクセスを記録して監視する　11 システムとネットワークの安全を定期的に試す</td><td>第23章、第28章</td></tr>
+          <tr><th scope="row">情報セキュリティの方針を保つ</th><td>12 組織の方針と取り組みで、情報セキュリティを支える</td><td>第32章</td></tr>
+          </tbody></table></div>
+          <p>PCI DSSで大切な考え方が<b>範囲</b>（スコープ）です。カード会員のデータを保存、処理、送信する人、手順、技術のまとまりを<b>カード会員のデータの環境</b>（Cardholder Data Environment：CDE）と呼び、そこにつながるものも含めて要件が当てはまります。カードの情報を持たない、ネットワークを区切る（第15章）、決済の事業者が発行する置き換えの値（トークン、19.6）で持つ、といった方法で、範囲を小さくできます。準拠をどう確かめるか（外部の評価者による評価か、自己評価の質問票か）は、取引の量などに応じて、カード会社や決済の事業者の求めに従います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="japan" aria-labelledby="h-japan">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-japan">日本の割賦販売法と、クレジットカード・セキュリティガイドライン</h2></div>
+        <div class="article-content">
+          <p>日本では、2018年6月1日に施行された改正<strong>割賦販売法</strong>で、クレジットカードを扱う加盟店に、カード番号などの適切な管理と、不正利用の防止の措置が義務付けられました。そして、国の監督の方針で、クレジット取引セキュリティ対策協議会がまとめる<strong>クレジットカード・セキュリティガイドライン</strong>に掲げられた措置が、法律の義務の実務上の指針と位置付けられています。ガイドラインの措置、またはそれと同等以上の措置を講じていれば、法律が求める必要かつ適切な措置を講じているとみなされます。確認時点の最新は、2026年3月に公表された6.1版です。</p>
+          <p>ガイドラインは、加盟店に求める措置を「指針対策」として示しています。インターネットでカードを受け付けるEC加盟店に求められる主なものは、次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>カードの情報を持たない（非保持化）か、持つならPCI DSSに準拠する</b>：非保持化とは、自社が持つ機器とネットワークで、カードの情報の「保存」「処理」「通過」を行わないことです</li>
+          <li><b>システムとWebサイトの脆弱性対策</b>：非保持化をしたEC加盟店でも、Webサイトの脆弱性などを原因としてカードの情報が盗まれる事故が起きているため、2025年3月の6.0版で、カードの情報を持つかどうかにかかわらず求められるようになりました。管理画面のアクセスの制限と管理者のIDとパスワードの管理、データの置き場所が外から見える設定の不備への対策、Webアプリケーションの脆弱性への対策、マルウェアへの対策、カード番号を機械的に試す攻撃（クレジットマスター）への対策の五つが示されています</li>
+          <li><b>不正利用の対策</b>：EMV 3-Dセキュアの導入（カードの会社による本人の確認）と、取り扱う商品や仕組みに合わせた適切な不正ログインの対策</li>
+          </ul>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>PCI DSSは業界の基準で、割賦販売法は日本の法律です。日本の加盟店では、法律の義務を果たす指針としてガイドラインがあり、ガイドラインがカードの情報を持つ場合にPCI DSSへの準拠を求める、という関係になっています。<span class="marker">非保持化は、守らなくてよくなることではなく、守る範囲を小さくすること</span>です。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">カードの情報を持たない受け付け方</h2></div>
+        <div class="article-content">
+          <p>インターネットでカードを受け付ける方法によって、カードの情報が通る道と、自社が守る範囲が変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-22　カードの受け付け方と、自社の範囲（要約）</caption>
+          <thead><tr><th scope="col">受け付け方</th><th scope="col">カードの情報の通り道</th><th scope="col">自社で気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">決済の事業者の画面に移る（リンク型、リダイレクト）</th><td>利用者が決済の事業者の画面に移って入力する。自社のサーバーを通らない</td><td>移る前の自社の画面が改ざんされると、偽の画面に誘導される。Webサイトの脆弱性対策が要る</td></tr>
+          <tr><th scope="row">決済の事業者の入力欄を、自社の画面に埋め込む</th><td>入力欄は決済の事業者のもの。自社の画面の中に表示される</td><td>自社の画面がスクリプトによる攻撃を受けないことを確かめる。PCI DSS v4.0.1の自己評価の質問票（SAQ A）でも、この確認が条件になった</td></tr>
+          <tr><th scope="row">自社の画面で入力欄を作り、利用者のブラウザーから決済の事業者に直接送る</th><td>自社のサーバーは通らないが、入力欄と送る仕組みは自社の画面のもの</td><td>画面が改ざんされると、入力した情報がそのまま盗まれる。守る範囲が広くなる</td></tr>
+          <tr><th scope="row">自社のサーバーで受け取る</th><td>自社の機器とネットワークを通る、または保存する</td><td>非保持化に当たらない。PCI DSSへの準拠が必要</td></tr>
+          </tbody></table></div>
+          <p>どの受け付け方でも、利用者が最初に訪れるのは自社のWebサイトです。決済の画面へ誘導する部分を書き換えられれば、利用者は偽の画面にカードの情報を入力してしまいます（12.4、20.11）。どの方式がどの自己評価の質問票に当たるかは、決済の事業者とカード会社に確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の決めたこと</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「認証があれば、カードも問題ないだろう」への答え</p>
+          <p>社長は、ISMSの認証があればカードの話も片付くと考えていました。担当者は、カードについては割賦販売法とガイドラインという別の決まりがあり、認証があっても、カードの受け付け方と守りの中身で判断されることを説明しました。営業部長、総務部長、制作会社と話し合い、次のように決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-23　あおば商事がカードの受け付けについて決めたこと</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受け付け方</th><td>決済代行の事業者の画面に移る方式。カードの情報は、あおば商事と制作会社の機器とネットワークを通らない。どの自己評価の書類が要るかは、決済代行の事業者に確かめる</td></tr>
+          <tr><th scope="row">脆弱性対策</th><td>ガイドラインの五つの項目を、制作会社と表にして確かめる。管理画面は社内と制作会社の決めた場所からだけ開けるようにし、多要素認証を使う。支払いの画面へ移る部分を含めて、公開の前に診断事業者の診断を受ける（第28章）。結果を決済代行の事業者に申告する</td></tr>
+          <tr><th scope="row">不正利用の対策</th><td>EMV 3-Dセキュアを決済代行の事業者の機能で有効にする。マイページのログインの回数の制限（15.4）を、支払いの操作にも当てる</td></tr>
+          <tr><th scope="row">社員の扱い</th><td>電話、メール、紙でカード番号を受け取らない。取引先から言われたら、マイページの支払いの画面を案内する。情報の分類と取扱規程（P-02）に加える</td></tr>
+          <tr><th scope="row">一覧と登録簿</th><td>法令と約束の一覧に、C-06 割賦販売法（加盟店の契約の日から）とS-03 クレジットカード・セキュリティガイドラインを加える。リスク登録簿に、支払いの画面への誘導の改ざんをR-14の候補として加える</td></tr>
+          </tbody></table></div>
+          <p>制作会社からは、「カードの情報は通らないので、うちは関係ないと思っていました」という声がありました。担当者は、ガイドラインの脆弱性対策は、カードの情報を持たない加盟店にも求められていること、マイページの入口を守るのは制作会社の作る仕組みであることを説明し、制作会社との契約（K-03）に、脆弱性対策の五つの項目の確認と報告を加えることにしました。</p>
+          <p>公開は、診断の結果を見て、次の四半期に判断することにしました。社長は、「認証の看板より、カードの通り道を細くして、入口を守ることのほうが大事なのだな」と言いました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>PCI DSSは、カードのブランドが設立したPCI SSCが定める、カード会員のデータを守る基準。確認時点の版はv4.0.1で、2025年3月31日から新しい要件も当てはまる</li>
+            <li>六つの目標と12の要件があり、カード会員のデータの環境（CDE）とそれにつながるものが範囲になる。持たない、区切る、置き換えの値で持つことで範囲を小さくできる</li>
+            <li>日本では割賦販売法が加盟店に措置を義務付け、クレジットカード・セキュリティガイドライン（6.1版）がその実務上の指針になっている</li>
+            <li>EC加盟店は、非保持化かPCI DSSへの準拠に加え、カードの情報を持つかどうかにかかわらずWebサイトの脆弱性対策と、EMV 3-Dセキュアなどの不正利用の対策が求められる</li>
+            <li>非保持化は範囲を小さくすることで、守らなくてよくなることではない。利用者が最初に訪れる自社のWebサイトの守りが欠かせない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>PCI DSS<small>Payment Card Industry Data Security Standard</small></dt><dd>PCI SSCが定める、カード会員のデータを守るための国際的な基準。確認時点の版はv4.0.1。</dd></div>
+            <div class="terms__item"><dt>カード会員のデータの環境<small>Cardholder Data Environment：CDE</small></dt><dd>カード会員のデータを保存、処理、送信する人、手順、技術のまとまり。PCI DSSの範囲の中心になる。</dd></div>
+            <div class="terms__item"><dt>割賦販売法</dt><dd>クレジットカードの取引などを定める法律。2018年の改正で、加盟店にカード番号などの適切な管理と不正利用の防止を義務付けた。</dd></div>
+            <div class="terms__item"><dt>クレジットカード・セキュリティガイドライン</dt><dd>割賦販売法の義務の実務上の指針と位置付けられた、カードの取引の守りの指針。確認時点の最新は6.1版。</dd></div>
+            <div class="terms__item"><dt>非保持化</dt><dd>自社の機器とネットワークで、カードの情報の保存、処理、通過を行わないこと。守る範囲を小さくする方法。</dd></div>
+            <div class="terms__item"><dt>EMV 3-Dセキュア<small>EMV 3-D Secure</small></dt><dd>インターネットでのカードの支払いで、カードの会社が本人を確かめる仕組み。なりすましによる不正利用を防ぐ。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">PCI DSSの「範囲」の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>会社のすべての部署とシステムが、必ず同じように範囲になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>カードの情報を一度でも見た社員だけが範囲になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>カード会員のデータを保存、処理、送信する環境と、そこにつながるものが範囲になり、持たない、区切るなどの方法で小さくできる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　範囲を小さくすることで、守る対象と確かめる手間を減らせます。<a href="#pcidss">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">日本のEC加盟店は、カードの情報を持たない非保持化をしていれば、Webサイトの脆弱性対策を求められることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　2025年3月の6.0版で、カードの情報を持つかどうかにかかわらず、脆弱性対策が求められるようになりました。<a href="#japan">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">PCI DSSと日本の決まりの関係として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>割賦販売法が加盟店に措置を義務付け、ガイドラインがその実務上の指針になり、ガイドラインはカードの情報を持つ場合にPCI DSSへの準拠を求める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>PCI DSSは日本の法律で、割賦販売法は業界の任意の基準である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ISMSの認証を取れば、割賦販売法とPCI DSSの両方を満たしたことになる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　PCI DSSは業界の基準、割賦販売法は日本の法律です。ISMSの認証とは別に判断されます。<a href="#japan">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">決済の事業者の画面に移る方式で、カードの情報が自社のサーバーを通らないECサイトがあります。それでも自社で守るべきこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>決済の画面へ誘導する部分を含め、自社のWebサイトが改ざんされないよう、管理画面の制限や脆弱性への対策を行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>カードの情報が通らないので、Webサイトの守りは何もしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>決済の事業者の画面に、自社で手を加えて守りを足す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　利用者が最初に訪れる自社の画面が書き換えられると、偽の画面に誘導されます。<a href="#scope">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、社員のカード番号の扱いについて決めたこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>電話で聞いたカード番号は、紙に書いて金庫で保管する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>電話、メール、紙でカード番号を受け取らず、マイページの支払いの画面を案内する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先から頼まれれば、社員がマイページで代わりに入力する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　カードの情報の通り道を細くすることで、守る範囲を小さくしました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Webアプリへの攻撃と画面の改ざん：<a href="ch12-04.html">12.4 クロスサイトスクリプティング</a></li>
+              <li>置き換えの値（トークン化）：<a href="ch19-06.html">19.6 マスキングと匿名化</a></li>
+              <li>公開前の診断：<a href="ch28-06.html">28.6 Webアプリケーション診断</a></li>
+            </ul>
+            <p>カードの業界には、業界の基準と、それを指針とする法律がありました。次の節では、ほかの業界や国が示すガイドラインと、物差しが重なるときの考え方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Just Published: PCI DSS v4.0.1」（PCI Security Standards Council、2024年6月、https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1）：v4.0.1が要件の追加や削除のない限定的な改訂であること、v4.0の2024年12月31日の廃止、2025年3月31日の新しい要件の発効日を変えないこと</li>
+            <li>「FAQ Clarifies New SAQ A Eligibility Criteria for E-Commerce Merchants」（PCI Security Standards Council、2026年12月10日確認、https://blog.pcisecuritystandards.org/faq-clarifies-new-saq-a-eligibility-criteria-for-e-commerce-merchants）：SAQ A r1の、スクリプトによる攻撃を受けないことの確認の条件（FAQ 1588）、決済の事業者の画面に移る方式には当てはまらないこと</li>
+            <li>六つの目標と12の要件、CDEの考え方は、PCI DSS v4.0.1（PCI SSC Document Library、https://www.pcisecuritystandards.org/document_library/）による。日本語の要約はこの本での訳</li>
+            <li>「加盟店（クレジットカードを取り扱うお店）の皆様へ」（日本クレジット協会、2026年12月10日確認、https://www.j-credit.or.jp/security/understanding/member-store.html）：2018年6月1日施行の改正割賦販売法、ガイドラインの位置付け（実務上の指針、同等以上の措置で必要かつ適切な措置とみなされること）、EC加盟店の指針対策（非保持化またはPCI DSS準拠、6.0版（2025年3月4日改訂）で追加された脆弱性対策、EMV 3-Dセキュア、適切な不正ログイン対策）、非保持化の意味</li>
+            <li>「関連資料」（日本クレジット協会、2026年12月10日確認、https://www.j-credit.or.jp/security/document/）：クレジットカード・セキュリティガイドライン6.1版の掲載（6.1版の公表は2026年3月11日の協議会の本会議と報道で確かめた）</li>
+            <li>脆弱性対策の五つの項目は、ガイドラインの解説記事と事業者の資料の検索結果で確かめた</li>
+            <li>表33-21〜表33-23は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-08.html"><small>PREV</small>33.8 CIS Controls</a>
+          <a class="next" href="ch33-10.html"><small>NEXT</small>33.10 業界別ガイドライン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

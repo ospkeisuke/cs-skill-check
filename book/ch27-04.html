@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.4 検証用ネットワーク | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="仮想マシンをつなぐ仮想のスイッチの種類と届く範囲、検証用のネットワークを閉じた形で設計する原則、検証用の名前とアドレスの選び方、インターネットにつなぐ必要があるときの決め方、無線と物理の機器の注意、届かないことを確かめる方法を学び、あおば商事の検証用のネットワークを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.4 検証用ネットワーク</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.4</span>
+        </div>
+        <h1 class="article-hero__title">検証用ネットワーク</h1>
+        <p class="article-hero__lead">27.3では、仮想マシンの外へ出た通信は、スナップショットでは戻らないことを学びました。だからこそ、検証環境の通信が、どこまで届くかを先に決めておきます。この節では、第15章で学んだ「区切る」考え方を、検証環境の中に当てはめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#modes">仮想のスイッチと、届く範囲</a></li>
+            <li><a href="#design">閉じた形から設計する</a></li>
+            <li><a href="#internet">インターネットにつなぐとき</a></li>
+            <li><a href="#physical">無線と、物理の機器の注意</a></li>
+            <li><a href="#verify">届かないことを確かめる</a></li>
+            <li><a href="#aoba">あおば商事の検証用のネットワーク</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="modes" aria-labelledby="h-modes">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-modes">仮想のスイッチと、届く範囲</h2></div>
+        <div class="article-content">
+          <p>仮想マシンは、ホストの中の<strong>仮想のスイッチ</strong>につながって通信します。仮想のスイッチは、ソフトウェアで作ったスイッチ（3.11）です。どの種類のスイッチにつなぐかで、仮想マシンの通信が届く範囲が決まります。Hyper-Vの説明では、次の三つがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-9　Hyper-Vの仮想のスイッチの種類と届く範囲</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">Microsoftの説明</th><th scope="col">届く範囲</th><th scope="col">検証環境での使い方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">外部（External）</th><td>ホストの物理的なネットワークアダプターに結び付け、有線の物理的なネットワークにつなぐ</td><td>ホストがつながっているネットワーク全体。会社のネットワークなら、業務の区画にも届く</td><td>原則として使わない</td></tr>
+          <tr><th scope="row">内部（Internal）</th><td>そのホストの仮想マシンどうしと、ホストと仮想マシンの間で使える</td><td>同じホストの仮想マシンと、ホスト</td><td>ホストから仮想マシンを管理したいときに限って使う</td></tr>
+          <tr><th scope="row">プライベート（Private）</th><td>そのホストの仮想マシンどうしだけで使え、ホストとの間の通信はできない</td><td>同じホストの仮想マシンだけ</td><td>検証用のネットワークの基本にする</td></tr>
+          </tbody></table></div>
+          <p>ほかの仮想化のソフトにも、ホストのアドレスを借りて外へ出るNATの形や、ホストと仮想マシンだけをつなぐ形など、似た種類があります。名前は製品ごとに違うため、<span class="marker">名前ではなく、どこまで届くかで選ぶ</span>ようにします。27.2で見たWindows Sandboxは、初めの設定でHyper-Vの既定のスイッチを使い、ネットワークが有効になっていました。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">閉じた形から設計する</h2></div>
+        <div class="article-content">
+          <p>検証用のネットワークは、次の原則で作ります。</p>
+          <ul class="dot-list">
+          <li><b>初めは閉じる</b>：仮想マシンどうしだけで通信できる形（表27-9のプライベート）から始め、外へ届く道は、要るときに、目的と期間を決めて加えます</li>
+          <li><b>中でも区切る</b>：試す内容によっては、端末の役、サーバーの役、記録を集める役を、別の仮想のネットワークに分けます。本番の区画（15.2）に似せると、区画の間の規則の試しもできます</li>
+          <li><b>本番と重ならない名前とアドレスにする</b>：検証環境の中の名前（ドメイン名）は、試験のために予約された「.test」を使うと、本物の名前と取り違えません（RFC 2606）。IPアドレスは、プライベートアドレス（3.4）のうち、本番で使っていない範囲を選びます。同じ範囲を使うと、記録を読むときに、本番の機器と取り違えます</li>
+          <li><b>名前の問い合わせを中で完結させる</b>：DNSの問い合わせ（3.8）は、検証環境の中のDNSサーバーが答えるようにします。外のDNSサーバーに問い合わせが出ると、それだけで外とつながったことになります</li>
+          <li><b>描いて残す</b>：検証用のネットワークも、構成図に描き（3.14）、仮想のスイッチの名前と種類、アドレスの範囲を台帳に書きます</li>
+          </ul>
+          <figure class="figure">
+          <figcaption><span>図27-3</span>あおば商事の検証用のネットワーク（第1版）</figcaption>
+          <pre class="code"><code>  [ AOBA production network ]  (staff / server / device / guest / mgmt zones, 15.2)
+             x  no cable, no Wi-Fi profile for staff network
+  +----------------------- LAB-HOST01 (lab only, locked cabinet) ------------------+
+  |                                                                                 |
+  |   Host OS (lab admin account only)   ...  host NIC: OFF during tests            |
+  |                                           (ON only for monthly base update,     |
+  |                                            via guest Wi-Fi = internet only)     |
+  |                                                                                 |
+  |   ===== Private virtual switch "LAB-NET" (no host, no outside) =====           |
+  |        |                       |                         |                      |
+  |   [ LAB-PC01 ]           [ LAB-SV01 ]             [ LAB-LOG01 ]                 |
+  |   staff PC role          file server role         log collector / DNS / time    |
+  |   192.168.250.21         192.168.250.11           192.168.250.5                 |
+  |                                                                                 |
+  |   lab domain: aoba-lab.test        address range: 192.168.250.0/24 (unused)    |
+  +---------------------------------------------------------------------------------+</code></pre>
+          <p class="figure__note">検証用の仮想マシンは、プライベートの仮想のスイッチだけにつながり、ホストにも本番にもインターネットにも届きません。ホストが外につながるのは、毎月の基準の更新のときだけで、そのときも本番の区画ではなく、インターネットだけに出る来客用のWi-Fiを使います。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="internet" aria-labelledby="h-internet">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-internet">インターネットにつなぐとき</h2></div>
+        <div class="article-content">
+          <p>検証環境の仮想マシンを、どうしてもインターネットにつなぎたい場面があります。OSの更新や道具の入手、外の仕組みとの連携の確かめなどです。その場合も、次のように考えます。</p>
+          <ol class="steps">
+          <li><div><b>つながずに済む方法を先に考える</b><span>更新や道具は、ホストの側で入手して確かめてから、受け渡しの道（27.7）で入れられないかを考えます。外の相手の応答が要る試しは、通信の相手を模した仕組み（26.6）で済まないかを考えます。</span></div></li>
+          <li><div><b>試しの最中はつながない</b><span>基準の状態を作る段階でだけつなぎ、試しの最中は切ります。試しの中で何が外に出ても、戻せないからです（27.3）。</span></div></li>
+          <li><div><b>つなぐときは、目的・期間・出口を決める</b><span>何のために、いつからいつまで、どの出口から出すかを、検証の記録票に書きます。出口は、本番の区画を通らない、検証のための専用の道にします。</span></div></li>
+          <li><div><b>終わったら、切ったことを確かめる</b><span>仮想マシンの設定を戻し、届かないことを確かめてから（この節のSection 05）、次の試しに進みます。</span></div></li>
+          </ol>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>検証環境から、自分たちが管理していない外のシステム（他社のWebサイト、インターネット上の機器、クラウドの事業者の共有の設備）に向けて、スキャンや、攻撃に似た通信を送ってはいけません。検証環境の中から送っても、届いた先にとっては、外からの攻撃と同じです（27.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="physical" aria-labelledby="h-physical">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-physical">無線と、物理の機器の注意</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>無線は、壁を越える</b>：Wi-Fiの機器を試す検証では、電波が部屋の外や建物の外に届きます。近くの他社のWi-Fiや、社員用のWi-Fiに影響を与えたり、つながってしまったりしないよう、試す機器の設定と場所を決めます。他人のWi-Fiを試しの対象にしてはいけません（11.8、27.9）</li>
+          <li><b>ケーブルを本番につながない</b>：検証の機器を、会社の差し込み口やスイッチにつながないようにします。本社では、有線の差し込み口の802.1X（15.9）が進めば、許されていない機器は届く区画が絞られますが、それに頼らず、つながないことを決まりにします</li>
+          <li><b>USB機器と媒体</b>：検証環境に使ったUSBメモリを、業務の端末に挿しません。会社の端末は、登録した媒体以外を使えない設定です（14.5）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="verify" aria-labelledby="h-verify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-verify">届かないことを確かめる</h2></div>
+        <div class="article-content">
+          <p>設定したつもりでも、実際に届かないかは確かめないとわかりません。確かめるのは、<span class="marker">検証環境の中から、自分たちが管理する範囲だけ</span>です。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-10　検証用のネットワークで、届かないことを確かめる項目の例</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">方法の例</th><th scope="col">期待する結果</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">仮想マシンのつながる先</th><td>仮想化のソフトの管理の画面で、各仮想マシンのネットワークアダプターがつながる仮想のスイッチを見る</td><td>すべてプライベートの仮想のスイッチ</td></tr>
+          <tr><th scope="row">外のDNSに問い合わせが出ない</th><td>仮想マシンのDNSの設定を見る。検証環境の中のDNSサーバーの記録で、問い合わせが中で答えられているかを見る</td><td>問い合わせ先は中のDNSサーバーだけ</td></tr>
+          <tr><th scope="row">インターネットに届かない</th><td>仮想マシンのブラウザーで、Webのページを開こうとする</td><td>開けない</td></tr>
+          <tr><th scope="row">ホストに届かない</th><td>仮想マシンの経路の表とアドレスの設定を見る。ホストのアドレスが、仮想マシンのネットワークにない</td><td>ホストと同じネットワークにいない</td></tr>
+          <tr><th scope="row">ホストが本番につながっていない</th><td>試しの前に、ホストのネットワークアダプターが無効になっていることを見る</td><td>無効</td></tr>
+          </tbody></table></div>
+          <p>確かめた日と結果は、検証の記録票（27.6）に書きます。仮想マシンを作り直したときや、仮想化のソフトを更新したときにも、確かめ直します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の検証用のネットワーク</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">社員用のWi-Fiから外し、プライベートの仮想のスイッチだけにする</p>
+          <p>以前の予備のパソコンは、社員用のWi-Fiで社員の端末の区画につながり、中の仮想マシンもホストと同じネットワークにつなぐ設定でした（表27-3）。担当者は、作り直したホストから、社員用のWi-Fiの証明書（15.9）とプロファイルを入れないことにし、端末管理の仕組みから外したことで、証明書が配られないことも確かめました。</p>
+          <p>仮想マシンは、図27-3のように、「LAB-NET」という名前のプライベートの仮想のスイッチだけにつなぎました。LAB-LOG01を、検証環境の中のDNSサーバーと時刻の元にし、名前は「aoba-lab.test」、アドレスは本番で使っていない「192.168.250.0/24」にしました。本番の区画の間の規則（表15-26）を試すときは、仮想のスイッチをもう一つ作り、区画を分ける予定です。</p>
+          <p>ホストは、試しの間はネットワークアダプターを無効にします。毎月の基準の更新のときだけ、総務部長に伝えたうえで、来客用のWi-Fi（インターネットだけに出る区画、15.2）につなぎ、終わったら無効に戻して記録票に書きます。表27-10の確かめを、作り直したその日に行い、すべて期待どおりでした。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>仮想のスイッチの種類で、仮想マシンの通信が届く範囲が決まる。Hyper-Vには外部、内部、プライベートがあり、名前ではなく届く範囲で選ぶ</li>
+            <li>検証用のネットワークは閉じた形から始め、中でも区切り、本番と重ならない名前（.test）とアドレスにし、DNSを中で完結させ、構成図と台帳に残す</li>
+            <li>インターネットにつなぐのは、つながずに済む方法がないときだけ。試しの最中はつながず、目的・期間・出口を決め、終わったら切ったことを確かめる</li>
+            <li>無線の電波、ケーブル、USB機器を通じて本番や他社につながらないようにする</li>
+            <li>届かないことは、検証環境の中から、自分たちが管理する範囲だけで確かめ、記録する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>仮想のスイッチ<small>virtual switch</small></dt><dd>ホストの中にソフトウェアで作るスイッチ。種類によって、仮想マシンの通信が届く範囲が決まる。</dd></div>
+            <div class="terms__item"><dt>プライベートの仮想のスイッチ<small>private virtual switch</small></dt><dd>同じホストの仮想マシンどうしだけをつなぎ、ホストとも外とも通信できない仮想のスイッチ（Hyper-Vの呼び方）。</dd></div>
+            <div class="terms__item"><dt>.test<small>reserved TLD for testing</small></dt><dd>DNSの試験のために予約されたトップレベルドメイン。検証環境の中の名前に使うと、本物の名前と取り違えない。RFC 2606。</dd></div>
+            <div class="terms__item"><dt>検証のための専用の出口<small>dedicated egress for lab</small></dt><dd>検証環境を外につなぐ必要があるときに、本番の区画を通らずに使う出口。目的と期間を決めて開ける。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検証用のネットワークの基本にする仮想のスイッチとして、最も適切なものはどれですか（Hyper-Vの呼び方）。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>外部の仮想のスイッチ。ホストの物理的なネットワークにつながり、どこへでも届く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>内部の仮想のスイッチ。仮想マシンどうしとホストの間で通信できる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>プライベートの仮想のスイッチ。同じホストの仮想マシンどうしだけで通信できる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　閉じた形から始め、外へ届く道は、要るときに目的と期間を決めて加えます。<a href="#modes">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検証環境の中の名前に、試験のために予約された「.test」を使い、本番で使っていないアドレスの範囲を選ぶと、記録を読むときに本番の機器と取り違えにくい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　RFC 2606は、試験のために「.test」を予約しています。<a href="#design">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証環境の仮想マシンを、OSの更新のためにインターネットにつなぐ必要が出ました。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>試しの最中もつないだままにし、更新が来たらすぐ当たるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>基準の状態を作る段階でだけ、目的・期間・出口を記録してつなぎ、終わったら切って届かないことを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ホストを社員用のWi-Fiにつなぎ、仮想マシンを外部の仮想のスイッチに切り替える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　試しの最中に外へ出たものは戻せません。出口は本番の区画を通らないものにします。<a href="#internet">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検証環境から送ってよい通信として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自分たちが管理する検証環境の中の仮想マシンへの、試しの通信</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社のWebサイトの評判を確かめるための、他社のWebサイトへのスキャン</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>検証環境の仕組みが働くかを確かめるための、インターネット上の機器へのスキャン</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　自分たちが管理していない外のシステムに向けた試しは、届いた先にとっては外からの攻撃と同じです（27.9）。<a href="#internet">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が検証用のホストを外につなぐ場面と方法として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>試しのたびに、社員用のWi-Fiにつなぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>いつも有線で本社のスイッチにつないでおく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>毎月の基準の更新のときだけ、インターネットだけに出る来客用のWi-Fiにつなぎ、終わったら無効に戻して記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　試しの間は、ホストのネットワークアダプターを無効にしています。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>区画を分ける考え方：<a href="ch15-01.html">15.1 ネットワーク分離</a>、<a href="ch15-02.html">15.2 VLANとセグメンテーション</a></li>
+              <li>通信の相手を模した仕組み：<a href="ch26-06.html">26.6 プロセスと通信の観察</a></li>
+              <li>許可を得た範囲での通信の試し：第28章「脆弱性診断」、第29章「ペネトレーションテスト」</li>
+            </ul>
+            <p>つながる範囲が決まったら、その中に、試す相手を用意します。次の節では、攻撃対象環境の準備を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Plan for Hyper-V networking in Windows Server」（Microsoft Learn、2026年2月16日更新、https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-networking-in-windows-server）：仮想のスイッチはソフトウェアのレイヤー2のスイッチで、外部（物理的なネットワークアダプターに結び付ける）、内部（同じホストの仮想マシンどうしと、ホストとの間）、プライベート（同じホストの仮想マシンどうしだけで、ホストとの間の通信はできない）の三つの種類があること</li>
+            <li>「RFC 2606 Reserved Top Level DNS Names」（IETF、1999年6月、BCP 32、https://www.rfc-editor.org/rfc/rfc2606）：「.test」は試験に、「.example」は文書の例に使うよう予約されていること。試験のコードが試験の網から漏れて、本物のDNSに向けて動くことへの注意</li>
+            <li>「Use and configure Windows Sandbox」（Microsoft Learn、2026年3月31日更新、https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file）：初めの設定でHyper-Vの既定のスイッチを使ってネットワークが有効になること</li>
+            <li>図27-3のアドレスと名前、表27-10の項目は、説明のための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-03.html"><small>PREV</small>27.3 スナップショット</a>
+          <a class="next" href="ch27-05.html"><small>NEXT</small>27.5 攻撃対象環境の準備</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

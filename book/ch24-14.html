@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.14 プレイブックの作成 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントの場面ごとの手順であるプレイブックの作り方を学びます。規程・手引き・手順書・SOARのプレイブックとの違い、書く項目（きっかけ、重さ、最初にすること、確かめること、止める・取り除く・戻す、残す、伝える、判断を上げる条件、終える条件、持ち主と版）、書き方のこつ、どの場面から作るか、試して直し続けることを確かめ、あおば商事がプレイブックの一覧とメールアカウントの乗っ取りのプレイブックを作り、章をまとめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.14 プレイブックの作成</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.14</span>
+        </div>
+        <h1 class="article-hero__title">プレイブックの作成</h1>
+        <p class="article-hero__lead">24.13の訓練で見つかった穴の多くは、その場面で、誰が、何を、どの順で行うかが書かれていないことでした。この節では、場面ごとの手順であるプレイブックを作り、この章で学んだ流れを、すぐに使える形にまとめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">プレイブックとは</a></li>
+            <li><a href="#items">書く項目</a></li>
+            <li><a href="#write">書き方のこつ</a></li>
+            <li><a href="#list">どの場面から作るか</a></li>
+            <li><a href="#aoba">あおば商事のプレイブック</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">プレイブックとは</h2></div>
+        <div class="article-content">
+          <p>この章では、<b>プレイブック</b>を、インシデントの場面（アカウントの乗っ取り、ランサムウェア、Webサイトの改ざんなど）ごとに、誰が、何を、どの順で行い、どこで判断するかを決めた手順と呼びます。23.6で学んだSOARのプレイブックは、仕組みが自動で実行する手順でした。この節のプレイブックは、人が読んで動くための手順で、その中の一部を自動にしたものがSOARのプレイブックです。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-38　インシデント対応の文書の違い</caption>
+          <thead><tr><th scope="col">文書</th><th scope="col">書くこと</th><th scope="col">変える頻度</th><th scope="col">詳しく</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">インシデント対応規程</th><td>会社としての決まり：定義、責任、権限、報告の義務</td><td>少ない</td><td>第32章</td></tr>
+          <tr><th scope="row">手引き（対応計画）</th><td>体制、重さ、連絡先、判断の分け方など、どの場面にも共通すること</td><td>人や契約が変わるとき</td><td>24.3</td></tr>
+          <tr><th scope="row">プレイブック</th><td>場面ごとの、誰が、何を、どの順で、どこで判断するか</td><td>訓練や実際の対応の後</td><td>この節</td></tr>
+          <tr><th scope="row">作業の手順書</th><td>一つの作業の操作の手順（アカウントの停止の画面の操作など）</td><td>製品の画面が変わるとき</td><td>各章</td></tr>
+          </tbody></table></div>
+          <p>米国のCISAは、2021年11月に、連邦政府の機関向けの「Cybersecurity Incident &amp; Vulnerability Response Playbooks」を公表しました。大統領令14028に基づき、インシデントと脆弱性への対応の標準の手順を、判断の分かれ目を図にして示したものです。自社のプレイブックを作るときの参考になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">書く項目</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表24-39　プレイブックに書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">名前と番号</th><td>場面の名前。監視の対応表のシナリオとの対応</td><td>23.1、23.12</td></tr>
+          <tr><th scope="row">きっかけ</th><td>どの知らせ、報告、社外からの連絡で、このプレイブックを開くか</td><td>24.4</td></tr>
+          <tr><th scope="row">重さの目安</th><td>どうなったら、どの段階で宣言するか</td><td>24.1</td></tr>
+          <tr><th scope="row">最初にすること</th><td>最初の15分ほどで、誰が何をするか。記録の保存を含む</td><td>24.4、24.8</td></tr>
+          <tr><th scope="row">確かめること</th><td>範囲を確かめる問いと、調べる記録</td><td>24.4</td></tr>
+          <tr><th scope="row">止める、取り除く、戻す</th><td>封じ込め、根絶、復旧の作業と、それぞれの判断の分かれ目</td><td>24.5〜24.7</td></tr>
+          <tr><th scope="row">残す</th><td>消す前に書き出すもの、写しを取るもの</td><td>24.8</td></tr>
+          <tr><th scope="row">伝える</th><td>社内、取引先、機関への連絡と期限。文のひな形の場所</td><td>24.9〜24.11</td></tr>
+          <tr><th scope="row">判断を上げる条件</th><td>どうなったら、指揮をする人や経営層の判断に上げるか</td><td>24.2</td></tr>
+          <tr><th scope="row">終える条件</th><td>このプレイブックの作業を終える条件</td><td>24.7</td></tr>
+          <tr><th scope="row">持ち主と版</th><td>持ち主、版、最後に見直した日、次に見直す日</td><td>24.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="write" aria-labelledby="h-write">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-write">書き方のこつ</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>短くする</b>：1〜2枚に収める。詳しい操作は作業の手順書に分け、プレイブックからは場所を示す</li>
+          <li><b>動詞で始め、誰がするかを書く</b>：「担当者が、セッションを取り消す」のように書く。「必要に応じて対応する」は、誰も動かない</li>
+          <li><b>判断の分かれ目をはっきり書く</b>：「取引先に送られていたら、営業部長に連絡する」のように、条件と次の動きを組にする</li>
+          <li><b>自動の部分と人の部分を分ける</b>：表23-12で自動にした操作と、人が承認する操作を区別する</li>
+          <li><b>紙でも使えるようにする</b>：手引きと一緒に印刷して保管する（24.3）。パスワードや回復のコードは書かない</li>
+          <li><b>試して直す</b>：読み合わせと机上の訓練で試し（24.13）、実際の対応と振り返りの後に直して、版を上げる（24.12）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>プレイブックは、起こりうるすべての場面について、細かい操作まで書き込んだ分厚いものほどよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>夜中に慌てているとき、分厚い手順は読まれません。起きやすく影響の大きい場面から、判断の分かれ目と、誰が何をするかを短く書きます。書かれていない場面は、手引きの共通の流れ（図24-1）で対応し、後でプレイブックを加えます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="list" aria-labelledby="h-list">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-list">どの場面から作るか</h2></div>
+        <div class="article-content">
+          <p>プレイブックは、すべての場面について一度に作る必要はありません。次の場面から作ります。</p>
+          <ul class="dot-list">
+          <li>実際に起きた、または近いことが起きた場面（振り返りで直したい場面）</li>
+          <li>監視の対応表のシナリオ（23.1、23.12）と、会社全体のリスクのシナリオ（22.2）で、影響が大きい場面</li>
+          <li>夜間や休日に、すぐ判断しなければならない場面</li>
+          <li>法令や契約で、報告の期限がある場面</li>
+          </ul>
+          <p>プレイブックの持ち主は、場面ごとに決めます。技術の作業が多い場面は担当者、取引先や個人情報が関わる場面は総務部長や営業部長のように、内容をいちばんよく知る人が持ちます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のプレイブック</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「アカウントを止めて終わり」にしないための1枚</p>
+          <p>担当者は、相談先と話し合い、表24-40のプレイブックの一覧を作りました。PB-01のクラウドは18.12で作った「クラウドの初動の手順」を、PB-03の一部は10.12のカードと14.3の取り決めを引き継ぎました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-40　あおば商事のプレイブックの一覧（第1版）</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">場面</th><th scope="col">持ち主</th><th scope="col">状態</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">PB-01</th><td>クラウドの認証情報の漏えいと、資源の悪用</td><td>担当者</td><td>18.12の手順を書き直し済み</td></tr>
+          <tr><th scope="row">PB-02</th><td>メールやSaaSのアカウントの乗っ取り（同意フィッシングを含む）</td><td>担当者</td><td>第1版（表24-41）</td></tr>
+          <tr><th scope="row">PB-03</th><td>端末やサーバーのマルウェアの感染と、ランサムウェア</td><td>担当者</td><td>第1版。24.13の訓練の結果を反映</td></tr>
+          <tr><th scope="row">PB-04</th><td>取引先を名乗る振込先の変更の依頼（ビジネスメール詐欺）</td><td>経理部長</td><td>7.2の送金の決まりから作成中</td></tr>
+          <tr><th scope="row">PB-05</th><td>個人情報の誤送信、設定の誤りによる公開</td><td>総務部長</td><td>18.11、19.2をもとに作成中</td></tr>
+          <tr><th scope="row">PB-06</th><td>Webサイトの改ざんと、マイページの不正な利用</td><td>担当者・制作会社</td><td>制作会社と作成中</td></tr>
+          <tr><th scope="row">PB-07</th><td>出入口の機器やVPN装置の脆弱性の悪用</td><td>担当者・導入業者</td><td>13.5の手順をもとに作成中</td></tr>
+          <tr><th scope="row">PB-08</th><td>会社の端末や登録した媒体の紛失</td><td>総務部長</td><td>6.9、14.6をもとに作成中</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表24-41　PB-02 メールやSaaSのアカウントの乗っ取り（第1版、要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">きっかけ</th><td>AB-02の知らせ。社員の「承認していない通知が来た」「送った覚えのないメールに返信が来た」という報告。取引先からの「御社から変なメールが来た」という連絡</td></tr>
+          <tr><th scope="row">重さの目安</th><td>社外にメールが送られていれば「重大」。社内だけなら「高」。ログインに失敗しただけなら「中」</td></tr>
+          <tr><th scope="row">最初にすること</th><td>相談先：セッションを取り消す（担当者の電話の承認。10分つながらなければ総務部長）。担当者：本人に会社のスマートフォンで電話し、覚えがあるかを聞く。アカウントを停止する。総務部長に電話する。相談先に記録の書き出しを頼む</td></tr>
+          <tr><th scope="row">確かめること</th><td>表24-12の問い。送り元のアドレスからほかのアカウントへのログイン。同じメールを受け取った社員。送られたメールと相手。開かれたメールと、そこに載っている個人情報</td></tr>
+          <tr><th scope="row">止める、取り除く、戻す</th><td>偽のページのドメイン名を止め、JPCERT/CCに閉鎖を依頼する。同じメールを隔離する。表24-17のメールとIDの行を確かめて消す。本人と一緒に、パスキーで登録し直してから停止を解く。30日間、見張りを強める</td></tr>
+          <tr><th scope="row">残す</th><td>規則、送られたメール、偽のメールの元の形を、消す前に書き出す。表24-23の様式で一覧にする</td></tr>
+          <tr><th scope="row">伝える</th><td>取引先に送られていれば、営業部長が登録済みの電話で警告し、ひな形の文を送る。経理部長に振込先の変更の依頼に注意するよう伝える。個人情報が見られたおそれがあれば、総務部長が弁護士と報告の要否を確かめる（知った時点から3〜5日以内の速報が目安）</td></tr>
+          <tr><th scope="row">判断を上げる条件</th><td>管理者の役割のアカウント、緊急用のアカウント、複数の社員のアカウントが使われていたら、社長に時刻を問わず電話する</td></tr>
+          <tr><th scope="row">終える条件</th><td>表24-21の条件。見張りの30日に動きがない</td></tr>
+          <tr><th scope="row">持ち主と版</th><td>担当者。第1版。四半期ごとの相談先との見直しと、使った後に見直す</td></tr>
+          </tbody></table></div>
+          <p>担当者は、PB-02を対応チームで読み合わせ、記録の係から「『社外にメールが送られていれば』を、誰がどこで確かめるのかがわからない」と指摘されて、「相談先がメールの送信の記録で確かめ、担当者に伝える」と書き加えました。</p>
+          <p>章の導入で、社長は「アカウントは止めて、パスワードも変えたんだろう？もう終わったことだ。取引先にわざわざ知らせたら、信用が落ちるだけじゃないか」と言いました。PB-02の読み合わせに加わった社長は、「止めたところは、真ん中くらいだったんだな。この1枚があれば、次は夜のうちに取引先に知らせられる」と話しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>プレイブックは、インシデントの場面ごとに、誰が、何を、どの順で行い、どこで判断するかを決めた手順。その一部を自動にしたものがSOARのプレイブックである</li>
+            <li>規程は会社の決まり、手引きはどの場面にも共通すること、プレイブックは場面ごとの流れ、作業の手順書は一つの操作の手順と、役割を分ける</li>
+            <li>きっかけ、重さの目安、最初にすること、確かめること、止める・取り除く・戻す、残す、伝える、判断を上げる条件、終える条件、持ち主と版を書く</li>
+            <li>1〜2枚に収め、動詞と担当で書き、判断の分かれ目をはっきりさせ、自動と人を分け、紙でも使えるようにして、試して直す</li>
+            <li>実際に起きた場面、影響の大きいシナリオ、夜間にすぐ判断する場面、報告の期限がある場面から作り、場面ごとに持ち主を決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>プレイブック<small>playbook</small></dt><dd>インシデントの場面ごとに、誰が、何を、どの順で行い、どこで判断するかを決めた手順。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>インシデント対応計画<small>incident response plan</small></dt><dd>体制、重さ、連絡先、判断の分け方など、どの場面にも共通する対応の決まりをまとめたもの。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>作業の手順書<small>runbook</small></dt><dd>一つの作業の具体的な操作の手順を書いたもの。プレイブックから場所を示す。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>判断を上げる条件<small>escalation criteria</small></dt><dd>どうなったら、指揮をする人や経営層の判断に上げるかを決めた条件。</dd></div>
+            <div class="terms__item"><dt>判断の分かれ目<small>decision point</small></dt><dd>プレイブックの中で、条件によって次の動きが変わるところ。条件と次の動きを組にして書く。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">この節のプレイブックと、SOARのプレイブックの関係として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>二つはまったく関係がない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>SOARのプレイブックがあれば、人が読むプレイブックは要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>人が読んで動くプレイブックの一部を、仕組みが自動で実行する形にしたものがSOARのプレイブックである</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　自動にする部分と人が承認する部分を、表23-12で分けておきます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の文書と書くことの組み合わせとして、最も適切なものはどれですか。<br>① 規程　② 手引き　③ プレイブック</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 会社としての決まり　② どの場面にも共通する体制と連絡先　③ 場面ごとの誰が何をどの順で行うか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 場面ごとの誰が何をどの順で行うか　② 会社としての決まり　③ 一つの画面の操作</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 一つの画面の操作　② 場面ごとの流れ　③ 会社としての決まり</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　役割を分けると、変える頻度に合わせて直しやすくなります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">プレイブックの書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>「必要に応じて対応する」と書き、判断は読む人に任せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>「担当者が、セッションを取り消す」のように動詞と担当で書き、条件と次の動きを組にして判断の分かれ目を書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>夜中に使えるよう、管理者のパスワードも書いておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パスワードや回復のコードは書きません。<a href="#write">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">プレイブックは、起こりうるすべての場面を一度に、細かい操作まで含めて作り終えてから使い始めるべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　起きやすく影響の大きい場面から短く作り、書かれていない場面は手引きの共通の流れで対応します。<a href="#list">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のPB-02の読み合わせで、「『社外にメールが送られていれば』を、誰がどこで確かめるのかがわからない」と指摘されました。最も適切な直し方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>指摘は細かいので、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>条件の文を消し、すべての場合に取引先に連絡することにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>「相談先がメールの送信の記録で確かめ、担当者に伝える」と、誰がどこで確かめるかを書き加える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　判断の分かれ目には、条件を確かめる人と方法も書きます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>SOARのプレイブックと自動で行ってよい操作：<a href="ch23-06.html">23.6 SOAR</a></li>
+              <li>インシデント対応規程：第32章「セキュリティポリシーと規程」</li>
+              <li>事業継続の計画と緊急連絡網：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>これで第24章の各節は終わりです。章末ページで、インシデントレスポンスの流れを振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Cybersecurity Incident &amp; Vulnerability Response Playbooks」（CISA、2021年11月、https://www.cisa.gov/sites/default/files/publications/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf）：大統領令14028に基づく連邦政府の機関向けのインシデントと脆弱性への対応の標準の手順、判断の分かれ目を示した図。CISAのWebサイトは確認時点で直接は開けなかったため、検索結果に示されたCISAの発表（2021年11月16日）で内容を確かめた</li>
+            <li>「SP 800-61 Rev. 3」（NIST、2025年4月、https://csrc.nist.gov/pubs/sp/800/61/r3/final）</li>
+            <li>表24-38〜表24-41は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-13.html"><small>PREV</small>24.13 インシデント対応訓練</a>
+          <a class="next" href="ch24-summary.html"><small>NEXT</small>第24章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

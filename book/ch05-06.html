@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.6 ワンタイムパスワード | 第5章 パスワードと認証 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ワンタイムパスワードの種類、認証アプリが時刻からコードを作る仕組みと登録時の注意、偽サイトでコードが中継されるためフィッシング耐性がない理由、SMSやメールで届くコードの注意点を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch05-index.html">第5章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch05-index.html">第5章 パスワードと認証</a></li>
+          <li aria-current="page">5.6 ワンタイムパスワード</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第5章 パスワードと認証</span>
+          <span class="article-hero__no">SECTION 5.6</span>
+        </div>
+        <h1 class="article-hero__title">ワンタイムパスワード</h1>
+        <p class="article-hero__lead">ログインのときに入力する、6桁ほどの数字。一度しか使えないため、漏れても使い回せないのが、ワンタイムパスワードの強みです。この節では、そのコードがどのように作られるのかを学び、それでも偽サイトには弱い理由と、コードを扱うときの決まりを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ワンタイムパスワードとは</a></li>
+            <li><a href="#app">認証アプリの仕組み</a></li>
+            <li><a href="#relay">ワンタイムパスワードは、フィッシングを防げない</a></li>
+            <li><a href="#sms">SMSやメールで届くコード</a></li>
+            <li><a href="#rule">コードを扱うときの決まり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ワンタイムパスワードとは</h2></div>
+        <div class="article-content">
+          <p><strong>ワンタイムパスワード</strong>（One-Time Password：OTP）は、一度だけ、または短い時間だけ使えるパスワードです。ふだんのパスワード（知識）に加えて、コードを受け取る端末を持っていること（所持）を確かめるために使われます。</p>
+          <div class="table-wrap"><table>
+          <caption>表5-13　ワンタイムパスワードの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">コードの作り方</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">時刻をもとに作る</th><td>端末とサービスが、同じ秘密の値と現在の時刻から、同じコードを計算する</td><td>スマートフォンの認証アプリ、専用の小さな機器（トークン）</td></tr>
+          <tr><th scope="row">回数をもとに作る</th><td>同じ秘密の値と、使った回数から計算する</td><td>ボタンを押すとコードが表示される機器</td></tr>
+          <tr><th scope="row">サービスから送る</th><td>サービスがその場でコードを作り、登録した連絡先に送る</td><td>SMS、音声電話、メールで届く確認コード</td></tr>
+          </tbody></table></div>
+          <p>時刻をもとに作る方式はTOTP、回数をもとに作る方式はHOTPと呼ばれ、どちらもインターネットの技術の標準を定めるIETFの文書（RFC）で決められています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="app" aria-labelledby="h-app">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-app">認証アプリの仕組み</h2></div>
+        <div class="article-content">
+          <p>認証アプリは、インターネットにつながっていなくてもコードを表示できます。端末とサービスが、最初に同じ秘密の値を持ち合い、その後はそれぞれが計算しているからです。</p>
+          <ol class="steps">
+          <li><div><b>秘密の値を受け取る（登録）</b><span>サービスの設定画面に表示されたQRコードを、認証アプリで読み取ります。QRコードには、そのアカウント専用の秘密の値（シード）が入っています。</span></div></li>
+          <li><div><b>同じ計算をする</b><span>端末とサービスは、それぞれ、秘密の値と現在の時刻から、同じ計算でコードを作ります。多くは30秒ごとに変わる6桁の数字です。</span></div></li>
+          <li><div><b>コードを比べる</b><span>ログインのときに、利用者が入力したコードと、サービスが計算したコードが一致すれば、端末を持っていると判断します。</span></div></li>
+          </ol>
+          <p>このため、端末の時刻が大きくずれていると、正しいコードを作れません。端末の時刻は、自動で合わせる設定にしておきます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>登録のときに表示されるQRコードや、その下に表示される文字列は、コードを作るための秘密の値そのものです。画面のスクリーンショットを撮って保存したり、他人に送ったりしないでください。これを手に入れた人は、別の端末で同じコードを作れてしまいます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="relay" aria-labelledby="h-relay">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-relay">ワンタイムパスワードは、フィッシングを防げない</h2></div>
+        <div class="article-content">
+          <p>ワンタイムパスワードは、一度使えば無効になります。しかし、<span class="marker">まだ使われていないコードを、その場で中継されると防げません</span>。</p>
+          <figure class="figure figure--image">
+          <figcaption><span>図5-3</span>偽サイトを通じて、コードがその場で中継される</figcaption>
+          <img class="figure__img" src="images/ch05/ch05-06-otp-relay.png" width="1600" height="900" alt="左に、スマートフォンのコードを見ながらパソコンに入力する利用者がいる。中央に、本物そっくりの偽のログイン画面があり、その裏で別の人物が、受け取ったパスワードとコードを、右にある本物のサービスのログイン画面にすぐに入力している。左から中央、中央から右へ矢印が続いている。">
+          <p class="figure__note">利用者は、偽サイトに正しいコードを入力してしまいます。コードは30秒ほど有効なため、その間に本物のサイトで使われます。</p>
+          </figure>
+          <ol class="steps">
+          <li><div><b>偽サイトに誘導される</b><span>メールなどで、本物そっくりのログイン画面に誘導されます。</span></div></li>
+          <li><div><b>パスワードを入力する</b><span>偽サイトは、受け取ったパスワードを、その場で本物のサイトに入力します。</span></div></li>
+          <li><div><b>コードを求められる</b><span>本物のサイトがコードを求めると、偽サイトも利用者にコードを求めます。</span></div></li>
+          <li><div><b>コードを入力する</b><span>利用者が入力したコードを、攻撃者が本物のサイトに入力し、ログインに成功します。</span></div></li>
+          </ol>
+          <p>利用者が自分の目でコードを読み、自分の手で入力する限り、相手が本物かどうかに関係なく、同じことをしてしまいます。そのため、NISTの指針では、ワンタイムパスワードを<b>フィッシング耐性のある方式とは扱いません</b>。</p>
+          <p>中継への備えとしては、次のようなものがあります。</p>
+          <ul class="dot-list">
+          <li>メールやSMSのリンクからログインせず、ブックマークや公式のアプリから開く</li>
+          <li>パスワードマネージャーの自動入力が働かないときは、偽サイトを疑う（5.4）</li>
+          <li>選べるサービスでは、フィッシング耐性のあるパスキーを使う（5.8）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="sms" aria-labelledby="h-sms">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sms">SMSやメールで届くコード</h2></div>
+        <div class="article-content">
+          <p>SMSやメールで届くコードも、ワンタイムパスワードの一種です。設定が簡単で、多くのサービスで使えます。その一方で、次の点に注意が必要です。</p>
+          <ul class="dot-list">
+          <li><b>電話番号の乗っ取り</b>：携帯電話会社の手続きをだまし、本人の電話番号を別のSIMカードに移す手口（SIMスワップ）が知られている</li>
+          <li><b>ロック画面への表示</b>：画面ロックがかかっていても、届いたコードが通知に表示される設定だと、端末を手にした人に読まれる</li>
+          <li><b>メールで届くコード</b>：メールのアカウントが乗っ取られていると、コードも読まれる。メールのアカウントを特に守る理由の一つ（5.3）</li>
+          </ul>
+          <p>自分がログインしていないのに確認コードが届いた場合、誰かがパスワードを知っていて、ログインを試している可能性があります。コードは誰にも伝えず、そのサービスのパスワードを変えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rule" aria-labelledby="h-rule">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rule">コードを扱うときの決まり</h2></div>
+        <div class="article-content">
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">コードを聞いてくる人は、本物の担当者ではない</p>
+          <p>サービスの運営者や会社の情報システム担当者が、電話やメールで、利用者にワンタイムパスワードを尋ねることは、通常ありません。コードは、自分でログインするときに、自分で開いた画面にだけ入力するものです。「本人確認のため、届いたコードを読み上げてください」と言われたら、詐欺を疑います。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「今回は防げた」で終わらせない</p>
+          <p>以前、あおば商事では、偽のログイン画面にパスワードを入力した社員がいましたが、多要素認証が設定されていたため、被害を防げました（<a href="ch01-08.html#phases">1.8</a>）。しかし、情報システム担当者は、偽サイトが確認コードまで求めていたら、防げなかったかもしれないと考えました。</p>
+          <p>担当者は、社内の研修で、図5-3の流れを説明しました。そして、「会社も情報システム担当者も、コードを尋ねることはない」「コードを求める画面は、自分でブックマークから開いたものだけ」という二つの決まりを、全社に示しました。管理者のアカウントから順に、パスキーへの切り替えも検討し始めました（5.8）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ワンタイムパスワードは、一度だけ、または短い時間だけ使えるパスワードで、端末を持っていることを確かめる</li>
+            <li>認証アプリは、登録のときに受け取った秘密の値と時刻から、サービスと同じ計算でコードを作る。登録時のQRコードは秘密の値そのものである</li>
+            <li>利用者が読んで入力する方式なので、偽サイトでその場で中継されると防げない。フィッシング耐性はない</li>
+            <li>SMSのコードには、電話番号の乗っ取りやロック画面への表示などの注意点がある</li>
+            <li>コードは誰にも伝えない。コードを尋ねてくる人は詐欺を疑う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ワンタイムパスワード<small>One-Time Password：OTP</small></dt><dd>一度だけ、または短い時間だけ使えるパスワード。</dd></div>
+            <div class="terms__item"><dt>TOTP<small>Time-based One-Time Password</small></dt><dd>秘密の値と現在の時刻から、決まった時間ごとに変わるコードを作る方式。</dd></div>
+            <div class="terms__item"><dt>認証アプリ</dt><dd>スマートフォンなどで、ワンタイムパスワードを表示するアプリ。</dd></div>
+            <div class="terms__item"><dt>シード</dt><dd>認証アプリとサービスが共有する、コードを作るための秘密の値。登録時のQRコードに入っている。</dd></div>
+            <div class="terms__item"><dt>中継型のフィッシング</dt><dd>偽サイトで受け取ったパスワードとコードを、その場で本物のサイトに入力する手口。<span class="terms__ref">→ 第7章・第11章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SIMスワップ</dt><dd>携帯電話会社の手続きをだまし、本人の電話番号を別のSIMカードに移す手口。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">認証アプリが、インターネットにつながっていなくてもコードを表示できる理由として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>サービスから、30秒ごとにコードが送られてくるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>登録のときに受け取った秘密の値と時刻から、サービスと同じ計算でコードを作っているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>端末の電話番号から、コードを作っているから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　端末とサービスが、同じ秘密の値と時刻で、それぞれ計算しています。<a href="#app">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">認証アプリの登録で、QRコードが画面に表示されました。最も適切な扱いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>認証アプリで読み取ったら、スクリーンショットなどで保存しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>後で使うために、スクリーンショットを撮って写真のアプリに保存する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>同僚にも同じコードを使えるように、チャットで送る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　QRコードは秘密の値そのものです。手に入れた人は、別の端末で同じコードを作れます。<a href="#app">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ワンタイムパスワードは一度しか使えないので、偽サイトに入力しても攻撃者に使われることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　まだ使われていないコードを、その場で本物のサイトに中継されると防げません。フィッシング耐性はありません。<a href="#relay">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自分がログインしていないのに、SMSで確認コードが届きました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>コードを入力すれば止まると考え、届いたリンクからログインする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>何も起きていないと考え、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>コードは誰にも伝えず、公式のアプリなどからそのサービスのパスワードを変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　誰かがパスワードを知っていて、ログインを試している可能性があります。<a href="#sms">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社員に、「情報システム担当です。本人確認のため、今届いたコードを教えてください」と電話がありました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>コードは伝えず、電話を切って、社内で知っている連絡先から情報システム担当者に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>情報システム担当と名乗っているので、コードを伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>コードの半分だけを伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　会社も情報システム担当者も、コードを尋ねることはありません。尋ねてくる人は詐欺を疑います。<a href="#rule">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>偽サイトとフィッシングの見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>多要素認証をすり抜ける攻撃の仕組み：第11章「ネットワーク攻撃」</li>
+            </ul>
+            <p>ワンタイムパスワードは所持の要素でした。次の節では、三つめの要素である生体認証を学びます。指紋や顔は、どこに保存され、どのように確かめられているのでしょうか。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 6238「TOTP: Time-Based One-Time Password Algorithm」（IETF、2011年5月、https://www.rfc-editor.org/rfc/rfc6238）：時刻をもとにしたワンタイムパスワードの仕組み</li>
+            <li>RFC 4226「HOTP: An HMAC-Based One-Time Password Algorithm」（IETF、2005年12月、https://www.rfc-editor.org/rfc/rfc4226）：回数をもとにしたワンタイムパスワードの仕組み</li>
+            <li>NIST Special Publication 800-63B-4「Digital Identity Guidelines: Authentication and Authenticator Management」（米国国立標準技術研究所、2025年7月、https://pages.nist.gov/800-63-4/sp800-63b.html）：ワンタイムパスワードと、手で入力する方式がフィッシング耐性を持たないこと、電話回線を使う方式の注意点</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch05-05.html"><small>PREV</small>5.5 多要素認証</a>
+          <a class="next" href="ch05-07.html"><small>NEXT</small>5.7 生体認証</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

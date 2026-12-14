@@ -1,0 +1,150 @@
+@chapter 38|プロに必要な技術力|9|第9部 プロフェッショナルへの道
+@no 38.2
+@file ch38-02.html
+@title Linuxの管理
+@desc Webのサーバー、クラウドの仮想サーバー、コンテナ、記録を集める仕組みで多く使われるLinuxの管理を学びます。アカウントとroot、sudo、ファイルのアクセス権、サービスと定期の実行、パッケージの更新、記録、SSHと鍵を、Windowsと対応づけて確かめ、仮想化とコンテナの土台も見ます。
+@lead 会社の中でLinuxに直接触れる機会は少なくても、Webのサーバー、クラウドの仮想サーバー、コンテナ、ネットワーク機器やセキュリティ製品の中では、Linuxが多く動いています。この節では、Linuxの管理で知っておくことを、38.1で学んだWindowsと対応づけて学びます。
+@prev ch38-01.html|38.1 Windowsの管理
+@next ch38-03.html|38.3 ネットワーク設計
+@checked 2026年12月11日
+
+== where | Linuxが動いている場所
+<p>Linuxは、OSの中心の部分（カーネル）の名前で、実際には、カーネルに管理の道具やソフトウェアを組み合わせた<strong>ディストリビューション</strong>として配られます。ディストリビューションごとに、更新の配り方、記録の置き場所、サポートの期間が違います。管理する人は、どのディストリビューションの、どの版かを最初に確かめます。</p>
+<ul class="dot-list">
+<li><b>Webのサーバー</b>：Webサイトやアプリを動かすサーバー。12.8で学んだWebシェルが置かれる場所にもなる</li>
+<li><b>クラウドの仮想サーバー</b>：IaaSの仮想サーバー（4.8、18.4）。管理の入口とアクセス権の設定が守りの中心になる</li>
+<li><b>コンテナ</b>：アプリと必要な部品をまとめて動かす仕組み（2.8、21.5）。多くはLinuxの機能の上で動く</li>
+<li><b>機器と製品の中</b>：ルーター、UTM、録画機、セキュリティ製品の中で、利用者からは見えない形で動いていることが多い</li>
+</ul>
+<p>専門職の仕事では、Webのサーバーの記録を読むSOCアナリスト、Linuxのサーバーを診断する脆弱性診断士、ELF形式（26.3）の不正なプログラムを調べるマルウェアアナリストなど、Linuxに触れる場面が多くあります。</p>
+
+== manage | Linuxの管理で知ること
+<div class="table-wrap"><table>
+<caption>表38-5　Linuxの管理で知ること</caption>
+<thead><tr><th scope="col">領域</th><th scope="col">知ること</th><th scope="col">攻撃者が使う形（ATT&amp;CKの例）</th></tr></thead>
+<tbody>
+<tr><th scope="row">アカウントとroot</th><td>最も強い権限を持つroot、一般のアカウント、グループ。rootで直接ログインさせない設定</td><td>盗んだ認証情報で正規のアカウントとして入る（T1078）</td></tr>
+<tr><th scope="row">sudo</th><td>決めた人に、決めた命令だけを、強い権限で動かすことを許す仕組み。許す内容は sudoers の設定に書く</td><td>設定の甘さを使って権限を上げる（T1548.003）</td></tr>
+<tr><th scope="row">ファイルのアクセス権</th><td>持ち主、グループ、そのほかの人ごとの、読む・書く・実行する（2.6）</td><td>誰でも書き換えられる設定のファイルや実行ファイルを書き換える</td></tr>
+<tr><th scope="row">サービスと定期の実行</th><td>systemdなどで自動で動くサービス、決まった時刻に動く仕組み（cronなど）</td><td>サービスや定期の実行に登録して居座る（T1053）</td></tr>
+<tr><th scope="row">パッケージと更新</th><td>ディストリビューションのパッケージの管理の道具で、部品をまとめて更新する</td><td>修正を当てていない部品の脆弱性を突く</td></tr>
+<tr><th scope="row">記録</th><td>journald、syslog、/var/log の中のファイル。認証の記録の置き場所はディストリビューションで違う（23.2）</td><td>記録を書き換える、記録が外に送られていないサーバーを選ぶ</td></tr>
+<tr><th scope="row">SSHと鍵</th><td>遠隔の管理に使うSSH。パスワードではなく鍵で入る設定と、許す鍵の一覧（authorized_keys）</td><td>許す鍵の一覧に自分の鍵を加えて居座る（T1098.004）</td></tr>
+</tbody></table></div>
+<h3 class="article-h3">sudoの考え方</h3>
+<p>sudoは、利用者がrootのパスワードを知らなくても、許された命令だけを強い権限で動かせるようにする仕組みです。sudoの文書によると、初めの設定のsudoersは、成功と失敗の両方の試みを記録し、確かめるのはrootではなく<b>使う本人</b>のパスワードです。一度確かめると、初めの設定では5分間、パスワードを聞き直さずに使えます。</p>
+<p>sudoの設定では、パスワードを聞かずに強い権限を与える書き方もできます。ATT&amp;CKも、この書き方を権限を上げる攻撃に使われうる設定の例に挙げています。管理する人は、誰に、どの命令を許しているかを一覧で確かめ、すべての命令を許す行や、パスワードを聞かない行には理由を残します。</p>
+<h3 class="article-h3">表示するだけの命令から学ぶ</h3>
+<p>Linuxでも、学び始めは、状態を変えない命令から使います。</p>
+<p class="code-label">Linux（表示するだけの命令の例）</p>
+<pre class="code"><code># Who am I, and which groups do I belong to
+id
+
+# Which commands may I run with sudo (lists them, runs nothing)
+sudo -l
+
+# Show the owner and permissions of the SSH server settings file
+ls -l /etc/ssh/sshd_config
+
+# Show running services
+systemctl list-units --type=service --state=running
+
+# Show the SSH service log for one day (unit name differs: ssh or sshd)
+journalctl -u ssh --since "2026-12-01" --until "2026-12-02"</code></pre>
+<p>Linuxでは、多くの設定が /etc の下のテキストのファイルに書かれます。テキストなので、前の状態と比べたり、版を管理したりしやすいという特徴があります。この特徴は、38.7で学ぶ自動化や、21.4のInfrastructure as Codeにつながります。</p>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>Linuxは攻撃者に狙われないので、Windowsほど守りを考えなくてよい。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>インターネットに公開されたWebのサーバーやVPNの装置、クラウドの仮想サーバーの多くはLinuxで動き、攻撃者に狙われます。Linux向けの不正なプログラムもあります（26.3）。更新、アクセス権、管理の入口、記録を外に送ることは、Windowsと同じように行います。</p></div>
+</div></div>
+
+== compare | Windowsと対応づけて学ぶ
+<p>WindowsとLinuxは、名前や操作は違っても、管理で確かめることの多くは同じです。片方を学んだら、もう片方の同じ働きの仕組みを探すと、早く身につきます。</p>
+<div class="table-wrap"><table>
+<caption>表38-6　WindowsとLinuxの、同じ働きの仕組み</caption>
+<thead><tr><th scope="col">確かめること</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
+<tbody>
+<tr><th scope="row">最も強い権限</th><td>管理者のグループ（Administrators）</td><td>root</td></tr>
+<tr><th scope="row">必要なときだけ強い権限を使う</th><td>管理の作業用の別のアカウント、昇格の確認</td><td>sudo</td></tr>
+<tr><th scope="row">自動で動くプログラム</th><td>サービス、タスクスケジューラ</td><td>systemdのサービス、cronなどの定期の実行</td></tr>
+<tr><th scope="row">記録</th><td>イベントログ（イベントIDで区別）</td><td>journald、syslog、/var/log のファイル</td></tr>
+<tr><th scope="row">更新</th><td>Windows Update、端末管理の仕組みでの配布</td><td>ディストリビューションのパッケージの管理の道具</td></tr>
+<tr><th scope="row">遠隔の管理</th><td>リモートデスクトップ、PowerShellのリモートの実行</td><td>SSH</td></tr>
+<tr><th scope="row">設定の置き場所</th><td>レジストリ、グループポリシー、端末管理の仕組み</td><td>/etc の下のテキストのファイル</td></tr>
+</tbody></table></div>
+<p>表のとおり、どちらのOSでも、強い権限の持ち方、自動で動くもの、記録、更新、遠隔の入口の五つが、攻撃者に狙われる場所と重なります。四つの問い（38.1）のうち「悪用」の問いは、この五つから当てると考えやすくなります。</p>
+
+== virtual | 仮想化とコンテナの土台
+<p>第27章では、検証環境を仮想マシンで作りました。仮想化とコンテナは、クラウドの土台でもあります。違いを、OSの管理の目で確かめます。</p>
+<ul class="dot-list">
+<li><b>仮想マシン</b>：ハイパーバイザーの上で、OSを丸ごと動かす。仮想マシンごとに自分のカーネルを持つ</li>
+<li><b>コンテナ</b>：NISTのSP 800-190は、コンテナを、OSの仮想化とアプリの梱包を組み合わせたものと説明しています。同じホストのコンテナは、ホストのOSのカーネルを分け合う</li>
+</ul>
+<p>カーネルを分け合うため、ホストのOSの脆弱性や、コンテナに強い権限を与える設定は、同じホストのほかのコンテナにも影響しうる点に注意します（21.5）。仮想マシンも、完全に安全な箱ではありません（27.1）。どちらも、何を何から切り離しているのかを、仕組みで説明できるようにします。</p>
+
+== aoba | 検証環境にLinuxの仮想マシンを加える
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">「Webアプリのサーバーで、sudoを使える人は誰ですか」</p>
+<p>あおば商事の検証環境には、Windowsの仮想マシンしかありませんでした（27.2）。担当者は、推進役の会でLinuxを紹介する前に、「検証環境の決まり 第1版」（27.9）に従って、無償で使えるディストリビューションの仮想マシン「LAB-LX01」を作り、仮想マシンの台帳（表27-6）に加え、検証用のネットワーク（LAB-NET）だけにつなぎました。</p>
+<p>推進役の会では、LAB-LX01で、検証環境の中だけのアカウントに sudo を一つの命令だけ許す設定にし、許していない命令を sudo で動かそうとしたときに、認証の記録に「許されていない」と残ることを見せました。推進役の社員は、「Windowsのログオンの失敗の記録と同じで、何をしようとして断られたのかが残るんですね」と言いました。</p>
+<p>担当者は、会の後、WebサイトのWebアプリのサーバーがLinuxで動いていることを制作会社に確かめ、次の三つを尋ねました。</p>
+<ul class="dot-list">
+<li>サーバーの中で sudo を使えるアカウントと、許している命令の一覧</li>
+<li>パスワードを聞かずに強い権限を与える設定があるか。あれば、その理由</li>
+<li>sudo の記録が、記録だけのアカウント（18.6）に届いているか</li>
+</ul>
+<p>制作会社の回答では、管理のポートを開けずにクラウドの管理の機能から入る形（18.4）にした後も、配備の仕組みのために、パスワードを聞かずにすべての命令を許す行が一つ残っていました。配備は今は一時的な認証情報で役割を引き受ける形（第21章）になっていて、この行は使われていませんでした。制作会社は、検証用のアカウントで影響がないことを確かめてから、この行を削除し、sudoの設定の一覧を毎月の報告に加えることにしました。</p>
+<p>担当者は、技術の表の2行目に、「Linux：表示するだけの命令と sudo の記録を読む。練習はLAB-LX01で」と書きました。</p>
+</div></div>
+
+@summary
+- Linuxは、Webのサーバー、クラウドの仮想サーバー、コンテナ、機器や製品の中で多く動いている。ディストリビューションと版を最初に確かめる
+- Linuxの管理では、rootとsudo、ファイルのアクセス権、サービスと定期の実行、パッケージの更新、記録、SSHと鍵を知る
+- sudoは、許された命令だけを強い権限で動かす仕組み。初めの設定では試みを記録し、本人のパスワードを確かめる。パスワードを聞かない行には理由を残す
+- WindowsとLinuxは、強い権限、自動で動くもの、記録、更新、遠隔の入口の五つで対応づけて学ぶと身につきやすく、この五つが攻撃者に狙われる場所と重なる
+- 仮想マシンは自分のカーネルを持ち、コンテナはホストのカーネルを分け合う。何を何から切り離しているのかを説明できるようにする
+
+@keywords
+ディストリビューション|distribution|Linuxのカーネルに、管理の道具やソフトウェアを組み合わせて配るもの。更新の配り方や記録の置き場所が違う。|
+root||Linuxで最も強い権限を持つアカウント。直接のログインを許さず、必要なときだけsudoで使う。|
+sudo||決めた利用者に、決めた命令だけを強い権限で動かすことを許す仕組み。許す内容はsudoersに書く。|
+SSH|Secure Shell|遠隔のコンピューターを暗号化した通信で管理する仕組み。鍵で入る設定と、許す鍵の一覧を管理する。|
+コンテナ|container|アプリと部品をまとめて動かす仕組み。同じホストのコンテナはホストのOSのカーネルを分け合う。|
+
+@quiz
+Q 選択 a | sudoについて、本文で紹介したsudoの文書の説明に合うものはどれですか。
+- 初めの設定では、成功と失敗の両方の試みを記録し、確かめるのは使う本人のパスワードである
+- 初めの設定では、rootのパスワードを全員に知らせて使う
+- 一度確かめると、その日のうちはパスワードを聞き直さない
+E #manage|Section 02|初めの設定では、一度確かめると5分間はパスワードを聞き直さずに使えます。
+Q 正誤 b | Linuxは攻撃者に狙われないため、更新や記録の扱いをWindowsほど考えなくてよい。
+- 正しい
+- 誤り
+E #manage|Section 02|公開されたWebのサーバーやVPNの装置の多くはLinuxで動き、狙われます。
+Q 用語 c | Windowsのイベントログと同じ働きをする、Linuxの仕組みとして適切なものはどれですか。
+- sudo
+- authorized_keys
+- journaldやsyslog、/var/log のファイル
+E #compare|Section 03|強い権限、自動で動くもの、記録、更新、遠隔の入口の五つで対応づけて学びます。
+Q 選択 b | コンテナと仮想マシンの違いとして、本文の説明に合うものはどれですか。
+- コンテナは仮想マシンごとに自分のカーネルを持つ
+- 同じホストのコンテナは、ホストのOSのカーネルを分け合う
+- 仮想マシンは完全に安全な箱なので、切り離しを考えなくてよい
+E #virtual|Section 04|カーネルを分け合うため、ホストの脆弱性や強い権限の設定はほかのコンテナにも影響しえます。
+Q ケース a | 担当者が制作会社に尋ねて見つかった、Webアプリのサーバーのsudoの設定の問題はどれですか。
+- 今は使われていない配備の仕組みのために、パスワードを聞かずにすべての命令を許す行が残っていた
+- sudoの記録が、毎日すべて消されていた
+- 制作会社の全員がrootのパスワードを共有していた
+E #aoba|Section 05|制作会社は影響がないことを確かめてから行を削除し、sudoの設定の一覧を毎月の報告に加えました。
+
+@nextbox
+- OSの違い、仮想化とコンテナ：<a href="ch02-08.html">2.8 仮想化とコンテナ</a>、<a href="ch02-10.html">2.10 Windows・Linux・macOSの違い</a>
+- クラウドの仮想サーバーの管理の入口：<a href="ch18-04.html">18.4 ネットワーク設定</a>
+- コンテナの守り：<a href="ch21-05.html">21.5 コンテナセキュリティ</a>
+次の節では、OSの外側で、端末とサーバーと機器をつなぐネットワークを、設計する側の目で学びます。
+
+@sources
+- 「sudoers - default sudo security policy plugin」（Sudo Project、2026年12月11日確認、https://www.sudo.ws/docs/man/sudoers.man/）：sudoersが初めの設定で成功と失敗の試みを記録すること、確かめるのは使う本人の認証情報であること、初めの設定では5分間（timestamp_timeout）聞き直さないこと
+- 「journalctl」（systemd、freedesktop.org、2026年12月11日確認、https://www.freedesktop.org/software/systemd/man/latest/journalctl.html）：--since と --until の日付の書き方、-u でユニットを指定すること
+- 「SP 800-190 Application Container Security Guide」（NIST、2017年9月、https://csrc.nist.gov/pubs/sp/800/190/final）：コンテナがOSの仮想化とアプリの梱包を組み合わせたものであること
+- 「MITRE ATT&amp;CK」（MITRE、2026年12月11日確認、https://attack.mitre.org/）：T1548.003 Abuse Elevation Control Mechanism: Sudo and Sudo Caching（パスワードを聞かない設定の例）、T1098.004 Account Manipulation: SSH Authorized Keys、T1053 Scheduled Task/Job、T1078 Valid Accounts
+- 表38-5、表38-6は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。

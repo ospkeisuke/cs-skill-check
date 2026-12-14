@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.10 HTTPとHTTPS | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webページのやり取りに使うHTTPの仕組み、暗号化したHTTPSで守れることと守れないこと、鍵のマークの正しい読み方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.10 HTTPとHTTPS</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.10</span>
+        </div>
+        <h1 class="article-hero__title">HTTPとHTTPS</h1>
+        <p class="article-hero__lead">Webサイトを見るときに使われるのが、HTTPとHTTPSです。ブラウザーのアドレス欄に表示される「https」や鍵のマークは、よく目にするものの、何を意味しているのかは誤解されがちです。この節では、二つの違いと、HTTPSで守れることと守れないことを整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#http">HTTPとは</a></li>
+            <li><a href="#https">HTTPSで守れること</a></li>
+            <li><a href="#limits">HTTPSで守れないこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="http" aria-labelledby="h-http">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-http">HTTPとは</h2></div>
+        <div class="article-content">
+          <p><strong>HTTP</strong>は、ブラウザーとWebサーバーの間で、Webページなどをやり取りするためのプロトコルです。3.3で学んだアプリケーション層のプロトコルで、通常はTCPの上で動きます。</p>
+          <p>HTTPのやり取りは、ブラウザーの「リクエスト（要求）」と、Webサーバーの「レスポンス（応答）」の組み合わせです。ブラウザーが「このページをください」と頼み、サーバーがページの中身を返します。リクエストとレスポンスの詳しい中身は、第4章で学びます。</p>
+          <h3 class="article-h3">HTTPの問題：中身がそのまま流れる</h3>
+          <p>HTTPは、やり取りする内容を暗号化しません。そのため、通信の途中にいる人は、中身を読んだり書き換えたりできます。ログイン画面で入力したパスワードも、そのまま流れてしまいます。第6章で学んだ公衆Wi-Fiの危険は、このことと深く関係しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="https" aria-labelledby="h-https">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-https">HTTPSで守れること</h2></div>
+        <div class="article-content">
+          <p><strong>HTTPS</strong>は、HTTPのやり取りを、TLSという仕組みで暗号化したものです。HTTPSには、主に三つの働きがあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-13　HTTPSの三つの働き</caption>
+          <thead><tr><th scope="col">働き</th><th scope="col">内容</th><th scope="col">関連する性質</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">暗号化</th><td>途中で通信を見られても、中身を読めないようにする</td><td>機密性</td></tr>
+          <tr><th scope="row">改ざんの検出</th><td>途中で書き換えられたら、それに気付けるようにする</td><td>完全性</td></tr>
+          <tr><th scope="row">接続先の確認</th><td>接続先が、そのドメイン名の正当な持ち主のサーバーであることを、証明書で確かめる</td><td>真正性</td></tr>
+          </tbody></table></div>
+          <p>三つ目の働きにより、3.8で学んだDNSのすり替えなどで別のサーバーに連れて行かれた場合、ブラウザーは証明書のエラーを表示して警告します。証明書の仕組みとエラーの読み方は、第8章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">HTTPSで守れないこと</h2></div>
+        <div class="article-content">
+          <p>HTTPSで確かめられるのは、「接続先がそのドメイン名の持ち主のサーバーであること」です。<span class="marker">そのドメイン名の持ち主が、信頼できる相手かどうかまでは保証しません</span>。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-14　HTTPSで守れないことの例</caption>
+          <thead><tr><th scope="col">守れないこと</th><th scope="col">理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">偽サイトにだまされること</th><td>攻撃者も、自分で取得したドメイン名の証明書を手に入れ、HTTPSの偽サイトを作れる</td></tr>
+          <tr><th scope="row">サイトに仕込まれたマルウェア</th><td>HTTPSは通信路を守るだけで、届けられる中身が安全かどうかは確かめない</td></tr>
+          <tr><th scope="row">サーバーに保存された情報の漏えい</th><td>通信が終わった後、サーバーの中で情報がどう扱われるかは、HTTPSの範囲外</td></tr>
+          <tr><th scope="row">どのサイトに接続したかを知られること</th><td>接続先の名前の一部は、通信の途中から見えることがある</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>アドレスが「https」で始まり、鍵のマークが付いているWebサイトは、安全で信頼できるサイトだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>鍵のマークが示すのは、通信が暗号化され、接続先がそのドメイン名の持ち主のサーバーであることだけです。偽サイトにも鍵のマークは付きます。ドメイン名そのものが正しいかを確かめることが大切です（第7章）。</p></div>
+          </div></div>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">HTTPSは「必要条件」であって「十分条件」ではない</p>
+          <p>パスワードや個人情報を入力するページがHTTPSでないなら、入力してはいけません。一方、HTTPSであっても、それだけで安心せず、ドメイン名を確かめます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「鍵が付いていたので大丈夫だと思った」</p>
+          <p>総務部の社員が、取引先を名乗るメールのリンクから開いたログイン画面に、パスワードを入力してしまいました。社員は「アドレス欄に鍵のマークが付いていたので、安全だと思った」と話しました。ドメイン名は、取引先の本物の名前と一文字だけ違っていました。</p>
+          <p>情報システム担当者は、社員を責めず、すぐにパスワードを変更してもらいました。そして、鍵のマークの意味と、ドメイン名を確かめる方法を、社内向けの短い資料にまとめて共有しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>HTTPは、ブラウザーとWebサーバーがWebページをやり取りするプロトコルで、中身を暗号化しない</li>
+            <li>HTTPSは、TLSで暗号化し、改ざんを検出し、接続先がドメイン名の持ち主のサーバーであることを確かめる</li>
+            <li>HTTPSは、ドメイン名の持ち主が信頼できる相手かどうかまでは保証しない</li>
+            <li>偽サイトにも鍵のマークは付く。鍵のマークだけで安全と判断せず、ドメイン名を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>HTTP</dt><dd>ブラウザーとWebサーバーが、Webページなどをやり取りするプロトコル。暗号化しない。<span class="terms__ref">→ 第4章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>HTTPS</dt><dd>HTTPのやり取りを、TLSで暗号化したもの。</dd></div>
+            <div class="terms__item"><dt>TLS</dt><dd>通信を暗号化し、改ざんを検出し、接続先を確かめる仕組み。<span class="terms__ref">→ 第8章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>証明書</dt><dd>接続先のサーバーが、そのドメイン名の持ち主のものであることを示す電子的な証明。<span class="terms__ref">→ 第8章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">HTTPでログイン画面にパスワードを入力した場合の問題点として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>パスワードが自動的に変更される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>暗号化されないため、通信の途中で読まれるおそれがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ログインが必ず失敗する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　HTTPは中身を暗号化しないため、途中にいる人に読まれたり書き換えられたりするおそれがあります。<a href="#http">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">HTTPSの三つの働きと、関連する性質の組み合わせとして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>暗号化：機密性　改ざんの検出：完全性　接続先の確認：真正性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>暗号化：可用性　改ざんの検出：機密性　接続先の確認：完全性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>暗号化：完全性　改ざんの検出：真正性　接続先の確認：可用性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　第1章で学んだ性質と結び付けて理解しましょう。<a href="#https">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">鍵のマークが付いているWebサイトは、運営者が信頼できる、安全なサイトであると保証されている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　鍵のマークが示すのは、通信の暗号化と、接続先がドメイン名の持ち主のサーバーであることだけです。偽サイトにも付きます。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">メールのリンクから開いたログイン画面に、鍵のマークが付いています。パスワードを入力する前に確かめるべきこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>画面のデザインが本物と似ているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>鍵のマークの色</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>アドレス欄のドメイン名が、本物のサービスのものと完全に一致しているか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　HTTPSは必要条件であって十分条件ではありません。ドメイン名そのものを確かめます。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>リクエストとレスポンス、Cookieとセッション：第4章「Webとクラウドの基礎」</li>
+              <li>偽サイトの見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>TLS、証明書、証明書エラーの読み方：第8章「暗号技術の基本」</li>
+            </ul>
+            <p>ここまでは、通信の決まりごとを学んできました。次の節では、実際に通信を中継するルーター、スイッチ、アクセスポイントという機器を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-09.html"><small>PREV</small>3.9 DHCPの仕組み</a>
+          <a class="next" href="ch03-11.html"><small>NEXT</small>3.11 ルーター・スイッチ・アクセスポイント</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.13 マルウェア解析の概要 | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="マルウェア解析の目的、表層解析・動的解析・静的解析の違いと進め方、ハッシュ値やドメイン名などのIOCを使って被害の範囲を調べる考え方、オンラインの検査サービスに上げるときの注意、法律と安全な環境の必要性を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.13 マルウェア解析の概要</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.13</span>
+        </div>
+        <h1 class="article-hero__title">マルウェア解析の概要</h1>
+        <p class="article-hero__lead">感染した端末を作り直しても、「マルウェアは何をしたのか」「ほかの端末にもいるのか」がわからなければ、安心はできません。その答えを探すのがマルウェア解析です。この節では、解析の目的と大まかな方法を知り、解析の結果をどう守りに生かすのか、解析を安全に行うために何が必要なのかを学びます。解析の技術そのものは、第26章で学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">何のために調べるのか</a></li>
+            <li><a href="#methods">解析の三つの方法</a></li>
+            <li><a href="#ioc">解析の結果を守りに生かす</a></li>
+            <li><a href="#safe">安全に扱うための注意</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">何のために調べるのか</h2></div>
+        <div class="article-content">
+          <p><strong>マルウェア解析</strong>は、見つかったマルウェアを調べて、何をするものか、どこと通信するか、どのように居座るかを明らかにすることです。守る側にとっての目的は、次の三つにまとめられます。</p>
+          <ul class="dot-list">
+          <li><b>被害を知る</b>：何を盗めるものか、何を暗号化するものかがわかれば、漏れた情報や、守るべきものが見えてきます</li>
+          <li><b>範囲を調べる</b>：通信の宛先や、置かれるファイルの特徴がわかれば、ほかの端末に同じものがいないかを探せます</li>
+          <li><b>次に備える</b>：わかった特徴を、検知の仕組みや、通信を止める設定に反映します</li>
+          </ul>
+          <p>マルウェアの解析は、専門の知識と、安全な環境が必要な作業です。<span class="marker">社員や、兼任の担当者が、自分の端末でマルウェアを動かして調べることはしません</span>。多くの組織では、相談先のセキュリティ会社や、専門の機関に依頼します。担当者に求められるのは、解析を依頼するための材料をそろえ、結果を読み取り、守りに生かすことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">解析の三つの方法</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表10-18　マルウェア解析の主な方法</caption>
+          <thead><tr><th scope="col">方法</th><th scope="col">していること</th><th scope="col">わかること</th><th scope="col">限界</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">表層解析</th><td>ファイルを動かさずに、ハッシュ値、ファイルの形式、中に含まれる文字列、電子署名などを調べる</td><td>既知のマルウェアかどうか、手がかりになるドメイン名など</td><td>中身を隠す加工（難読化）をされていると、わかることが少ない</td></tr>
+          <tr><th scope="row">動的解析</th><td>外に影響が出ないように隔離した環境（サンドボックス）でマルウェアを動かし、動きを観察する</td><td>作るファイル、変える設定、通信の宛先</td><td>解析の環境だと気付くと、動きを変えるマルウェアがある</td></tr>
+          <tr><th scope="row">静的解析</th><td>プログラムの命令そのものを読み解く（リバースエンジニアリング）</td><td>隠れた機能や、条件によって変わる動きまで含めた全体</td><td>高い専門性と時間が必要</td></tr>
+          </tbody></table></div>
+          <p>多くの場合、短い時間でわかる表層解析から始め、必要に応じて動的解析、静的解析へと進みます。8.5で学んだハッシュ値は、ファイルの中身から計算される値なので、ファイルの名前を変えても同じになり、<span class="marker">ファイルそのものを渡さずに「同じファイルか」を照らし合わせられる</span>点が便利です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ioc" aria-labelledby="h-ioc">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ioc">解析の結果を守りに生かす</h2></div>
+        <div class="article-content">
+          <p>解析でわかった、攻撃の痕跡を示す特徴を<strong>IOC</strong>（Indicator of Compromise、侵害の痕跡）と呼びます。</p>
+          <div class="table-wrap"><table>
+          <caption>表10-19　IOCの例と使い方</caption>
+          <thead><tr><th scope="col">IOCの種類</th><th scope="col">例</th><th scope="col">使い方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ファイルのハッシュ値</th><td>マルウェアのファイルのSHA-256の値</td><td>ほかの端末に、同じファイルがないかを探す</td></tr>
+          <tr><th scope="row">通信の宛先</th><td>指令サーバーのドメイン名やIPアドレス</td><td>通信の記録を探す。その宛先への通信を止める</td></tr>
+          <tr><th scope="row">端末の痕跡</th><td>置かれるファイルの場所、作られる予定のタスクや設定の名前</td><td>ほかの端末に、同じ痕跡がないかを探す</td></tr>
+          </tbody></table></div>
+          <p>ただし、ハッシュ値はファイルが少し変わるだけで別の値になり、通信の宛先も攻撃者が簡単に変えられます。IOCは、<b>過去の攻撃を探すには強いが、次の攻撃を見つけるには弱い</b>道具です。そのため、IOCだけでなく、10.9で学んだ「動き」を見る仕組みと組み合わせます。IOCの作り方と、検知の仕組みへの反映は、第26章と第23章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="safe" aria-labelledby="h-safe">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safe">安全に扱うための注意</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">オンラインの検査サービスに上げる前に</h3>
+          <p>ファイルをWebサイトに上げると、多くのウイルス対策の製品でまとめて検査してくれるサービスがあります。便利ですが、上げたファイルは、サービスの利用者や提携する企業と共有されることがあります。たとえば、こうしたサービスの一つであるVirusTotalは、上げられたものがデータの集まりに加えられ、利用者の共同体から見られるようになるとして、機密の情報や個人情報を含むものを上げないよう求めています。</p>
+          <p>JPCERT/CCも、サービスの内容や規約を確かめたうえで使うよう勧め、マルウェアに被害組織から盗まれたアカウントの情報が含まれていて、解析の結果から、公表前の被害が推測されてしまった例があると注意しています。<span class="marker">業務のファイルや、マルウェアそのものを上げる前に、まずハッシュ値で調べる</span>、上げるかどうかは組織の手順で決める、という順番を守ります。</p>
+          <h3 class="article-h3">安全な環境と、法律</h3>
+          <ul class="dot-list">
+          <li><b>解析の環境を分ける</b>：動的解析には、業務のネットワークから切り離した専用の環境を使います。2.8で学んだように、仮想マシンも完全に安全な環境ではありません。検証の環境の作り方は、第27章で学びます</li>
+          <li><b>法律と規程を守る</b>：10.1で学んだように、正当な理由のないマルウェアの取得や保管は、処罰の対象になります。業務での解析は、組織の許可と手順のもとで行います。リバースエンジニアリングと法律の関係は、第33章で扱います</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">検査サイトに上げる前に</p>
+          <p>情報システム担当者は、10.12の調査を頼む前に、届いた圧縮ファイルを、無料の検査サービスに上げて調べようと考えました。しかし、取引先の担当者の名前と、あおば商事の社員のメールアドレスが、ファイルの名前と、メールの本文に含まれていることに気付きました。</p>
+          <p>担当者は、ファイルは上げずに、ハッシュ値だけで検索しました。一致するものは見つかりませんでした。ファイルは、相談先のセキュリティ会社に、決められた方法で渡しました。セキュリティ会社から受け取った通信の宛先のドメイン名で、本社のルーターの記録を調べ、ほかの端末がその宛先と通信していないことを確かめました。担当者は、この順番を、社内の対応の手順書に書き加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>マルウェア解析は、何をするものか、どこと通信するか、どう居座るかを明らかにし、被害を知り、範囲を調べ、次に備えるために行う</li>
+            <li>解析には、動かさずに調べる表層解析、隔離した環境で動かす動的解析、命令を読み解く静的解析がある</li>
+            <li>解析でわかったハッシュ値や通信の宛先などのIOCで、ほかの端末を調べ、通信を止める。IOCは次の攻撃には弱い</li>
+            <li>オンラインの検査サービスに上げたファイルは共有されることがある。まずハッシュ値で調べ、上げるかは組織の手順で決める</li>
+            <li>解析は専門の知識と分けた環境で、組織の許可のもとで行う。社員が自分の端末でマルウェアを動かさない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルウェア解析<small>Malware Analysis</small></dt><dd>見つかったマルウェアを調べ、何をするか、どこと通信するか、どう居座るかを明らかにすること。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サンドボックス<small>Sandbox</small></dt><dd>外に影響が出ないように隔離した、プログラムを動かして観察するための環境。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>IOC<small>Indicator of Compromise</small></dt><dd>ハッシュ値、通信の宛先など、攻撃の痕跡を示す特徴。<span class="terms__ref">→ 第23章・第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>表層解析・動的解析・静的解析</dt><dd>動かさずに表面を調べる方法、隔離した環境で動かす方法、命令を読み解く方法。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>オンラインの検査サービス</dt><dd>ファイルやURLを上げると、多くの製品でまとめて検査するWebサービス。上げたものは共有されることがある。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">隔離した環境でマルウェアを実際に動かし、作るファイルや通信の宛先を観察する方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>表層解析</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>動的解析</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>静的解析</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　動的解析は、サンドボックスでマルウェアを動かして、動きを観察します。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイルのハッシュ値を使うと、ファイルそのものを渡さずに、同じファイルかどうかを照らし合わせられる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　ハッシュ値はファイルの中身から計算されるため、名前を変えても同じ値になります。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">IOCの性質として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>一度作れば、将来のすべての攻撃を見つけられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>通信の宛先は、攻撃者が変えられない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>過去の攻撃を探すには強いが、少し変えられると次の攻撃は見つけにくい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ハッシュ値や宛先は簡単に変えられるため、動きを見る仕組みと組み合わせます。<a href="#ioc">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員の名前や取引先の情報が含まれる、不審な添付ファイルを調べたいと考えています。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ファイルは上げずにハッシュ値で調べ、必要なら組織の手順で専門家に渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>無料の検査サービスに、そのままファイルを上げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自分のパソコンでファイルを開いて、動きを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　検査サービスに上げたファイルは共有されることがあります。まずハッシュ値で調べます。<a href="#safe">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>マルウェア解析の技術：第26章「マルウェア解析とリバースエンジニアリング」</li>
+              <li>安全な検証の環境：第27章「セキュリティ検証環境の構築」</li>
+              <li>IOCを使った検知：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>これで、第10章の節はすべて終わりです。章末のページで、マルウェアの全体像を振り返り、確認問題と実践課題で理解を確かめましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Upload a file」（VirusTotal API documentation、https://docs.virustotal.com/reference/files-scan）：上げられたものがデータの集まりに加えられ、共同体から見られるようになること、機密の情報や個人情報を含むものを上げないこと</li>
+            <li>「侵入型ランサムウェア攻撃を受けたら読むFAQ」（JPCERT/CC、2022年1月初版・2026年6月18日更新、https://www.jpcert.or.jp/magazine/security/ransom-faq.html）：オンラインスキャンサービスに上げるときの注意と、公表前の被害が推測された例</li>
+            <li>「Guide to Malware Incident Prevention and Handling for Desktops and Laptops」（NIST SP 800-83 Rev. 1、2013年7月、https://csrc.nist.gov/pubs/sp/800/83/r1/final）</li>
+            <li>「いわゆるコンピュータ・ウイルスに関する罪について」（法務省、2011年、https://www.moj.go.jp/content/001267498.pdf）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-12.html"><small>PREV</small>10.12 感染時の初動対応</a>
+          <a class="next" href="ch10-summary.html"><small>NEXT</small>第10章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

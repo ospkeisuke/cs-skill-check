@@ -1,0 +1,132 @@
+@chapter 33|法令・規格・コンプライアンス|8|第8部 組織のセキュリティを管理する
+@no 33.8
+@file ch33-08.html
+@title CIS Controls
+@desc CIS Controls v8.1の18のコントロールと153のセーフガード、組織の規模とリスクに合わせて優先順位を付ける実装グループ（IG1〜IG3）、まず取り組むIG1の使い方、CISベンチマークとの違い、ISMSやCSFとの組み合わせ方を学び、あおば商事がIG1で自己評価する場面を見ます。
+@lead 14.9では、端末の設定の基準の出発点として、CISベンチマークを学びました。同じCISが公開しているCIS Controlsは、組織が取り組むべき守りを、優先順位を付けて具体的に並べたものです。この節では、CIS Controlsの形と、限られた人手で何から始めるかを決める使い方を学びます。
+@prev ch33-07.html|33.7 NIST Cybersecurity Framework
+@next ch33-09.html|33.9 PCI DSS
+@checked 2026年12月10日
+
+== cis | CIS Controlsとは
+<p><strong>CIS Controls</strong>（CIS Critical Security Controls）は、米国の非営利団体CIS（Center for Internet Security）が公開している、よく見られる攻撃から組織を守るための、優先順位を付けた守りの一覧です。確認時点の最新は<b>v8.1</b>で、18の<b>コントロール</b>と、その下の153の<b>セーフガード</b>でできています。v8.1では、NIST CSF 2.0に合わせて「統治（Governance）」の働きが加わりました。</p>
+<div class="table-wrap"><table>
+<caption>表33-18　CIS Controls v8.1の18のコントロール</caption>
+<thead><tr><th scope="col">番号と名前</th><th scope="col">内容（要約）</th><th scope="col">この本で</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 企業の資産の一覧と管理</th><td>つながるすべての機器を一覧にし、知らない機器を見つける</td><td>1.2、14.1</td></tr>
+<tr><th scope="row">2 ソフトウェアの資産の一覧と管理</th><td>許したソフトウェアだけが入り、動くようにする</td><td>10.3、14.4、33.4</td></tr>
+<tr><th scope="row">3 データの保護</th><td>データを見つけ、分類し、扱い、保管し、捨てる手順と仕組み</td><td>第19章</td></tr>
+<tr><th scope="row">4 企業の資産とソフトウェアの安全な設定</th><td>機器とソフトウェアの安全な設定を決めて保つ</td><td>14.9、15.12</td></tr>
+<tr><th scope="row">5 アカウントの管理</th><td>利用者、管理者、サービスのアカウントを管理する</td><td>17.2、17.11</td></tr>
+<tr><th scope="row">6 アクセス制御の管理</th><td>アクセスの資格と権限を作り、与え、外す</td><td>17.3〜17.10</td></tr>
+<tr><th scope="row">7 継続的な脆弱性の管理</th><td>脆弱性を見つけ、追い、直す計画</td><td>第13章</td></tr>
+<tr><th scope="row">8 監査ログの管理</th><td>攻撃に気付き、理解し、戻るのに役立つ記録を集め、知らせ、見て、保つ</td><td>第23章</td></tr>
+<tr><th scope="row">9 メールとWebブラウザーの守り</th><td>メールとWebから来る脅威を防ぎ、見つける</td><td>第16章、15.7</td></tr>
+<tr><th scope="row">10 マルウェアへの守り</th><td>悪意のあるプログラムの導入、広がり、実行を防ぐ</td><td>14.2〜14.4</td></tr>
+<tr><th scope="row">11 データの復旧</th><td>事故の前の信頼できる状態に戻せるようにする</td><td>19.7、19.8</td></tr>
+<tr><th scope="row">12 ネットワークの基盤の管理</th><td>ネットワークの機器を管理し、弱いサービスや入口を使わせない</td><td>第15章</td></tr>
+<tr><th scope="row">13 ネットワークの監視と防御</th><td>ネットワーク全体の監視と防御の手順と道具</td><td>15.5、第23章</td></tr>
+<tr><th scope="row">14 セキュリティの意識と技能の訓練</th><td>働く人が気を付けて行動し、必要な技能を持つようにする</td><td>第36章</td></tr>
+<tr><th scope="row">15 サービス事業者の管理</th><td>大切なデータや基盤を預ける事業者を評価する</td><td>第34章</td></tr>
+<tr><th scope="row">16 アプリケーションソフトウェアの安全</th><td>作る、預ける、買うソフトウェアの安全の一生を管理する</td><td>第20章、第21章</td></tr>
+<tr><th scope="row">17 インシデント対応の管理</th><td>方針、計画、手順、役割、訓練、連絡を整え、すばやく対応できるようにする</td><td>第24章</td></tr>
+<tr><th scope="row">18 ペネトレーションテスト</th><td>弱いところを見つけて突き、攻撃者の目的と行動をまねて、守りを確かめる</td><td>第29章</td></tr>
+</tbody></table></div>
+<p>コントロールの日本語の名前は、この本での訳です。14.9で学んだ<b>CISベンチマーク</b>は、製品と版ごとの設定の推奨で、CIS Controlsの4番などを実施するときの具体的な値として使えます。</p>
+
+== ig | 実装グループで、何から始めるかを決める
+<p>153のセーフガードを一度にすべて行うのは、多くの組織にとって現実的ではありません。CIS Controlsは、組織の規模、扱うデータ、使える人手と費用に合わせて、セーフガードを三つの<strong>実装グループ</strong>（Implementation Group：IG）に分けています。</p>
+<div class="table-wrap"><table>
+<caption>表33-19　実装グループの考え方</caption>
+<thead><tr><th scope="col">グループ</th><th scope="col">考え方</th><th scope="col">セーフガード</th></tr></thead>
+<tbody>
+<tr><th scope="row">IG1</th><td>すべての組織が最初に行う、基本的なサイバー衛生（essential cyber hygiene）。よく見られる攻撃への土台の守り</td><td>56</td></tr>
+<tr><th scope="row">IG2</th><td>IG1の上に積む。扱うデータが多く、複数の部署や拠点があり、専門の担当者がいる組織を想定する</td><td>IG1を含む</td></tr>
+<tr><th scope="row">IG3</th><td>すべてのコントロールとセーフガード。高い機密性のデータや、高度な攻撃への備えが必要な組織を想定する</td><td>153（すべて）</td></tr>
+</tbody></table></div>
+<p>CISは、どの組織もIG1から始めることを勧め、IG1を終えた後に、リスクと必要に応じてIG2、IG3のセーフガードへ進むとしています。セーフガードを入れることは一度きりの作業ではなく、繰り返し確かめ続けるものだとも述べています。</p>
+<div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+<div class="myth-row myth-row--wrong"><b>誤解</b><p>IG1をすべて満たせば、守りは十分である。</p></div>
+<div class="myth-row myth-row--right"><b>実際</b><p>IG1は、どの組織にも必要な土台です。自社が扱うデータや、取引先から求められる水準によっては、IG2やIG3のセーフガードが必要になります。どこまで進むかは、第31章のリスクの評価で決めます。</p></div>
+</div></div>
+
+== use | ほかの枠組みとの組み合わせ方
+<p>CIS Controlsは、「何をするか」が具体的に書かれていることが強みです。一方、ISMSのような経営の仕組みや、CSFのような全体の地図の役割は持ちません。組み合わせると、それぞれの弱いところを補えます。</p>
+<div class="table-wrap"><table>
+<caption>表33-20　枠組みの役割の違い（この章の整理）</caption>
+<thead><tr><th scope="col">枠組み</th><th scope="col">主な役割</th><th scope="col">答える問い</th></tr></thead>
+<tbody>
+<tr><th scope="row">ISO/IEC 27001（ISMS）</th><td>リスクを管理し続ける仕組みを作り、認証で外に示す</td><td>仕組みは回っているか</td></tr>
+<tr><th scope="row">NIST CSF 2.0</th><td>守りの全体を、共通の言葉で見渡し、今と目標を比べる</td><td>全体のどこが足りないか</td></tr>
+<tr><th scope="row">CIS Controls</th><td>具体的な守りを、優先順位を付けて並べる</td><td>まず何をするか</td></tr>
+<tr><th scope="row">業界や取引の基準（PCI DSSなど）</th><td>特定のデータや業界で、決まった水準を求める</td><td>この取引の条件を満たしているか</td></tr>
+</tbody></table></div>
+<p>CISは、CIS ControlsとNIST CSFやISO/IEC 27001などとの対応を公開しています。CIS Controlsで自己評価した結果を、CSFのプロファイル（33.7）の根拠や、ISMSの適用宣言書（33.6）の実施の状況に使えます。</p>
+
+== aoba | あおば商事のIG1の自己評価
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">56のセーフガードを、これまでの記録で確かめる</p>
+<p>担当者は、相談先と半日かけて、IG1の56のセーフガードを一つずつ確かめました。「やっている」と答えるだけでなく、根拠の記録（一覧、設定の画面、確認の記録）を一つずつ示すことにしました。</p>
+<p>結果は、実施が49、一部の実施が5、未実施が2でした（数は架空）。実施の多くは、第14章から第19章で整えた守りでした。一部の実施と未実施は、次の三つのコントロールに集まっていました。</p>
+<ul class="dot-list">
+<li><b>4 安全な設定</b>：端末には設定の基準（14.9）があるが、ネットワークの機器の設定の基準は、規則の一覧と設定の控え（15.12）だけで、基準として書かれていなかった。ネットワークの機器の基準を、端末の設定の基準の付録として作ることにした</li>
+<li><b>14 意識と技能の訓練</b>：規程の説明会は行ったが、年間の教育の計画と、受けた記録の仕組みがなかった。第36章の方法で作ることにした</li>
+<li><b>15 サービス事業者の管理</b>：委託先とクラウドサービスの一覧はあるが、扱うデータで分類し、評価する手順がなかった。第34章の方法で作ることにした</li>
+</ul>
+<p>担当者は、結果をCSFのプロファイル（表33-17）のPR.AT、GV.SCの根拠として書き込み、ISMSの適用宣言書の案の実施の状況にも同じ根拠を使いました。一度の自己評価が、三つの枠組みの資料になりました。</p>
+<p>IG2に進むかどうかは、取引先から預かる情報の量と、リスク登録簿の評価を見て、1年後のマネジメントレビューで決めることにしました。</p>
+</div></div>
+
+@summary
+- CIS Controls v8.1は、18のコントロールと153のセーフガードで、よく見られる攻撃への守りを優先順位付きで具体的に並べたもの。v8.1でCSF 2.0に合わせた統治の働きが加わった
+- 実装グループは、組織の規模、データ、人手、費用に合わせて、セーフガードをIG1〜IG3に分ける。どの組織もIG1（56のセーフガード）から始める
+- IG1は土台で、十分とは限らない。どこまで進むかはリスクの評価で決める
+- ISMSは仕組みを回して示し、CSFは全体を見渡し、CIS Controlsはまず何をするかを示す。組み合わせて弱いところを補う
+- 自己評価は根拠の記録と一緒に行い、結果をCSFのプロファイルやISMSの適用宣言書にも使う
+
+@keywords
+CIS Controls|CIS Critical Security Controls|CISが公開する、よく見られる攻撃への守りを優先順位付きで並べた一覧。v8.1は18のコントロールと153のセーフガード。|
+セーフガード|Safeguard|CIS Controlsの各コントロールの下に置かれた、具体的な守りの項目。|
+実装グループ|Implementation Group：IG|組織の規模とリスクと資源に合わせて、セーフガードをIG1〜IG3に分けたもの。|
+IG1|Implementation Group 1|すべての組織が最初に行う基本的なサイバー衛生として示された56のセーフガード。|
+CISベンチマーク|CIS Benchmarks|CISが製品と版ごとに公開している、安全な設定の推奨。|→ 14.9を参照
+
+@quiz
+Q 選択 a | CIS Controlsの説明として、最も適切なものはどれですか。
+- よく見られる攻撃への守りを、コントロールとセーフガードとして優先順位付きで具体的に並べたもの
+- 認証機関が審査する、マネジメントシステムの要求事項
+- 特定の製品と版ごとの、設定の値の推奨
+E #cis|Section 01|製品ごとの設定の推奨は、CISベンチマークです。
+Q 正誤 b | CIS Controlsの実装グループでは、組織の規模にかかわらず、すべての組織が最初からIG3のすべてのセーフガードを行うことを求めている。
+- 正しい
+- 誤り
+E #ig|Section 02|どの組織もIG1から始め、リスクと必要に応じてIG2、IG3へ進みます。
+Q 組み合わせ c | 枠組みと、主な役割の組み合わせとして、正しいものはどれですか。
+- ISO/IEC 27001：まず何をするかを優先順位付きで示す　／　CIS Controls：仕組みを回して認証で示す
+- NIST CSF：特定のカードの情報の保護の水準を求める　／　PCI DSS：守りの全体を共通の言葉で見渡す
+- ISO/IEC 27001：仕組みを回して認証で示す　／　CIS Controls：まず何をするかを優先順位付きで示す
+E #use|Section 03|表33-20のように、役割の違う枠組みを組み合わせて使います。
+Q 状況判断 b | 専任の担当者がいない社員30人の会社が、CIS Controlsを初めて使います。最も適切な始め方はどれですか。
+- 153のセーフガードを番号順にすべて始める
+- IG1のセーフガードから、根拠の記録と一緒に自己評価し、足りないものから計画を立てる
+- 業界の大企業と同じIG3を、すぐに目標にする
+E #ig|Section 02|IG1は、すべての組織が最初に行う土台の守りです。
+Q ケース c | あおば商事のIG1の自己評価で、一部の実施や未実施が集まっていたコントロールとして、本文で示されたものの組み合わせはどれですか。
+- 1 資産の一覧、5 アカウントの管理、11 データの復旧
+- 9 メールとWebブラウザーの守り、10 マルウェアへの守り、17 インシデント対応の管理
+- 4 安全な設定、14 意識と技能の訓練、15 サービス事業者の管理
+E #aoba|Section 04|14と15は、第36章と第34章で整えることにしました。
+
+@nextbox
+- 設定の基準とCISベンチマーク：<a href="ch14-09.html">14.9 セキュリティベースライン</a>
+- サービス事業者の管理：第34章「サードパーティーとサプライチェーン」
+- 教育の計画：第36章「セキュリティ教育と組織文化」
+ここまでの枠組みは、どの会社でも選んで使えるものでした。次の節では、カードの情報を扱う会社に求められるPCI DSSと、日本の割賦販売法を学びます。
+
+@sources
+- 「CIS Critical Security Controls Version 8.1」（CIS、2024年6月、https://www.cisecurity.org/controls/v8-1）：v8.1の位置付け、NIST CSF 2.0の統治の働きの追加
+- 「The 18 CIS Controls」（CIS、2026年12月10日確認、https://www.cisecurity.org/controls/cis-controls-list）：18のコントロールの名前と内容
+- 「CIS Critical Security Controls Implementation Groups」（CIS、2026年12月10日確認、https://www.cisecurity.org/controls/implementation-groups）：v8とv8.1のセーフガードは計153、すべての組織はIG1から始めること、IG1は基本的なサイバー衛生、IG2はIG1の上に積み、IG3はすべて
+- 「Guide to Implementation Groups (IG): CIS Critical Security Controls v8.1」（CIS、https://www.cisecurity.org/insights/white-papers/guide-implementation-groups-ig-cis-critical-security-controls-v8-1）：IG1の後にIG2・IG3へ進むこと、セーフガードの実施は一度きりではないこと。IG1のセーフガードの数（56）は、CISの資料と解説の検索結果で確認
+- コントロールの日本語の名前は、この本での訳です。表33-18〜表33-20は、この本で整理したものです。CASEは、説明のための架空の会社の例で、自己評価の数は架空の値です。

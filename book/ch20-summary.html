@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第20章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第20章「安全な設計と開発」の内容を振り返り、章全体の重要用語、確認問題と、架空のアプリの脅威モデリング、使っているOSSの公開情報の確かめ、架空の発注書のセキュリティの要件づくりの、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch20-index.html">第20章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch20-index.html">第20章 安全な設計と開発</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第20章 安全な設計と開発</span>
+          <span class="article-hero__no">CHAPTER 20 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第20章のまとめと確認</h1>
+        <p class="article-hero__lead">第20章では、システムを作る過程に守りを組み込む方法を学びました。セキュリティ・バイ・デザイン、セキュア開発ライフサイクル、脅威モデリング、セキュアコーディング、入力値検証、認証・認可の実装、エラー処理とログ、シークレットをコードに書かないこと、コードレビュー、SAST・DAST・IAST、ソフトウェア部品表、そしてオープンソースソフトウェアの管理です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch20-01.html"><span class="recap__no">20.1</span><span class="recap__title">セキュリティ・バイ・デザイン</span><span class="recap__text">外側の守りは作りの代わりにならない。設計の原則と安全な初めの設定を当て、頼む側も企画の段階でデータの重さ、権限、作らないものを決める。</span></a></li>
+            <li><a href="ch20-02.html"><span class="recap__no">20.2</span><span class="recap__title">セキュア開発ライフサイクル</span><span class="recap__text">段階ごとに活動と担う人を決め、今の進め方に組み込む。SSDFは共通の言葉。頼む側は版の付いた要件と成果物を契約に書く。</span></a></li>
+            <li><a href="ch20-03.html"><span class="recap__no">20.3</span><span class="recap__title">脅威モデリング</span><span class="recap__text">四つの問いに答える。信頼境界を越える流れにSTRIDEを当て、対応を選んで要件と試験にする。変更のたびに繰り返す。</span></a></li>
+            <li><a href="ch20-04.html"><span class="recap__no">20.4</span><span class="recap__title">セキュアコーディング</span><span class="recap__text">人は誤る前提で、誤りにくい書き方と共通の仕組みを使う。安全な機能を外さず、暗号と乱数は自作しない。ヘッダーで安全な初めの設定にする。</span></a></li>
+            <li><a href="ch20-05.html"><span class="recap__no">20.5</span><span class="recap__title">入力値検証</span><span class="recap__text">サーバーが信頼境界で、正規化してから欄ごとに狭く確かめ、合わなければ断る。項目は許可リスト。渡す場所では渡す先に合わせて書く。</span></a></li>
+            <li><a href="ch20-06.html"><span class="recap__no">20.6</span><span class="recap__title">認証・認可の実装</span><span class="recap__text">認証は自作しない。パスワードはソルトとArgon2idなどで保存する。認可は初めは拒否、共通の仕組みで三つの単位を毎回確かめ、権限の表を試験にする。</span></a></li>
+            <li><a href="ch20-07.html"><span class="recap__no">20.7</span><span class="recap__title">エラー処理とログ</span><span class="recap__text">失敗したら閉じ、途中の処理は取り消す。画面には番号だけ、詳しくは記録に。記録すべき出来事を残し、秘密は書かない。</span></a></li>
+            <li><a href="ch20-08.html"><span class="recap__no">20.8</span><span class="recap__title">シークレットをコードに書かない</span><span class="recap__text">コードの秘密は写しとともに広がる。設定とコードを分け、環境ごとに別の値を保管庫から受け取る。書いたら、まず無効にする。</span></a></li>
+            <li><a href="ch20-09.html"><span class="recap__no">20.9</span><span class="recap__title">コードレビュー</span><span class="recap__text">書いた人以外の承認を設定で強制する。信頼境界と守りの仕組みを重点に見る。道具と分担し、指摘の傾向を決まりに戻す。</span></a></li>
+            <li><a href="ch20-10.html"><span class="recap__no">20.10</span><span class="recap__title">SAST・DAST・IAST</span><span class="recap__text">見るものと苦手が違うので組み合わせる。結果は仕分け、理由なく無視しない。動的な検査は許可した環境だけ。0件は安全の証明ではない。</span></a></li>
+            <li><a href="ch20-11.html"><span class="recap__no">20.11</span><span class="recap__title">ソフトウェア部品表</span><span class="recap__text">部品の中の部品まで、道具で読める形で版ごとに書く。SPDXとCycloneDX。受け取る側は脆弱性の情報とVEXと照らす。安全の証明ではない。</span></a></li>
+            <li><a href="ch20-12.html"><span class="recap__no">20.12</span><span class="recap__title">オープンソースソフトウェアの管理</span><span class="recap__text">無料は保守の約束ではない。選ぶときに確かめ、見張り、こまめに更新し、版を固定する。保守の止まった部品は気付いたときに判断する。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>自分では作らない会社が、安全なシステムを手に入れるには、作る過程のどこで、誰が、何を決めて、何を確かめればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">守りは作る過程のすべての段階で入り、頼む側にしか決められないことがある</span>ということです（20.1、20.2）。段階ごとに、次のことを決めて確かめます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表20-29　作る過程で決めて確かめることと、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">誰が、何を</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">企画・要件</th><td>頼む側が、データの重さ、誰が何をしてよいか、作らないものを決める。版の付いた要件を選ぶ</td><td>第2期のデータの分類、権限の表、作らない一括のダウンロード、ASVSの項目の要件の一覧</td><td>20.1、20.2</td></tr>
+                <tr><th scope="row">設計</th><td>作る人と業務を知る人と相談先が、信頼境界の図で脅威を洗い出す</td><td>3社の2時間の打ち合わせ、八つの脅威と対応の一覧</td><td>20.3</td></tr>
+                <tr><th scope="row">実装</th><td>作る側が、書き方の決まり、入力と認可と記録の共通の仕組みで作り、秘密を書かない</td><td>書き方の決まりの見直し、表20-11の欄の一覧、Argon2id、エラーの画面と記録の作り直し、シークレットの扱い</td><td>20.4〜20.8</td></tr>
+                <tr><th scope="row">確かめる</th><td>書いた人以外と道具が確かめ、結果を頼む側が受け取る</td><td>枝の保護と急ぐ日の手順、反映の前の自動の検査、権限の表の試験、結果の仕分け</td><td>20.9、20.10</td></tr>
+                <tr><th scope="row">公開・運用</th><td>作る側が版ごとにSBOMを渡し、部品を選び、更新する。頼む側が見張る</td><td>CycloneDXのSBOM、2営業日の返事、保守の止まった部品の置き換え、公開の前の診断</td><td>20.11、20.12</td></tr>
+                <tr><th scope="row">見直す</th><td>見つかったものを、決まりと設計に戻す</td><td>「開発のセキュリティの取り決め 第1版」と、四半期ごとの見直し</td><td>20.2、20.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「作るのは制作会社だ。うちは、できあがったものを公開の前に診断してもらえばいい」と言いました。診断は、欠かせない確かめです。しかし、診断で見つかるのは作り終えた後で、設計から直すには時間がかかります（20.1）。発注書の「十分に配慮すること」の一行は、何を作り、何を確かめるかを決めていませんでした。急ぐ日の本人だけの反映、本番と検証の設定の違い、部品の一覧のなさは、一人の開発者の不注意ではなく、作る過程の決まりの抜けでした（20.3〜20.12）。</p>
+          <p>あおば商事は、自分でコードを書くわけではありません。それでも、扱うデータの重さ、取引先の誰が何をしてよいか、業務で起きては困ることは、あおば商事にしかわかりません。<b>頼む側が段階ごとに決めることを伝え、作る側が段階ごとに確かめて成果物を渡し、最後の診断はその確かめの最後の一つにする</b>ことが、この章の答えです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティ・バイ・デザイン</dt><dd>セキュリティを、企画と設計の段階で決める条件の一つとして扱う考え方。<span class="terms__ref"><a href="ch20-01.html#what">20.1</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>安全な初めの設定</dt><dd>利用者が何もしなくても安全な状態で届くように作り、守りを弱める変更は利用者が選んだときだけにすること。<span class="terms__ref"><a href="ch20-01.html#defaults">20.1</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>SSDF</dt><dd>NISTのSP 800-218で示された安全な開発の実践の枠組み。組織の準備、ソフトウェアの保護、よく守られたソフトウェアを作る、脆弱性への対応の四つのグループ。<span class="terms__ref"><a href="ch20-02.html#ssdf">20.2</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>脅威モデリング</dt><dd>システムを表した図を分析し、心配な点を明らかにして対応を決めること。四つの問いに答える。<span class="terms__ref"><a href="ch20-03.html#what">20.3</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>STRIDE</dt><dd>なりすまし、改ざん、否認、情報の漏えい、サービス拒否、権限の昇格の六つの脅威の頭文字。<span class="terms__ref"><a href="ch20-03.html#stride">20.3</a></span></dd></div>
+            <div class="terms__item"><dt>セキュアコーディング</dt><dd>人は誤るという前提で、誤りにくい書き方と仕組みで、脆弱性を作り込まないように書くこと。<span class="terms__ref"><a href="ch20-04.html#why">20.4</a> → 第36章</span></dd></div>
+            <div class="terms__item"><dt>入力値検証</dt><dd>外から届いた値が受け付けてよい形かを、信頼境界でサーバーが、正規化してから確かめること。合わなければ断る。<span class="terms__ref"><a href="ch20-05.html#where">20.5</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>パスワードのハッシュの方式</dt><dd>パスワードとソルトとコストを入れ、わざと手間のかかる計算でハッシュ値を作る方式。Argon2idなど。<span class="terms__ref"><a href="ch20-06.html#password">20.6</a></span></dd></div>
+            <div class="terms__item"><dt>権限の表</dt><dd>利用者の種類、資源、操作の組み合わせごとに、できることを決めた表。設計と試験に使う。<span class="terms__ref"><a href="ch20-06.html#authz">20.6</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>失敗したら閉じる</dt><dd>エラーや想定外の状態のときに、通さない側に倒す原則。途中で失敗した処理はすべて取り消す。<span class="terms__ref"><a href="ch20-07.html#exceptional">20.7</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>設定とコードの分離</dt><dd>環境ごとに違う値とシークレットをコードの外に置き、動くときに保管庫などから渡す作り方。<span class="terms__ref"><a href="ch20-08.html#separate">20.8</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>コードレビュー</dt><dd>変更を反映する前に、書いた人以外が読んで確かめること。職務の分離の仕組みでもある。<span class="terms__ref"><a href="ch20-09.html#what">20.9</a> → 第21章</span></dd></div>
+            <div class="terms__item"><dt>SAST・DAST・IAST</dt><dd>コードを動かさずに読む検査、動いているアプリに外から要求を送る検査、試験の間のアプリの中の動きを見る検査。<span class="terms__ref"><a href="ch20-10.html#kinds">20.10</a> → 第21章・第28章</span></dd></div>
+            <div class="terms__item"><dt>SBOM</dt><dd>ソフトウェアに使った部品の詳細と、サプライチェーンの中の関係を書いた正式な記録。<span class="terms__ref"><a href="ch20-11.html#why">20.11</a> → 第21章・第34章</span></dd></div>
+            <div class="terms__item"><dt>OpenSSF Scorecard</dt><dd>OSSのプロジェクトのセキュリティの実践を、18の項目で自動で確かめて点数を付ける道具。点数は判断の材料の一つ。<span class="terms__ref"><a href="ch20-12.html#select">20.12</a> → 第21章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第20章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の脅威と、STRIDEの分類の組み合わせとして、正しいものはどれですか。<br>① 取引先の担当者が、自分を取引先の管理者にする　② 取引先が「その注文は確定していない」と言い、確かめられない　③ 請求書のURLが転送され、ほかの人に開かれる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① なりすまし　② 改ざん　③ サービス拒否</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 情報の漏えい　② 権限の昇格　③ 否認</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 権限の昇格　② 否認　③ 情報の漏えい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　強い役割に届くのは権限の昇格、やったことを確かめられないのは否認、見てはいけない人に見えるのは情報の漏えいです。<a href="ch20-03.html#stride">→ 20.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パスワードの保存には、利用者ごとのソルトを加え、Argon2idなどのパスワードのための遅い方式を使い、実際に使うサーバーで計算の時間を測って設定を選ぶ。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　SHA-256のような速いハッシュ関数や、暗号化での保存は避けます。設定を大きくしすぎると、大量のログインの試みでサーバーを止められることもあるため、回数の制限と組み合わせます。<a href="ch20-06.html#password">→ 20.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証用の環境で存在しない番号を開くと、エラーの画面にデータベースの表の名前と処理の途中の記録が表示されました。最も適切な直し方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>検証用の環境なので、そのままにして本番だけを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>画面には、できなかったことと問い合わせのための番号だけを出し、詳しい内容は記録に残す。詳しい表示を止めることを初めの設定の確認項目に加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>表の名前を推測されにくい名前に変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　詳しい情報は攻撃者の手がかりになります。名前を隠すことに頼らず、見せる情報と残す情報を分けます。<a href="ch20-07.html#show">→ 20.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動の検査とコードレビューの関係についての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>SASTで指摘が0件になれば、コードレビューは要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>コードレビューをしていれば、自動の検査は要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>決まった形の誤りは道具に先に見つけさせ、人は認可の抜けや設計の意図のように道具が苦手なところを見る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　道具と人は得意なところが違うため、どちらかで他方を置き換えることはできません。0件は安全の証明ではありません。<a href="ch20-09.html#size">→ 20.9</a>・<a href="ch20-10.html#kinds">20.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">部品の脆弱性の知らせが出たときに、SBOMを使って確かめる流れとして、最も適切な順番はどれですか。<br>① SBOMで、その部品と版が入っている製品を探す　② 作る側のVEXなどで、影響を受けるかを確かめる　③ 13.10の決まりで急ぐ順を付けて、更新を判断する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　まず入っているかを探し、入っていれば影響を受けるかを確かめ、急ぐ順を付けます。部品が入っていても、影響を受けないことがあります。<a href="ch20-11.html#use">→ 20.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「作るのは制作会社だ。うちは、できあがったものを公開の前に診断してもらえばいい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、頼む側が決めることは何もない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>診断は続けるが、見つかるのは作り終えた後になる。データの重さや誰が何をしてよいかは頼む側にしか決められないため、段階ごとに決めて成果物を受け取り、診断は確かめの最後の一つにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>診断は役に立たないので、やめて自社で開発する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　頼む側は、企画の段階で決めることを伝え、段階ごとの成果物を契約に書いて受け取ります。<a href="ch20-01.html#buyer">→ 20.1</a>・<a href="ch20-02.html#contract">20.2を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>机上の架空のアプリと会社</b>、<b>OSSのプロジェクトが公開している資料</b>で行うことを前提にしています。どの課題も、表示や資料を確かめ、書き出すだけです。他人や他社のWebサイトやサービスに要求を送る、検査の道具を向ける、ログインの画面に試しの入力をする、といった操作は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>自社のWebサイトや業務のシステムでも、検査や試しの入力は行わず、確かめたいときは情報システム担当者に相談してください。SAST・DASTなどの道具を、許可のない環境に向けてはいけません（20.10）。書き出した結果に、勤め先のシステムの名前、構成、使っている部品の版を書くと、攻撃の手がかりになります。課題には架空の名前を使い、結果を人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>架空のアプリで、脅威モデリングをする</h3></div>
+            <dl>
+              <dt>目的</dt><dd>データフロー図と信頼境界を描き、STRIDEで脅威を洗い出して対応を選ぶ流れを、机上で組み立てる（20.3）</dd>
+              <dt>対象</dt><dd>机上の課題として、架空の「町の図書館の本の予約のWebアプリ」（利用者がログインして本を予約し、職員が貸し出しを記録し、予約できたことをメールで知らせる。メールは外のメールの配信サービスで送る）</dd>
+              <dt>手順</dt><dd>①外部の存在（利用者、職員、メールの配信サービス）、処理、保存先、データの流れを、図20-2を参考に紙に描く　②信頼境界の線を引き、境界を越える流れに番号を付ける　③番号の付いた流れごとに、表20-6のSTRIDEの問いを当て、起こりうることを一つずつ書く　④表20-7を参考に、それぞれに対応（軽減する、除く、移す、受け入れる）と、その対応を確かめる試験を一行で書く</dd>
+              <dt>確認すること</dt><dd>境界を越えるすべての流れに、少なくとも一度はSTRIDEの問いを当てたか。「受け入れる」としたものに、理由と見直す時期を書いたか。軽減するものが、試験で確かめられる形になっているか。この課題では、実在の図書館やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>使っているOSSの、公開の情報を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>OSSの部品を選ぶときの確かめの観点を、実在のプロジェクトの公開の資料で体験する（20.12）</dd>
+              <dt>対象</dt><dd>自分のパソコンで個人として使っているOSSのアプリを一つ選び、そのプロジェクトの公式のWebサイトとソースコードの保管場所の公開のページ</dd>
+              <dt>手順</dt><dd>①公式のWebサイトから、ソースコードの保管場所とライセンスの表示を探して書き出す　②最近の版が出た時期、セキュリティポリシー（脆弱性の報告の窓口）の有無を確かめる　③表20-27の観点のうち、公開のページから確かめられたものと、確かめられなかったものを分けて書く　④OpenSSF Scorecardの結果がプロジェクトのページなどに公開されている場合は、点数の低い項目を一つ選び、その意味を20.12の説明で確かめる</dd>
+              <dt>確認すること</dt><dd>脆弱性を見つけたときの報告の窓口がどこにあるか。保守されている様子が読み取れるか。この課題では、ページを読むだけにし、問題の報告やコードの変更の提案、道具の実行は行わない。脆弱性らしいものに気付いても、試さずに、そのプロジェクトのセキュリティポリシーの窓口の案内を読むにとどめる</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の発注書に、セキュリティの要件と成果物を書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>頼む側が、段階ごとに決めることと受け取るものを、発注の文書に組み立てる（20.1、20.2、20.6、20.11）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員30名の架空の会社が、取引先が注文の履歴を見られる小さなWebアプリを外部に頼む場面</dd>
+              <dt>手順</dt><dd>①扱うデータと、その分類（表19-2を参考）を書く　②表20-16を参考に、利用者の種類ごとの権限の表を作る　③作らない機能を一つ以上決め、理由を書く　④表20-5を参考に、企画、設計、実装と確かめ、公開、運用の段階ごとに、作る側が行うことと受け取るものを書く。要件は、OWASPのASVSの公式のページを読み、関係しそうな章の名前を、版を付けて一つ以上挙げる</dd>
+              <dt>確認すること</dt><dd>「十分に配慮すること」のような、終わったかどうかを確かめられない書き方が残っていないか。権限の表の「できない」の欄が、試験の項目として使えるか。公開の後の部品の更新と、脆弱性の知らせへの返事の期限が書かれているか。この課題では、実在の会社の名前や、勤め先の本物の要件を書かない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第21章　DevSecOps</p>
+            <p>この章では、段階ごとの確かめを決めました。その多くは、変更のたびに自動で動く仕組みに組み込んで初めて、毎回確実に行われます。変更の反映の前のSASTとSCA、シークレットスキャン（20.8、20.10）、ビルドのたびのSBOM（20.11）、版の固定と依存の更新（20.12）、枝の保護（20.9）は、どれも開発と配備の仕組みの上で動きます。</p>
+            <p>第21章では、DevOpsとDevSecOps、CI/CDパイプライン、セキュリティテストの自動化、Infrastructure as Code、コンテナセキュリティ、Kubernetesセキュリティ、依存関係の脆弱性管理、シークレットスキャン、コード署名、ビルド環境の保護、ソフトウェアサプライチェーン、開発速度と安全性の両立を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示したページの名前と場所は、目安です。プロジェクトやサービスによって違うことがあります。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch20-12.html"><small>PREV</small>20.12 オープンソースソフトウェアの管理</a>
+          <a class="next" href="ch21-index.html"><small>NEXT</small>第21章 DevSecOps</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

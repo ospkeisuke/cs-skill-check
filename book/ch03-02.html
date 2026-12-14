@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2 LAN・WAN・インターネット | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="建物の中のネットワークであるLAN、離れた拠点を結ぶWAN、世界中のネットワークをつなぐインターネットの違いと、それぞれの守り方の違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.2 LAN・WAN・インターネット</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.2</span>
+        </div>
+        <h1 class="article-hero__title">LAN・WAN・インターネット</h1>
+        <p class="article-hero__lead">ネットワークは、広さによって呼び方が変わります。会社の中のネットワーク、拠点どうしを結ぶネットワーク、そして世界中につながるインターネット。この節では、三つの違いと関係を整理し、それぞれで何に気を付けるのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#lan">LAN：建物の中のネットワーク</a></li>
+            <li><a href="#wan">WAN：離れた拠点を結ぶネットワーク</a></li>
+            <li><a href="#internet">インターネット：ネットワークのネットワーク</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="lan" aria-labelledby="h-lan">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lan">LAN：建物の中のネットワーク</h2></div>
+        <div class="article-content">
+          <p><strong>LAN</strong>（Local Area Network）は、会社の事務所や家庭など、限られた範囲の中のネットワークです。ケーブルでつなぐ有線LANと、電波でつなぐ無線LAN（Wi-Fi）があります。</p>
+          <p>LANの中の機器は、互いに直接通信できることが多くあります。プリンターやファイルサーバーを、同じ事務所の中のパソコンから使えるのはこのためです。</p>
+          <p>便利な反面、<span class="marker">LANの中に一台でも乗っ取られた機器があると、そこからほかの機器に働きかけられる</span>おそれがあります。第1章で学んだ境界型防御の弱点は、ここにあります。LANの中をさらに区切って守る方法は、第15章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="wan" aria-labelledby="h-wan">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-wan">WAN：離れた拠点を結ぶネットワーク</h2></div>
+        <div class="article-content">
+          <p><strong>WAN</strong>（Wide Area Network）は、離れた場所にあるLANどうしを結ぶ、広い範囲のネットワークです。本社と営業所のように、建物が離れた拠点をつなぐときに使います。</p>
+          <p>WANは、多くの場合、通信会社の回線を借りて作ります。通信会社が提供する専用の回線を使う方法のほか、インターネットの上に暗号化した通り道を作って拠点を結ぶ方法もあります。後者は3.12で学ぶVPNの一種です。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">本社と営業所のつながり</p>
+          <p>あおば商事では、本社と二つの営業所が、それぞれのLANを持っています。三つの拠点のLANは、インターネットの上に作った暗号化した通り道でつながれています。営業所の社員が本社のファイルサーバーを使えるのは、このつながりがあるからです。</p>
+          <p>情報システム担当者は、営業所のLANも本社のLANとつながっている以上、営業所で起きた問題が本社に広がりうることに気付きました。営業所の機器の管理も、本社と同じ水準で行う必要があります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="internet" aria-labelledby="h-internet">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-internet">インターネット：ネットワークのネットワーク</h2></div>
+        <div class="article-content">
+          <p><strong>インターネット</strong>は、世界中の組織や通信会社のネットワークが互いにつながり合った、巨大なネットワークの集まりです。家庭や会社のLANは、インターネット接続サービスを提供する事業者を通じて、インターネットにつながっています。</p>
+          <p>インターネットには、誰でもつながることができます。つまり、<span class="marker">インターネットに見えている機器やサービスには、世界中の誰からでも通信が届きうる</span>ということです。自社のWebサイトやクラウドサービスのログイン画面は、正規の利用者だけでなく、攻撃者からも見えています。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-2　LAN・WAN・インターネットの比較</caption>
+          <thead><tr><th scope="col"></th><th scope="col">LAN</th><th scope="col">WAN</th><th scope="col">インターネット</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">範囲</th><td>建物や部屋の中</td><td>離れた拠点の間</td><td>世界中</td></tr>
+          <tr><th scope="row">管理する人</th><td>自社や家庭</td><td>自社と通信会社</td><td>多くの組織が分担。全体を管理する人はいない</td></tr>
+          <tr><th scope="row">つながる相手</th><td>自社の機器（ただし乗っ取られた機器もありうる）</td><td>自社の別の拠点</td><td>誰でも</td></tr>
+          <tr><th scope="row">主な注意</th><td>中に入られたときの広がり</td><td>拠点間の通信の保護、拠点ごとの管理の差</td><td>外に見えているものへの攻撃</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>LANの中の通信は社内だけのものなので、守る必要はない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>LANの中にも、乗っ取られた機器や、内部の人による不正がありえます。1.9で学んだゼロトラストの考え方では、LANの中だからという理由だけで信頼しません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>LANは建物の中のネットワークで、中の機器どうしが直接通信しやすい</li>
+            <li>WANは離れたLANを結ぶネットワークで、通信会社の回線やインターネット上の暗号化した通り道を使う</li>
+            <li>インターネットは世界中のネットワークの集まりで、見えているものには誰からでも通信が届きうる</li>
+            <li>LANの中も信頼しきらず、拠点ごとの管理の差にも注意する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>LAN<small>Local Area Network</small></dt><dd>建物の中など、限られた範囲のネットワーク。有線LANと無線LANがある。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>WAN<small>Wide Area Network</small></dt><dd>離れた場所にあるLANどうしを結ぶネットワーク。</dd></div>
+            <div class="terms__item"><dt>インターネット</dt><dd>世界中のネットワークが互いにつながった、ネットワークの集まり。</dd></div>
+            <div class="terms__item"><dt>インターネット接続サービス</dt><dd>家庭や会社のネットワークを、インターネットにつなぐサービス。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">本社と営業所のように、離れた場所にあるLANどうしを結ぶネットワークを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>WAN</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>LAN</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>無線LAN</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　WANは、離れた拠点のLANを結ぶ広い範囲のネットワークです。<a href="#wan">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">インターネットに見えている機器やサービスについて、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正規の利用者からしか通信は届かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>日本国内からしか通信は届かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>世界中の誰からでも通信が届きうる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　インターネットには誰でもつながれるため、見えているものは攻撃者からも見えています。<a href="#internet">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">LANの中の通信は社内だけのものなので、乗っ取られた機器があっても、ほかの機器に影響することはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　LANの中の機器は互いに直接通信しやすいため、乗っ取られた機器から被害が広がるおそれがあります。<a href="#lan">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">本社と営業所がネットワークでつながっている会社で、営業所の機器の更新が後回しになっています。考えられる問題として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>営業所の問題は、営業所の中だけにとどまる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>営業所で起きた問題が、つながった本社のネットワークにも広がりうる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本社のファイルサーバーが速くなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　拠点どうしがつながっている以上、拠点ごとの管理の差が全体の弱点になります。<a href="#wan">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>LANの中を区切って守る方法：第15章「ネットワークセキュリティ」</li>
+              <li>拠点を結ぶVPN：3.12「VPNの基本」</li>
+            </ul>
+            <p>LAN、WAN、インターネットでは、どれも同じ考え方で通信が行われています。次の節では、通信を層に分けて考える方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-01.html"><small>PREV</small>3.1 ネットワークとは何か</a>
+          <a class="next" href="ch03-03.html"><small>NEXT</small>3.3 OSI参照モデルとTCP/IP</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

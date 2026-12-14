@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.4 アプリケーション制御 | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="許可したソフトウェアだけを端末で動かすアプリケーション制御の考え方を、ブロックリストとの違い、許可の決め方、OSの仕組みの例とともに学びます。インターネットから来たマクロやスクリプトなど危ない入口だけを止める設定、記録だけの段階から始める導入の進め方も確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.4 アプリケーション制御</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.4</span>
+        </div>
+        <h1 class="article-hero__title">アプリケーション制御</h1>
+        <p class="article-hero__lead">10.3では、会社で使ってよいソフトの一覧を作りました。10.10では、ダウンロードしたショートカットのファイルを開いたことが、感染のきっかけになりました。一覧を作っても、端末が一覧にないものを動かしてしまえば、一覧は紙の上の決まりにとどまります。この節では、動かしてよいものだけを端末に動かさせるアプリケーション制御を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">動かしてよいものを決める</a></li>
+            <li><a href="#rules">何で「同じソフトウェア」と見分けるか</a></li>
+            <li><a href="#entry">危ない入口だけを、先に止める</a></li>
+            <li><a href="#rollout">記録だけの段階から始める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">動かしてよいものを決める</h2></div>
+        <div class="article-content">
+          <p><strong>アプリケーション制御</strong>は、端末で動かしてよいソフトウェアを決め、それ以外を動かさないようにする仕組みです。NISTのSP 800-167（2015年10月）は、組織で使うことを認めたアプリケーションとその部品の一覧を<b>許可リスト</b>と呼び、許可リストを使って端末で動かせるものを決めることで、マルウェア、ライセンスのないソフトウェア、認められていないソフトウェアの実行を止められると説明しています。</p>
+          <p>アンチウイルス（14.2）は、悪いとわかっているものを止める仕組みでした。アプリケーション制御は、その逆の考え方です。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-7　ブロックリストと許可リストの違い</caption>
+          <thead><tr><th scope="col">考え方</th><th scope="col">動かさないもの</th><th scope="col">得意なこと</th><th scope="col">苦手なこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ブロックリスト</th><td>悪いとわかっているものだけ</td><td>業務を止めにくい。導入が簡単</td><td>まだ知られていない新しいマルウェアは動いてしまう</td></tr>
+          <tr><th scope="row">許可リスト</th><td>許可したもの以外のすべて</td><td>知られていないマルウェアも、許可していなければ動かない</td><td>許可の一覧を作り、保ち続ける手間がかかる。一覧に漏れがあると業務が止まる</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch14/ch14-04-allowlist.png">
+          <figcaption><span>図14-3</span>出入り禁止の名簿と、招待客の名簿</figcaption>
+          <div class="figure__ph" role="img" aria-label="二つの会場の入口が左右に並んでいる。左の入口では、受付の係が出入り禁止の人の顔写真の名簿を見ていて、名簿に載っていない見知らぬ人はそのまま通している。右の入口では、受付の係が招待客の名簿を見ていて、名簿に載っている人だけを通し、名簿にない人には入口の前で待ってもらっている。"><span class="en">IMAGE</span>画像準備中：ch14-04-allowlist.png</div>
+          <p class="figure__note">左はブロックリスト、右は許可リストです。左は知らない人を通してしまい、右は知らない人を止めます。右では、招待客の名簿の作り方と、名簿の書き換えの手順が大切になります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">何で「同じソフトウェア」と見分けるか</h2></div>
+        <div class="article-content">
+          <p>許可リストを作るには、ソフトウェアを何で見分けるかを決めます。ファイルの名前は誰でも変えられるため、名前だけでは見分けられません（2.4）。よく使われる見分け方は、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-8　許可の決め方の例</caption>
+          <thead><tr><th scope="col">見分け方</th><th scope="col">内容</th><th scope="col">注意すること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">発行元の署名</th><td>ソフトウェアに付いた電子署名（8.6）の発行元で見分ける。同じ発行元の更新版もそのまま許可できる</td><td>信頼する発行元を広げすぎない</td></tr>
+          <tr><th scope="row">ハッシュ値</th><td>ファイルのハッシュ値（8.5）で、そのファイルだけを許可する</td><td>更新でファイルが変わるたびに、許可し直す必要がある</td></tr>
+          <tr><th scope="row">場所（パス）</th><td>決まったフォルダーにあるものを許可する</td><td>利用者が書き込めるフォルダーを許可すると、そこに置いたマルウェアも動いてしまう</td></tr>
+          <tr><th scope="row">導入した仕組み</th><td>端末管理の仕組みなど、会社が決めた方法で入れたものを許可する</td><td>導入の仕組みそのものを守る</td></tr>
+          </tbody></table></div>
+          <p>実際には、いくつかの見分け方を組み合わせます。たとえば、OSと主な業務アプリは発行元の署名で許可し、署名のない社内の道具はハッシュ値で許可し、利用者が書き込める場所からは何も動かさない、という形です。</p>
+          <h3 class="article-h3">OSの仕組みの例</h3>
+          <p>Windowsには、アプリケーション制御の仕組みとして、App Control for BusinessとAppLockerがあります。Microsoftは、App Control for Businessを使える組織にはそちらを勧めており、AppLockerは、セキュリティの修正は続くものの、新しい機能は加えられないと説明しています。AppLockerには、共用のパソコンで利用者やグループごとに違う決まりを当てられるという特徴があり、組み合わせて使うこともあります。macOSやスマートフォンにも、署名や公式のストアの確認で、動かせるものを絞る仕組みがあります（6.2）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="entry" aria-labelledby="h-entry">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-entry">危ない入口だけを、先に止める</h2></div>
+        <div class="article-content">
+          <p>すべてのソフトウェアの許可リストを作るのは、手間がかかります。その前に、<span class="marker">攻撃によく使われる入口だけを、狙って止める</span>方法があります。10.10で学んだように、メールの添付ファイルやダウンロードしたファイルの中の、マクロ、スクリプト、ショートカットは、感染のきっかけによく使われます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-9　危ない入口を止める設定の例（Windows）</caption>
+          <thead><tr><th scope="col">止める入口</th><th scope="col">設定の例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">インターネットから来た文書のマクロ</th><td>Microsoft 365のOfficeのアプリは、インターネットから来たファイルのマクロを初めから止める。組織の方針でも止める設定にして、利用者が解除できないようにする</td><td>10.10、12.8</td></tr>
+          <tr><th scope="row">文書のアプリから、別のプログラムを起動する動き</th><td>Officeのアプリが子どものプロセスを作ることを止めるルール</td><td>10.9</td></tr>
+          <tr><th scope="row">ダウンロードしたスクリプトから、実行ファイルを起動する動き</th><td>JavaScriptやVBScriptが、ダウンロードした実行できるファイルを起動することを止めるルール</td><td>10.10</td></tr>
+          <tr><th scope="row">中身を読みにくくしたスクリプト</th><td>難読化された可能性のあるスクリプトの実行を止めるルール</td><td>10.9</td></tr>
+          <tr><th scope="row">ショートカットのファイル</th><td>許可したアプリケーションとスクリプトだけを動かすことで、ショートカットから不要なコードが動くのを防ぐ（MITRE ATT&amp;CKの緩和策M1038）</td><td>7.4、10.10</td></tr>
+          </tbody></table></div>
+          <p>Windowsでは、インターネットから届いたファイルに、どこから来たかの印（Mark of the Web）が付きます。Officeは、この印のある文書のマクロを止めます。Microsoftによれば、この印はNTFSの形式のドライブに保存したファイルにだけ付き、FAT32の形式の外部媒体などに保存したファイルには付きません。表の2番目から4番目は、Microsoft Defenderの「攻撃対象領域の縮小（ASR）ルール」の例です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rollout" aria-labelledby="h-rollout">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rollout">記録だけの段階から始める</h2></div>
+        <div class="article-content">
+          <p>アプリケーション制御は、設定を誤ると、業務に必要なソフトウェアが動かなくなります。そのため、いきなり止めるのではなく、<b>止めたら何が止まるかを記録するだけの段階</b>から始めます。多くの仕組みには、こうした監査の段階（audit mode）があります。Microsoftは、ASRルールについて、標準の保護のルール以外は、まず監査の段階で影響を確かめてから止める段階に移すよう勧めています。</p>
+          <ol class="steps">
+          <li><div><b>動かしてよいものの一覧を作る</b><span>10.3の一覧をもとに、業務で使うソフトウェアと、その発行元、使う部署を書き出します。</span></div></li>
+          <li><div><b>記録だけの段階で当てる</b><span>止めはせず、許可していないものが動いたときの記録を、数週間から数か月集めます。</span></div></li>
+          <li><div><b>記録を読み、例外を決める</b><span>業務に必要なものが記録に出ていれば、署名やハッシュ値で許可に加えます。要らないものは、使わないように案内します。</span></div></li>
+          <li><div><b>一部の端末で止める</b><span>情報システム担当者と各部の数台で止める段階に移し、業務が止まらないかを確かめます。</span></div></li>
+          <li><div><b>全台に広げ、申請の窓口を用意する</b><span>新しいソフトウェアが必要なときの申請の窓口と、許可するまでの日数を決めます。ソフトウェアの更新の時期にも、許可の一覧を見直します。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>許可リストにすれば、許可していないものは動かないのだから、もうマルウェアの心配はない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>許可したソフトウェアの脆弱性を突かれることや、許可しているPowerShellなどのOSの道具を悪用されること（10.9）は、許可リストだけでは防げません。MITRE ATT&amp;CKは、PowerShellの機能を制限して使う方法も、アプリケーション制御の例に挙げています。更新（13.9）、権限の制限（14.7）、EDR（14.3）と重ねて使います。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ショートカットとマクロを、端末の設定で止める</p>
+          <p>10.10で「ダウンロードしたショートカットやスクリプトのファイルを、社員が開いても動かないようにする設定を、第14章の方法と合わせて検討する」としていた件に、情報システム担当者は取りかかりました。</p>
+          <p>まず、インターネットから来た文書のマクロを止める設定を、組織の方針として全台に配り、利用者が解除できないようにしました。経理部は、社内で作った集計のマクロ付きのファイルを、社内ファイルサーバーに置いて使っていました。担当者は、このファイルを置くフォルダーを信頼できる場所として登録し、そのフォルダーに保存できる人を、経理部の担当者2人に絞りました。</p>
+          <p>次に、表14-9の2番目から4番目のルールを、記録だけの段階で1か月当てました。記録を読むと、受注の業務アプリの更新の道具が、スクリプトから実行ファイルを起動していることがわかりました。担当者は、導入業者に確かめたうえで、その道具だけを完全な場所で例外にし、止める段階に移しました。</p>
+          <p>すべてのソフトウェアを許可リストで管理する方法は、10.3の一覧をもとに、記録だけの段階で3か月記録を集めてから、相談先と判断することにしました。担当者は「一度に全部を止めるより、危ない入口から順に止めていく」と社長に説明しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>アプリケーション制御は、動かしてよいソフトウェアを決め、それ以外を動かさないようにする仕組みである</li>
+            <li>ブロックリストは悪いとわかっているものだけを止め、許可リストは許可したもの以外を止める。許可リストは未知のマルウェアにも効くが、一覧を保つ手間がかかる</li>
+            <li>ソフトウェアは、発行元の署名、ハッシュ値、場所、導入した仕組みなどを組み合わせて見分ける。利用者が書き込める場所は許可しない</li>
+            <li>全面的な許可リストの前に、インターネットから来たマクロやスクリプトなど、危ない入口だけを止める方法がある</li>
+            <li>記録だけの段階で影響を確かめてから止める。許可した正規の道具の悪用は、ほかの守りと重ねて防ぐ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>アプリケーション制御<small>application control</small></dt><dd>端末で動かしてよいソフトウェアを決め、それ以外を動かさないようにする仕組み。</dd></div>
+            <div class="terms__item"><dt>許可リスト<small>allowlist</small></dt><dd>組織で使うことを認めたソフトウェアの一覧。一覧にないものは動かさない。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ブロックリスト<small>blocklist</small></dt><dd>動かしてはいけないとわかっているものの一覧。一覧にないものは動く。</dd></div>
+            <div class="terms__item"><dt>監査の段階<small>audit mode</small></dt><dd>止めはせず、止めたら何が止まるかを記録するだけの段階。導入の最初に使う。</dd></div>
+            <div class="terms__item"><dt>Mark of the Web</dt><dd>インターネットから届いたファイルに、Windowsが付ける出どころの印。Officeはこの印のある文書のマクロを止める。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">許可リストの考え方の説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>悪いとわかっているものだけを止め、それ以外はすべて動かす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>許可したもの以外を動かさないため、まだ知られていないマルウェアも、許可していなければ動かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ファイルの名前が一覧と同じなら、どのファイルでも動かす</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　許可リストは未知のマルウェアにも効きますが、一覧を作り、保ち続ける手間がかかります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">許可リストで「場所」による許可を使うときは、利用者が自由に書き込めるフォルダーを許可すると、そこに置かれたマルウェアも動いてしまう。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　場所で許可するときは、利用者が書き込めない場所に限ります。<a href="#rules">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">すべてのソフトウェアの許可リストを作る前に、先に取り組みやすい方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>アンチウイルスを止めて、端末を軽くする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>利用者に、怪しいファイルを開かないよう注意するだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>インターネットから来た文書のマクロや、ダウンロードしたスクリプトなど、攻撃によく使われる入口だけを止める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　危ない入口を狙って止める設定は、業務への影響を抑えながら効果を出しやすい方法です。<a href="#entry">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">アプリケーション制御を導入する順番として、最も適切なものはどれですか。① 一部の端末で止める　② 記録だけの段階で当てる　③ 動かしてよいものの一覧を作る　④ 記録を読み、例外を決める</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>② → ① → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>③ → ② → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>① → ③ → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　いきなり止めず、記録で影響を確かめてから、一部の端末で止める段階に移します。<a href="#rollout">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の経理部は、社内で作ったマクロ付きのファイルを使っています。インターネットから来たマクロを止める設定を全台に配るとき、最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>そのファイルを置くフォルダーを信頼できる場所として登録し、そこに保存できる人を絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>経理部の端末だけ、マクロを止める設定を外す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>経理部の社員に、警告が出たら毎回マクロを有効にしてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　必要なものは狭い範囲で許可し、その場所を書き換えられる人を限ります。<a href="#rollout">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>メールの添付ファイルとURLの検査：第16章「メールとドメインのセキュリティ」</li>
+              <li>ソフトウェアの利用の規程と、例外の申請：第32章「セキュリティポリシーと規程」</li>
+              <li>コード署名の仕組み：第21章「DevSecOps」</li>
+            </ul>
+            <p>アプリケーション制御は、端末で動かすソフトウェアを絞りました。次の節では、端末につなぐ機器を絞るデバイス制御を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-167, Guide to Application Whitelisting」（NIST、2015年10月、https://csrc.nist.gov/pubs/sp/800/167/final）：許可リストの定義と、マルウェア、ライセンスのないソフトウェア、認められていないソフトウェアの実行を止める効果</li>
+            <li>「App Control and AppLocker Overview」（Microsoft Learn、2026年3月31日更新、https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol-and-applocker-overview）：App Control for BusinessとAppLockerの違い、許可の決め方（署名、ハッシュ、場所、導入した仕組み）、AppLockerは新しい機能が加えられないこと</li>
+            <li>「Macros from the internet are blocked by default in Office」（Microsoft Learn、2026年7月31日更新、https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked）：インターネットから来たファイルのマクロを初めから止めること、Mark of the WebとNTFS、信頼できる場所とその場所に保存できる人を管理すること</li>
+            <li>「ASR rules overview」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview）：ASRルールの名前、監査の段階で影響を確かめてから止める段階に移すことの推奨</li>
+            <li>「Execution Prevention, Mitigation M1038」（MITRE ATT&amp;CK、https://attack.mitre.org/mitigations/M1038/）：ショートカットのファイルからのコードの実行を、許可したアプリケーションとスクリプトだけを動かすことで防ぐこと、PowerShellの機能を制限して使う方法</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-03.html"><small>PREV</small>14.3 EPP・EDR・XDR</a>
+          <a class="next" href="ch14-05.html"><small>NEXT</small>14.5 デバイス制御</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

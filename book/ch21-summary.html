@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第21章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第21章「DevSecOps」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンでのソフトの署名の表示、架空のパイプラインへの守りの書き込み、架空のコンテナの設定の読み取りの、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch21-index.html">第21章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch21-index.html">第21章 DevSecOps</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第21章 DevSecOps</span>
+          <span class="article-hero__no">CHAPTER 21 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第21章のまとめと確認</h1>
+        <p class="article-hero__lead">第21章では、変更を速く、何度も届ける仕組みに守りを組み込む方法を学びました。DevOpsとDevSecOps、CI/CDパイプライン、セキュリティテストの自動化、Infrastructure as Code、コンテナセキュリティ、Kubernetesセキュリティ、依存関係の脆弱性管理、シークレットスキャン、コード署名、ビルド環境の保護、ソフトウェアサプライチェーン、そして開発速度と安全性の両立です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch21-01.html"><span class="recap__no">21.1</span><span class="recap__title">DevOpsとDevSecOps</span><span class="recap__text">小さく、こまめに、自動で届ける。DevSecOpsは、道の上に確かめを置くことと、道そのものを守ることの二つ。作らない会社も、自社の環境に入る道と受け取る物を決める。</span></a></li>
+            <li><a href="ch21-02.html"><span class="recap__no">21.2</span><span class="recap__title">CI/CDパイプライン</span><span class="recap__text">パイプラインは本番への近道。流れを設定で強制し、手作業の道を閉じる。OIDCの条件は枝と環境まで狭く。作業ごとに要る権限だけ。部品はハッシュで固定する。</span></a></li>
+            <li><a href="ch21-03.html"><span class="recap__no">21.3</span><span class="recap__title">セキュリティテストの自動化</span><span class="recap__text">速い検査は早く毎回、遅い検査は後や定期に。止める基準は少なく明確に、例外の道と一緒に。APIの記述で変更を比べ、一覧と試験に使う。</span></a></li>
+            <li><a href="ch21-04.html"><span class="recap__no">21.4</span><span class="recap__title">Infrastructure as Code</span><span class="recap__text">設定をコードで書き、反映の前に検査と計画とレビュー。状態のファイルの秘密と、反映の強い権限に注意。ずれを見つけてコードに戻す。</span></a></li>
+            <li><a href="ch21-05.html"><span class="recap__no">21.5</span><span class="recap__title">コンテナセキュリティ</span><span class="recap__text">小さな確かな土台をダイジェストで固定し、道具と秘密を残さず、管理者で動かさない。特権と管理の窓口を渡さない。動いているコンテナは直らないので作り直す。</span></a></li>
+            <li><a href="ch21-06.html"><span class="recap__no">21.6</span><span class="recap__title">Kubernetesセキュリティ</span><span class="recap__text">APIサーバーを守り、RBACは名前空間の単位で。Podを作れる人はSecretを読める。Podの基準は記録から始めて強制へ。通信は初めはすべて通るので絞る。</span></a></li>
+            <li><a href="ch21-07.html"><span class="recap__no">21.7</span><span class="recap__title">依存関係の脆弱性管理</span><span class="recap__text">依存は何層にもある。知らせに使われ方で順番を付け、VEXで残す。小さく更新し、固定し、公開直後の版は待つ。取り込む作業に秘密を渡さない。</span></a></li>
+            <li><a href="ch21-08.html"><span class="recap__no">21.8</span><span class="recap__title">シークレットスキャン</span><span class="recap__text">履歴、作業の記録、イメージ、状態のファイルまで探す。送信の前に止める。記録で隠す機能に頼らず、パイプラインに秘密を持たせない。</span></a></li>
+            <li><a href="ch21-09.html"><span class="recap__no">21.9</span><span class="recap__title">コード署名</span><span class="recap__text">署名は発行元とその後の不変の証明で、中身の安全の証明ではない。鍵は専用の機器などで守り、パイプラインだけが署名する。確かめる側は期待した身元を確かめる。</span></a></li>
+            <li><a href="ch21-10.html"><span class="recap__no">21.10</span><span class="recap__title">ビルド環境の保護</span><span class="recap__text">ビルドの途中の差し替えはソースのレビューでは見えない。使い捨てで分けた実行環境、少なく強く守った管理者、変更の記録。SLSAの段階を共通の言葉にする。</span></a></li>
+            <li><a href="ch21-11.html"><span class="recap__no">21.11</span><span class="recap__title">ソフトウェアサプライチェーン</span><span class="recap__text">鎖はいちばん弱い輪で切れる。来歴を期待と照らし合わせる。SBOM、署名、来歴、VEXは別のことを示す。配る側は信頼された公開、受け取る側は受け取る物を決める。</span></a></li>
+            <li><a href="ch21-12.html"><span class="recap__no">21.12</span><span class="recap__title">開発速度と安全性の両立</span><span class="recap__text">速さと安定は引き換えではない。小さく出してすぐ戻す。守られた道を楽な道にし、急ぐときの道も先に作る。指標は人を責めずに決まりに戻す。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>変更を小さく、何度も届ける仕組みの中で、決めた確かめが毎回確実に働き、その仕組み自体も乗っ取られないようにするには、何を自動にし、何を人が決め、どこで確かめればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">本番に届く道を一本にし、道の上の確かめと、道そのものの守りの両方を置く</span>ことです（21.1）。段階ごとに、自動にすること、人が決めること、確かめる場所を分けます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表21-27　自動にすること、人が決めること、確かめる場所と、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">自動にすること</th><th scope="col">人が決めること</th><th scope="col">あおば商事が整えたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">流れ</th><td>統合の条件、配備の承認の強制、短い期限の認証情報</td><td>誰が承認するか、急ぐときの道を使う場面</td><td>本番の役割の条件を枝と環境に限定、手作業の反映の禁止、急ぐときの道</td><td>21.2、21.12</td></tr>
+                <tr><th scope="row">検査</th><td>段階ごとの検査、APIの記述の比較、権限の試験</td><td>止める基準、例外を認める人と期限</td><td>表21-7の止める条件、試験用の窓口の除去</td><td>21.3</td></tr>
+                <tr><th scope="row">土台と動かす物</th><td>IaCの検査、ずれの検出、イメージの作り直し</td><td>してはいけない設定の線、動かし方の選択</td><td>環境のIaC化、2営業日で戻す決まり、イメージの作り直し、コンテナを動かすサービスの選択</td><td>21.4〜21.6</td></tr>
+                <tr><th scope="row">依存と秘密</th><td>更新の提案、待ち期間、照らし合わせ、送信の前の検出</td><td>知らせの順番、VEXの理由の確かめ</td><td>41件の仕分けとVEX、プッシュ保護、自社にも届く知らせ</td><td>21.7、21.8</td></tr>
+                <tr><th scope="row">作る場所と配る物</th><td>使い捨ての実行環境、署名、来歴の作成と確かめ</td><td>鍵を使える役割、委託先に求める段階</td><td>事業者の実行環境への移行、本番のアカウントの署名の鍵、署名と来歴のない物の配備の停止</td><td>21.9〜21.11</td></tr>
+                <tr><th scope="row">続け方</th><td>指標の集計</td><td>指標の見方と、取り決めへの反映</td><td>毎月の報告の指標、「開発のセキュリティの取り決め 第2版」</td><td>21.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「全部自動にしたのだから、もう安心だろう」と言い、同時に「自動で次々と本番に出すのは危ない。月に一度にまとめればいい」とも言いました。検査の道具は、取り決めどおりに動いていました。抜けていたのは、道を通らない変更の扱い、広すぎる配備の権限、事務所の1台に頼ったビルド、画面で作った環境、古いイメージ、出どころを確かめられない配布物でした。どれも、道の上の確かめではなく、道そのものの守りの抜けでした（21.1〜21.11）。月に一度にまとめると、変更が大きくなり、確かめも戻すのも難しくなり、急ぎの修正は待たされます（21.12）。</p>
+          <p><b>決まった形の確かめと、決めたことの強制は仕組みに任せ、何で止めるか、誰が認めるか、何を受け取るかは人が決め、配備の前に署名と来歴で出どころを確かめる</b>ことが、この章の答えです。自社で作らない会社も、自社の環境に入る道と、受け取る物と、委託先の道の守り方を決められます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>DevSecOps</dt><dd>DevOpsにセキュリティを最初から組み込み、届ける道の上の確かめと、道そのものの守りを行う考え方。<span class="terms__ref"><a href="ch21-01.html#devsecops">21.1</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>CI/CDパイプライン</dt><dd>変更の統合、ビルド、試験、配備を、決めた順番で自動で行う仕組み。本番を変えられる強い権限を持つ。<span class="terms__ref"><a href="ch21-02.html#what">21.2</a></span></dd></div>
+            <div class="terms__item"><dt>パイプラインの実行の汚染</dt><dd>変更に紛れ込ませた命令を、権限のあるパイプラインに実行させる攻撃。<span class="terms__ref"><a href="ch21-02.html#creds">21.2</a></span></dd></div>
+            <div class="terms__item"><dt>OIDCによる一時的な認証情報</dt><dd>パイプラインの作業ごとのトークンを、クラウドが条件と照らして確かめ、短い期限の認証情報を渡す方法。条件は狭く書く。<span class="terms__ref"><a href="ch21-02.html#creds">21.2</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>セキュリティゲート</dt><dd>パイプラインの中で、決めた条件に合わなければ次に進ませない確かめ。基準は少なく明確にする。<span class="terms__ref"><a href="ch21-03.html#gate">21.3</a></span></dd></div>
+            <div class="terms__item"><dt>Infrastructure as Code</dt><dd>土台の設定をコードで書き、道具でその通りに作る方法。反映の前に確かめられる。<span class="terms__ref"><a href="ch21-04.html#what">21.4</a> → 第22章</span></dd></div>
+            <div class="terms__item"><dt>構成のずれ</dt><dd>コードに書いた設定と、実際の環境の設定の食い違い。見つけてコードに戻す。<span class="terms__ref"><a href="ch21-04.html#drift">21.4</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>コンテナイメージ</dt><dd>コンテナの元になる、アプリと部品を層に重ねてまとめた物。作り直して初めて中身が直る。<span class="terms__ref"><a href="ch21-05.html#build">21.5</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>Pod Security Standards</dt><dd>KubernetesのPodの守りの基準。Privileged、Baseline、Restrictedの三つの段階。<span class="terms__ref"><a href="ch21-06.html#pods">21.6</a></span></dd></div>
+            <div class="terms__item"><dt>NetworkPolicy</dt><dd>Podごとに、入ってよい通信と出てよい通信を決める規則。初めは、Pod同士の通信はすべて通る。<span class="terms__ref"><a href="ch21-06.html#network">21.6</a></span></dd></div>
+            <div class="terms__item"><dt>VEX</dt><dd>ある脆弱性について、製品が影響を受けるかと、その理由や対応を示す情報。影響を受けない理由を必ず書く。<span class="terms__ref"><a href="ch21-07.html#triage">21.7</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>シークレットスキャン</dt><dd>コードやファイルの中から、シークレットの形をした文字列を見つける仕組み。履歴や記録まで探す。<span class="terms__ref"><a href="ch21-08.html#where">21.8</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>コード署名</dt><dd>配布物に作った側が電子署名を付けること。発行元と、署名後の書き換えがないことを示し、中身の安全は示さない。<span class="terms__ref"><a href="ch21-09.html#what">21.9</a> → 第22章・第33章</span></dd></div>
+            <div class="terms__item"><dt>SLSA</dt><dd>ソフトウェアサプライチェーンの守りの強さを段階で表す仕様。ビルドの段階はL0からL3。<span class="terms__ref"><a href="ch21-10.html#slsa">21.10</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>来歴</dt><dd>配布物が、どこで、何から、どのように作られたかを示す記録。期待した内容と照らし合わせて使う。<span class="terms__ref"><a href="ch21-11.html#provenance">21.11</a> → 第34章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第21章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の出来事と、主な守りの組み合わせとして、最も適切なものはどれですか。<br>① パイプラインの部品のタグが、悪意のある変更に付け替えられる　② ビルドの途中で、ソースファイルが差し替えられる　③ 公開されたばかりの部品の版が、悪意のあるものだった</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① ロックファイルと待ち期間　② コミットのハッシュでの固定　③ 使い捨ての分けた実行環境と来歴</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① コミットのハッシュでの固定　② 使い捨ての分けた実行環境と来歴　③ ロックファイルと待ち期間</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 使い捨ての分けた実行環境と来歴　② ロックファイルと待ち期間　③ コミットのハッシュでの固定</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　タグは付け替えられるためハッシュで固定し、ビルドの途中の差し替えには分けた実行環境と来歴、公開直後の悪意のある版には固定と待ち期間で備えます。<a href="ch21-11.html#chain">→ 21.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Kubernetesでは、ある名前空間でPodを作れる人は、Secretを読む権限が別に付いていなくても、その名前空間のSecretを読める。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　Podを作れば、その名前空間のSecretをPodに渡して読めます。Podを作る権限も、Secretを読む権限と同じように絞ります。<a href="ch21-06.html#api">→ 21.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">IaCの道具の状態のファイルが、ソースコードの保管場所に入っていることがわかりました。中には、データベースの初期のパスワードが含まれていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>保管場所は非公開なので、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>最新の変更から状態のファイルを消せば、対応は終わる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>パスワードを替え、状態のファイルは保管場所から外して暗号化された置き場所に移し、読める人を絞り、保管場所に入らない指定を加える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　履歴に残った値は消しても取り戻せないため、まず値そのものを替えます。状態のファイルは機密のデータとして扱います。<a href="ch21-04.html#risks">→ 21.4</a>・<a href="ch21-08.html#where">21.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">コード署名についての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>署名が正しければ、そのプログラムにマルウェアが含まれていないことが保証される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>署名した発行元と、署名の後に書き換えられていないことを示す。鍵の盗難やビルドの乗っ取りがあると、悪意のある物にも正しい署名が付く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>署名の鍵は、開発者のパソコンに置いておくのが、最も安全である</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　署名は「誰が出し、その後に変わっていないか」の証明です。鍵は専用の機器などで守り、パイプラインの署名の作業だけが使います。<a href="ch21-09.html#what">→ 21.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">変更が本番に届くまでの、守られた流れとして、最も適切な順番はどれですか。<br>① 書いた人以外が承認する　② 変更を提案し、自動の検査を通す　③ 起動した人以外の承認を経て、本番に配備する　④ 保護された枝に統合し、ビルドして署名する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>④ → ② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　提案と検査、書いた人以外の承認、保護された枝への統合とビルドと署名、本番の承認の順です。どの段階も、人の約束ではなく設定で強制します。<a href="ch21-02.html#flow">→ 21.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「検査の道具も入れて全部自動にしたのだから、もう安心だろう。それでも心配なら、月に一度まとめて出せばいい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>道の上の検査は動いていたが、道を通らない変更、広すぎる配備の権限、ビルドの場所など、道そのものの守りが抜けていた。月に一度にまとめず、小さく出して、すぐ戻せる作りと指標で安全を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>検査の道具が動いているので、これ以上は何もしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>自動にしたことが問題なので、パイプラインをやめ、担当者が手で配備する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　DevSecOpsには、道の上の確かめと、道そのものの守りの二つの面があります。速さと安定は引き換えではありません。<a href="ch21-01.html#devsecops">→ 21.1</a>・<a href="ch21-12.html#tradeoff">21.12を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理するパソコンの表示</b>と、<b>机上の架空の会社と設定</b>、<b>公式の文書</b>で行うことを前提にしています。どの課題も、表示や文書を確かめ、書き出すだけです。設定の変更、ファイルの実行、他人や他社の保管場所やサービスへの検査の道具の使用は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社から貸与されたパソコンで課題1を行うときは、会社の決まりに従い、必要なら情報システム担当者に確かめてから行ってください。見慣れないファイルや、出どころのわからないファイルを、確かめるために開いたり実行したりしてはいけません。勤め先のパイプラインやクラウドの設定を、課題のために変えたり試したりしないでください。書き出した結果に、勤め先のシステムの名前、構成、使っている部品の版を書くと、攻撃の手がかりになります。結果を人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンで、ソフトの署名を表示する</h3></div>
+            <dl>
+              <dt>目的</dt><dd>コード署名で確かめられること（発行元、署名の時刻）を、自分の端末の表示で確かめる（21.9）</dd>
+              <dt>対象</dt><dd>自分が管理するWindowsのパソコンに入っている、提供元のはっきりしたソフトの実行ファイル（たびたび使っているアプリなど）を一つ</dd>
+              <dt>手順</dt><dd>①エクスプローラーで、そのアプリの実行ファイルを右クリックし、「プロパティ」を開く　②「デジタル署名」のタブがあれば開き、署名者の名前と、タイムスタンプの日時を書き出す　③署名者の名前が、アプリの公式のWebサイトに書かれた提供元の名前と合うかを確かめる　④タブがない場合は、「署名の表示がなかった」と書き出す（ファイルは実行しない）</dd>
+              <dt>確認すること</dt><dd>署名で確かめられるのは「誰が出したか」と「その後に変わっていないか」で、中身の安全ではないことを、21.9の表21-18と照らして説明できるか。署名の日時と、証明書の期限の関係を、タイムスタンプの役割で説明できるか。この課題では、設定を変えず、ファイルを実行しない。macOSなどほかのOSでは、OSの公式の説明で署名の確かめ方を読み、確かめられた範囲だけを書き出す</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>架空のパイプラインの図に、守りを書き込む</h3></div>
+            <dl>
+              <dt>目的</dt><dd>コードが本番に届くまでの道に、道の上の確かめと、道そのものの守りを書き込む流れを、机上で組み立てる（21.1、21.2、21.10、21.11）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員20名の架空の雑貨店のオンラインショップ。委託先の開発者2人が、ソースコードの保管場所とパイプラインを使い、店が契約するクラウドのアカウントに配備している</dd>
+              <dt>手順</dt><dd>①図21-1を参考に、コード、部品、ビルドと検査、配布物、配備、動いている環境の段階を紙に描く　②段階ごとに、表21-2を参考に、置く確かめを一つずつ書く　③パイプラインを通らずに本番を変えられる道（人の手作業、強い役割など）を、思いつく限り書き出し、それぞれの閉じ方を書く　④表21-23を参考に、店がリリースごとに受け取る物と、確かめる人を決める</dd>
+              <dt>確認すること</dt><dd>道の上の確かめだけでなく、パイプライン、ビルドの環境、署名の鍵の守りを書いたか。急ぐときの道を、パイプラインの中に書いたか。受け取る物ごとに、誰がどう確かめるかが書かれているか。この課題では、実在の会社やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空のコンテナの設定を、基準で読む</h3></div>
+            <dl>
+              <dt>目的</dt><dd>コンテナとPodの設定を、守りの観点と公式の基準で読み、直し方を考える（21.5、21.6）</dd>
+              <dt>対象</dt><dd>机上の課題として、次の架空の設定を持つコンテナ：土台のイメージを「最新」のタグで指定、管理者の権限で動く、特権のコンテナ、ホストのネットワークを共有、APIキーをイメージの環境変数に設定、ファイルは書き込み可、外への通信の制限なし。あわせて、Kubernetesの公式の文書の「Pod Security Standards」のページ</dd>
+              <dt>手順</dt><dd>①架空の設定の一つひとつを、表21-10と表21-11のどの守りに外れるかに分けて書く　②公式の文書のページを読み、特権のコンテナとホストのネットワークの共有が、Baselineの段階で止められる項目に入っていることを確かめる　③それぞれの直し方を、表21-10と表21-11の言葉で一行ずつ書く　④直した後に、Restrictedの段階に近づけるには何が要るかを、公式の文書で確かめられた範囲で書く</dd>
+              <dt>確認すること</dt><dd>イメージで直すこと（作るとき）と、動かす設定で直すこと（動かすとき）を分けられたか。APIキーを、イメージの外の保管庫から受け取る形に書き直したか。この課題では、実際のコンテナやクラスターを動かさず、文書を読むだけにする</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第22章　セキュリティアーキテクチャ</p>
+            <p>第20章と第21章では、作る過程と届ける道に守りを入れました。その守りが何を目指すかは、システム全体の設計で決まります。この章で出てきた信頼する条件の範囲、署名の鍵の置き場所、止める線（ガードレール）、すぐ戻せる作り、記録の集め方は、どれもシステム全体の設計の一部です。</p>
+            <p>第22章では、セキュリティ要件の定義、リスクに基づく設計、信頼境界、多層防御、ゼロトラストアーキテクチャ、可用性と冗長化、フェイルセーフ設計、ログ設計、鍵・証明書の管理設計、セキュリティレビュー、技術選定と製品評価、経営層への設計説明を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版や設定によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-12.html"><small>PREV</small>21.12 開発速度と安全性の両立</a>
+          <a class="next" href="ch22-index.html"><small>NEXT</small>第22章 セキュリティアーキテクチャ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.1 攻撃者の種類 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="国家が背景にいる攻撃者、サイバー犯罪者、ハクティビスト、内部の人など、攻撃者を動機と能力で分ける考え方、APTと呼ばれる高度な攻撃者、手当たり次第に狙う攻撃と狙いを定めた攻撃の違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.1 攻撃者の種類</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.1</span>
+        </div>
+        <h1 class="article-hero__title">攻撃者の種類</h1>
+        <p class="article-hero__lead">第2部では、身近な守りを学びました。第3部では、攻撃する側に目を向けます。ひとくちに「攻撃者」と言っても、国家の機関から、お金目当ての犯罪者、腕試しの個人、組織の内部の人まで、さまざまです。この節では、攻撃者を動機と能力で整理し、狙い方の違いが守り方にどう関わるのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#who">攻撃者は一種類ではない</a></li>
+            <li><a href="#skill">能力と資源の違い</a></li>
+            <li><a href="#how">狙い方の違い：手当たり次第か、狙いを定めるか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="who" aria-labelledby="h-who">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-who">攻撃者は一種類ではない</h2></div>
+        <div class="article-content">
+          <p>1.4で、情報資産に損害を与えるおそれのあるものを<strong>脅威</strong>と呼びました。脅威のうち、悪意を持って攻撃する人や集団を、<strong>攻撃者</strong>、または脅威アクターと呼びます。</p>
+          <p>攻撃者は、主な<b>動機</b>で分けると整理しやすくなります。カナダのサイバーセキュリティセンターの資料では、攻撃者を次のように分けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-1　攻撃者の種類と主な動機</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">主な動機</th><th scope="col">活動の例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">国家が背景にいる攻撃者</th><td>国の政治的・軍事的な目的</td><td>政府や先端技術を持つ企業からの機密情報の窃取、重要インフラへの潜伏や妨害、世論への働きかけ。お金を目的とした活動をすることもある</td><td>9.4、第44章</td></tr>
+          <tr><th scope="row">サイバー犯罪者</th><td>お金</td><td>ランサムウェア、ビジネスメール詐欺、フィッシング、盗んだ情報の売買</td><td>9.3</td></tr>
+          <tr><th scope="row">ハクティビスト</th><td>思想や主張</td><td>主張に反する組織のWebサイトの改ざんやサービスの妨害、情報の暴露</td><td>第11章</td></tr>
+          <tr><th scope="row">テロ組織</th><td>暴力を伴う思想</td><td>公開されている道具を使った活動が多く、技術の水準は国家が背景にいる攻撃者より低いとされる</td><td>—</td></tr>
+          <tr><th scope="row">スリルを求める人</th><td>満足感、腕試し</td><td>公開されている道具を使い、手当たり次第に試す</td><td>9.7</td></tr>
+          <tr><th scope="row">内部の人</th><td>不満など。悪意がないこともある</td><td>正当な権限を使った情報の持ち出しや、データの破壊</td><td>9.6</td></tr>
+          </tbody></table></div>
+          <p>この分け方は、考えるための一つの見方です。国家の機関が犯罪者と協力したり、内部の人がほかの種類の攻撃者に情報を渡したりすることもあり、境目ははっきりしません。日本の警察も、重要インフラを狙うサイバーテロや、機密情報を盗むサイバーエスピオナージ（サイバー空間でのスパイ活動）、国家を背景とする暗号資産の獲得を目的とした攻撃が起きていると報告しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="skill" aria-labelledby="h-skill">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-skill">能力と資源の違い</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、動機だけでなく、<b>能力と資源</b>（人手、資金、時間）にも大きな差があります。</p>
+          <p>最も高い水準の攻撃者は、<strong>APT</strong>（Advanced Persistent Threat：高度で持続的な脅威）と呼ばれます。NISTの用語集では、高度な専門知識と豊富な資源を持ち、複数の手段を組み合わせて、長い期間にわたり目的を追い続け、守る側の対策に合わせて手口を変える攻撃者と説明されています。多くは国家が背景にいる集団か、非常に高度な犯罪集団です。</p>
+          <p>ただし、能力の高さと手口の珍しさは同じではありません。<span class="marker">高度な攻撃者も、ありふれた道具や手口を使うことがあります</span>。それで十分に目的を果たせるうえ、誰の仕業かを見分けにくくできるからです。反対に、能力の低い攻撃者でも、犯罪の市場で道具やサービスを買えば、複雑な攻撃ができるようになっています（9.3）。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">相手が誰でも、基本の守りが土台になる</p>
+          <p>攻撃者の種類によって、狙われやすい資産や手口の傾向は変わります。しかし、更新、多要素認証、権限の管理、バックアップといった基本の守りは、どの攻撃者に対しても土台になります。「相手が高度だから、基本は意味がない」ということはありません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">狙い方の違い：手当たり次第か、狙いを定めるか</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、狙い方でも二つに分けられます。特定の組織や人を選んで狙う場合と、弱いところが見つかった相手を手当たり次第に狙う場合です。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-2　手当たり次第に狙う攻撃と、狙いを定めた攻撃</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">手当たり次第に狙う攻撃</th><th scope="col">狙いを定めた攻撃</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">相手の選び方</th><td>インターネット全体から、弱い入口が見つかった相手</td><td>目的に合う、特定の組織や人</td></tr>
+          <tr><th scope="row">手口の例</th><td>脆弱性のある機器の探索、大量に送るフィッシング、使い回されたパスワードでのログインの試行（5.3）</td><td>標的型攻撃（9.4）、ビジネスメール詐欺（7.2）</td></tr>
+          <tr><th scope="row">守る側の考え方</th><td>更新、設定、多要素認証などの基本の守りで、多くを防げる</td><td>基本の守りに加えて、侵入に気付き、広がりを抑える仕組みが必要になる</td></tr>
+          </tbody></table></div>
+          <p>手当たり次第の攻撃は、休みなく続いています。警察庁は、外部に何のサービスも提供していない観測用の機器をインターネット上に置いています。本来は通信が届くはずのない機器ですが、脆弱な機器を探す不審な通信や、機器の管理用のポートにログインを試す通信が、引き続き観測されています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>うちは小さな会社で有名でもないので、攻撃者に狙われることはない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>手当たり次第の攻撃は、会社の名前ではなく、弱い入口を探しています。警察庁の資料では、2025年に報告されたランサムウェアの被害226件のうち、143件が中小企業でした（9.3）。規模に関係なく、基本の守りが必要です。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「誰が、うちを狙うのか」を書き出す</p>
+          <p>章の導入で、社長は「有名な大企業でもないのに、なぜ狙われたんだろう」と首をかしげました。情報システム担当者は、表9-1をあおば商事に当てはめて、社長に説明しました。</p>
+          <p>国家が背景にいる攻撃者が、あおば商事そのものを直接狙う可能性は高くないと考えられます。一方で、お金を目的とするサイバー犯罪者による手当たり次第の攻撃は、すでにあおば商事にも届いています。また、内部の人による不正やミスも、規模に関係なく起こります。担当者は、「狙われる理由は、名前ではなく、入口とお金と情報があること」と説明し、次の節で攻撃者の目的を一緒に整理することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>悪意を持って攻撃する人や集団を、攻撃者（脅威アクター）と呼ぶ</li>
+            <li>攻撃者は、国家が背景にいる攻撃者、サイバー犯罪者、ハクティビスト、テロ組織、スリルを求める人、内部の人などに分けられる。境目ははっきりしない</li>
+            <li>最も高度な攻撃者はAPTと呼ばれる。高度な攻撃者もありふれた手口を使い、能力の低い攻撃者も道具を買えば複雑な攻撃ができる</li>
+            <li>攻撃には、弱い入口を手当たり次第に狙うものと、特定の相手に狙いを定めたものがある</li>
+            <li>手当たり次第の攻撃は名前ではなく弱い入口を探すため、規模に関係なく基本の守りが必要である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃者（脅威アクター）<small>threat actor</small></dt><dd>悪意を持って、情報システムやその利用者の弱いところにつけ込もうとする人や集団。</dd></div>
+            <div class="terms__item"><dt>国家が背景にいる攻撃者</dt><dd>国の政治的・軍事的な目的のために活動する攻撃者。機密情報の窃取や重要インフラへの潜伏を行う。<span class="terms__ref">→ 第44章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サイバー犯罪者</dt><dd>主にお金を目的とする攻撃者。分業が進んでいる。<span class="terms__ref">→ 9.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ハクティビスト</dt><dd>思想や主張を広めるために攻撃する人や集団。</dd></div>
+            <div class="terms__item"><dt>APT<small>Advanced Persistent Threat</small></dt><dd>高度な専門知識と豊富な資源を持ち、長い期間にわたって目的を追い続ける攻撃者。<span class="terms__ref">→ 9.4で詳しく</span></dd></div>
+            <div class="terms__item"><dt>手当たり次第の攻撃</dt><dd>相手を選ばず、弱い入口が見つかった相手を狙う攻撃。基本の守りで多くを防げる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">主にお金を目的として攻撃する攻撃者は、表9-1のどれにあたりますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ハクティビスト</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>サイバー犯罪者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>国家が背景にいる攻撃者</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　サイバー犯罪者の主な動機はお金です。ランサムウェアやビジネスメール詐欺などを行います。<a href="#who">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">高度な攻撃者は、必ず独自の特別な道具を使うため、ありふれた手口への対策は役に立たない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　高度な攻撃者も、ありふれた道具や手口を使うことがあります。基本の守りは、どの攻撃者に対しても土台になります。<a href="#skill">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">手当たり次第に狙う攻撃の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>特定の会社を長い期間かけて調べてから攻撃する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>有名な大企業だけを選んで攻撃する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>インターネット上で、弱い入口が見つかった相手を選ばずに攻撃する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　手当たり次第の攻撃は、会社の名前ではなく、脆弱な機器や使い回されたパスワードなどの弱い入口を探します。<a href="#how">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社長が「うちは小さな会社だから、攻撃者に狙われることはない」と言いました。最も適切な返答はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>手当たり次第の攻撃は弱い入口を探すので、規模に関係なく基本の守りが必要です</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>そのとおりなので、対策は最小限でかまいません</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>国家が背景にいる攻撃者だけを警戒すれば十分です</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ランサムウェアの被害は、中小企業でも多く報告されています。<a href="#how">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>国家が関与する攻撃：第44章「新しい技術と将来の脅威」</li>
+              <li>サービスの妨害やWebサイトの改ざんの手口：第11章「ネットワーク攻撃」、第12章「Webアプリケーション攻撃」</li>
+            </ul>
+            <p>攻撃者の種類は、動機で分けられました。次の節では、攻撃者が何を手に入れようとしているのかを、守る資産と結びつけて考えます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「An introduction to the cyber threat environment」（Canadian Centre for Cyber Security、2022年、https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment）：攻撃者の種類と主な動機、APT、高度な攻撃者がありふれた道具を使うこと、手当たり次第の攻撃と特定の相手を狙う攻撃</li>
+            <li>「advanced persistent threat」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/advanced_persistent_threat）：APTの定義（NIST SP 800-39 ほかによる）</li>
+            <li>『令和8年版 警察白書』第3章「サイバー空間の安全の確保」（警察庁、https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3311000.html 、cc3314000.html 、cc3315000.html 、cc3316000.html）：サイバーテロとサイバーエスピオナージ、国家を背景とする暗号資産獲得を目的とした攻撃、警察庁のセンサーで観測された不審なアクセス、ランサムウェアの被害の報告件数</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-index.html"><small>PREV</small>第9章 攻撃者とサイバー攻撃</a>
+          <a class="next" href="ch09-02.html"><small>NEXT</small>9.2 攻撃者の目的</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

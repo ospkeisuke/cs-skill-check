@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38.10 セキュリティ製品の運用 | 第38章 プロに必要な技術力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="EDR、UTM、DNSフィルタリング、WAFなどのセキュリティ製品を、選ぶ、入れる、調整する、保つ、確かめる、見直す・やめるの一生で運用する技術を学びます。静かな製品が守っているとは限らない理由、製品そのものを守る対象として扱うこと、BASの考え方を確かめ、あおば商事が「守りの仕組みの点検表」を作る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch38-index.html">第38章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch38-index.html">第38章 プロに必要な技術力</a></li>
+          <li aria-current="page">38.10 セキュリティ製品の運用</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第38章 プロに必要な技術力</span>
+          <span class="article-hero__no">SECTION 38.10</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティ製品の運用</h1>
+        <p class="article-hero__lead">第14章から第19章で、あおば商事は多くのセキュリティ製品を入れました。15.5では、出入口の機器のIPSの知らせが誰にも届かず、シグネチャの更新のライセンスが1年前に切れていたことがわかりました。製品は、入れた日から守りが始まるのではなく、動き続けていることを確かめ続けて、初めて守りになります。この節では、セキュリティ製品を運用する技術を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#life">製品の一生と運用の仕事</a></li>
+            <li><a href="#health">動いていることを確かめる</a></li>
+            <li><a href="#product">製品そのものも、守る対象</a></li>
+            <li><a href="#aoba">守りの仕組みの点検表を作る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="life" aria-labelledby="h-life">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-life">製品の一生と運用の仕事</h2></div>
+        <div class="article-content">
+          <p>セキュリティ製品の運用は、入れた後の日々の作業だけではありません。製品を選ぶときから、やめるときまでの一生を通じて、決まった仕事があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-22　セキュリティ製品の一生と運用の仕事</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">運用の仕事</th><th scope="col">抜けると起きること</th><th scope="col">本書の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">選ぶ</th><td>要件の番号で比べ、運用にかかる手間と、止まったときの振る舞いを確かめる</td><td>入れた後に、誰も運用できない</td><td>22.7、22.11</td></tr>
+          <tr><th scope="row">入れる</th><td>記録だけの段階で試し、小さく始めて広げる</td><td>正しい業務まで止まる</td><td>14.4、37.1</td></tr>
+          <tr><th scope="row">調整する</th><td>誤検知を見極め、除外と例外を理由と期限付きで管理する</td><td>除外が増え続け、守りに穴があく</td><td>14.2、23.8</td></tr>
+          <tr><th scope="row">保つ</th><td>定義とシグネチャ、製品そのものの更新、ライセンス、知らせの宛先、管理者のアカウント</td><td>静かに止まり、誰も気付かない</td><td>14.8、15.5</td></tr>
+          <tr><th scope="row">確かめる</th><td>効いているかを、無害な方法で試す。記録が届いているかを見る</td><td>入っているが効いていない</td><td>23.3、30.10</td></tr>
+          <tr><th scope="row">見直す・やめる</th><td>サポートの期限、入れ替えの計画、やめるときの記録と設定の引き継ぎ</td><td>サポートの切れた製品が残る</td><td>15.8、22.11</td></tr>
+          </tbody></table></div>
+          <p>表の段階は、37.1で学んだ「入れる・決める・保つ」を、製品の一生に広げたものです。製品を使い分ける技術より、この段階を一つも抜かさずに回す技術のほうが、専門職の仕事の多くを占めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="health" aria-labelledby="h-health">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-health">動いていることを確かめる</h2></div>
+        <div class="article-content">
+          <p>セキュリティ製品は、問題なく動いているときも、止まっているときも、静かです。知らせが来ないことは、攻撃がないことの証明ではありません。製品が静かに守りをやめる形には、次のものがあります。</p>
+          <ul class="dot-list">
+          <li><b>更新が止まる</b>：定義やシグネチャの更新が止まった端末や機器（14.2）</li>
+          <li><b>ライセンスが切れる</b>：期限が切れると、更新や一部の機能が止まる製品がある（15.5）</li>
+          <li><b>知らせが誰にも届かない</b>：宛先が退職者や個人のアドレスのまま（15.5）</li>
+          <li><b>除外が増える</b>：一時的に作った除外が、理由も期限もなく残る（14.2）</li>
+          <li><b>記録が届かない</b>：記録を送る設定が外れ、監視の仕組みに届かない（23.3）</li>
+          <li><b>守りが外される</b>：改ざん防止が外れ、設定が変えられる（14.2）</li>
+          </ul>
+          <p>NISTのSP 800-137は、継続的な監視の目的の一つに、入れた守りの<b>効き目</b>が見えるようにすることを挙げています。製品が「入っている」ことではなく、「動いていて、効いている」ことを、決まった頻度で確かめます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>セキュリティ製品から知らせが来ないのは、攻撃がないからだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>製品が止まっていても、知らせの宛先が違っていても、知らせは来ません。動いていることを示す信号（最後の更新の時刻、最後に届いた記録の時刻、ライセンスの期限）を、知らせとは別に確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="product" aria-labelledby="h-product">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-product">製品そのものも、守る対象</h2></div>
+        <div class="article-content">
+          <p>セキュリティ製品や出入口の機器は、強い権限で動き、インターネットから届く場所に置かれることが多いため、攻撃者に狙われます。JPCERT/CCが2026年に出した注意喚起の一覧にも、メールの守りの装置、リモートアクセスの装置、ファイアウォール、端末の守りの製品などの脆弱性が並んでいます。</p>
+          <ul class="dot-list">
+          <li><b>脆弱性の管理の対象にする</b>：製品と版を、脆弱性を管理するための一覧（13.1）に載せ、提供元の情報を受け取る</li>
+          <li><b>管理の画面を守る</b>：管理の画面に届く範囲を絞り、管理者をパスキーなどで守り、業者のアカウントは作業の日だけ有効にする（14.8、22.3）</li>
+          <li><b>製品の記録も見る</b>：管理者のログインや設定の変更の記録を、監視の仕組みに送る</li>
+          </ul>
+          <h3 class="article-h3">BASの考え方</h3>
+          <p>守りが効いているかを確かめる方法の一つに、<strong>BAS</strong>（Breach and Attack Simulation）があります。攻撃者の振る舞いを無害な形でまねる操作を、決めた端末や環境で自動で起こし、守りの製品が止めたか、記録が残ったか、知らせが届いたかを確かめる仕組みです。できることや動かし方は、製品によって違います。</p>
+          <p>BASを使うかどうかにかかわらず、確かめの操作は、本番で動かす前に、何を、どこで、いつ起こすかを監視の担当と合わせ（30.2）、無害であることを確かめた操作だけを使います。あおば商事は、BASの製品は入れず、相談先が毎月、決めた検知ルールの知らせを無害に起こして確かめる形にしています（30.10）。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>守りの製品の効き目を確かめるために、本物のマルウェアや、インターネットで見つけた攻撃の道具を使ってはいけません。製品を一時的に止めて試すことも、勤め先では承認なしに行わないでください。確かめは、提供元や監視の担当が用意した無害な方法で、決めた範囲と時間だけ行います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">守りの仕組みの点検表を作る</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「入っている、ではなく、動いていて効いている、を確かめる」</p>
+          <p>担当者は、15.5のIPSの件を思い出し、推進役の会でセキュリティ製品の運用を紹介する前に、あおば商事の守りの仕組みを、表38-22の「保つ」と「確かめる」の目で一覧にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表38-23　あおば商事の守りの仕組みの点検表（抜粋）</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">動いていることの確かめ方</th><th scope="col">更新とライセンスの期限</th><th scope="col">知らせの宛先</th><th scope="col">効き目を最後に確かめた日</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">EDR</th><td>最後に連絡のあった時刻が24時間より古い端末（毎週月曜日）</td><td>相談先との契約で管理</td><td>相談先の24時間の監視</td><td>毎月の無害な知らせの確かめ（30.10）</td></tr>
+          <tr><th scope="row">出入口の機器（UTM）</th><td>記録が1時間届かなければ知らせ（23.3）</td><td>シグネチャのライセンスを鍵と証明書の台帳と同じ形で管理（15.5で更新）</td><td>相談先と役割のアドレス</td><td>年1回の診断（第28章）</td></tr>
+          <tr><th scope="row">DNSフィルタリング</th><td>記録が24時間届かなければ知らせ（23.3）</td><td>経理部の支払いの一覧にしかなかった → 点検表に加えた</td><td>担当者の個人のアドレス → 役割のアドレスに変えた</td><td>試験用の名前で止まることを確かめた（今回）</td></tr>
+          <tr><th scope="row">CDNとWAF</th><td>制作会社の毎月の報告（15.4）</td><td>制作会社の契約</td><td>制作会社と担当者</td><td>年1回の診断</td></tr>
+          </tbody></table></div>
+          <p>一覧にしてみると、DNSフィルタリングのサービス（15.7）の契約の更新日は、経理部の支払いの一覧にしか書かれていませんでした。サービスからの知らせの宛先も、担当者の個人のアドレスのままでした。担当者は、更新日を点検表に加えて期限の60日前に知らせが届くようにし、宛先を担当者と総務部長に届く役割のアドレスに変えました。DNSフィルタリングが止める動きは、提供元が試験用に用意している名前を検証環境ではなく会社のパソコン1台で引き、止まった画面が出ることと、記録が相談先に届くことを確かめました。</p>
+          <p>点検表は、四半期ごとの相談先との見直しの対象に加え、持ち主を担当者、確かめる人を総務部長にしました。技術の表の10行目には、「製品の運用：入っている、ではなく、動いていて効いているを、点検表で確かめる」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティ製品の運用には、選ぶ、入れる、調整する、保つ、確かめる、見直す・やめるの一生を通じた仕事がある。どの段階も抜かさずに回すことが仕事の多くを占める</li>
+            <li>製品は、止まっていても静かである。更新の停止、ライセンスの期限、知らせの宛先、除外、記録の転送、改ざん防止を、知らせとは別に確かめる</li>
+            <li>継続的な監視では、製品が入っていることではなく、動いていて効いていることを決まった頻度で確かめる</li>
+            <li>セキュリティ製品や出入口の機器も脆弱性を持ち、狙われる。脆弱性の管理の一覧に載せ、管理の画面を守り、製品の記録も見る</li>
+            <li>効き目の確かめは、BASでも手作業でも、無害な方法で、範囲と時間を監視の担当と合わせて行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>製品の一生</dt><dd>セキュリティ製品を選び、入れ、調整し、保ち、確かめ、見直し、やめるまでの流れ。この章での整理。</dd></div>
+            <div class="terms__item"><dt>除外<small>exclusion</small></dt><dd>守りの製品の検査や止める対象から外す設定。理由、作った人、期限を記録して管理する。</dd></div>
+            <div class="terms__item"><dt>継続的な監視<small>continuous monitoring</small></dt><dd>資産、脅威と脆弱性、入れた守りの効き目を、続けて見えるようにすること。NIST SP 800-137で扱う。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>BAS<small>Breach and Attack Simulation</small></dt><dd>攻撃者の振る舞いを無害な形でまねる操作を自動で起こし、守りが効いているかを確かめる仕組み。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">セキュリティ製品の一生の段階として、本文の順番に並べたものはどれですか。①調整する　②選ぶ　③保つ</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>③→②→①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>①→③→②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>②→①→③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　選ぶ、入れる、調整する、保つ、確かめる、見直す・やめるの順です。<a href="#life">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">セキュリティ製品から知らせが来ないのは、その間に攻撃がなかったことの証明になる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　製品が止まっていても、宛先が違っていても、知らせは来ません。動いていることを示す信号を別に確かめます。<a href="#health">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">製品が静かに守りをやめる形として、本文で挙げたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ライセンスが切れて、更新や一部の機能が止まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>知らせの件数が、毎日少しずつ違う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>管理の画面の色が変わる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　更新の停止、ライセンスの期限、知らせの宛先、除外、記録の転送、改ざん防止を確かめます。<a href="#health">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">守りの製品の効き目を確かめたいと考えた社員が、インターネットで見つけた攻撃の道具を会社のパソコンで動かそうとしています。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>道具が有名なら、そのまま動かしてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>製品を一時的に止めてから動かす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>動かさず、提供元や監視の担当が用意した無害な方法で、範囲と時間を合わせて確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　本物のマルウェアや攻撃の道具は使わず、確かめは無害な方法で、決めた範囲と時間だけ行います。<a href="#product">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が「守りの仕組みの点検表」を作って見つけたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>EDRが半分の端末に入っていなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>DNSフィルタリングの契約の更新日が経理部の支払いの一覧にしかなく、知らせの宛先が担当者の個人のアドレスのままだった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>WAFが一年前から止まっていた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　更新日を点検表に加え、宛先を役割のアドレスに変えました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>製品の選び方と止まったときの振る舞い：<a href="ch22-07.html">22.7 フェイルセーフ設計</a>、<a href="ch22-11.html">22.11 技術選定と製品評価</a></li>
+              <li>製品の運用の例：<a href="ch14-02.html">14.2 アンチウイルス</a>、<a href="ch15-05.html">15.5 IDS・IPS</a></li>
+              <li>効き目の確かめ：<a href="ch30-10.html">30.10 継続的な演習体制</a></li>
+            </ul>
+            <p>次の節では、製品の文書や脆弱性の情報、規格の多くが書かれている、英語の技術文書を読む力を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-137 Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations」（NIST、2011年9月、https://csrc.nist.gov/pubs/sp/800/137/final）：継続的な監視が、組織の資産、脅威と脆弱性、入れた守りの効き目を見えるようにすること</li>
+            <li>「注意喚起」2026年の一覧（JPCERT/CC、2026年12月11日確認、https://www.jpcert.or.jp/at/2026.html）：メールの守りの装置、リモートアクセスの装置、ファイアウォール、端末の守りの製品などの脆弱性の注意喚起が出ていること</li>
+            <li>表38-22、表38-23は、この資料で整理したものです。BASの説明は、この資料での一般的な整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch38-09.html"><small>PREV</small>38.9 ログ分析</a>
+          <a class="next" href="ch38-11.html"><small>NEXT</small>38.11 英語の技術文書を読む力</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

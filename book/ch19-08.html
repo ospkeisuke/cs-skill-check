@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.8 ランサムウェアに強いバックアップ | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ランサムウェアに消されにくいバックアップの設計を学びます。攻撃者がバックアップを狙う道と、それぞれへの備え、書き換えられない写しと切り離した写し、削除の待ち期間と知らせ、鍵と入り方を会社のシステムから分けること、きれいな状態に戻す手順、バックアップでは防げない二重恐喝を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.8 ランサムウェアに強いバックアップ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.8</span>
+        </div>
+        <h1 class="article-hero__title">ランサムウェアに強いバックアップ</h1>
+        <p class="article-hero__lead">10.4では、侵入型のランサムウェアの攻撃者が、暗号化の前にネットワークの中を調べ、バックアップも消そうとすることを学びました。6.7では、バックアップの少なくとも一つは、端末から書き換えられない状態にしておくことを確かめました。この節では、管理者の権限まで奪った攻撃者を相手にしても、戻せるバックアップをどう作るかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#target">攻撃者は、まずバックアップを狙う</a></li>
+            <li><a href="#immutable">書き換えられない写しと、切り離した写し</a></li>
+            <li><a href="#clean">きれいな状態に戻す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="target" aria-labelledby="h-target">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-target">攻撃者は、まずバックアップを狙う</h2></div>
+        <div class="article-content">
+          <p>英国の国家サイバーセキュリティセンター（NCSC）は、ランサムウェアに強いバックアップの原則（2024年11月、第1.0版）の中で、事案の分析から、破壊を狙うランサムウェアの攻撃の初めの段階で、攻撃者がバックアップと基盤を狙い、そこに保存されたデータを消したり壊したりすることが多いと述べています。戻せなくすれば、身代金を払わせやすくなるからです。そして、オンプレミスでもクラウドでも、バックアップは<b>初めの状態のままではランサムウェアに強くない</b>としています。</p>
+          <p>MITRE ATT&amp;CKは、こうした行為をInhibit System Recovery（T1490、システムの復旧の妨害）として挙げ、OSが残す過去の状態の写しやバックアップを、多くのランサムウェアが消していることを記録しています。19.7の表19-17のスナップショットが、同じ仕組みの管理者の権限で消されうるのは、このためです。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-20　攻撃者がバックアップを使えなくする道と、備え</caption>
+          <thead><tr><th scope="col">攻撃者の道</th><th scope="col">備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ふだんの管理者のアカウントで、バックアップも消す</th><td>バックアップの仕組みには、ふだんの管理者とは別のアカウントと、フィッシング耐性のある認証を使う（10.4、17.5）</td></tr>
+          <tr><th scope="row">バックアップを消す、保存期間を短くする</th><td>決めた期間は誰も書き換えも削除もできない保存にする。削除の依頼を、決めた期間だけ遅らせる</td></tr>
+          <tr><th scope="row">壊れた写しを続けて取らせ、古い写しを押し出す</th><td>回数ではなく期間で世代を残す。日ごと・月ごとなど、複数の期間の世代を持つ</td></tr>
+          <tr><th scope="row">バックアップの暗号化の鍵を消す、変える</th><td>鍵の写しを、バックアップの仕組みの外（紙に書いて金庫など）にも保管する</td></tr>
+          <tr><th scope="row">会社のIDの仕組みを止めて、誰もバックアップに入れなくする</th><td>会社のふだんのIDが使えなくても入れる、別の入り方を用意する</td></tr>
+          <tr><th scope="row">気付かれないうちに進める</th><td>大量の削除、バックアップの停止、保存期間や暗号化の設定の変更、管理者の変更に、知らせを出す。失敗した試みにも出す</td></tr>
+          </tbody></table></div>
+          <p>表の備えは、NCSCの五つの原則（壊す操作に強いこと、利用者のすべての入り方を奪えないこと、後の版が壊れても前の版から戻せること、保存時の暗号化の鍵を確かに管理すること、大きな変更や強い権限の操作に知らせを出すこと）をもとに整理したものです。NCSCは、知らせは、利用者の設備が乗っ取られていても届く経路で受け取れることと、知らせを受けて対応する手順があって初めて役に立つことも強調しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="immutable" aria-labelledby="h-immutable">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-immutable">書き換えられない写しと、切り離した写し</h2></div>
+        <div class="article-content">
+          <p>管理者の権限を奪われても残る写しを作る方法は、大きく二つあります。</p>
+          <h3 class="article-h3">書き換えられない保存</h3>
+          <p>一度書いたら、決めた期間は誰も書き換えも削除もできない保存を、<strong>変更できないバックアップ</strong>（イミュータブルなバックアップ）と呼びます。WORM（Write Once, Read Many）とも呼ばれます。18.6で、クラウドの記録の保存先を1年間誰も消せない設定にしたのと同じ考え方です。</p>
+          <p>たとえば、AWS BackupのVault Lockには二つの段階があります。ガバナンスモードは、十分な権限を持つ利用者ならロックを外せます。コンプライアンスモードは、決めた猶予の期間が過ぎると、ルートユーザーを含むどの利用者も、AWS自身も、保存期間が終わるまでバックアップを消したり設定を変えたりできなくなります。AWSは、保存期間を「無期限」にした写しは永久に消せなくなり、費用がかかり続けるため注意するよう警告しています。<span class="marker">誰にも消せないということは、間違えて設定しても消せないということ</span>です。保存期間は、19.9の保管期限と費用を考えて決めます。</p>
+          <h3 class="article-h3">切り離した写し</h3>
+          <p>ネットワークからつながっていない場所に置いた写しは、ネットワークを通る攻撃では届きません。取り外して保管する媒体（6.7、10.4）がその例です。クラウドでは、ふだんの管理者が入れない別のアカウントや別の契約に写す方法もあります（18.2）。物理的に切り離すほど強くなりますが、写しを取る手間と、戻すまでの時間は長くなります。</p>
+          <figure class="figure figure--image" data-img="images/ch19/ch19-08-vault.png">
+          <figcaption><span>図19-4</span>時間の鍵がかかった保管庫と、離れた場所の金庫</figcaption>
+          <div class="figure__ph" role="img" aria-label="倉庫の中に、日付ごとに区切られた棚が並び、どの棚にも時計の付いた錠がかかっている。管理者の腕章を付けた人物が棚を開けようとしているが、錠の時計が期限まで開かないことを示している。倉庫の外には、別の建物の金庫があり、係が取り外した記録媒体を一つしまっている。倉庫の入口の横には、操作があると鳴るベルと、離れた場所の見張りの係につながる電話がある。"><span class="en">IMAGE</span>画像準備中：ch19-08-vault.png</div>
+          <p class="figure__note">時間の錠（変更できない保存）は、管理者の腕章を持つ人にも期限まで開けられません。離れた建物の金庫（切り離した写し）は、倉庫に入られても届きません。操作のベル（知らせ）は、別の経路で見張りに届きます。</p>
+          </figure>
+          <p>6.7の3-2-1ルールは、ここでも代表的な考え方として使えます。組織のバックアップでは、これに<b>少なくとも一つは、書き換えられないか、切り離されていること</b>と、<b>戻せることを確かめていること</b>を加えて考えます。どの組み合わせにするかは、データの重さ、RPOとRTO、費用、運用の手間で決め、第35章でバックアップの戦略として詳しく学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="clean" aria-labelledby="h-clean">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-clean">きれいな状態に戻す</h2></div>
+        <div class="article-content">
+          <p>バックアップが残っていても、戻し方を誤ると、攻撃者ごと戻してしまいます。10.4で学んだように、侵入型の攻撃では、攻撃者が暗号化の何日も前から中にいることがあります。その間に作られた写しには、攻撃者が仕込んだアカウントや、居座るための登録（10.12）が含まれているかもしれません。</p>
+          <ol class="steps">
+          <li><div><b>戻す時点を選ぶ</b><span>調査でわかった侵入の時期より前の写しを候補にします。そのため、世代は、侵入に気付くまでの期間を考えて、十分に長く残します。</span></div></li>
+          <li><div><b>切り離した場所に戻す</b><span>本番のネットワークとつながらない場所に戻し、マルウェアの検査と、仕込まれたアカウントや登録がないかを確かめます。</span></div></li>
+          <li><div><b>認証情報を替えてからつなぐ</b><span>攻撃者が知っているかもしれないパスワードや鍵、セッションを無効にし、入口の脆弱性を直してから、本番につなぎます。</span></div></li>
+          <li><div><b>失った分を埋める</b><span>戻した時点から後に作られたデータを、紙の記録や取引先とのやり取り、SaaSの記録などから埋めます。</span></div></li>
+          </ol>
+          <p>インシデント対応の中での復旧の進め方は第24章、事業を続けながら戻す計画は第35章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ランサムウェアに強いバックアップがあれば、ランサムウェアの被害は防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>バックアップが防ぐのは、データを失うことです。NCSCも、原則はデータを盗んで脅す手口には対応しないと明記しています。10.4の二重恐喝では、暗号化の前にデータが盗まれ、公開すると脅されます。盗まれた個人データは、戻せても漏えいとして扱います（19.2）。持ち出しへの備え（19.4、19.5）と、侵入そのものへの備えが、別に必要です。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">装置の中にあった、クラウドのバックアップを消せるパスワード</p>
+          <p>19.7の一覧をもとに、情報システム担当者と相談先は、攻撃者になったつもりで表19-20の道をたどりました。すると、ファイルサーバーのバックアップの装置の設定に、クラウドのバックアップのサービスに入るアカウントのパスワードが保存されていて、そのアカウントで写しの削除も保存期間の変更もできることがわかりました。装置が乗っ取られれば、装置の中の写しも、クラウドの写しも、一緒に消されるおそれがありました。</p>
+          <p>担当者は、相談先と、次のように見直しました。</p>
+          <ul class="dot-list">
+          <li>装置がクラウドに写しを送るアカウントは、書き込みだけができ、削除や設定の変更はできない権限に替えた</li>
+          <li>クラウドのバックアップのサービスの管理は、会社のIdPとは別の管理者のアカウントにし、セキュリティキー2本（1本は本社の金庫）で守った。会社のIDの仕組みが止まっても入れるようにするためである</li>
+          <li>日ごとの写しを30日、月ごとの写しを1年、誰も消せない設定で残すことにした。保存期間は、総務部長と19.9の保管期限と費用を確かめてから決めた</li>
+          <li>削除、保存期間の変更、バックアップの停止、管理者の変更の知らせを、担当者と総務部長と相談先の24時間の監視に届くようにした（14.3）</li>
+          <li>週1回の取り外す媒体は2本を交互に使い、1本は営業所の金庫に置くことにした</li>
+          <li>バックアップの暗号化の鍵は、写しを紙に書いて封をし、本社の金庫に入れた</li>
+          <li>ファイル共有のSaaSは、事業者のAPIでクラウドのバックアップのサービスに毎日写すことにした。WebサイトのIaaSのデータベースは、制作会社に、本番とは別のアカウントに写し、30日は消せない設定にしてもらい、18.1の三者の分担表を直した</li>
+          </ul>
+          <p>担当者は、相談先と2時間の机上の訓練も行いました。「ファイルサーバーと装置が暗号化された」場面で、クラウドの写しから、切り離した検証の場所に新しいサーバーを作って戻し、相談先のEDR（14.3）で確かめてからつなぐ手順を、時間を見積もりながらたどりました。見積もりは2日で、19.7の14時間より長くなりました。社長は、その間の受注を紙と受注管理のSaaSで続ける手順を、第35章の方法で作ることを指示しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>攻撃者は、復旧を難しくするために、攻撃の初めの段階でバックアップを狙う。バックアップは、初めの状態のままではランサムウェアに強くない</li>
+            <li>バックアップには、ふだんの管理者とは別のアカウントと強い認証を使い、削除の遅延、期間で決めた世代、鍵の外部保管、別の入り方、大きな変更への知らせを備える</li>
+            <li>変更できないバックアップや切り離した写しで、管理者の権限を奪われても残る写しを作る。誰にも消せない保存は、設定の誤りも消せないことに注意する</li>
+            <li>戻すときは、侵入より前の時点を選び、切り離した場所で確かめ、認証情報を替えてからつなぐ。世代は十分に長く残す</li>
+            <li>バックアップは、データの盗み出しと二重恐喝は防がない。持ち出しと侵入への備えが別に必要である</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>変更できないバックアップ<small>immutable backup / WORM</small></dt><dd>一度書いたら、決めた期間は誰も書き換えも削除もできない形で残すバックアップ。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>切り離した写し<small>offline / air-gapped copy</small></dt><dd>ネットワークからつながっていない場所や、ふだんの管理者が入れない場所に置いたバックアップ。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>システムの復旧の妨害<small>Inhibit System Recovery（T1490）</small></dt><dd>攻撃者が、過去の状態の写しやバックアップを消して、復旧を難しくする技術（MITRE ATT&amp;CK）。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>削除の待ち期間<small>soft delete / delayed deletion</small></dt><dd>削除の依頼を決めた期間だけ遅らせ、その間は戻せるようにする仕組み。</dd></div>
+            <div class="terms__item"><dt>復元の時点<small>recovery point</small></dt><dd>バックアップから戻すときに選ぶ、写しを取った時点。侵入より前の時点を選ぶ。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">侵入型のランサムウェアの攻撃者は、復旧を難しくするために、暗号化の前にバックアップを消そうとすることが多い。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　NCSCも、攻撃の初めの段階でバックアップと基盤が狙われることが多いと述べています。<a href="#target">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">バックアップの装置に、クラウドのバックアップを消せるアカウントのパスワードが保存されていました。最も適切な見直しはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パスワードをもっと長いものに替えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>装置のアカウントは書き込みだけの権限にし、削除や設定の変更は、別の管理者のアカウントと強い認証でだけ行えるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>クラウドのバックアップをやめて、装置の中の写しだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　装置が乗っ取られても、クラウドの写しを消せないように、権限を分けます。<a href="#target">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AWS BackupのVault Lockのコンプライアンスモードについての説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>十分な権限を持つ利用者なら、いつでもロックを外せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>保存期間を「無期限」にすると、費用がかからなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>猶予の期間が過ぎると、ルートユーザーやAWSを含めて誰も、保存期間が終わるまでバックアップを消したり設定を変えたりできない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　誰にも消せないため、保存期間の設定の誤りも直せません。期間と費用を考えて決めます。<a href="#immutable">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">ランサムウェアの被害の後に、バックアップから戻す順番として、最も適切なものはどれですか。<br>① 侵入より前の時点の写しを選ぶ　② 切り離した場所に戻して確かめる　③ 認証情報を替え、入口を直してから本番につなぐ</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>③ → ① → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　攻撃者ごと戻さないように、時点を選び、切り離して確かめ、認証情報を替えてからつなぎます。<a href="#clean">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">社長が「ランサムウェアに強いバックアップを作ったから、ランサムウェアの心配はもうない」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、バックアップがあれば、ほかの対策は要らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>バックアップはデータを失うことを防ぐが、暗号化の前にデータを盗まれて脅されることは防げないため、持ち出しと侵入への備えが別に必要である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>バックアップは役に立たないので、身代金を払う準備をしておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　二重恐喝では、盗まれたデータの公開が脅しに使われます。盗まれた個人データは漏えいとして扱います。<a href="#clean">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>バックアップの戦略、ランサムウェアからの事業の復旧：第35章「事業継続と災害対策」</li>
+              <li>インシデント対応の中での復旧：第24章「インシデントレスポンス」</li>
+              <li>ファイルサーバーの大量の変更に気付く仕組みと監視：第23章「ログ管理とセキュリティ監視」</li>
+            </ul>
+            <p>誰にも消せないバックアップの保存期間は、いつまで残すべきかという問いにつながりました。次の節では、データの保管期限を決めることと、要らなくなったデータを確かに消す方法を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Ransomware-resistant backups」（NCSC、英国、2024年11月22日、第1.0版、https://www.ncsc.gov.uk/collection/ransomware-resistant-backups）：攻撃の初めの段階でバックアップが狙われることが多いこと、バックアップは初めの状態ではランサムウェアに強くないこと、データを盗んで脅す手口には対応しないこと</li>
+            <li>「Principles for ransomware-resistant cloud backups」（NCSC、英国、2024年11月22日、第1.0版、https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups）：五つの原則（壊す操作への強さ、利用者のすべての入り方を奪えないこと、後の版が壊れても戻せること、鍵の管理、大きな変更への知らせ）、削除の遅延とソフト削除、回数ではなく期間での保存、鍵の外部保管、知らせが乗っ取られた設備の外に届くことと対応の手順</li>
+            <li>「AWS Backup Vault Lock」（AWS Backup Developer Guide、2026年12月8日確認、https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html）：ガバナンスモードとコンプライアンスモード、猶予の期間の後はルートユーザーやAWSも変更・削除できないこと、無期限の保存期間の注意</li>
+            <li>「Inhibit System Recovery, Technique T1490」（MITRE ATT&amp;CK、2026年12月8日確認、https://attack.mitre.org/techniques/T1490/）：過去の状態の写しやバックアップの削除による復旧の妨害と、多くのランサムウェアの例</li>
+            <li>CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-07.html"><small>PREV</small>19.7 バックアップと復元</a>
+          <a class="next" href="ch19-09.html"><small>NEXT</small>19.9 保管期限と安全な廃棄</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

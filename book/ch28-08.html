@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.8 リスク評価 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="診断事業者が付ける危険度と、自社で決める急ぐ順の違い、CVSS v4.0の基本・脅威・環境の考え方と呼び方、届く範囲、資産の重さ、悪用の状況、残っている守り、公開の前かどうかから、指摘ごとに直す期限を決める方法を学び、あおば商事が13.10の決まりを診断の指摘に広げた例を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.8 リスク評価</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.8</span>
+        </div>
+        <h1 class="article-hero__title">リスク評価</h1>
+        <p class="article-hero__lead">確かめた指摘には、診断事業者が危険度を付けています。しかし、その危険度は、どの会社にも同じように付くものです。同じ指摘でも、インターネットから届くか、守りたい資産にどれだけ近いかで、急ぐ度合いは変わります。この節では、13.10で学んだ優先順位の考え方を、診断の指摘に当てはめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#two">危険度と急ぐ順は違う</a></li>
+            <li><a href="#cvss">CVSSの基本・脅威・環境</a></li>
+            <li><a href="#context">自社の条件を重ねる</a></li>
+            <li><a href="#rule">急ぐ順を決まりにする</a></li>
+            <li><a href="#aoba">あおば商事の急ぐ順</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="two" aria-labelledby="h-two">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-two">危険度と急ぐ順は違う</h2></div>
+        <div class="article-content">
+          <p>診断の報告書の指摘には、多くの場合、「緊急」「高」「中」「低」「情報」のような危険度が付いています。OWASPのWSTGの報告書の項目の例も、悪用のしやすさと影響から危険度を決め、使った段階の意味を付録に書くように勧めています。</p>
+          <p>危険度は、弱点そのものの重さを表します。これに対し、自社で決める<strong>急ぐ順</strong>は、その弱点が、自社の環境で、どれだけ早く直す必要があるかを表します。13.6で学んだように、CVSSの値は自社のリスクそのものではありません。</p>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「診断事業者が『高』と書いたものから順に直せばよい」は、半分だけ正しい考え方です。診断事業者は、指摘の重さを、診断で見えた範囲で判断します。どの資産が業務にとって重く、どこに別の守りがあり、いつ公開する予定かを知っているのは、依頼した会社です。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="cvss" aria-labelledby="h-cvss">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cvss">CVSSの基本・脅威・環境</h2></div>
+        <div class="article-content">
+          <p>CVSS v4.0（13.6）は、評価の項目を、基本、脅威、環境、補足のまとまりに分けています。FIRSTの仕様書は、次のように説明しています。</p>
+          <ul class="dot-list">
+          <li><b>基本</b>：弱点そのものの性質。提供元や脆弱性の情報の発行者が付けることが多い</li>
+          <li><b>脅威</b>：時間とともに変わる、悪用の状況。悪用が確認されていないことや、攻撃のコードや手順が公開されていないことが確かめられれば、値は下がる</li>
+          <li><b>環境</b>：利用者の環境に固有の条件。影響を和らげる守りがあるか、その機器が環境の中でどれだけ重いか</li>
+          <li><b>補足</b>：値には影響しない、追加の性質。利用者がどう使うかを決める</li>
+          </ul>
+          <p>仕様書は、脅威と環境の評価は必須ではないが、より意味のある結果のために強く勧めるとし、それらを付けるのは利用者の責任で、公開の情報は多くの場合、基本だけの値だとしています。そして、値を示すときは、どのまとまりを使ったかがわかる呼び方を使うよう求めています。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-22　CVSS v4.0の値の呼び方</caption>
+          <thead><tr><th scope="col">呼び方</th><th scope="col">使ったまとまり</th><th scope="col">誰が付けることが多いか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">CVSS-B</th><td>基本</td><td>提供元、脆弱性の情報の発行者、診断事業者</td></tr>
+          <tr><th scope="row">CVSS-BT</th><td>基本と脅威</td><td>悪用の状況を加えた利用者</td></tr>
+          <tr><th scope="row">CVSS-BE</th><td>基本と環境</td><td>自社の環境を加えた利用者</td></tr>
+          <tr><th scope="row">CVSS-BTE</th><td>基本と脅威と環境</td><td>両方を加えた利用者</td></tr>
+          </tbody></table></div>
+          <p>報告書や社内の資料で値を見たときは、どの呼び方の値かを確かめます。CVSS-Bの値を、そのまま自社の急ぐ順として読まないためです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="context" aria-labelledby="h-context">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-context">自社の条件を重ねる</h2></div>
+        <div class="article-content">
+          <p>CVSSの値を自分で計算しなくても、急ぐ順を決めるのに要る問いは同じです。指摘ごとに、次の材料を重ねます。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-23　急ぐ順を決めるときに重ねる材料</caption>
+          <thead><tr><th scope="col">材料</th><th scope="col">問い</th><th scope="col">どこで確かめるか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">悪用の状況</th><td>悪用が確認されているか。攻撃の手順が出回っているか</td><td>KEV、提供元の情報、相談先（13.10）</td></tr>
+          <tr><th scope="row">届く範囲</th><td>インターネットの誰もが届くか。社内の決めた区画からだけか。ログインが要るか</td><td>28.4の結果、区画の間の許可の一覧</td></tr>
+          <tr><th scope="row">資産の重さ</th><td>どの業務とデータに関わるか。止まったり漏れたりしたら何が起きるか</td><td>情報資産台帳、表22-4のシナリオ</td></tr>
+          <tr><th scope="row">残っている守り</th><td>弱点が突かれても、ほかの守りで止まるか、気付けるか</td><td>多層の守りの設計（第22章）、監視の対応表（23.1）</td></tr>
+          <tr><th scope="row">公開の時期</th><td>まだ公開していないシステムか。公開中か</td><td>公開の予定、受け入れの条件（20.2）</td></tr>
+          <tr><th scope="row">直す手間</th><td>設定一つで直るか。作り直しや機器の入れ替えが要るか</td><td>作る側、保守の業者</td></tr>
+          </tbody></table></div>
+          <p>最後の「直す手間」は、急ぐ順を下げる理由ではありません。手間が小さいものは、急ぐ順が低くても早く直してしまい、手間が大きいものは、期限までの守りを先に決める、という使い方をします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rule" aria-labelledby="h-rule">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rule">急ぐ順を決まりにする</h2></div>
+        <div class="article-content">
+          <p>指摘ごとに、その場で急ぐ順を話し合うと、判断が人によって変わり、時間もかかります。13.10の優先順位の決まりのように、条件と期限を前もって決めておきます。診断の指摘には、既知の脆弱性の更新だけでなく、設定の不備、認可の抜け、公開前のシステムの指摘が含まれるため、決まりにそれらの行を加えます。</p>
+          <p>直せないもの、直すまでに時間がかかるものは、理由、期限、それまでの代わりの守り、承認した人を、例外の一覧（13.9）に残します。どこまでのリスクを受け入れてよいかを誰がどう決めるかは、第31章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の急ぐ順</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">13.10の決まりを、診断の指摘に広げる</p>
+          <p>社長は、表28-21を見て「高が3件か。その3件から直せばいいんだな」と言いました。担当者は、相談先と一緒に、表13-22の優先順位の決まりに、診断の指摘のための行を加えた案を作り、社長の承認を得ました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-24　診断の指摘の急ぐ順の決まり（表13-22に加えた行）</caption>
+          <thead><tr><th scope="col">急ぐ順</th><th scope="col">条件</th><th scope="col">期限と対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最優先・高・中・なくす</th><td>表13-22のとおり</td><td>表13-22のとおり</td></tr>
+          <tr><th scope="row">高（加えた条件）</th><td>インターネットから、管理の画面や、ログインのない操作に届く設定の不備。公開中のシステムで、ほかの取引先のデータや、役割を超えた操作に届く認可の抜け</td><td>2週間以内。届く範囲を絞るなどの回避策を先に当てる</td></tr>
+          <tr><th scope="row">公開の条件</th><td>まだ公開していないシステムの、診断事業者の危険度が「高」以上の指摘</td><td>直して、再診断で直ったことを確かめるまで公開しない（28.10）</td></tr>
+          <tr><th scope="row">公開の前に判断</th><td>まだ公開していないシステムの、「中」以下の指摘</td><td>公開の前に直すかを決める。直さないものは理由と期限を例外の一覧に残す</td></tr>
+          <tr><th scope="row">例外</th><td>機器が対応しないなど、期限までに直せないもの</td><td>理由、期限、代わりの守り、承認した人を例外の一覧に残し、四半期ごとの見直しで確かめる</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table>
+          <caption>表28-25　指摘ごとの急ぐ順</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">診断事業者の危険度</th><th scope="col">重ねた条件</th><th scope="col">あおば商事の急ぐ順と期限</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">W-01</th><td>高</td><td>まだ公開していない。公開すれば、取引先の担当者が管理者の承認なしに注文を確定できる</td><td>公開の条件。直して再診断するまで、第2期を取引先に公開しない</td></tr>
+          <tr><th scope="row">W-02</th><td>低</td><td>まだ公開していない。直す手間は小さい</td><td>公開の前に直す</td></tr>
+          <tr><th scope="row">W-03</th><td>低</td><td>まだ公開していない。設定で直る</td><td>公開の前に直す</td></tr>
+          <tr><th scope="row">P-01</th><td>高</td><td>インターネットのどこからでも管理の画面に届く。悪用の確認はない</td><td>高（加えた条件）。2週間以内。通信事業者に、まず届く送り元を保守の拠点のアドレスだけにしてもらう</td></tr>
+          <tr><th scope="row">P-04</th><td>高</td><td>悪用が確認された脆弱性を含む。社内からしか届かない。ファイルサーバーは全社の業務の中心</td><td>高。2週間以内。次の土曜日に、バックアップの後に再起動する</td></tr>
+          <tr><th scope="row">P-03</th><td>中</td><td>社員の端末の区画から管理の画面に届くのは、規則の書き方の誤り。TLS 1.0は機器のソフトウェアが対応しない</td><td>規則は中だが、手間が小さいため1週間で直す。TLS 1.0は例外（理由：機器が対応しない、期限：次の入れ替え、代わりの守り：管理の区画からだけ届く）</td></tr>
+          <tr><th scope="row">P-02</th><td>中</td><td>管理の区画からしか届かない。録画機の映像は社外に出したくない情報</td><td>中。保守の業者の次の点検の日に、機器のソフトウェアを更新し、暗号化ありの画面に切り替える</td></tr>
+          </tbody></table></div>
+          <p>社長は「P-04は『高』なのに、外から届かないなら後でいいんじゃないか」と尋ねました。担当者は、「営業所のパソコン1台に入られたとき、最初に狙われるのがファイルサーバーです（第25章）。悪用が確認された脆弱性なので、決まりでは2週間以内です。直すのは再起動だけなので、今週末に行います」と答えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>診断事業者の危険度は弱点そのものの重さで、自社の急ぐ順は、自社の環境でどれだけ早く直すかを表す</li>
+            <li>CVSS v4.0は、基本、脅威、環境、補足のまとまりに分かれ、脅威と環境は利用者が付ける。値はCVSS-B、CVSS-BTEなどの呼び方で示す</li>
+            <li>急ぐ順は、悪用の状況、届く範囲、資産の重さ、残っている守り、公開の時期を重ねて決め、直す手間は早く片付ける判断に使う</li>
+            <li>13.10の決まりに、設定の不備、認可の抜け、公開前のシステムの指摘の行を加え、前もって決めておく</li>
+            <li>直せないものは、理由、期限、代わりの守り、承認した人を例外の一覧に残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>危険度<small>severity / risk rating</small></dt><dd>診断事業者などが、悪用のしやすさと影響から、指摘そのものの重さに付ける段階。使った段階の意味を報告書に書く。<span class="terms__ref">→ 28.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>急ぐ順<small>remediation priority</small></dt><dd>自社の環境で、指摘をどれだけ早く直す必要があるか。悪用の状況、届く範囲、資産の重さなどを重ねて決める。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>環境のまとまり<small>Environmental metric group</small></dt><dd>CVSSで、利用者の環境に固有の条件（影響を和らげる守り、機器の重さ）を表す項目のまとまり。利用者が付ける。<span class="terms__ref">→ 13.6を参照</span></dd></div>
+            <div class="terms__item"><dt>CVSS-BTE<small>CVSS-BTE</small></dt><dd>CVSS v4.0で、基本、脅威、環境のまとまりを使って出した値の呼び方。公開の情報は多くの場合CVSS-B。<span class="terms__ref">→ 13.6を参照</span></dd></div>
+            <div class="terms__item"><dt>公開の条件<small>release condition</small></dt><dd>まだ公開していないシステムについて、決めた危険度以上の指摘を直し、再診断で確かめるまで公開しないという決まり。<span class="terms__ref">→ 第29章・第31章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">診断事業者が付けた危険度は、依頼した会社の環境をすべて考えて付けられているので、そのまま自社の直す順として使えばよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　資産の重さ、別の守り、公開の予定を知っているのは、依頼した会社です。<a href="#two">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CVSS v4.0の仕様書の説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>脅威と環境のまとまりは、提供元が必ず付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>公開の情報は、多くの場合、基本と脅威と環境のすべてを含む値である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>脅威と環境は利用者が付けるもので、値を示すときはCVSS-Bなどの、使ったまとまりがわかる呼び方を使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　公開の情報は多くの場合CVSS-Bで、利用者が脅威と環境を加えます。<a href="#cvss">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">急ぐ順を決めるときの「直す手間」の使い方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>手間が小さいものは急ぐ順が低くても早く直し、手間が大きいものは期限までの守りを先に決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>手間が大きいものは、急ぐ順を下げる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>手間が小さいものは、直さなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　直す手間は、急ぐ順を下げる理由ではありません。<a href="#context">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">まだ公開していないWebアプリの診断で、危険度「高」の認可の抜けが見つかりました。あおば商事の決まりに沿った扱いはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>公開してから2週間以内に直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>直して、再診断で直ったことを確かめるまで公開しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>公開の前に判断し、直さない理由を例外の一覧に残す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　公開前のシステムの「高」以上は、公開の条件にします。<a href="#rule">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「P-04は外から届かないなら後でいい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>診断事業者の危険度が「高」なので、理由を考えずに急ぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>外から届かないものは、急ぐ順を必ず「中」にする決まりだから、次の定期の更新でよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバーは入られたときに最初に狙われる業務の中心で、悪用が確認された脆弱性を含むため、決まりでは2週間以内。直すのは再起動だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　悪用の状況、届く範囲、資産の重さを重ねて決めます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>優先順位の考え方と表13-22：<a href="ch13-10.html">13.10 脆弱性の優先順位付け</a></li>
+              <li>CVSSのベクトルの読み方：<a href="ch13-06.html">13.6 CVE・CWE・CVSS</a></li>
+              <li>例外の一覧：<a href="ch13-09.html">13.9 パッチ管理</a></li>
+              <li>リスクの評価と受け入れの判断：第31章「リスクマネジメント」</li>
+              <li>例外の申請の規程：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>急ぐ順が決まったら、どう直すかを決めます。次の節では、指摘を根本から直すための改善提案を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Common Vulnerability Scoring System v4.0: Specification Document」（FIRST、https://www.first.org/cvss/v4.0/specification-document、2026年12月10日確認）：基本、脅威、環境、補足のまとまりの説明、脅威と環境の評価は必須ではないが強く勧めること、脅威と環境は利用者が付け、NVDなどの提供者は多くの場合CVSS-Bだけを付けること、値を示すときにCVSS-B、CVSS-BE、CVSS-BT、CVSS-BTEの呼び方を使うこと。文書の版は13.6のとおり（Document Version 1.2）</li>
+            <li>「OWASP Web Security Testing Guide」（OWASP Foundation、安定版4.2、「Reporting」、https://wstg.owasp.org/v4.2/5-Reporting/、2026年12月10日確認）：指摘ごとに、悪用のしやすさと影響と危険度を書き、危険度の段階（Informational、Low、Medium、High、Critical）の意味を付録に書くよう勧めていること</li>
+            <li>CVSSのまとまりの日本語の名前は、この本での訳です。表28-22の「誰が付けることが多いか」の列、表28-23〜表28-25は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-07.html"><small>PREV</small>28.7 誤検知の確認</a>
+          <a class="next" href="ch28-09.html"><small>NEXT</small>28.9 改善提案</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

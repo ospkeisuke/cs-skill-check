@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報セキュリティとサイバーセキュリティの違い、守るべき情報資産、機密性・完全性・可用性、脅威・脆弱性・リスク、多層防御とゼロトラストなど、ITセキュリティの土台となる考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+            <li aria-current="page">第1章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第1部 ITとセキュリティの基礎</span>
+          <span class="ch-hero__chapter">CHAPTER 01</span>
+        </div>
+        <h1 class="ch-hero__title">ITセキュリティとは何か</h1>
+        <p class="ch-hero__lead">セキュリティ対策を学ぶ前に、「何を、何から、なぜ守るのか」を整理します。この章で学ぶ考え方は、以降のすべての章で使う土台になります。専門用語は、意味と役割を確かめながら一つずつ進めます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「うちもセキュリティをちゃんとしてほしい」</h2>
+          <p>あおば商事株式会社の情報システム担当者は、ある朝、社長から声をかけられました。「取引先でサイバー攻撃の被害があったらしい。うちもセキュリティをちゃんとしてほしい」。</p>
+          <p>担当者は、パソコンやネットワークの管理を、ほかの業務と兼任しています。セキュリティ専任の担当者はいません。「ちゃんとする」とは何をすることなのか、どこから手を付ければよいのか、すぐには答えられませんでした。</p>
+          <p class="question"><small>この章の問い</small>セキュリティ対策は、何から考え始めればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>守るべき「情報資産」を、電子データ以外も含めて挙げられる</li>
+            <li>機密性・完全性・可用性の違いを、身近な例で説明できる</li>
+            <li>脅威・脆弱性・リスクを区別し、資産や対策との関係を説明できる</li>
+            <li>技術だけでなく、人・物理・組織の対策が必要な理由を説明できる</li>
+            <li>多層防御とゼロトラストの考え方と、両者の関係を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li>この章は、前提知識なしで読めます</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="case-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">CASE COMPANY</span>
+          <h2 id="case-title">この資料に登場する会社</h2>
+        </div>
+        <div class="ch-intro__grid" style="margin-bottom:56px">
+          <div class="panel">
+            <p style="line-height:2">この資料では、説明のために「あおば商事株式会社」という架空の会社を使います。章が進むにつれて、この会社でさまざまな出来事が起こり、その対応を通じて知識の使い方を学びます。実在の企業の事故や構成とは関係ありません。</p>
+            <figure class="figure figure--image" style="margin-top:24px">
+              <figcaption><span>図1-1</span>あおば商事株式会社の全体像</figcaption>
+              <img class="figure__img" src="images/ch01/ch01-00-aoba.png" width="1600" height="900" alt="本社の建物と二つの営業所が線でつながり、それぞれがインターネットを通じてクラウドサービスにつながっている。社員はノートパソコンとスマートフォンを持ち、一部の社員は自宅からテレワークをしている。外部の委託先企業もクラウドにつながっている。">
+            </figure>
+          </div>
+          <div class="panel panel--tint">
+            <div class="table-wrap">
+              <table style="min-width:0">
+                <caption>表1-1　あおば商事株式会社の概要</caption>
+                <tbody>
+                  <tr><th scope="row">事業</th><td>法人向けの商品の販売</td></tr>
+                  <tr><th scope="row">従業員</th><td>120名</td></tr>
+                  <tr><th scope="row">拠点</th><td>本社と二つの営業所。拠点どうしはネットワークで接続</td></tr>
+                  <tr><th scope="row">端末</th><td>従業員にノートパソコンとスマートフォンを貸与</td></tr>
+                  <tr><th scope="row">システム</th><td>顧客管理と受注管理にクラウドサービスを利用。社内ファイルサーバーと複数のSaaSを利用。自社Webサイトを運用</td></tr>
+                  <tr><th scope="row">働き方</th><td>テレワーク制度あり。一部の業務を外部企業に委託</td></tr>
+                  <tr><th scope="row">体制</th><td>専任のセキュリティ担当者はいない。情報システム担当者が他業務と兼任</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch01-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">情報セキュリティとサイバーセキュリティ</span><span class="lesson__desc">よく似た二つの言葉が、それぞれ何を守る考え方なのかを整理します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">守るべき情報資産</span><span class="lesson__desc">データだけでなく、紙、機器、サービス、人の知識まで含めて、守る対象を洗い出します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">機密性・完全性・可用性</span><span class="lesson__desc">「守る」とは何を保つことなのかを、三つの性質で説明します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">脅威・脆弱性・リスクの違い</span><span class="lesson__desc">混同しやすい三つの言葉を区別し、資産と対策との関係を整理します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">技術だけでは防げない理由</span><span class="lesson__desc">人、物理、組織の対策が必要な理由と、人のミスへの向き合い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">セキュリティ対策の費用対効果</span><span class="lesson__desc">限られた予算と人手で、どの対策から取り組むかを考えます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">セキュリティと利便性のバランス</span><span class="lesson__desc">厳しすぎるルールが、かえって危険を生む理由と、使いやすい対策の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">多層防御の考え方</span><span class="lesson__desc">対策を重ねる理由と、予防・検知・対応・復旧の流れを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">ゼロトラストの基本</span><span class="lesson__desc">「社内だから安全」と考えない設計の考え方と、多層防御との関係を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch01-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">セキュリティ担当者に必要な視点</span><span class="lesson__desc">この章の考え方をまとめ、担当者として物事を見るときの視点を整理します。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch01-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第1章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="index.html"><small>PREV</small>目次</a>
+          <a class="next" href="ch01-01.html"><small>NEXT</small>1.1 情報セキュリティとサイバーセキュリティ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

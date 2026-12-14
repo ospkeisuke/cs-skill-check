@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="委託先管理の重要性、セキュリティチェックシート、契約に含めるセキュリティ条項、SaaS・クラウドサービスの評価、再委託先のリスク、ソフトウェアサプライチェーン、委託先で事故が起きた場合の対応、継続的なモニタリング、契約終了時のデータ処理、サプライチェーン全体の可視化を、外の相手と一緒に守り続ける視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+            <li aria-current="page">第34章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第8部 組織のセキュリティを管理する</span>
+          <span class="ch-hero__chapter">CHAPTER 34</span>
+        </div>
+        <h1 class="ch-hero__title">サードパーティーとサプライチェーン</h1>
+        <p class="ch-hero__lead">第33章では、取引先から求められた要件に、自社の仕組みと結んで答える方法を学びました。この章では立場を逆にして、自社が業務を任せている委託先や、使っているクラウドサービスの事業者、製品の提供元に、何を求め、どう確かめるかを学びます。委託先管理の重要性、セキュリティチェックシート、契約に含める条項、SaaS・クラウドサービスの評価、再委託先のリスク、ソフトウェアサプライチェーンを学び、委託先で事故が起きたときの対応、継続的なモニタリング、契約終了時のデータ処理を確かめます。最後に、つながり全体を地図にして見渡します。業務は任せられても、預けた情報の責任は任せられません。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「契約書に書いてあるから、委託先の責任だ」</h2>
+          <p>第33章で大口の取引先と要件書に合意した翌月、情報システム担当者は、約束の一つを果たそうとしていました。取引先の情報に触れる委託先とクラウドサービスの一覧を示し、新しく加えるときは前もって知らせる、という約束です。</p>
+          <p>ところが、手元の一覧は二つに分かれていました。9.5で作った委託先の接続とアカウントの一覧と、15.10から書き足してきたクラウドサービスの一覧です。突き合わせると40を超える相手が並びましたが、契約書がどこにあるか分からない相手が10以上あり、「最後に確かめた日」の欄は、ほとんどが空でした。31.6のリスク登録簿には、配送の委託先から出荷先の一覧が漏れるリスク（R-10）が、「委託先を確かめるまで受け入れない」と書かれたままです。33.10で自動車部品の取引先のチェックシートに答えたときも、委託先の評価の項目は「整備中、完了予定は半年後」と書いていました。</p>
+          <p>担当者が相談すると、社長は言いました。「委託先とは契約を結んでいて、事故が起きたら向こうが責任を持つと書いてある。大手のクラウドなら安全だろう。心配なら、全部の委託先に同じチェックシートを送って、全部『はい』と返ってくれば問題ないじゃないか」</p>
+          <p>担当者は、契約に書いた責任と、預けた情報の責任が同じなのかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>業務の一部を外の会社やサービスに任せながら、自社と預かった情報を守るには、どの相手に、何を求め、どう確かめ、事故と契約の終わりにどう備え、つながり全体をどう見渡し続ければよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>委託先、クラウドの事業者、製品の提供元などとの関わりを、データを預ける、接続と権限を与える、業務を頼るの三つで整理し、重要度で分けられる</li>
+            <li>チェックシート、第三者の認証や報告書、契約の条項を組み合わせて、相手の守りを選ぶ前に確かめ、約束にする方法を説明できる</li>
+            <li>SaaS・クラウドサービス、再委託先、ソフトウェアの提供元のそれぞれに特有のリスクと、確かめ方を説明できる</li>
+            <li>委託先で事故が起きたとき、契約を終えるときに、委託元として行うことを順に説明できる</li>
+            <li>委託先を継続的に見守り、サプライチェーン全体を地図にして、一か所に集まるところを見つける方法を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch04-09.html">第4章 4.9 共有責任モデル</a></li>
+              <li><a href="ch09-05.html">第9章 9.5 サプライチェーン攻撃</a></li>
+              <li><a href="ch17-07.html">第17章 17.7 ID連携</a></li>
+              <li><a href="ch18-09.html">第18章 18.9 SaaSのセキュリティ</a></li>
+              <li><a href="ch19-09.html">第19章 19.9 保管期限と安全な廃棄</a></li>
+              <li><a href="ch21-11.html">第21章 21.11 ソフトウェアサプライチェーン</a></li>
+              <li><a href="ch24-10.html">第24章 24.10 顧客・取引先への連絡</a></li>
+              <li><a href="ch31-05.html">第31章 31.5 リスク回避・低減・移転・受容</a></li>
+              <li><a href="ch33-02.html">第33章 33.2 個人情報保護</a></li>
+              <li><a href="ch33-05.html">第33章 33.5 契約上のセキュリティ要件</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch34-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">委託先管理の重要性</span><span class="lesson__desc">外の相手との三つの関わり方、任せても残る責任、重要度の区分、委託先管理の一生を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">セキュリティチェックシート</span><span class="lesson__desc">共通の様式、区分に合わせた深さ、事実と例外と範囲を尋ねる質問の作り方、回答の読み方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">契約に含めるセキュリティ条項</span><span class="lesson__desc">委託先との契約の主な条項、取引先との約束を委託先につなぐ考え方、小さな委託先に求めるときの配慮を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">SaaS・クラウドサービスの評価</span><span class="lesson__desc">条項を足せない相手を評価する材料、SOC 2の報告書の読み方、利用規約とやめ方の確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">再委託先のリスク</span><span class="lesson__desc">委託先の先にいる会社のリスク、ガイドラインが求める再委託の監督、契約と台帳での管理を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ソフトウェアサプライチェーン</span><span class="lesson__desc">ソフトウェアの四つの届き方ごとに、提供元に求めること、SBOMを契約で求める考え方、買う製品で確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">委託先で事故が起きた場合の対応</span><span class="lesson__desc">事故を知る道、委託元が行うこと、委託元と委託先の報告と通知の義務、委託先と一緒に進める調査を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">継続的なモニタリング</span><span class="lesson__desc">定期の確かめ、変化の知らせ、自社の記録という見守りの三つの道、兆し、見直しの場と指標を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">契約終了時のデータ処理</span><span class="lesson__desc">やめ方の計画、契約を終える手順、相手の手元の写しの消去と、消したことの確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch34-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">サプライチェーン全体の可視化</span><span class="lesson__desc">つながりの段と一か所に集まるところを地図にし、つながりの中で自社が示すことを学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch34-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第34章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-summary.html"><small>PREV</small>第33章 章末</a>
+          <a class="next" href="ch34-01.html"><small>NEXT</small>34.1 委託先管理の重要性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

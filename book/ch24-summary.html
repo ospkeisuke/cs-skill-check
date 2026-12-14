@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第24章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第24章「インシデントレスポンス」の内容を振り返り、章全体の重要用語、確認問題と、自分のアカウントの表示を確かめて乗っ取りに気付いたときの1枚の手順を作る課題、家庭のもしものときの連絡先の一覧づくり、架空の店の机上の訓練づくりの、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">CHAPTER 24 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第24章のまとめと確認</h1>
+        <p class="article-hero__lead">第24章では、インシデントに気付いた後の組織としての対応を学びました。セキュリティインシデントとは何か、対応体制と役割分担、準備、検知と分析、封じ込め、根絶、復旧、証拠保全、関係部署・経営層への報告、顧客・取引先への連絡、公表と危機広報、再発防止、インシデント対応訓練、そしてプレイブックの作成です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch24-01.html"><span class="recap__no">24.1</span><span class="recap__title">セキュリティインシデントとは何か</span><span class="recap__text">害が差し迫っているものも含む。疑いの段階で宣言する。重さの段階で体制を決める。段階は行き来する。</span></a></li>
+            <li><a href="ch24-02.html"><span class="recap__no">24.2</span><span class="recap__title">対応体制と役割分担</span><span class="recap__text">一人で抱えない。指揮は手を動かす作業から離す。役割ごとに代わりの人。判断の種類ごとに決める人。</span></a></li>
+            <li><a href="ch24-03.html"><span class="recap__no">24.3</span><span class="recap__title">準備</span><span class="recap__text">夜中に手元で使えるか。連絡先は紙にも。乗っ取られた道具で相談しない。記録の様式を先に用意する。</span></a></li>
+            <li><a href="ch24-04.html"><span class="recap__no">24.4</span><span class="recap__title">検知と分析</span><span class="recap__text">本当か、続いているか、何に届くか。痕跡をたどり、タイムラインで空白を見る。事実と推測とわからないことを分ける。</span></a></li>
+            <li><a href="ch24-05.html"><span class="recap__no">24.5</span><span class="recap__title">封じ込め</span><span class="recap__text">効き目、業務、証拠を並べて選ぶ。続いているならまず止める。止めすぎない。取引先への早い警告も封じ込め。</span></a></li>
+            <li><a href="ch24-06.html"><span class="recap__no">24.6</span><span class="recap__title">根絶</span><span class="recap__text">足したものと通った弱点の両方を取り除く。消す前に書き出す。根本の原因は仕組みに探す。確かめきれなければ作り直す。</span></a></li>
+            <li><a href="ch24-07.html"><span class="recap__no">24.7</span><span class="recap__title">復旧</span><span class="recap__text">頼られているものから、侵入より前の材料で。つなぐ前に確かめ、段階的に戻し、見張る。閉じる条件を決める。</span></a></li>
+            <li><a href="ch24-08.html"><span class="recap__no">24.8</span><span class="recap__title">証拠保全</span><span class="recap__text">まず集め、分析は後で。消える前に延ばす。消えやすいものから。ハッシュ値と受け渡しの記録。取得は専門家に。</span></a></li>
+            <li><a href="ch24-09.html"><span class="recap__no">24.9</span><span class="recap__title">関係部署・経営層への報告</span><span class="recap__text">悪い知らせほど早く1枚で。決めてほしいことと期限を書く。速報は概ね3〜5日以内。起算点は知った時点。</span></a></li>
+            <li><a href="ch24-10.html"><span class="recap__no">24.10</span><span class="recap__title">顧客・取引先への連絡</span><span class="recap__text">相手ごとに目的が違う。二次被害の警告は急ぐ。登録済みの連絡先から、リンクを入れずに。言い切らない。</span></a></li>
+            <li><a href="ch24-11.html"><span class="recap__no">24.11</span><span class="recap__title">公表と危機広報</span><span class="recap__text">攻撃の技術の情報は早く共有、被害は確かめて公表。公表しない理由も記録。段階的に出し、話す人を決める。</span></a></li>
+            <li><a href="ch24-12.html"><span class="recap__no">24.12</span><span class="recap__title">再発防止</span><span class="recap__text">人を責めず仕組みを直す。どの区間に時間がかかったかを見る。対策に持ち主と期限と確かめ方を付ける。</span></a></li>
+            <li><a href="ch24-13.html"><span class="recap__no">24.13</span><span class="recap__title">インシデント対応訓練</span><span class="recap__text">机上の訓練と機能の訓練から。目的を絞り、状況を加え、経営層も参加する。見つかった穴は仕組みの穴。</span></a></li>
+            <li><a href="ch24-14.html"><span class="recap__no">24.14</span><span class="recap__title">プレイブックの作成</span><span class="recap__text">場面ごとに、誰が、何を、どの順で、どこで判断するか。短く、動詞と担当で書き、試して直し続ける。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>インシデントに気付いた後、被害を小さくし、事業を戻し、関係者の信頼を保つには、誰が、何を基準に判断し、どの順で動き、何を残し、誰にどう伝え、次にどう備えればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">締め出すことは対応の入口で、決めた体制と基準で、流れの全体をたどること</span>です（24.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表24-42　章の問いの部分ごとの答えと、あおば商事が決めたこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">誰が判断するか</th><td>役割と代わりの人を決めた対応チーム。判断の種類ごとに決める人を前もって決める</td><td>対応チーム（表24-6）、重さの段階（表24-3）、総務部長が業務を止める判断まで行える条件</td><td>24.1、24.2</td></tr>
+                <tr><th scope="row">何を基準に判断するか</th><td>重さの段階、業務と証拠への影響、確かめた事実と推測とわからないことの区別</td><td>インシデント対応の手引き 第1版（表24-10）、わかったこととわからないことの表</td><td>24.1、24.3、24.4</td></tr>
+                <tr><th scope="row">どの順で動くか</th><td>検知と分析、封じ込め、根絶、復旧を、新しいことがわかれば戻りながら進め、閉じる条件で閉じる</td><td>セッションの取り消し、アカウントの停止、規則の書き出しと削除、パスキーでの登録し直し、30日の見張り</td><td>24.4〜24.7</td></tr>
+                <tr><th scope="row">何を残すか</th><td>記録、メモリ、ディスク、メール、設定、対応の記録を、消える前に、消えやすいものから、変えずに残す</td><td>保全の一覧（表24-23）、見られる人を絞ったフォルダー、保管期限の対象からの除外</td><td>24.8</td></tr>
+                <tr><th scope="row">誰にどう伝えるか</th><td>経営層には1枚で早く、法令の報告は期限を守り、取引先には登録済みの連絡先で目的ごとに、公表は理由とともに判断する</td><td>8時30分の報告（表24-27）、速報と確報、26人への警告と18人への通知、Webサイトのお知らせ</td><td>24.9〜24.11</td></tr>
+                <tr><th scope="row">次にどう備えるか</th><td>個人を責めない振り返りで仕組みを直し、訓練で穴を見つけ、場面ごとのプレイブックを試して直し続ける</td><td>対策の一覧（表24-35）、年1回の机上の訓練と半年ごとの連絡網の訓練、プレイブックの一覧（表24-40）とPB-02</td><td>24.12〜24.14</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「相手は締め出したんだから、もう終わったことだ。取引先にわざわざ知らせたら、信用が落ちるだけじゃないか」と言いました。セッションを取り消し、アカウントを止めたことで、攻撃者の操作は止まりました。しかし、その時点では、攻撃者が何を見て、誰にメールを送ったのかを、まだ誰も確かめていませんでした。偽のメールを受け取った取引先の中には、すでにリンクを開いてパスワードを入れた人がいました。見積書に名前の載っていた取引先の担当者には、知らせる義務がありました。フィッシングで盗める認証の方式も、会社の端末以外からメールに入れる設定も、そのまま残っていました（24.4〜24.12）。</p>
+          <p><b>前もって決めた体制と基準で、事実を確かめながら、広がりを止め、原因と攻撃者が残した道を取り除き、安全を確かめて戻し、その間に手がかりを残し、知らせるべき相手に正確に早く伝え、振り返って仕組みを直し、訓練とプレイブックで次に備える</b>ことが、この章の答えです。インシデントレスポンスは、攻撃者を締め出す作業ではなく、会社として事態を収めて信頼を保つ一連の判断です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティインシデント</dt><dd>情報やシステムの機密性・完全性・可用性を実際に、または差し迫って危うくする出来事や、決まりへの違反。<span class="terms__ref"><a href="ch24-01.html#what">24.1</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>インシデントの重さ</dt><dd>業務と情報への影響、広がり、戻しやすさから決める段階。体制と連絡の速さを決める。知らせの重さとは別。<span class="terms__ref"><a href="ch24-01.html#level">24.1</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>CSIRT</dt><dd>インシデントのときに、社内外の関係者をまとめて対応を指揮する組織や役割。外部と組み合わせる形もある。<span class="terms__ref"><a href="ch24-02.html#csirt">24.2</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>別の経路での連絡</dt><dd>攻撃者に読まれているかもしれない仕組みを使わず、電話などの別の手段で連絡すること。<span class="terms__ref"><a href="ch24-03.html#channel">24.3</a></span></dd></div>
+            <div class="terms__item"><dt>タイムライン</dt><dd>わかった出来事を、時刻の基準をそろえて時刻の順に並べたもの。空白と矛盾が見える。<span class="terms__ref"><a href="ch24-04.html#scope">24.4</a> → 第25章</span></dd></div>
+            <div class="terms__item"><dt>封じ込め</dt><dd>被害がこれ以上広がらないように、攻撃者の操作やマルウェアの広がりを止めること。短期と長期がある。<span class="terms__ref"><a href="ch24-05.html#what">24.5</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>根絶</dt><dd>インシデントの原因と、攻撃者が残したマルウェア、仕掛け、アカウント、設定を取り除くこと。<span class="terms__ref"><a href="ch24-06.html#what">24.6</a> → 第25章</span></dd></div>
+            <div class="terms__item"><dt>居座りの仕掛け</dt><dd>締め出されても戻れるように、攻撃者が残す別の道や自動で動く仕組み。<span class="terms__ref"><a href="ch24-06.html#persist">24.6</a> → 第26章</span></dd></div>
+            <div class="terms__item"><dt>復旧</dt><dd>止めたシステムと業務を、安全を確かめたうえで、ふだんの状態に戻すこと。侵入より前の時点の材料を使う。<span class="terms__ref"><a href="ch24-07.html#order">24.7</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>証拠保全</dt><dd>インシデントの手がかりを、後から使えるように変えずに残すこと。消えやすいものから集める。<span class="terms__ref"><a href="ch24-08.html#why">24.8</a> → 第25章</span></dd></div>
+            <div class="terms__item"><dt>漏えい等報告</dt><dd>報告の対象の事態で、個人情報保護委員会へ速報（概ね3〜5日以内）と確報（30日、または60日以内）を出すこと。<span class="terms__ref"><a href="ch24-09.html#external">24.9</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>二次被害の防止</dt><dd>最初の被害から広がる被害を防ぐため、影響を受けるおそれのある相手に早く知らせ、行動を頼むこと。<span class="terms__ref"><a href="ch24-10.html#who">24.10</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>情報共有と被害の公表</dt><dd>専門の組織と非公開で攻撃の技術の情報を交換することと、関係者に広く被害と対応を知らせること。<span class="terms__ref"><a href="ch24-11.html#share">24.11</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>机上の訓練</dt><dd>架空の場面を使い、誰が何をするかを話し合って、手順の穴を見つける訓練。実際の環境には触れない。<span class="terms__ref"><a href="ch24-13.html#kinds">24.13</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>プレイブック</dt><dd>インシデントの場面ごとに、誰が、何を、どの順で行い、どこで判断するかを決めた手順。<span class="terms__ref"><a href="ch24-14.html#what">24.14</a> → 第32章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第24章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">インシデント対応の段階を、ふつう進む順に並べたものとして、最も適切なものはどれですか。<br>① 根絶　② 検知と分析　③ 復旧　④ 封じ込め</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>② → ① → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　気付いて確かめ、広がりを止め、原因を取り除き、安全を確かめて戻します。新しいことがわかれば、前の段階に戻ります。<a href="ch24-01.html#flow">→ 24.1</a>・<a href="ch24-05.html#what">24.5を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">社員のメールアカウントの乗っ取りが疑われるときは、対応の打ち合わせや取引先への連絡を、乗っ取られたかもしれないメールではなく、電話や登録済みの連絡先などの別の経路で行う。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　乗っ取られたかもしれない道具で相談すると、攻撃者に読まれます。取引先には、届いたメールへの返信ではなく、登録済みの連絡先から連絡します。<a href="ch24-03.html#channel">→ 24.3</a>・<a href="ch24-10.html#how">24.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">乗っ取られたメールアカウントのパスワードを変えた後に、根絶として確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>パスワードを変えたので、ほかに確かめることはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社員全員のアカウントを、理由を確かめずに止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>受信箱の規則、転送、委任、追加された認証の方式、連携アプリ、登録された端末を確かめ、消す前に書き出す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　攻撃者が残した道は、パスワードを変えても残ることがあります。消す前に中身を書き出して、証拠として残します。<a href="ch24-06.html#persist">→ 24.6</a>・<a href="ch24-08.html#what">24.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ある会社の担当者が金曜日の夜に、不正アクセスによる個人データの漏えいのおそれに気付きました。個人情報保護委員会への報告の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>漏えいが確定するまで、報告の準備を始めない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>担当者が知った時点を起算点として、速報は概ね3〜5日以内、確報は60日以内を目安に準備する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本人の数が1,000人以下なら、どの場合も報告は要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　法人の場合は、いずれかの部署が知った時点が起算点です。不正の目的をもって行われたおそれのある漏えい等は、本人の数にかかわらず報告の対象になり得て、確報は60日以内です。<a href="ch24-09.html#external">→ 24.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">インシデントの振り返りの会の進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>人を責めず、何がうまく働き、何が働かなかったかを確かめ、対策に持ち主と期限と確かめ方を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>だまされた社員に、注意が足りなかった点を報告させる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>対策は「社員に注意を呼びかける」だけにして、すぐに終える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　責めると、次から本当のことが話されず、報告も遅れます。根本の原因に届く対策を、少なくとも一つ入れます。<a href="ch24-12.html#review">→ 24.12</a>・<a href="ch24-06.html#cause">24.6を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長が「相手は締め出したんだから、もう終わったことだ。取引先にわざわざ知らせたら、信用が落ちるだけじゃないか」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>社長の言うとおりで、セッションを取り消したので、記録を残さずに終えてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>取引先には、調査がすべて終わってから、1年後にまとめて知らせればよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>締め出したのは入口で、何を見られ誰に送られたかを確かめ、取引先に早く警告し、法令の報告を行い、残った弱点を直す必要がある。知らせずに後で知られるほうが、失う信用は大きい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　偽のメールを受け取った取引先の中には、リンクを開いてパスワードを入れた人がいました。インシデントレスポンスは、会社として事態を収めて信頼を保つ一連の判断です。<a href="ch24-01.html#aoba">→ 24.1</a>・<a href="ch24-05.html#outside">24.5</a>・<a href="ch24-10.html#aoba">24.10を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のアカウントの表示</b>と、<b>紙の上の手順づくり</b>、<b>机上の架空の店</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。設定の変更、記録や規則の削除、アカウントの停止、ほかの人のアカウントや会社のシステムの確認は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>課題1は、自分が持ち主で、自分で管理している個人のメールアカウントだけで行ってください。家族のアカウントは、本人が自分で確かめます。会社のアカウントでは行わず、気になることがあれば情報システム担当者に相談してください。画面には、ログインした場所や端末の名前、連携アプリの名前が出ます。写しを人に見せたり、SNSに載せたりしないでください。見覚えのない記録があっても、慌てて設定を変える前に、サービスの公式のヘルプで手順を確かめてください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のアカウントの表示を確かめ、乗っ取りに気付いたときの1枚を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>乗っ取りのときに攻撃者が道を残しやすい場所が、自分のアカウントのどこに表示されるかを確かめ、気付いたときに何をどの順で行うかを1枚にまとめる（24.5、24.6、24.14）</dd>
+              <dt>対象</dt><dd>自分が管理する個人のメールアカウントの、設定とセキュリティの画面。表示だけを行う</dd>
+              <dt>手順</dt><dd>①サービスの公式のヘルプで、ログインの履歴、ログイン中の端末、連携しているアプリ、受信の規則（フィルター）、転送の設定を見る場所を確かめる　②それぞれの画面を開き、何が表示されるかを書き出す（端末の名前やアプリの名前そのものは書かなくてよい）　③表24-17のメールとIDの行と見比べ、自分のアカウントで見られなかった場所があれば書く　④「乗っ取りに気付いたら」の1枚を作る。表24-39の項目のうち、きっかけ、最初にすること（別の端末から、どの順で何をするか）、確かめること、伝える相手（家族、メールを送ったおそれのある相手）、相談先を書く</dd>
+              <dt>確認すること</dt><dd>パスワードの変更だけでは残る道がどこにあるかを、自分の画面で確かめられたか。1枚の最初にすることが、乗っ取られたかもしれない端末ではなく、別の端末で行う手順になっているか。この課題では、設定を変えず、規則や連携を消さない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>家庭の「もしものときの連絡先」を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>インシデントの準備で、連絡先を、システムが使えなくても見られる形で持つ大切さを、家庭の規模で体験する（24.3）</dd>
+              <dt>対象</dt><dd>紙と筆記用具。公的な機関と、自分が使うサービスの公式のWebサイト</dd>
+              <dt>手順</dt><dd>①警察庁の「サイバー事案に関する相談・通報窓口」のページで、個人が使える窓口（オンラインの受付、警察相談専用電話など）と、警察以外の相談先として紹介されている窓口を確かめて書き出す　②よく使うサービス（メール、ネットの銀行、買い物のサイトなど）について、公式のWebサイトで、アカウントの乗っ取りや不正な利用のときの連絡先や手続きのページを確かめ、場所を書く（パスワードは書かない）　③家族と、もしものときに、誰が誰に、どの方法で連絡するかを決めて書く　④紙を決めた場所に保管し、見直す時期を書く</dd>
+              <dt>確認すること</dt><dd>連絡先を、検索結果の広告や届いたメールのリンクからではなく、公式のページで確かめたか。紙の連絡先に、パスワードや回復のコードを書いていないか。スマートフォンが使えないときにも、紙を見て連絡できるか。この課題では、窓口に試しに電話をかけない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の店の机上の訓練を作り、一度やってみる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>机上の訓練の目的、シナリオ、状況の追加、評価の観点、振り返りを組み立て、話し合いで穴を見つける体験をする（24.13、24.12）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員8名の架空の花屋。注文はクラウドの予約サービスで受け、店長のメールアカウントで取引先の農家とやり取りしているとする。家族や友人に参加してもらうか、一人で役を順に考える</dd>
+              <dt>手順</dt><dd>①目的を一つ決める（例：店長のメールが乗っ取られたとき、取引先にいつ知らせるか）　②場面を書く（例：金曜日の夜、店長のスマートフォンに、承認していないログインの通知が届く）　③状況の追加のカードを三つ書く（例：翌朝、農家から「振込先が変わったというメールが来た」と電話がある）　④役（店長、店員、記録の係）を決め、カードを一枚ずつ出して、誰が何をするかを話し合い、記録の係が時刻と決めたことを書く　⑤終わった直後に、見つかった穴を一覧にし、持ち主と期限を付ける</dd>
+              <dt>確認すること</dt><dd>見つかった穴を、参加した人の失敗ではなく、手順の穴として書けたか。穴の中に、連絡先、判断する人、連絡の経路に関するものがあったか。この課題では、実在の店やサービスの名前を使わず、本物のアカウントやシステムには触れない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第25章　デジタルフォレンジック</p>
+            <p>第24章では、インシデントに気付いてから閉じるまでの流れを学び、その間ずっと、手がかりを変えずに残すことを続けました。24.8では、残す目的と順番の基本を学びましたが、メモリやディスクの写しの取り方、証拠が変わっていないことの示し方、記録から何が起きたかをたどる方法は、専門の技術です。</p>
+            <p>第25章では、デジタルフォレンジックとは何か、証拠の完全性、Chain of Custody、ディスクイメージの取得、メモリフォレンジック、ネットワークフォレンジック、ログ分析、タイムライン分析、マルウェア解析との連携、調査報告書の作成、法務・警察との連携を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「サイバー事案に関する相談・通報窓口」（警察庁、2026年12月9日確認、https://www.npa.go.jp/bureau/cyber/soudan.html）：実践課題2で使うページ。個人向けのオンラインの受付の窓口、警察相談専用電話（#9110）、警察以外の相談先の紹介。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。サービスやOSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-14.html"><small>PREV</small>24.14 プレイブックの作成</a>
+          <a class="next" href="ch25-index.html"><small>NEXT</small>第25章 デジタルフォレンジック</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.3 SQLインジェクション | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="入力した値がデータベースへの命令の一部として働いてしまうSQLインジェクションの仕組み、起こりうる被害、命令と値を分けて渡す根本的な対策と、権限やエラー表示などの保険的な対策、記録に残る手がかりを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.3 SQLインジェクション</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.3</span>
+        </div>
+        <h1 class="article-hero__title">SQLインジェクション</h1>
+        <p class="article-hero__lead">4.6では、利用者の入力をそのままつなげてSQLを組み立てると、入力した文字がSQLの命令として働いてしまうことがあると学びました。この節では、その問題を突くSQLインジェクションの仕組みと被害を学び、なぜ「命令と値を分けて渡す」ことが根本的な対策になるのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">値が、命令の一部になってしまう</a></li>
+            <li><a href="#impact">起こりうる被害</a></li>
+            <li><a href="#defend">命令と値を分けて渡す</a></li>
+            <li><a href="#logs">記録に残る手がかり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">値が、命令の一部になってしまう</h2></div>
+        <div class="article-content">
+          <p>Webアプリは、データベースに読み書きを頼むとき、SQLという言語で命令を書きます（<a href="ch04-06.html#rdb">4.6</a>）。製品検索の画面なら、入力された言葉を使って、次のような命令を作ります。</p>
+          <pre class="code"><code><span class="cmt"># 入力された言葉を、命令の文字列にそのままつなげて作る（よくない作り）</span>
+SELECT name, price FROM products WHERE name LIKE '%<span class="cmt">（ここに入力された言葉がそのまま入る）</span>%'</code></pre>
+          <p>この作りでは、入力された言葉が、命令の文字列の途中に、そのまま埋め込まれます。入力に引用符などの記号が含まれていると、データベースは、どこまでが言葉でどこからが命令なのかを、入力の内容によって読み違えます。その結果、攻撃者が入力欄に書いた文字が、条件を書き換えたり、別の表を読む命令を付け足したりする「命令」として働きます。これを<strong>SQLインジェクション</strong>と呼びます。インジェクションは「注入」という意味です。</p>
+          <p>OWASPのSQLインジェクションの手引きは、信頼できない値が問い合わせのSQLの文法の一部になり、問い合わせの意味を変えてしまう攻撃と説明しています。値は、画面の入力欄だけでなく、URLのパラメーター、Cookie、APIの項目、別のサービスから受け取ったデータ、すでにデータベースに保存されていた値からも届きます（表12-1）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">起こりうる被害</h2></div>
+        <div class="article-content">
+          <p>SQLインジェクションでできることは、Webアプリが使っているデータベースのアカウントの権限と、データベースの機能によって決まります。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-6　SQLインジェクションで起こりうる被害</caption>
+          <thead><tr><th scope="col">損なわれる性質</th><th scope="col">起こりうること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">機密性</th><td>画面には出ない表（顧客、会員、パスワードの保存値など）をまとめて読み出される</td></tr>
+          <tr><th scope="row">完全性</th><td>価格や在庫、注文の内容を書き換えられる。ページに表示する内容を書き換えられ、改ざんに使われる</td></tr>
+          <tr><th scope="row">可用性</th><td>データを削除される。重い問い合わせで、データベースが応答しなくなる</td></tr>
+          <tr><th scope="row">その先</th><td>データベースの機能と権限によっては、サーバーのファイルを読み書きしたり、OSのコマンドを動かしたりされる</td></tr>
+          </tbody></table></div>
+          <p>ログインの画面で起これば、パスワードを知らないまま、ログインの確認そのものを通り抜けられることもあります。<span class="marker">一つの検索欄の誤りが、データベース全体の問題になる</span>のが、SQLインジェクションの怖さです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>画面に表示しているのは製品の名前と価格だけなので、検索欄が狙われても、ほかの情報は漏れない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>漏れる範囲は、画面ではなく、データベースのアカウントが読める範囲で決まります。同じデータベースに顧客や問い合わせの表があれば、それも読み出されるおそれがあります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">命令と値を分けて渡す</h2></div>
+        <div class="article-content">
+          <p>根本的な対策は、<span class="marker">命令の形を先に決め、値は後から「値」としてだけ渡す</span>ことです。この書き方を、<strong>プレースホルダー</strong>（値を入れる場所の印）を使った問い合わせ、またはパラメーター化された問い合わせと呼びます。</p>
+          <pre class="code"><code><span class="cmt"># 命令の形を先に決める。? は値を入れる場所の印</span>
+SELECT name, price FROM products WHERE name LIKE ?
+<span class="cmt"># 入力された言葉は、データベースの仕組みを通して、? に「値」として渡す</span></code></pre>
+          <p>この書き方では、入力にどんな記号が含まれていても、データベースはそれを検索する言葉としてだけ扱い、命令として読みません。OWASPの手引きは、SQLの形と値を分けて定め、データベースの仕組みを通じて値を渡すこと、並べ替えの項目や表の名前のように値として渡せない部分は、アプリケーション側で用意した選択肢から選ぶことを求めています。IPAの「安全なウェブサイトの作り方」も、プレースホルダーでSQLを組み立てることを根本的解決としています。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-7　SQLインジェクションへの対策</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">対策</th><th scope="col">役割</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">根本的な対策</th><td>プレースホルダーを使い、命令と値を分けて渡す</td><td>値が命令として働く原因をなくす</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>並べ替えの項目など値として渡せない部分は、用意した選択肢から選ぶ</td><td>外から届いた文字を命令に入れない</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>Webアプリが使うデータベースのアカウントの権限を、必要な表の必要な操作だけに絞る（<a href="ch04-06.html#protect">4.6</a>）</td><td>読まれる範囲、書き換えられる範囲を小さくする</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>データベースのエラーの詳しい内容を、画面に表示しない</td><td>表の名前などの手がかりを与えない</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>入力値検証（12.2）、WAF（第15章）、記録を残して見る</td><td>明らかな攻撃を止める。気付けるようにする</td></tr>
+          </tbody></table></div>
+          <p>プレースホルダーは、SQLの命令になることを防ぐ仕組みです。取り出したデータを、その利用者が見てよいかどうかは決めません。権限の確認は、別に必要です（12.9）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="logs" aria-labelledby="h-logs">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-logs">記録に残る手がかり</h2></div>
+        <div class="article-content">
+          <p>SQLインジェクションを探す攻撃は、自動の道具で、多くのWebサイトに向けて行われています。Webサーバーのアクセスログ（<a href="ch04-02.html#response">4.2</a>）には、次のような手がかりが残ることがあります。</p>
+          <ul class="dot-list">
+          <li>検索の言葉やパラメーターに、引用符やSQLの言葉を含むリクエストが、短い時間に繰り返されている</li>
+          <li>同じ送り主から、500（サーバー内部のエラー）の応答が続いている</li>
+          <li>いつもより、応答の大きさが大きいリクエストや、応答に時間のかかるリクエストがある</li>
+          </ul>
+          <p>記録に試行が残っていても、それだけで侵入されたとは限りません。<span class="marker">試行があったことと、成功したことは分けて確かめます</span>。データベースの記録や、応答の内容まで確かめる必要があるときは、Webアプリを運用する会社や、相談先のセキュリティ会社と一緒に調べます。ログの分析は第23章、侵害の調査は第24章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">製品検索に届いていた、見慣れない言葉</p>
+          <p>リニューアルの打ち合わせで、制作会社は、今のWebサイトのアクセスログを共有しました。製品検索のパラメーターに、引用符やSQLの言葉を含むリクエストが、この1か月で数百件ありました。海外のいくつものIPアドレスから、同じ形で届いていました。</p>
+          <p>制作会社は、今の製品検索がプレースホルダーを使っていること、検索に使うデータベースのアカウントは製品の表を読むことしかできないこと、データベースのエラーは画面に出していないことを確かめ、エラーの記録にも成功を示すものはないと報告しました。情報システム担当者は、記録の試行を「自動で探しに来ている」と受け止め、新しいサイトでも、マイページや見積もり依頼の機能を含むすべての問い合わせで、同じ作りにするよう求めました。また、問い合わせや見積もりのデータを入れる表と、製品の表とで、使うアカウントを分けることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SQLインジェクションは、外から届いた値が、データベースへの命令の一部として働いてしまう問題を突く攻撃である</li>
+            <li>被害は画面ではなく、データベースのアカウントが読み書きできる範囲で決まる</li>
+            <li>根本的な対策は、プレースホルダーを使い、命令の形と値を分けて渡すこと</li>
+            <li>アカウントの権限を絞る、エラーの詳しい内容を出さない、記録を見るといった保険的な対策を重ねる</li>
+            <li>記録に試行が残っていても、成功したかどうかは分けて確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SQLインジェクション<small>SQL Injection</small></dt><dd>外から届いた値が、データベースへの命令の一部として働いてしまう問題を突く攻撃。<span class="terms__ref">→ 第20章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>インジェクション<small>Injection</small></dt><dd>外から届いた値が、渡す先で命令として解釈されてしまう問題の総称。</dd></div>
+            <div class="terms__item"><dt>プレースホルダー<small>Placeholder</small></dt><dd>命令の中の、値を入れる場所の印。値は後から値としてだけ渡す。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パラメーター化された問い合わせ<small>Parameterized Query</small></dt><dd>命令の形と値を分けて、データベースに渡す問い合わせの書き方。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SQLインジェクションの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>外から届いた値が、データベースへの命令の一部として働いてしまう問題を突く攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>データベースのサーバーに、大量の通信を送って止める攻撃</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>データベースの管理者のパスワードを、総当たりで試す攻撃</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　入力が命令の文字列にそのまま埋め込まれると、データベースは値と命令を読み違えます。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検索の画面に製品の名前と価格しか表示していなければ、SQLインジェクションで漏れる情報も製品の名前と価格に限られる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　漏れる範囲は、データベースのアカウントが読める範囲で決まります。<a href="#impact">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SQLインジェクションへの根本的な対策はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>WAFを導入する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>データベースのエラーを画面に表示しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>プレースホルダーを使い、命令の形と値を分けて渡す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　WAFやエラーを出さないことは、保険的な対策です。原因をなくすのは、命令と値を分けることです。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">アクセスログに、SQLの言葉を含む検索のリクエストが多数残っていました。最も適切な受け止め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>記録に残っているので、データはすでに盗まれたと判断し、すぐに公表する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>試行があったことと成功したことを分け、作りや権限、エラーの記録などで成功の跡がないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自動の攻撃なので、記録は確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　公開されたサイトには、自動の試行が届きます。試行と成功は分けて確かめます。<a href="#logs">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>プレースホルダーの使い方と、データベースの安全な呼び出し方：第20章「安全な設計と開発」</li>
+              <li>アクセスログの分析：第23章「ログ管理とセキュリティ監視」</li>
+              <li>許可を得たWebアプリの診断：第28章「脆弱性診断」</li>
+            </ul>
+            <p>次の節では、値を渡す先がHTMLのページである場合の攻撃、クロスサイトスクリプティングを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SQL Injection Prevention Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html）：SQLインジェクションの定義、値が届く場所、起こりうる影響、SQLの形と値を分けること、表や項目の名前は用意した選択肢から選ぶこと、パラメーターの結び付けは権限を決めないこと</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版 1.1 SQLインジェクション（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：プレースホルダーによる根本的解決、エラーメッセージを表示しないこと、権限の設定</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-02.html"><small>PREV</small>12.2 入力値検証の重要性</a>
+          <a class="next" href="ch12-04.html"><small>NEXT</small>12.4 クロスサイトスクリプティング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

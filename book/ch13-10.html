@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.10 脆弱性の優先順位付け | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="すべての脆弱性を同じ速さで直せない中で、CVSSの深刻度だけでなく、CISAのKEVによる悪用の状況、EPSSによる悪用の見込み、自動で悪用できるか、外から届くか、資産の重要さを組み合わせて、何から、いつまでに直すかを決める方法を、SSVCと米国のBOD 26-04の考え方とともに学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.10 脆弱性の優先順位付け</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.10</span>
+        </div>
+        <h1 class="article-hero__title">脆弱性の優先順位付け</h1>
+        <p class="article-hero__lead">この章の導入で、社長は「点数の高い順に直していけばいい」と言いました。13.6で学んだように、CVSSの点数は深刻度の目安で、自社にとってのリスクそのものではありません。この節では、限られた人と時間で、何から、いつまでに直すかを決めるための材料と考え方を学び、あおば商事の優先順位の決まりを作ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">すべてを、同じ速さでは直せない</a></li>
+            <li><a href="#signals">判断に使う材料</a></li>
+            <li><a href="#methods">判断の手順を決めておく</a></li>
+            <li><a href="#rule">自社の優先順位の決まりを作る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">すべてを、同じ速さでは直せない</h2></div>
+        <div class="article-content">
+          <p>公表される脆弱性の数は、とても多くなっています。たとえば、MITREの「CWE Top 25」の2025年版は、39,080件のCVEの記録を分析しています（13.6）。一つの会社が使う製品に関係するものだけでも、毎月、多くの知らせが届きます。</p>
+          <p>一方で、修正を当てるには、試す時間、止める時間、委託先の作業が必要です。すべてを「すぐに」直そうとすると、本当に急ぐものが、ほかの作業に埋もれます。<span class="marker">優先順位を付けることは、後回しにするものを決めることではなく、急ぐものを確実に急ぐための仕組み</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="signals" aria-labelledby="h-signals">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signals">判断に使う材料</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表13-21　優先順位の判断に使う材料</caption>
+          <thead><tr><th scope="col">材料</th><th scope="col">答える問い</th><th scope="col">主な情報源</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">深刻度</th><td>突かれると、どれくらいの影響があるか。どこから、どんな条件で突けるか</td><td>CVSSの基本値とベクトル（13.6）</td></tr>
+          <tr><th scope="row">悪用の状況</th><td>実際に攻撃されているか</td><td>CISAのKEV、提供元やJPCERT/CCの「悪用を確認」の記載（13.7）</td></tr>
+          <tr><th scope="row">悪用の見込み</th><td>これから攻撃されそうか</td><td>EPSS、PoCの公開（13.8）</td></tr>
+          <tr><th scope="row">自動で悪用できるか</th><td>攻撃者が、多くの相手に自動で突けるか</td><td>SSVCの判断の情報、CVSS v4.0の補足の指標</td></tr>
+          <tr><th scope="row">外から届くか</th><td>インターネットから、その機器や機能に届くか</td><td>自社の一覧（13.1）、攻撃対象領域の一覧（表9-13）</td></tr>
+          <tr><th scope="row">資産の重要さ</th><td>止まったり漏れたりすると、業務や顧客にどれくらい影響するか。その先にどこへつながっているか</td><td>情報資産の台帳（1.2）、リスクの評価（第31章）</td></tr>
+          <tr><th scope="row">補う対策</th><td>届く範囲の制限、機能の停止などで、すでに突かれにくくなっているか</td><td>自社の設定（13.3）</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">KEV：悪用が確認された脆弱性の一覧</h3>
+          <p><strong>KEV</strong>（Known Exploited Vulnerabilities）カタログは、米国のCISAが管理する、実際に悪用が確認された脆弱性の一覧です。一覧に加えるには、CVEの番号があること、悪用の証拠があること、はっきりした対策の方法があること、が必要とされています。CISAは、すべての組織に、KEVの脆弱性の修正を優先するよう勧めています。KEVには、CVSSの点数が「Critical」でない脆弱性も含まれます。</p>
+          <h3 class="article-h3">EPSS：これから悪用される見込み</h3>
+          <p><strong>EPSS</strong>（Exploit Prediction Scoring System）は、FIRSTが管理する、公表されたCVEが今後30日の間に実際に悪用される確率を、データと機械学習で見積もる仕組みです。すべてのCVEについて、0から1の確率を毎日公開しています。KEVが「すでに悪用されたか」を表すのに対し、EPSSは「これから悪用されそうか」の見込みを表します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">判断の手順を決めておく</h2></div>
+        <div class="article-content">
+          <p>材料を毎回ばらばらに考えると、判断に時間がかかり、人によって結果が変わります。そこで、材料の組み合わせから、決まった手順で結論を出す方法が使われています。</p>
+          <ul class="dot-list">
+          <li><b>SSVC</b>（Stakeholder-Specific Vulnerability Categorization）：CISAが、カーネギーメロン大学のSEIと作った判断の手順です。悪用の状況、自動で悪用できるか、技術的な影響（一部か、全体を乗っ取られるか）、業務や人々への影響を順にたどり、「見守る」から「すぐに対応する」までの四つの結論（Track、Track*、Attend、Act）を出します。NVDは2026年6月から、CISAが提供するSSVCの情報も載せています</li>
+          <li><b>米国の連邦機関の新しい指示</b>：CISAは、2026年6月10日に、米国の連邦の行政機関に向けた拘束力のある指示「BOD 26-04：リスクに基づくセキュリティ更新の優先順位付け」を出しました。修正の期限を、インターネットに公開されているか、KEVに載っているか、自動で悪用できるか、技術的な影響の四つで決める考え方です。これまでのKEVの指示（BOD 22-01）などを置き換えるものと報じられています</li>
+          </ul>
+          <p>BOD 26-04は米国の連邦機関に向けたものですが、<span class="marker">深刻度の点数だけで期限を決めず、外から届くか、実際に悪用されているかを重く見る</span>という方向は、日本の会社にも参考になります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>CVSSの点数が低い脆弱性は、ずっと後回しにしてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>点数が中程度でも、実際に悪用されていて、インターネットから届く機器にあれば、最も急ぐべきものになります。権限昇格の脆弱性のように、組み合わせで使われるものもあります（13.8）。後回しにするものも、次の定期の更新で当てる、などの期限を決めて記録します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rule" aria-labelledby="h-rule">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rule">自社の優先順位の決まりを作る</h2></div>
+        <div class="article-content">
+          <p>判断の手順は、自社の人と時間、委託先との取り決めに合わせて決めます。次の表は、あおば商事が決めた例です。期限の日数は、あおば商事が自社の体制に合わせて決めたもので、どの会社にも当てはまる基準ではありません。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-22　あおば商事の優先順位の決まり（例）</caption>
+          <thead><tr><th scope="col">優先度</th><th scope="col">条件</th><th scope="col">期限と対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最優先</th><td>悪用が確認されている（KEVや提供元の記載）、かつ、インターネットから届く</td><td>回避策はその日のうちに。修正は数日以内（11.9の取り決め）。当てた後に侵害を確かめる</td></tr>
+          <tr><th scope="row">高</th><td>悪用が確認されているが社内からしか届かない。または、悪用は未確認だが、インターネットから届き、ログインなしで命令を実行できる</td><td>2週間以内。回避策があれば先に当てる</td></tr>
+          <tr><th scope="row">中</th><td>上のどちらにも当たらないもの</td><td>次の定期の更新（13.9）</td></tr>
+          <tr><th scope="row">なくす</th><td>使っていない製品や機能にある脆弱性</td><td>更新より先に、止める、削除することを検討する（9.7）</td></tr>
+          </tbody></table></div>
+          <p>表のどこに当てはまるかを決めた理由は、確認票（表13-17）に書いておきます。悪用の状況は変わるため、知らせが更新されたら、優先度も見直します。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「点数の高い順」ではなく、「急ぐ順」に</p>
+          <p>情報システム担当者は、この章の導入で届いた知らせ（説明のための架空の例）に、表13-22を当てはめました。</p>
+          <p><b>VPN装置の脆弱性</b>は、CVSSの基本値は7.5でしたが、提供元が悪用を確認し、KEVにも加えられていました。VPN装置はインターネットから届きます。最優先と判断し、導入業者が知らせの翌日に修正を当て、提供元の確認の手順で、侵害の跡がないことを確かめました。</p>
+          <p><b>Webサイトの管理画面の追加機能の脆弱性</b>は、基本値が9.8でしたが、その追加機能は、以前のキャンペーンで使った後、無効にしたまま残っていたものでした。悪用は未確認でした。担当者は「なくす」に当たると判断し、制作会社に、追加機能そのものを削除してもらいました。</p>
+          <p><b>複合機のファームウェアの脆弱性</b>は、基本値が中程度で、社内のネットワークからしか届かず、悪用も未確認でした。「中」と判断し、保守の業者の次の点検の日に更新することにしました。</p>
+          <p>担当者は、三つの判断を確認票にまとめて社長に説明しました。社長は、「点数だけ見ていたら、本当に急ぐものを後回しにするところだった」と言い、表13-22を会社の決まりとして承認しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>すべての脆弱性を同じ速さでは直せない。優先順位は、急ぐものを確実に急ぐための仕組みである</li>
+            <li>判断の材料は、深刻度、悪用の状況、悪用の見込み、自動で悪用できるか、外から届くか、資産の重要さ、補う対策である</li>
+            <li>KEVは実際に悪用が確認された脆弱性の一覧、EPSSは今後30日の間に悪用される確率の見積もりで、CVSSと役割が違う</li>
+            <li>SSVCや米国のBOD 26-04のように、外から届くか、悪用されているかを重く見て、決まった手順で期限を決める考え方が広がっている</li>
+            <li>自社の体制に合わせた優先順位の決まりを作り、判断の理由を記録し、状況が変わったら見直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>KEV<small>Known Exploited Vulnerabilities</small></dt><dd>米国のCISAが管理する、実際に悪用が確認された脆弱性の一覧。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>EPSS<small>Exploit Prediction Scoring System</small></dt><dd>公表されたCVEが今後30日の間に悪用される確率を見積もる、FIRSTの仕組み。</dd></div>
+            <div class="terms__item"><dt>SSVC<small>Stakeholder-Specific Vulnerability Categorization</small></dt><dd>悪用の状況、自動で悪用できるか、影響などを順にたどり、対応の結論を出す判断の手順。</dd></div>
+            <div class="terms__item"><dt>優先順位の決まり</dt><dd>自社の体制に合わせて、条件ごとに修正の期限と対応を決めたもの。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">KEVの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>今後30日の間に悪用される確率を見積もる仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>米国のCISAが管理する、実際に悪用が確認された脆弱性の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>脆弱性の弱点の種類の一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　AはEPSS、CはCWEの説明です。<a href="#signals">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">CVSSの点数が「Critical」でない脆弱性は、KEVには載らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　KEVは、点数ではなく、実際に悪用されたかで選ばれます。<a href="#signals">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">米国のBOD 26-04が、修正の期限を決めるために使う材料として、正しい組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>インターネットに公開されているか、KEVに載っているか、自動で悪用できるか、技術的な影響</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>製品の価格、提供元の国、製品の発売年、利用者の人数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>CVSSの基本値だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　深刻度の点数だけでなく、外から届くか、悪用されているかを重く見ます。<a href="#methods">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">次の三つの脆弱性の知らせが届きました。表13-22に従うと、最も急ぐべきものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>基本値9.8で、使っていない機能にあり、悪用は未確認</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>基本値6.5で、社内からしか届かない機器にあり、悪用は未確認</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>基本値7.5で、インターネットから届くVPN装置にあり、提供元が悪用を確認している</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　悪用が確認され、インターネットから届くものが最優先です。使っていない機能は、なくすことを検討します。<a href="#rule">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">使っていない追加機能に、深刻度の高い脆弱性が見つかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>使っていないので、何もせず記録も残さない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>修正の版を当て、追加機能は残しておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>更新より先に、追加機能そのものを止めるか削除することを検討し、判断を記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　なくしたものは、もう守る必要がありません（9.7）。<a href="#rule">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>リスクの評価と、受け入れの判断：第31章「リスクマネジメント」</li>
+              <li>悪用の情報を検知に使う：第23章「ログ管理とセキュリティ監視」</li>
+              <li>診断の結果の優先順位：第28章「脆弱性診断」</li>
+            </ul>
+            <p>優先順位を決めて修正を当てても、それまでの間に攻撃者は動いています。次の節では、脆弱性が実際に悪用されるまでの流れを、時間と攻撃者の行動の両方から見ていきます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「2025 CWE Top 25 Most Dangerous Software Weaknesses」（MITRE、2026年12月7日確認、https://cwe.mitre.org/top25/）：39,080件のCVEの記録</li>
+            <li>「Reducing the Significant Risk of Known Exploited Vulnerabilities」（CISA、2026年12月7日確認、https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities）：KEVを優先順位付けの材料として使うこと</li>
+            <li>「CISA Adds Two Known Exploited Vulnerabilities to Catalog」（CISA、2026年11月23日・11月30日、https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog）：KEVに加える条件（CVEの番号、悪用の証拠、はっきりした対策）、BOD 26-04は連邦機関向けだが、すべての組織にKEVの修正の優先を勧めること</li>
+            <li>「kev-data」README（CISA、2026年12月7日確認、https://github.com/cisagov/kev-data）：KEVがCISAによって管理され、BOD 26-04を根拠にしていること</li>
+            <li>「Exploit Prediction Scoring System (EPSS)」（FIRST.Org, Inc.、2026年12月7日確認、https://www.first.org/epss/）：今後30日の間に悪用される確率、0から1の値を毎日公開すること</li>
+            <li>「Stakeholder-Specific Vulnerability Categorization (SSVC)」（CISA、https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc）と「CISA Stakeholder-Specific Vulnerability Categorization Guide」（CISA、2022年11月）：SEIとの開発、判断の要素とTrack、Track*、Attend、Actの結論</li>
+            <li>「National Vulnerability Database」news updates（NIST、2026年6月17日の更新、https://www.nist.gov/itl/nvd）：NVDがCISA-ADPのSSVCの情報を載せたこと</li>
+            <li>「FedRAMP Response to CISA BOD 26-04 (Prioritizing Security Updates Based on Risk)」（FedRAMP、NTC-0014、2026年6月16日、https://www.fedramp.gov/notices/0014）：BOD 26-04が2026年6月10日に出され、公開されているか、KEVの状況、自動で悪用できるか、技術的な影響で優先順位を決め直すこと</li>
+            <li>「BOD 26-04: Prioritizing Security Updates Based on Risk」（CISA、2026年6月10日、https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk）：指示の本文。BOD 22-01とBOD 19-02を置き換えることは、指示を解説した複数の報道・解説記事による</li>
+            <li>CASEと表13-22の例は、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-09.html"><small>PREV</small>13.9 パッチ管理</a>
+          <a class="next" href="ch13-11.html"><small>NEXT</small>13.11 脆弱性を悪用されるまでの流れ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

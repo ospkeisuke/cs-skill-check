@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 脅威・脆弱性・リスクの違い | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脅威・脆弱性・リスクの違い、脅威と脆弱性の種類、リスクの大きさを決める発生可能性と影響、資産・脅威・脆弱性・リスク・対策の関係を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.4 脅威・脆弱性・リスクの違い</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.4</span>
+        </div>
+        <h1 class="article-hero__title">脅威・脆弱性・リスクの違い</h1>
+        <p class="article-hero__lead">「脅威」「脆弱性」「リスク」は、セキュリティの話で必ず出てくる言葉です。似た意味で使われがちですが、それぞれ指すものが違います。この節では三つの言葉を区別し、守るべき資産や対策とどう結び付くのかを整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#words">三つの言葉を区別する</a></li>
+            <li><a href="#kinds">脅威と脆弱性の種類</a></li>
+            <li><a href="#size">リスクの大きさ</a></li>
+            <li><a href="#relation">資産から対策までのつながり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="words" aria-labelledby="h-words">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-words">三つの言葉を区別する</h2></div>
+        <div class="article-content">
+          <p>家の防犯にたとえて考えてみましょう。家の中には、大切な財産があります。</p>
+          <ul class="dot-list">
+            <li><b>脅威</b>：財産に損害を与えるおそれのあるもの。たとえば、空き巣</li>
+            <li><b>脆弱性</b>：脅威につけ込まれる弱点。たとえば、鍵をかけ忘れた窓</li>
+            <li><b>リスク</b>：脅威が弱点につけ込み、実際に損害が出る可能性と、その損害の大きさ。たとえば、空き巣が窓から入って財産を盗む可能性</li>
+          </ul>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図1-4</span>家の防犯でたとえた、脅威・脆弱性・リスク</figcaption>
+            <img class="figure__img" src="images/ch01/ch01-04-house.png" width="1600" height="900" alt="一軒の家のイラスト。家の中に宝箱があり、家の外から人影が近づいている。家の窓の一つが開いたままになっていて、人影から開いた窓へ点線の矢印が伸び、窓から宝箱へも点線の矢印が続いている。">
+            <p class="figure__note">宝箱が資産、近づく人影が脅威、開いた窓が脆弱性です。点線の矢印が示す「被害が起きうる道筋」が、リスクにあたります。</p>
+          </figure>
+
+          <p>情報セキュリティの言葉に置き換えると、次のようになります。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-10　脅威・脆弱性・リスク</caption>
+              <thead>
+                <tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">脅威</th><td>情報資産に損害を与えるおそれのある原因や出来事</td><td>ランサムウェア、不正アクセス、誤操作、地震</td></tr>
+                <tr><th scope="row">脆弱性</th><td>脅威につけ込まれる弱点</td><td>更新していないソフトウェア、使い回したパスワード、ルールがないこと</td></tr>
+                <tr><th scope="row">リスク</th><td>脅威が脆弱性につけ込み、資産に損害が出る可能性と、その影響の大きさ</td><td>更新していないパソコンがランサムウェアに感染し、業務が止まる可能性</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>ランサムウェアはリスクだ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>ランサムウェアそのものは「脅威」です。リスクは、ランサムウェアが、どの資産の、どんな弱点につけ込み、どれくらいの損害を与えうるか、という組み合わせで考えます。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">脅威と脆弱性の種類</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">脅威は、攻撃だけではない</h3>
+          <p>脅威というと攻撃者を思い浮かべがちですが、悪意のない出来事も脅威になります。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-11　脅威の種類</caption>
+              <thead>
+                <tr><th scope="col">種類</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">意図的なもの</th><td>外部からの攻撃、マルウェア、内部の人による不正な持ち出し</td></tr>
+                <tr><th scope="row">偶発的なもの</th><td>誤操作、メールの誤送信、機器の故障、置き忘れ</td></tr>
+                <tr><th scope="row">環境によるもの</th><td>地震、水害、火災、停電</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">脆弱性は、技術の弱点だけではない</h3>
+          <p>脆弱性も、ソフトウェアの欠陥だけを指すわけではありません。人、物理的な環境、組織の仕組みにも弱点はあります。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-12　脆弱性の種類</caption>
+              <thead>
+                <tr><th scope="col">種類</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">技術的なもの</th><td>更新していないソフトウェア、誤った設定、弱いパスワード</td></tr>
+                <tr><th scope="row">人に関するもの</th><td>偽のメールを見分ける知識がない、確認の手順を省いてしまう</td></tr>
+                <tr><th scope="row">物理的なもの</th><td>サーバーが鍵のない部屋にある、書類が机の上に置きっぱなし</td></tr>
+                <tr><th scope="row">組織に関するもの</th><td>ルールがない、責任者が決まっていない、相談先がない</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ソフトウェアの脆弱性については、第13章で詳しく学びます。攻撃者の種類や目的は、第9章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="size" aria-labelledby="h-size">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-size">リスクの大きさ</h2></div>
+        <div class="article-content">
+          <p>リスクの大きさは、主に二つの要素で考えます。</p>
+          <ul class="dot-list">
+            <li><b>発生可能性</b>：その出来事が、どれくらい起こりやすいか</li>
+            <li><b>影響</b>：起きたときに、どれくらいの損害が出るか</li>
+          </ul>
+          <p>起こりやすく、起きたときの損害も大きいものほど、リスクは大きくなります。逆に、損害が大きくてもめったに起きないもの、よく起きても損害が小さいものは、リスクが比較的小さいと考えます。</p>
+
+          <h3 class="article-h3">弱点がなければ、リスクは小さくなる</h3>
+          <p>脅威があっても、つけ込まれる弱点がなければ、被害は起きにくくなります。空き巣が近所にいても、すべての窓と扉に鍵がかかっていれば、入られる可能性は低くなります。<span class="marker">脅威そのものをなくすことは難しくても、脆弱性を減らすことで、リスクを小さくできます</span>。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-13　リスクの大きさを比べる例（あおば商事）</caption>
+              <thead>
+                <tr><th scope="col">リスク</th><th scope="col">発生可能性</th><th scope="col">影響</th><th scope="col">優先度</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">更新していないパソコンがマルウェアに感染する</th><td>高い</td><td>大きい</td><td>高</td></tr>
+                <tr><th scope="row">メールの宛先を間違えて、見積書を別の取引先に送る</th><td>高い</td><td>中くらい</td><td>中〜高</td></tr>
+                <tr><th scope="row">大きな地震で本社のファイルサーバーが壊れる</th><td>低い</td><td>大きい</td><td>中</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>この表の「高い」「大きい」は説明のための例です。実際の評価の方法は、第31章「リスクマネジメント」で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="relation" aria-labelledby="h-relation">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-relation">資産から対策までのつながり</h2></div>
+        <div class="article-content">
+          <p>ここまでの言葉は、次の順番でつながっています。セキュリティ対策を考えるときは、この流れに沿って整理します。</p>
+          <ol class="steps">
+            <li><div><b>資産</b><span>何を守るのか（1.2）。どの性質（機密性・完全性・可用性）が大切か（1.3）</span></div></li>
+            <li><div><b>脅威</b><span>その資産に、何が損害を与えうるのか</span></div></li>
+            <li><div><b>脆弱性</b><span>脅威につけ込まれる弱点は、どこにあるのか</span></div></li>
+            <li><div><b>リスク</b><span>損害が出る可能性と影響は、どれくらいか</span></div></li>
+            <li><div><b>対策</b><span>脆弱性を減らす、起きたときの影響を小さくする、などの手を打つ</span></div></li>
+          </ol>
+          <p>対策は、リスクの大きいものから優先して行います。また、すべてのリスクを「減らす」だけが選択肢ではありません。リスクのある活動をやめる、保険などで損害を他者と分け合う、小さなリスクとして受け入れる、といった選び方もあります。これらは第31章で学びます。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">「どの対策を入れるか」より先に、「何を、何から守るか」を考える</p>
+              <p>流れの途中を飛ばして対策から考えると、守る必要の少ないものに費用をかけたり、大きなリスクを見落としたりします。</p>
+            </div>
+          </div>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">ファイルサーバーのリスクを整理する</p>
+              <p>情報システム担当者は、本社のファイルサーバーについて、流れに沿って整理しました。資産は「各部署の業務ファイル」で、特に可用性が大切です。脅威にはランサムウェアと地震があり、脆弱性として「バックアップが同じ部屋の外付けストレージにしかない」ことがわかりました。</p>
+              <p>この弱点があると、ランサムウェアでも地震でも、元のデータとバックアップを同時に失うおそれがあります。担当者は、バックアップの一つを別の場所に置く対策を、優先度の高いものとして挙げました。バックアップの考え方は、第6章で学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脅威は損害を与えるおそれのあるもの、脆弱性はつけ込まれる弱点、リスクは損害が出る可能性と影響の大きさ</li>
+            <li>脅威には意図的・偶発的・環境によるものがあり、脆弱性には技術・人・物理・組織の弱点がある</li>
+            <li>リスクの大きさは、発生可能性と影響で考える。脆弱性を減らすとリスクは小さくなる</li>
+            <li>対策は、資産→脅威→脆弱性→リスク→対策の流れで考え、リスクの大きいものから行う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脅威</dt><dd>情報資産に損害を与えるおそれのある原因や出来事。攻撃だけでなく、誤操作や災害も含む。<span class="terms__ref">→ 第9章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>脆弱性</dt><dd>脅威につけ込まれる弱点。技術だけでなく、人、物理、組織の弱点も含む。<span class="terms__ref">→ 第13章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスク</dt><dd>脅威が脆弱性につけ込み、資産に損害が出る可能性と、その影響の大きさ。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>発生可能性</dt><dd>リスクとなる出来事が、どれくらい起こりやすいか。</dd></div>
+            <div class="terms__item"><dt>影響</dt><dd>リスクとなる出来事が起きたときに、どれくらいの損害が出るか。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「更新していないソフトウェア」は、次のどれにあたりますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>脅威</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>脆弱性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>資産</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　更新していないソフトウェアは、脅威につけ込まれる弱点、つまり脆弱性です。<a href="#words">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、「偶発的な脅威」にあたるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>メールの宛先を間違えて送信する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が不正アクセスを試みる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>大雨で事務所が浸水する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　誤送信は、悪意のない偶発的な脅威です。Bは意図的なもの、Cは環境によるものです。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">脆弱性は、ソフトウェアの欠陥だけを指し、ルールがないことや相談先がないことは含まれない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　脆弱性には、組織の仕組みの弱点も含まれます。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">リスクの大きさを考えるときに使う二つの要素の組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>対策の費用と、製品の評判</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>発生可能性と、影響</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>攻撃者の人数と、社員の人数</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　起こりやすさと、起きたときの損害の大きさで考えます。<a href="#size">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">セキュリティ対策を考えるときの流れとして、正しい順番はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>資産 → 脅威 → 脆弱性 → リスク → 対策</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>対策 → 資産 → リスク → 脅威 → 脆弱性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>脅威 → 対策 → 資産 → 脆弱性 → リスク</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　何を守るのかから始め、対策は最後に決めます。<a href="#relation">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>攻撃者の種類と目的：第9章「攻撃者とサイバー攻撃」</li>
+              <li>ソフトウェアの脆弱性：第13章「脆弱性とエクスプロイト」</li>
+              <li>リスクの評価と、回避・低減・移転・受容：第31章「リスクマネジメント」</li>
+            </ul>
+            <p>脆弱性には、人や組織の弱点も含まれることを学びました。次の節では、技術だけでは防げない理由と、人のミスへの向き合い方を考えます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。表1-13の評価は説明のための例です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-03.html"><small>PREV</small>1.3 機密性・完全性・可用性</a>
+          <a class="next" href="ch01-05.html"><small>NEXT</small>1.5 技術だけでは防げない理由</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

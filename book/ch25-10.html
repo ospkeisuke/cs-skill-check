@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.10 調査報告書の作成 | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フォレンジックの結果を、読む人の判断に使える形で伝える調査報告書の作り方を学びます。読む人ごとの目的、報告書の構成、事実と解釈を分けて根拠を示す書き方、確からしさの言葉の決め方、途中の報告と版の管理を確かめ、あおば商事の調査報告書の要約を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.10 調査報告書の作成</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.10</span>
+        </div>
+        <h1 class="article-hero__title">調査報告書の作成</h1>
+        <p class="article-hero__lead">どれほど丁寧に調べても、結果が読む人に正しく伝わらなければ、判断に使えません。言い過ぎれば誤った判断を招き、言い足りなければ必要な報告や対策が遅れます。この節では、フォレンジックの最後の段階である報告を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#readers">誰が、何のために読むか</a></li>
+            <li><a href="#parts">報告書の構成</a></li>
+            <li><a href="#writing">事実と解釈を分けて書く</a></li>
+            <li><a href="#confidence">確からしさの言葉を決める</a></li>
+            <li><a href="#versions">途中の報告と、版の管理</a></li>
+            <li><a href="#aoba">あおば商事の調査報告書</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="readers" aria-labelledby="h-readers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-readers">誰が、何のために読むか</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-86は、報告を、収集・検査・分析に続くフォレンジックの最後の段階としています。調査報告書は、一人の読み手のためのものではありません。読む人によって、知りたいことと、使い方が違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-24　調査報告書を読む人と、知りたいこと</caption>
+          <thead><tr><th scope="col">読む人</th><th scope="col">知りたいこと</th><th scope="col">使い方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">経営層</th><td>何が起き、何が外へ出たか。会社として決めること</td><td>報告、連絡、公表、費用、対策の判断（24.9）</td></tr>
+          <tr><th scope="row">対応チームと技術の担当</th><td>入口、使われた手口、残っているもの、直すところ</td><td>根絶、復旧、再発防止（24.6、24.12）</td></tr>
+          <tr><th scope="row">個人情報保護委員会などの機関</th><td>事態の内容、原因、影響を受けた本人の数、再発防止策</td><td>確報などの報告（24.9）</td></tr>
+          <tr><th scope="row">取引先</th><td>自社の情報や担当者に何が起きたか。自社がすべきこと</td><td>自社での対応、契約上の確認（24.10）</td></tr>
+          <tr><th scope="row">弁護士、警察、裁判</th><td>事実と、それを支える証拠、集め方と扱いの確かさ</td><td>法的な判断、捜査、争い（25.11）</td></tr>
+          </tbody></table></div>
+          <p>一つの報告書の中で、読む人ごとに分かれた部分を作るか、詳しい報告書をもとに、読む人ごとの文書を別に作ります。<span class="marker">どの文書も、同じ事実と同じ確からしさの言葉から作り、文書ごとに言うことが変わらない</span>ようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">報告書の構成</h2></div>
+        <div class="article-content">
+          <p>デジタル・フォレンジック研究会の「証拠保全ガイドライン」第10版には、電子的な記録の証拠化と同一性の確認の手続きの報告書の例が、付録として載っています。表25-25は、調査報告書の主な構成です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-25　調査報告書の主な構成</caption>
+          <thead><tr><th scope="col">部分</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">要約</th><td>調査の問いへの答えを、確からしさの言葉と一緒に1枚で。決めてほしいこと</td></tr>
+          <tr><th scope="row">依頼と問い</th><td>誰が、いつ、何を頼んだか。調査の問い（25.1）と、答えの期限</td></tr>
+          <tr><th scope="row">対象と範囲</th><td>調べた機器、写し、記録と、その期間。調べなかったものと理由</td></tr>
+          <tr><th scope="row">方法</th><td>集め方、使った道具と版、手順。ほかの専門家が同じ手順をたどれる程度に（25.2）</td></tr>
+          <tr><th scope="row">証拠の一覧</th><td>証拠の番号、内容、ハッシュ値、受け渡しの記録の場所（25.3）</td></tr>
+          <tr><th scope="row">わかったこと</th><td>タイムライン（25.8）と、問いごとの事実と根拠。根拠には証拠の番号を付ける</td></tr>
+          <tr><th scope="row">判断</th><td>事実から導いた解釈と、その確からしさ。ほかの説明を考えたか</td></tr>
+          <tr><th scope="row">わからないことと限界</th><td>答えられなかった問い、その理由、記録の欠け、調査の制約</td></tr>
+          <tr><th scope="row">勧め</th><td>根絶、再発防止、記録と監視の直し。持ち主と期限を付けやすい形で（24.12）</td></tr>
+          <tr><th scope="row">付録</th><td>詳しいタイムライン、IOC、解析の結果、作業の記録</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="writing" aria-labelledby="h-writing">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-writing">事実と解釈を分けて書く</h2></div>
+        <div class="article-content">
+          <p>24.4では、確かめた事実、推測、わからないことを分けて書くことを学びました。調査報告書では、これをさらに丁寧に行います。</p>
+          <ul class="dot-list">
+          <li><b>事実には、根拠の証拠を付ける</b>：「月曜日01:41〜01:49に214件のファイルが開かれた（E-04のファイルサーバーの記録）」のように、どの証拠で確かめたかを書く</li>
+          <li><b>解釈は、事実と分けて書く</b>：「これらの事実から、214件をまとめたものが外へ送られた可能性が高いと判断した」のように、判断であることがわかる書き方にする</li>
+          <li><b>ほかの説明を考えたことを書く</b>：たとえば「社員が自分で送った」という説明を、社員の話と時刻と端末の状態から否定した、など</li>
+          <li><b>人を責める書き方をしない</b>：「社員が不注意にも」ではなく、「業務でPDFをまとめる道具がなく、社員が無料のソフトを探した」のように、起きたことと仕組みを書く（24.12）</li>
+          <li><b>専門用語には説明を付ける</b>：要約は、技術の担当でない人が読んでわかる言葉で書く</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>報告書は、はっきり言い切ったほうが、読む人が安心し、判断もしやすい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>証拠が支える以上に言い切ると、後で違う事実がわかったときに、報告書全体が信頼を失います。「漏えいはなかった」と言い切った後で漏えいがわかれば、取引先や当局への説明をやり直すことになります。言い切れることと、言い切れないことを、決めた言葉で分けて書くほうが、読む人は正しく判断できます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="confidence" aria-labelledby="h-confidence">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-confidence">確からしさの言葉を決める</h2></div>
+        <div class="article-content">
+          <p>「おそらく」「と思われる」「の可能性がある」などの言葉は、書く人によって受け取られ方が違います。報告書の初めに、使う言葉と、その意味を決めて書いておきます。表25-26は、この本での決め方の例です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-26　確からしさの言葉の決め方の例</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">使う条件</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめた</th><td>そのことを直接示す記録があり、別の記録とも矛盾しない</td></tr>
+          <tr><th scope="row">可能性が高い</th><td>直接示す記録はないが、別々の仕組みの記録が同じ方向を示し、ほかの説明が考えにくい</td></tr>
+          <tr><th scope="row">可能性がある</th><td>一部の記録が示しているが、ほかの説明も残っている</td></tr>
+          <tr><th scope="row">調べた範囲では見つからなかった</th><td>調べた記録と期間の中に跡がない。範囲を一緒に書く</td></tr>
+          <tr><th scope="row">判断できない</th><td>記録がないか、足りない。理由を一緒に書く</td></tr>
+          </tbody></table></div>
+          <p>これらの言葉は、報告書の要約から、経営層への報告、当局への報告、取引先へのお知らせまで、同じ意味で使います。取引先へのお知らせで「可能性が高い」を「漏えいしました」と書き換えたり、「調べた範囲では見つからなかった」を「被害はありません」と書き換えたりしないようにします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="versions" aria-labelledby="h-versions">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-versions">途中の報告と、版の管理</h2></div>
+        <div class="article-content">
+          <p>調査の結果がすべてそろうのを待っていると、24.9の速報の期限や、取引先への警告に間に合いません。調査報告書は、途中で何度か出すことになります。</p>
+          <ul class="dot-list">
+          <li><b>途中の報告</b>：その時点でわかったことと、まだ調べていることを分けて出す。何がいつわかる見込みかも書く</li>
+          <li><b>版の番号と日付</b>：報告書には版の番号と日付を付け、前の版から何が変わったかを書く。前の版は消さずに残す</li>
+          <li><b>確からしさの変化</b>：「可能性がある」が「確かめた」に変わったり、その逆になったりしたら、理由を書く</li>
+          <li><b>渡した相手の記録</b>：どの版を、誰に、いつ渡したかを記録する。新しい版を出したら、前の版を渡した相手に知らせる</li>
+          </ul>
+          <p>個人情報保護委員会のガイドラインも、確報の時点で、合理的な努力を尽くしても一部の事項が判明していない場合は、その時点で把握している内容を報告し、判明次第、報告を追完するとしています。調査報告書の版の管理は、こうした報告の追完の根拠にもなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の調査報告書</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">要約の1枚</p>
+          <p>相談先は、水曜日に途中の報告を、翌週の火曜日に「調査報告書 第1版」を出しました。報告書の初めには、表25-26の言葉を使うことが書かれていました。表25-27は、その要約です。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-27　調査報告書 第1版の要約（抜粋）</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">答え</th><th scope="col">確からしさ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Q1 入口は何か</th><td>検索結果の広告から開いた、有名なソフトに似せたサイトでダウンロードしたプログラムを、社員が無料のソフトと思って起動した</td><td>確かめた</td></tr>
+          <tr><th scope="row">Q2 いつから、何が動いていたか</th><td>金曜日16:23から月曜日02:06の隔離まで、外から指示を受けるプログラムが動いていた</td><td>確かめた</td></tr>
+          <tr><th scope="row">Q3 何をしたか</th><td>金曜日にブラウザーのログインの情報を読んだ。月曜日の深夜に、手による操作で、営業所の案件のフォルダーの214件を開いて写し、圧縮した。本社のサーバーの区画への接続を試みて拒否された</td><td>確かめた</td></tr>
+          <tr><th scope="row">Q4 外に何が出たか</th><td>214件をまとめた圧縮ファイルが、ドメインBへ送られた。ブラウザーのログインの情報が、ドメインAへ送られた。そのほかのファイルが送られた跡は、調べた範囲では見つからなかった</td><td>可能性が高い</td></tr>
+          <tr><th scope="row">Q5 ほかに広がったか</th><td>ほかの端末、アカウント、フォルダーへの広がりは、調べた範囲では見つからなかった（EDRで全端末、DNSの1年分、ファイルサーバーとIdPの記録）</td><td>調べた範囲では見つからなかった</td></tr>
+          <tr><th scope="row">Q6 パソコンの外に残っているものはないか</th><td>盗まれたログインの情報による土曜日の3回の試みは拒否され、セッションは取り消した。ほかに残る仕掛けは、調べた範囲では見つからなかった</td><td>調べた範囲では見つからなかった</td></tr>
+          <tr><th scope="row">わからないこと</th><td>送られたファイルが今どこにあり、どう使われるか。攻撃者が誰か。消された圧縮ファイルの中身そのもの（SSDの消去の仕組みで取り戻せなかった）</td><td>判断できない</td></tr>
+          </tbody></table></div>
+          <p>担当者は、214件のファイルの一覧を営業部長と照らし、見積書などに取引先27社の担当者63人の氏名、部署、電話番号、メールアドレスがあること、取引先3社から契約で預かった図面があることを確かめて、報告書の付録に加えてもらいました。</p>
+          <p>報告書の勧めには、全面的な許可リストを記録だけの段階から強制に切り替えること、PDFをまとめる道具を会社の配布の画面（14.7）に用意すること、拒否されたセッションによるログインの試みを知らせる規則を加えること、営業所のルーターの通信の記録を外に送るか保存期間を延ばすことが、持ち主と期限を付けやすい形で並んでいました。社員の名前は、報告書のどこにもありませんでした。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>調査報告書は、経営層、対応チーム、当局、取引先、弁護士や警察など、読む人ごとに知りたいことと使い方が違う。どの文書も同じ事実と同じ言葉から作る</li>
+            <li>要約、依頼と問い、対象と範囲、方法、証拠の一覧、わかったこと、判断、わからないことと限界、勧め、付録で構成する</li>
+            <li>事実には根拠の証拠を付け、解釈は分けて書き、ほかの説明を考えたことを書く。人を責める書き方をせず、要約はわかる言葉で書く</li>
+            <li>確からしさの言葉とその条件を初めに決め、すべての文書で同じ意味で使う。言い切れないことを言い切らない</li>
+            <li>途中の報告を出し、版の番号と日付、変わったこととその理由、渡した相手を記録する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>調査報告書<small>forensic report</small></dt><dd>調査の問いへの答えを、根拠、確からしさ、わからないこと、勧めと一緒に示す文書。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>確からしさの言葉<small>confidence levels</small></dt><dd>「確かめた」「可能性が高い」など、判断の確かさを示す言葉。使う条件を初めに決める。</dd></div>
+            <div class="terms__item"><dt>事実と解釈の区別</dt><dd>記録で確かめた事実と、事実から導いた判断を分けて書くこと。<span class="terms__ref">→ 第39章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>途中の報告<small>interim report</small></dt><dd>調査の途中で、わかったことと、まだ調べていることを分けて出す報告。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">一つの調査から、経営層、取引先、当局向けの文書を作るときの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>取引先向けは安心してもらえるよう、確からしさを強めた言葉に書き換える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>当局向けは、わかっていることだけを書き、わからないことは書かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どの文書も、同じ事実と同じ確からしさの言葉から作り、文書ごとに言うことが変わらないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　読む人ごとに知りたいことは違っても、事実と言葉はそろえます。<a href="#readers">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">報告書に「214件のファイルが外へ送られた」と書きたいところですが、送ったファイルの中身そのものは確かめられていません。書き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>根拠の記録を示したうえで、事実と判断を分け、「送られた可能性が高い」と決めた言葉で書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>読む人が安心するよう、「送られたかどうかはわからない」とだけ書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>判断が難しいので、そのことには触れない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　事実には根拠の証拠を付け、解釈は分けて書きます。<a href="#writing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">報告書では、証拠が支える以上でも、言い切ったほうが読む人が判断しやすいため、望ましい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　言い切った後で違う事実がわかると、報告書全体が信頼を失います。<a href="#writing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">表25-26の決め方で、「調べた範囲では見つからなかった」を使うときに一緒に書くこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>被害がなかったという結論</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>調べた記録と期間の範囲</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>調べた人の名前だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　取引先へのお知らせで「被害はありません」と書き換えないようにします。<a href="#confidence">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の調査報告書には、社員の名前がどこにもありませんでした。この書き方の理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社員の名前を書くと、報告書の分量が増えるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員は調査に関係がなかったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>個人を責めずに、起きたことと仕組みを書き、再発防止を仕組みの直しにつなげるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　「業務でPDFをまとめる道具がなく、社員が無料のソフトを探した」のように、仕組みを書きます。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>経営層への報告と、個人情報保護委員会への確報：<a href="ch24-09.html">24.9 関係部署・経営層への報告</a></li>
+              <li>事実と推測とわからないことを分ける：<a href="ch24-04.html">24.4 検知と分析</a></li>
+              <li>文書作成と経営層とのコミュニケーション：第39章「プロに必要な非技術的能力」</li>
+            </ul>
+            <p>報告書の宛先には、社内だけでなく、弁護士や警察も入ります。証拠と報告書を、法的な手続きに使える形で渡すには、前もって知っておくことがあります。次の節では、法務・警察との連携を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-86 Guide to Integrating Forensic Techniques into Incident Response」（NIST、2006年8月、https://csrc.nist.gov/pubs/sp/800/86/final）：報告をフォレンジックの最後の段階とすること</li>
+            <li>「証拠保全ガイドライン第10版」（特定非営利活動法人デジタル・フォレンジック研究会、2026年12月9日確認、https://digitalforensic.jp/home/act/products/df-guideline-10th/）：付録H「デジタルデータの証拠化・同一性確認調査手続き報告書例」</li>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」（個人情報保護委員会、2026年12月9日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：報告する事項（規則第8条第1項の概要、個人データの項目、本人の数、原因、二次被害又はそのおそれの有無及びその内容、本人への対応の実施状況、公表の実施状況、再発防止のための措置、その他参考となる事項）、確報の時点で一部が判明していないときは把握している内容を報告し、判明次第追完すること</li>
+            <li>表25-24〜表25-27は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-09.html"><small>PREV</small>25.9 マルウェア解析との連携</a>
+          <a class="next" href="ch25-11.html"><small>NEXT</small>25.11 法務・警察との連携</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

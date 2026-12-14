@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第5章 パスワードと認証 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="識別・認証・認可の違い、安全なパスワードの考え方、使い回しの危険、パスワードマネージャー、多要素認証、ワンタイムパスワード、生体認証、パスキー、シングルサインオン、アカウントが乗っ取られたときの対応を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+            <li aria-current="page">第5章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第2部 身近なセキュリティ対策</span>
+          <span class="ch-hero__chapter">CHAPTER 05</span>
+        </div>
+        <h1 class="ch-hero__title">パスワードと認証</h1>
+        <p class="ch-hero__lead">メールもクラウドサービスも、アカウントにログインして使います。第4章で見たように、クラウドでは、アカウントが守りの中心です。この章では、本人だけがアカウントを使えるようにする「認証」を、パスワードから多要素認証、パスキー、シングルサインオンまで順に学び、乗っ取られたときの対応までを確かめます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「ルールどおりに変えていたのに」</h2>
+          <p>あおば商事の情報システム担当者のもとに、勤怠管理のSaaSから「いつもと違う場所からログインがありました」という通知が届きました。アカウントの持ち主は、営業部の社員です。本人に確かめると、その時間にはログインしていないと言います。</p>
+          <p>社員は戸惑っていました。「パスワードは、会社のルールどおり、3か月ごとに変えていました」。話を聞いた社長は言いました。「それなら、もっと複雑なパスワードにさせればいいのか。それとも、毎月変えさせるべきか」。担当者は、それが正しい答えなのか、自信を持てませんでした。</p>
+          <p class="question"><small>この章の問い</small>アカウントを本人だけが使える状態に保つには、パスワードのほかに、何をそろえればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>識別、身元確認、認証、認可を区別し、認証を登録から削除までの流れで説明できる</li>
+            <li>パスワードは複雑さより、長さ、一意性、漏えい済みの文字列を避けることが大切な理由を説明できる</li>
+            <li>多要素認証と二段階認証の違いと、方式ごとのフィッシング耐性の違いを説明できる</li>
+            <li>パスキー、生体認証、パスワードマネージャー、シングルサインオンの違いと、それぞれの利点と注意点を説明できる</li>
+            <li>アカウントが乗っ取られたときに、パスワードのほか、セッション、認証器、連携アプリを確かめる手順を判断できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-03.html">第1章 1.3 機密性・完全性・可用性</a></li>
+              <li><a href="ch02-07.html">第2章 2.7 ユーザーと管理者権限</a></li>
+              <li><a href="ch04-04.html">第4章 4.4 Cookieとセッション</a></li>
+              <li><a href="ch04-05.html">第4章 4.5 APIの仕組み</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch05-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">認証と認可の違い</span><span class="lesson__desc">識別、身元確認、認証、認可を区別し、認証を登録から削除までの流れで考えます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">安全なパスワードの考え方</span><span class="lesson__desc">パスワードの破られ方と、複雑さより長さを重視し、機械的に定期変更しない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">パスワードの使い回しが危険な理由</span><span class="lesson__desc">一か所の漏えいがほかのサービスに広がる仕組みと、優先して守るアカウントを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">パスワードマネージャー</span><span class="lesson__desc">パスワードを安全に保管する道具の役割と、その「金庫の鍵」の守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">多要素認証</span><span class="lesson__desc">認証の三つの要素、二要素認証と二段階認証の違い、多要素認証の限界と予備の備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ワンタイムパスワード</span><span class="lesson__desc">コードが作られる仕組みと、偽サイトで中継されるとフィッシングを防げない理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">生体認証</span><span class="lesson__desc">生体画像と生体テンプレートの違い、どこで照合するのか、生体認証の弱点を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">パスキー</span><span class="lesson__desc">秘密鍵がサービスに渡らない仕組みと、パスキーにフィッシング耐性がある理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">シングルサインオン</span><span class="lesson__desc">一度のログインで複数のサービスを使う仕組みの、利便性と集中のリスクを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch05-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">アカウントが乗っ取られたときの対応</span><span class="lesson__desc">乗っ取りの兆候と、パスワードの変更だけでは攻撃者を追い出せない理由、確かめる項目を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch05-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第5章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch04-summary.html"><small>PREV</small>第4章 章末</a>
+          <a class="next" href="ch05-01.html"><small>NEXT</small>5.1 認証と認可の違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

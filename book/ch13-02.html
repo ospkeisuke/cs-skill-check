@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.2 設計上の欠陥と実装上の欠陥 | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性が入り込む段階を、作る前の設計と、作る段階の実装に分けて考えます。仕様どおりに作っても弱い設計上の欠陥と、正しい設計を誤って作る実装上の欠陥の例、メモリの扱いの誤り、見つけ方と直し方の違い、作らない会社が発注で確かめることを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.2 設計上の欠陥と実装上の欠陥</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.2</span>
+        </div>
+        <h1 class="article-hero__title">設計上の欠陥と実装上の欠陥</h1>
+        <p class="article-hero__lead">13.1では、脆弱性がソフトウェアの作り、設定、運用のどこにでも生まれることを学びました。この節では、ソフトウェアの作りの中で、脆弱性がどの段階で入り込むのかを考えます。設計の段階で入り込んだ欠陥と、作る段階で入り込んだ欠陥では、見つけ方も、直すのにかかる時間も違います。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">欠陥は、作る過程のどこで入り込むのか</a></li>
+            <li><a href="#design">設計上の欠陥：仕様どおりに作っても弱い</a></li>
+            <li><a href="#impl">実装上の欠陥：正しい設計を、誤って作る</a></li>
+            <li><a href="#compare">違いが、直し方と時間を変える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">欠陥は、作る過程のどこで入り込むのか</h2></div>
+        <div class="article-content">
+          <p>ソフトウェアは、何を作るかを決め、どう作るかを設計し、実際にプログラムを書き、試してから使い始めます。脆弱性は、この過程のどの段階でも入り込みます。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-3　作る過程の段階と、入り込む欠陥の例</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">決めること・行うこと</th><th scope="col">入り込む欠陥の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">要件</th><td>誰が使い、どんなデータを扱い、何を守るか</td><td>守るべきデータや、使う人の違いが書かれていない</td></tr>
+          <tr><th scope="row">設計</th><td>仕組みの形、データの流れ、確認をどこで行うか</td><td>持ち主の確認、回数の制限、暗号化が仕組みに含まれていない</td></tr>
+          <tr><th scope="row">実装</th><td>プログラムを書く。部品を選んで組み込む</td><td>値の処理の書き忘れ、メモリの扱いの誤り、古い部品の使用</td></tr>
+          <tr><th scope="row">テスト</th><td>動きを確かめる</td><td>正しく動くことだけを確かめ、誤った使い方への備えを確かめない</td></tr>
+          <tr><th scope="row">運用</th><td>設定し、使い、更新する</td><td>設定の誤り、更新の遅れ（13.3、13.9）</td></tr>
+          </tbody></table></div>
+          <p>このうち、作りそのものに関わるのが、設計の段階で入り込む<strong>設計上の欠陥</strong>と、実装の段階で入り込む<strong>実装上の欠陥</strong>です。弱点の種類を一覧にしたCWE（13.6）にも、設計の段階で入り込む弱点の一覧（CWE-701）と、実装の段階で入り込む弱点の一覧（CWE-702）があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">設計上の欠陥：仕様どおりに作っても弱い</h2></div>
+        <div class="article-content">
+          <p>設計上の欠陥は、<span class="marker">仕様書のとおりに正しく作っても、仕組みそのものが弱い</span>という欠陥です。必要な確認や守りが、最初から仕組みに含まれていません。</p>
+          <ul class="dot-list">
+          <li><b>持ち主の確認がない</b>：ログインしていることは確かめても、その見積書がその取引先のものかを確かめる仕組みがない（12.9）</li>
+          <li><b>回数の制限がない</b>：パスワードを何度でも試せる。見積もり依頼を何件でも送れる（11.6、12.12）</li>
+          <li><b>重要な操作の前の確認がない</b>：受け取り先のメールアドレスの変更を、パスワードの再入力なしで受け付ける（12.5）</li>
+          <li><b>信頼してはいけないものを信頼する</b>：利用者の端末から届いた値や、画面に表示しない情報を、確かめずに信じる（12.1）</li>
+          <li><b>守る仕組みがない</b>：通信や保存するデータを暗号化しない（第8章）</li>
+          </ul>
+          <p>OWASP Top 10:2025の「安全でない設計」（A06 Insecure Design）は、この種類の欠陥の分類です（12.13）。設計上の欠陥は、一か所のプログラムを直すだけでは済まないことが多く、仕組みを作り直す必要があります。作る前に、守るものと攻撃の道筋を洗い出す<b>脅威モデリング</b>で見つけるのが近道です。脅威モデリングは第20章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="impl" aria-labelledby="h-impl">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impl">実装上の欠陥：正しい設計を、誤って作る</h2></div>
+        <div class="article-content">
+          <p>実装上の欠陥は、<span class="marker">設計は正しくても、プログラムの書き方や部品の使い方を誤った</span>という欠陥です。</p>
+          <ul class="dot-list">
+          <li><b>値の処理の書き忘れ</b>：プレースホルダーを使うと決めていたのに、一か所だけ文字列をつなげてSQLを作った（12.3）。表示するときのエスケープを忘れた（12.4）</li>
+          <li><b>機能の使い忘れ</b>：フレームワークにあるセッションIDの作り直しやCSRF対策の機能を、有効にしていなかった（12.5、12.10）</li>
+          <li><b>メモリの扱いの誤り</b>：決めた大きさの入れ物を超えてデータを書き込んだり、使い終わって返したメモリをまた使ったりする</li>
+          <li><b>古い部品の使用</b>：脆弱性が直される前の版のライブラリを組み込んだまま出荷した（第21章）</li>
+          </ul>
+          <h3 class="article-h3">メモリの扱いの誤り</h3>
+          <p>C言語やC++のように、プログラムがメモリを直接扱う言語では、メモリの扱いの誤りが脆弱性になりやすいことが知られています。たとえば、16文字分の入れ物に、届いた100文字をそのまま書き込むと、入れ物の外のメモリが上書きされます。上書きされた場所にプログラムの次の行き先などが入っていると、攻撃者が用意した命令を動かされるおそれがあります。こうした誤りは、<b>バッファオーバーフロー</b>などと呼ばれます。</p>
+          <p>MITREが公開した「2025 CWE Top 25」でも、範囲外への書き込み（CWE-787）が5位、解放した後のメモリの使用（CWE-416）が7位、範囲外の読み込み（CWE-125）が8位に入っています。OS、ブラウザー、VPN装置などの中心の部分には、こうした言語で書かれたものが多くあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="compare" aria-labelledby="h-compare">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-compare">違いが、直し方と時間を変える</h2></div>
+        <div class="article-content">
+          <figure class="figure figure--image" data-img="images/ch13/ch13-02-flaws.png">
+          <figcaption><span>図13-2</span>設計の誤り、作りの誤り、設定の誤り</figcaption>
+          <div class="figure__ph" role="img" aria-label="三つの家が横に並んでいる。左の家は、設計図の段階で裏口に鍵が描かれておらず、建った家の裏口にも鍵がない。中央の家は、設計図には裏口の鍵が描かれているが、職人が取り付けた鍵が途中までしか付いておらず、扉がすき間から開く。右の家は、裏口にきちんとした鍵が付いているが、鍵がかけられておらず扉が少し開いている。"><span class="en">IMAGE</span>画像準備中：ch13-02-flaws.png</div>
+          <p class="figure__note">左は設計上の欠陥（この節）、中央は実装上の欠陥（この節）、右は設定ミス（13.3）です。どれも裏口から入られますが、直し方が違います。左は設計図から描き直し、中央は取り付けを直し、右は鍵をかける手順を決めます。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表13-4　設計上の欠陥と実装上の欠陥の違い</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">設計上の欠陥</th><th scope="col">実装上の欠陥</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">どこで入り込むか</th><td>何を確かめ、どう守るかを決める段階</td><td>プログラムを書き、部品を組み込む段階</td></tr>
+          <tr><th scope="row">例</th><td>持ち主の確認がない、回数の制限がない</td><td>エスケープの書き忘れ、メモリの扱いの誤り</td></tr>
+          <tr><th scope="row">見つける方法</th><td>設計の見直し、脅威モデリング（第20章）</td><td>コードレビュー、プログラムを自動で調べる道具（第20章）、診断（第28章）</td></tr>
+          <tr><th scope="row">直し方</th><td>仕組みを作り直す。ほかの画面や機能にも同じ欠陥がないかを見直す</td><td>誤った箇所を直す。同じ書き方の箇所を探して直す</td></tr>
+          <tr><th scope="row">直すまでの時間</th><td>長くかかりやすい。その間は、回避策で被害を抑える</td><td>比較的短いことが多い。修正の版として配られる</td></tr>
+          </tbody></table></div>
+          <p>利用者から見ると、どちらも「脆弱性の修正」として届きます。しかし、設計上の欠陥の修正は、大きな版の変更や、使い方の変更を伴うことがあります。修正がすぐに出ない場合や、出ても大きな変更になる場合があることを、知っておく必要があります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>脆弱性は、プログラマーの不注意によるものなので、よく注意してプログラムを書けば防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>設計上の欠陥は、プログラムを正しく書いても防げません。また、人は必ず誤ります。設計の段階での見直し、誤りにくい書き方や部品の選択、自動の検査、レビューを重ね、仕組みとして減らします。メモリを安全に扱う言語を選ぶことも、その一つです（第20章）。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">見つかった不備は、どの段階で入り込んだのか</p>
+          <p>情報システム担当者は、Webサイトのリニューアルで、公開の前に検証用の環境で見つけた二つの不備を振り返りました。一つは、詳しい画面のURLの番号を書き換えると、ほかの取引先の見積書が見えた不備です（12.9）。制作会社の仕様書を見直すと、「見積書がログインした取引先のものかを確かめる」という項目が、どこにも書かれていませんでした。これは<b>設計上の欠陥</b>でした。</p>
+          <p>もう一つは、ログインの前後でセッションIDが変わらない不備です（12.10）。仕様書には作り直すと書かれていましたが、フレームワークの機能を有効にしていませんでした。これは<b>実装上の欠陥</b>でした。</p>
+          <p>担当者は、制作会社と話し合い、今後の改修の発注では、作り始める前に「誰が、どのデータに、何をしてよいか」の表を制作会社に作ってもらい、あおば商事も一緒に確かめることにしました。実装上の欠陥については、制作会社が受け入れの前に自動の検査を行い、結果を受け取ることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>脆弱性は、要件、設計、実装、テスト、運用のどの段階でも入り込む</li>
+            <li>設計上の欠陥は、仕様どおりに作っても仕組みそのものが弱い欠陥で、作り直しが必要になり、直すまで時間がかかりやすい</li>
+            <li>実装上の欠陥は、正しい設計を誤って作った欠陥で、値の処理の書き忘れ、機能の使い忘れ、メモリの扱いの誤り、古い部品の使用などがある</li>
+            <li>見つける方法も違う。設計上の欠陥は設計の見直しと脅威モデリング、実装上の欠陥はレビューや自動の検査で見つける</li>
+            <li>作らない会社も、発注の段階で、誰が何をしてよいかを決めて確かめることで、設計上の欠陥を減らせる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>設計上の欠陥<small>design flaw</small></dt><dd>仕様どおりに作っても、必要な確認や守りが仕組みに含まれていないために弱い欠陥。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>実装上の欠陥<small>implementation bug</small></dt><dd>正しい設計を、プログラムの書き方や部品の使い方の誤りで弱くしてしまった欠陥。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>バッファオーバーフロー<small>buffer overflow</small></dt><dd>決めた大きさの入れ物を超えてデータを書き込み、ほかのメモリを上書きしてしまう誤り。</dd></div>
+            <div class="terms__item"><dt>脅威モデリング<small>threat modeling</small></dt><dd>作る前に、守るものと攻撃の道筋を洗い出し、必要な対策を決めること。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、設計上の欠陥の例として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>プレースホルダーを使うと決めていたのに、一か所だけ文字列をつなげてSQLを作った</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>見積書を表示するときに、その見積書がログインした取引先のものかを確かめる仕組みが、仕様に含まれていない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>決めた大きさの入れ物を超えて、データを書き込んだ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　仕様どおりに作っても、必要な確認が仕組みに含まれていなければ弱くなります。AとCは実装上の欠陥です。<a href="#design">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">設計上の欠陥は、プログラマーが注意してプログラムを書けば防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　仕様そのものに必要な確認がなければ、正しく書いても弱いままです。設計の見直しや脅威モデリングで見つけます。<a href="#compare">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">決めた大きさの入れ物を超えてデータを書き込み、ほかのメモリを上書きしてしまう誤りを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>バッファオーバーフロー</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>セッション固定</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>設定ミス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　メモリを直接扱う言語で起こりやすい、実装上の欠陥です。<a href="#impl">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">欠陥の種類と、主な見つけ方の組み合わせとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>設計上の欠陥：修正の版を当てる　実装上の欠陥：脅威モデリング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>設計上の欠陥：利用者アンケート　実装上の欠陥：設計の見直し</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>設計上の欠陥：設計の見直しと脅威モデリング　実装上の欠陥：コードレビューや自動の検査</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　入り込む段階が違うため、見つける方法も違います。<a href="#compare">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">制作会社にWebサイトの改修を頼むときに、設計上の欠陥を減らすためにできることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>作り始める前に、誰が、どのデータに、何をしてよいかの表を作ってもらい、一緒に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>完成した画面の色と配置だけを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>作り方はすべて制作会社に任せ、何も確かめない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　作らない会社も、何を確かめる仕組みにするかを、作る前に一緒に決められます。<a href="#compare">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脅威モデリング、安全な書き方、自動の検査：第20章「安全な設計と開発」</li>
+              <li>部品の脆弱性の管理：第21章「DevSecOps」</li>
+            </ul>
+            <p>作りに欠陥がなくても、使い方を誤れば弱点になります。次の節では、製品の作りではなく、設定の誤りから生まれる脆弱性を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「CWE-701: Weaknesses Introduced During Design」「CWE-702: Weaknesses Introduced During Implementation」（MITRE、Common Weakness Enumeration、2026年12月7日確認、https://cwe.mitre.org/data/definitions/701.html、https://cwe.mitre.org/data/definitions/702.html）：設計と実装の段階で入り込む弱点の一覧</li>
+            <li>「2025 CWE Top 25 Most Dangerous Software Weaknesses」（MITRE、2026年12月7日確認、https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html）：CWE-787（5位）、CWE-416（7位）、CWE-125（8位）</li>
+            <li>「A06:2025 Insecure Design」（OWASP Top 10:2025、OWASP Foundation、2026年12月7日確認、https://top10.owasp.org/2025/A06_2025-Insecure_Design/）：安全でない設計の分類</li>
+            <li>図13-2とCASEの例は、説明のための例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-01.html"><small>PREV</small>13.1 脆弱性とは何か</a>
+          <a class="next" href="ch13-03.html"><small>NEXT</small>13.3 設定ミス</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

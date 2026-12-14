@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.4 タイムスタンプと時刻同期 | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="記録の時刻を信じて並べるための、時刻の合わせ方と書き方を学びます。時刻のずれが調査と認証に与える影響、NTPの階層とNICTの公開NTPサービス、協定世界時と日本時間と時間帯の差を含む書き方、出来事の時刻と受け取った時刻の違いを確かめ、あおば商事の時刻の設計を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.4 タイムスタンプと時刻同期</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.4</span>
+        </div>
+        <h1 class="article-hero__title">タイムスタンプと時刻同期</h1>
+        <p class="article-hero__lead">22.8で、あおば商事は、営業所のスイッチの時刻が数分ずれていたことと、クラウドとSaaSの記録で時刻の表し方が協定世界時と日本時間に分かれていたことに気付きました。この節では、すべての記録の時刻を合わせ、書き方をそろえる方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">時刻がずれると、何が起きるか</a></li>
+            <li><a href="#ntp">NTPで時刻を合わせる</a></li>
+            <li><a href="#format">時刻の書き方をそろえる</a></li>
+            <li><a href="#aoba">あおば商事の時刻の設計</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">時刻がずれると、何が起きるか</h2></div>
+        <div class="article-content">
+          <p>記録を並べて出来事の順番をたどるとき、頼りになるのは、記録に書かれた時刻（<b>タイムスタンプ</b>）だけです。機器ごとに時計がずれていると、次のようなことが起きます。</p>
+          <ul class="dot-list">
+          <li><b>順番を取り違える</b>：ファイルが書き換えられた後にログインしたように見えるなど、原因と結果が逆に見える</li>
+          <li><b>結び付けられない</b>：「同じ時刻の、同じアドレス」で記録を結び付けようとしても、時刻がずれていて当たらない。DHCPの記録から端末をたどるとき（3.9）には、とくに困る</li>
+          <li><b>規則が当たらない</b>：「5分以内に10回失敗したら」のような規則が、時刻の乱れで正しく数えられない（23.7）</li>
+          <li><b>説明できない</b>：取引先や監査に、記録の時刻が正しいと示せない（22.8の「示す」）</li>
+          </ul>
+          <p>時刻は、認証にも使われます。社内のディレクトリで使われるKerberosという認証の方式は、使い回しの攻撃を防ぐために時刻を使い、Microsoftの文書は、端末とドメインコントローラーの時計の差の上限を5分にすることを勧めています。ワンタイムパスワード（OTP）の一部や、証明書の期限の確かめ（第8章）も、正しい時刻を前提にしています。</p>
+          <figure class="figure figure--image" data-img="images/ch23/ch23-04-clocks.png">
+          <figcaption><span>図23-4</span>ばらばらの時計と、一つの基準に合わせた時計</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に二つの場面が並んでいる。左では、事務所の壁にかかった三つの時計が、それぞれ少しずつ違う時刻を指していて、社員が困った様子で見比べている。右では、同じ三つの時計が、窓の外の大きな基準の時計と細い線でつながり、すべて同じ時刻を指していて、社員が落ち着いて手元の記録の紙を並べている。"><span class="en">IMAGE</span>画像準備中：ch23-04-clocks.png</div>
+          <p class="figure__note">時計が一つでもずれていると、記録を並べたときに順番がわからなくなります。すべての時計を、同じ基準に合わせます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ntp" aria-labelledby="h-ntp">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ntp">NTPで時刻を合わせる</h2></div>
+        <div class="article-content">
+          <p>ネットワークにつながった機器の時計を合わせる仕組みが、<b>NTP</b>（Network Time Protocol）です。今の版はNTPv4（RFC 5905、2010年6月）で、UDPの123番のポートを使います。NTPでは、基準の時計に直接つながったサーバーを<b>stratum 1</b>とし、そこから時刻を受け取るサーバーを2、3と階層で数えます。階層が深くなるほど、誤差は大きくなりやすくなります。</p>
+          <p>日本では、日本標準時を決めて保っている情報通信研究機構（NICT）が、インターネットで時刻を配る公開NTPサービス（ntp.nict.jp）を提供しています。NICTは、このサービスのサーバーをstratum 1と説明しています。会社では、次のように時刻の階層を作ることが多くあります。</p>
+          <ol class="steps">
+          <li><div><b>外の基準を、二つ以上決める</b><span>公開NTPサービスや通信事業者のNTPサーバーなど、信頼できる外の基準を複数選びます。一つが止まったり、おかしな時刻を返したりしても、比べて外せるようにします。</span></div></li>
+          <li><div><b>社内の時刻の元を決める</b><span>出入口の機器やサーバーなど、社内で時刻を配る元を決め、外の基準に合わせます。社内の機器は、ここに合わせます。</span></div></li>
+          <li><div><b>すべての機器に設定する</b><span>パソコンやサーバーだけでなく、スイッチ、Wi-Fiの機器、複合機、録画機など、記録を出す機器すべてに設定します。初めの設定のままでは、時刻を合わせていない機器があります。</span></div></li>
+          <li><div><b>ずれを見張る</b><span>時刻が合わなくなった機器に気付けるようにします。停電や再起動の後に、時計が初期の値に戻る機器もあります。</span></div></li>
+          </ol>
+          <p>NTPの通信は、そのままでは相手が本物かを確かめません。偽の時刻を配られると、記録の時刻や証明書の確かめがくるいます。時刻の元との間を確かめる仕組みとして、NTS（Network Time Security、RFC 8915、2020年9月）があります。使えるかどうかは、機器とサービスによって違います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="format" aria-labelledby="h-format">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-format">時刻の書き方をそろえる</h2></div>
+        <div class="article-content">
+          <p>時計が合っていても、書き方が違うと並べられません。とくに注意するのは、<b>時間帯</b>です。世界の時刻の基準は<b>協定世界時</b>（UTC）で、日本時間（JST）はUTCより9時間進んでいます。クラウドやSaaSの記録はUTCで、社内の機器は日本時間で書かれていることがよくあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-8　同じ瞬間の、いろいろな書き方</caption>
+          <thead><tr><th scope="col">書き方</th><th scope="col">例</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">UTC（時間帯の差を含む）</th><td>2026-12-08T15:30:00Z</td><td>末尾のZがUTCを表す。クラウドの記録に多い</td></tr>
+          <tr><th scope="row">日本時間（時間帯の差を含む）</th><td>2026-12-09T00:30:00+09:00</td><td>上と同じ瞬間。日付も変わって見える</td></tr>
+          <tr><th scope="row">時間帯の書かれていない時刻</th><td>2026-12-09 00:30:00</td><td>UTCか日本時間か、記録だけではわからない</td></tr>
+          <tr><th scope="row">古いsyslogの形式（RFC 3164）</th><td>Dec  9 00:30:00</td><td>年も時間帯も書かれていない</td></tr>
+          </tbody></table></div>
+          <p>記録の時刻は、RFC 3339やISO 8601のように、<span class="marker">日付、時刻、時間帯の差をすべて含む形</span>で書くのが基本です。集める仕組みでは、すべての記録をUTCにそろえて保存し、画面に出すときに日本時間に直す、という形がよく使われます。どちらにそろえるかを決め、記録の設計表に書いておきます。</p>
+          <h3 class="article-h3">出来事の時刻と、受け取った時刻</h3>
+          <p>集めた記録には、出来事が起きた時刻と、集める仕組みが受け取った時刻の二つがあります。記録の転送が止まって後から送られたとき（22.7）や、APIで定期的に取り込むときは、二つの時刻が大きく離れます。並べるときは出来事の時刻を使い、受け取った時刻は「どれだけ遅れて届いたか」を見るのに使います。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>会社の機器の時刻の設定を変えると、認証や予定の処理、記録の並び方に影響が出ることがあります。業務で使っている機器の時刻を、確かめのために手で動かさないでください。設定は、担当者が作業の予定と元に戻す手順を決めてから行います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の時刻の設計</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">営業所のスイッチは、時刻を合わせる設定がなかった</p>
+          <p>担当者が導入業者と確かめると、営業所のスイッチの時刻のずれは、15.2で入れ替えたときに時刻を合わせる設定をしていなかったためでした。停電の後、時計がずれたまま動いていました。本社の複合機と営業所の防犯カメラの録画機も、時刻を手で合わせたままでした。</p>
+          <figure class="figure">
+          <figcaption><span>図23-5</span>あおば商事の時刻の階層</figcaption>
+          <pre class="code"><code>   [ NICT public NTP ]      [ ISP NTP server ]
+             \                    /
+              v                  v
+        [ HQ gateway (UTM) : internal time source ]
+          |            |              |            |
+          v            v              v            v
+   [HQ switches]  [Branch switches] [Wi-Fi APs]  [MFP / recorder]
+
+   PCs, phones : OS time service (managed by MDM)
+   Cloud / SaaS : provider's time (logs in UTC)
+   SIEM : store in UTC, show in JST (+09:00)</code></pre>
+          <p class="figure__note">社内の機器は、本社の出入口の機器に合わせます。会社のパソコンとスマートフォンは、端末管理の仕組みで決めたOSの時刻の仕組みを使います。</p>
+          </figure>
+          <p>あおば商事は、次のことを決めました。本社の出入口の機器を社内の時刻の元にして、NICTの公開NTPサービスと通信事業者のNTPサーバーの二つに合わせること。スイッチ、Wi-Fiの機器、複合機、録画機をすべてそこに合わせること。相談先のSIEMでは記録をUTCで保存して日本時間で表示し、記録の設計表に「時刻の表し方」の列を加えること。機器ごとの時刻のずれを毎月確かめ、数秒を超える機器があれば知らせが出るようにすること。13.3の機器を入れるときの確認表に「時刻を合わせる設定」を加えたこと。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>時刻がずれると、出来事の順番を取り違え、記録を結び付けられず、規則が正しく数えられず、記録の正しさを示せない</li>
+            <li>時刻は認証にも使われる。Kerberosの時計の差の上限は5分が勧められている</li>
+            <li>NTPは階層で時刻を配る。外の基準を二つ以上決め、社内の時刻の元を作り、すべての機器を合わせ、ずれを見張る</li>
+            <li>記録の時刻は、日付、時刻、時間帯の差をすべて含む形で書く。UTCで保存して日本時間で表示する形がよく使われる</li>
+            <li>出来事の時刻と受け取った時刻を区別する。並べるときは出来事の時刻を使う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>タイムスタンプ<small>timestamp</small></dt><dd>記録に書かれた、出来事が起きた時刻。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>NTP<small>Network Time Protocol</small></dt><dd>ネットワークにつながった機器の時計を、階層で配る時刻に合わせる仕組み。</dd></div>
+            <div class="terms__item"><dt>協定世界時<small>Coordinated Universal Time：UTC</small></dt><dd>世界の時刻の基準。日本時間はUTCより9時間進んでいる。</dd></div>
+            <div class="terms__item"><dt>時間帯の差<small>UTC offset</small></dt><dd>その時刻がUTCから何時間ずれているかを表す部分。+09:00やZのように書く。</dd></div>
+            <div class="terms__item"><dt>NTS<small>Network Time Security</small></dt><dd>NTPで、時刻を配る相手が本物か、途中で変えられていないかを確かめる仕組み。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">時刻が「2026-12-08T15:30:00Z」と書かれた記録と、同じ瞬間を日本時間で書いたものとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>2026-12-09T00:30:00+09:00</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>2026-12-08T06:30:00+09:00</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>2026-12-08T15:30:00+09:00</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ZはUTCを表し、日本時間はUTCより9時間進んでいます。日付も変わって見えます。<a href="#format">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">記録の時刻は、時刻さえ正しければ、UTCか日本時間かを書かなくても、並べるときに困らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　時間帯の差がないと、UTCか日本時間か記録だけではわかりません。日付、時刻、時間帯の差をすべて含めて書きます。<a href="#format">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の時刻の合わせ方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>パソコンだけを合わせ、スイッチや複合機は初めの設定のままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>外の基準を一つだけ決め、すべての機器を直接そこに合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>外の基準を二つ以上決めて社内の時刻の元を合わせ、記録を出すすべての機器をそこに合わせて、ずれを見張る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　一つの基準が止まったり、おかしな時刻を返したりしても、比べて外せるようにします。<a href="#ntp">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">記録の転送が数時間止まり、復旧後にまとめて送られました。集める仕組みで記録を並べるとき、使う時刻として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>集める仕組みが受け取った時刻</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>出来事が起きた時刻。受け取った時刻は、遅れの大きさを見るのに使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>担当者がその記録を見た時刻</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　後から送られた記録では、二つの時刻が大きく離れます。<a href="#format">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DHCPの記録と時刻：第3章 3.9「DHCPの仕組み」</li>
+              <li>証明書の期限と時刻：第8章「暗号技術の基本」</li>
+              <li>時刻を手がかりにした調査（タイムライン分析）：第25章「デジタルフォレンジック」</li>
+            </ul>
+            <p>時刻と項目がそろえば、記録を並べて読めるようになります。次の節では、集めた記録を蓄え、探し、規則を当てる仕組みであるSIEMを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 5905「Network Time Protocol Version 4: Protocol and Algorithms Specification」（IETF、2010年6月、https://www.rfc-editor.org/rfc/rfc5905）：stratumの階層、ポート番号123、階層が増えるほど精度が下がりうること</li>
+            <li>「公開NTP」（情報通信研究機構 日本標準時グループ、2026年12月9日確認、https://jjy.nict.go.jp/tsp/PubNtp/index.html）：インターネットで日本標準時を配る公開NTPサービス、ntp.nict.jpでの登録、サーバーがstratum 1であること</li>
+            <li>RFC 8915「Network Time Security for the Network Time Protocol」（IETF、2020年9月、https://www.rfc-editor.org/rfc/rfc8915）</li>
+            <li>RFC 3339「Date and Time on the Internet: Timestamps」（IETF、2002年7月、https://www.rfc-editor.org/rfc/rfc3339）：日付、時刻、時間帯の差を含む書き方。RFC 3164（2001年8月）の時刻に年と時間帯がないこと</li>
+            <li>「Maximum tolerance for computer clock synchronization」（Microsoft Learn、2026年4月27日更新、https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization）：Kerberosが使い回しの攻撃を防ぐために時刻を使うこと、5分にする推奨</li>
+            <li>表23-8、図23-5は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-03.html"><small>PREV</small>23.3 ログの収集と一元管理</a>
+          <a class="next" href="ch23-05.html"><small>NEXT</small>23.5 SIEM</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

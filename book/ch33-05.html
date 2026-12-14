@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33.5 契約上のセキュリティ要件 | 第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="秘密保持契約、業務委託契約、サービスの利用規約、取引先の要件書に書かれるセキュリティの条項、取引先から求められた要件を一つずつ自社の仕組みと結んで答え、守れないものは代わりの案で交渉する進め方、電子契約と電子署名法の考え方を学び、あおば商事が大口の取引先の要件書に答える場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch33-index.html">第33章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch33-index.html">第33章 法令・規格・コンプライアンス</a></li>
+          <li aria-current="page">33.5 契約上のセキュリティ要件</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第33章 法令・規格・コンプライアンス</span>
+          <span class="article-hero__no">SECTION 33.5</span>
+        </div>
+        <h1 class="article-hero__title">契約上のセキュリティ要件</h1>
+        <p class="article-hero__lead">法令は国が決めますが、契約は自社と相手が決めます。結んだ契約は、法令と同じように守らなければなりません。一方で、結ぶ前なら、守れる形に話し合うことができます。この節では、契約に書かれるセキュリティの条項と、取引先から求められた要件への答え方を学びます。自社が委託先に求める側の条項は、第34章で学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#contract">契約の種類と、セキュリティの条項</a></li>
+            <li><a href="#demands">求められた要件を読み、答える</a></li>
+            <li><a href="#esign">電子契約と電子署名法</a></li>
+            <li><a href="#aoba">あおば商事の要件書への回答</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="contract" aria-labelledby="h-contract">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-contract">契約の種類と、セキュリティの条項</h2></div>
+        <div class="article-content">
+          <p>セキュリティに関わる約束は、さまざまな契約の中に書かれています。契約の種類ごとに、よく見られる条項を整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-11　契約の種類と、セキュリティに関わる主な条項</caption>
+          <thead><tr><th scope="col">契約</th><th scope="col">主な条項</th><th scope="col">この本で</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">秘密保持契約</th><td>秘密の情報の範囲、目的の外で使わないこと、知らせてよい相手、管理の方法、返すことと消すこと、守る期間</td><td>19.2、19.9</td></tr>
+          <tr><th scope="row">業務委託契約</th><td>守りの要件、再委託の承諾、事故の報告、監査、契約を終えるときの返却と消去、損害賠償と責任の上限</td><td>第34章</td></tr>
+          <tr><th scope="row">サービスの利用規約</th><td>事業者の責任の範囲と免責、サービスの水準、データの所在と扱い、規約の変更の方法、やめるときのデータの取り出し</td><td>4.9、18.9</td></tr>
+          <tr><th scope="row">取引先の要件書、質問票</th><td>体制、認証や評価、報告の期限、監査の受け入れ、法令の遵守</td><td>9.5、31.6、32.10</td></tr>
+          <tr><th scope="row">保険の約款</th><td>事故の連絡の期限、補償の対象と対象外、保険会社が求める手続き</td><td>31.5</td></tr>
+          </tbody></table></div>
+          <p>システムの開発や運用を頼む契約では、民法の<b>請負</b>と<b>準委任</b>の違いも関わります。請負は、仕事を完成させることを約束する契約で、完成したものが契約の内容に合わなければ、直すことなどを求められます（契約不適合責任）。準委任は、決めた事務を行うことを約束する契約で、引き受けた側は、善良な管理者の注意をもって事務を行う義務を負います。どちらの場合も、守りの要件が契約に書かれていなければ、何が「契約の内容」なのかが分かりません。IPAと経済産業省の「情報システム・モデル取引・契約書」は、システムの開発の契約で、守りの仕様を発注者と受注者が一緒に決める進め方も示しています（22.1）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="demands" aria-labelledby="h-demands">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-demands">求められた要件を読み、答える</h2></div>
+        <div class="article-content">
+          <p>取引先から要件書や質問票を受け取ったら、一つずつ、自社の今の状態と結んで答えます。</p>
+          <ol class="steps">
+          <li><div><b>要件を一つずつに分ける</b><span>一つの文に複数の求めが入っていることがあります。「ISMSの認証を取り、年1回監査を受ける」は、二つの要件です。</span></div></li>
+          <li><div><b>言葉の意味を確かめる</b><span>「直ちに」「適切な」「すべての」といった言葉は、人によって意味が変わります。報告の期限なら、何を知ったときから数えるのか、何を報告するのかを確かめます。</span></div></li>
+          <li><div><b>自社の今と結ぶ</b><span>法令と約束の一覧（表33-3）、規程の体系（表32-7）、規程と仕組みの対応表（表32-24）、記録で、今できていることと、できていないことを分けます。</span></div></li>
+          <li><div><b>守れるかを判断する</b><span>費用、人手、時期を見積もり、リスク登録簿（31.6）の考え方で、守らない場合のリスクも比べます。</span></div></li>
+          <li><div><b>守れないものは、代わりの案で話し合う</b><span>根拠を示して、別の方法や時期を提案します。署名する前の段階であれば、話し合う余地があります。</span></div></li>
+          <li><div><b>合意したことを、守る仕組みにする</b><span>一覧と規程に書き、担当を決め、守っていることを示す記録を作ります。委託先にも同じ求めが及ぶなら、委託先との契約も直します（第34章）。</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p><span class="marker">守れない約束をしないことも、コンプライアンスです。</span>守れないと分かっている要件に署名すれば、事故が起きる前から契約に違反した状態になります。取引先にとっても、実際の状態と違う回答は、リスクを見誤る原因になります。</p>
+          </div></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>大きな取引先から届いた要件書は、そのまま署名するしかない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>案の段階であれば、理由を示して代わりの案を出す余地があります。委託先が多くの委託元からばらばらの求めを受けて負担が大きくなっていることは、国の評価制度づくりの理由の一つにも挙げられています（33.10）。同じ物差しで答えられるよう、共通の枠組みで自社の状態を整理しておくと、話し合いがしやすくなります（33.7）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="esign" aria-labelledby="h-esign">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-esign">電子契約と電子署名法</h2></div>
+        <div class="article-content">
+          <p>契約書を紙に印刷せず、電子契約のサービスで結ぶ会社が増えています。8.6で学んだように、電子署名法は、本人だけが行えるよう適正に管理された電子署名が行われている電子の文書は、本人の意思で作られたもの（真正に成立したもの）と推定すると定めています（第3条）。</p>
+          <p>多くの電子契約のサービスでは、利用者の指示を受けて、サービスの事業者が自分の鍵で署名をする形がとられています。この形が電子署名法の電子署名に当たるか、第3条の推定が及ぶかについて、総務省、法務省、経済産業省は2020年にQ&amp;Aを公表し、一定の条件を満たせば当たりうるとの考え方を示しました。条件には、本人であることを確かめる手順や、サービスの仕組みが十分に固有であることなどが関わります。</p>
+          <ul class="dot-list">
+          <li><b>結ぶ権限を決める</b>：誰が会社を代表して契約を結べるかを、社内の権限の決まりで定め、電子契約のサービスの設定に反映する</li>
+          <li><b>アカウントを守る</b>：電子契約のサービスのアカウントには多要素認証を使い、退職・異動の手順の対象にする（17.11）</li>
+          <li><b>結んだ契約を探せるようにする</b>：法令と約束の一覧から、契約の置き場所をたどれるようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の要件書への回答</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">八つの項目を、一つずつ仕組みと結ぶ</p>
+          <p>担当者と総務部長は、大口の取引先の要件書の案を、表33-3の一覧と規程の体系に一つずつ結び付けました。顧問の弁護士にも案を読んでもらい、営業部長が取引先の窓口と三回話し合いました。</p>
+          <figure class="figure figure--image" data-img="images/ch33/ch33-05-requirements.png">
+          <figcaption><span>図33-2</span>求められた要件を、自社の決まりと仕組みに結ぶ</figcaption>
+          <div class="figure__ph" role="img" aria-label="会議室の机の上に、取引先から届いた要件の札が左に一列に並んでいる。右には、会社の規程の綴りと、記録の帳面と、ノートパソコンが置かれている。簡略な人物二人が、要件の札を一枚ずつ手に取り、右側の綴りや帳面と細いひもで結んでいる。ひもで結べなかった札が一枚、別の小さな皿に置かれ、その横に代わりの案を書いた一枚の紙が添えられている。"><span class="en">IMAGE</span>画像準備中：ch33-05-requirements.png</div>
+          <p class="figure__note">要件ごとに、受け持つ規程と仕組みと記録を結びます。結べないものは、代わりの案と時期を示して話し合います。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表33-12　あおば商事の要件書への回答（要約）</caption>
+          <thead><tr><th scope="col">要件（案）</th><th scope="col">今の状態</th><th scope="col">回答と合意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">①ISO/IEC 27001の認証、または同等の第三者の評価を2年以内に受ける</th><td>認証はない。基本方針、規程の体系、リスク登録簿はある</td><td>ISMSの仕組みを1年で整え、認証を受けるかを1年後に判断して報告する（33.6）。あわせて、SCS評価制度の★3の取得を目標にする（33.10）。取引先はこの計画を受け入れた</td></tr>
+          <tr><th scope="row">②インシデントを知ってから24時間以内に連絡する</th><td>社外への連絡は社長が決める（表32-18）</td><td>「取引先の情報に影響するおそれのある事態」に限り、疑いの段階でも24時間以内に第一報を入れ、分かったことは順に知らせる、と定義を明確にして合意。緊急連絡の順番に取引先の窓口を加えた</td></tr>
+          <tr><th scope="row">③年1回の監査を受け入れる</th><td>前例がない</td><td>書面での監査は年1回。訪問は2週間前の予告と、範囲と日時の取り決め、ほかの取引先の情報を見せないこと、秘密保持のもとで行う（33.11）</td></tr>
+          <tr><th scope="row">④預けた情報の再委託は、書面で事前に承諾を得る</th><td>預かった図面は会社のクラウドストレージに置き、配送の委託先は出荷先の情報を扱う</td><td>取引先の情報に触れる委託先と、置き場所に使うクラウドサービスの一覧を示し、新しく加えるときは前もって知らせることで合意</td></tr>
+          <tr><th scope="row">⑤契約が終わったら、預けた情報を返すか消し、消したことを示す</th><td>保管期限と廃棄の手順（19.9）がある</td><td>何を、いつ、どの写しまで消したかの記録を出す。バックアップの中の写しは、保管期限が来たときに消えることを、期限を示して書面で説明する</td></tr>
+          <tr><th scope="row">⑥関係する法令を守る</th><td>法令と約束の一覧（表33-3）</td><td>一覧の要約で答える</td></tr>
+          <tr><th scope="row">⑦欧州の子会社の担当者の情報を扱うときの取り決め</th><td>未整理</td><td>33.12で確かめて別に答える</td></tr>
+          <tr><th scope="row">⑧損害賠償</th><td>案には上限がなかった</td><td>弁護士の助言で、上限の設け方を話し合うことにした。サイバー保険（31.5）の補償の範囲も確かめた</td></tr>
+          </tbody></table></div>
+          <p>②の話し合いでは、取引先の窓口から「疑いの段階でも知らせてもらえるのは助かる。確定まで待たれる方が困る」と言われました。24.10で決めた「分かったことと分からないことを分けて伝える」やり方が、そのまま回答になりました。</p>
+          <p>合意したことは、法令と約束の一覧のK-01の行に書き、インシデント対応規程（P-08）の緊急連絡の順番と、取引先の情報を扱う委託先の一覧を直しました。社長は、①の計画を見て、「認証を取ること自体より、取引先が知りたいのは、うちが仕組みを回しているかどうかなのだな」と言いました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティの約束は、秘密保持契約、業務委託契約、サービスの利用規約、取引先の要件書、保険の約款などに書かれる。結んだ契約は守らなければならない</li>
+            <li>請負と準委任では、引き受けた側の責任の形が違う。どちらでも、守りの要件を契約に書いておかないと、何が契約の内容か分からない</li>
+            <li>求められた要件は、一つずつ分け、言葉の意味を確かめ、自社の今と結び、守れるかを判断し、守れないものは代わりの案で話し合い、合意したことを仕組みと記録にする</li>
+            <li>守れない約束をしないこともコンプライアンスである</li>
+            <li>電子契約では、電子署名法の推定の考え方と、結ぶ権限、アカウントの守り、契約の置き場所を確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>秘密保持契約<small>Non-Disclosure Agreement：NDA</small></dt><dd>受け取った秘密の情報の範囲、使ってよい目的、管理の方法、返却と消去などを約束する契約。<span class="terms__ref">→ 19.2を参照</span></dd></div>
+            <div class="terms__item"><dt>請負と準委任<small>contract for work / quasi-mandate</small></dt><dd>請負は仕事の完成を、準委任は決めた事務を行うことを約束する契約。引き受けた側の責任の形が違う。</dd></div>
+            <div class="terms__item"><dt>契約不適合責任<small>liability for non-conformity</small></dt><dd>引き渡されたものが契約の内容に合わないときに、直すことなどを求められる責任。</dd></div>
+            <div class="terms__item"><dt>要件書<small>security requirements</small></dt><dd>取引先が、取引の条件として求める守りの要件を並べた文書。質問票と合わせて使われる。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>電子署名法の推定<small>presumption under the Electronic Signatures Act</small></dt><dd>本人だけが行えるよう管理された電子署名がある電子の文書は、本人の意思で作られたと推定されること。<span class="terms__ref">→ 8.6を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">取引先の要件書にある「インシデントは直ちに報告すること」という要件への対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>意味がはっきりしないので、読まなかったことにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>「直ちに」の意味を自社で都合よく解釈し、確かめずに署名する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>何を知ったときから数えるのか、何を報告するのかを確かめ、自社のインシデント対応の決まりと結んで、守れる形に定義して合意する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　言葉の意味を確かめることは、守れる約束にするための第一歩です。<a href="#demands">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先から届いた要件書の案は、署名する前であっても、内容について話し合う余地はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　案の段階であれば、理由を示して代わりの案を出す余地があります。守れない約束をしないことも大切です。<a href="#demands">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">決めた事務を行うことを約束する契約で、引き受けた側が善良な管理者の注意をもって事務を行う義務を負うものを、民法で何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>準委任</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>請負</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>秘密保持契約</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　請負は仕事の完成を約束し、完成したものが契約の内容に合わなければ直すことなどを求められます。<a href="#contract">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">電子契約のサービスを使うときに、会社として確かめることとして、最も適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>誰が会社を代表して契約を結べるかを社内で決め、サービスの設定に反映する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>サービスのアカウントは共有にし、パスワードを部署の全員で使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>結んだ契約の置き場所を、法令と約束の一覧からたどれるようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　電子契約のサービスのアカウントにも多要素認証を使い、退職・異動の手順の対象にします。<a href="#esign">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、要件書の「24時間以内に連絡する」という項目について合意した内容として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すべての事態について、原因が確定してから24時間以内に報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>連絡の期限は設けないことにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>取引先の情報に影響するおそれのある事態に限り、疑いの段階でも24時間以内に第一報を入れ、分かったことは順に知らせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　対象と起点を明確にし、24.10の伝え方と結びました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>委託先に求める側の条項：第34章「サードパーティーとサプライチェーン」</li>
+              <li>取引先への連絡：<a href="ch24-10.html">24.10 顧客・取引先への連絡</a></li>
+              <li>電子署名の仕組み：<a href="ch08-06.html">8.6 電子署名</a></li>
+              <li>要件を設計に落とす：<a href="ch22-01.html">22.1 セキュリティ要件の定義</a></li>
+            </ul>
+            <p>要件書の一つ目の項目は、ISO/IEC 27001の認証でした。次の節では、ISMSとは何か、認証は何を確かめるのかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「民法」（明治二十九年法律第八十九号、e-Gov法令検索、2026年12月10日確認、https://laws.e-gov.go.jp/law/129AC0000000089）：第632条（請負）、第644条（受任者の注意義務）、第656条（準委任）</li>
+            <li>「電子署名及び認証業務に関する法律」（平成十二年法律第百二号、e-Gov法令検索、2026年12月10日確認、https://laws.e-gov.go.jp/law/412AC0000000102）：第2条（定義）、第3条（電磁的記録の真正な成立の推定）</li>
+            <li>「利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するQ&amp;A」（総務省・法務省・経済産業省、2020年7月17日、https://www.moj.go.jp/content/001323974.pdf）：電子署名法第2条第1項との関係</li>
+            <li>「利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するQ&amp;A（電子署名法第3条関係）」（総務省・法務省・経済産業省、2020年、https://www.soumu.go.jp/main_content/000711467.pdf）：第3条の推定が及ぶための考え方</li>
+            <li>「情報システム・モデル取引・契約書」（IPA・経済産業省、第二版、2020年12月22日公開、https://www.ipa.go.jp/digital/model/index.html）：システム開発の委託契約のひな型と、セキュリティの仕様を決める進め方（公開日は報道と検索結果で確かめた）</li>
+            <li>「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度）」（IPA、2026年12月10日確認、https://www.ipa.go.jp/security/scs/index.html）：委託先が様々な委託元から様々な要求事項を求められ、過度な負担につながっているという課題</li>
+            <li>表33-11と表33-12は、この本で整理したものです。CASEは、説明のための架空の会社の例で、要件書の項目と合意の内容は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-04.html"><small>PREV</small>33.4 著作権とライセンス</a>
+          <a class="next" href="ch33-06.html"><small>NEXT</small>33.6 ISO/IEC 27001とISMS</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

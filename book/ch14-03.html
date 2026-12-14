@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14.3 EPP・EDR・XDR | 第14章 エンドポイントセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="侵入を防ぐEPP、端末の動きを記録して侵入の後に気付き対応するEDR、端末以外の情報も合わせて分析するXDRの違いを学びます。EDRが記録するものとできる対応、入れる前に決めること、見る人がいない会社で外部の監視サービスと組み合わせる考え方も確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch14-index.html">第14章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch14-index.html">第14章 エンドポイントセキュリティ</a></li>
+          <li aria-current="page">14.3 EPP・EDR・XDR</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第14章 エンドポイントセキュリティ</span>
+          <span class="article-hero__no">SECTION 14.3</span>
+        </div>
+        <h1 class="article-hero__title">EPP・EDR・XDR</h1>
+        <p class="article-hero__lead">6.2では、EPPは「入れない」ための守り、EDRは「入られた後に気付いて対応する」ための仕組みだと、概要だけを学びました。13.5と13.11では、修正が出る前や当てる前に入られたときに、端末の中で気付く仕組みが必要だとわかりました。この節では、三つの呼び方の違いを詳しく学び、EDRを役に立つ形で動かすために決めることを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">三つの呼び方の違い</a></li>
+            <li><a href="#edr">EDRが記録するもの、できること</a></li>
+            <li><a href="#xdr">XDRと、外部の監視サービス</a></li>
+            <li><a href="#decide">入れる前に決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">三つの呼び方の違い</h2></div>
+        <div class="article-content">
+          <p>端末を守る製品は、役割によって次のように呼び分けられます。呼び方は製品の分類の名前で、一つの製品が複数の役割を持つこともあります。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-5　EPP・EDR・XDRの違い</caption>
+          <thead><tr><th scope="col">呼び方</th><th scope="col">主な役割</th><th scope="col">見る範囲</th><th scope="col">図14-1の働き</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">EPP<br><small>Endpoint Protection Platform</small></th><td>アンチウイルス（14.2）を中心に、侵入と実行を防ぐ機能をまとめたもの。アプリケーション制御（14.4）やデバイス制御（14.5）を含むこともある</td><td>端末</td><td>予防</td></tr>
+          <tr><th scope="row">EDR<br><small>Endpoint Detection and Response</small></th><td>端末の動きを記録し続け、不審な動きを知らせ、調べて対応するための道具を用意する</td><td>端末</td><td>検知と対応</td></tr>
+          <tr><th scope="row">XDR<br><small>Extended Detection and Response</small></th><td>端末に加えて、メール、アカウント、クラウドのサービスなどの情報を合わせ、一つの攻撃としてまとめて分析し、対応する</td><td>端末とその外</td><td>検知と対応</td></tr>
+          </tbody></table></div>
+          <p>EPPとEDRは、対立するものではなく、重ねて使うものです。<span class="marker">EPPで止められるものは入口で止め、すり抜けたものにEDRで気付く</span>、という分担です。多くの製品は、EPPとEDRの機能を一つの仕組みにまとめて提供しています。</p>
+          <figure class="figure figure--image" data-img="images/ch14/ch14-03-guards.png">
+          <figcaption><span>図14-2</span>門の警備、館内の記録、警備センター</figcaption>
+          <div class="figure__ph" role="img" aria-label="塀に囲まれた敷地に、いくつかの建物が建っている。門では警備員が、出入りする人の持ち物を、手配書と見比べて確かめている。それぞれの建物の廊下には、記録の装置が付いていて、人の動きを記録している。敷地の中央の警備センターでは、係の人が、すべての建物の記録と、門や郵便受けの記録を並べた画面を見ている。"><span class="en">IMAGE</span>画像準備中：ch14-03-guards.png</div>
+          <p class="figure__note">EPPは門の警備、EDRは建物の中の記録と対応、XDRは敷地全体の記録を合わせて見る警備センターにあたります。門をすり抜けた人にも、館内の記録で気付けます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="edr" aria-labelledby="h-edr">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-edr">EDRが記録するもの、できること</h2></div>
+        <div class="article-content">
+          <p>EDRは、端末の上で何が起きたかを、細かく記録し続けます。Microsoftは、Defender for EndpointのEDRが集める情報として、プロセスの情報、ネットワークの通信、ログインの動き、レジストリとファイルの変更などを挙げています。この記録をもとに、EDRは次の三つのことを助けます。</p>
+          <ul class="dot-list">
+          <li><b>気付く（検知）</b>：文書のアプリがPowerShellを起動した、短い時間に大量のファイルを書き換えた、といった攻撃に特徴的な動きを見つけて知らせる。ファイルを置かない攻撃（10.9）や、正規の道具を使う横展開（11.10）にも気付ける可能性がある</li>
+          <li><b>さかのぼる（調査）</b>：知らせのあった動きの前に、何が起きていたかを記録でたどる。どこから入り、何を動かし、どこへ通信したかがわかる</li>
+          <li><b>止める（対応）</b>：端末をネットワークから切り離す（隔離）、プロセスを止める、ファイルを隔離する、などを、離れた場所から行う</li>
+          </ul>
+          <p>10.12で学んだ「切り離す。電源は切らない」を、担当者が現地に行かなくても、管理の画面から行えるのがEDRの隔離です。隔離した端末は、EDRの管理の仕組みとだけ通信できる状態になり、調査を続けられます。</p>
+          <p>ただし、Microsoftは、EDRは端末のすべての操作を記録するためのものではないとも説明しています。記録の量や保存の期間は製品によって違うため、調査に必要な記録が残るかを、導入の前に確かめます。端末の記録をほかの記録と合わせて長く保存する仕組みは、第23章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="xdr" aria-labelledby="h-xdr">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-xdr">XDRと、外部の監視サービス</h2></div>
+        <div class="article-content">
+          <p>攻撃は、端末だけで完結しません。フィッシングのメールが届き（第7章）、盗まれたパスワードでクラウドのサービスにログインされ（第5章）、端末でマルウェアが動く、というように、いくつもの場所にまたがります。XDRは、端末、メール、アカウント、クラウドのサービスなどの知らせを結び付けて、一つの攻撃の流れとして見せ、まとめて対応する仕組みです。MicrosoftのDefender XDRの説明では、関係する知らせを一つのインシデントにまとめ、端末の隔離やアカウントの停止などを自動で行う機能もあります。</p>
+          <p>EDRやXDRは、知らせを見て判断する人がいて初めて役に立ちます。専任の担当者がいない会社では、製品の知らせを見て、調べ、必要なら端末を隔離するところまでを、外部の事業者に任せるサービスを使うことがあります。こうしたサービスは、MDR（Managed Detection and Response）と呼ばれることがあります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>EDRを入れれば、攻撃は自動的にすべて止まる。アンチウイルスも、設定の管理も要らなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>EDRは、入られた後に気付き、調べ、止めるための記録と道具です。知らせを誰も見なければ、記録が増えるだけです。入口で止める守り（EPP、14.4、14.5）や、権限と設定の管理（14.7〜14.9）と重ねて使います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="decide" aria-labelledby="h-decide">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-decide">入れる前に決めること</h2></div>
+        <div class="article-content">
+          <p>EDRは、入れた日から知らせが届き始めます。誰が、どの知らせを、いつまでに見て、何をするかを決めておかないと、夜中の知らせが朝まで放置されたり、業務に必要なアプリが止められたりします。入れる前に、次のことを決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表14-6　EDRを入れる前に決めること</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">内容の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">誰が知らせを見るか</th><td>社内の担当者か、外部の監視サービスか。夜間と休日はどうするか</td></tr>
+          <tr><th scope="row">隔離の判断</th><td>誰が、どんな知らせのときに端末を隔離してよいか。隔離したら誰に連絡するか</td></tr>
+          <tr><th scope="row">対象の端末</th><td>社員のパソコンだけか、ファイルサーバーも含めるか。対応していないOSの端末をどうするか</td></tr>
+          <tr><th scope="row">試す範囲と期間</th><td>一部の端末で試し、業務アプリが止められないか、端末が重くならないかを確かめてから広げる</td></tr>
+          <tr><th scope="row">記録の扱い</th><td>記録の保存期間、見られる人、社員への説明。記録には社員の操作の情報も含まれる</td></tr>
+          <tr><th scope="row">知らせの後の流れ</th><td>知らせから、調査、報告、復旧までの手順を、インシデント対応の手順（第24章）とつなげる</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>EDRの記録には、社員がいつ、どのプログラムを動かし、どこに通信したかといった情報が含まれます。目的を決めて社員に説明し、記録を見られる人を限ってください。社員の監視とプライバシーの扱いは、第32章と第33章で学びます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">EDRを「入れる」前に、「誰が見るか」を決める</p>
+          <p>社長は「EDRを買えば全部解決するんだろう？」と言っていました。情報システム担当者は、相談先のセキュリティ会社と、表14-6の項目を一つずつ確かめました。担当者は他の業務と兼任しており、夜間や休日の知らせを見ることはできません。そこで、EDRを、相談先のセキュリティ会社が24時間知らせを見て対応するサービスと組み合わせて入れることにしました。</p>
+          <p>夜間や休日に、ランサムウェアのような急ぐ知らせがあったときは、相談先が端末を隔離してよいこととし、隔離したら担当者に電話で連絡する取り決めを、文書で交わしました。対象には、社員のパソコンに加えて、社内ファイルサーバーも含めました。9.9で課題にし、監視を外部に任せる方法と比べて検討していた、ファイルサーバーの大量の変更に気付く仕組みの一つになります。まず、担当者と各部の数台で1か月試し、業務アプリが止められないことを確かめてから、全台に広げます。社員には、記録の目的と、記録を見られるのは相談先と担当者だけであることを説明しました。</p>
+          <p>XDRは、今回は見送りました。メールとクラウドのサービスの記録を合わせて見る方法は、第23章で学ぶ方法と合わせて検討します。担当者は社長に、「EDRは、入られたときに気付いて止めるための道具です。入口を絞る設定も、この章で一緒に進めます」と説明しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>EPPは侵入と実行を防ぐ守り、EDRは端末の動きを記録して侵入の後に気付き対応する仕組み、XDRは端末の外の情報も合わせて分析する仕組みである</li>
+            <li>EPPとEDRは重ねて使う。入口で止められるものは止め、すり抜けたものにEDRで気付く</li>
+            <li>EDRは、プロセス、通信、ログイン、ファイルなどの変化を記録し、検知、調査、隔離などの対応を助ける</li>
+            <li>EDRは知らせを見る人がいて役に立つ。見る人、隔離の判断、対象、試す範囲、記録の扱いを入れる前に決める</li>
+            <li>専任の担当者がいない場合は、外部の監視サービスと組み合わせる方法がある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>EPP<small>Endpoint Protection Platform</small></dt><dd>アンチウイルスを中心に、端末への侵入と実行を防ぐ機能をまとめた製品の分類。</dd></div>
+            <div class="terms__item"><dt>EDR<small>Endpoint Detection and Response</small></dt><dd>端末の動きを記録し、不審な動きを知らせ、調査と対応を助ける製品の分類。<span class="terms__ref">→ 第23章・第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>XDR<small>Extended Detection and Response</small></dt><dd>端末、メール、アカウント、クラウドなどの情報を合わせて分析し、対応する仕組み。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>隔離（端末の）<small>isolation</small></dt><dd>端末をネットワークから切り離し、管理の仕組みとだけ通信できるようにすること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>MDR<small>Managed Detection and Response</small></dt><dd>EDRなどの知らせを見て、調べ、対応するところまでを外部の事業者が行うサービス。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">端末の動きを記録し続け、不審な動きを知らせ、調査と対応を助ける製品の分類はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>EDR</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>EPP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>アンチウイルス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　EDRは、入られた後に気付いて対応するための仕組みです。EPPは侵入と実行を防ぐ守りです。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">EDRの隔離の説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>端末の電源を、離れた場所から切ること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>端末のストレージを、すべて消去すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>端末をネットワークから切り離し、管理の仕組みとだけ通信できるようにすること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　隔離しても電源は入ったままで、調査を続けられます。10.12の「切り離す。電源は切らない」を離れた場所から行えます。<a href="#edr">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">EDRを入れれば攻撃は自動的にすべて止まるので、知らせを見る人や、アンチウイルス、設定の管理は要らなくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　EDRは気付いて止めるための記録と道具です。知らせを見る人と、入口の守りが必要です。<a href="#xdr">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">XDRの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>端末の中だけを、より細かく記録する仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>端末、メール、アカウント、クラウドなどの知らせを結び付け、一つの攻撃として分析し対応する仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>外部媒体の接続を止める仕組み</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃はいくつもの場所にまたがるため、知らせを結び付けて見ると流れがわかります。<a href="#xdr">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">専任の担当者がいない会社が、EDRを入れようとしています。入れる前に決めることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>製品を入れれば知らせは自動で処理されるので、何も決めなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>夜間と休日の知らせは、翌営業日にまとめて見ることにして、それ以外は決めない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>誰が知らせを見るか、誰が隔離を判断するか、対象の端末、試す範囲、記録の扱いを決め、必要なら外部の監視サービスと組み合わせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　EDRは入れた日から知らせが届きます。見る人と判断の手順を先に決めます。<a href="#decide">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の記録の収集と、監視の体制（SOC）：第23章「ログ管理とセキュリティ監視」</li>
+              <li>知らせの後の調査、封じ込め、復旧：第24章「インシデントレスポンス」</li>
+              <li>社員の記録の扱いとプライバシー：第32章「セキュリティポリシーと規程」、第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>EDRは、すり抜けたものに気付くための仕組みでした。次の節では、予防の働きに戻り、そもそも許可していないソフトウェアを動かさないようにするアプリケーション制御を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Overview of endpoint detection and response capabilities」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response）：EDRが集める情報（プロセス、ネットワークの通信、ログインの動き、レジストリとファイルの変更など）、端末の隔離やファイルの隔離などの対応、すべての操作を記録するための仕組みではないこと</li>
+            <li>「What is Microsoft Defender XDR?」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender）：端末、アカウント、メール、アプリの知らせを結び付けてインシデントにまとめること、自動で封じ込めを行う機能</li>
+            <li>「Device control in Microsoft Defender for Endpoint」（Microsoft Learn、2026年12月5日更新、https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview）：端末を守る製品が、外部機器の制御などの予防の機能も持つことの例</li>
+            <li>製品名は、仕組みを理解するための例として挙げています。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch14-02.html"><small>PREV</small>14.2 アンチウイルス</a>
+          <a class="next" href="ch14-04.html"><small>NEXT</small>14.4 アプリケーション制御</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

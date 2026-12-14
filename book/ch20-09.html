@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20.9 コードレビュー | 第20章 安全な設計と開発 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="コードレビューを学びます。レビューの目的と、書いた人以外が確かめて反映する仕組み、セキュリティの観点で見るところ、小さな変更に分けることと自動の検査との分担、AIが書いたコードのレビュー、レビューの結果を決まりに戻す方法を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch20-index.html">第20章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch20-index.html">第20章 安全な設計と開発</a></li>
+          <li aria-current="page">20.9 コードレビュー</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第20章 安全な設計と開発</span>
+          <span class="article-hero__no">SECTION 20.9</span>
+        </div>
+        <h1 class="article-hero__title">コードレビュー</h1>
+        <p class="article-hero__lead">あおば商事の制作会社では、急ぐ日は、コードを書いた本人が自分で確かめて反映していました。どれだけ注意深い人でも、自分の書いたものの誤りには気付きにくいものです。この節では、書いた人以外の目で確かめるコードレビューを、セキュリティの観点から学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">書いた人以外が、確かめてから反映する</a></li>
+            <li><a href="#points">セキュリティの観点で見るところ</a></li>
+            <li><a href="#size">小さく分け、道具と分担する</a></li>
+            <li><a href="#ai">AIが書いたコードと、レビューの記録</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">書いた人以外が、確かめてから反映する</h2></div>
+        <div class="article-content">
+          <p><strong>コードレビュー</strong>は、書いたプログラムの変更を、反映する前に別の人が読んで確かめることです。読みやすさ、動きの正しさ、保守のしやすさとあわせて、セキュリティの誤りを見つける場になります。NISTのSSDF（20.2）も、「よく守られたソフトウェアを作る」（PW）のグループの中で、人が読めるコードをレビューまたは分析して脆弱性を見つけることを実践の一つに挙げています。</p>
+          <p>レビューには、もう一つの役割があります。20.1の<b>職務の分離</b>です。書いた人が一人で本番まで反映できる仕組みでは、誤りも、悪意のある変更も、そのまま本番に届きます。乗っ取られた開発者のアカウントから変更が入れられることもあります（9.5）。<span class="marker">書いた人以外の承認がなければ反映できない仕組みにすることで、一人の誤りや一つのアカウントの乗っ取りが、そのまま本番に届かなくなります</span>。</p>
+          <p>こうした決まりは、人の約束ではなく、ソースコードの保管場所の設定で強制します。たとえば、本番に使う枝（ブランチ）に、承認のない変更を入れられない保護を設定します。OpenSSFのScorecard（20.12）も、反映の前にコードレビューを求めているか、枝の保護を使っているかを、確かめる項目に入れています。設定の詳しい方法は、第21章で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>急ぐ日に限って、書いた本人が自分で確かめて反映するのは、やむを得ない例外である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>急ぐ日の変更こそ、誤りが入りやすい変更です。どうしても急ぐときの手順（短い時間で別の人が確かめる、反映の後すぐに確かめる、例外の記録を残す）を先に決めておき、例外を「本人だけで反映」にしないようにします。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="points" aria-labelledby="h-points">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-points">セキュリティの観点で見るところ</h2></div>
+        <div class="article-content">
+          <p>すべての行を同じ深さで読むことはできません。セキュリティの観点では、<b>信頼境界に関わる場所</b>と、<b>守りの仕組みそのもの</b>を重点的に見ます。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-21　コードレビューで重点的に見るところ</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">確かめること</th><th scope="col">関係する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">外から値を受け取る場所</th><td>サーバーで、決めた形を確かめているか。受け取る項目は許可リストか</td><td>20.5</td></tr>
+          <tr><th scope="row">値を渡す場所</th><td>プレースホルダー、自動のエスケープを使っているか。命令の文字列をつなげていないか</td><td>20.5</td></tr>
+          <tr><th scope="row">新しい画面やAPI</th><td>認証と、機能・データ・項目の認可の確かめが、共通の仕組みで当たっているか。権限の表に行が加わったか</td><td>20.6</td></tr>
+          <tr><th scope="row">エラーと記録</th><td>失敗したら閉じているか。記録すべき出来事を書き、書いてはいけないものを書いていないか</td><td>20.7</td></tr>
+          <tr><th scope="row">設定とシークレット</th><td>シークレットや本番の値が入っていないか。安全な機能を外す指定がないか</td><td>20.4、20.8</td></tr>
+          <tr><th scope="row">部品</th><td>新しい部品や版の変更に、理由があるか。選ぶときの確認（20.12）を通ったか</td><td>20.11、20.12</td></tr>
+          <tr><th scope="row">守りの仕組みそのもの</th><td>認証、認可、暗号、セッションの共通の仕組みへの変更は、詳しい人がレビューに入っているか</td><td>20.6</td></tr>
+          </tbody></table></div>
+          <p>確認項目は、20.4の書き方の決まりと、20.2で選んだASVSの項目から作ります。脅威モデリング（20.3）で見つかった対応が、実際にコードに入ったかを確かめるのも、レビューの役目です。OWASPは、コードレビューの進め方と、脆弱性の種類ごとに見るところをまとめた手引き（Code Review Guide）を公開しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="size" aria-labelledby="h-size">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-size">小さく分け、道具と分担する</h2></div>
+        <div class="article-content">
+          <p>レビューの質は、変更の大きさに左右されます。何千行もの変更をまとめて渡されると、読む人は全体を追えず、承認するだけになりがちです。</p>
+          <ul class="dot-list">
+          <li><b>小さく分ける</b>：一つの変更は、一つの目的にまとめ、短い時間で読める大きさにする</li>
+          <li><b>目的と確かめたことを書く</b>：変更の説明に、何を変えたか、なぜか、どの試験を加えたかを書く。読む人が、意図と違う動きに気付きやすくなる</li>
+          <li><b>道具に任せられるものは任せる</b>：書き方のそろえ方や、決まった形の誤りは、自動の検査（20.10）に先に見つけさせ、人は設計の意図、業務の流れ、認可の抜けのように道具が苦手なところに時間を使う</li>
+          <li><b>詳しい人を加える</b>：守りの仕組みそのものの変更や、権限の表の変更には、セキュリティに詳しい人をレビューに加える</li>
+          </ul>
+          <p>20.10で学ぶように、自動の検査は、認証や認可の問題、暗号の誤った使い方を見つけるのが苦手です。<span class="marker">人のレビューと自動の検査は、得意なところが違うため、どちらかで他方を置き換えることはできません</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ai" aria-labelledby="h-ai">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ai">AIが書いたコードと、レビューの記録</h2></div>
+        <div class="article-content">
+          <p>コードの一部を、生成AIの道具に書かせることが増えています。AIが書いたコードも、<b>人が書いたコードと同じレビューを通します</b>。AIの提案は、もっともらしく見えても、古い書き方、存在しない部品、認可の確かめの抜けを含むことがあります。また、提案に含まれる部品は、選ぶときの確認（20.12）を同じように通します。コードやエラーの記録をAIのサービスに貼り付けるときは、シークレットや本物のデータを含めません（20.8）。AIの道具の使い方の決まりは、第42章で学びます。</p>
+          <h3 class="article-h3">レビューの結果を、決まりに戻す</h3>
+          <p>レビューで同じ種類の指摘が何度も出るなら、それは一人ひとりの誤りではなく、書き方の決まりや共通の仕組みが足りないしるしです。たとえば、画面ごとに認可の確かめを書き忘れる指摘が続くなら、共通の仕組みに移します（20.6）。指摘の種類を数えて、四半期などの区切りで見直し、決まり、確認項目、自動の検査の規則に戻します（20.2の「戻す」）。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">急ぐ日の手順を、先に決める</p>
+          <p>制作会社に事情を聞くと、開発者は4人で、急ぐ日は手の空いている人がいないため、書いた本人が確かめて反映していました。担当者を責めても、人が足りない日はまた同じことが起きます。制作会社は、あおば商事の環境の保管場所の本番の枝に、書いた人以外の一人の承認がなければ反映できない保護を設定しました。急ぐときは、別の開発者が短い時間で表20-21の項目だけを確かめて承認し、翌営業日にあらためてレビューすることにしました。その場合も、本人だけでは反映できません。</p>
+          <p>認証、認可、セッションの共通の仕組みと権限の表の変更は、制作会社の中でセキュリティに詳しい開発者がレビューに加わることにしました。レビューの指摘の種類は、毎月の報告（表20-5）に件数で加え、四半期ごとの相談先との見直しで傾向を確かめます。制作会社の開発者がAIの道具を使うときは、あおば商事の本物のデータやシークレットを入力しないことを、取り決めに加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>コードレビューは、変更を反映する前に別の人が確かめることで、誤りを見つける場であり、一人の誤りやアカウントの乗っ取りをそのまま本番に届かせない職務の分離の仕組みでもある</li>
+            <li>書いた人以外の承認がなければ反映できないことを、保管場所の枝の保護などの設定で強制し、急ぐ日の手順を先に決める</li>
+            <li>外から値を受け取る場所、値を渡す場所、新しい画面やAPIの認可、エラーと記録、設定とシークレット、部品、守りの仕組みそのものを重点的に見る</li>
+            <li>変更を小さく分け、目的と確かめたことを書き、決まった形の誤りは自動の検査に任せ、人は道具が苦手な設計の意図や認可を見る</li>
+            <li>AIが書いたコードも同じレビューを通す。同じ種類の指摘が続くときは、決まり、共通の仕組み、検査の規則に戻す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>コードレビュー<small>code review</small></dt><dd>プログラムの変更を、反映する前に別の人が読んで確かめること。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>枝の保護<small>branch protection</small></dt><dd>ソースコードの保管場所で、承認のない変更を本番に使う枝に入れられないようにする設定。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>二人による確認<small>two-person review</small></dt><dd>重要な変更を、書いた人とは別の人が確かめてから反映すること。職務の分離の一つ。<span class="terms__ref">→ 17.3を参照</span></dd></div>
+            <div class="terms__item"><dt>OWASP Code Review Guide</dt><dd>OWASPが公開している、コードレビューの進め方と脆弱性の種類ごとの見るところをまとめた手引き。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">コードレビューを、書いた人以外の承認がなければ反映できない仕組みにすることの効果として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>開発の速さが必ず上がる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>自動の検査が要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>一人の誤りや、一つの開発者のアカウントの乗っ取りが、そのまま本番に届かなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　レビューは、誤りを見つける場であると同時に、職務の分離の仕組みでもあります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">開発者が少なく、急ぐ日は書いた本人が確かめて反映していました。最も適切な見直しはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>保管場所の設定で本人だけでは反映できないようにし、急ぐときは別の人が短い時間で重点の項目を確かめる手順を決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>急ぐ日は今までどおり本人が反映し、問題が起きたら担当者を注意する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>レビューをやめて、公開の前の診断だけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　人の約束ではなく設定で強制し、急ぐ日の手順を先に決めておきます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュリティの観点のレビューで、特に重点的に見るところとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>変数の名前の付け方と、字下げの幅</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>新しい画面やAPIで、認証と認可の確かめが共通の仕組みで当たっているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>画面の色と文字の大きさ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　信頼境界に関わる場所と、守りの仕組みそのものを重点的に見ます。<a href="#points">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">自動の検査を入れれば、人のコードレビューは要らなくなる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　自動の検査は、認可の問題や暗号の誤った使い方などが苦手です。人と道具は得意なところが違います。<a href="#size">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">生成AIの道具が提案したコードの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>人が書いたコードと同じレビューを通し、提案に含まれる部品も選ぶときの確認を通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>AIが書いたものは誤りがないので、レビューを省く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>確かめるために、本物のデータとシークレットをAIのサービスに入力する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　AIの提案も、古い書き方や存在しない部品、認可の抜けを含むことがあります。<a href="#ai">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>保管場所の保護と、ビルドの仕組みの守り：第21章「DevSecOps」</li>
+              <li>開発者向けの教育：第36章「セキュリティ教育と組織文化」</li>
+              <li>AIの道具の利用の決まり：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>人のレビューは、道具が苦手なところを見ることに時間を使いました。その道具とは、どのようなものでしょうか。次の節では、自動の検査であるSAST、DAST、IASTを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-218, Secure Software Development Framework (SSDF) Version 1.1」（NIST、2022年2月、https://csrc.nist.gov/pubs/sp/800/218/final）：PWのグループの、人が読めるコードのレビューまたは分析の実践</li>
+            <li>「OpenSSF Scorecard」（Open Source Security Foundation、2026年12月8日確認、https://scorecard.dev/）：Code Review（反映の前にコードレビューを求めているか）とBranch Protection（枝の保護を使っているか）の確認の項目</li>
+            <li>「OWASP Code Review Guide」（OWASP Foundation、プロジェクトのページ、2026年12月8日確認、https://owasp.org/www-project-code-review-guide/）：コードレビューの手引き</li>
+            <li>「Source Code Analysis Tools」（OWASP Foundation、2026年12月8日確認、https://community.owasp.org/Source_Code_Analysis_Tools）：自動の検査が認証、アクセス制御、暗号の使い方の問題を見つけにくいこと</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch20-08.html"><small>PREV</small>20.8 シークレットをコードに書かない</a>
+          <a class="next" href="ch20-10.html"><small>NEXT</small>20.10 SAST・DAST・IAST</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

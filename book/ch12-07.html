@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.7 ディレクトリトラバーサル | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="外から届いた値でファイルの場所を組み立てると、決めたフォルダーの外にあるファイルを読まれたり書かれたりするディレクトリトラバーサルの仕組み、狙われるファイル、外から届いた値で場所を作らない根本的な対策と、置き場所や権限による保険的な対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.7 ディレクトリトラバーサル</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.7</span>
+        </div>
+        <h1 class="article-hero__title">ディレクトリトラバーサル</h1>
+        <p class="article-hero__lead">2.5では、ファイルの場所をパスで表すこと、パスには一つ上のフォルダーを示す書き方があることを学びました。Webアプリが、外から届いた値を使ってファイルの場所を組み立てると、このパスの仕組みが攻撃に使われます。この節では、決めたフォルダーの外のファイルを読ませるディレクトリトラバーサルを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">決めたフォルダーの外へ出る</a></li>
+            <li><a href="#impact">狙われるファイル</a></li>
+            <li><a href="#defend">外から届いた値で、場所を作らない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">決めたフォルダーの外へ出る</h2></div>
+        <div class="article-content">
+          <p>製品のカタログをダウンロードする機能を考えます。URLのパラメーターでファイルの名前を受け取り、カタログを置いたフォルダーの名前とつなげて、ファイルを読み出す作りです。</p>
+          <pre class="code"><code><span class="cmt"># ダウンロードのリクエスト</span>
+GET /download?file=catalog2026.pdf
+<span class="cmt"># サーバーの中で組み立てるパス（よくない作り）</span>
+（カタログを置いたフォルダー）/<span class="cmt">（ここに、届いたファイル名がそのまま入る）</span></code></pre>
+          <p>パスには、「<code>../</code>」のように、<b>一つ上のフォルダーを示す書き方</b>があります（<a href="ch02-05.html#path">2.5</a>）。届いた値にこの書き方を重ねて入れられると、組み立てたパスは、カタログのフォルダーを出て、上のフォルダーへさかのぼり、サーバーの別の場所のファイルを指します。作りによっては、最上位のフォルダーから始まる場所（絶対パス）をそのまま入れられることもあります。これを<strong>ディレクトリトラバーサル</strong>（パストラバーサル）と呼びます。トラバーサルは「横切る、さかのぼる」という意味です。</p>
+          <p>IPAの「安全なウェブサイトの作り方」は、この問題を「パス名パラメータの未チェック／ディレクトリ・トラバーサル」と呼んでいます。<span class="marker">ファイルの場所を、外から届いた値で直接決めていること</span>が原因です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">狙われるファイル</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表12-14　ディレクトリトラバーサルで狙われるもの</caption>
+          <thead><tr><th scope="col">狙われるもの</th><th scope="col">起こりうること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Webアプリの設定ファイル</th><td>データベースの接続のパスワードや、外部のサービスのAPIキーを読まれ、そこから先のシステムに入られる</td></tr>
+          <tr><th scope="row">Webアプリのプログラムそのもの</th><td>作りを読まれ、ほかの弱点を探す手がかりにされる</td></tr>
+          <tr><th scope="row">OSの設定ファイルや記録</th><td>アカウントの名前や、サーバーの構成を知られる</td></tr>
+          <tr><th scope="row">ほかの利用者のファイル</th><td>アップロードされた、ほかの取引先の図面や見積書を読まれる</td></tr>
+          <tr><th scope="row">書き込みの機能がある場合</th><td>決めた場所の外にファイルを書き込まれ、設定やプログラムを置き換えられる（12.8）</td></tr>
+          </tbody></table></div>
+          <p>この攻撃で読めるのは、Webアプリを動かしているアカウントが読めるファイルです。12.6と同じく、<span class="marker">Webアプリのアカウントの権限が、被害の大きさを決めます</span>。</p>
+          <p>OWASP Top 10:2025では、ディレクトリトラバーサル（CWE-22）は、注入の分類ではなく、アクセス制御の不備（A01 Broken Access Control）の分類に入っています（12.13）。決めた範囲の外のものに届いてしまう、という見方です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">外から届いた値で、場所を作らない</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表12-15　ディレクトリトラバーサルへの対策</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">対策</th><th scope="col">役割</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">根本的な対策</th><td>外から届いた値でファイルの場所を決めない。ファイルに番号を付けて一覧で管理し、届いた番号から、サーバーが持つ一覧の中のファイルを選ぶ</td><td>外から届いた値がパスに入らないようにする</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>どうしても名前を受け取る場合は、フォルダーを固定し、届いた値からフォルダーの部分を取り除いてファイル名だけを使う。組み立てた後の場所が、決めたフォルダーの中にあるかを確かめる</td><td>決めたフォルダーの外を指せないようにする</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>そのファイルを、その利用者が見てよいかを、取り出すたびに確かめる（12.9）</td><td>ほかの利用者のファイルを取り出させない</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>Webアプリのアカウントが読めるファイルを、業務に必要な範囲に絞る。設定ファイルを、公開するフォルダーの外に置く</td><td>読まれたときの被害を小さくする</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>「<code>../</code>」などを含むリクエストを記録し、確かめる。WAF（第15章）</td><td>試行に気付けるようにする</td></tr>
+          </tbody></table></div>
+          <p>「<code>../</code>」という文字を探して消す方法は、12.2の拒否リストと同じ弱さを持ちます。パスの書き方には、文字を別の形で表したもの（URLの中で記号を「%」と数字で表す書き方など）があり、確かめた後に形が戻ると、見落とします。<span class="marker">確かめるのは、文字ではなく、組み立て終わった後の場所</span>です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ダウンロードできるのは公開しているカタログだけなので、ダウンロードの機能は狙われても困らない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>作り方によっては、カタログのフォルダーの外にある設定ファイルや、ほかの利用者のファイルまで取り出されます。公開しているファイルかどうかではなく、サーバーが何を読める作りかで考えます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ファイル名から、番号へ</p>
+          <p>新しいサイトでは、製品のカタログのPDFと、マイページの見積書のPDFを、同じダウンロードの仕組みで取り出す設計になっていました。設計書では、ファイルの名前をURLのパラメーターで受け取る作りでした。</p>
+          <p>情報システム担当者の質問を受けて、制作会社は、ファイルごとに推測しにくい番号を付けて一覧で管理し、届いた番号から一覧のファイルを選ぶ作りに変えました。見積書は、取り出すたびに、ログインしている取引先のものかを確かめることにしました（12.9）。さらに、Webアプリの設定ファイルが公開するフォルダーの外にあること、Webアプリのアカウントが読めるのは、サイトのファイルとアップロードの置き場所だけであることを確かめてもらいました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ディレクトリトラバーサルは、外から届いた値でファイルの場所を組み立てる作りを突き、決めたフォルダーの外のファイルを読み書きさせる攻撃である</li>
+            <li>設定ファイルのパスワードやAPIキー、ほかの利用者のファイルが狙われ、そこから先のシステムへ広がることがある</li>
+            <li>根本的な対策は、外から届いた値で場所を作らず、番号で一覧から選ぶこと</li>
+            <li>名前を受け取る場合は、フォルダーを固定し、組み立て終わった後の場所が決めたフォルダーの中かを確かめる</li>
+            <li>Webアプリのアカウントが読める範囲を絞り、設定ファイルを公開するフォルダーの外に置く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ディレクトリトラバーサル<small>Directory Traversal / Path Traversal</small></dt><dd>外から届いた値でファイルの場所を組み立てる作りを突き、決めたフォルダーの外のファイルを読み書きさせる攻撃。<span class="terms__ref">→ 第20章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パス</dt><dd>ファイルやフォルダーの場所を、フォルダーの階層をたどって表したもの。</dd></div>
+            <div class="terms__item"><dt>設定ファイル</dt><dd>Webアプリの動き方や、データベースの接続の情報などを書いたファイル。<span class="terms__ref">→ 第20章・第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CWE-22</dt><dd>ディレクトリトラバーサルに当たる弱点の種類を示す番号。CWEは弱点の種類の一覧。<span class="terms__ref">→ 第13章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ディレクトリトラバーサルの原因として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ファイルを暗号化せずに保存していること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>通信をHTTPSにしていないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ファイルの場所を、外から届いた値で直接決めていること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　一つ上のフォルダーを示す書き方を重ねられると、決めたフォルダーの外を指します。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ディレクトリトラバーサルで読まれるファイルの範囲は、Webアプリを動かしているアカウントが読めるファイルで決まる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　Webアプリのアカウントが読める範囲を絞ることが、被害を小さくします。<a href="#impact">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ディレクトリトラバーサルへの根本的な対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ファイルに番号を付けて一覧で管理し、届いた番号から一覧のファイルを選ぶ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>届いた値から「../」という文字を探して消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ダウンロードのリクエストを記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　文字を消す方法は、別の表し方に置き換えた文字を見落とします。外から届いた値で場所を作らないことが根本的な対策です。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">見積書のPDFを番号で取り出す作りにしました。ほかに確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>番号を連番にして、利用者が覚えやすくする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>取り出すたびに、その見積書がログインしている取引先のものかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>番号はURLに入っているので、確かめる必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　番号で選ぶ作りでも、ほかの利用者のファイルを取り出させないよう、権限を確かめます（12.9）。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>CWEと、弱点の種類の読み方：第13章「脆弱性とエクスプロイト」</li>
+              <li>設定ファイルの秘密の情報の管理：第20章「安全な設計と開発」、第21章「DevSecOps」</li>
+            </ul>
+            <p>次の節では、外からファイルを受け取る機能そのものが攻撃の入口になる、ファイルアップロードの悪用を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Path Traversal」（OWASP Foundation、2026年12月7日確認、https://community.owasp.org/attacks/Path_Traversal）：パストラバーサルの仕組み、絶対パスの指定、文字を別の形で表した書き方、ファイル名の代わりに番号を使うこと、設定ファイルを公開するフォルダーに置かないこと</li>
+            <li>「A01:2025 Broken Access Control」（OWASP Top 10:2025、https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/）：CWE-22がA01に含まれること</li>
+            <li>「CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')」（MITRE CWE、https://cwe.mitre.org/data/definitions/22.html）</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版 1.3 パス名パラメータの未チェック／ディレクトリ・トラバーサル（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：外部からのパラメーターでファイル名を直接指定しないこと、ディレクトリ名を固定しファイル名だけを使うこと、アクセス権の設定</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-06.html"><small>PREV</small>12.6 OSコマンドインジェクション</a>
+          <a class="next" href="ch12-08.html"><small>NEXT</small>12.8 ファイルアップロードの悪用</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

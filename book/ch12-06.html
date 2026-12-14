@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.6 OSコマンドインジェクション | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリがサーバーのコマンドを呼び出すときに、外から届いた値が別のコマンドとして動いてしまうOSコマンドインジェクションの仕組み、被害がサーバー全体に広がる理由、コマンドを呼ばない根本的な対策と、権限を絞る保険的な対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.6 OSコマンドインジェクション</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.6</span>
+        </div>
+        <h1 class="article-hero__title">OSコマンドインジェクション</h1>
+        <p class="article-hero__lead">2.9では、コマンドラインで、コマンドに値を渡してOSに仕事を頼む方法を学びました。Webアプリも、画像の変換や圧縮、メールの送信などのために、サーバーの中でOSのコマンドを呼び出すことがあります。この節では、そのときに外から届いた値の扱いを誤ると起こる、OSコマンドインジェクションを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">値が、別のコマンドとして動く</a></li>
+            <li><a href="#impact">被害が、サーバー全体に広がる</a></li>
+            <li><a href="#defend">コマンドを呼ばない</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">値が、別のコマンドとして動く</h2></div>
+        <div class="article-content">
+          <p>Webアプリが、アップロードされたファイルの名前を使って、変換のコマンドを呼び出す作りを考えます。</p>
+          <pre class="code"><code><span class="cmt"># 届いた値を、コマンドの文字列にそのままつなげて呼び出す（よくない作り）</span>
+変換のコマンド <span class="cmt">（ここに、届いたファイル名がそのまま入る）</span> 出力先のファイル</code></pre>
+          <p>多くのWebアプリは、このような文字列を、<b>シェル</b>（コマンドを読み取って実行するプログラム。<a href="ch02-09.html">2.9</a>）に渡して実行させます。シェルでは、いくつかの記号が、コマンドの区切りや、コマンドどうしをつなぐ意味を持ちます。届いた値にそうした記号が含まれていると、シェルは、ファイル名の後ろに書かれた文字を、別のコマンドとして実行してしまいます。これを<strong>OSコマンドインジェクション</strong>と呼びます。</p>
+          <p>OWASPの手引きは、記号を処理しても、値がコマンドの<b>オプション</b>（動き方を変える指定）として読まれ、コマンドの動きを変えられることがあると注意しています（引数の注入）。12.3のSQLインジェクションと同じく、値と命令の境目を、値の中身によって読み違えることが原因です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">被害が、サーバー全体に広がる</h2></div>
+        <div class="article-content">
+          <p>OSコマンドインジェクションで動くコマンドは、<span class="marker">Webアプリを動かしているアカウントの権限で、サーバーの上で直接動きます</span>。そのため、被害はWebアプリの中にとどまりません。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-12　OSコマンドインジェクションで起こりうること</caption>
+          <thead><tr><th scope="col">起こりうること</th><th scope="col">関係する章・節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">サーバーのファイル（設定ファイル、データベースの接続の情報、APIキーなど）を読まれる</th><td><a href="ch04-05.html#auth">4.5</a>、第20章</td></tr>
+          <tr><th scope="row">Webサイトのファイルを書き換えられ、改ざんや、外からいつでも命令を送れる仕掛けを置かれる</th><td>12.8、第24章</td></tr>
+          <tr><th scope="row">マルウェアを取り込まれ、ボットネットや暗号資産の採掘に使われる</th><td><a href="ch10-07.html">10.7</a></td></tr>
+          <tr><th scope="row">サーバーを足場にして、社内やクラウドの内側のほかの機器へ進まれる</th><td><a href="ch11-10.html">11.10</a>、12.11</td></tr>
+          <tr><th scope="row">Webアプリのアカウントに管理者の権限があれば、サーバー全体を乗っ取られる</th><td><a href="ch02-07.html">2.7</a>、第14章</td></tr>
+          </tbody></table></div>
+          <p>Webアプリを動かすアカウントに強い権限を与えていると、被害は大きくなります。OWASPの手引きも、乗っ取られたプロセスが最小権限に従っていないと、被害が広がると指摘しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">コマンドを呼ばない</h2></div>
+        <div class="article-content">
+          <p>OWASPの手引きは、<span class="marker">最も基本の対策として、OSのコマンドを直接呼び出さないこと</span>を挙げています。フォルダーを作る、画像を変換する、ファイルを圧縮するといった多くの処理には、プログラムの言語やライブラリに専用の機能があります。専用の機能は、決められた仕事しかしないため、値を別のコマンドとして動かされることがありません。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-13　OSコマンドインジェクションへの対策</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">対策</th><th scope="col">役割</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">根本的な対策</th><td>OSのコマンドを呼ばず、言語やライブラリの専用の機能を使う</td><td>シェルに値を渡す場面そのものをなくす</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>どうしても呼ぶ場合は、シェルを通さず、コマンドと値を分けて渡す仕組みを使う。コマンドは許可したものだけにし、値も許可リストで確かめる（12.2）</td><td>値がコマンドやオプションとして読まれないようにする</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>外から届いたファイル名をコマンドに渡さず、サーバーが作った名前を使う（12.8）</td><td>外から届いた値がコマンドに入らないようにする</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>Webアプリを動かすアカウントの権限を、業務に必要な最小限にする。管理者の権限で動かさない</td><td>動かされたときの被害を小さくする</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>Webサーバーから外への通信を、必要な宛先だけに絞る。サーバーで動くプロセスと通信の記録を残す</td><td>マルウェアの取り込みや外への送信を難しくする。気付けるようにする</td></tr>
+          </tbody></table></div>
+          <p>シェルの記号を処理してから渡す方法もありますが、OSやシェルの種類ごとに正しい処理が違い、オプションとして読まれる問題は残ります。最初に「呼ばずに済むか」を考えることが大切です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>コマンドを呼ぶのはサーバーの中の処理で、画面からは見えないので、狙われることはない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>外から届いた値がコマンドに入るなら、画面から見えなくても入口です。ファイル名、変換の大きさの指定、メールアドレスなど、処理に使う値はすべて、外から届いた値として扱います（表12-1）。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">図面の「サムネイル」の作り方</p>
+          <p>新しい見積もり依頼のフォームでは、アップロードされた図面のPDFから、営業部の担当者が一覧で見るための小さな画像（サムネイル）を作ります。情報システム担当者は、この変換をどのように行うのかを制作会社に尋ねました。</p>
+          <p>制作会社の最初の案は、サーバーに入れた変換のコマンドを、アップロードされたファイルの名前を付けて呼び出すものでした。話し合いの結果、変換はプログラムの言語のライブラリで行い、ファイルの名前は、保存するときにサーバーが作った名前に置き換えることにしました。あわせて、Webアプリを動かすアカウントに管理者の権限がないこと、Webサーバーから外へ出る通信が、受注管理のクラウドサービスとの連携など必要な宛先だけに絞られていることを確かめてもらいました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>OSコマンドインジェクションは、Webアプリが呼ぶコマンドに入れた値が、別のコマンドやオプションとして動いてしまう問題を突く攻撃である</li>
+            <li>動いたコマンドはWebアプリのアカウントの権限でサーバー上で動くため、被害はサーバー全体や社内に広がりうる</li>
+            <li>根本的な対策は、OSのコマンドを呼ばず、言語やライブラリの専用の機能を使うこと</li>
+            <li>呼ぶ場合は、シェルを通さずにコマンドと値を分け、許可リストで確かめ、外から届いたファイル名を使わない</li>
+            <li>Webアプリのアカウントの権限と、サーバーから外への通信を絞り、被害を小さくする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>OSコマンドインジェクション<small>OS Command Injection</small></dt><dd>Webアプリが呼ぶOSのコマンドに入れた値が、別のコマンドとして動いてしまう問題を突く攻撃。<span class="terms__ref">→ 第20章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>シェル<small>Shell</small></dt><dd>コマンドを読み取って実行するプログラム。記号にコマンドの区切りなどの意味がある。</dd></div>
+            <div class="terms__item"><dt>引数の注入<small>Argument Injection</small></dt><dd>値が、コマンドの動き方を変えるオプションとして読まれてしまう問題。</dd></div>
+            <div class="terms__item"><dt>最小権限</dt><dd>業務に必要な最小限の権限だけを与える考え方。Webアプリを動かすアカウントにも当てはまる。<span class="terms__ref">→ 第14章・第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">OSコマンドインジェクションで動いたコマンドは、どの権限で動きますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者のパソコンの管理者の権限</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>Webアプリを動かしているサーバーのアカウントの権限</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>Webサイトを見ている利用者のブラウザーの権限</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　そのため、Webアプリのアカウントに強い権限があると、被害がサーバー全体に広がります。<a href="#impact">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">OSコマンドインジェクションへの最も基本の対策として、OWASPが挙げているものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>OSのコマンドを直接呼ばず、言語やライブラリの専用の機能を使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>コマンドの区切りの記号を、見つけたら削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>コマンドの実行の結果を、画面に表示しない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　記号を消す方法には見落としがあり、オプションとして読まれる問題も残ります。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">外から届いたファイル名を、コマンドの値としてそのまま使っても、ファイル名は画面に表示されないので問題はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ファイル名も外から届いた値です。サーバーが作った名前に置き換えます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">制作会社から「変換の処理は、管理者の権限で動くアカウントでコマンドを呼びます」と説明されました。最も適切な依頼はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>管理者の権限なら確実に処理できるので、そのまま進めてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>コマンドの名前を、攻撃者にわかりにくい名前に変えてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>専用のライブラリで処理できないかを検討してもらい、Webアプリのアカウントの権限を業務に必要な最小限にしてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　根本的な対策と、被害を小さくする保険的な対策を組み合わせます。<a href="#impact">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>サーバーのアカウントの権限と、最小権限：第14章「エンドポイントセキュリティ」、第17章「IDとアクセス管理」</li>
+              <li>サーバーから外への通信の制限：第15章「ネットワークセキュリティ」</li>
+              <li>安全なコマンドの呼び出し方：第20章「安全な設計と開発」</li>
+            </ul>
+            <p>次の節では、値を渡す先がファイルの場所である場合の攻撃、ディレクトリトラバーサルを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OS Command Injection Defense Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html）：コマンドインジェクションの定義、引数の注入、OSのコマンドを直接呼ばないこと、値の処理、データとコマンドを分ける仕組みと許可リスト、最小権限</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版 1.2 OSコマンド・インジェクション（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：シェルを起動できる言語の機能の利用を避けること</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-05.html"><small>PREV</small>12.5 クロスサイトリクエストフォージェリ</a>
+          <a class="next" href="ch12-07.html"><small>NEXT</small>12.7 ディレクトリトラバーサル</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

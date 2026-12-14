@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.11 暗号鍵の管理 | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="暗号の強さが鍵の管理で決まる理由、鍵の生成から破棄までのライフサイクル、鍵を保管する場所、鍵が漏れたときの対応、証明書の期限の管理と委託先との分担、古くなった方式から新しい方式へ移る考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.11 暗号鍵の管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.11</span>
+        </div>
+        <h1 class="article-hero__title">暗号鍵の管理</h1>
+        <p class="article-hero__lead">この章で学んだ技術は、どれも「鍵が秘密に守られ、必要なときに使える」ことを前提にしていました。鍵が漏れれば暗号は意味を失い、鍵をなくせばデータは戻らず、証明書の期限が切れればサービスが止まります。最後の節では、鍵と証明書を、作ってから捨てるまで管理する考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">暗号の強さは、鍵の管理で決まる</a></li>
+            <li><a href="#lifecycle">鍵のライフサイクル</a></li>
+            <li><a href="#store">鍵を保管する場所</a></li>
+            <li><a href="#incident">鍵が漏れたら</a></li>
+            <li><a href="#cert">証明書の期限と、委託先との分担</a></li>
+            <li><a href="#agility">古くなった方式から、新しい方式へ移る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">暗号の強さは、鍵の管理で決まる</h2></div>
+        <div class="article-content">
+          <p>8.1で学んだように、広く使われる暗号の方式は公開されています。守りの強さを支えるのは鍵です。<span class="marker">どれほど強い方式でも、鍵の扱いを誤れば、守りは崩れます</span>。鍵の扱いの誤りは、大きく三つの形で問題になります。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-19　鍵の扱いの誤りと、その影響</caption>
+          <thead><tr><th scope="col">誤り</th><th scope="col">例</th><th scope="col">損なわれる性質</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">漏れる</th><td>秘密鍵やパスワードを、プログラムのコードや共有フォルダに置いてしまう。暗号化したファイルと鍵を同じ経路で送る</td><td>機密性、真正性</td></tr>
+          <tr><th scope="row">なくす</th><td>ストレージ暗号化の回復キーを保管していなかった（<a href="ch06-05.html#recovery">6.5</a>）。鍵を管理していた担当者しか場所を知らなかった</td><td>可用性</td></tr>
+          <tr><th scope="row">期限を切らす</th><td>サーバー証明書の更新を忘れ、利用者のブラウザーにエラーが出て、サービスが使えなくなる</td><td>可用性、信頼</td></tr>
+          </tbody></table></div>
+          <p>鍵の管理は、技術だけの問題ではありません。誰が鍵を持ち、誰が更新し、担当者が替わったときにどう引き継ぐかという、人と運用の問題でもあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">鍵のライフサイクル</h2></div>
+        <div class="article-content">
+          <p>鍵は、作ってから捨てるまでの段階ごとに、守るべきことがあります。この流れを鍵の<strong>ライフサイクル</strong>と呼びます。</p>
+          <ol class="steps">
+          <li><div><b>生成</b><span>予測できない乱数を使い、評価を受けた方式と十分な長さで作ります。自分で考えた値や、使い回しの値は使いません。</span></div></li>
+          <li><div><b>配布・登録</b><span>共通鍵は安全な経路で届けます。公開鍵は、証明書にして持ち主との結びつきを示します（8.7）。</span></div></li>
+          <li><div><b>保管</b><span>秘密鍵や共通鍵は、使う人や仕組みだけが取り出せる場所に保管します。必要なものは、別の場所に予備を残します。</span></div></li>
+          <li><div><b>利用</b><span>鍵は決めた用途だけに使います。誰がいつ使ったかの記録を残します。</span></div></li>
+          <li><div><b>更新</b><span>期限が来る前、方式が古くなったとき、担当者が替わったときなどに、新しい鍵に替えます。</span></div></li>
+          <li><div><b>失効・停止</b><span>漏れた疑いがあれば、期限の前でも使えなくします。証明書なら、認証局に失効を申請します（8.8）。</span></div></li>
+          <li><div><b>破棄</b><span>使い終わった鍵は、予備も含めて、取り出せないように消します。ただし、その鍵で暗号化したデータを後で読む必要がないかを、先に確かめます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="store" aria-labelledby="h-store">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-store">鍵を保管する場所</h2></div>
+        <div class="article-content">
+          <p>秘密鍵や共通鍵をファイルのまま置いておくと、そのファイルを盗まれれば鍵も盗まれます。そこで、鍵を取り出せない形で守る、専用の仕組みが使われます。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-20　鍵を保管する主な場所</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">特徴</th><th scope="col">使われる場面</th><th scope="col">詳しく扱う章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">端末の中の専用の部品</th><td>パソコンのTPMや、スマートフォンの安全な領域。鍵を部品の外に出さずに計算できる</td><td>ストレージ暗号化、パスキー</td><td>第14章</td></tr>
+          <tr><th scope="row">セキュリティキー</th><td>持ち運べる専用の機器。秘密鍵が機器の外に出ない</td><td>パスキー（<a href="ch05-08.html#types">5.8</a>）</td><td>第17章</td></tr>
+          <tr><th scope="row">HSM（ハードウェアセキュリティモジュール）</th><td>鍵を守るための専用の装置。認証局の秘密鍵の保管などに使う</td><td>認証局、決済、重要なサーバー</td><td>第22章</td></tr>
+          <tr><th scope="row">クラウドの鍵管理サービス</th><td>クラウドの事業者が提供する、鍵の保管と利用の仕組み。利用の記録を残せる</td><td>クラウドのデータの暗号化</td><td>第18章</td></tr>
+          <tr><th scope="row">シークレットの管理の仕組み</th><td>パスワードやAPIキーなどの秘密を、プログラムとは別に保管して渡す仕組み</td><td>プログラムが使う秘密</td><td>第20章・第21章</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>サーバーの中に置いた秘密鍵のファイルは、外から見えないので安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>サーバーが乗っ取られたり、バックアップのデータや設定ファイルが漏れたりすれば、秘密鍵も一緒に持ち出されます。鍵のファイルを読める人と仕組みを限り、漏れた疑いがあれば、新しい鍵の対を作って証明書を取り直します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="incident" aria-labelledby="h-incident">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-incident">鍵が漏れたら</h2></div>
+        <div class="article-content">
+          <p>秘密鍵や共通鍵が漏れた疑いがあるときは、次の順で考えます。</p>
+          <ol class="steps">
+          <li><div><b>報告する</b><span>会社の鍵なら、情報システム担当者に知らせます。自分で判断して、証明書を消したりしません。</span></div></li>
+          <li><div><b>使えなくする</b><span>証明書は認証局に失効を申請し、共通鍵やAPIキーは無効にします。</span></div></li>
+          <li><div><b>新しい鍵に替える</b><span>新しい鍵の対を作り、証明書を取り直します。漏れた鍵と同じ鍵で、証明書だけを取り直しても意味がありません。</span></div></li>
+          <li><div><b>影響を調べる</b><span>漏れた鍵で、何が読まれたか、何に署名されたおそれがあるかを調べます。調べ方は第24章で学びます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cert" aria-labelledby="h-cert">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cert">証明書の期限と、委託先との分担</h2></div>
+        <div class="article-content">
+          <p><a href="ch08-07.html#validity">8.7</a>で学んだように、サーバー証明書の有効期間の上限は、2026年3月15日から200日、2027年3月15日から100日、2029年3月15日から47日と、短くなっていきます。人の手による更新に頼っていると、いつか更新を忘れます。</p>
+          <ul class="dot-list">
+          <li><b>一覧にする</b>：会社が使っている証明書と鍵を、どこで使い、誰が更新し、いつ期限が来るかの一覧にまとめる</li>
+          <li><b>自動化する</b>：可能なものは、ACMEなどを使って自動で更新する</li>
+          <li><b>期限を見張る</b>：自動の更新が失敗したときに、期限の前に気付ける通知を用意する</li>
+          <li><b>分担を決める</b>：委託先が運用するシステムでは、誰が更新するかを契約や取り決めで明らかにする（<a href="ch04-09.html#contract">4.9</a>）</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「証明書の更新は、誰の仕事ですか」</p>
+          <p>あおば商事の自社Webサイトは、制作会社が契約したクラウドの仮想サーバーで動いています（<a href="ch04-10.html#answer">4.10</a>）。ある日、制作会社から「サーバー証明書の有効期間の上限が短くなるため、更新の方法を変えたい」と連絡がありました。情報システム担当者は、これまで証明書を誰が、どのように更新していたのかを、社内で誰も把握していないことに気付きました。</p>
+          <p>担当者は、制作会社と相談し、証明書の更新は制作会社が自動化して行い、更新に失敗したときは、期限の30日前までにあおば商事にも知らせることを、取り決めに加えました。さらに、Webサイトの証明書のほか、営業所のネットワーク機器の管理画面の証明書、パソコンのストレージ暗号化の回復キー、SaaSの管理者用のセキュリティキーなど、会社の鍵と証明書を一つの一覧にまとめ、それぞれの担当者と保管場所を書き込みました。一覧そのものには、鍵や回復キーの値を書かないことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="agility" aria-labelledby="h-agility">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-agility">古くなった方式から、新しい方式へ移る</h2></div>
+        <div class="article-content">
+          <p>暗号の方式は、計算機の性能の向上や新しい攻撃の発見で、いつか古くなります。8.5で見たSHA-1や、8.9で見たTLSの古い版がその例です。現在のRSAや楕円曲線暗号も、将来、十分な性能の量子コンピューターが実現すると、解読されるおそれがあると考えられており、NISTは2024年8月に、量子コンピューターにも耐えると考えられる方式の標準を公表しました（<a href="ch08-04.html#problem">8.4</a>）。</p>
+          <p>方式を替えるには、どのシステムが、どの方式と鍵を使っているかがわかっていなければなりません。<span class="marker">鍵と証明書の一覧は、期限の管理だけでなく、将来の方式の移行にも役立ちます</span>。方式と鍵の長さを選ぶときは、CRYPTRECが公開する「暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準」などを参考にします。量子コンピューターと新しい方式への移行は、第44章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>暗号の守りは、鍵が漏れる、なくす、期限を切らす、のどれでも崩れる</li>
+            <li>鍵は、生成、配布、保管、利用、更新、失効、破棄のライフサイクルで管理する</li>
+            <li>鍵は、端末の専用の部品、セキュリティキー、HSM、クラウドの鍵管理サービスなど、取り出しにくい場所に保管する</li>
+            <li>漏れた疑いがあれば、報告し、使えなくし、新しい鍵に替え、影響を調べる</li>
+            <li>証明書と鍵を一覧にし、更新を自動化し、委託先との分担を決める。一覧は方式の移行にも役立つ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>鍵のライフサイクル</dt><dd>鍵を作ってから捨てるまでの、生成、配布、保管、利用、更新、失効、破棄の段階。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>TPM<small>Trusted Platform Module</small></dt><dd>パソコンの中で、鍵を外に出さずに保管し、計算する専用の部品。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>HSM<small>Hardware Security Module</small></dt><dd>鍵を守るための専用の装置。認証局の秘密鍵の保管などに使う。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>鍵管理サービス</dt><dd>クラウドの事業者が提供する、鍵の保管と利用の仕組み。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>暗号の移行</dt><dd>古くなった方式や鍵から、新しい方式へ替えること。使っている方式の一覧が前提になる。<span class="terms__ref">→ 第44章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の鍵の扱いの誤りと、主に損なわれる性質の組み合わせとして、正しいものはどれですか。<br>① 回復キーをなくす　② 秘密鍵をコードに書いて公開してしまう</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 可用性　② 機密性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 機密性　② 可用性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 完全性　② 可用性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　鍵をなくすと正当な持ち主もデータを使えず、鍵が漏れると秘密が守れなくなります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">鍵のライフサイクルの順番として、最も適切なものはどれですか。<br>① 保管　② 生成　③ 破棄　④ 更新</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　作った鍵を保管して使い、期限などで新しい鍵に替え、使い終わった鍵を破棄します。<a href="#lifecycle">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webサーバーの秘密鍵が漏れた疑いがあります。対応として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>同じ秘密鍵のまま、証明書の有効期間だけを延ばしてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>報告したうえで、証明書を失効させ、新しい鍵の対を作って証明書を取り直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>証明書の期限が来るまで、そのまま使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　漏れた鍵を使い続けると、なりすましや復号に使われるおそれがあります。新しい鍵の対に替えます。<a href="#incident">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">委託先が運用するWebサイトでは、証明書の更新は委託先の仕事なので、発注した会社が分担や期限を確かめる必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　誰が更新し、失敗したときにどう知らせるかを、契約や取り決めで明らかにします。期限が切れれば、自社のサービスが止まります。<a href="#cert">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の鍵と証明書の一覧を作るときの注意として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>一覧に鍵や回復キーの値も書き込み、すぐに使えるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>期限だけを書けばよく、担当者や使っている方式は書かなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>使う場所、担当者、期限、方式、保管場所を書き、鍵の値そのものは書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　一覧は、期限の管理と方式の移行に使います。鍵の値を書くと、一覧が漏れたときにすべての鍵が漏れます。<a href="#agility">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の暗号化と鍵の管理：第14章「エンドポイントセキュリティ」</li>
+              <li>クラウドの暗号化と鍵管理サービス：第18章「クラウドセキュリティ」</li>
+              <li>鍵・証明書の管理の設計：第22章「セキュリティアーキテクチャ」</li>
+              <li>量子コンピューターと耐量子暗号：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>これで、第8章の節はすべて終わりです。章末のページで、章の問いに答え、確認問題と実践課題で理解を確かめましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>NIST Special Publication 800-57 Part 1 Rev. 5「Recommendation for Key Management: Part 1 – General」（米国国立標準技術研究所、2020年5月、https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final）：鍵の管理の段階、鍵の保護、鍵が漏れたときの対応、鍵の一覧の管理</li>
+            <li>「Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates」（CA/Browser Forum、2026年12月7日確認時点の版 2.3.2、https://cabforum.org/working-groups/server/baseline-requirements/requirements/）：6.3.2 サーバー証明書の有効期間の上限</li>
+            <li>RFC 8555「Automatic Certificate Management Environment (ACME)」（IETF、2019年3月、https://www.rfc-editor.org/rfc/rfc8555）</li>
+            <li>FIPS 203「Module-Lattice-Based Key-Encapsulation Mechanism Standard」（米国国立標準技術研究所、2024年8月13日、https://csrc.nist.gov/pubs/fips/203/final）</li>
+            <li>「暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準」（CRYPTREC、CRYPTREC LS-0003-2022R1、https://www.cryptrec.go.jp/list.html から参照）：運用期間を考えた方式と鍵の長さの選び方</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-10.html"><small>PREV</small>8.10 証明書エラーの読み方</a>
+          <a class="next" href="ch08-summary.html"><small>NEXT</small>第8章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

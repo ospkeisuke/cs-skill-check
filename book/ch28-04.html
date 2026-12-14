@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.4 ポートとサービスの確認 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="脆弱性診断で、開いているポートと動いているサービスを確かめる意味、ポートの状態の読み方、見る場所によって結果が変わる理由、外からと中からの確認の違い、決めた規則と見えた姿の突き合わせ、社内で確かめるときの注意を学び、あおば商事の確認の結果を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.4 ポートとサービスの確認</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.4</span>
+        </div>
+        <h1 class="article-hero__title">ポートとサービスの確認</h1>
+        <p class="article-hero__lead">3.7と11.5で、ポートスキャンは許可なく行ってはいけないと学びました。この節では、許可と範囲を決めた診断の中で、ポートとサービスを確かめるときに、何がわかり、何がわからないかを学びます。大切なのは、開いているポートを数えることではなく、決めた姿と見えた姿の違いを見つけることです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#basics">入口を確かめる</a></li>
+            <li><a href="#states">ポートの状態を読む</a></li>
+            <li><a href="#viewpoint">外から見るか、中から見るか</a></li>
+            <li><a href="#compare">決めた姿と見えた姿を比べる</a></li>
+            <li><a href="#care">社内で確かめるときの注意</a></li>
+            <li><a href="#aoba">あおば商事の確認の結果</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="basics" aria-labelledby="h-basics">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-basics">入口を確かめる</h2></div>
+        <div class="article-content">
+          <p>ポートは、機器の中のどのサービスに通信を届けるかを示す番号です（3.7）。ポートが開いているとは、そのポートで、何かのサービスが通信を待ち受けていて、確かめた場所から届くということです。診断のポートとサービスの確認は、次の三つを確かめます。</p>
+          <ul class="dot-list">
+          <li><b>どのポートに届くか</b>：確かめた場所から、どのポートに届き、どのポートが止められているか</li>
+          <li><b>何が待ち受けているか</b>：そのポートで動いているサービスの種類と、わかる場合は製品名と版。サービスが最初に返す挨拶（バナー、11.5）や応答の形から推定する</li>
+          <li><b>それは決めたとおりか</b>：規則の一覧（15.3）や区画の間の許可の一覧（表15-26）で、届くと決めたものだけが届いているか</li>
+          </ul>
+          <p>確かめるポートの数も、範囲として決めます。ポートスキャナーの一つであるNmapは、何も指定しなければ、よく使われる1,000のTCPのポートを確かめます。ポートの番号は0から65535まであり、TCPとUDPで別々に使われます。よく使われる番号以外でサービスを待ち受ける機器もあるため、外から見える入口は、全部のポートを確かめるかどうかを決めて範囲に書きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="states" aria-labelledby="h-states">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-states">ポートの状態を読む</h2></div>
+        <div class="article-content">
+          <p>ポートの状態は、「開いている」と「閉じている」の二つだけではありません。Nmapの説明では、ポートを次の六つの状態に分けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-11　Nmapが示すポートの六つの状態</caption>
+          <thead><tr><th scope="col">状態</th><th scope="col">意味</th><th scope="col">診断での読み方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">open</th><td>アプリが、そのポートで接続や通信を受け付けている</td><td>入口がある。決めた入口か、要らない入口かを確かめる</td></tr>
+          <tr><th scope="row">closed</th><td>届き、応答もあるが、待ち受けているアプリはない</td><td>今は入口がないが、届いてはいる。後でサービスが動き始めれば入口になる</td></tr>
+          <tr><th scope="row">filtered</th><td>ファイアウォールなどで止められ、開いているかを判断できない</td><td>届く手前で止められている。決めたとおりに止まっているかを、規則と照らす</td></tr>
+          <tr><th scope="row">unfiltered</th><td>届くが、開いているか閉じているかを判断できない</td><td>ほかの確かめ方と組み合わせて判断する</td></tr>
+          <tr><th scope="row">open|filtered</th><td>開いているのか、止められているのかを判断できない</td><td>応答を返さない種類の通信（UDPなど）で起こりやすい。追加の確かめが要る</td></tr>
+          <tr><th scope="row">closed|filtered</th><td>閉じているのか、止められているのかを判断できない</td><td>特定の確かめ方でだけ現れる。追加の確かめが要る</td></tr>
+          </tbody></table></div>
+          <p>Nmapの説明は、これらの状態が、ポートそのものの性質ではなく、<span class="marker">確かめた場所から、どう見えたか</span>を表すものだとしています。同じ時刻に同じ方法で確かめても、対象と同じネットワークからは開いて見え、インターネットからは止められて見える、ということが起こります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="viewpoint" aria-labelledby="h-viewpoint">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-viewpoint">外から見るか、中から見るか</h2></div>
+        <div class="article-content">
+          <p>見る場所で結果が変わるため、診断では、確かめた場所を必ず結果に書きます。外からの確認と中からの確認は、答える問いが違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-12　外からの確認と、中からの確認</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">外からの確認</th><th scope="col">中からの確認</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">答える問い</th><td>インターネットにいる誰もが、どの入口に届くか</td><td>社内のある区画に入られたとき、どこまで届くか</td></tr>
+          <tr><th scope="row">確かめる場所</th><td>診断事業者の、決めた送り元のアドレス</td><td>区画ごとに、決めた差し込み口や端末から</td></tr>
+          <tr><th scope="row">照らす規則</th><td>出入口の機器の受信の規則、クラウドの受信の規則、CDNの設定</td><td>区画の間の許可の一覧（表15-26）、サーバーとクラウドの規則</td></tr>
+          <tr><th scope="row">よく見つかるもの</th><td>外に出すべきでない管理の画面、消し忘れた受信の規則、検証用の環境</td><td>決めたより広い区画の間の通信、使っていないサービス、暗号化されていない管理の画面</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch28/ch28-04-viewpoint.png">
+          <figcaption><span>図28-2</span>通りから見える扉と、廊下から見える扉は違う</figcaption>
+          <div class="figure__ph" role="img" aria-label="建物を少し上から見た図。左側では、通りに立つ簡略な人物の確かめる人が、建物の正面の扉を順に見ていて、正面の扉はほとんど閉じ、一つだけが受付として開いている。右側では、建物の中の廊下に立つ確かめる人が、廊下に並ぶ部屋の扉を見ていて、決めた部屋のほかに、開いたままの扉が一つある。二人とも手元の間取り図と見比べている。"><span class="en">IMAGE</span>画像準備中：ch28-04-viewpoint.png</div>
+          <p class="figure__note">同じ建物でも、通りから見える扉と、廊下から見える扉は違います。扉の数ではなく、手元の間取り図（決めた規則）と見比べて、違うところを見つけます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="compare" aria-labelledby="h-compare">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-compare">決めた姿と見えた姿を比べる</h2></div>
+        <div class="article-content">
+          <p>ポートの確認の結果は、それだけでは「開いているポートの一覧」にすぎません。意味が出るのは、決めた姿と比べたときです。</p>
+          <ol class="steps">
+          <li><div><b>決めた姿を用意する</b><span>規則の一覧、区画の間の許可の一覧、攻撃対象領域の一覧から、「この場所から、この機器の、このポートに届く」と決めたものを書き出す</span></div></li>
+          <li><div><b>見えた姿と並べる</b><span>確かめた場所ごとに、届いたポートと、動いていたサービスを並べる</span></div></li>
+          <li><div><b>違いを分ける</b><span>決めたのに届かない（業務に要るものが止まっている）、決めていないのに届く（規則が広い、要らないサービスが動いている）、決めたとおり、の三つに分ける</span></div></li>
+          <li><div><b>違いの理由を確かめる</b><span>規則の書き方、機器の初めの設定、作業の消し忘れなど。理由がわかると、同じ違いをほかの場所でも探せる（28.9）</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="care" aria-labelledby="h-care">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-care">社内で確かめるときの注意</h2></div>
+        <div class="article-content">
+          <p>中からの確認は、業務の機器のすぐ近くで行います。次のことに気を付けます。</p>
+          <ul class="dot-list">
+          <li><b>古い機器や組み込みの機器</b>：複合機、防犯カメラの録画機、ハンディターミナルなどは、想定していない通信で止まったり、意味のない印刷を始めたりすることがあります。保守の業者に確かめ、送る速さを落とし、止まったときに戻せる人がいる時間に行います</li>
+          <li><b>監視の知らせ</b>：区画の間の探索は、検知ルール（AB-01、23.7）やEDRの知らせになります。前もって相談先に知らせ、送り元が診断の端末と一致するかを確かめてもらいます（28.2）</li>
+          <li><b>診断の端末をつなぐ</b>：診断事業者の端末を社内につなぐときは、つなぐ場所と期間を決め、端末の更新とウイルス対策の状態を確かめてから、作業の日だけ使える設定にします（22.3）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>この節の内容は、許可と範囲を文書で決めた診断の中で、診断事業者が行うことを説明したものです。会社のネットワークで、社員が自分の判断でポートスキャンの道具を動かしてはいけません（11.5、15.1）。自分のパソコンで待ち受けているポートを、自分の画面で確かめることとは違います（3.7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の確認の結果</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">開いているポートの数ではなく、決めた姿との違いを見る</p>
+          <p>外部からの診断（B）は、通信事業者の承諾を得た営業所のアドレスを加えて、平日の昼間に行いました。内部からの診断（C）は、土曜日に、本社の社員の端末の区画と管理の区画の、決めた差し込み口から行いました。診断の端末をつないだ時刻に、相談先の画面でAB-01の知らせが出ました。相談先は、送り元が診断の端末のアドレスと一致することを確かめてから、「認められた作業」として閉じました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-13　あおば商事のポートとサービスの確認で、決めた姿と比べた結果（抜粋）</caption>
+          <thead><tr><th scope="col">確かめた場所</th><th scope="col">対象</th><th scope="col">見えた姿</th><th scope="col">決めた姿との比較</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">インターネット</th><td>本社のVPN装置</td><td>VPNの接続のポートだけが開いている。管理の画面は止められている</td><td>決めたとおり。11.5で直した設定が続いている</td></tr>
+          <tr><th scope="row">インターネット</th><td>Webサイト</td><td>CDNの受け口のWebのポートだけが開いている。Webサーバーには直接届かない</td><td>決めたとおり（15.4、18.4）</td></tr>
+          <tr><th scope="row">インターネット</th><td>営業所の出口のルーター</td><td>遠隔の保守のための管理の画面が、どこからでも開ける</td><td>決めていないのに届く。通信事業者の保守のためだけに要るもの（28.7の指摘P-01）</td></tr>
+          <tr><th scope="row">社員の端末の区画</th><td>本社の複合機</td><td>印刷のポートに加えて、管理の画面のポート（暗号化ありとなしの両方）に届く</td><td>決めていないのに届く。表15-26では、社員の端末から機器へは「印刷」だけ（P-03）</td></tr>
+          <tr><th scope="row">社員の端末の区画</th><td>サーバーの区画</td><td>ファイル共有のポートだけに届く</td><td>決めたとおり</td></tr>
+          <tr><th scope="row">管理の区画</th><td>営業所の防犯カメラの録画機</td><td>管理の画面が暗号化なしで動いている</td><td>届くのは管理の区画からだけで決めたとおり。暗号化なしは28.5の結果と合わせて扱う（P-02）</td></tr>
+          </tbody></table></div>
+          <p>複合機の件は、出入口の機器の規則を確かめると、「印刷」の規則が、複合機のアドレスへの全部のポートを許す書き方になっていました。担当者は、同じ書き方の規則がほかにないかを、規則の一覧で確かめることにしました（28.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ポートとサービスの確認では、どのポートに届くか、何が待ち受けているか、それは決めたとおりかを確かめる</li>
+            <li>確かめるポートの数も範囲として決める。よく使われる番号だけを確かめるのか、全部を確かめるのかを書く</li>
+            <li>ポートの状態は、ポートそのものの性質ではなく、確かめた場所からどう見えたかを表す。確かめた場所を必ず記録する</li>
+            <li>外からの確認は誰もが届く入口を、中からの確認は入られたときに届く範囲を確かめる</li>
+            <li>結果は、規則の一覧や区画の間の許可の一覧と比べ、決めていないのに届くものと、その理由を見つける</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ポートの状態<small>port state</small></dt><dd>確かめた場所から見た、ポートの届き方。Nmapの説明では、open、closed、filteredなど六つに分ける。<span class="terms__ref">→ 3.7を参照</span></dd></div>
+            <div class="terms__item"><dt>filtered<small>filtered</small></dt><dd>ファイアウォールなどで止められ、開いているかを判断できない状態。</dd></div>
+            <div class="terms__item"><dt>サービスの特定<small>service and version detection</small></dt><dd>開いているポートで動いているサービスの種類と、製品名と版を、挨拶の情報や応答の形から推定すること。<span class="terms__ref">→ 28.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>決めた姿との比較<small>comparison with the intended state</small></dt><dd>ポートの確認の結果を、規則の一覧や区画の間の許可の一覧と並べ、違いとその理由を見つけること。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ポートの状態は、そのポートそのものの性質なので、どこから確かめても同じ結果になる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　状態は、確かめた場所からどう見えたかを表します。<a href="#states">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Nmapの説明で、「届き、応答もあるが、待ち受けているアプリはない」状態はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>open</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>filtered</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>closed</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　closedは、今は入口がないが、届いてはいる状態です。<a href="#states">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">社内のある区画に入られたときにどこまで届くかを確かめる確認で、照らすものとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>区画の間の許可の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>取引先の連絡先の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>社員の健康診断の結果</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　中からの確認は、区画の間の許可の一覧と照らします。<a href="#viewpoint">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">ポートの確認の結果を読む手順として、最も適切な順番はどれですか。<br>① 違いを、決めたのに届かない・決めていないのに届く・決めたとおり、に分ける　② 規則の一覧などから決めた姿を書き出す　③ 違いの理由を確かめる　④ 確かめた場所ごとに見えた姿を並べる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>④ → ① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③ → ② → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　決めた姿を用意してから見えた姿と並べ、違いを分け、理由を確かめます。<a href="#compare">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の内部からの確認で、社員の端末の区画から複合機の管理の画面に届くことがわかりました。担当者が次に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>複合機は印刷に使うので、管理の画面に届いても問題はないとする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員が自分でポートスキャンの道具を動かして、ほかの機器も確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>規則の書き方を確かめ、同じ書き方の規則がほかにないかを、規則の一覧で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　違いの理由がわかると、同じ違いをほかの場所でも探せます。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ポート番号と待ち受け：<a href="ch03-07.html">3.7 ポート番号</a></li>
+              <li>ポートスキャンの目的と守り：<a href="ch11-05.html">11.5 ポートスキャン</a></li>
+              <li>区画の間の許可の一覧：<a href="ch15-12.html">15.12 安全なネットワーク設計</a></li>
+              <li>ネットワークの技術の詳しい内容：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>入口がわかったら、そこで動いている製品と設定に、既知の脆弱性がないかを確かめます。次の節では、脆弱性スキャンを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Nmap Reference Guide: Port Scanning Basics」（Nmap Project、https://nmap.org/book/man-port-scanning-basics.html、2026年12月10日確認）：何も指定しないときに1,000のTCPのポートを確かめること、ポートを六つの状態（open、closed、filtered、unfiltered、open|filtered、closed|filtered）に分けること、状態がポートの性質ではなく確かめた場所からの見え方であること（同じネットワークからは開いて見え、インターネットからは止められて見える例）</li>
+            <li>製品名（Nmap）は、仕組みを理解するための例として扱っています。表28-11の「診断での読み方」の列と、表28-12、表28-13は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-03.html"><small>PREV</small>28.3 情報収集</a>
+          <a class="next" href="ch28-05.html"><small>NEXT</small>28.5 脆弱性スキャン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

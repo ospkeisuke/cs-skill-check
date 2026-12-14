@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.2 ウイルス対策ソフトの役割 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ウイルス対策ソフトがマルウェアを見つける仕組み、できることとできないこと、検知したときの対応、偽のウイルス警告、OS標準の機能と会社で使う製品の違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.2 ウイルス対策ソフトの役割</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.2</span>
+        </div>
+        <h1 class="article-hero__title">ウイルス対策ソフトの役割</h1>
+        <p class="article-hero__lead">ウイルス対策ソフトは、端末を守る代表的な道具です。ただし、入れておけばすべての攻撃を防げるわけではありません。この節では、ウイルス対策ソフトが何をしていて、何ができないのかを整理し、警告が出たときの正しい行動を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">ウイルス対策ソフトは何をしているのか</a></li>
+            <li><a href="#limits">できること、できないこと</a></li>
+            <li><a href="#alert">警告が出たときの行動</a></li>
+            <li><a href="#products">OS標準の機能と会社で使う製品</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">ウイルス対策ソフトは何をしているのか</h2></div>
+        <div class="article-content">
+          <p>利用者や端末に害を与える目的で作られたソフトウェアを、まとめて<strong>マルウェア</strong>と呼びます。コンピューターウイルスはマルウェアの一種で、ほかにもランサムウェアやスパイウェアなど、さまざまな種類があります。種類ごとの特徴は、第10章「マルウェア」で学びます。</p>
+          <p><strong>ウイルス対策ソフト</strong>は、名前に「ウイルス」と付いていますが、実際にはマルウェア全般を見つけて、実行を止めるためのソフトウェアです。ファイルを開いたとき、ダウンロードしたとき、プログラムが動き始めたときなどに、内容や動きを調べます。</p>
+
+          <h3 class="article-h3">マルウェアを見つける主な方法</h3>
+          <p>ウイルス対策ソフトは、一つの方法だけに頼らず、いくつかの方法を組み合わせてマルウェアを見つけます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-4　マルウェアを見つける主な方法</caption>
+              <thead>
+                <tr><th scope="col">方法</th><th scope="col">仕組み</th><th scope="col">得意なこと</th><th scope="col">苦手なこと</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">パターン照合</th><td>既知のマルウェアの特徴（パターン）と、ファイルの中身を照らし合わせる</td><td>すでに知られているマルウェアを確実に見つける</td><td>特徴が登録される前の新しいマルウェア</td></tr>
+                <tr><th scope="row">振る舞い検知</th><td>プログラムの動き（大量のファイルを書き換える、など）を見て、怪しい動作を止める</td><td>パターンが未登録でも、怪しい動きを捉える</td><td>正常なソフトウェアを誤って止めることがある</td></tr>
+                <tr><th scope="row">評判の確認</th><td>ファイルやWebサイトが、ほかの多くの利用者の環境で安全と確認されているかを照会する</td><td>出回り始めたばかりの怪しいファイルに注意を促す</td><td>照会できない環境では使えない</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>パターン照合では、登録された特徴の一覧（定義ファイルやパターンファイルと呼ばれます）が新しいほど、多くのマルウェアを見つけられます。6.1で学んだ更新は、OSやアプリだけでなく、ウイルス対策ソフトにも欠かせません。</p>
+
+          <h3 class="article-h3">見つけた後にすること</h3>
+          <p>マルウェアを見つけると、ウイルス対策ソフトは実行を止め、そのファイルを<strong>隔離</strong>します。隔離とは、ファイルを動かせない場所に移して、ほかのファイルに影響しないようにすることです。削除と違い、誤って止めたファイルを後から元に戻すこともできます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">できること、できないこと</h2></div>
+        <div class="article-content">
+          <p>ウイルス対策ソフトは、マルウェアに対しては強い味方です。一方で、マルウェアを使わない攻撃や、利用者の操作そのものを止めることはできません。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-5　ウイルス対策ソフトで防げるもの、防ぎにくいもの</caption>
+              <thead>
+                <tr><th scope="col">場面</th><th scope="col">ウイルス対策ソフトの効果</th><th scope="col">必要になる別の対策</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">既知のマルウェアが添付されたメールを開く</th><td>多くの場合、見つけて止められる</td><td>不審な添付ファイルを開かない習慣（第7章）</td></tr>
+                <tr><th scope="row">偽のログイン画面にパスワードを入力する</th><td>マルウェアが関わらないため、止められないことが多い</td><td>パスワードマネージャー、フィッシング耐性のある認証（第5章）</td></tr>
+                <tr><th scope="row">更新していないソフトウェアの脆弱性を突かれる</th><td>攻撃の一部は止められるが、確実ではない</td><td>更新（6.1）</td></tr>
+                <tr><th scope="row">設定のミスで、ファイルが誰でも見られる状態になる</th><td>効果がない</td><td>設定の見直し（6.4）</td></tr>
+                <tr><th scope="row">登場したばかりの新しいマルウェア</th><td>見つけられないことがある</td><td>振る舞い検知、バックアップ（6.7）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>第1章で学んだ<strong>多層防御</strong>の考え方では、一つの対策が突破されても、別の対策で被害を防いだり小さくしたりします。ウイルス対策ソフトは、その層の一つです。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>ウイルス対策ソフトを入れていれば、どんなサイトを見ても、どんなファイルを開いても安全だ。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>新しいマルウェアや、マルウェアを使わない攻撃は防げないことがあります。更新、慎重な操作、バックアップと組み合わせて初めて効果を発揮します。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="alert" aria-labelledby="h-alert">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-alert">警告が出たときの行動</h2></div>
+        <div class="article-content">
+          <p>ウイルス対策ソフトの警告は、「何かが起きたかもしれない」という合図です。慌てて画面を閉じるのではなく、次の順に行動します。</p>
+          <ol class="steps">
+            <li><div><b>警告の内容を読む</b><span>どのファイルが、どんな理由で止められたのか、隔離されたのかを確認します。画面を写真に撮っておくと、後で説明しやすくなります。</span></div></li>
+            <li><div><b>会社の端末なら、情報システム担当者に連絡する</b><span>問題がなさそうに見えても、連絡します。同じ攻撃がほかの社員にも届いているかもしれません。</span></div></li>
+            <li><div><b>自分の判断で隔離を解除したり、検査の対象から外したりしない</b><span>「必要なファイルだから」と思っても、確認が終わるまでは元に戻しません。</span></div></li>
+            <li><div><b>指示に従う</b><span>端末をネットワークから切り離すかどうかなどは、組織の手順に従います。感染が疑われる場合の対応は、第10章と第24章で学びます。</span></div></li>
+          </ol>
+
+          <h3 class="article-h3">本物の警告と、偽物の警告</h3>
+          <p>Webサイトを見ているときに、「ウイルスに感染しています」と大きく表示され、警告音が鳴ったり、電話番号が示されたりすることがあります。多くの場合、これはWebページが表示している<strong>偽の警告</strong>です。電話をかけさせて、遠隔操作のソフトを入れさせたり、料金を払わせたりする詐欺に使われます。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-2</span>Webページに表示される偽のウイルス警告の例</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-02-fake-alert.png" width="1600" height="900" alt="ブラウザーの画面いっぱいに赤い警告と電話番号が表示されている偽のウイルス警告のイメージ。画面上部にはWebサイトのアドレス欄が見えている。">
+            <p class="figure__note">偽の警告は、ブラウザーの中に表示されます。本物の警告は、端末に入っているウイルス対策ソフトやOSの通知として表示されます。</p>
+          </figure>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>Webページに表示された電話番号には電話をかけず、表示されたソフトもダウンロードしないでください。ブラウザーを閉じても警告が消えない場合や、すでに電話をかけてしまった場合は、会社の端末なら情報システム担当者に、個人の端末なら公的な相談窓口に相談します。</p>
+            </div>
+          </div>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">閉じられた警告</p>
+              <p>営業部の社員のパソコンで、ウイルス対策ソフトがメールの添付ファイルを隔離しました。社員は「止まったなら大丈夫」と考え、警告を閉じて仕事を続けました。数日後、同じ添付ファイル付きのメールが、ほかの社員にも届いていたことがわかりました。</p>
+              <p>情報システム担当者は、社員を責めるのではなく、「警告が出たら連絡する」というルールと連絡先が、社員に伝わっていなかったことを問題と考えました。そこで、連絡先を全員の端末に表示し、連絡してくれた社員に感謝を伝えるようにしました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="products" aria-labelledby="h-products">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-products">OS標準の機能と会社で使う製品</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">OSに組み込まれた保護機能</h3>
+          <p>最近のOSには、マルウェアから端末を守る機能が最初から組み込まれています。たとえば、Windowsには「Microsoft Defender ウイルス対策」が標準で入っています。macOSにも、OSに組み込まれたマルウェア対策の仕組みがあります。個人の端末では、まずこうした標準の機能が有効になっているかを確認することが出発点です。</p>
+          <p>スマートフォンでは、アプリを公式のアプリストアから入れることと、OSがアプリごとに動ける範囲を制限していることが、大きな守りになっています。公式ストア以外からアプリを入れると、この守りを自分で外すことになります。</p>
+
+          <h3 class="article-h3">会社で使われる製品の呼び方</h3>
+          <p>会社では、端末を守る製品を、役割によって次のように呼び分けることがあります。ここでは違いの概要だけを押さえ、詳しい仕組みは第14章「エンドポイントセキュリティ」で学びます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-6　端末を守る製品の主な種類（概要）</caption>
+              <thead>
+                <tr><th scope="col">呼び方</th><th scope="col">主な役割</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">アンチウイルス</th><td>マルウェアを見つけて止める。この節で説明したウイルス対策ソフトにあたる</td></tr>
+                <tr><th scope="row">EPP</th><td>Endpoint Protection Platform。マルウェア対策を中心に、端末への侵入を防ぐ機能をまとめたもの</td></tr>
+                <tr><th scope="row">EDR</th><td>Endpoint Detection and Response。侵入された後の不審な動きを記録・検知し、調査と対応を助ける</td></tr>
+                <tr><th scope="row">XDR</th><td>Extended Detection and Response。端末だけでなく、メールやネットワーク、クラウドなどの情報も合わせて分析する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>EPPは「入れない」ための守り、EDRは「入られた後に気付いて対応する」ための仕組み、と考えると違いをつかみやすくなります。第1章で学んだ、予防だけでなく検知や対応も考えるという視点が、製品の役割の違いにも表れています。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">会社の端末では、セキュリティ製品を止めたり、削除したりしない</p>
+              <p>動作が重いと感じても、自分で無効にせず、情報システム担当者に相談します。製品が止まっていると、組織全体が攻撃に気付けなくなります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ウイルス対策ソフトは、パターン照合、振る舞い検知、評判の確認を組み合わせてマルウェアを見つける</li>
+            <li>新しいマルウェアや、マルウェアを使わない攻撃は防げないことがある。多層防御の一つの層として使う</li>
+            <li>警告が出たら内容を確認し、会社の端末なら担当者に連絡する。隔離を自分で解除しない</li>
+            <li>Webページに表示される「ウイルスに感染しています」という表示は、偽の警告であることが多い</li>
+            <li>EPPは侵入を防ぐ守り、EDRは侵入後に気付いて対応するための仕組みである</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルウェア</dt><dd>利用者や端末に害を与える目的で作られたソフトウェアの総称。ウイルスはその一種。<span class="terms__ref">→ 第10章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パターン照合</dt><dd>既知のマルウェアの特徴とファイルの中身を照らし合わせて見つける方法。定義ファイルの更新が欠かせない。</dd></div>
+            <div class="terms__item"><dt>振る舞い検知</dt><dd>プログラムの動きを見て、怪しい動作を止める方法。未知のマルウェアにも効果があるが、誤検知もある。</dd></div>
+            <div class="terms__item"><dt>隔離</dt><dd>見つけたファイルを動かせない場所に移すこと。削除と違い、後から元に戻せる。</dd></div>
+            <div class="terms__item"><dt>偽の警告</dt><dd>Webページが表示する、感染を装った警告。電話をかけさせたり、ソフトを入れさせたりする詐欺に使われる。<span class="terms__ref">→ 第7章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>EPP / EDR / XDR</dt><dd>端末を守る製品の呼び方。EPPは侵入の防止、EDRは侵入後の検知と対応、XDRは端末以外も含めた分析を担う。<span class="terms__ref">→ 第14章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ウイルス対策ソフトを入れていれば、偽のログイン画面にパスワードを入力しても被害は防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　偽のログイン画面への入力は、マルウェアが関わらないため、ウイルス対策ソフトでは止められないことが多くあります。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">特徴がまだ登録されていない新しいマルウェアを見つけるのに、最も役立つ方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パターン照合</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ファイル名の確認</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>振る舞い検知</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　振る舞い検知は、プログラムの動きを見て怪しい動作を止めるため、パターンが未登録のマルウェアにも効果があります。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンで、ウイルス対策ソフトが受信したファイルを隔離しました。仕事で必要なファイルです。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>警告の内容を記録し、情報システム担当者に連絡する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>必要なファイルなので、自分で隔離を解除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>ウイルス対策ソフトを一時的に無効にして、もう一度受け取る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　必要なファイルに見えても、確認が終わるまでは元に戻しません。同じファイルがほかの社員にも届いている可能性があるため、連絡することに意味があります。<a href="#alert">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webサイトを見ていたら「ウイルスに感染しています。今すぐこちらへお電話ください」と表示され、警告音が鳴り始めました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>表示された番号に電話して、指示に従う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>電話はせずブラウザーを閉じ、消えなければ担当者や相談窓口に相談する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>画面に表示された駆除ソフトをダウンロードする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ブラウザーの中に表示される感染の警告は、偽の警告であることが多くあります。本物の警告は、端末に入っているウイルス対策ソフトやOSの通知として表示されます。<a href="#alert">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「侵入された後の不審な動きを記録・検知し、調査と対応を助ける」製品の呼び方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>EPP</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>アンチウイルス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>EDR</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　EDRはEndpoint Detection and Responseの略で、侵入後の検知と対応を助けます。EPPは侵入を防ぐ守りです。<a href="#products">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>マルウェアの種類と感染経路、感染時の初動：第10章「マルウェア」</li>
+              <li>EPP、EDR、XDRの仕組みと運用：第14章「エンドポイントセキュリティ」</li>
+              <li>偽の警告やフィッシングの見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+            </ul>
+            <p>ウイルス対策ソフトは、端末に入ってきたものを調べます。次の節では、端末に出入りする通信そのものを制御するファイアウォールを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>製品名（Microsoft Defender ウイルス対策）は、OSに標準で組み込まれた機能の例として挙げています。機能の詳細は各社の公式情報で確認してください。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-01.html"><small>PREV</small>6.1 OSとアプリのアップデート</a>
+          <a class="next" href="ch06-03.html"><small>NEXT</small>6.3 ファイアウォール</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

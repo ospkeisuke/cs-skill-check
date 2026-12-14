@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.2 IPアドレスの偽装 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="通信の送り主のIPアドレスを偽る仕組みと、偽装でできること、できないこと、TCPとUDPで違いが出る理由、ログに残った海外のIPアドレスの読み方、送り主の偽装を送り出す側で止める考え方（BCP 38）を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.2 IPアドレスの偽装</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.2</span>
+        </div>
+        <h1 class="article-hero__title">IPアドレスの偽装</h1>
+        <p class="article-hero__lead">ログに海外のIPアドレスが記録されていたら、その国の誰かが攻撃してきたのでしょうか。IPアドレスは、通信の送り主を示す情報ですが、偽ったり、別の機器を経由して隠したりできます。この節では、送り主のIPアドレスを偽る仕組みと、その限界を学び、ログに残ったIPアドレスをどう読めばよいかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">送り主のアドレスは、書き換えられる</a></li>
+            <li><a href="#limits">偽装でできること、できないこと</a></li>
+            <li><a href="#log">ログに残ったIPアドレスの読み方</a></li>
+            <li><a href="#filter">偽装は、送り出す側で止める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">送り主のアドレスは、書き換えられる</h2></div>
+        <div class="article-content">
+          <p>3.3で学んだように、パケットには、宛先と送り主のIPアドレスを書いたヘッダーが付いています。このうち送り主のIPアドレスは、送る側の機器が自分で書き込むものです。ルーターは、主に宛先を見てパケットを転送するため、送り主の欄が正しいかどうかを、ふつうは確かめません。</p>
+          <p>そのため、送り主の欄に、自分のものではないIPアドレスを書いてパケットを送ることができます。これを<strong>IPアドレスの偽装</strong>（IPスプーフィング）と呼びます。NISTの用語集では、なりすまし（spoofing）を「許可された利用者になりすまして、システムへのアクセスを得ようとすること」と説明しています。</p>
+          <p>3.4で「送り主のアドレスが本物かどうか。偽ることができる場合がある」と学んだのは、この仕組みのためです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">偽装でできること、できないこと</h2></div>
+        <div class="article-content">
+          <p>送り主を偽ったパケットへの返事は、偽ったIPアドレスの持ち主に届きます。攻撃者のところには返ってきません。この性質から、偽装でできることと、できないことが分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-3　IPアドレスの偽装でできること、できないこと</caption>
+          <thead><tr><th scope="col">通信の種類</th><th scope="col">偽装したときに起きること</th><th scope="col">攻撃での使われ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">返事を待たずに送るもの（UDPなど）</th><td>一つのパケットで用件が済むため、偽装したまま相手に届き、相手は偽装されたアドレスに返事を送る</td><td>偽ったアドレスの持ち主に大量の返事を送りつける攻撃（11.4）</td></tr>
+          <tr><th scope="row">接続の始まりの合図（TCPのSYN）</th><td>相手は返事を偽装されたアドレスに送り、接続の準備をして待ち続ける</td><td>接続の準備を大量にさせて、相手の資源を使い果たさせる攻撃（3.6、11.4）</td></tr>
+          <tr><th scope="row">やり取りを続けるもの（TCPの接続、ログインなど）</th><td>3ウェイハンドシェイクの返事が攻撃者に届かないため、接続を完成させることが難しい</td><td>偽装したアドレスのまま、ログインやデータのやり取りをすることは難しい</td></tr>
+          </tbody></table></div>
+          <p>つまり、<span class="marker">IPアドレスの偽装が特に使われるのは、相手を止めるための攻撃</span>です。ログインのようにやり取りを続ける通信では、記録に残った送り主のIPアドレスは、その接続に実際に使われたものと考えられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="log" aria-labelledby="h-log">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-log">ログに残ったIPアドレスの読み方</h2></div>
+        <div class="article-content">
+          <p>では、ログイン失敗の記録に海外のIPアドレスが残っていたら、その国にいる攻撃者の仕業と考えてよいのでしょうか。答えは「そうとは限らない」です。</p>
+          <p>攻撃者は、自分の居場所を隠すために、別の機器を経由して通信します。10.7で学んだボットネットの機器、乗っ取ったサーバー、匿名化のための中継サービスなどです。MITRE ATT&amp;CKでも、中継を使って攻撃者の基盤への直接の接続を避ける手口を「Proxy」（T1090）としてまとめています。記録に残るのは、<span class="marker">最後に経由した機器のIPアドレス</span>です。</p>
+          <ul class="dot-list">
+          <li><b>わかること</b>：その時刻に、そのIPアドレスから接続があったこと。同じアドレスからの試行の数や、ほかのアドレスとの関係</li>
+          <li><b>わからないこと</b>：攻撃者が実際にいる国や、攻撃者が誰なのか（3.4）</li>
+          <li><b>使い方</b>：同じアドレスからの通信を止める、試行の傾向から攻撃の種類を見分ける（11.6）、調査を頼むときの手がかりとして渡す</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p class="box__title">「IPアドレスで相手を許可していれば、なりすましはできない」</p>
+          <p>決まったIPアドレスからだけ接続を許す設定は、入口を狭める役に立ちます。しかし、そのアドレスの機器が乗っ取られたり、同じアドレスを共有するほかの人がいたりすれば、別の人でも通れます。IPアドレスの確認は、認証の代わりにはなりません。1.9で学んだとおり、場所で信頼せず、アクセスのたびに確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="filter" aria-labelledby="h-filter">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-filter">偽装は、送り出す側で止める</h2></div>
+        <div class="article-content">
+          <p>偽装されたパケットを、受け取る側で見分けることは困難です。そこで、<span class="marker">送り出す側のネットワークで、そのネットワークのものではない送り主のアドレスを持つパケットを外に出さない</span>という考え方が取られています。インターネットの運用の指針であるBCP 38（RFC 2827）は、通信事業者などがこのような確認（イングレスフィルタリング）を行うことで、送り主を偽った攻撃を減らせるとしています。</p>
+          <p>これは、通信事業者だけの話ではありません。NISC（内閣サイバーセキュリティセンター。2025年7月に国家サイバー統括室に移行）は、DDoS攻撃の注意喚起の中で、攻撃に加担しないための対策として、自組織から送り主を偽ったパケットが送信されないよう、フィルタリングの設定を見直すことを挙げています。会社のネットワークの出入口でも、次の二つを確かめておきます。</p>
+          <ul class="dot-list">
+          <li><b>外へ出る通信</b>：送り主が自社のアドレスではないパケットを、外に出さない</li>
+          <li><b>外から入る通信</b>：インターネット側から届いたのに、送り主が社内のプライベートアドレス（3.4）になっているパケットを受け取らない</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「その国からの通信を止めればいいのでは」</p>
+          <p>章の導入で見つかったVPN装置へのログイン失敗の記録には、海外のIPアドレスが並んでいました。社長は「その国の攻撃者なんだね。その国からの通信を止めれば解決かな」と言いました。</p>
+          <p>情報システム担当者は、記録に残っているのは経由した機器のアドレスで、攻撃者の居場所とは限らないこと、アドレスは数百種類あり、国も一つではないことを説明しました。そのうえで、あおば商事の社員が海外からVPNを使うことはほとんどないため、VPN装置で国外からの接続を制限できるかを導入業者に確かめ、海外出張のときは事前の申請で一時的に許可する運用を検討することにしました。担当者は「これは入口を狭める一つの層で、これだけで守れるわけではありません」と付け加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>送り主のIPアドレスは送る側が書き込むもので、偽ることができる</li>
+            <li>偽装したパケットへの返事は攻撃者に届かないため、偽装は主に相手を止める攻撃に使われる</li>
+            <li>ログインのようにやり取りを続ける通信では、記録のIPアドレスは実際に使われたものだが、攻撃者の居場所とは限らない</li>
+            <li>IPアドレスによる許可は入口を狭める役に立つが、認証の代わりにはならない</li>
+            <li>送り主の偽装は、送り出す側で止める。自社の出入口でも、偽ったパケットを出さず、受け取らない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IPアドレスの偽装<small>IP Spoofing</small></dt><dd>通信の送り主の欄に、自分のものではないIPアドレスを書いて送ること。<span class="terms__ref">→ 11.4で詳しく</span></dd></div>
+            <div class="terms__item"><dt>中継<small>Proxy</small></dt><dd>攻撃者が居場所を隠すために、別の機器やサービスを経由して通信すること。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>踏み台</dt><dd>攻撃者が乗っ取り、ほかへの攻撃の中継に使う機器やアカウント。</dd></div>
+            <div class="terms__item"><dt>イングレスフィルタリング<small>Ingress Filtering</small></dt><dd>送り主のアドレスが、そのネットワークのものかを確かめ、偽ったパケットを通さないこと。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">送り主のIPアドレスを偽ったパケットを送ったとき、相手からの返事はどこに届きますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者の機器</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>偽ったIPアドレスの持ち主</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どこにも届かず、必ず相手の機器で止まる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　返事は偽ったアドレスに届くため、攻撃者は返事を受け取れません。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">IPアドレスの偽装は、ログインのようにやり取りを続ける通信より、相手を止めるための攻撃で使われることが多い。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　やり取りを続ける通信は返事を受け取れないと成り立たないため、偽装したままでは難しくなります。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">VPN装置へのログイン失敗の記録に、ある国のIPアドレスが残っていました。この記録の読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>攻撃者はその国にいると断定できる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>送り主はすべて偽装されているので、記録には意味がない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>その接続に使われたアドレスだが、攻撃者は別の機器を経由していることがあり、居場所とは限らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　記録に残るのは最後に経由した機器のアドレスです。止める、傾向を見る、調査に渡す、という使い方をします。<a href="#log">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のネットワークの出入口の設定として、送り主の偽装に関して確かめておくこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>送り主が自社のアドレスではないパケットを外に出さず、外から届いた送り主が社内のアドレスのパケットを受け取らない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>外へ出る通信は、送り主のアドレスに関係なく、すべて通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>送り主が社内のアドレスのパケットは、どこから届いても信頼して通す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　偽装は送り出す側で止めます。自社が攻撃に加担しないための対策でもあります。<a href="#filter">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>送り主の偽装を使ったDoS・DDoS攻撃：11.4</li>
+              <li>ネットワークの出入口でのフィルタリング：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>攻撃者は、送り主の名乗りだけでなく、名前の問い合わせの答えも偽ろうとします。次の節では、DNSを狙う攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「RFC 2827 Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing」（BCP 38、IETF、2000年5月、https://www.rfc-editor.org/rfc/rfc2827）、「RFC 3704 Ingress Filtering for Multihomed Networks」（BCP 84、IETF、2004年3月、https://www.rfc-editor.org/rfc/rfc3704）：送り主のアドレスの確認によって、偽装した攻撃を減らす考え方</li>
+            <li>「spoofing」（NIST CSRC Glossary、出典 CNSSI 4009-2022、https://csrc.nist.gov/glossary/term/spoofing）：なりすましの定義</li>
+            <li>「Proxy」（T1090）（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1090/）：中継による攻撃者の基盤の隠蔽</li>
+            <li>「DDoS攻撃への対策について（注意喚起）」（内閣サイバーセキュリティセンター、2025年2月4日、https://www.cyber.go.jp/pdf/news/press/20250204_ddos.pdf）：攻撃への加担を防ぐための、送信元を詐称したパケットのフィルタリング</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-01.html"><small>PREV</small>11.1 盗聴と中間者攻撃</a>
+          <a class="next" href="ch11-03.html"><small>NEXT</small>11.3 DNSを狙う攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

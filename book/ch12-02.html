@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.2 入力値検証の重要性 | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="外から届いた値を、サーバー側で、許可する形を決めて確かめる入力値検証の考え方と、危険な文字を探して消すやり方の限界、入力値検証と出力先ごとの処理の違い、根本的な対策と保険的な対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.2 入力値検証の重要性</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.2</span>
+        </div>
+        <h1 class="article-hero__title">入力値検証の重要性</h1>
+        <p class="article-hero__lead">12.1では、Webアプリへの攻撃の多くが、外から届いた値の扱いの誤りから始まることを学びました。この節では、届いた値を確かめる入力値検証の考え方を学びます。あわせて、入力値検証だけでは防げない理由と、12.3から先の攻撃に共通する「値を、出力する先に合わせて扱う」という考え方を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">入力値検証とは</a></li>
+            <li><a href="#allowlist">「許可する形」を決める</a></li>
+            <li><a href="#output">入力値検証と、出力先ごとの処理</a></li>
+            <li><a href="#layers">根本的な対策と、保険的な対策</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">入力値検証とは</h2></div>
+        <div class="article-content">
+          <p>外から届いた値が、そのWebアプリで受け付けてよい形かどうかを、使う前に確かめることを<strong>入力値検証</strong>と呼びます。OWASP（Webアプリのセキュリティに取り組む国際的なコミュニティー。<a href="ch11-07.html#defend">11.7</a>）の入力値検証の手引きは、確かめる内容を二つに分けています。</p>
+          <ul class="dot-list">
+          <li><b>形の確認</b>：型、長さ、文字の種類、書式が決まりどおりか。例：数量は1以上999以下の整数か、郵便番号は決まった桁数の数字か</li>
+          <li><b>意味の確認</b>：その操作にとって筋の通る値か。例：納品の希望日が、依頼の日より後か。選択肢の値が、用意した選択肢のどれかか</li>
+          </ul>
+          <p>入力値検証は、<span class="marker">サーバー側で行います</span>。4.2で学んだように、ブラウザー側の確認は、入力ミスにすぐ気付けるようにするためのもので、利用者が回避できます（<a href="ch04-02.html#trust">4.2</a>）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="allowlist" aria-labelledby="h-allowlist">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-allowlist">「許可する形」を決める</h2></div>
+        <div class="article-content">
+          <p>値を確かめる方法には、大きく二つの考え方があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-3　許可する形を決めるやり方と、危険な文字を探すやり方</caption>
+          <thead><tr><th scope="col"></th><th scope="col">許可する形を決める（許可リスト）</th><th scope="col">危険な文字を探す（拒否リスト）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">考え方</th><td>受け付ける形を決め、それ以外は受け付けない</td><td>攻撃に使われる文字や言葉を探し、見つけたら拒否したり消したりする</td></tr>
+          <tr><th scope="row">例</th><td>数量は1〜999の整数。並べ替えは「価格」「新しい順」のどちらか</td><td>引用符や「&lt;」を含む入力を拒否する</td></tr>
+          <tr><th scope="row">弱いところ</th><td>自由に書ける文章の欄では、形を絞りにくい</td><td>知られていない書き方や、別の表し方に置き換えた文字を見落とす。正しい入力まで拒否してしまう</td></tr>
+          </tbody></table></div>
+          <p>OWASPの手引きは、悪い文字列をすべて見分けようとせず、受け付ける形を決めることを勧めています。たとえば、引用符を拒否すると、引用符を含む正しい社名や人名まで受け付けられなくなり、それでいてデータベースへの問い合わせが安全になるわけではない、と説明しています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>入力から危険な記号を消しておけば、どの攻撃も防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>どの記号が危険かは、値を渡す先によって違います。HTMLで危険な記号と、データベースへの命令で危険な記号と、OSのコマンドで危険な記号は同じではありません。消すやり方は、見落としと、正しい入力の書き換えを生みます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="output" aria-labelledby="h-output">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-output">入力値検証と、出力先ごとの処理</h2></div>
+        <div class="article-content">
+          <p>問い合わせの本文のように、記号を含む自由な文章を受け付ける欄では、入力値検証で形を絞りきれません。そこで必要になるのが、<span class="marker">値を渡す先（出力先）に合わせて、値が「命令」ではなく「ただの値」として扱われるようにする処理</span>です。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-4　値を渡す先と、そこで必要な処理</caption>
+          <thead><tr><th scope="col">値を渡す先</th><th scope="col">扱いを誤ると</th><th scope="col">必要な処理の考え方</th><th scope="col">扱う節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">データベースへの命令（SQL）</th><td>値が命令の一部として働く</td><td>命令の形と値を分けて渡す</td><td>12.3</td></tr>
+          <tr><th scope="row">HTMLのページ</th><td>値がページの部品やスクリプトとして働く</td><td>表示する場所に合わせて、記号を文字として表す形に置き換える</td><td>12.4</td></tr>
+          <tr><th scope="row">OSのコマンド</th><td>値が別のコマンドとして動く</td><td>OSのコマンドを呼ばない。呼ぶ場合も、命令と値を分けて渡す</td><td>12.6</td></tr>
+          <tr><th scope="row">ファイルの場所</th><td>決めた場所の外のファイルを指す</td><td>外から届いた値で場所を作らない</td><td>12.7</td></tr>
+          <tr><th scope="row">別のサーバーへのリクエスト</th><td>内側のサーバーへ向けられる</td><td>宛先を許可したものに限る</td><td>12.11</td></tr>
+          </tbody></table></div>
+          <p>入力値検証と、出力先ごとの処理は、どちらかを選ぶものではありません。入力値検証で明らかにおかしな値を早めに止め、出力先ごとの処理で、確かめた後の値が命令として働かないようにします。OWASPの手引きも、入力値検証とは別に、SQLには命令と値を分けた問い合わせを、HTMLには表示する場所に合わせた置き換えを使うよう求めています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">根本的な対策と、保険的な対策</h2></div>
+        <div class="article-content">
+          <p>IPAの「安全なウェブサイトの作り方」は、脆弱性ごとの対策を、<b>根本的解決</b>（脆弱性の原因そのものをなくす）と、<b>保険的対策</b>（攻撃による影響を小さくする）に分けて示しています。この章でも、この二つを区別します。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-5　根本的な対策と保険的な対策の例</caption>
+          <thead><tr><th scope="col"></th><th scope="col">根本的な対策</th><th scope="col">保険的な対策</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的</th><td>攻撃が成り立つ原因をなくす</td><td>原因が残っていたときの被害を小さくする、気付けるようにする</td></tr>
+          <tr><th scope="row">例</th><td>命令と値を分けて渡す、表示する場所に合わせて置き換える、操作のたびに権限を確かめる</td><td>入力値検証、データベースのアカウントの権限を絞る、詳しいエラーを画面に出さない、WAF（第15章）、記録を残す</td></tr>
+          <tr><th scope="row">誰が行うか</th><td>主にWebアプリを作る人</td><td>作る人、運用する人、サーバーやネットワークを管理する人</td></tr>
+          </tbody></table></div>
+          <p>WAF（Web Application Firewall）は、Webアプリの手前でリクエストを調べ、攻撃に見えるものを止める仕組みです。役に立つ場面はありますが、拒否リストと同じく見落としがあり、Webアプリの作りの誤りを直すものではありません。<span class="marker">保険的な対策は、根本的な対策の代わりにはなりません</span>。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「危険な文字は、すべて削除します」</p>
+          <p>リニューアルの仕様書には、「入力された値から危険な文字を削除するため、安全です」と書かれていました。情報システム担当者が制作会社に尋ねると、引用符や「&lt;」などの記号を、どの欄でも一律に削除する作りでした。</p>
+          <p>担当者は、取引先の社名に記号を含む会社があること、削除だけでは渡す先ごとの対策にならないことを伝えました。制作会社と話し合い、数量や日付、選択肢の欄は許可する形を決めて確かめ、問い合わせの本文などの自由な欄は記号も受け付けたうえで、データベースへの命令と画面の表示のそれぞれで、渡す先に合わせた処理を行うことにしました。担当者は、改修を頼むときの確認項目（4.2）に「欄ごとに許可する形を決めること」「渡す先ごとに処理すること」を書き分けて加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>入力値検証は、外から届いた値が受け付けてよい形かを、使う前にサーバー側で確かめること</li>
+            <li>確かめるのは、型や長さなどの形と、操作にとって筋が通るかという意味の両方である</li>
+            <li>危険な文字を探して消すやり方より、許可する形を決めるやり方を基本にする</li>
+            <li>自由な文章は形を絞りきれないため、渡す先（SQL、HTML、OSのコマンド、ファイルの場所、別のサーバー）に合わせた処理が必要になる</li>
+            <li>原因をなくす根本的な対策と、被害を小さくする保険的な対策を区別し、保険的な対策を代わりにしない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>入力値検証<small>Input Validation</small></dt><dd>外から届いた値が受け付けてよい形かを、使う前にサーバー側で確かめること。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>許可リスト<small>Allowlist</small></dt><dd>受け付ける形や値を決め、それ以外を受け付けないやり方。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>出力先ごとの処理</dt><dd>値を渡す先（SQL、HTMLなど）に合わせて、値が命令として働かないようにする処理。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>根本的な対策・保険的な対策</dt><dd>脆弱性の原因をなくす対策と、原因が残ったときの被害を小さくする対策。</dd></div>
+            <div class="terms__item"><dt>WAF<small>Web Application Firewall</small></dt><dd>Webアプリの手前でリクエストを調べ、攻撃に見えるものを止める仕組み。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">入力値検証の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>画面のJavaScriptで確かめれば、サーバーでは確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃に使われる文字をすべて登録し、見つけたら消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>欄ごとに受け付ける形を決め、サーバー側で確かめて、それ以外は受け付けない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　悪い文字列をすべて見分けることはできません。受け付ける形を決めて確かめます。<a href="#allowlist">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">入力値検証を十分に行えば、出力先ごとの処理は必要ない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　自由な文章の欄では形を絞りきれません。渡す先に合わせて、値が命令として働かないように処理します。<a href="#output">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">値を渡す先と、扱いを誤ったときに起こることの組み合わせとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>データベースへの命令：値が命令の一部として働く　ファイルの場所：決めた場所の外のファイルを指す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>データベースへの命令：値がページのスクリプトとして働く　ファイルの場所：値が別のコマンドとして動く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>データベースへの命令：内側のサーバーへ向けられる　ファイルの場所：値が命令の一部として働く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　どの記号や書き方が危険かは、値を渡す先によって違います。<a href="#output">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">保険的な対策に当たるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>データベースへの命令の形と値を分けて渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>データベースのアカウントの権限を、必要な表の必要な操作だけに絞る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>操作のたびに、その人に権限があるかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　権限を絞ることは、原因が残っていたときの被害を小さくする保険的な対策です。ほかの二つは根本的な対策です。<a href="#layers">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>入力値検証と、出力先ごとの処理の実装：第20章「安全な設計と開発」</li>
+              <li>WAFの仕組みと運用：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>次の節では、値を渡す先がデータベースへの命令である場合の攻撃、SQLインジェクションを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Input Validation Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html）：形と意味の確認、許可リストと拒否リスト、引用符の拒否が正しい名前を拒否し問い合わせを安全にしないこと、入力値検証とは別にSQLとHTMLの対策が必要なこと</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：根本的解決と保険的対策の区別</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-01.html"><small>PREV</small>12.1 Webアプリケーションの構造</a>
+          <a class="next" href="ch12-03.html"><small>NEXT</small>12.3 SQLインジェクション</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

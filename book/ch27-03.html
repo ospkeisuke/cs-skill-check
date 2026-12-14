@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.3 スナップショット | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="仮想マシンのある時点の状態を保存するスナップショットの仕組み、メモリを含むものと含まないものの違い、基準の状態から試して戻す使い方、バックアップの代わりにならない理由、戻した後の時刻と記録の注意、名前と残す期間の決まりを学び、あおば商事の決まりを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.3 スナップショット</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.3</span>
+        </div>
+        <h1 class="article-hero__title">スナップショット</h1>
+        <p class="article-hero__lead">2.8では、仮想マシンの状態をある時点でまるごと保存する機能をスナップショットと呼ぶことを学び、26.2では、解析のたびに環境を元に戻すことを学びました。この節では、スナップショットを検証でどう使い、何に気を付けるかを学びます。戻せることは検証環境の大きな利点ですが、戻せないものもあります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">スナップショットとは</a></li>
+            <li><a href="#use">検証での使い方</a></li>
+            <li><a href="#limits">戻せるもの、戻せないもの</a></li>
+            <li><a href="#rules">名前と、残す期間の決まり</a></li>
+            <li><a href="#refresh">基準の状態を、新しく保つ</a></li>
+            <li><a href="#aoba">あおば商事のスナップショットの決まり</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">スナップショットとは</h2></div>
+        <div class="article-content">
+          <p><strong>スナップショット</strong>は、仮想マシンのある時点の状態を保存したものです。保存した後に何を変えても、その時点に戻せます。製品によって呼び方が違い、MicrosoftのHyper-Vでは<b>チェックポイント</b>と呼び、以前はスナップショットと呼んでいました。</p>
+          <p>保存する中身にも、種類があります。Hyper-Vの説明では、次の二つを選べます。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-7　Hyper-Vの二つのチェックポイント</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">保存するもの</th><th scope="col">検証での使い道</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">標準のチェックポイント</th><td>仮想マシンのディスクと、メモリの状態。戻すと、動いていた途中の状態に戻る</td><td>試しの直前の、動いている状態に何度も戻したいとき</td></tr>
+          <tr><th scope="row">運用のチェックポイント</th><td>Windowsではボリュームシャドウコピー、Linuxではファイルシステムを止める仕組みで、データのつじつまが合った状態を保存する。メモリの状態は保存しない</td><td>サーバーの役の仮想マシンで、データの整合を保ちたいとき</td></tr>
+          </tbody></table></div>
+          <p>Hyper-Vでは、初めの設定で運用のチェックポイントが選ばれています。動いている途中の状態まで戻したい検証では、種類を変えるかを、目的に合わせて決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="use" aria-labelledby="h-use">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-use">検証での使い方</h2></div>
+        <div class="article-content">
+          <p>検証では、スナップショットを次の順番で使います。</p>
+          <ol class="steps">
+          <li><div><b>基準の状態を作る</b><span>更新と基本の設定を終え、架空のデータを置いた状態を「基準」として保存します（27.2）。すべての試しは、ここから始めます。</span></div></li>
+          <li><div><b>試しの直前に保存する</b><span>基準から、その試しに要る準備（テスト用の登録や道具）を加えた状態を、試しの名前を付けて保存します。</span></div></li>
+          <li><div><b>試す</b><span>決めた手順で試し、記録を、仮想マシンの外の記録を集める役に送ります（27.6）。</span></div></li>
+          <li><div><b>記録を確かめてから、戻す</b><span>記録がそろったことを確かめてから、基準の状態に戻します。戻したことを、検証の記録票に書きます。</span></div></li>
+          </ol>
+          <p>試すたびに基準に戻すと、前の試しの名残が次の試しに混ざりません。26.2で学んだ「解析のたびに戻す」と同じ考え方で、<span class="marker">結果を信じられるのは、毎回同じ状態から始めたとき</span>です。</p>
+          <figure class="figure figure--image" data-img="images/ch27/ch27-03-savepoint.png">
+          <figcaption><span>図27-2</span>模様替えの前に、部屋の写真を撮っておく</figcaption>
+          <div class="figure__ph" role="img" aria-label="同じ部屋の三つの場面が左から右へ並んでいる。左は、家具がきちんと並んだ部屋を担当者がカメラで撮っている場面。中央は、家具を動かして試している場面。右は、壁に貼った左の場面の写真を見ながら、家具を元の位置に戻している場面。右の場面の窓の外には、紙飛行機が一つ飛んでいき、部屋の中には戻ってこない。"><span class="en">IMAGE</span>画像準備中：ch27-03-savepoint.png</div>
+          <p class="figure__note">写真があれば、部屋の中は元の並びに戻せます。しかし、試している間に窓から外へ出ていったものは戻りません。仮想マシンの外へ出た通信や記録も同じです。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">戻せるもの、戻せないもの</h2></div>
+        <div class="article-content">
+          <p>スナップショットで戻せるのは、その仮想マシンの中だけです。次のことに気を付けます。</p>
+          <ul class="dot-list">
+          <li><b>外へ出たものは戻らない</b>：試しの間に、ほかの仮想マシンや、外のシステムに届いた通信、送った記録、ほかの機器に書いたデータは戻りません。検証環境の外につながらないようにする理由の一つです（27.4）</li>
+          <li><b>バックアップではない</b>：Microsoftは、チェックポイントは完全なバックアップではないと説明しています。差分の形でディスクに積み重なるため、元のディスクが壊れれば、チェックポイントも使えなくなります。台帳や手順書などの大事なものは、別に保存します（19.7）</li>
+          <li><b>仕組みどうしのつじつまが崩れる</b>：複数の機器の間で情報を複製する仕組み（たとえばActive Directory）では、一台だけを前の状態に戻すと、データの整合が崩れることがあると、Microsoftは注意しています。複数の仮想マシンで組んだ環境は、まとめて同じ時点に戻すか、作り直します</li>
+          <li><b>時刻が戻る</b>：メモリを含む状態に戻すと、仮想マシンの時計も保存した時点に戻ります。記録の時刻がずれ、認証の仕組みが時計の差で失敗することもあります（23.4）。戻した後は時刻を合わせ直します</li>
+          <li><b>記録も消える</b>：仮想マシンの中にだけあった記録は、戻すと消えます。戻す前に、記録が外に集まったことを確かめます（27.6）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>スナップショットを取っておけば、検証の中で何が起きても、すべて元通りにできる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>戻せるのは、その仮想マシンの中の状態だけです。外のシステムに届いた操作、ほかの機器に残った変更、送った記録は戻りません。本番につながった状態で試せば、本番で起きたことはそのまま残ります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">名前と、残す期間の決まり</h2></div>
+        <div class="article-content">
+          <p>スナップショットは、増やすほど、どれが何の状態かがわからなくなり、ディスクも使います。名前の付け方と、残す期間を決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-8　スナップショットの名前と残す期間の決まりの例</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">名前の例</th><th scope="col">残す期間</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">基準の状態</th><td>BASE-2026-12（作った年と月）</td><td>次の基準を作り、それで試しが動くことを確かめるまで</td></tr>
+          <tr><th scope="row">試しの直前</th><td>TEST-AB06-20261215（試しの名前と日付）</td><td>試しの結果を記録票に書き終えるまで。原則として、その日のうちに消す</td></tr>
+          <tr><th scope="row">調べるために残す状態</th><td>KEEP-（理由）-（日付）</td><td>理由と期限を記録票に書き、期限が来たら消す</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="refresh" aria-labelledby="h-refresh">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-refresh">基準の状態を、新しく保つ</h2></div>
+        <div class="article-content">
+          <p>基準の状態を古いまま使い続けると、試すたびに、更新されていないOSから始めることになります。本番の端末が更新されている以上、古い基準での結果は、本番に当てはまりません。また、古い版の弱点を抱えた仮想マシンを、何度も起動することになります。</p>
+          <ul class="dot-list">
+          <li>決めた頻度（たとえば毎月の更新の作業の週の後、13.9）で、基準から起動して更新し、新しい基準として保存します</li>
+          <li>端末の設定の基準（14.9）が改まったら、検証環境の端末の役にも当て、新しい基準を作ります</li>
+          <li>評価版の期限（27.2）が近づいたら、手順書に沿って作り直します</li>
+          <li>新しい基準で試しが動くことを確かめてから、古い基準を消します</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のスナップショットの決まり</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「手で戻す」をやめ、記録を確かめてから戻す</p>
+          <p>以前の予備のパソコンでは、試しの後に、担当者が手で設定を戻していました。担当者は、AB-06の確かめで作ったテスト用の予定の登録が、一つ消し忘れのまま残っていたことに気付きました。検証の専用のホストでは、3台の仮想マシンについて、表27-8の決まりで基準の状態を保存し、試しのたびにそこへ戻すことにしました。</p>
+          <p>種類は、端末の役のLAB-PC01を標準のチェックポイント（メモリを含む）、ファイルサーバーの役のLAB-SV01と記録を集める役のLAB-LOG01を運用のチェックポイントにしました。記録を集める役は、試しのたびには戻さず、集めた記録を残します（27.6）。三つの仮想マシンを組み合わせる試しでは、端末の役とファイルサーバーの役を、同じ基準の時点にそろえて戻します。</p>
+          <p>基準は、毎月の更新の作業の週（13.9）の翌週に新しくし、そのときに端末の設定の基準の版も確かめることにしました。戻した後は、仮想マシンの時刻を記録を集める役に合わせ直す手順を、手順書に加えました。台帳と手順書は、ホストの外の、情報システム担当者のフォルダーにも保存しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>スナップショットは仮想マシンのある時点の状態を保存したもの。Hyper-Vではチェックポイントと呼び、メモリを含む標準と、含まない運用の二つがある</li>
+            <li>基準の状態から始め、試しの直前に保存し、記録を外に集めたことを確かめてから基準に戻す。毎回同じ状態から始めることで結果を信じられる</li>
+            <li>戻せるのは仮想マシンの中だけ。外へ出た通信と変更は戻らず、スナップショットはバックアップの代わりにならない</li>
+            <li>複数の仮想マシンはまとめて同じ時点に戻す。戻した後は時刻を合わせ直す</li>
+            <li>名前と残す期間を決め、基準の状態を更新と設定の基準に合わせて新しく保つ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>スナップショット<small>snapshot</small></dt><dd>仮想マシンのある時点の状態を保存したもの。保存した後の変更を取り消して、その時点に戻せる。</dd></div>
+            <div class="terms__item"><dt>チェックポイント<small>checkpoint</small></dt><dd>Hyper-Vでのスナップショットの呼び方。メモリを含む標準のものと、データの整合を保ち、メモリを含まない運用のものがある。</dd></div>
+            <div class="terms__item"><dt>基準の状態<small>baseline snapshot</small></dt><dd>更新と基本の設定を終えた、すべての試しを始める状態。決めた頻度で新しくする。</dd></div>
+            <div class="terms__item"><dt>差分ディスク<small>differencing disk</small></dt><dd>元のディスクからの変更だけを記録するディスク。元のディスクが壊れると使えなくなる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">スナップショットを取っておけば、試しの間に検証環境の外のシステムへ届いた操作も、仮想マシンを戻すことで取り消せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　戻せるのは、その仮想マシンの中の状態だけです。外へ出た通信と変更は戻りません。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Hyper-Vの標準のチェックポイントと運用のチェックポイントの違いとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>標準はバックアップとして使え、運用はバックアップとして使えない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>標準はWindowsだけ、運用はLinuxだけで使える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>標準はメモリの状態を含み、運用はデータの整合を保つ仕組みを使ってメモリの状態を含まない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　初めの設定では、運用のチェックポイントが選ばれています。どちらも完全なバックアップではありません。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">検証でスナップショットを使う順番として、最も適切なものはどれですか。<br>① 記録が外に集まったことを確かめて基準に戻す　② 試しの直前の状態を保存する　③ 基準の状態を作る　④ 試す</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>② → ③ → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>③ → ④ → ② → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③ → ② → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　戻すと仮想マシンの中の記録は消えるため、記録が外に集まったことを確かめてから戻します。<a href="#use">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">メモリを含むチェックポイントに戻した端末の役の仮想マシンで、記録の時刻がほかの仮想マシンと大きくずれていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>時刻のずれは検証の結果に関係しないので、そのまま試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>戻した後に時刻を合わせ直す手順を、作業の手順書に加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>時刻がずれないように、スナップショットを使うのをやめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　戻すと時計も保存した時点に戻ります。時刻のずれは記録の読み合わせを難しくします（23.4）。<a href="#limits">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">基準の状態の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>決めた頻度で更新し、設定の基準の改定も当てて新しい基準を作り、試しが動くことを確かめてから古い基準を消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>一度作った基準は、変えずに何年も使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>試しのたびに、前の試しの状態を新しい基準にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　古い基準での結果は本番に当てはまらず、古い版の弱点を抱えた仮想マシンを動かすことにもなります。<a href="#refresh">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>仮想化とスナップショットの基本：<a href="ch02-08.html">2.8 仮想化とコンテナ</a></li>
+              <li>時刻の合わせ方：<a href="ch23-04.html">23.4 タイムスタンプと時刻同期</a></li>
+              <li>バックアップと復元：<a href="ch19-07.html">19.7 バックアップと復元</a></li>
+            </ul>
+            <p>戻せないものを減らすには、検証環境の外へつながる道を絞ることが大切です。次の節では、検証用のネットワークの作り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Using checkpoints」（Microsoft Learn、2025年9月22日更新、https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints）：標準のチェックポイント（メモリの状態を含む。完全なバックアップではなく、Active Directoryのように複数の機器の間で複製する仕組みでデータの整合の問題を起こしうる。Windows 10より前はスナップショットと呼んでいた）、運用のチェックポイント（WindowsではVolume Shadow Copy Service、LinuxではFile System Freezeを使い、メモリの状態を含まない）、初めの設定は運用のチェックポイント、PowerShellではcheckpointとsnapshotの名前を同じ意味で使えること</li>
+            <li>表27-8の名前と期間は、説明のための例です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-02.html"><small>PREV</small>27.2 仮想マシンの構築</a>
+          <a class="next" href="ch27-04.html"><small>NEXT</small>27.4 検証用ネットワーク</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

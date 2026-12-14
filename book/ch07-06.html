@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 偽サイトと偽警告 | 第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="フィッシングサイト、偽ショッピングサイト、偽の警告などの種類、検索広告や改ざんされたサイトなど偽サイトへの経路、偽ショッピングサイトの手がかり、サポート詐欺の偽警告が出たときの行動を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch07-index.html">第7章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch07-index.html">第7章 メール・Web・SNSの安全な利用</a></li>
+          <li aria-current="page">7.6 偽サイトと偽警告</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第7章 メール・Web・SNSの安全な利用</span>
+          <span class="article-hero__no">SECTION 7.6</span>
+        </div>
+        <h1 class="article-hero__title">偽サイトと偽警告</h1>
+        <p class="article-hero__lead">偽サイトへの入口は、メールだけではありません。検索結果のいちばん上の広告や、ふだん見ているWebサイトの広告から、偽サイトや偽の警告に連れて行かれることもあります。この節では、偽サイトの種類と経路を整理し、偽ショッピングサイトの手がかりと、偽の警告が出たときの行動を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#kinds">偽サイトの種類</a></li>
+            <li><a href="#route">偽サイトへの経路</a></li>
+            <li><a href="#shop">偽ショッピングサイトの手がかり</a></li>
+            <li><a href="#alert">偽の警告が出たら</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">偽サイトの種類</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表7-11　偽サイトの主な種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">見せかけるもの</th><th scope="col">狙うもの</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">フィッシングサイト</th><td>金融機関、通販、SaaSなどのログイン画面や支払い画面</td><td>ID、パスワード、カード番号</td><td>7.1</td></tr>
+          <tr><th scope="row">偽ショッピングサイト</th><td>格安で商品を売る通販サイト</td><td>代金（商品が届かない、偽物が届く）</td><td>この節</td></tr>
+          <tr><th scope="row">偽の警告</th><td>ウイルス感染やアカウントの停止を知らせる画面</td><td>電話をかけさせ、遠隔操作や支払いをさせる</td><td><a href="ch06-02.html#alert">6.2</a></td></tr>
+          <tr><th scope="row">偽のダウンロード</th><td>ソフトウェアの更新、無料のツール</td><td>マルウェアを入れさせる</td><td><a href="ch06-01.html">6.1</a></td></tr>
+          <tr><th scope="row">偽の公的サイト</th><td>官公庁、病院、企業のサイト</td><td>手数料などの名目の金銭、個人の情報</td><td>この節</td></tr>
+          </tbody></table></div>
+          <p>3.10で学んだとおり、偽サイトにもHTTPSの鍵のマークは付きます。鍵のマークは、接続先がそのドメイン名の持ち主のサーバーであることを示すだけで、持ち主が信頼できるかは示しません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="route" aria-labelledby="h-route">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-route">偽サイトへの経路</h2></div>
+        <div class="article-content">
+          <p>偽サイトにたどり着く経路を知ると、どこで立ち止まればよいかがわかります。</p>
+          <ul class="dot-list">
+          <li><b>メール、SMS、QRコード</b>：7.1から7.5で学んだ経路</li>
+          <li><b>検索結果の広告</b>：IPAは、有名なサービスの名前で検索したとき、検索結果の最上位に表示された罠の広告から、偽の警告が表示される例を紹介しています</li>
+          <li><b>Webサイトの広告</b>：「次へ」のボタンに見せかけた広告や、思わずクリックしたくなる広告から、偽の警告や偽サイトに移る</li>
+          <li><b>改ざんされた正規のサイト</b>：警察庁は、国内の事業者のWebサイトが改ざんされ、検索結果から偽ショッピングサイトへ転送される手口を紹介しています</li>
+          <li><b>SNSの広告や投稿</b>：著名人を名乗る広告など（7.8）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>検索して一番上に出てきたサイトなら、公式サイトだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>検索結果の上の方には広告が表示されることがあり、その中に偽サイトへの罠が紛れることがあります。よく使うサイトはブックマークや公式のアプリから開き、検索した場合はドメイン名を確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="shop" aria-labelledby="h-shop">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-shop">偽ショッピングサイトの手がかり</h2></div>
+        <div class="article-content">
+          <p>警察庁は、偽ショッピングサイトで買い物をする前に確かめる点として、次のようなものを挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-12　偽ショッピングサイトを疑う手がかり</caption>
+          <thead><tr><th scope="col">手がかり</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">値引きが大きすぎる</th><td>通常では考えにくい価格や割引率</td></tr>
+          <tr><th scope="row">購入を急がせる</th><td>「品薄」「本日限り」の表示</td></tr>
+          <tr><th scope="row">支払い方法が限られる</th><td>銀行口座への前払いだけ。手続きの途中で、表示と違う支払い方法に変わる</td></tr>
+          <tr><th scope="row">会社の情報がおかしい</th><td>会社概要の住所が実在しない、無関係の会社の住所や名前が使われている</td></tr>
+          <tr><th scope="row">URLやドメイン名に違和感がある</th><td>店の名前と関係のないドメイン名、本物の店に似たドメイン名</td></tr>
+          <tr><th scope="row">日本語が不自然</th><td>ただし、自然な日本語でも偽物のことはある（7.1）</td></tr>
+          </tbody></table></div>
+          <p>警察庁の相談事例には、自分の会社の住所や電話番号が、知らない通販サイトの運営会社として載せられ、身に覚えのない苦情の電話が来たというものもあります。会社の情報が載っていることは、本物の証拠にはなりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="alert" aria-labelledby="h-alert">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-alert">偽の警告が出たら</h2></div>
+        <div class="article-content">
+          <p>6.2で学んだように、ブラウザーの中に「ウイルスに感染しています。今すぐ電話してください」と表示されるのは、偽の警告です。IPAは、この手口を<strong>サポート詐欺</strong>と呼び、電話をかけると、遠隔操作のソフトを入れさせられたり、サポートの料金を求められたりすると説明しています。</p>
+          <ul class="dot-list">
+          <li><b>電話をかけない</b>：IPAは、偽の警告に表示された電話番号には電話しないこと、電話しなければ被害は発生しないことを強調しています</li>
+          <li><b>警告音や表示は脅しの演出</b>：画面いっぱいの表示、鳴りやまない警告音、偽の「閉じる」ボタンは、焦らせて電話させるための細工です</li>
+          <li><b>ブラウザーを閉じる</b>：落ち着いて、音量を下げ、ブラウザーを閉じます。IPAは、Windowsのパソコンでは、Escキーを3秒ほど長押しして全画面の表示を解除してから閉じる方法と、それでも閉じられないときに［Ctrl］［Alt］［Delete］キーを同時に押して再起動する方法を案内しています</li>
+          <li><b>会社の端末なら連絡する</b>：閉じられた場合でも、情報システム担当者に知らせます</li>
+          </ul>
+          <p>IPAによると、偽の警告に表示される番号には、国際電話になる番号が使われることもあります。すでに電話をかけた、遠隔操作のソフトを入れてしまった、という場合の初動は、7.11で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">閉じ方を知っていれば、慌てない</p>
+          <p>総務部の社員が、業務で使う配送サービスを検索し、一番上に表示されたリンクを開いたところ、画面いっぱいに偽の警告が表示され、大きな音が鳴り始めました。社員は電話をかけずに、隣の席の同僚と一緒にブラウザーを閉じ、情報システム担当者に報告しました。</p>
+          <p>担当者は、偽の警告の画面と閉じ方を、社内向けの一枚の資料にまとめ、全社員に配りました。さらに、業務でよく使うサービスのアドレスを、社内のポータルにまとめて掲載し、検索して開かなくても済むようにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>偽サイトには、フィッシングサイト、偽ショッピングサイト、偽の警告、偽のダウンロード、偽の公的サイトなどがある</li>
+            <li>偽サイトへは、メールのほか、検索結果の広告、Webサイトの広告、改ざんされた正規のサイト、SNSの広告からも誘導される</li>
+            <li>偽ショッピングサイトでは、大きすぎる値引き、急がせる表示、限られた支払い方法、おかしな会社の情報、ドメイン名に注意する</li>
+            <li>偽の警告に表示された番号には電話しない。ブラウザーを閉じ、会社の端末なら連絡する</li>
+            <li>よく使うサイトは、ブックマークや公式のアプリ、社内のポータルから開く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>偽ショッピングサイト</dt><dd>商品を売るふりをして代金をだまし取る通販サイト。商品が届かない、偽物が届くなどの被害がある。</dd></div>
+            <div class="terms__item"><dt>サポート詐欺</dt><dd>偽の警告で不安にさせて電話をかけさせ、遠隔操作のソフトを入れさせたり、料金を払わせたりする詐欺。<span class="terms__ref">→ 第10章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>検索広告</dt><dd>検索結果の上の方などに表示される広告。偽サイトへの罠が紛れることがある。</dd></div>
+            <div class="terms__item"><dt>Webサイトの改ざん</dt><dd>Webサイトの内容を、持ち主に無断で書き換えること。偽サイトへの転送に使われることがある。<span class="terms__ref">→ 第12章・第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>遠隔操作のソフト</dt><dd>離れた場所から端末を操作するためのソフトウェア。サポート詐欺で入れさせられることがある。<span class="terms__ref">→ 7.11で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検索結果の一番上に表示されたサイトは、検索した会社の公式サイトであることが保証されている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　検索結果の上の方には広告が表示されることがあり、偽サイトへの罠が紛れることがあります。<a href="#route">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">偽ショッピングサイトを疑う手がかりとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>商品の写真がきれいである</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>アドレス欄に鍵のマークが付いている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>大幅な値引きで「本日限り」と急がせ、支払いが銀行口座への前払いだけになっている</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　大きすぎる値引き、急がせる表示、限られた支払い方法は、警察庁が挙げる手がかりです。鍵のマークは偽サイトにも付きます。<a href="#shop">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webサイトを見ていたら、警告音とともに「ウイルスに感染しました。サポートへ電話してください」と画面いっぱいに表示されました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>電話はかけず、ブラウザーを閉じる。会社の端末なら情報システム担当者に連絡する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>表示された番号に電話して、指示を聞く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>表示された「閉じる」ボタンを何度も押し続ける</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　偽の警告では、電話をかけなければ被害は発生しません。画面の「閉じる」ボタンが偽物のこともあります。<a href="#alert">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">偽サイトへの経路として、この節で挙げたものに含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>改ざんされた正規のサイトからの転送</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自分で作ったブックマークから開いた、いつもの公式サイト</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>Webサイトに表示された、ボタンに見せかけた広告</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ブックマークや公式のアプリは、偽サイトを避けるための公式の経路です。<a href="#route">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>証明書の仕組みとエラーの読み方：第8章「暗号技術の基本」</li>
+              <li>偽のダウンロードで入れられるマルウェアと感染時の初動：第10章「マルウェア」</li>
+              <li>偽サイトへの接続を止めるDNSフィルタリング：第15章「ネットワークセキュリティ」</li>
+            </ul>
+            <p>ここまでは、外から届く手口を見てきました。次の節では、攻撃者に情報を渡してしまう、もう一つの入口として、自分たちのSNSの投稿を見直します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「パソコンに偽のウイルス感染警告を表示させるサポート詐欺に注意」（情報処理推進機構 安心相談窓口だより、2024年11月19日公開、2025年4月3日更新、https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20241119.html）：サポート詐欺の手口、検索結果やWebサイトの広告からの誘導、電話をかけないこと、国際電話になる番号</li>
+            <li>「偽ショッピングサイト・詐欺サイト対策」（警察庁、https://www.npa.go.jp/bureau/cyber/countermeasures/fake-shop.html）：偽ショッピングサイトの手口と確かめる点、改ざんされた事業者のサイトからの転送、会社の情報の無断掲載</li>
+            <li>「情報セキュリティ10大脅威 2026」（情報処理推進機構、2026年1月29日公開、https://www.ipa.go.jp/security/10threats/10threats2026.html）：個人向けの脅威として「サポート詐欺（偽警告）による金銭被害」が選ばれていること</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-05.html"><small>PREV</small>7.5 QRコードを悪用した攻撃</a>
+          <a class="next" href="ch07-07.html"><small>NEXT</small>7.7 SNSでの情報漏えい</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

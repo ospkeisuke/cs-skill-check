@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第34章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第34章「サードパーティーとサプライチェーン」の内容を振り返り、章全体の重要用語、確認問題と、自分が使うサービスを三つの関わり方で書き出す課題、自分が使うサービスの公開の資料と規約を読む課題、架空の会社の委託先への質問と条項を作る課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">CHAPTER 34 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第34章のまとめと確認</h1>
+        <p class="article-hero__lead">第34章では、業務を外の会社やサービスに任せながら、自社と預かった情報を守る方法を学びました。委託先管理の重要性、セキュリティチェックシート、契約に含めるセキュリティ条項、SaaS・クラウドサービスの評価、再委託先のリスク、ソフトウェアサプライチェーン、委託先で事故が起きた場合の対応、継続的なモニタリング、契約終了時のデータ処理、サプライチェーン全体の可視化です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch34-01.html"><span class="recap__no">34.1</span><span class="recap__title">委託先管理の重要性</span><span class="recap__text">預ける、つなぐ、頼るの三つで相手を整理し、重さで区分する。任せても責任は残る。</span></a></li>
+            <li><a href="ch34-02.html"><span class="recap__no">34.2</span><span class="recap__title">セキュリティチェックシート</span><span class="recap__text">区分に合わせた深さで、事実と例外と範囲を尋ねる。回答は合否ではなく、扱い方を決める材料。</span></a></li>
+            <li><a href="ch34-03.html"><span class="recap__no">34.3</span><span class="recap__title">契約に含めるセキュリティ条項</span><span class="recap__text">確かめたことを数と言葉のある条項にする。取引先との期限を、委託先にもつなぐ。</span></a></li>
+            <li><a href="ch34-04.html"><span class="recap__no">34.4</span><span class="recap__title">SaaS・クラウドサービスの評価</span><span class="recap__text">公開の資料、第三者の評価、規約を材料にする。報告書は種類、期間、範囲を読む。</span></a></li>
+            <li><a href="ch34-05.html"><span class="recap__no">34.5</span><span class="recap__title">再委託先のリスク</span><span class="recap__text">再委託は承諾と台帳で管理し、渡るデータを小さくする。自社の委託先は、取引先の先の相手。</span></a></li>
+            <li><a href="ch34-06.html"><span class="recap__no">34.6</span><span class="recap__title">ソフトウェアサプライチェーン</span><span class="recap__text">届き方ごとに求めることを決める。SBOMは中身を示すだけで、ほかの確かめの代わりにならない。</span></a></li>
+            <li><a href="ch34-07.html"><span class="recap__no">34.7</span><span class="recap__title">委託先で事故が起きた場合の対応</span><span class="recap__text">委託元としての役割を果たす。委託先を責めるより、事実をそろえることを先にする。</span></a></li>
+            <li><a href="ch34-08.html"><span class="recap__no">34.8</span><span class="recap__title">継続的なモニタリング</span><span class="recap__text">定期の確かめ、変化の知らせ、自社の記録で確かめ続ける。知らせ忘れは記録で見つける。</span></a></li>
+            <li><a href="ch34-09.html"><span class="recap__no">34.9</span><span class="recap__title">契約終了時のデータ処理</span><span class="recap__text">やめ方は始める前に決める。写しとつながりを片付け、残る期限を記録する。</span></a></li>
+            <li><a href="ch34-10.html"><span class="recap__no">34.10</span><span class="recap__title">サプライチェーン全体の可視化</span><span class="recap__text">つながりの段と集まりを地図にする。上の段には記録で示し、下の段は支える。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>業務の一部を外の会社やサービスに任せながら、自社と預かった情報を守るには、どの相手に、何を求め、どう確かめ、事故と契約の終わりにどう備え、つながり全体をどう見渡し続ければよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">委託先の管理は、契約で責任を移すことでも、チェックシートを集めることでもなく、相手ごとに何を預け、どこにつなぎ、何を頼るかを一覧にして重さで分け、選ぶ前に確かめ、約束にし、確かめ続け、事故と終わりに備え、つながり全体を見渡して、相手と一緒に守りを高めていくこと</span>だということです（34.1、34.10）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表34-25　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">どの相手に</th><td>預ける、つなぐ、頼るの重さで相手を区分し、会社の大きさや有名さでは決めない</td><td>委託先の台帳（41の行、区分A・B・C）と委託先管理の基準</td><td>34.1</td></tr>
+                <tr><th scope="row">何を求め</th><td>確かめたことと直してもらうことを、数と言葉のある条項にする。取引先との約束より短い期限を委託先と結び、再委託とソフトウェアにも同じ考えを広げる。小さな相手には理由と時間と道具を渡す</td><td>制作会社と配送の委託先の別紙、協力会社の取り決め、出入口の機器の提案依頼書の要件</td><td>34.3、34.5、34.6</td></tr>
+                <tr><th scope="row">どう確かめ</th><td>区分に合わせた深さのチェックシートで事実と例外と範囲を尋ね、SaaSは公開の資料、第三者の評価、規約で確かめる。認証や報告書は範囲と期間を読み、自社の設定は自社で確かめる</td><td>配送の委託先の回答、名刺の情報の置き場所の比較、四つの問いの答え</td><td>34.2、34.4、34.6</td></tr>
+                <tr><th scope="row">事故に備え</th><td>委託元としての報告、通知、取引先への連絡を行い、委託先と事実をそろえる。渡し方を変えたら、前の写しも消してもらう</td><td>配送の委託先の事故への対応、PB-09</td><td>34.7</td></tr>
+                <tr><th scope="row">終わりに備え</th><td>やめ方を始める前に決め、取り出し、片付け、消去、消したことの受け取りを行い、残る期限を記録する</td><td>名刺管理のサービスの終了</td><td>34.9</td></tr>
+                <tr><th scope="row">見渡し続ける</th><td>定期の確かめ、変化の知らせ、自社の記録で見守り、つながりの段と集まりを地図にする</td><td>最初の四半期の見守り、サプライチェーンの地図と四つの集まり</td><td>34.8、34.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「契約で事故が起きたら向こうが責任を持つと書いてある。全部の委託先に同じチェックシートを送って、全部『はい』なら問題ない」と言いました。しかし、台帳を作ると、確かめた記録のない相手が大半でした。配送の委託先の正直な「いいえ」は、直す場所を教えてくれました。委託先で事故が起きたとき、委員会への報告も、本人への通知も、取引先への第一報も、委託元のあおば商事が行いました。そして、漏えいのおそれの原因は、委託先の受信箱に残っていた、あおば商事が以前に送った一覧の写しでした。</p>
+          <p><b>相手を一覧にして重さで分け、選ぶ前に確かめ、確かめたことを約束にし、契約の後も見守り、事故と終わりに備え、つながり全体を見渡す</b>ことが、この章の答えです。業務は任せられても、預けた情報の責任は任せられません。だからこそ、外の相手は、責任を押し付ける先ではなく、一緒に守りを高めていく相手として扱うことが大切でした。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>サードパーティー</dt><dd>自社の外にいて、自社のデータ、システム、業務に関わる会社やサービス。委託先、クラウドの事業者、製品の提供元など。<span class="terms__ref"><a href="ch34-01.html#third">34.1</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>委託先の監督</dt><dd>個人データの扱いを任せた委託先が適切に扱っているかを監督すること。選定、契約、取扱状況の把握からなる。<span class="terms__ref"><a href="ch34-01.html#responsibility">34.1</a></span></dd></div>
+            <div class="terms__item"><dt>重要度の区分</dt><dd>預けるデータ、与える接続と権限、頼る業務の重さで相手を分けたもの。確かめ方の深さと間隔を決める。<span class="terms__ref"><a href="ch34-01.html#tiers">34.1</a></span></dd></div>
+            <div class="terms__item"><dt>委託先の台帳</dt><dd>相手ごとに、預けるデータ、つながり、止まったときの影響、区分、契約と確かめの日付を書いた一覧。<span class="terms__ref"><a href="ch34-01.html#aoba">34.1</a> → 第35章</span></dd></div>
+            <div class="terms__item"><dt>セキュリティチェックシート</dt><dd>相手の守りを質問の一覧で尋ねる文書。自己申告の材料で、根拠や第三者の評価と組み合わせて使う。<span class="terms__ref"><a href="ch34-02.html#what">34.2</a></span></dd></div>
+            <div class="terms__item"><dt>セキュリティの取り決め</dt><dd>契約の本体とは別に、守りの要件をまとめた別紙。自社の基準を名前と版で参照する。<span class="terms__ref"><a href="ch34-03.html#why">34.3</a></span></dd></div>
+            <div class="terms__item"><dt>事故の連絡の条項</dt><dd>何を事故とし、気付いてから何時間で、誰が、何を知らせるかを決めた条項。取引先との約束より短い期限にする。<span class="terms__ref"><a href="ch34-03.html#flowdown">34.3</a></span></dd></div>
+            <div class="terms__item"><dt>SOC 2</dt><dd>独立した監査人が、サービスを提供する会社の統制をTrustサービス規準に基づいて確かめた保証報告書。Type 1は一時点の設計、Type 2は一定期間の運用を確かめる。<span class="terms__ref"><a href="ch34-04.html#soc2">34.4</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>ISMAP</dt><dd>政府が求める守りを満たすクラウドサービスを前もって評価して登録する政府の制度。民間の会社にとっては評価の材料の一つ。<span class="terms__ref"><a href="ch34-04.html#materials">34.4</a></span></dd></div>
+            <div class="terms__item"><dt>再委託</dt><dd>委託先が、任された業務の一部をさらにほかの会社に任せること。承諾、同じ義務、台帳、渡るデータの縮小で管理する。<span class="terms__ref"><a href="ch34-05.html#what">34.5</a></span></dd></div>
+            <div class="terms__item"><dt>SBOM取引モデル</dt><dd>経済産業省のSBOMの手引ver2.0の付録で、SBOMについて契約に決めておく事項（求めること、責任、費用の負担、権利など）の参考の例。<span class="terms__ref"><a href="ch34-06.html#sbom">34.6</a></span></dd></div>
+            <div class="terms__item"><dt>委託元への通知</dt><dd>委託先が、報告の義務を負う委託元に事態を通知すること。通知した委託先は報告と本人への通知の義務を免れ、委託元が行う。<span class="terms__ref"><a href="ch34-07.html#law">34.7</a></span></dd></div>
+            <div class="terms__item"><dt>継続的なモニタリング</dt><dd>契約の後も、定期の確かめ、変化の知らせ、自社の記録で、相手の状態と変化を確かめ続けること。<span class="terms__ref"><a href="ch34-08.html#ways">34.8</a> → 第41章</span></dd></div>
+            <div class="terms__item"><dt>やめ方の計画</dt><dd>取り出し、移り先、片付け、消去、引き渡し、続く義務を、関係を始める前に決めたもの。<span class="terms__ref"><a href="ch34-09.html#plan">34.9</a></span></dd></div>
+            <div class="terms__item"><dt>集中リスク</dt><dd>いくつもの業務やサービスが、同じ一つの相手や基盤に頼っていることで生じるリスク。<span class="terms__ref"><a href="ch34-10.html#concentration">34.10</a> → 第35章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第34章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">個人データの取扱いを委託先に任せた会社の責任の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>契約に損害賠償の条項を入れれば、責任はすべて委託先に移る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>委託先を監督する責任を負い、適切な委託先の選定、委託契約の締結、取扱状況の把握を行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>有名な委託先であれば、監督の必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　個人情報保護法の第25条は委託先の監督を求めています。賠償の条項があっても、監督の責任や報告の対応は残ります。<a href="ch34-01.html#responsibility">→ 34.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">SOC 2のType 2の報告書は、一定の期間を通じて統制が実際に運用されていたかまでを、独立した監査人が確かめたものである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　Type 1は一時点の設計を確かめたものです。どちらも、対象期間と範囲の外については何も示しません。<a href="ch34-04.html#soc2">→ 34.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">委託先管理の一生の順番として、正しいものはどれですか。<br>① 約束する（契約）　② 分ける（区分）　③ 見守る　④ 確かめる　⑤ 終える</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ⑤ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>④ → ① → ② → ③ → ⑤</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>② → ④ → ① → ③ → ⑤</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　区分を決め、選ぶ前に確かめ、約束にし、使い始めてからは見守り、最後に終えます。事故への備えは、その間を通じて用意します。<a href="ch34-01.html#lifecycle">→ 34.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先と「取引先の情報に影響するおそれのある事態は、知ってから24時間以内に第一報を入れる」と約束しました。取引先の情報を預けている委託先との契約として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>委託先には、原因が分かってから報告してもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>委託先にも、知ってから24時間以内に報告してもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>委託先には、24時間より短い期限で、疑いの段階でも第一報を入れてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　同じ24時間では、委託元が調べて判断する時間が残りません。取引先と約束した期限は、委託先との約束の期限で決まります。<a href="ch34-03.html#flowdown">→ 34.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の配送の委託先でメールのアカウントが乗っ取られたとき、漏えいのおそれの原因になったものとして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>渡し方をファイル共有に変える前に、あおば商事がメールに添付して送った出荷先の一覧が、委託先の受信箱に残っていたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が、ファイル共有のフォルダーにゲストとしてログインしたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>あおば商事のIdPの管理者のアカウントが乗っ取られたこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　新しい渡し方は多要素認証のゲストで守られていましたが、前の写しが相手の手元に残っていました。<a href="ch34-07.html#aoba">→ 34.7</a>・<a href="ch34-09.html#erase">34.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">実務</span>
+              <p class="quiz-item__stem">SaaSを解約しました。事業者の資料には、本番のデータは30日で消し、バックアップは最長90日で上書きされると書かれています。委託先の台帳の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>解約したので、台帳の行をすぐに消す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>行を「終了」にし、バックアップが消える最後の日と、秘密を守る義務の期限を書いておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>バックアップが残るので、解約を取り消す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　契約が終わっても、写しが残る期間と、秘密を守る義務の期間は続きます。後の問い合わせにも答えられるよう記録します。<a href="ch34-09.html#erase">→ 34.9を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が個人で使っているWebサービスのアカウントの表示</b>、<b>サービスの事業者が公開している文書を読むこと</b>、<b>紙の上の整理</b>で行うことを前提にしています。どの課題も、表示を確かめ、読み、紙に書き出すだけです。連携の解除、アカウントの削除、設定の変更、事業者への問い合わせや資料の請求は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>会社のアカウントや、会社が契約しているサービスで課題を行う場合は、表示を見るだけであっても、情報システム担当者の承認を得てください。会社の委託先の情報、契約書、事業者から秘密保持のもとで受け取った報告書は、社外秘です。課題のために写したり、SNSに載せたりしないでください。紙には、実在のアカウント名、パスワード、委託先の担当者の名前を書かないでください。この課題の結果を、そのまま事業者の評価や法的な判断として使わないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分が使うサービスを、三つの関わり方で書き出す</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自分のデータを預けている相手、つないでいる相手、頼っている相手を見分け、重さで分ける練習をする（34.1、34.10）</dd>
+              <dt>対象</dt><dd>自分が個人で使っているWebサービス（メール、写真の保存、ファイルの保存、買い物、地図など）から五つ。それぞれのアカウントの設定の画面で、連携を許可しているアプリや、ログインに使っている別のサービスの一覧を表示するだけ</dd>
+              <dt>手順</dt><dd>①紙に五つのサービスの欄を作り、それぞれに「預けているデータ」「つながり（連携しているアプリ、そのサービスでログインしているほかのサービス）」「止まったら困ること」を書く　②アカウントの設定の画面を開き、連携を許可しているアプリの一覧を表示して、数と名前の種類（日程、写真の加工など）を書く。解除はしない　③表34-2にならって、自分の区分A・B・Cを決める　④一つのサービスに多くのサービスがつながっていれば、図34-4の「入口の集まり」として印を付ける</dd>
+              <dt>確認すること</dt><dd>預ける、つなぐ、頼るが、一つのサービスに重なっていることがあると分かったか。区分を、サービスの有名さではなく、預けているデータと、つながりと、止まったときの困り方で決められたか。使っていないのに連携が残っているアプリを見つけたら、すぐに解除せず、紙に印を付け、後で落ち着いて判断すると書けたか</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>自分が使うサービスの公開の資料と規約を、評価の材料として読む</h3></div>
+            <dl>
+              <dt>目的</dt><dd>事業者が公開している資料と規約から、分かることと分からないことを見分ける練習をする（34.4、34.9）</dd>
+              <dt>対象</dt><dd>課題1で区分Aにしたサービスを一つ選び、その事業者が公開しているセキュリティの説明のページ、利用規約、個人情報の扱いの説明。読むことだけを行う</dd>
+              <dt>手順</dt><dd>①表34-9の材料（公開のセキュリティの資料、規約、認証、報告書、障害と事故の公表）ごとに、公開されているかどうかと、書かれていることを一文で紙に書く　②認証や報告書が載っていれば、種類と範囲と時期が書かれているかを確かめる（SOC 3のような公開の要約があれば、その対象期間を書く）　③規約から、規約の変更の知らせ方、データを置く国や地域、アカウントを消したときのデータの扱いを探して書く　④見つからなかった項目に印を付ける</dd>
+              <dt>確認すること</dt><dd>認証や報告書があるとき、その範囲に自分が使う機能が含まれるか、いつの状態かを確かめようとしたか。アカウントを消した後も、データが一定の期間残ることがあると分かったか。見つからなかった項目を「守っていない」と決めつけず、分からないこととして残せたか。この課題では、事業者への問い合わせ、報告書の請求、アカウントの削除を行わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の会社の委託先に送る質問と、契約の条項を作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>事実と例外と範囲を尋ねる質問を作り、答えを数と言葉のある条項に直す練習をする（34.2、34.3、34.5、34.7）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員30名の架空の文房具の通信販売の会社。委託先（架空）は、①顧客の名前と住所と電話番号の一覧を毎日受け取る発送の代行の会社　②会社のWebサイトを作って運用し、管理の画面のアカウントを持つ制作会社　③注文の問い合わせを受けるコールセンターの会社（繁忙期だけ、別の会社に一部を任せている）の三つ。この会社は、大口の法人の顧客と「顧客の情報に影響する事態は48時間以内に第一報を入れる」と約束している（架空の前提）</dd>
+              <dt>手順</dt><dd>①三つの委託先を、表34-1の三つの関わり方と、表34-2の区分で分ける　②区分Aにした委託先に送る質問を、表34-5の「分かる尋ね方」にならって五つ作る（アカウント、データを消すまでの期間、事故の連絡、再委託を必ず含める）　③③のコールセンターの会社について、再委託で確かめることを三つ書く　④大口の顧客との48時間の約束を守るために、委託先との事故の連絡の条項を、起点、時間、段階、連絡する人を含めて一文で書く　⑤発送の代行の会社との契約が終わるときの消去の条項を、対象の写しと期限と書類を含めて一文で書く</dd>
+              <dt>確認すること</dt><dd>①と②の委託先を区分Aにできたか（①はデータを預け、②は管理の画面への接続を与えている）。質問が「はい」だけで答えられない形になっているか。③で、再委託先の名前と任せる範囲、渡るデータ、同じ義務を負わせているかを挙げられたか。④で、48時間より短い期限を、疑いの段階でも知らせる形で書けたか。⑤で、バックアップや印刷物も対象に含め、消した対象と日付を書いた書類を求められたか</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第35章　事業継続と災害対策</p>
+            <p>第34章では、外の相手を選び、約束し、見守り、事故と終わりに備える方法を学びました。最後にサプライチェーンの地図を描くと、会社のアカウントの仕組み、同じ基盤の上の二つのSaaS、多くの役割を持つ相談先、代わりのない配送の委託先という、四つの集まりが見つかりました。社長は、これらを次の章の最初の議題にするよう指示しました。</p>
+            <p>第35章では、相手や自社の仕組みが止まっても、大切な業務を続け、決めた時間の中で戻す方法を学びます。BCPとBCM、災害・障害・攻撃の違い、BIA、RTOとRPO、バックアップ戦略、冗長化、ディザスタリカバリー、ランサムウェア対応、緊急連絡網、復旧訓練、復旧計画の継続的改善です。この章で作った委託先の台帳の「止まったとき」の欄は、どの業務がどの相手に頼っているかを調べる出発点になります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。サービスによって、名前や場所が違います。実践課題3の会社、委託先、約束は、説明のための架空のものです。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-10.html"><small>PREV</small>34.10 サプライチェーン全体の可視化</a>
+          <a class="next" href="ch35-index.html"><small>NEXT</small>第35章 事業継続と災害対策</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

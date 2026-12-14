@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24.3 準備 | 第24章 インシデントレスポンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インシデントが起きる前に用意するものを学びます。決まり、人と連絡先、手がかりとなる記録、道具と権限、戻す材料、手順と訓練の全体、社内外の連絡先の一覧と相談・届け出の窓口、攻撃者に読まれない別の連絡手段、対応の記録の様式を確かめ、あおば商事が「インシデント対応の手引き 第1版」をまとめるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch24-index.html">第24章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch24-index.html">第24章 インシデントレスポンス</a></li>
+          <li aria-current="page">24.3 準備</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第24章 インシデントレスポンス</span>
+          <span class="article-hero__no">SECTION 24.3</span>
+        </div>
+        <h1 class="article-hero__title">準備</h1>
+        <p class="article-hero__lead">インシデントの対応の速さと確かさは、起きる前にほとんど決まります。夜中に連絡先を探し、権限がなくて作業ができず、記録が残っていないとわかってからでは、取り戻せません。この節では、起きる前に用意しておくものを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">用意するものの全体</a></li>
+            <li><a href="#contacts">連絡先の一覧</a></li>
+            <li><a href="#channel">攻撃者に読まれない連絡手段</a></li>
+            <li><a href="#record">対応の記録の様式</a></li>
+            <li><a href="#aoba">インシデント対応の手引き 第1版</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">用意するものの全体</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-61 Rev. 3は、統治、識別、防御という準備の活動を、インシデント対応を支える広いリスク管理の活動と位置づけています（24.1）。つまり、この本のこれまでの章で整えてきた多くのことが、インシデントの準備にもなっています。この節では、それらを「インシデントのときに使う」という目で見直します。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-7　インシデントの前に用意するもの</caption>
+          <thead><tr><th scope="col">分類</th><th scope="col">用意するもの</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">決まり</th><td>インシデントの定義と重さ、宣言する人、判断の分け方、社員の記録を調べる範囲</td><td>24.1、24.2、第32章</td></tr>
+          <tr><th scope="row">人と連絡先</th><td>対応チームと代わりの人、社内外の連絡先の一覧、別の連絡手段</td><td>24.2、この節</td></tr>
+          <tr><th scope="row">手がかり</th><td>必要な記録が、必要な期間、別の場所に残ること。時刻がそろっていること。資産と区画の一覧</td><td>22.8、23.3、23.4</td></tr>
+          <tr><th scope="row">道具と権限</th><td>対応する人が使える権限、緊急用のアカウント、調べるための端末、外部の専門家との契約</td><td>17.5、18.12、この節</td></tr>
+          <tr><th scope="row">戻す材料</th><td>消せないバックアップ、復元の手順書、作り直すためのひな形とイメージ</td><td>19.7、19.8、21.4</td></tr>
+          <tr><th scope="row">手順と訓練</th><td>場面ごとのプレイブック、自動で行ってよい操作の表、机上の訓練</td><td>23.6、24.13、24.14</td></tr>
+          </tbody></table></div>
+          <p>表の多くは、ほかの目的のためにも作るものです。インシデントの準備として大切なのは、<span class="marker">それが夜中や休日に、対応する人の手元ですぐ使えるか</span>を確かめることです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="contacts" aria-labelledby="h-contacts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-contacts">連絡先の一覧</h2></div>
+        <div class="article-content">
+          <p>インシデントのときに連絡する相手は、社内の人だけではありません。委託先、クラウドや機器の事業者、相談や届け出の機関、弁護士にも、急いで連絡することがあります。次のような一覧を作り、電話番号は24時間つながる番号かどうかも書いておきます。</p>
+          <ul class="dot-list">
+          <li><b>社内</b>：対応チームの全員と代わりの人の、会社の電話と夜間の連絡先</li>
+          <li><b>委託先と事業者</b>：外部の監視サービス、Webサイトの制作会社、機器の導入業者、クラウドとSaaSの事業者のサポートとセキュリティの窓口、契約の番号</li>
+          <li><b>専門家</b>：調査を頼める事業者、顧問の弁護士</li>
+          <li><b>相談と届け出の窓口</b>：警察、IPA、JPCERT/CC、個人情報保護委員会など（表24-8）</li>
+          </ul>
+          <div class="table-wrap"><table>
+          <caption>表24-8　主な相談・届け出の窓口</caption>
+          <thead><tr><th scope="col">窓口</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">警察の「法人専用相談・通報窓口 サイバー被害110番」</th><td>不正アクセスやランサムウェアなど、サイバー攻撃を受けた事業者向けの相談・通報の窓口。都道府県警察本部のサイバー部門の職員が対応する。2026年12月1日から運用を開始した。ほかに、オンラインの受付の窓口と、警察相談専用電話（#9110）がある</td></tr>
+          <tr><th scope="row">IPA</th><td>コンピューターウイルス・不正アクセスの届出の窓口（未遂の場合も届け出に協力を求めている）。技術的な相談の窓口</td></tr>
+          <tr><th scope="row">JPCERT/CC</th><td>インシデントの対応依頼（初動の対応のサポート、フィッシングサイトの閉鎖の依頼、改ざんされたサイトの管理者への連絡など）。Webのフォームか電子メールで受け付け、電話では原則として受け付けない</td></tr>
+          <tr><th scope="row">個人情報保護委員会</th><td>個人データの漏えい等の報告（24.9）。業種によっては、権限の委任を受けた省庁が報告先になる</td></tr>
+          </tbody></table></div>
+          <p>連絡先の一覧は、<span class="marker">会社のシステムが使えなくても見られる形</span>でも持ちます。ファイルサーバーにだけ置くと、ランサムウェアで暗号化されたときに開けません。紙に印刷して決めた場所に保管し、対応チームの会社のスマートフォンにも入れておきます。人の異動や契約の変更で古くなるため、確かめる時期を決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="channel" aria-labelledby="h-channel">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-channel">攻撃者に読まれない連絡手段</h2></div>
+        <div class="article-content">
+          <p>メールやチャットのアカウントが乗っ取られているとき、そのメールで対応を相談すると、攻撃者に読まれます。攻撃者が会社のシステムの管理者の権限を持っている場合は、社内のチャットも読まれているかもしれません。対応の打ち合わせや、取引先への連絡を、<b>別の経路</b>で行えるようにしておきます。</p>
+          <ul class="dot-list">
+          <li>電話（会社のスマートフォン、固定電話）で話す。大事な決定は、後で記録に書く</li>
+          <li>会社のふだんの仕組みとは別の連絡手段を、対応チームのために用意しておく</li>
+          <li>取引先への連絡は、届いたメールの返信ではなく、前もって登録してある連絡先を使う（7.2）</li>
+          <li>パスワードや回復のコードを、メールやチャットで送らない</li>
+          </ul>
+          <p>JPCERT/CCは、Emotetの注意喚起などで、感染した端末から盗まれたメールが、取引先へのなりすましに使われることを示してきました（10.5、16.9）。<span class="marker">乗っ取られたかもしれない道具で、乗っ取りへの対応を相談しない</span>ことを、準備の段階で決めておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="record" aria-labelledby="h-record">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-record">対応の記録の様式</h2></div>
+        <div class="article-content">
+          <p>対応の途中では、わかったこと、決めたこと、行った作業が、次々に増えます。後から思い出して書くと、時刻や順番がずれます。<b>対応の記録</b>の様式を前もって用意し、宣言した時点から、記録の役割の人が書き始めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-9　対応の記録に書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">時刻</th><td>日本時間で、分まで書く。記録の時刻と並べるときは時間帯の差に注意する（23.4）</td></tr>
+          <tr><th scope="row">誰が</th><td>作業をした人、決めた人、報告した人</td></tr>
+          <tr><th scope="row">何を</th><td>わかったこと、決めたこととその理由、行った作業とその結果</td></tr>
+          <tr><th scope="row">事実と推測の区別</th><td>確かめたことか、まだ確かめていない推測かを分けて書く</td></tr>
+          <tr><th scope="row">次にすること</th><td>誰が、いつまでに、何をするか</td></tr>
+          </tbody></table></div>
+          <p>この記録は、経営層への報告（24.9）、社外への報告と連絡（24.10）、振り返り（24.12）の材料になり、何をいつ行ったかを後から示す証拠にもなります（24.8）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">インシデント対応の手引き 第1版</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">夜中に探したもの、なかったもの</p>
+          <p>火曜日の夜、担当者は相談先の電話を受けたあと、メールの事業者のサポートの番号と、取引先の連絡先と、総務部長の夜間の電話番号を探しました。事業者の番号は、契約の書類のファイルの中にありました。取引先の連絡先は、営業部の顧客管理のサービスにしかなく、担当者の権限では見られませんでした。総務部長の夜間の番号は、誰も知りませんでした。</p>
+          <p>担当者は、表24-7をもとに、これまでの章で作った一覧や取り決めを「インシデント対応の手引き 第1版」にまとめ、表24-10の中身にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表24-10　あおば商事のインシデント対応の手引き 第1版の中身</caption>
+          <thead><tr><th scope="col">中身</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">定義と重さ</th><td>インシデントの定義、重さの段階（表24-3）、宣言する人</td></tr>
+          <tr><th scope="row">対応チーム</th><td>役割と代わりの人（表24-6）、判断の分け方</td></tr>
+          <tr><th scope="row">連絡先の一覧</th><td>対応チームの夜間の電話、相談先、制作会社、導入業者、各事業者のサポートとセキュリティの窓口、顧問の弁護士、表24-8の窓口。取引先の連絡先は営業部長が持ち、重大のときは営業部長が連絡する</td></tr>
+          <tr><th scope="row">別の連絡手段</th><td>会社のメールやIdPが使われた疑いがあるときは、会社のスマートフォンの電話で話し、決めたことを対応の記録に書く</td></tr>
+          <tr><th scope="row">対応の記録の様式</th><td>表24-9の項目の表。記録の係は総務部の社員</td></tr>
+          <tr><th scope="row">これまでの取り決め</th><td>端末の隔離（14.3）、クラウドの初動の手順（18.12）、自動で行ってよい操作の表（表23-12）、分担と連絡の表（表23-23、表23-24）、止まったときの手順（22.6）</td></tr>
+          <tr><th scope="row">プレイブック</th><td>場面ごとの手順（24.14で作る）</td></tr>
+          </tbody></table></div>
+          <p>手引きは、本社と営業所の金庫に印刷して置き、対応チームの会社のスマートフォンにも入れました。連絡先は四半期ごとの相談先との見直しで確かめ、人の異動や契約の変更があればその日のうちに直すことにしました。総務部長は、夜間の連絡先を手引きに載せることを了解し、「重大」のときにだけかけてほしいと話しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>対応の速さと確かさは、起きる前にほぼ決まる。決まり、人と連絡先、手がかり、道具と権限、戻す材料、手順と訓練を用意する</li>
+            <li>これまでの章で整えた記録やバックアップや取り決めを、夜中や休日に手元ですぐ使えるかという目で見直す</li>
+            <li>社内、委託先、事業者、専門家、相談・届け出の窓口の連絡先の一覧を、システムが使えなくても見られる形で持ち、確かめる時期を決める</li>
+            <li>乗っ取られたかもしれない道具で、乗っ取りへの対応を相談しない。電話などの別の経路を用意する</li>
+            <li>対応の記録の様式を用意し、時刻、誰が、何を、事実と推測の区別、次にすることを書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>インシデント対応の準備<small>preparation</small></dt><dd>インシデントが起きる前に、決まり、人、記録、道具、戻す材料、手順、訓練を整えておくこと。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>連絡先の一覧<small>contact list</small></dt><dd>インシデントのときに連絡する社内外の相手と、夜間の連絡先をまとめたもの。<span class="terms__ref">→ 第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>別の経路での連絡<small>out-of-band communication</small></dt><dd>攻撃者に読まれているかもしれない仕組みを使わず、電話などの別の手段で連絡すること。</dd></div>
+            <div class="terms__item"><dt>対応の記録<small>incident log</small></dt><dd>インシデントの対応で、わかったこと、決めたこと、行った作業を時刻と一緒に書き残すもの。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サイバー被害110番</dt><dd>警察が2026年12月1日に運用を始めた、サイバー攻撃の被害を受けた事業者向けの相談・通報の窓口。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">連絡先の一覧の持ち方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ファイルサーバーにだけ置き、紙には残さない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>担当者の記憶にだけ頼る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>会社のシステムが使えなくても見られるよう紙にも印刷して決めた場所に置き、確かめる時期を決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ランサムウェアでファイルサーバーが暗号化されると、そこに置いた一覧は開けません。<a href="#contacts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">社員のメールアカウントの乗っ取りが疑われるときも、ふだんと同じ会社のメールで、対応の打ち合わせをするのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　乗っ取られたかもしれない道具で相談すると、攻撃者に読まれます。電話などの別の経路を使います。<a href="#channel">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">対応の記録に書く内容として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>時刻、誰が、何をしたかと、確かめた事実と推測の区別、次にすること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>対応が終わってから、覚えていることだけをまとめて書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>うまくいった作業だけを書き、失敗した作業は書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　後から思い出して書くと、時刻や順番がずれます。宣言した時点から書き始めます。<a href="#record">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の準備と、関連するものの組み合わせとして、最も適切なものはどれですか。<br>① 手がかり　② 戻す材料　③ 手順と訓練</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>① 机上の訓練　② 記録の保存　③ 消せないバックアップ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>① 消せないバックアップ　② 机上の訓練　③ 記録の保存</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>① 記録の保存と時刻の同期　② 消せないバックアップ　③ プレイブックと机上の訓練</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　これまでの章で整えたものを、インシデントのときに使う目で見直します。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者は、夜中に総務部長の夜間の連絡先や事業者のサポートの番号を探しました。翌日に行ったこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>番号を探す手間を減らすため、連絡は翌朝に行う決まりにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>連絡先の一覧や取り決めを手引きにまとめ、金庫と会社のスマートフォンに置き、確かめる時期を決めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>連絡先の一覧を、担当者の私物のスマートフォンだけに保存した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　夜中や休日に、対応する人の手元ですぐ使えることが大切です。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録の設計と保存：<a href="ch22-08.html">22.8 ログ設計</a>、<a href="ch23-03.html">23.3 ログの収集と一元管理</a></li>
+              <li>消せないバックアップ：<a href="ch19-08.html">19.8 ランサムウェアに強いバックアップ</a></li>
+              <li>緊急連絡網：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>準備ができたら、次は、知らせや報告を受けたときに、何が起きているのかを確かめる段階です。次の節では、検知と分析を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「サイバー事案に関する相談・通報窓口」（警察庁、2026年12月9日確認、https://www.npa.go.jp/bureau/cyber/soudan.html）：法人専用相談・通報窓口サイバー被害110番、オンライン受付窓口、警察相談専用電話（#9110）</li>
+            <li>「サイバー事案の被害を対象とした事業者等向け通報・相談窓口の開設について」（警察庁、報道発表資料、2026年12月9日確認、https://www.npa.go.jp/news/release/2026/20261201320.html）：2026年11月6日の「サイバーセキュリティ緊急対策パッケージ」を踏まえ、2026年12月1日から運用を開始したこと</li>
+            <li>「コンピュータウイルス・不正アクセスに関する届出について」（IPA、2026年11月12日最終更新、https://www.ipa.go.jp/security/todokede/crack-virus/about.html）：届出の対象、未遂の場合の届出への協力、相談窓口</li>
+            <li>「インシデント対応依頼」（JPCERT/CC、2026年12月9日確認、https://www.jpcert.or.jp/form/）：対応できる依頼の例、Webフォームと電子メールでの受付</li>
+            <li>「漏えい等の対応とお役立ち資料」（個人情報保護委員会、2026年12月9日確認、https://www.ppc.go.jp/personalinfo/legal/leakAction/）：報告先と権限の委任</li>
+            <li>「SP 800-61 Rev. 3」（NIST、2025年4月、https://csrc.nist.gov/pubs/sp/800/61/r3/final）</li>
+            <li>表24-7、表24-9、表24-10は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch24-02.html"><small>PREV</small>24.2 対応体制と役割分担</a>
+          <a class="next" href="ch24-04.html"><small>NEXT</small>24.4 検知と分析</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

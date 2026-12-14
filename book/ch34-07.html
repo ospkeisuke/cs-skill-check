@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34.7 委託先で事故が起きた場合の対応 | 第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="委託先やクラウドの事業者で事故が起きたとき、委託元が事故を知る道、委託先に確かめることと自社の側で止めること、個人情報保護法の委託元と委託先の報告と通知の義務、取引先や保険会社への連絡、委託先と一緒に進める調査と再発防止を学び、あおば商事が配送の委託先のメールの乗っ取りに対応する場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">34.7 委託先で事故が起きた場合の対応</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">SECTION 34.7</span>
+        </div>
+        <h1 class="article-hero__title">委託先で事故が起きた場合の対応</h1>
+        <p class="article-hero__lead">第24章では、自社で起きたインシデントへの対応を学びました。事故が委託先で起きた場合も、預けたデータや与えた接続が関わる限り、自社の事故です。ただし、調べられる範囲は委託先の協力に頼り、法令や契約で決まる役割も違います。この節では、委託先で事故が起きたときに、委託元として行うことを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#know">事故を知る道</a></li>
+            <li><a href="#steps">委託元が行うこと</a></li>
+            <li><a href="#law">法令と契約で決まること</a></li>
+            <li><a href="#together">委託先と一緒に進める</a></li>
+            <li><a href="#aoba">配送の委託先のメールの乗っ取り</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="know" aria-labelledby="h-know">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-know">事故を知る道</h2></div>
+        <div class="article-content">
+          <p>委託先の事故を知る道は、いくつもあります。</p>
+          <ul class="dot-list">
+          <li><b>委託先からの連絡</b>：契約の事故の連絡の条項（34.3）にもとづく第一報</li>
+          <li><b>事業者の公表</b>：SaaSの事業者の障害や事故のお知らせ、報道</li>
+          <li><b>自社の監視</b>：委託先のアカウントのいつもと違うログインや、連携からの大量の取り出しの知らせ（第23章）</li>
+          <li><b>取引先や本人からの問い合わせ</b>：「御社の名前で不審なメールが届いた」といった連絡</li>
+          </ul>
+          <p>どの道で知っても、すぐに動けるように、委託先の台帳（34.1）に夜間の連絡先を書き、24.14のプレイブックの一覧に「委託先での事故」の手順を加えておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">委託元が行うこと</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>受け取って記録する</b><span>誰から、いつ、何を聞いたかを、24.3の対応の記録の様式に書く。知った時刻は、法令や契約の期限の起点になる</span></div></li>
+          <li><div><b>自社への影響を確かめる</b><span>台帳で、その委託先に預けたデータ、与えたアカウントと接続、頼っている業務を確かめる</span></div></li>
+          <li><div><b>自社の側で止める</b><span>委託先のアカウント、接続、APIキー、連携を、必要に応じて一時的に止める。止めると業務も止まるため、影響と比べて決める</span></div></li>
+          <li><div><b>自社の記録で確かめる</b><span>委託先のアカウントのログインや、預けた場所への出入りを、自社が持つ記録で確かめる</span></div></li>
+          <li><div><b>法令と契約を確かめる</b><span>報告と通知の義務、取引先との約束、保険の約款の連絡を確かめる（Section 03）</span></div></li>
+          <li><div><b>伝える</b><span>本人、取引先、社内に、分かったことと分からないことを分けて伝え、二次被害を防ぐ行動を頼む（24.10）</span></div></li>
+          <li><div><b>一緒に直し、見直す</b><span>委託先と原因と再発防止を確かめ、契約、評価、渡すデータを見直す</span></div></li>
+          </ol>
+          <p>委託先の第一報では、次のことを確かめます。すべてが分かっていなくても、分かっている範囲で答えてもらい、次の報告の時刻を決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-17　委託先の第一報で確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">なぜ必要か</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何が起きたか、いつ気付いたか</th><td>期限の起点と、事態の重さを判断するため</td></tr>
+          <tr><th scope="row">自社のデータ、アカウント、接続が関わるか</th><td>自社の側で止めるものと、確かめる記録を決めるため</td></tr>
+          <tr><th scope="row">関わるデータの項目と本人の数の見込み</th><td>報告と通知の要否を判断するため</td></tr>
+          <tr><th scope="row">原因の見込みと、すでに止めたこと</th><td>広がりが止まっているかを判断するため</td></tr>
+          <tr><th scope="row">二次被害のおそれ</th><td>本人や取引先に頼む行動を決めるため</td></tr>
+          <tr><th scope="row">記録を残しているか</th><td>後の調査に要る手がかりを消さないため（24.8）</td></tr>
+          <tr><th scope="row">次の報告の時刻と窓口</th><td>連絡が途切れないようにするため</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="law" aria-labelledby="h-law">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-law">法令と契約で決まること</h2></div>
+        <div class="article-content">
+          <p>個人データの取扱いを委託している場合、委員会への報告の対象になる事態が起きたときは、原則として委託元と委託先の両方が報告の義務を負います。連名で報告することもできます。委託先が、報告の義務を負う委託元にその事態を通知したときは、委託先は報告の義務と本人への通知の義務を免れ、委託元が報告と通知を行います（個人情報保護法第26条、施行規則第9条）。ガイドラインは、次のことも示しています。</p>
+          <ul class="dot-list">
+          <li>委託先から委託元への通知は、委託先が事態を知ってから速やかに（目安はおおむね3〜5日以内）行う</li>
+          <li>委託元は、通常、遅くとも委託先から通知を受けた時点で事態を知ったことになり、速やかに報告する</li>
+          <li>通知をした委託先も、事態の把握を行い、必要に応じて委託元の報告と本人への通知に協力する</li>
+          <li>報告の対象の一つである「不正の目的をもって行われたおそれがある行為」には、委託先に対する行為も含まれる</li>
+          </ul>
+          <p>速報と確報の期限、本人への通知の内容は、24.9で学んだとおりです。事業者が個人データを取り扱わないこととなっているクラウドサービスでは、利用する会社が報告の義務を負います（34.4）。</p>
+          <p>法令のほかに、契約で決まる連絡もあります。あおば商事は、大口の取引先と、取引先の情報に影響するおそれのある事態は、知ってから24時間以内に第一報を入れると約束しています（33.5）。サイバー保険の約款にも、保険会社への連絡の決まりがあります（31.5）。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>報告の対象になるかどうか、誰が報告するかの判断は、事案ごとに変わります。この節は法的な助言ではありません。判断に迷うときは、顧問の弁護士や個人情報保護委員会の相談の窓口に確かめてください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="together" aria-labelledby="h-together">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-together">委託先と一緒に進める</h2></div>
+        <div class="article-content">
+          <p>委託先の事故では、調べる手がかりの多くが委託先の手元にあります。委託先が隠したり、急いで消したりすると、何が起きたかが分からなくなります。<span class="marker">委託先を責めるより、事実をそろえることを先にします。</span>1.5で学んだように、人のミスを個人の注意不足だけで片付けず、仕組みのどこで止められたかを一緒に確かめます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>委託先で起きた事故なので、委託先が謝って公表すれば、自社は何もしなくてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>預けたデータの本人や取引先にとって、相手はあくまで自社です。委託元としての報告や通知の義務、取引先との約束、二次被害を防ぐための連絡は、自社が行います。</p></div>
+          </div></div>
+          <p>落ち着いた後は、委託先と振り返りの会を開きます。原因、効いた守り、効かなかった守りを確かめ、契約の別紙、チェックシートの質問、渡すデータの範囲、区分を見直します。取引を続けるかどうかも、この振り返りの結果をもとに判断します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">配送の委託先のメールの乗っ取り</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">新しい道は守られ、古い写しが残っていた</p>
+          <p>配送の委託先との契約の別紙を結んでから1か月後の火曜日、配送の委託先の事務の責任者から、担当者の会社のスマートフォンに電話がありました。事務の社員が「荷物の追跡のお知らせ」を装うメールのリンクからパスワードを入れてしまい、前の晩からメールのアカウントに入られていた、という第一報でした。メールの多要素認証は、34.2で約束した3か月の期限の途中で、まだ使い始めていませんでした。</p>
+          <figure class="figure figure--image" data-img="images/ch34/ch34-07-incident.png">
+          <figcaption><span>図34-2</span>委託先と委託元が、事実をそろえる</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい会議室の机を挟んで、二つの会社の簡略な人物が向かい合っている。左側の二人の前にはノートパソコンと記録の帳面があり、右側の二人の前には配送の伝票の束と小さな段ボール箱がある。机の中央には時刻の目盛りが付いた一本の長い紙が置かれ、両側の人物が、それぞれの手元の付せんをその紙の上に並べて貼っている。壁の時計が見え、窓の外は昼の明るさである。"><span class="en">IMAGE</span>画像準備中：ch34-07-incident.png</div>
+          <p class="figure__note">委託先の手元の手がかりと、自社の記録を、一本の時系列に並べて確かめます。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表34-18　配送の委託先の事故の時系列（要約）</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">起きたこと、行ったこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">月曜日 21:10</th><td>攻撃者が、配送の委託先の事務の社員のメールアカウントに入る（後に委託先のメールの事業者の記録で確かめた）</td></tr>
+          <tr><th scope="row">火曜日 9:40</th><td>配送の委託先が、取引先からの「不審な請求のメールが届いた」という連絡で気付き、パスワードを変えてセッションを止める</td></tr>
+          <tr><th scope="row">火曜日 11:15</th><td>配送の委託先から、あおば商事の担当者に第一報（契約の12時間の期限の中）。担当者が記録を始める</td></tr>
+          <tr><th scope="row">火曜日 11:40</th><td>担当者が、ファイル共有のサービスの監査の記録で、配送の委託先のゲスト3人のログインと出荷先のフォルダーへの出入りを確かめる。見慣れない場所からのログインはなく、多要素認証で止まった試みもなかった</td></tr>
+          <tr><th scope="row">火曜日 13:30</th><td>配送の委託先の受信箱に、19.5で渡し方を変える前の、出荷先の一覧を添付したあおば商事からのメールが約1年半分（62通）残っていたと分かる。攻撃者が受信箱を読んだ跡はあるが、どの添付を開いたかは分からない</td></tr>
+          <tr><th scope="row">火曜日 15:00</th><td>総務部長が顧問の弁護士と相談し、不正の目的をもって行われたおそれのある行為による漏えいのおそれに当たり得ると判断。委託先から通知を受けた委託元として、あおば商事が委員会に報告し、本人に通知することにする</td></tr>
+          <tr><th scope="row">火曜日 16:00</th><td>社長に報告（表24-27の形の1枚）。保険会社にも連絡</td></tr>
+          <tr><th scope="row">水曜日 9:00</th><td>営業部長が、大口の取引先の窓口に第一報（約束の24時間の中）。一覧に取引先の拠点の担当者の名前が含まれていたため</td></tr>
+          <tr><th scope="row">金曜日</th><td>委員会に速報。一覧に載っていた約840人について、取引先の会社ごとに通知の文書を送る準備を始める</td></tr>
+          </tbody></table></div>
+          <p>配送の委託先は、相談先のセキュリティ会社の助言を受けて、受信箱のメールを書き出して残してから、古い添付のメールを消しました。メールの多要素認証は、予定を早めて翌週に全員で使い始めました。あおば商事は、配送を装う偽の追跡のお知らせが届くおそれがあるため、Webサイトにお知らせを出し、取引先に、配送の委託先の名前のメールのリンクを開く前に確かめるよう頼みました。</p>
+          <p>2週間後の振り返りの会で、担当者は、19.5で渡し方をファイル共有に変えたことで、新しい一覧は守られていたと確かめました。一方で、<b>渡し方を変えても、相手の手元に前の写しが残っていた</b>ことが、今回の漏えいのおそれの原因でした。あおば商事は、渡し方を変えるときは、相手の手元に残る前の写しを消してもらい、消したことを確かめる手順を、委託先管理の基準に加えました（34.9）。この事故をもとに、プレイブックの一覧にPB-09「委託先での事故」（総務部長）を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>委託先の事故は、委託先からの連絡、事業者の公表、自社の監視、取引先や本人からの問い合わせで知る。台帳に夜間の連絡先を書き、プレイブックを用意しておく</li>
+            <li>委託元は、受け取って記録し、自社への影響を確かめ、自社の側で止め、自社の記録で確かめ、法令と契約を確かめ、伝え、一緒に直して見直す</li>
+            <li>委託している場合、報告の対象の事態では原則として委託元と委託先の両方が報告の義務を負うが、委託先が委託元に通知すれば、委託元が報告と本人への通知を行う</li>
+            <li>取引先との約束や保険の約款で決まる連絡もある。判断に迷うときは専門家に確かめる</li>
+            <li>委託先を責めるより事実をそろえることを先にし、振り返りで契約、質問、渡すデータ、区分を見直す。渡し方を変えても、相手の手元に前の写しが残ることがある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>委託元への通知<small>notification to the entrusting party</small></dt><dd>委託先が、報告の義務を負う委託元に事態を通知すること。通知した委託先は、報告と本人への通知の義務を免れる。<span class="terms__ref">→ 24.9を参照</span></dd></div>
+            <div class="terms__item"><dt>第一報<small>initial notification</small></dt><dd>分かっている範囲で早く入れる最初の知らせ。次の報告の時刻を決めて、分かったことを順に知らせる。<span class="terms__ref">→ 24.10を参照</span></dd></div>
+            <div class="terms__item"><dt>二次被害<small>secondary damage</small></dt><dd>最初の被害から広がる被害。漏れた連絡先に偽のメールが届くことなど。<span class="terms__ref">→ 24.10を参照</span></dd></div>
+            <div class="terms__item"><dt>振り返りの会<small>post-incident review</small></dt><dd>事故の後に、原因、効いた守り、効かなかった守りを確かめ、仕組みを直す会。<span class="terms__ref">→ 24.12を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先から事故の第一報を受けたとき、委託元が最初に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>誰から、いつ、何を聞いたかを記録し、台帳でその委託先に預けたデータと与えた接続を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>原因がすべて分かるまで、何も記録せずに待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>委託先との契約をその場で解除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　知った時刻は、法令や契約の期限の起点になります。影響を確かめて、止めるものを決めます。<a href="#steps">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">個人情報保護委員会のガイドラインによれば、委託先が、報告の義務を負う委託元に事態を通知したときは、委託先は委員会への報告の義務を免れる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　通知を受けた委託元が報告と本人への通知を行い、委託先は必要に応じて協力します。<a href="#law">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">委託先で事故が起き、委託先から「急いで受信箱の古いメールを全部消してよいか」と相談されました。最も適切な答えはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>証拠が残るとまずいので、すぐに消してもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>委託先のことなので、何も答えない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>後の調査のために必要な記録とメールを書き出して残してから、消す手順を一緒に決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　手がかりの多くは委託先の手元にあります。消す前に残すことを先にします。<a href="#together">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先で起きた事故について、委託元の対応として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>委託先が公表したので、委託元は何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>本人や取引先に対して、委託元としての報告や通知、二次被害を防ぐための連絡を行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>委託先の担当者の名前を公表して、責任を明らかにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　本人や取引先から見た相手は自社です。委託元としての役割を果たします。<a href="#together">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">配送の委託先のメールが乗っ取られた事故で、漏えいのおそれの原因になったものとして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ファイル共有のフォルダーに、攻撃者がゲストとしてログインしたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>渡し方を変える前に送った、出荷先の一覧を添付したメールが、委託先の受信箱に残っていたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>あおば商事の社員のパスワードが盗まれたこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　新しい渡し方は守られていましたが、前の写しが相手の手元に残っていました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>自社で起きたインシデントへの対応：<a href="ch24-04.html">24.4 検知と分析</a>、<a href="ch24-09.html">24.9 関係部署・経営層への報告</a></li>
+              <li>顧客と取引先への連絡と二次被害：<a href="ch24-10.html">24.10 顧客・取引先への連絡</a></li>
+              <li>プレイブックの作り方：<a href="ch24-14.html">24.14 プレイブックの作成</a></li>
+              <li>委託先が止まったときの事業の続け方：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>事故が起きる前に兆しに気付ければ、手を打てます。次の節では、契約を結んだ後も相手を確かめ続ける、継続的なモニタリングを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-5-3-1、3-5-3-2、3-5-3-5、3-5-4-1（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：不正の目的をもって行われたおそれがある行為の相手方に委託先が含まれること、委託している場合の報告の義務の主体と連名の報告、委託元への通知による例外（規則第9条）と通知の目安（おおむね3〜5日以内）、委託元が通知を受けた時点で知ったことになること、委託先の協力、本人への通知の義務の免除</li>
+            <li>「「個人情報の保護に関する法律についてのガイドライン」に関するQ&amp;A」Q6-22（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/faq/APPI_QA/）：クラウドサービスの事業者が個人データを取り扱わないこととなっている場合の報告の義務</li>
+            <li>表34-17と表34-18は、この本で整理したものです。CASEは、説明のための架空の会社の例で、時刻、通数、人数、判断の内容は架空です。この節は法的な助言ではありません。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-06.html"><small>PREV</small>34.6 ソフトウェアサプライチェーン</a>
+          <a class="next" href="ch34-08.html"><small>NEXT</small>34.8 継続的なモニタリング</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

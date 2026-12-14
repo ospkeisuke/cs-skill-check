@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.11 クラウド設定ミスへの対応 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="クラウドの設定の誤りを、起きにくくし、見つかったときに正しい順番で対応する方法を学びます。クラウドで設定の誤りが起きやすい理由、ガードレール・ひな形・変更の管理・検証のデータの決まりによる予防、閉じる・残す・調べる・知らせる・直す・防ぐの手順、誤りの種類ごとの初動、外から知らされたときの受け止め方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.11 クラウド設定ミスへの対応</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.11</span>
+        </div>
+        <h1 class="article-hero__title">クラウド設定ミスへの対応</h1>
+        <p class="article-hero__lead">13.3では、設定ミスも脆弱性になることと、仕組みで防ぐ考え方を学びました。この章では、クラウドの公開、ネットワーク、鍵、記録の設定と、それを自動で確かめる仕組みを見てきました。それでも、設定の誤りは起きます。この節では、誤りを起きにくくする方法と、見つかったときに、何から、どの順番で対応するかを、章の導入で見つかった保存先の例で学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">クラウドで、設定の誤りが起きやすい理由</a></li>
+            <li><a href="#prevent">起きにくくする</a></li>
+            <li><a href="#respond">見つかったときの手順</a></li>
+            <li><a href="#external">外から知らされたとき</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">クラウドで、設定の誤りが起きやすい理由</h2></div>
+        <div class="article-content">
+          <p>13.3の表で見た設定ミスの原因（初めの設定のまま、不要な機能が有効、届く範囲が広すぎるなど）は、クラウドでも同じです。それに加えて、クラウドには誤りを生みやすい事情があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-21　クラウドで設定の誤りが生まれやすい事情</caption>
+          <thead><tr><th scope="col">事情</th><th scope="col">起きやすいこと</th><th scope="col">備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">数回の操作で変えられる</th><td>試しの変更や急ぎの変更が、確かめられずに本番に入る</td><td>変更の管理、ガードレール</td></tr>
+          <tr><th scope="row">変える人と仕組みが多い</th><td>委託先と自社の誰が変えたのか、わからなくなる</td><td>三者の分担表（18.1）、役割（18.2）</td></tr>
+          <tr><th scope="row">一時的なリソースを作りやすい</th><td>検証のための保存先やサーバーが、持ち主と期限のないまま残る</td><td>持ち主と期限の印、検証のデータの決まり</td></tr>
+          <tr><th scope="row">事業者が機能を変える</th><td>初めの設定が変わり、知らないうちに安全性の低い状態になる（4.9）</td><td>変更の知らせの受け止め（18.9）、自動の点検（18.8）</td></tr>
+          <tr><th scope="row">手順を写して使う</th><td>インターネットの手順や、別の環境の設定を、意味を確かめずに写す</td><td>ひな形とレビュー</td></tr>
+          </tbody></table></div>
+          <p>CSAの2026年の調査の5位は、「設定の誤りと、不十分な変更管理」でした（18.1）。設定の誤りと変更の管理が一つの項目になっているのは、<span class="marker">誤りの多くが、変更が確かめられないまま入ることから生まれる</span>からです。13.3と同じく、設定した人の注意不足だけで片付けず、確かめられる流れを作ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="prevent" aria-labelledby="h-prevent">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prevent">起きにくくする</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>越えられない線を引く</b><span>保存先の公開、使っていない地域、記録の停止など、どんな理由でも起きてはいけない設定は、18.2のガードレールで止めます。</span></div></li>
+          <li><div><b>ひな形から作る</b><span>よく作るリソースは、安全な設定を入れたひな形から作ります。設定をコードで書いて、変更をレビューしてから適用する方法（Infrastructure as Code）は、第21章で学びます。NSAとCISAの十の対策の一つも、この方法による安全な配備です。</span></div></li>
+          <li><div><b>変更を記録し、確かめる</b><span>本番の設定の変更は、誰が頼み、誰が確かめ、いつ入れたかを残します。18.2の「設定の変更」の役割を、申請と承認で引き受ける形は、そのための仕組みです。</span></div></li>
+          <li><div><b>検証に、本物のデータを使わない</b><span>検証の環境は、本番より守りが弱くなりがちです。検証には架空のデータを使い、本物が必要なときは承認と期限を決めます。</span></div></li>
+          <li><div><b>持ち主と期限の印を付ける</b><span>リソースに、持ち主、目的、期限の印（タグ）を付け、期限を過ぎたものを定期的に確かめます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="respond" aria-labelledby="h-respond">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-respond">見つかったときの手順</h2></div>
+        <div class="article-content">
+          <p>設定の誤りが見つかったときは、次の順番で対応します。急いで閉じることと、証拠と記録を残すことを両立させるのがこつです。</p>
+          <ol class="steps">
+          <li><div><b>確かめて、閉じる</b><span>本当に意図しない設定かを持ち主に確かめ、公開や開放を、最小の変更で閉じます。リソースそのものは、すぐには消しません。何が入っていたかと、何が起きたかがわからなくなるからです。</span></div></li>
+          <li><div><b>記録と設定を残す</b><span>設定の変更の履歴、記録、入っていたものの一覧を、消える前に別の場所に残します。初めから残る記録は、90日などで消えることがあります（18.6）。</span></div></li>
+          <li><div><b>影響を調べる</b><span>何が、いつから、どこから届く状態だったか、誰かに読まれたり使われたりした跡があるかを調べます。記録がなければ、読まれたかもしれない前提で考えます（18.3）。</span></div></li>
+          <li><div><b>知らせる</b><span>データの持ち主、経営層、影響を受ける取引先や本人に、わかったこととわからないことを分けて知らせます。個人データの場合は、法令の報告の要否を確かめます（第19章、第33章）。</span></div></li>
+          <li><div><b>原因を直す</b><span>誰が、なぜ、その設定にしたのか、なぜ気付けなかったのかを、仕組みの面から調べます。</span></div></li>
+          <li><div><b>再発を防ぐ</b><span>ガードレール、点検の対象、変更の流れ、決まりのどれを変えれば同じことが起きないかを決めます。</span></div></li>
+          </ol>
+          <div class="table-wrap"><table>
+          <caption>表18-22　設定の誤りの種類ごとの初動の例</caption>
+          <thead><tr><th scope="col">誤り</th><th scope="col">閉じ方の例</th><th scope="col">特に確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">保存先が誰でも読める</th><td>公開を禁止する設定を有効にする。署名付きのURLの期限を確かめる</td><td>データの読み取りの記録があるか。入っていたもの</td></tr>
+          <tr><th scope="row">管理のポートがどこからでも開いている</th><td>規則を、決めた範囲だけにするか、閉じる</td><td>開いていた間のログインの記録。サーバーの中に不審な変化がないか（CWPP、EDR）</td></tr>
+          <tr><th scope="row">権限が広すぎる</th><td>必要な権限だけに絞る</td><td>その権限で、いつもと違う操作がされていないか</td></tr>
+          <tr><th scope="row">記録が止まっている</th><td>記録を有効にし、止めた操作を確かめる</td><td>誰が、なぜ止めたか。止まっていた間に何があったか</td></tr>
+          <tr><th scope="row">シークレットが漏れている</th><td>シークレットを無効にし、入れ替える（18.7）</td><td>そのシークレットで行われた操作。18.12の手順に移る</td></tr>
+          </tbody></table></div>
+          <p>調べた結果、誰かが入り込んで使った跡が見つかったら、設定の誤りではなく、インシデントとして18.12の手順に移ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="external" aria-labelledby="h-external">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-external">外から知らされたとき</h2></div>
+        <div class="article-content">
+          <p>設定の誤りは、社外から知らされることもあります。13.4で用意した脆弱性の連絡の窓口とsecurity.txtに、調査者から「保存先が公開されている」と連絡が来ることがあります。事業者から、公開された場所で認証情報が見つかったという知らせが届くこともあります（18.7）。</p>
+          <ul class="dot-list">
+          <li>決めた日数の中で受け取ったことを返事し、礼を伝える。知らせた人を責めたり、脅したりしない</li>
+          <li>知らせの中のリンクや添付ファイルをそのまま開かず、自社の管理画面で確かめる（7.2の別の経路で確かめる考え方）</li>
+          <li>確かめた後は、この節の手順で対応する</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>公開されていた保存先は、見つけたらすぐに削除するのがいちばん安全である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>まず公開を閉じれば、それ以上は読まれません。すぐに削除すると、何が入っていたか、いつから公開されていたかがわからなくなり、取引先や本人に正しく知らせられなくなります。閉じて、残して、調べてから、消すかどうかを決めます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">検証用の保存先に、本物の図面があった</p>
+          <p>章の導入の見直しで見つかった検証用の保存先は、リニューアルの開発中に、制作会社の開発者が、図面のアップロードの機能を試すために画面から作ったものでした。CDNの表示を試すために誰でも読める設定にされ、取引先3社から届いた本物の図面26点が、試しのためにコピーされていました。</p>
+          <p>担当者は、その日のうちに公開を閉じ、保存先の設定と入っていたファイルの一覧を、制作会社が触れない別の場所に残しました（後に、18.6の記録のアカウントに移しました）。保存先が作られたのは4か月前で、初めから残る90日分の操作の記録には、作った操作も、公開に変えた操作も残っていませんでした。データの読み取りの記録も取っていなかったため、誰かに読まれたかどうかは確かめられませんでした。制作会社の作業の記録とチャットから、公開されたのはおよそ4か月前と考えられました。</p>
+          <p>図面には、取引先の会社名と製品の図が描かれ、個人情報は含まれていないことを確かめました。営業部長と担当者は、取引先3社に、登録済みの連絡先から電話で連絡し、わかっていること（公開の期間の見込み、ファイルの一覧、閉じた日時）と、わからないこと（読まれたかどうか）を分けて伝え、1社の求めに応じて報告書を送りました。</p>
+          <p>原因は、開発者一人の不注意ではなく、検証に本物のデータを使わない決まりがなく、検証のリソースが設計の外で手作業で作られ、公開を禁止する設定も、自動の点検も、データの記録もなかったことでした。再発を防ぐため、18.2のガードレール、18.3の公開の禁止、18.6のデータの記録、18.8の点検を入れたうえで、「検証には架空のデータを使い、本物が必要なときは担当者の承認と期限を決める」「リソースには持ち主と期限の印を付ける」を、制作会社との取り決めに加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クラウドでは、数回の操作で変えられ、変える人が多く、一時的なリソースが残り、事業者が機能を変えるため、設定の誤りが生まれやすい</li>
+            <li>ガードレール、ひな形、変更の記録と確認、検証に本物のデータを使わない決まり、持ち主と期限の印で、誤りを起きにくくする</li>
+            <li>見つかったら、確かめて閉じる、記録と設定を残す、影響を調べる、知らせる、原因を直す、再発を防ぐの順で対応する。すぐには消さない</li>
+            <li>誤りの種類ごとに閉じ方と確かめることを決めておく。使われた跡があればインシデントとして扱う</li>
+            <li>外から知らされたときは、礼を伝え、別の経路で確かめてから対応する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>変更の管理<small>change management</small></dt><dd>設定の変更を、誰が頼み、誰が確かめ、いつ入れたかを残し、確かめられないまま入らないようにする取り組み。<span class="terms__ref">→ 第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>タグ<small>tag</small></dt><dd>リソースに付ける、持ち主、目的、期限などの印。</dd></div>
+            <div class="terms__item"><dt>検証のデータ<small>test data</small></dt><dd>検証の環境で使うデータ。本物の顧客や取引先のデータではなく、架空のデータを使う。<span class="terms__ref">→ 第27章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>初動<small>initial response</small></dt><dd>問題が見つかった直後に行う、広がりを止め、証拠を残すための対応。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドの設定の誤りの多くが生まれる理由として、CSAの調査の項目の名前が示していることはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>事業者のデータセンターが古いこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>変更が確かめられないまま入ること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>利用者がパスワードを短くしていること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　「設定の誤りと、不十分な変更管理」が一つの項目になっています。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検証の環境でのデータの扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>架空のデータを使い、本物が必要なときは承認と期限を決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>本番と同じにするため、本物の顧客のデータをすべてコピーする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>検証の環境は誰も見ないので、誰でも読める設定にしておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　検証の環境は本番より守りが弱くなりがちです。本物のデータを置かないようにします。<a href="#prevent">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">誰でも読める保存先が見つかったときの対応の順番として、最も適切なものはどれですか。<br>① 公開を閉じる　② 設定と記録と入っていたものの一覧を残す　③ 影響を調べて、関係者に知らせる　④ 原因を直し、再発を防ぐ</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>③ → ① → ④ → ②</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　まず閉じて広がりを止め、記録が消える前に残し、影響を調べて知らせてから、原因と再発防止に進みます。<a href="#respond">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">公開されていた保存先を見つけたら、何も残さずにすぐに削除するのが、最も適切な対応である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　すぐに削除すると、何が入っていて、いつから公開されていたかがわからなくなります。閉じて、残して、調べてから決めます。<a href="#external">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>設定ミスと、仕組みで防ぐ考え方：<a href="ch13-03.html">13.3 設定ミス</a></li>
+              <li>脆弱性の連絡の窓口：<a href="ch13-04.html">13.4 既知の脆弱性と未知の脆弱性</a></li>
+              <li>Infrastructure as Codeとレビュー：第21章「DevSecOps」</li>
+              <li>個人データの漏えいと法令：第19章「データセキュリティ」、第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>設定の誤りを調べた結果、誰かに入り込まれて使われた跡が見つかることもあります。次の節では、クラウドで事故が起きたときの対応を、オンプレミスとの違いに注目して学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Top Threats to Cloud Computing Survey Report 2026」の公表（Cloud Security Alliance、2026年8月13日、https://cloudsecurityalliance.org/press-releases/2026/08/13/ai-emerges-as-an-attack-enabler-and-target-in-csa-2026-top-threats-report）：「Misconfiguration &amp; Inadequate Change Control」が5位であること</li>
+            <li>「Enforce Secure Automated Deployment Practices through Infrastructure as Code」（NSA・CISA、2024年3月、https://media.defense.gov/2024/Mar/07/2003407857/-1/-1/0/CSI-CloudTop10-Infrastructure-as-Code.PDF）</li>
+            <li>「クラウドサービス利用・提供における適切な設定のためのガイドライン」（総務省、2022年10月、https://www.soumu.go.jp/main_content/000843323.pdf）</li>
+            <li>「Working with CloudTrail event history」（AWS CloudTrail User Guide、2026年12月8日確認、https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html）：初めから残る管理の操作の記録が過去90日分であること</li>
+            <li>CASEは、説明のための架空の会社の例です。件数は説明のための架空の数です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-10.html"><small>PREV</small>18.10 マルチクラウド環境</a>
+          <a class="next" href="ch18-12.html"><small>NEXT</small>18.12 クラウドインシデント対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

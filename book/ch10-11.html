@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10.11 感染の兆候 | 第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティ製品の警告、ファイルの変化、端末やブラウザーの異常、見慣れない通信、アカウントの異常、外部からの知らせなど、マルウェアの感染に気付く手がかりと、ほかの原因との見分け方、兆候のない感染、気付いたときに記録して伝えることを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch10-index.html">第10章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch10-index.html">第10章 マルウェア</a></li>
+          <li aria-current="page">10.11 感染の兆候</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第10章 マルウェア</span>
+          <span class="article-hero__no">SECTION 10.11</span>
+        </div>
+        <h1 class="article-hero__title">感染の兆候</h1>
+        <p class="article-hero__lead">マルウェアの多くは、気付かれないように作られています。それでも、端末やアカウント、通信のどこかに、小さな手がかりが残ることがあります。この節では、感染に気付く手がかりを、場所ごとに整理します。同時に、手がかりの多くには別の原因もあることと、手がかりがないことは安全の証拠にならないことを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#signs">気付く手がかり</a></li>
+            <li><a href="#judge">兆候の読み方</a></li>
+            <li><a href="#where">誰が、どこで気付くか</a></li>
+            <li><a href="#report">気付いたら、記録して伝える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="signs" aria-labelledby="h-signs">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-signs">気付く手がかり</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表10-15　感染に気付く主な手がかりと、ほかに考えられる原因</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">手がかりの例</th><th scope="col">ほかに考えられる原因</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">セキュリティ製品</th><td>ウイルス対策ソフトの警告。保護の機能が、知らないうちに止まっている</td><td>正規のソフトウェアを誤って止めた（誤検知）。更新の作業での一時的な停止</td></tr>
+          <tr><th scope="row">ファイル</th><td>ファイルの拡張子が変わって開けない。脅迫の文書が置かれている。見覚えのないファイルが増えている</td><td>拡張子の変化と脅迫の文書が同時にあれば、ほかの原因は考えにくい（10.4）</td></tr>
+          <tr><th scope="row">端末の動き</th><td>急に重くなる。ファンが回り続ける。見慣れないプロセスや、起動時に動く登録がある</td><td>OSの更新、検査の処理、ストレージの空きの不足、正規のソフトウェアの処理</td></tr>
+          <tr><th scope="row">ブラウザー</th><td>最初に開くページや検索サイトが変わる。入れた覚えのない拡張機能がある。広告が大量に出る</td><td>ソフトウェアを入れたときに、一緒に設定を変えることに同意していた</td></tr>
+          <tr><th scope="row">通信</th><td>見慣れない宛先への通信が、一定の間隔で続く。夜間などに通信量が急に増える</td><td>クラウドとの同期、ソフトウェアの更新の確認</td></tr>
+          <tr><th scope="row">アカウント</th><td>覚えのないログインの通知。送った覚えのないメールについての問い合わせ。届かなかったメールの知らせ（バウンスメール）が大量に来る</td><td>なりすまされているだけで、自分は感染していない（10.10）</td></tr>
+          <tr><th scope="row">外部からの知らせ</th><td>取引先、セキュリティの相談先、JPCERT/CCなどの専門の機関、警察、プロバイダーからの連絡</td><td>知らせを装った詐欺のこともある。連絡先は自分で調べた公式のもので確かめる（7.11）</td></tr>
+          </tbody></table></div>
+          <p>JPCERT/CCは、Emotetについて、感染した端末からメールが送られる際に、宛先がないなどの理由で大量のバウンスメールが届くことがあると説明しています。また、Emotetの基盤が停止された2021年には、海外の機関から提供された情報をもとに、感染した端末の持ち主に知らせる活動を行いました。自分では気付かず、<span class="marker">外からの知らせで初めて感染がわかることもある</span>のです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="judge" aria-labelledby="h-judge">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-judge">兆候の読み方</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">一つの手がかりで決めつけない</h3>
+          <p>表10-15の右の列のとおり、多くの手がかりには、マルウェア以外の原因もあります。2.4で学んだように、見慣れないプロセスを、名前だけでマルウェアと決めつけてはいけません。<span class="marker">いくつかの手がかりが、同じ時期に重なっているか</span>を見ます。たとえば、「不審な添付ファイルを開いた」「その直後から、見慣れない宛先への通信が続いている」「起動時に動く登録が増えた」が重なれば、疑いは強くなります。</p>
+          <h3 class="article-h3">手がかりがないことは、安全の証拠ではない</h3>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>パソコンが重くなっていないし、変な画面も出ていないから、感染していない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>情報を盗むマルウェアやボットは、気付かれないように動きます。ルートキット（10.8）は、異常がないように見せかけます。不審なファイルを開いたなど、心当たりがあるときは、兆候がなくても報告します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">誰が、どこで気付くか</h2></div>
+        <div class="article-content">
+          <p>感染に気付く人や場所は、一つではありません。</p>
+          <ul class="dot-list">
+          <li><b>利用者</b>：画面の変化や、覚えのないログインの通知に、最初に触れるのは利用者です。「何か変だ」と感じたことが、最初の手がかりになります</li>
+          <li><b>セキュリティ製品</b>：ウイルス対策ソフトやEDRが、ファイルや動きから見つけます（6.2、第14章）</li>
+          <li><b>記録</b>：ネットワーク機器やサーバーの記録から、通信や操作の異常を見つけます（第23章）</li>
+          <li><b>外部</b>：取引先や専門の機関などからの知らせで、わかることがあります</li>
+          </ul>
+          <p>利用者が感じた違和感は、それだけでは感染の証拠になりません。しかし、記録と照らし合わせると、意味のある手がかりになります。違和感を<b>早く、気軽に伝えられる</b>ことが、組織にとって大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">気付いたら、記録して伝える</h2></div>
+        <div class="article-content">
+          <p>感染を疑ったときに伝える内容は、7.11で学んだ報告と同じ形で整理できます。</p>
+          <ol class="steps">
+          <li><div><b>いつ気付いたか、何を見たか</b><span>警告の画面や、変化した画面を、スマートフォンなどで写真に撮る。画面の文字を書き写すより確実です。</span></div></li>
+          <li><div><b>その前に何をしたか</b><span>開いたメールやファイル、見たWebサイト、入れたソフト、つないだ媒体。わかる範囲でよい。</span></div></li>
+          <li><div><b>どの端末とアカウントか</b><span>会社のパソコンか、スマートフォンか。どのサービスにログインしていたか。</span></div></li>
+          <li><div><b>その後にしたこと</b><span>画面を閉じた、再起動した、など。してしまったことも、隠さずに伝える。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「削除しました」の後も続いていた通信</p>
+          <p>営業所の社員は、ウイルス対策ソフトの警告の画面を写真に撮り、開いたメールのことと一緒に、すぐに情報システム担当者に伝えました。警告には「脅威を検出し、削除しました」とありました。</p>
+          <p>担当者は、本社のルーターの通信の記録を確かめました。すると、社員がファイルを開いた直後から、そのパソコンが、見慣れない宛先に数分おきに接続していたことがわかりました。接続は、警告が出た後も続いていました。最初に届いた部品は削除されても、<b>何かが動き続けている</b>手がかりです。担当者は、次の節で学ぶ初動に移りました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>感染の手がかりは、セキュリティ製品、ファイル、端末の動き、ブラウザー、通信、アカウント、外部からの知らせに現れる</li>
+            <li>多くの手がかりには別の原因もある。一つで決めつけず、いくつかが同じ時期に重なっているかを見る</li>
+            <li>兆候がないことは、安全の証拠にならない。心当たりがあれば、兆候がなくても報告する</li>
+            <li>利用者の違和感は、記録と照らし合わせると意味のある手がかりになる。早く気軽に伝えられることが大切である</li>
+            <li>気付いたら、いつ何を見たか、その前に何をしたか、どの端末とアカウントか、その後に何をしたかを記録して伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>感染の兆候</dt><dd>マルウェアの感染に気付くための手がかり。別の原因で起きることも多い。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>誤検知<small>False Positive</small></dt><dd>正規のファイルや動きを、誤ってマルウェアと判定すること。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>バウンスメール<small>Bounce Mail</small></dt><dd>宛先がないなどの理由で届かなかったメールについて、送り主に返ってくる知らせ。</dd></div>
+            <div class="terms__item"><dt>外部からの通知</dt><dd>取引先、専門の機関、警察、プロバイダーなどから、感染や被害の可能性を知らされること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">感染の兆候の読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>パソコンが重くなったら、すぐにマルウェアと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>見慣れない名前のプロセスがあれば、マルウェアと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>いくつかの手がかりが、同じ時期に重なっているかを見る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　多くの手がかりには別の原因があるため、重なりを見ます。<a href="#judge">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">端末が重くならず、変な画面も出ていなければ、マルウェアには感染していないと判断できる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　情報を盗むマルウェアやボットは、気付かれないように動きます。<a href="#judge">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自分が送った覚えのない、届かなかったメールについての知らせ（バウンスメール）が大量に届きました。考えられることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>自分の端末やアカウントが悪用されているか、誰かに自分がなりすまされている可能性がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>メールのサーバーが故障しているだけなので、気にしなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>迷惑メールなので、すべて削除して終わりにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　Emotetでは、感染した端末から送られたメールのバウンスメールが大量に届くことがあります。<a href="#signs">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">感染を疑ったときに伝える内容を、この節の手順の順番に並べたものはどれですか。<br>① その後にしたこと　② いつ気付いたか、何を見たか　③ その前に何をしたか　④ どの端末とアカウントか</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>③ → ② → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>② → ③ → ④ → ①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>④ → ① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　何を見たか、その前の行動、対象の端末、その後の行動の順に整理します。<a href="#report">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">ウイルス対策ソフトが「脅威を削除しました」と表示した後も、その端末が見慣れない宛先に数分おきに接続していました。この状況の読み方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>削除されたので、通信は無害である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ウイルス対策ソフトが故障している</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>最初の部品は削除されても、別の何かが動き続けている可能性がある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検出と削除は終わりではありません。続く通信は、まだ何かが動いている手がかりです。<a href="#report">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>記録による異常の検知：第23章「ログ管理とセキュリティ監視」</li>
+              <li>報告しやすい文化：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>感染を疑う手がかりがそろったら、被害を広げないための最初の行動に移ります。次の節では、感染時の初動対応を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「マルウェアEmotetの感染再拡大に関する注意喚起」（JPCERT/CC、2022年2月10日初版・2023年3月20日更新、https://www.jpcert.or.jp/at/2022/at220006.html）：感染によって大量のバウンスメールを受信する場合があること、なりすまされた社員が感染しているとは限らないこと</li>
+            <li>「Emotet Disruption and Outreach to Affected Users」（JPCERT/CC Eyes、2021年2月、https://blogs.jpcert.or.jp/en/2021/02/emotet-notice.html）：基盤の停止後に、感染した端末の持ち主へ通知を行ったこと</li>
+            <li>「Guide to Malware Incident Prevention and Handling for Desktops and Laptops」（NIST SP 800-83 Rev. 1、2013年7月、https://csrc.nist.gov/pubs/sp/800/83/r1/final）：マルウェアのインシデントの検知と分析</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-10.html"><small>PREV</small>10.10 マルウェアの感染経路</a>
+          <a class="next" href="ch10-12.html"><small>NEXT</small>10.12 感染時の初動対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

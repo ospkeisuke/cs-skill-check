@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第13章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第13章「脆弱性とエクスプロイト」の内容を振り返り、章全体の重要用語、確認問題と、自分の端末の更新の状態を確かめる、脆弱性の情報を読んで確認票を埋める、CVSSのベクトルとKEVから優先順位を考える、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">CHAPTER 13 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第13章のまとめと確認</h1>
+        <p class="article-hero__lead">第13章では、脆弱性が生まれる場所と知られ方、CVE・CWE・CVSSによる表し方、脆弱性の情報の読み方、PoCとエクスプロイト、パッチ管理と優先順位の付け方、脆弱性が悪用されるまでの流れを学びました。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch13-01.html"><span class="recap__no">13.1</span><span class="recap__title">脆弱性とは何か</span><span class="recap__text">脆弱性はなくならない。あるだけでは被害にならず、届く道、突く方法、突く者がそろって被害につながる。何を、どの版で使っているかを知ることから始める。</span></a></li>
+            <li><a href="ch13-02.html"><span class="recap__no">13.2</span><span class="recap__title">設計上の欠陥と実装上の欠陥</span><span class="recap__text">設計上の欠陥は仕様どおりに作っても弱く、作り直しが要る。実装上の欠陥は正しい設計を誤って作ったもの。見つけ方も直す時間も違う。</span></a></li>
+            <li><a href="ch13-03.html"><span class="recap__no">13.3</span><span class="recap__title">設定ミス</span><span class="recap__text">作りが正しくても、設定の誤りが入口になる。提供元の修正では直らず、知らせも届かない。基準、入れるときの確認、変更の記録、定期的な見直しで防ぐ。</span></a></li>
+            <li><a href="ch13-04.html"><span class="recap__no">13.4</span><span class="recap__title">既知の脆弱性と未知の脆弱性</span><span class="recap__text">既知の脆弱性は当てるまでの日数が狙われる。未知の脆弱性には、特定の脆弱性によらない守りで備える。見つかった脆弱性は調整して公表され、気付いたら試さずに知らせる。</span></a></li>
+            <li><a href="ch13-05.html"><span class="recap__no">13.5</span><span class="recap__title">ゼロデイ脆弱性</span><span class="recap__text">修正が出る前から悪用される。企業向けの製品とエッジデバイスが狙われている。届く範囲を絞り、回避策を当て、広がりを抑え、気付き、修正の後に侵害を確かめる。</span></a></li>
+            <li><a href="ch13-06.html"><span class="recap__no">13.6</span><span class="recap__title">CVE・CWE・CVSS</span><span class="recap__text">CVEはどの脆弱性か、CWEはどんな種類の弱点か、CVSSはどれくらい深刻か。公開されている点数の多くは基本値で、自社のリスクそのものではない。</span></a></li>
+            <li><a href="ch13-07.html"><span class="recap__no">13.7</span><span class="recap__title">脆弱性情報の読み方</span><span class="recap__text">一次に近い情報で、自社の製品と版、突ける条件、悪用の状況、解決策と回避策を読む。情報は更新されるため、読み直し、確認票に記録する。</span></a></li>
+            <li><a href="ch13-08.html"><span class="recap__no">13.8</span><span class="recap__title">PoCとエクスプロイト</span><span class="recap__text">PoCは脆弱性を示し、エクスプロイトは目的を果たす。PoCの公開は判断の材料の一つにすぎない。脆弱性は組み合わせて使われる。PoCはむやみに動かさない。</span></a></li>
+            <li><a href="ch13-09.html"><span class="recap__no">13.9</span><span class="recap__title">パッチ管理</span><span class="recap__text">把握から記録までの流れを、定期と緊急に分けて回す。当てられないものは代わりの対策と期限付きの例外にする。委託先の分も、当たったことを確かめる。</span></a></li>
+            <li><a href="ch13-10.html"><span class="recap__no">13.10</span><span class="recap__title">脆弱性の優先順位付け</span><span class="recap__text">深刻度に、悪用の状況（KEV）、悪用の見込み（EPSS）、外から届くか、資産の重要さを重ねる。自社の決まりを作り、急ぐものを確実に急ぐ。</span></a></li>
+            <li><a href="ch13-11.html"><span class="recap__no">13.11</span><span class="recap__title">脆弱性を悪用されるまでの流れ</span><span class="recap__text">公表から自社で当てるまでが狙われる期間で、短くなっている。攻撃者は段階ごとに脆弱性を使う。脆弱性管理は回し続ける仕組みである。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>脆弱性はなぜ生まれ、どのように悪用されるのでしょうか。次々に届く脆弱性の情報の中から、どれを、いつまでに、どのように直せばよいのでしょうか。</p>
+          <p>脆弱性は、ソフトウェアの設計と実装、使う側の設定と運用のどこにでも生まれ、なくすことはできません（13.1〜13.3）。攻撃者は、公表された脆弱性を当てていない相手を探し、ときには公表の前から突き、入口を破った後も、権限昇格や横展開のために別の脆弱性を使います（13.4、13.5、13.8、13.11）。</p>
+          <p>直す順番は、<span class="marker">深刻度の点数の順ではなく、悪用されているか、外から届くか、資産の重要さを重ねた「急ぐ順」</span>で決めます（13.6、13.10）。そして、修正を当てたら終わりにせず、当たったことと、それまでに入られていないかを確かめます（13.9、13.11）。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表13-24　脆弱性管理の段階と、あおば商事が整えたこと</caption>
+              <thead>
+                <tr><th scope="col">段階</th><th scope="col">あおば商事が整えたこと</th><th scope="col">学んだ節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">知る</th><td>製品ごとに、提供元、版、サポートの期限、外から届くか、更新する人を書いた一覧を作り、版がわからなかった複合機と録画機を加えた</td><td>13.1</td></tr>
+                <tr><th scope="row">生まれにくくする</th><td>改修の発注で、誰が何をしてよいかの表を作ってもらう。機器を入れるときの確認表を作り、複合機の初期のパスワードと不要な機能を直した</td><td>13.2、13.3</td></tr>
+                <tr><th scope="row">知らせを受ける</th><td>Webサイトに脆弱性の連絡の窓口とsecurity.txtを置いた。社員は他社の不備を試さずに伝える決まりにした</td><td>13.4</td></tr>
+                <tr><th scope="row">受け取って読む</th><td>確認票を作り、委託先にも同じ項目で報告してもらう</td><td>13.6、13.7</td></tr>
+                <tr><th scope="row">判断する</th><td>悪用の状況と外から届くかで期限を決める優先順位の決まりを作り、社長が承認した</td><td>13.10</td></tr>
+                <tr><th scope="row">対処する</th><td>定期と緊急の更新の取り決め、修正が出る前の手順、期限付きの例外の一覧を作った。PoCを会社の端末で動かさない決まりを加えた</td><td>13.5、13.8、13.9</td></tr>
+                <tr><th scope="row">確かめて見直す</th><td>修正の後に提供元の手順で侵害を確かめる。四半期ごとに相談先と確認票と例外を見直す。EDRは第14章の方法と合わせて検討する</td><td>13.9、13.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「点数の高い順に直していけばいい」と言いました。しかし、点数が7.5のVPN装置の脆弱性は、悪用が確認され、インターネットから届くため、最も急ぐものでした。点数が9.8の追加機能の脆弱性は、使っていない機能にあったため、更新より先に削除しました（13.10）。社長はまた「更新を入れれば終わり」と言いましたが、悪用が確認された脆弱性では、更新の前に入られていないかを確かめる必要がありました（13.11）。</p>
+          <p><b>点数は深刻度の目安で、急ぐ順は自社の状況で決まります。</b>知る、受け取る、判断する、対処する、確かめる、見直す、を回し続けることで、次々に届く脆弱性の情報に、慌てずに対応できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>脆弱性</dt><dd>システム、手順、管理の仕組み、実装の弱点のうち、脅威に突かれうるもの。<span class="terms__ref"><a href="ch13-01.html#what">13.1</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>設計上の欠陥</dt><dd>仕様どおりに作っても、必要な確認や守りが仕組みに含まれていないために弱い欠陥。<span class="terms__ref"><a href="ch13-02.html#design">13.2</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>実装上の欠陥</dt><dd>正しい設計を、プログラムの書き方や部品の使い方の誤りで弱くしてしまった欠陥。<span class="terms__ref"><a href="ch13-02.html#impl">13.2</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>設定ミス</dt><dd>製品の作りは正しくても、セキュリティの面から誤って設定され、弱点が生まれている状態。<span class="terms__ref"><a href="ch13-03.html#what">13.3</a> → 第14章・第18章</span></dd></div>
+            <div class="terms__item"><dt>調整された開示</dt><dd>発見者が提供元に知らせ、修正の準備ができてから公表する進め方。日本では情報セキュリティ早期警戒パートナーシップで行う。<span class="terms__ref"><a href="ch13-04.html#disclosure">13.4</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>ゼロデイ脆弱性</dt><dd>修正の方法が公開される前から悪用されている脆弱性。<span class="terms__ref"><a href="ch13-05.html#what">13.5</a> → 第24章</span></dd></div>
+            <div class="terms__item"><dt>CVE</dt><dd>公表された脆弱性の一つひとつに付けられる番号と、その一覧を作る取り組み。<span class="terms__ref"><a href="ch13-06.html#cve">13.6</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>CWE</dt><dd>ソフトウェアとハードウェアの弱点の種類の一覧。<span class="terms__ref"><a href="ch13-06.html#cwe">13.6</a> → 第20章</span></dd></div>
+            <div class="terms__item"><dt>CVSS</dt><dd>脆弱性の深刻度を0から10で表す共通の方法。確認時点の最新はv4.0。自社のリスクそのものではない。<span class="terms__ref"><a href="ch13-06.html#cvss">13.6</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>PoC</dt><dd>脆弱性が実在し、突けることを示すための、最小限のコードや手順。概念実証。<span class="terms__ref"><a href="ch13-08.html#what">13.8</a> → 第28章</span></dd></div>
+            <div class="terms__item"><dt>エクスプロイト</dt><dd>脆弱性を突いて、作り手が意図しない動きをさせ、攻撃者の目的を果たすためのコードや手順。<span class="terms__ref"><a href="ch13-08.html#what">13.8</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>権限昇格</dt><dd>攻撃者が、今より強い権限を手に入れること。脆弱性を突いて行われることがある。<span class="terms__ref"><a href="ch13-08.html#chain">13.8</a> → 第29章</span></dd></div>
+            <div class="terms__item"><dt>パッチ管理</dt><dd>組織全体で、修正を見つけ、優先順位を付け、入手し、当て、当たったことを確かめる取り組み。<span class="terms__ref"><a href="ch13-09.html#what">13.9</a> → 第14章・第21章</span></dd></div>
+            <div class="terms__item"><dt>KEV</dt><dd>米国のCISAが管理する、実際に悪用が確認された脆弱性の一覧。<span class="terms__ref"><a href="ch13-10.html#signals">13.10</a> → 第23章</span></dd></div>
+            <div class="terms__item"><dt>脆弱性管理</dt><dd>知る、受け取る、判断する、対処する、確かめる、見直す、を回し続ける取り組み。<span class="terms__ref"><a href="ch13-11.html#loop">13.11</a> → 第28章・第31章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第13章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の欠陥と、その種類の組み合わせとして、正しいものはどれですか。<br>① 見積書がログインした取引先のものかを確かめる項目が、仕様書にない　② 仕様書にはあるセッションIDの作り直しを、有効にし忘れた　③ 複合機の管理の画面が、初期のパスワードのまま</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 実装上の欠陥　② 設定ミス　③ 設計上の欠陥</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 設計上の欠陥　② 実装上の欠陥　③ 設定ミス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① 設定ミス　② 設計上の欠陥　③ 実装上の欠陥</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　入り込んだ段階が違うと、直し方も違います。設定ミスは、提供元の修正では直りません。<a href="ch13-02.html#compare">→ 13.2</a>・<a href="ch13-03.html#what">13.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">CVSSの基本値は、その脆弱性が自社にもたらすリスクの大きさを表しているため、点数の高い順に直せばよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　基本値は脆弱性そのものの深刻度の目安です。悪用の状況や自社の環境は、利用者が加えて判断します。<a href="ch13-06.html#cvss">→ 13.6</a>・<a href="ch13-10.html#signals">13.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">修正がまだ出ていないゼロデイ脆弱性への備えとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>修正が出るまでできることはないので、待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>公開されたPoCを入手して、自社の機器で試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>届く範囲を絞り、回避策を当て、入られても広がらないようにし、いつもと違う動きに気付けるようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　特定の脆弱性によらない守りを重ねておくことが、ゼロデイ脆弱性への備えになります。PoCはむやみに動かしません。<a href="ch13-05.html#defend">→ 13.5</a>・<a href="ch13-08.html#safe">13.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">同じ週に、次の三つの知らせが届きました。最も急いで対応すべきものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>インターネットから届くVPN装置の脆弱性で、基本値は7.5、KEVに載り、提供元が悪用を確認している</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>使っていない追加機能の脆弱性で、基本値は9.8、悪用は未確認</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社内からしか届かない複合機の脆弱性で、基本値は中程度、悪用は未確認</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　悪用が確認され、外から届くものが最優先です。Bは、更新より先に機能をなくすことを検討します。<a href="ch13-10.html#rule">→ 13.10を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">脆弱性の情報で、JVNが示す「回避策」の説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>修正の版を当てて、脆弱性そのものをなくすこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>脆弱性の情報を読まずに済ませること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>脆弱性そのものは直さず、特定の機能を止めるなどして、悪用されたときの影響を抑えること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　Aは解決策の説明です。回避策は、解決策を当てるまでのつなぎとして使います。<a href="ch13-07.html#items">→ 13.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事では、悪用が確認されていたVPN装置の脆弱性について、導入業者が修正を当て終えました。社長は「これで終わりだね」と言っています。情報システム担当者が行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>当たったことを確かめ、提供元の手順で侵害の有無を確かめ、結果を確認票に記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>導入業者が当てたので、あおば商事では何も確かめない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>念のため、インターネットで見つけたPoCで、VPN装置を試してみる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　修正の前に置かれたものや盗まれた認証情報は、修正では消えません。委託先が当てたものも、確かめるのは頼んでいる側です。<a href="ch13-09.html#who">→ 13.9</a>・<a href="ch13-11.html#attacker">13.11を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分の個人のパソコンやスマートフォン</b>と、誰でも見られる公開の脆弱性の情報のページで行うことを前提にしています。どの課題も、表示を確かめて書き出すだけです。更新の実行、設定の変更、PoCや検証用のコードの入手と実行、ほかの人の機器やWebサイトの調査は行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>脆弱性の情報のページには、PoCや攻撃用のコードへのリンクが載っていることがあります。リンクを開いたり、ファイルをダウンロードしたりしないでください（13.8）。「確認ツール」などのダウンロードを求めるメールや広告にも従いません（13.7）。会社の端末で行う場合は、事前に情報システム担当者の許可を得てください。書き出した端末の版の一覧は、どの端末が古いかを示す情報になるため、人に見せたり、SNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分の端末の版と、更新の状態を確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>脆弱性管理の出発点である「何を、どの版で使っているか」を、自分の端末で確かめる（13.1、13.9）</dd>
+              <dt>対象</dt><dd>自分の個人のパソコンかスマートフォンの、OSとブラウザー</dd>
+              <dt>手順</dt><dd>①OSの設定の画面で、OSの版と、更新の状態（最新か、再起動待ちか、最後に更新した日）を表示する　②ブラウザーの「ブラウザーについて」などの画面で、ブラウザーの版を表示する。この画面を開くと更新が始まることがあるが、その場合はそのまま待つ　③表に、製品名、版、更新の状態、サポートの期限（提供元の公式のページで確かめる）を書き出す</dd>
+              <dt>確認すること</dt><dd>OSとブラウザーの版がわかったか。再起動待ちのまま止まっていないか（6.1）。サポートの期限が近い、または過ぎていないか。設定の変更や更新の操作は、この課題では行わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>脆弱性の情報を一件読み、確認票を埋める</h3></div>
+            <dl>
+              <dt>目的</dt><dd>脆弱性の情報から、自分との関係、悪用の状況、解決策と回避策を読み取る（13.6、13.7）</dd>
+              <dt>対象</dt><dd>JVN（https://jvn.jp/）の公開されている脆弱性レポートのうち、TASK 01で書き出した製品か、自分が使っているソフトウェアに関するもの一件。見つからない場合は、新着のレポートを一件選び、架空の会社が使っているものとして読む</dd>
+              <dt>手順</dt><dd>①レポートを開き、表13-15の項目（概要、影響を受けるシステム、詳細情報、想定される影響、対策方法、公開日と最終更新日）を読む　②表13-17の確認票の項目に沿って、CVEの番号、影響を受ける版、CVSSの値とベクトル、悪用の状況、解決策と回避策を書き出す　③「自社との関係」の欄に、TASK 01の版が影響を受ける版に含まれるかを書く</dd>
+              <dt>確認すること</dt><dd>解決策と回避策を区別して書けたか。「緊急」の表示や「悪用を確認」の記載があったか。最終更新日と更新の履歴から、何が追記されたかがわかったか。レポートの中のPoCや攻撃用のコードへのリンクは開かない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>ベクトルとKEVから、優先順位を考える</h3></div>
+            <dl>
+              <dt>目的</dt><dd>点数だけでなく、ベクトル、悪用の状況、自分の環境を合わせて、優先順位を考える（13.6、13.10）</dd>
+              <dt>対象</dt><dd>机上の課題。TASK 02で読んだ脆弱性と、CISAのKEVの公開されている一覧のページ（https://www.cisa.gov/known-exploited-vulnerabilities-catalog）</dd>
+              <dt>手順</dt><dd>①TASK 02で書き出したCVSSのベクトルを、表13-12で読み、「どこから突けるか」「ログインは要るか」「利用者の操作は要るか」を言葉で書く　②KEVの一覧のページの検索欄にCVEの番号を入れ、載っているかを表示で確かめる　③自分の端末がインターネットから直接届くか、その機能を使っているかを考え、表13-22の考え方で優先度を決め、理由を一文で書く</dd>
+              <dt>確認すること</dt><dd>点数だけで決めた場合と、ベクトル、KEV、自分の環境を合わせた場合で、優先度が変わったか。変わった理由を説明できるか。この課題では、更新の実行や設定の変更は行わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第14章　エンドポイントセキュリティ</p>
+            <p>第13章では、脆弱性がどこで生まれ、どのように悪用されるのかを学び、修正を当て続けるパッチ管理と、優先順位の付け方を整理しました。そして、修正の前に入られた場合や、ゼロデイ脆弱性を突かれた場合には、端末の中で広がらないようにし、いつもと違う動きに気付く仕組みが必要だとわかりました。</p>
+            <p>第4部の最初の章である第14章では、守る側の技術に移ります。パソコンやスマートフォンなどの端末を守るために、アンチウイルス、EPP・EDR・XDR、アプリケーション制御、デバイス制御、ディスクの暗号化、最小権限と特権アカウントの管理、設定の基準、モバイル端末の管理を学びます。あおば商事が検討しているEDRと、ショートカットのファイルを動かさない設定も、ここで扱います。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>実践課題で案内しているページ：「JVN（Japan Vulnerability Notes）」（JPCERT/CC・IPA、https://jvn.jp/）、「Known Exploited Vulnerabilities Catalog」（CISA、https://www.cisa.gov/known-exploited-vulnerabilities-catalog）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-11.html"><small>PREV</small>13.11 脆弱性を悪用されるまでの流れ</a>
+          <a class="next" href="ch14-index.html"><small>NEXT</small>第14章 エンドポイントセキュリティ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

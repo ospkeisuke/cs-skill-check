@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.9 紛失・盗難時の対応 | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パソコンやスマートフォンを紛失・盗難したときの報告、位置の確認と遠隔ロック、セッションの失効と認証器の解除、遠隔消去の判断、日頃の備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.9 紛失・盗難時の対応</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.9</span>
+        </div>
+        <h1 class="article-hero__title">紛失・盗難時の対応</h1>
+        <p class="article-hero__lead">端末をなくしたと気付いたとき、最初の行動で被害の大きさが変わります。この節では、報告、端末を探してロックすること、アカウントを守ること、遠隔消去の判断までを、行う順番に沿って学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#flow">気付いたときの行動の順番</a></li>
+            <li><a href="#report">まず報告する</a></li>
+            <li><a href="#find">端末を探し、ロックする</a></li>
+            <li><a href="#account">アカウントを守る</a></li>
+            <li><a href="#wipe">遠隔消去の判断</a></li>
+            <li><a href="#prepare">なくす前の備え</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="flow" aria-labelledby="h-flow">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-flow">気付いたときの行動の順番</h2></div>
+        <div class="article-content">
+          <p>端末をなくしたときに守るべきものは、端末そのものだけではありません。端末の中のデータと、端末からログインしているアカウントも守る必要があります。行動の順番は、おおむね次のとおりです。</p>
+          <ol class="steps">
+            <li><div><b>報告する</b><span>会社の端末なら、すぐに情報システム担当者や決められた窓口に連絡します。</span></div></li>
+            <li><div><b>端末の位置を確認し、遠隔でロックする</b><span>端末を探す機能を使い、他人に使われないようにします。</span></div></li>
+            <li><div><b>アカウントを守る</b><span>ログインしたままのサービスからログアウトさせ、認証に使っていた端末を解除します。</span></div></li>
+            <li><div><b>遠隔消去を判断する</b><span>会社の端末では、組織の手順に従って担当者が判断します。</span></div></li>
+            <li><div><b>警察や通信会社に届け出る</b><span>落とし物なら遺失届、盗まれたなら被害届を出します。スマートフォンは回線の停止も検討します。</span></div></li>
+          </ol>
+          <p>会社の端末では、2から4の多くを情報システム担当者が行います。利用者にとって最も大切なのは、<span class="marker">1の報告をすぐに行うこと</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="report" aria-labelledby="h-report">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-report">まず報告する</h2></div>
+        <div class="article-content">
+          <p>「どこかに置き忘れただけかもしれない」「見つかってから報告しよう」と考えて、報告を遅らせる人は少なくありません。しかし、報告が遅れるほど、他人に使われたり、中の情報を見られたりする時間が長くなります。</p>
+          <p>見つかる可能性があっても、なくしたと気付いた時点で報告しましょう。見つかったら、そのことを改めて伝えれば済みます。</p>
+
+          <h3 class="article-h3">報告するときに伝えること</h3>
+          <ul class="dot-list">
+            <li>なくした端末の種類（ノートパソコン、スマートフォンなど）と、管理番号がわかればその番号</li>
+            <li>最後に端末を確認した時刻と場所</li>
+            <li>画面ロックをかけていたか</li>
+            <li>端末に保存していた情報や、ログインしていたサービス</li>
+          </ul>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">翌朝になった報告</p>
+              <p>営業部の社員が、帰りの電車で会社のスマートフォンをなくしました。夜遅かったため、社員は「明日の朝に報告すればいい」と考え、報告したのは翌朝でした。情報システム担当者はすぐに遠隔でロックし、ログインしていたサービスからログアウトさせました。幸い、不正に使われた形跡は見つかりませんでした。</p>
+              <p>担当者は、報告が翌朝になったのは、夜間の連絡先がなかったためだと考えました。そこで、夜間や休日でも連絡できる窓口を決め、社員証の裏に連絡先を記載しました。また、報告した社員が責められない雰囲気を作ることも大切だと社内に伝えました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="find" aria-labelledby="h-find">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-find">端末を探し、ロックする</h2></div>
+        <div class="article-content">
+          <p>多くのスマートフォンやパソコンには、なくした端末の位置を地図で確認したり、遠隔で操作したりする機能があります。たとえば、Appleの製品には「探す」、Androidには「デバイスを探す」という機能があります。会社の端末では、組織が管理の仕組みを使って同じような操作を行うことがあります。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-19　端末を探す機能でできることの例</caption>
+              <thead>
+                <tr><th scope="col">操作</th><th scope="col">内容</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">位置の確認</th><td>端末が最後に通信した場所を地図で確認する</td></tr>
+                <tr><th scope="row">音を鳴らす</th><td>近くにあるはずの端末を探すために、音を鳴らす</td></tr>
+                <tr><th scope="row">遠隔ロック</th><td>端末をロックし、画面に連絡先などのメッセージを表示する</td></tr>
+                <tr><th scope="row">遠隔消去</th><td>端末の中のデータを消去する（Section 05で判断の仕方を学ぶ）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>位置がわかっても、自分で取り返しに行かないでください。盗まれた可能性がある場合は特に危険です。位置の情報は、警察に相談するときに伝えましょう。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="account" aria-labelledby="h-account">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-account">アカウントを守る</h2></div>
+        <div class="article-content">
+          <p>端末には、メールやクラウドサービスにログインしたままの状態が残っていることがあります。第4章で学んだように、ログインした状態は<strong>セッション</strong>として管理されています。また、スマートフォンは、第5章で学んだ多要素認証の<strong>認証器</strong>として使われていることも多くあります。</p>
+          <p>そのため、なくした端末そのものをロックするだけでは不十分です。端末が持っていた「鍵」を、ほかの端末から無効にします。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-20　端末をなくしたときに確認するアカウントの項目</caption>
+              <thead>
+                <tr><th scope="col">確認する項目</th><th scope="col">行うこと</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ログイン中のセッション</th><td>各サービスの設定から、なくした端末のセッションを終了させる（ログアウトさせる）</td></tr>
+                <tr><th scope="row">認証器</th><td>認証アプリやパスキーなど、なくした端末に登録した認証器をアカウントから解除する</td></tr>
+                <tr><th scope="row">パスワード</th><td>端末に保存していたパスワードや、ロックがかかっていなかった可能性がある場合は、パスワードを変更する</td></tr>
+                <tr><th scope="row">連携しているアプリ</th><td>なくした端末から許可したアプリの連携を確認し、不要なものは解除する</td></tr>
+                <tr><th scope="row">電話番号</th><td>SMSで認証している場合は、通信会社に連絡して回線を止めることを検討する</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>これらの作業は、なくした端末とは別の端末から行います。認証器をなくした端末だけに登録していると、ログインできなくなることがあります。<span class="marker">予備の認証方法を、なくす前に用意しておく</span>ことが大切です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="wipe" aria-labelledby="h-wipe">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-wipe">遠隔消去の判断</h2></div>
+        <div class="article-content">
+          <p><strong>遠隔消去</strong>は、端末の中のデータを離れた場所から消去する操作です。他人にデータを見られるのを防げる一方で、次のような影響があります。</p>
+          <ul class="dot-list">
+            <li>消去すると、端末を探す機能で位置を確認できなくなる場合がある</li>
+            <li>バックアップがないデータは、端末が見つかっても戻らない</li>
+            <li>会社の端末では、何が起きたかを調べるための手がかりも消える</li>
+          </ul>
+          <p>このため、会社の端末では、<span class="marker">利用者が自分の判断で遠隔消去を行う前に、組織の手順を確認する</span>必要があります。情報システム担当者が、端末の暗号化の有無、中の情報の重要さ、見つかる見込みなどを踏まえて判断します。</p>
+          <p>個人の端末では、自分で判断することになります。ストレージ暗号化（6.5）と画面ロックが有効で、すぐに遠隔ロックできた場合は、すぐに消去せず、しばらく位置の確認を続けるという判断もありえます。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">紛失は、セキュリティインシデントの一つ</p>
+              <p>会社の端末の紛失は、情報漏えいにつながるおそれがある出来事として、組織の手順に沿って扱われます。顧客や取引先への連絡が必要になる場合もあります。インシデント対応の全体の流れは、第24章で学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="prepare" aria-labelledby="h-prepare">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prepare">なくす前の備え</h2></div>
+        <div class="article-content">
+          <p>紛失したときにできることの多くは、事前の準備で決まります。端末を使い始めたら、次の点を確認しておきましょう。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-21　紛失・盗難への備え</caption>
+              <thead>
+                <tr><th scope="col">備え</th><th scope="col">理由</th><th scope="col">関連する節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">画面ロックとストレージ暗号化を有効にする</th><td>拾った人に中身を見られにくくする</td><td>6.5</td></tr>
+                <tr><th scope="row">端末を探す機能を有効にする</th><td>なくしてから有効にすることはできない</td><td>この節</td></tr>
+                <tr><th scope="row">バックアップを取る</th><td>端末が戻らなくても、データを取り戻せる</td><td>6.7</td></tr>
+                <tr><th scope="row">予備の認証方法を用意する</th><td>認証器をなくしても、アカウントにログインできる</td><td>第5章</td></tr>
+                <tr><th scope="row">報告先を控えておく</th><td>すぐに報告できる。端末の中だけに控えると、なくしたときに見られない</td><td>この節</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>なくしたと気付いたら、見つかる可能性があってもすぐに報告する</li>
+            <li>端末を探す機能で位置を確認し、遠隔ロックする。自分で取り返しに行かない</li>
+            <li>端末のロックだけでなく、セッションの終了、認証器の解除、パスワードの変更でアカウントを守る</li>
+            <li>会社の端末の遠隔消去は、利用者が自分で判断せず、組織の手順に従う</li>
+            <li>画面ロック、暗号化、探す機能、バックアップ、予備の認証方法は、なくす前に用意しておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>遠隔ロック</dt><dd>離れた場所から端末をロックし、他人に使われないようにする操作。</dd></div>
+            <div class="terms__item"><dt>遠隔消去</dt><dd>離れた場所から端末のデータを消去する操作。位置確認や調査の手がかりも失われうる。</dd></div>
+            <div class="terms__item"><dt>セッションの終了</dt><dd>サービスにログインしたままの状態を、別の端末から終わらせること。<span class="terms__ref">→ 第4章・第5章を参照</span></dd></div>
+            <div class="terms__item"><dt>認証器の解除</dt><dd>なくした端末に登録した認証アプリやパスキーを、アカウントから外すこと。<span class="terms__ref">→ 第5章を参照</span></dd></div>
+            <div class="terms__item"><dt>セキュリティインシデント</dt><dd>情報の安全を脅かす出来事。会社の端末の紛失もこれにあたる。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">夜、会社のノートパソコンが入ったかばんを、どこに置いたか思い出せません。家のどこかにあるかもしれません。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>見つかる可能性があっても、決められた窓口にすぐ報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>朝まで探して、見つからなければ報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>数日探しても見つからなければ報告する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　報告が遅れるほど、他人に使われる時間が長くなります。見つかったら、そのことを改めて伝えれば済みます。<a href="#report">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">多要素認証の認証アプリを入れたスマートフォンをなくしました。アカウントを守るために必要なこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>スマートフォンを遠隔ロックすれば、それ以上の対応は不要である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>新しいスマートフォンを買うまで、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>別の端末から、なくした端末のセッションを終了させ、登録した認証器を解除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　端末のロックだけでは、ログイン中のセッションや認証器は残ります。端末が持っていた「鍵」を、別の端末から無効にします。<a href="#account">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">会社のスマートフォンをなくしたら、利用者は情報システム担当者に連絡する前に、自分の判断ですぐに遠隔消去を行うべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　遠隔消去すると、位置の確認や調査の手がかりが失われることがあります。会社の端末では、組織の手順に従って担当者が判断します。<a href="#wipe">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">端末を探す機能について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>なくした後でも、別の端末から有効にできる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>なくす前に有効にしておく必要がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>位置がわかったら、すぐに自分で取り返しに行くために使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　端末を探す機能は、なくしてから有効にすることはできません。また、位置がわかっても自分で取り返しに行かず、警察に相談します。<a href="#prepare">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>モバイル端末管理（MDM）と遠隔操作の仕組み：第14章「エンドポイントセキュリティ」</li>
+              <li>インシデント対応の流れと、関係者への連絡：第24章「インシデントレスポンス」</li>
+              <li>個人情報が漏えいしたおそれがある場合の扱い：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>端末は、なくしたときだけでなく、手放すときにも情報が漏れるおそれがあります。次の節では、端末を廃棄・譲渡するときのデータ消去を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>Appleの「探す」、Androidの「デバイスを探す」は、端末を探す機能の例として挙げています。使える機能や表示名は、OSの版や機種、設定によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-08.html"><small>PREV</small>6.8 公衆Wi-Fiを安全に利用する</a>
+          <a class="next" href="ch06-10.html"><small>NEXT</small>6.10 廃棄・譲渡時のデータ消去</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

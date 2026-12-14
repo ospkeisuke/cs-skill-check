@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28.11 診断報告書の作成 | 第28章 脆弱性診断 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="診断報告書の構成、範囲と制約と時点の書き方、指摘の詳しい書き方、経営層向けの要約、報告書の取り扱い（分類、暗号化、渡す相手、保管と消去）、取引先の質問票への伝え方を学び、あおば商事の社長向けの1枚の要約と、第28章の振り返りを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch28-index.html">第28章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch28-index.html">第28章 脆弱性診断</a></li>
+          <li aria-current="page">28.11 診断報告書の作成</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第28章 脆弱性診断</span>
+          <span class="article-hero__no">SECTION 28.11</span>
+        </div>
+        <h1 class="article-hero__title">診断報告書の作成</h1>
+        <p class="article-hero__lead">診断の価値は、報告書を読んだ人が、正しく判断し、正しく直せたときに生まれます。技術者には直すための手がかりを、経営層には決めるための材料を、一つの報告書の中で伝えます。そして報告書そのものが、自社の弱点の一覧であることを忘れずに扱います。この節では、報告書の作り方と扱い方を学び、章を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#structure">報告書の構成</a></li>
+            <li><a href="#limits">範囲、制約、時点を書く</a></li>
+            <li><a href="#findings">指摘を書く</a></li>
+            <li><a href="#executive">経営層向けの要約</a></li>
+            <li><a href="#handling">報告書を扱う</a></li>
+            <li><a href="#outside">取引先に伝える</a></li>
+            <li><a href="#aoba">社長向けの1枚</a></li>
+            <li><a href="#review">章の振り返り：診断で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="structure" aria-labelledby="h-structure">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-structure">報告書の構成</h2></div>
+        <div class="article-content">
+          <p>OWASPのWSTGは、報告書の構成の一つの例を示しています。WSTGは、これを守るべき決まりではなく、報告書をよくするかどうかを考えて使う提案だとしています。依頼する会社は、受け取った報告書に、次の内容がそろっているかを確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-31　診断報告書の構成（OWASP WSTGの例をもとに整理）</caption>
+          <thead><tr><th scope="col">部分</th><th scope="col">内容</th><th scope="col">主な読み手</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">はじめに</th><td>版の管理、診断した人とその専門性、範囲、制約、期間、免責</td><td>全員</td></tr>
+          <tr><th scope="row">経営層向けの要約</th><td>診断の目的、業務から見た主な指摘、繰り返さないための方針。専門用語を使わない</td><td>経営層</td></tr>
+          <tr><th scope="row">指摘の一覧</th><td>指摘の番号、題名、危険度の表</td><td>経営層と技術者</td></tr>
+          <tr><th scope="row">指摘の詳細</th><td>指摘ごとの、悪用のしやすさ、影響、危険度、説明と再現の手順、直し方、参考の情報</td><td>技術者</td></tr>
+          <tr><th scope="row">付録</th><td>診断の進め方、危険度の段階の説明、道具の出力（整えたもの）、行った確かめの一覧</td><td>技術者、次の診断</td></tr>
+          </tbody></table></div>
+          <p>WSTGは、技術的な確かめの質がどれだけ高くても、依頼した側が指摘を理解できなければ意味がないとしています。依頼する会社は、わからない言葉や、直し方が具体的でない指摘があれば、診断事業者に説明を求めます（28.9）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">範囲、制約、時点を書く</h2></div>
+        <div class="article-content">
+          <p>報告書の「はじめに」の部分は、読み飛ばされがちですが、結果の意味を決める部分です。28.7の「見つからなかった」の意味は、ここに書かれた条件に限られます。</p>
+          <ul class="dot-list">
+          <li><b>範囲</b>：確かめた対象と、確かめなかった対象</li>
+          <li><b>制約</b>：WSTGは、範囲の外の領域、動かなかった機能、協力の不足、時間の不足、アクセスや認証情報の不足などを挙げています</li>
+          <li><b>時点</b>：WSTGの免責の例は、診断はある時点の評価で、その後に環境が変わりうること、すべての問題を見つけた保証はないこと、その後に新しい脆弱性が見つかりうることを書いています（法的な文書は専門家と作るよう添えています）</li>
+          </ul>
+          <div class="box box--mistake"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p>「報告書に『問題なし』と書いてもらえばよい」は、診断を、結果を証明してもらう手続きと考える誤りです。報告書は、決めた範囲と時点の確かめの記録です。指摘が少なかったことは書けますが、「安全である」ことの保証にはなりません（28.7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="findings" aria-labelledby="h-findings">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-findings">指摘を書く</h2></div>
+        <div class="article-content">
+          <p>WSTGは、指摘の詳細の部分を技術者向けとし、弱点を理解し、再現し、直すのに要るすべての情報を含めるよう勧めています。指摘ごとに、次の項目があるかを確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-32　指摘ごとに書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th><th scope="col">使う場面</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">番号と題名</th><td>当事者の間で同じ指摘を指すための番号と、短い題名</td><td>改善の計画、再診断（28.9、28.10）</td></tr>
+          <tr><th scope="row">悪用のしやすさと影響</th><td>悪用のしやすさ、要る権限、悪用のコードの有無、影響</td><td>急ぐ順の判断（28.8）</td></tr>
+          <tr><th scope="row">危険度</th><td>使った段階と、CVSSを使ったときはその呼び方（CVSS-Bなど）</td><td>急ぐ順の判断</td></tr>
+          <tr><th scope="row">説明と再現の手順</th><td>どこで、何をすると、何が起きたか。パスワード、個人の情報などの見せてはいけない値は伏せる</td><td>直す、再診断する</td></tr>
+          <tr><th scope="row">直し方</th><td>その場所、同じ種類、仕組みの直し方と、足りていない進め方</td><td>改善の計画</td></tr>
+          <tr><th scope="row">参考の情報</th><td>CVE、CWE（13.6）、外の手引き、画面の写し</td><td>理解する、確かめる</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="executive" aria-labelledby="h-executive">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-executive">経営層向けの要約</h2></div>
+        <div class="article-content">
+          <p>WSTGは、経営層向けの要約を、診断の目的、業務から見た主な指摘、繰り返さないための方針に絞り、専門用語と否定的な憶測を避けて、前向きで意味のあるものにするよう勧めています。経営層に決めてもらうことがあるときは、それを要約の中に書きます（24.9の1枚の報告と同じ考え方です）。</p>
+          <ul class="dot-list">
+          <li>何のために、何を、いつ確かめたか</li>
+          <li>業務にとって、何が危なかったか。それは直ったか</li>
+          <li>何を決めてほしいか（公開してよいか、例外を認めるか、費用をかけるか）</li>
+          <li>繰り返さないために、何を変えるか</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="handling" aria-labelledby="h-handling">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-handling">報告書を扱う</h2></div>
+        <div class="article-content">
+          <p>報告書は、自社の弱点と、その突き方の手順を書いた文書です。27.8で検証の結果を社外に出さない情報として扱ったように、報告書も扱いを決めます。WSTGも、読み手にかかわらず、報告書を守り、受け取る側だけが使えるよう暗号化することを勧めています。</p>
+          <ul class="dot-list">
+          <li><b>分類</b>：情報の分類（表19-3）で、社外に出さない情報にする</li>
+          <li><b>渡す相手</b>：見られる人を決める。委託先や通信事業者には、その者が直す指摘の部分だけを渡す</li>
+          <li><b>渡し方</b>：暗号化し、決めた方法で受け渡す。メールの本文やチャットに貼らない</li>
+          <li><b>保管と消去</b>：保管の場所と期限を決める。診断事業者の手元の診断の記録の保管と消去も、取り決めのとおりかを確かめる（28.2）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="outside" aria-labelledby="h-outside">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outside">取引先に伝える</h2></div>
+        <div class="article-content">
+          <p>取引先の質問票（9.5）で、診断を受けているかを尋ねられることがあります。報告書そのものを渡すと、自社の弱点の一覧が社外に出ます。伝えるのは、次のような事実の要約です。</p>
+          <ul class="dot-list">
+          <li>診断を受けた時期、対象の範囲、第三者の診断事業者による診断かどうか</li>
+          <li>危険度の高い指摘は、再診断で直ったことを確かめていること</li>
+          <li>定期の診断と、続ける確かめの進め方（28.10）</li>
+          </ul>
+          <p>「問題なし」と書くのではなく、何を、いつ、どう確かめ、見つかったものをどう扱ったかを書きます。詳しい内容を求められたときは、取り決めを結んだうえで、要る部分だけを伝えます（第34章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 07</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">社長向けの1枚</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「問題なし」ではなく、確かめたことと決めたことを書く</p>
+          <p>診断事業者の報告書は、本文が40ページほどでした。担当者は、その「経営層向けの要約」をもとに、社長が四半期ごとの見直しで使う1枚の要約を作りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-33　社長向けの1枚の要約（抜粋）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的と範囲</th><td>マイページの第2期の公開前の確かめと、会社のネットワークの年に一度の確かめ。SaaSは対象外（事業者の資料で確かめる）</td></tr>
+          <tr><th scope="row">主な指摘</th><td>公開前のマイページで、取引先の担当者が管理者の承認なしに注文を確定できた。営業所の回線の機器の管理の画面が、インターネットから開けた。ファイルサーバーの更新の一部が、再起動を待つ状態で効いていなかった</td></tr>
+          <tr><th scope="row">今の状態</th><td>7件のうち6件は、再診断で直ったことを確かめた。1件（複合機の古い暗号）は、届く範囲を絞り、次の入れ替えまでの例外とした</td></tr>
+          <tr><th scope="row">決めたこと</th><td>第2期の公開（再診断の後）。診断の指摘の急ぐ順の決まり（表28-24）。複合機の例外</td></tr>
+          <tr><th scope="row">繰り返さないために</th><td>試験のない操作は反映できない作り（制作会社）。管理の画面に届く範囲の取り決め（通信事業者）。毎週の再起動待ちの確認。毎月の外から見える資産の確認</td></tr>
+          <tr><th scope="row">わかっていないこと</th><td>確かめた範囲の外（SaaS、手動で確かめなかった第1期の画面）。診断の後に公表される脆弱性</td></tr>
+          </tbody></table></div>
+          <p>報告書は「社外秘」とし、暗号化して、担当者、総務部長、相談先だけが見られるフォルダーに置き、保管期限を次の年の診断の報告書を受け取ってから1年としました。制作会社にはWの指摘の部分、通信事業者にはP-01の部分だけを渡しました。</p>
+          <p>大口の取引先の質問票には、「第三者の診断事業者による、Webアプリと社内外のネットワークの脆弱性診断を年に一度受け、危険度の高い指摘は再診断で直ったことを確かめている。最新の診断は○年○月」と書きました。社長は、章の導入で言った「問題なし」の代わりに、この書き方を認めました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--right" aria-hidden="true">Section 08</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：診断で決めること</h2></div>
+        <div class="article-content">
+          <p>第28章で学んだことを、診断の流れの順に振り返ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表28-34　診断で決めることと、あおば商事が行ったこと</caption>
+          <thead><tr><th scope="col">決めること</th><th scope="col">考え方</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">どの種類を頼むか</th><td>価格ではなく、目的、守りたいもの、攻撃者の来る場所、渡せる情報から選ぶ。道具と人の手を組み合わせる</td><td>「全部」を目的ごとの四つ（表28-5）に分け、マイページは手動を含めた</td><td>28.1</td></tr>
+          <tr><th scope="row">どこまでを、誰の許可で</th><td>管理する者ごとに許可を得て、日時、送り元、連絡先、止める合図を文書にする</td><td>管理する者ごとの範囲（表28-8）。SaaSは対象外</td><td>28.2</td></tr>
+          <tr><th scope="row">外から何が見えるか</th><td>触れずに集め、台帳と突き合わせる。ASMで続ける</td><td>台帳にない入口を見つけ、一覧に管理する者の欄を加えた（表28-10）</td><td>28.3</td></tr>
+          <tr><th scope="row">どこに届くか</th><td>見る場所を決め、決めた姿と見えた姿を比べる</td><td>規則の書き方の誤りを見つけた（表28-13）</td><td>28.4</td></tr>
+          <tr><th scope="row">既知の弱点はあるか</th><td>スキャナーの仕組みと限界を知り、認証ありで中を読む</td><td>再起動待ちの更新を見つけた（表28-16）</td><td>28.5</td></tr>
+          <tr><th scope="row">Webアプリの中は</th><td>権限の表で、できてはいけないことをリクエストで確かめる</td><td>まとめて承認するAPIの認可の抜けを見つけた（表28-18）</td><td>28.6</td></tr>
+          <tr><th scope="row">本当の弱点か</th><td>確かめて分け、まとめ、外した理由を残す。見つからなかったは安全の証明ではない</td><td>66件の候補から7件の指摘へ（表28-21）</td><td>28.7</td></tr>
+          <tr><th scope="row">どの順に直すか</th><td>危険度に、悪用の状況、届く範囲、資産の重さ、公開の時期を重ねる</td><td>表13-22に診断の行を加えた（表28-24）</td><td>28.8</td></tr>
+          <tr><th scope="row">どう直すか</th><td>その場所、同じ種類、仕組みの三つの層で、持ち主が直す</td><td>改善の計画（表28-27）</td><td>28.9</td></tr>
+          <tr><th scope="row">直ったか</th><td>同じ条件で再診断し、残すリスクを記録し、確かめを続ける</td><td>再診断の後に第2期を公開し、続け方を決めた（表28-30）</td><td>28.10</td></tr>
+          <tr><th scope="row">どう伝えるか</th><td>範囲と制約と時点を書き、決める人に要約し、報告書を弱点の一覧として扱う</td><td>社長向けの1枚（表28-33）と、取引先への書き方</td><td>28.11</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>報告書には、はじめに（範囲、制約、期間、免責）、経営層向けの要約、指摘の一覧と詳細、付録がそろっているかを確かめる</li>
+            <li>範囲、制約、時点の記述が、結果の意味を決める。報告書は確かめの記録で、安全の保証ではない</li>
+            <li>指摘ごとに、番号、悪用のしやすさと影響、危険度、伏せた再現の手順、直し方、参考の情報を書く</li>
+            <li>経営層向けの要約は、目的、業務から見た指摘、決めてほしいこと、繰り返さないための方針に絞る</li>
+            <li>報告書は自社の弱点の一覧として、分類、渡す相手、暗号化、保管と消去を決める。取引先には事実の要約を伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>診断報告書<small>assessment report</small></dt><dd>診断の範囲、制約、時点、指摘とその詳細、直し方、付録をまとめた文書。自社の弱点の一覧として扱う。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>経営層向けの要約<small>executive summary</small></dt><dd>診断の目的、業務から見た主な指摘、決めてほしいこと、繰り返さないための方針を、専門用語を使わずにまとめた部分。<span class="terms__ref">→ 第29章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>制約<small>limitations</small></dt><dd>範囲の外、動かなかった機能、時間やアクセスの不足など、確かめられなかったことを書いた部分。結果の意味を決める。</dd></div>
+            <div class="terms__item"><dt>報告書の取り扱い<small>report handling</small></dt><dd>報告書の分類、見られる人、暗号化と渡し方、保管と消去を決めること。<span class="terms__ref">→ 第19章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">報告書の「はじめに」に書く内容として、結果の意味を決めるために特に大切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>診断事業者の会社の沿革</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>道具の出力をそのまま貼り付けたもの</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>範囲、制約、診断の時点</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　「見つからなかった」の意味は、ここに書かれた条件に限られます。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">診断報告書に「問題なし」と書かれていれば、そのシステムが安全であることが保証される。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　報告書は、決めた範囲と時点の確かめの記録です。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">経営層向けの要約に書く内容として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>診断の目的、業務から見た主な指摘、決めてほしいこと、繰り返さないための方針</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>すべての指摘の再現の手順と、道具の出力</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>診断員が使った道具の名前と設定の一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　再現の手順や道具の出力は、技術者向けの詳細と付録に書きます。<a href="#executive">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先の質問票で、脆弱性診断を受けているかを尋ねられました。最も適切な答え方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>報告書の全文を、メールに添付して送る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>診断の時期と範囲、第三者による診断か、危険度の高い指摘は再診断で直ったことを確かめていることを書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>「問題なし」とだけ書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　報告書は自社の弱点の一覧です。事実の要約を伝えます。<a href="#outside">→ Section 06</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が報告書を扱った方法として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>全社員が見られる共有のフォルダーに置き、制作会社と通信事業者に全文を渡した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社長に紙で渡し、電子の写しは消した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社外秘として暗号化し、見られる人を絞り、委託先には直す指摘の部分だけを渡した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　渡す相手には、その者が直す部分だけを渡します。<a href="#aoba">→ Section 07</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検証の結果の分類：<a href="ch27-08.html">27.8 実験データの取り扱い</a></li>
+              <li>経営層への1枚の報告：<a href="ch24-09.html">24.9 関係部署・経営層への報告</a></li>
+              <li>取引先の質問票：<a href="ch09-05.html">9.5 サプライチェーン攻撃</a></li>
+              <li>ペネトレーションテストの証拠の記録と経営層向け報告：第29章「ペネトレーションテスト」</li>
+              <li>取引先と委託先との情報の受け渡しの取り決め：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>これで、第28章の節はすべてです。章末ページで、第28章全体を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OWASP Web Security Testing Guide」（OWASP Foundation、安定版4.2、「Reporting」、https://wstg.owasp.org/v4.2/5-Reporting/、2026年12月10日確認）：報告書の構成の例（はじめに、経営層向けの要約、指摘の一覧と詳細、付録）が守るべき決まりではない提案であること、技術的な質も理解されなければ意味がないこと、制約の例、ある時点の評価であることなどの免責の例（法的な文書は専門家に相談すること）、指摘ごとの項目と見せてはいけない値を伏せること、経営層向けの要約の書き方、報告書を守り暗号化すること</li>
+            <li>表28-31は、OWASP WSTGの報告の例をこの本で訳して整理したものです。表28-32〜表28-34は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch28-10.html"><small>PREV</small>28.10 再診断</a>
+          <a class="next" href="ch28-summary.html"><small>NEXT</small>第28章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

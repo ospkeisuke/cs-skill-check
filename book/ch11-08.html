@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.8 無線LANへの攻撃 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="無線LANが狙われやすい理由と、盗聴、偽アクセスポイント、接続の妨害、パスワードの推測、実装の弱点（KRACK）、勝手に置かれたアクセスポイントなどの攻撃、WPA2とWPA3の違い、会社の無線LANを守るための設定と運用を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.8 無線LANへの攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.8</span>
+        </div>
+        <h1 class="article-hero__title">無線LANへの攻撃</h1>
+        <p class="article-hero__lead">無線LANの電波は、壁を越えて建物の外にも届きます。ケーブルをつながなくても、電波が届く場所にいれば、誰でも通信を受け取ったり、つなごうとしたりできます。この節では、これまでの節に何度も登場した偽アクセスポイントを含めて、無線LANへの攻撃を整理し、会社の無線LANの守り方を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#attacks">無線LANへの主な攻撃</a></li>
+            <li><a href="#methods">暗号化の方式を選ぶ</a></li>
+            <li><a href="#evil">偽アクセスポイントへの備え</a></li>
+            <li><a href="#office">会社の無線LANを守る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="attacks" aria-labelledby="h-attacks">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attacks">無線LANへの主な攻撃</h2></div>
+        <div class="article-content">
+          <p>3.11で学んだように、アクセスポイントの電波は建物の外にも届きます。無線LANへの攻撃の多くは、<span class="marker">電波が届く範囲にいれば、LANのケーブルにつながなくても始められる</span>という特徴を持っています。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-15　無線LANへの主な攻撃</caption>
+          <thead><tr><th scope="col">攻撃</th><th scope="col">仕組み</th><th scope="col">主な対策</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">盗聴</th><td>暗号化されていない、または古い方式（WEP）の無線LANの通信を受け取って読む。同じパスワードを知る人どうしで読み取れる方式もある（6.8）</td><td>WPA3またはWPA2を使う。上の層でもHTTPSなどで暗号化する</td></tr>
+          <tr><th scope="row">偽アクセスポイント</th><td>本物と同じ名前（SSID）のアクセスポイントを用意し、端末をつながせる。MITRE ATT&amp;CKでは「Evil Twin」（T1557.004）</td><td>自動接続の見直し、証明書のエラーで先に進まない、VPNやテザリング</td></tr>
+          <tr><th scope="row">接続の妨害</th><td>偽の「切断」の合図を送り、端末を本物から切り離す。つなぎ直すときに、偽アクセスポイントへ誘うこともある</td><td>管理用のやり取りを守る機能（PMF）を使う</td></tr>
+          <tr><th scope="row">パスワードの推測</th><td>共有のパスワードを使う方式で、接続のやり取りを記録し、パスワードを手元で推測する（11.6）</td><td>長く推測されにくいパスワード、WPA3、個人ごとの認証</td></tr>
+          <tr><th scope="row">実装の弱点</th><td>機器のソフトウェアの弱点を突き、暗号化を弱める（例：2017年のKRACK）</td><td>端末とアクセスポイントの更新</td></tr>
+          <tr><th scope="row">勝手に置かれたアクセスポイント</th><td>社員などが無断で社内のLANにつないだアクセスポイントが、外からの入口になる</td><td>持ち込みのルール、見慣れないアクセスポイントの確認</td></tr>
+          </tbody></table></div>
+          <p>KRACKは、2017年に公表された、WPA2の接続の始まりのやり取り（4ウェイハンドシェイク）に対する攻撃です。公表した研究者は、機器のソフトウェアを更新すれば、互換性を保ったまま修正できるとしています。<span class="marker">方式そのものより、機器を更新しているかどうか</span>が、守りの分かれ目になった例です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">暗号化の方式を選ぶ</h2></div>
+        <div class="article-content">
+          <p>3.11の表3-16では、WPA3、WPA2、WEPの違いを簡単に学びました。ここでは、会社で使うときの選び方を確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-16　無線LANの暗号化と認証の方式</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">つなぐときの確認</th><th scope="col">特徴</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">WPA3-Personal</th><td>共有のパスワード（SAEという方式で確かめる）</td><td>パスワードが典型的な複雑さに届かない場合でも、推測されにくくなるよう設計されている。管理用のやり取りを守る機能（PMF）が必須</td></tr>
+          <tr><th scope="row">WPA2-Personal</th><td>共有のパスワード</td><td>広く使われている。接続のやり取りを記録されると手元で推測されることがあるため、長いパスワードと組み合わせる</td></tr>
+          <tr><th scope="row">WPA3-Enterprise・WPA2-Enterprise</th><td>一人ずつのアカウントや証明書（認証サーバーで確かめる）</td><td>共有のパスワードがなく、退職者のアカウントだけを止められる。認証サーバーの用意が必要</td></tr>
+          <tr><th scope="row">WEP、暗号化なし</th><td>―</td><td>安全ではない。事務所では使わない</td></tr>
+          </tbody></table></div>
+          <p>Wi-Fi Alliance（無線LANの認証プログラムを運営する業界団体）は、WPA3を、Wi-Fi CERTIFIEDの認証を受ける機器に必須のものとし、WPA3のネットワークではPMFの使用を求めています。総務省の「自宅Wi-Fi利用者向け 簡易マニュアル」も、セキュリティの方式として「WPA2またはWPA3」を選ぶことを挙げています。</p>
+          <p>古い機器がWPA3に対応していない場合、WPA3とWPA2の両方を受け付ける移行用の設定が使われることがあります。この設定では、WPA2でつなぐ機器には、WPA2の弱さが残ります。<span class="marker">移行用の設定は、古い機器を入れ替えるまでの期限を決めて使う</span>のが基本です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="evil" aria-labelledby="h-evil">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-evil">偽アクセスポイントへの備え</h2></div>
+        <div class="article-content">
+          <p>端末は、以前につないだWi-Fiの名前を覚えていて、同じ名前の電波を見つけると、自動でつなごうとします。偽アクセスポイントは、この仕組みを利用します。6.8で学んだとおり、名前（SSID）は誰でも自由に付けられます。</p>
+          <ul class="dot-list">
+          <li><b>利用者の側</b>：公衆Wi-Fiの自動接続を外し、使い終わったネットワークは一覧から削除します（6.8）。つないだ後に証明書のエラーが出たら、先に進まず、テザリングなど別の経路に切り替えます（8.10）</li>
+          <li><b>会社の側</b>：PMFを使い、偽の切断の合図で端末を切り離されにくくします。社内で、会社のものと同じ名前の見慣れないアクセスポイントが出ていないかを確かめる仕組み（第15章）を検討します</li>
+          <li><b>上の層で守る</b>：無線LANが偽物でも、HTTPSで証明書を確かめていれば中身は守られます（11.1）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>他人の無線LANのパスワードを推測したり、許可なくつないだり、偽の切断の合図を送ったりしてはいけません。相手の通信を妨げ、法令に反するおそれがあります。無線LANの設定の確認は、自分が管理するアクセスポイントと端末だけで行います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="office" aria-labelledby="h-office">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-office">会社の無線LANを守る</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>方式を選ぶ</b><span>WPA3を基本にし、対応しない機器があれば、期限を決めて移行用の設定を使います。WEPや暗号化なしは使いません。</span></div></li>
+          <li><div><b>社員用と来客用を分ける</b><span>来客用は社内のLANにつながないようにします（3.5）。</span></div></li>
+          <li><div><b>共有のパスワードを管理する</b><span>長く推測されにくいものにし、知っている人が退職したときや、漏れた疑いがあるときに変えます。人数が多い場合は、一人ずつ認証する方式を検討します（第15章）。</span></div></li>
+          <li><div><b>機器そのものを守る</b><span>管理パスワードの変更、ファームウェアの更新、管理の画面を公開しないこと、サポートの期限の確認を行います（3.11）。</span></div></li>
+          <li><div><b>勝手な機器をつながせない</b><span>アクセスポイントやルーターの持ち込みを禁止するルールを決め、構成図（3.14）にない機器がないかを確かめます。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">営業所のWi-Fiルーターを入れ替える</p>
+          <p>3.11で計画していた、営業所のWi-Fiルーターの入れ替えが決まりました。情報システム担当者は、新しい機器を選ぶ前に、今の設定を確かめました。暗号化はWPA2で、Wi-Fiのパスワードは開業のときから一度も変えておらず、退職した社員も知っている状態でした。また、来客用のWi-Fiはなく、来客には社員用のパスワードを教えていました。</p>
+          <p>担当者は、本社と同じ管理ができる事業者向けの機器を選び、社員用はWPA3を基本にしました。WPA3に対応しない古いハンディターミナルが1台あったため、移行用の設定を半年の期限付きで使い、その間に入れ替えることにしました。あわせて、社内のLANにつながらない来客用のWi-Fiを用意し、社員用のパスワードを新しくし、退職者が出たときにパスワードを変える作業を、9.3で作った退職・異動時の一覧に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>無線LANへの攻撃の多くは、電波が届く範囲にいれば、LANのケーブルにつながなくても始められる</li>
+            <li>主な攻撃は、盗聴、偽アクセスポイント、接続の妨害、パスワードの推測、実装の弱点、勝手に置かれたアクセスポイントである</li>
+            <li>WPA3を基本にし、PMFを使う。移行用の設定は期限を決めて使う</li>
+            <li>偽アクセスポイントには、自動接続の見直し、証明書のエラーで進まないこと、上の層の暗号化で備える</li>
+            <li>社員用と来客用を分け、共有のパスワードを管理し、機器を守り、勝手な機器をつながせない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>偽アクセスポイント<small>Evil Twin</small></dt><dd>本物と同じ名前を付けた攻撃者のアクセスポイント。つないだ端末の通信が攻撃者の機器を通る。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>WPA3<small>Wi-Fi Protected Access 3</small></dt><dd>現在の無線LANの暗号化と認証の方式。Personalではパスワードの推測に強いSAEを使い、PMFが必須。</dd></div>
+            <div class="terms__item"><dt>PMF<small>Protected Management Frames</small></dt><dd>切断などの管理用のやり取りを守り、偽の合図で端末を切り離されにくくする機能。</dd></div>
+            <div class="terms__item"><dt>KRACK<small>Key Reinstallation Attacks</small></dt><dd>2017年に公表された、WPA2の接続の始まりのやり取りに対する攻撃。機器の更新で修正できる。</dd></div>
+            <div class="terms__item"><dt>エンタープライズ方式</dt><dd>共有のパスワードではなく、一人ずつのアカウントや証明書で無線LANにつなぐ方式。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">無線LANへの攻撃の多くは、建物の中のLANのケーブルにつながなくても、電波が届く場所から始められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　電波は壁を越えて建物の外にも届きます。<a href="#attacks">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">偽の「切断」の合図で端末を本物のアクセスポイントから切り離す攻撃に、特に役立つ機能はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>SSIDを長くする機能</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>管理用のやり取りを守るPMF</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>来客用のWi-Fiを分ける機能</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　PMFは、切断などの管理用のやり取りを守る機能で、WPA3では必須です。<a href="#attacks">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">2017年に公表されたWPA2への攻撃（KRACK）から、守りの分かれ目について言えることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>WPA2の機器は、すべて捨てるしかなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>無線LANを使うのをやめれば済んだ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>端末とアクセスポイントのソフトウェアを更新しているかどうかが、守りの分かれ目になった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　研究者は、機器の更新で互換性を保ったまま修正できるとしています。<a href="#attacks">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">古い機器がWPA3に対応していないため、WPA3とWPA2の両方を受け付ける移行用の設定を使うことにしました。最も適切な運用はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>移行用の設定なら安全なので、期限を決めずにずっと使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>古い機器を入れ替えるまでの期限を決めて使い、期限までに入れ替える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>古い機器に合わせて、すべてを暗号化なしにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　移行用の設定では、WPA2でつなぐ機器にWPA2の弱さが残ります。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">営業所のWi-Fiのパスワードが開業のときから変わっておらず、退職した社員も知っていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>パスワードを新しくし、退職者が出たときに変える作業を、退職・異動時の一覧に加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>退職した社員に、パスワードを忘れるよう頼む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>パスワードを社員の名前にして、覚えやすくする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　共有のパスワードは、知っている人が辞めたときに変えます。人数が多ければ、一人ずつ認証する方式も検討します。<a href="#office">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>無線LANのネットワークの分け方と、一人ずつ認証する方式：第15章「ネットワークセキュリティ」</li>
+              <li>持ち込みの機器と、つながる機器の管理：第14章「エンドポイントセキュリティ」</li>
+            </ul>
+            <p>ここまでで、通信の通り道を狙う攻撃を学びました。次の節では、会社の入口として外に見えているVPN装置を狙う攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Wi-Fi CERTIFIED WPA3 security」（Wi-Fi Alliance、2026年12月7日確認、https://www.wi-fi.org/discover-wi-fi/security）：WPA3がWi-Fi CERTIFIEDの機器に必須であること、WPA3のネットワークでPMFが必須であること</li>
+            <li>「Wi-Fi Alliance introduces Wi-Fi CERTIFIED WPA3 security」（Wi-Fi Alliance、2018年6月25日、https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security）：WPA3-PersonalのSAEと、パスワードが典型的な複雑さに届かない場合の推測への強さ</li>
+            <li>「Key Reinstallation Attacks: Breaking WPA2 by forcing nonce reuse」（Mathy Vanhoef、https://www.krackattacks.com/）、「Vulnerability Note VU#228519」（CERT/CC、https://www.kb.cert.org/vuls/id/228519）：WPA2の4ウェイハンドシェイクへの攻撃と、更新による修正</li>
+            <li>「Evil Twin」（T1557.004）（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1557/004/）：偽アクセスポイントの手口</li>
+            <li>「無線LAN（Wi-Fi）の安全な利用（セキュリティ確保）について」（総務省、2026年12月7日確認、https://www.soumu.go.jp/main_sosiki/cybersecurity/wi-fi/）：「自宅Wi-Fi利用者向け 簡易マニュアル」「公衆Wi-Fi利用者向け 簡易マニュアル」（いずれも令和7年2月版）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-07.html"><small>PREV</small>11.7 セッションハイジャック</a>
+          <a class="next" href="ch11-09.html"><small>NEXT</small>11.9 VPNを狙う攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第10章 マルウェア | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ウイルス、ワーム、トロイの木馬、ランサムウェア、スパイウェア、キーロガー、ボットネット、ルートキット、ファイルレスマルウェアの仕組みと、感染の経路、感染の兆候、感染したときの初動、マルウェア解析の考え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+            <li aria-current="page">第10章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第3部 サイバー攻撃の仕組み</span>
+          <span class="ch-hero__chapter">CHAPTER 10</span>
+        </div>
+        <h1 class="ch-hero__title">マルウェア</h1>
+        <p class="ch-hero__lead">第9章では、攻撃者が誰で、どのような道筋で攻めてくるのかを学びました。その道筋の中で、攻撃者が端末に置き、居座り、外から操るために使う道具が、マルウェアです。この章では、マルウェアを種類の名前で覚えるのではなく、どう広がり、入った後に何をし、どう隠れるのかで整理します。そのうえで、感染の経路、兆候、感染したときの最初の行動、解析の考え方を学びます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「削除しました」と表示されたのに</h2>
+          <p>ある日の午後、あおば商事の営業所の社員から、情報システム担当者に電話がありました。「パソコンに、ウイルス対策ソフトの警告が出ました。『脅威を検出し、削除しました』と書いてあります」。社員は、少し前に、取引先の名前で届いた請求書のメールを開いていました。</p>
+          <p>話を聞いた社長は、担当者に言いました。「削除できたのなら、もう終わりだよね。それにしても、ウイルス対策ソフトを入れているのに、どうして入ってきたんだろう」。担当者は、「削除しました」の一言で終わりにしてよいのか、判断に迷いました。</p>
+          <p class="question"><small>この章の問い</small>マルウェアは、どのような道筋で入り込み、端末の中で何をするのでしょうか。感染に気付いたとき、何を確かめ、どう動けばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>マルウェアを、広がり方、すること、隠れ方の三つの軸で整理し、それぞれの種類の特徴を説明できる</li>
+            <li>ランサムウェア、スパイウェア、ボットネットなどが、組織にどのような被害を与えるかを説明できる</li>
+            <li>ルートキットやファイルレスマルウェアが見つけにくい理由と、ファイルの検査だけに頼らない守り方を説明できる</li>
+            <li>マルウェアの主な感染の経路と、経路ごとに止める対策を挙げられる</li>
+            <li>感染の兆候の読み方と、感染が疑われるときの初動、解析を安全に進めるための注意を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch02-04.html">第2章 2.4 プロセスとサービス</a></li>
+              <li><a href="ch02-09.html">第2章 2.9 コマンドラインの基本</a></li>
+              <li><a href="ch06-02.html">第6章 6.2 ウイルス対策ソフトの役割</a></li>
+              <li><a href="ch06-07.html">第6章 6.7 バックアップの取り方</a></li>
+              <li><a href="ch07-04.html">第7章 7.4 不審なURLと添付ファイル</a></li>
+              <li><a href="ch07-11.html">第7章 7.11 被害に遭った場合の初動</a></li>
+              <li><a href="ch09-08.html">第9章 9.8 サイバーキルチェーン</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch10-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">マルウェアとは何か</span><span class="lesson__desc">マルウェアの意味と三つの分け方、届いてから目的を果たすまでの段階、法律との関係を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">ウイルスとワーム</span><span class="lesson__desc">人の手で広がるウイルスと、ネットワークを伝って自分で広がるワームの違いと、それぞれの備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">トロイの木馬</span><span class="lesson__desc">役に立つふりをして利用者自身に入れさせる仕組みと、入れる前に止める方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">ランサムウェア</span><span class="lesson__desc">侵入型の攻撃の流れ、二重恐喝、身代金を払わない理由、バックアップとログによる備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">スパイウェア</span><span class="lesson__desc">気付かれずに情報を盗むマルウェアと、Cookieを盗まれると多要素認証を通り抜けられる理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">キーロガー</span><span class="lesson__desc">入力を記録する仕組みの三つの置き場所と、認証の方式によって被害が変わることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ボットネット</span><span class="lesson__desc">乗っ取られた機器の集まりの仕組みと、IoT機器が知らないうちに攻撃に加わる状況を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">ルートキット</span><span class="lesson__desc">OSの深いところに隠れる仕組みと、端末自身の答えを信じられないときの確かめ方、直し方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">ファイルレスマルウェア</span><span class="lesson__desc">正規の道具とメモリを使い、ファイルを残さずに動く手口と、動きを見る守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">マルウェアの感染経路</span><span class="lesson__desc">マルウェアが届く経路を一つの表に整理し、経路ごとの止め方を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">感染の兆候</span><span class="lesson__desc">感染に気付く手がかりと、ほかの原因との見分け方、気付いたときに伝えることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">感染時の初動対応</span><span class="lesson__desc">切り離す、電源は切らない、触らずに報告する、という最初の行動と、その理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch10-13.html"><span class="lesson__no">13</span><span><span class="lesson__title">マルウェア解析の概要</span><span class="lesson__desc">解析の三つの方法と、結果を守りに生かす方法、安全に扱うための注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch10-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第10章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-summary.html"><small>PREV</small>第9章 章末</a>
+          <a class="next" href="ch10-01.html"><small>NEXT</small>10.1 マルウェアとは何か</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

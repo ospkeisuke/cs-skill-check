@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15.11 ゼロトラストネットワーク | 第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="1.9で学んだゼロトラストを、ネットワークの視点から学びます。NIST SP 800-207が示す、場所や持ち主で信頼しない考え方と、アクセスを判断する仕組みの構成、VPNとZTNAの違い、ネットワークの区切りとの関係、CISAのゼロトラスト成熟度モデルの五つの柱を使って、少しずつ近づける進め方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">15.11 ゼロトラストネットワーク</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">SECTION 15.11</span>
+        </div>
+        <h1 class="article-hero__title">ゼロトラストネットワーク</h1>
+        <p class="article-hero__lead">1.9では、「社内のネットワークにいるから」という理由だけで信頼しない、ゼロトラストの考え方を学びました。この章では、区画を分け、区画の間の通信を絞り、つなぐ前に端末を確かめてきました。この節では、これらの守りがゼロトラストの中でどこに位置付くのかを整理し、VPNの次の形として語られるZTNAを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#from">守る単位を、ネットワークから資源へ</a></li>
+            <li><a href="#parts">アクセスを判断する仕組み</a></li>
+            <li><a href="#ztna">VPNとZTNA</a></li>
+            <li><a href="#steps">少しずつ近づける</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="from" aria-labelledby="h-from">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-from">守る単位を、ネットワークから資源へ</h2></div>
+        <div class="article-content">
+          <p>NISTのSP 800-207「Zero Trust Architecture」（2020年8月）は、ゼロトラストを、守りの中心を固定したネットワークの境界から、利用者、機器、資源に移す考え方の集まりと説明しています。そして、次のことを前提にしています。</p>
+          <ul class="dot-list">
+          <li>機器や利用者のアカウントに、<b>ネットワーク上の場所</b>（社内のLANかインターネットか）や、<b>持ち主</b>（会社のものか私物か）だけを理由にした信頼を与えない</li>
+          <li>会社の資源（データ、サービス、アプリなど）との接続が始まる前に、利用者と機器の認証と認可を行う</li>
+          <li>守る単位は、ネットワークの区画ではなく、資源である</li>
+          </ul>
+          <p>15.1から15.9の守りは、多くが「区画」を単位にしていました。ゼロトラストは、それをやめるのではなく、<span class="marker">区画の中にいることを、通してよい理由にしない</span>考え方です。1.9で学んだとおり、多層防御と対立するものではなく、区画の守りも層の一つとして残ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">アクセスを判断する仕組み</h2></div>
+        <div class="article-content">
+          <p>SP 800-207は、ゼロトラストの仕組みを、次の部品で説明しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-22　SP 800-207が示す、アクセスを判断する主な部品</caption>
+          <thead><tr><th scope="col">部品</th><th scope="col">役割</th><th scope="col">建物にたとえると</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ポリシーエンジン（PE）</th><td>会社の決まりと、利用者、端末の状態、いつもと違わないかなどの情報から、アクセスを許すかを判断する</td><td>判断をする警備の責任者</td></tr>
+          <tr><th scope="row">ポリシーアドミニストレーター（PA）</th><td>判断の結果を受けて、接続を開いたり閉じたりするよう指示する</td><td>扉の係に指示を伝える人</td></tr>
+          <tr><th scope="row">ポリシー実施ポイント（PEP）</th><td>利用者と資源の間に立ち、指示に従って接続を通したり止めたりする</td><td>各部屋の扉に立つ係</td></tr>
+          </tbody></table></div>
+          <p>判断のための情報は、IDの仕組み（第17章）、端末管理の仕組みとEDR（第14章）、記録と脅威の情報（第23章）など、さまざまな仕組みから集められます。この章で学んだファイアウォール、NAC、プロキシ、ZTNAなどは、接続を通したり止めたりする<b>実施ポイント</b>の役割を担うことができます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ztna" aria-labelledby="h-ztna">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ztna">VPNとZTNA</h2></div>
+        <div class="article-content">
+          <p><strong>ZTNA</strong>（Zero Trust Network Access）は、利用者がアプリを使おうとするたびに、利用者と端末を確かめ、<b>許可したアプリだけ</b>につなぐ仕組みです。15.8のVPNが会社のネットワークにつなぐのに対し、ZTNAはアプリにつなぎます。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-23　VPNとZTNAの違い</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">VPN</th><th scope="col">ZTNA</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">つながる先</th><td>会社のネットワーク（区画）</td><td>許可した一つひとつのアプリ</td></tr>
+          <tr><th scope="row">確かめるとき</th><td>主につなぐとき</td><td>アプリを使うたび。状態が変われば切ることもある</td></tr>
+          <tr><th scope="row">確かめるもの</th><td>主に利用者の認証</td><td>利用者、端末の状態、状況を合わせて判断する</td></tr>
+          <tr><th scope="row">インターネットからの見え方</th><td>VPN装置の入口が見えている</td><td>アプリは直接見えない形にできることが多い。ただし、ZTNAの仕組み自体が新しい入口になる</td></tr>
+          <tr><th scope="row">入られたときの広がり</th><td>つないだ区画の中に広がりうる（15.8で範囲を絞る）</td><td>許可したアプリの範囲にとどまりやすい</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch15/ch15-11-doors.png">
+          <figcaption><span>図15-4</span>正門で一度だけ確かめるか、部屋に入るたびに確かめるか</figcaption>
+          <div class="figure__ph" role="img" aria-label="左右に同じ形の建物が並んでいる。左の建物では、正門に係の人が一人だけ立ち、正門を通った人は、建物の中のどの部屋にも自由に入っている。右の建物では、正門のほかに、書類の部屋、金庫の部屋、会議室の扉ごとに係の人が立ち、社員が社員証と持ち物を見せて、入ってよい部屋にだけ入っている。右の建物の係の人たちは、中央の机の責任者と細い線でつながっている。"><span class="en">IMAGE</span>画像準備中：ch15-11-doors.png</div>
+          <p class="figure__note">右の建物では、扉ごとの係（実施ポイント）が、責任者（ポリシーエンジン）の判断に従って通します。正門の係も、引き続き守りの一つです。</p>
+          </figure>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>VPNをZTNAに入れ替えれば、ゼロトラストが完成する。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ZTNAは、ゼロトラストの考え方でアクセスを判断する仕組みの一部です。判断のもとになるIDの管理、端末の状態の管理、権限の決め方、記録が整っていなければ、正しく判断できません。1.9で学んだように、ゼロトラストは製品の名前ではなく、段階的に近づけるものです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">少しずつ近づける</h2></div>
+        <div class="article-content">
+          <p>米国のCISAは、「Zero Trust Maturity Model」第2.0版（2023年4月）で、ゼロトラストへの取り組みを、<b>ID</b>、<b>機器</b>、<b>ネットワーク</b>、<b>アプリケーションとワークロード</b>、<b>データ</b>の五つの柱に分け、それぞれを「従来」「初期」「発展」「最適」の四つの段階で示しています。柱ごとに進み方が違ってよい、という考え方です。段階の日本語の名前は、この資料での訳です。</p>
+          <p>NISTのSP 1800-35（2025年6月）も、24の協力企業の製品を組み合わせて19の実装の例を作り、ゼロトラストを一度に作るのではなく、今ある仕組みを組み合わせて進める方法を示しています。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">五つの柱で、今の位置を確かめる</p>
+          <p>社長から「結局、うちはゼロトラストなのか」と聞かれた担当者は、相談先と一緒に、五つの柱ごとに、これまでに整えたことと、まだ足りないことを書き出しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表15-24　五つの柱で見た、あおば商事の今の状態</caption>
+          <thead><tr><th scope="col">柱</th><th scope="col">整えたこと</th><th scope="col">まだ足りないこと</th><th scope="col">進める章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ID</th><td>クラウドサービスとVPNの多要素認証。管理者はセキュリティキーのパスキー（5.10、14.8）</td><td>ログインのたびに端末の状態を条件にする仕組み。権限の定期的な見直し</td><td>第17章</td></tr>
+          <tr><th scope="row">機器</th><td>端末管理の仕組み、EDR、端末の設定の基準（第14章）。会社の端末に証明書（15.9）</td><td>私物の端末の扱いの規程の改定（14.11）</td><td>第17章、第32章</td></tr>
+          <tr><th scope="row">ネットワーク</th><td>五つの区画と区画の間の規則、IPS、DNSフィルタリング、無線LANの802.1X（この章）</td><td>有線の差し込み口の802.1X。VPNの次の形（ZTNA）の判断</td><td>この章、第22章</td></tr>
+          <tr><th scope="row">アプリケーションとワークロード</th><td>WAFとCDN（15.4）、Webアプリの診断（12.13）</td><td>クラウドサービスの設定の確認</td><td>第18章、第20章</td></tr>
+          <tr><th scope="row">データ</th><td>ファイルサーバーのフォルダーごとの権限（1.9）、暗号化（14.6）</td><td>データの分類と持ち出しの管理</td><td>第19章</td></tr>
+          </tbody></table></div>
+          <p>担当者は社長に、「ゼロトラストは、どこかで完成するものではありません。五つの柱ごとに、一段ずつ進めていきます」と説明しました。社長は、表15-24を四半期ごとの見直しに加えるよう指示しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ゼロトラストは、ネットワーク上の場所や持ち主だけを理由に信頼せず、資源への接続の前に利用者と機器を確かめる考え方で、守る単位は資源である</li>
+            <li>区画の守りをやめるのではなく、区画の中にいることを通してよい理由にしない</li>
+            <li>SP 800-207は、判断するポリシーエンジン、指示するポリシーアドミニストレーター、通したり止めたりする実施ポイントで仕組みを説明している</li>
+            <li>ZTNAは、アプリを使うたびに利用者と端末を確かめ、許可したアプリだけにつなぐ。入れ替えるだけではゼロトラストは完成しない</li>
+            <li>CISAの成熟度モデルの五つの柱と四つの段階で、柱ごとに今の位置を確かめ、少しずつ進める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ゼロトラストネットワーク</dt><dd>場所や持ち主で信頼せず、資源への接続のたびに利用者と機器を確かめて通すネットワークの考え方。<span class="terms__ref">→ 第17章・第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ZTNA<small>Zero Trust Network Access</small></dt><dd>アプリを使うたびに利用者と端末を確かめ、許可したアプリだけにつなぐ仕組み。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ポリシーエンジン<small>Policy Engine：PE</small></dt><dd>決まりと集めた情報から、資源へのアクセスを許すかを判断する部品。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ポリシー実施ポイント<small>Policy Enforcement Point：PEP</small></dt><dd>利用者と資源の間で、判断に従って接続を通したり止めたりする部品。</dd></div>
+            <div class="terms__item"><dt>ゼロトラスト成熟度モデル<small>Zero Trust Maturity Model</small></dt><dd>CISAが示す、五つの柱と四つの段階で、ゼロトラストへの取り組みの位置を確かめるための枠組み。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ゼロトラストの考え方では、社内のLANにつながっている会社の端末であれば、それだけを理由に信頼してよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　場所や持ち主だけを理由にした信頼は与えず、資源への接続の前に確かめます。<a href="#from">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SP 800-207が示す部品のうち、利用者と資源の間に立ち、判断に従って接続を通したり止めたりするものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ポリシー実施ポイント（PEP）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ポリシーエンジン（PE）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>脆弱性を管理するための一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ファイアウォール、NAC、ZTNAなどが、実施ポイントの役割を担うことができます。<a href="#parts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">VPNと比べたZTNAの特徴として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>会社のネットワーク全体につなぎ、つなぐときだけ確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>インターネットに見えている入口が、まったくなくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>許可した一つひとつのアプリにつなぎ、使うたびに利用者と端末を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ZTNAの仕組み自体は新しい入口になるため、その守りも必要です。<a href="#ztna">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社長が「VPNをZTNAに入れ替えれば、ゼロトラストは完成だね」と言いました。最も適切な説明はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>そのとおりで、ほかに必要なことはない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>ZTNAは仕組みの一部で、IDと端末の管理、権限、記録が整っていなければ正しく判断できない。柱ごとに少しずつ進める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ZTNAに入れ替えると多層防御は要らなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ゼロトラストは製品の名前ではなく、段階的に近づけるものです（1.9）。<a href="#ztna">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CISAのゼロトラスト成熟度モデル第2.0版の五つの柱に含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ネットワーク</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>データ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>予算</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　五つの柱は、ID、機器、ネットワーク、アプリケーションとワークロード、データです。<a href="#steps">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>IDを中心としたゼロトラストと条件付きアクセス：第17章「IDとアクセス管理」</li>
+              <li>ゼロトラストアーキテクチャの設計：第22章「セキュリティアーキテクチャ」</li>
+              <li>成熟度を高める取り組み：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>この章で学んだ守りを、一つのネットワークとしてどう組み立てるか。次の節では、第15章のまとめとして、安全なネットワーク設計の原則を、あおば商事の新しい構成図で確かめます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-207 Zero Trust Architecture」（NIST、2020年8月、https://csrc.nist.gov/pubs/sp/800/207/final）：ゼロトラストの定義、場所や持ち主による暗黙の信頼を与えないこと、守る単位が資源であること、ポリシーエンジン・ポリシーアドミニストレーター・ポリシー実施ポイント。IPAによる日本語訳（非公式）がある</li>
+            <li>「SP 800-207A A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Cloud Environments」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/207/a/final）：IPアドレスやサブネットによる区切りから、IDを中心にしたアクセス制御への重心の移り変わり</li>
+            <li>「SP 1800-35 Implementing a Zero Trust Architecture: High-Level Document」（NIST、2025年6月、https://csrc.nist.gov/pubs/sp/1800/35/final）：24の協力企業による19の実装の例</li>
+            <li>「Zero Trust Maturity Model Version 2.0」（CISA、2023年4月、https://www.cisa.gov/zero-trust-maturity-model）：五つの柱（Identity、Devices、Networks、Applications and Workloads、Data）と、四つの段階（Traditional、Initial、Advanced、Optimal）</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-10.html"><small>PREV</small>15.10 SASE・SSE</a>
+          <a class="next" href="ch15-12.html"><small>NEXT</small>15.12 安全なネットワーク設計</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

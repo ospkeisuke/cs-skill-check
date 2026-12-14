@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.9 VPNを狙う攻撃 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="インターネットに見えている会社の入口であるVPN装置が狙われる理由と、脆弱性、盗まれた認証情報、使われていないアカウント、公開された管理の画面などの攻撃の道筋、認証の前の脆弱性では多要素認証が役に立たない理由、更新の後の侵害の確認を含むVPN装置の運用を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.9 VPNを狙う攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.9</span>
+        </div>
+        <h1 class="article-hero__title">VPNを狙う攻撃</h1>
+        <p class="article-hero__lead">9.3で学んだように、ランサムウェアの被害に遭った組織の多くが、VPN機器からの侵入を挙げています。VPNは会社のネットワークへの入口であり、その入口はインターネットに見えています。この節では、VPN装置を狙う攻撃の道筋を整理し、多要素認証だけでは守れない攻撃と、VPN装置の運用で備えることを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">VPN装置が狙われる理由</a></li>
+            <li><a href="#routes">VPN装置を狙う攻撃の道筋</a></li>
+            <li><a href="#vuln">脆弱性を突かれると、多要素認証は役に立たない</a></li>
+            <li><a href="#operate">VPN装置の運用で備える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">VPN装置が狙われる理由</h2></div>
+        <div class="article-content">
+          <p>VPN装置は、テレワークの端末や営業所からの接続を受け付けるため、インターネットに見えています（3.12）。そして、接続が認められれば、<span class="marker">社内のネットワークの中へ通じる道</span>が開きます。攻撃者から見ると、一つ破れば中に入れる、効率のよい入口です。</p>
+          <p>9.3では、警察庁の資料から、ランサムウェアの被害に遭った組織への調査で、VPN機器からの侵入が最も多かったことを学びました。MITRE ATT&amp;CKでも、VPNなどの外から使う接続の仕組みを悪用する手口を「External Remote Services」（T1133、戦術は初期アクセスと永続化）、インターネットに面した機器の弱点を突く手口を「Exploit Public-Facing Application」（T1190）としています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="routes" aria-labelledby="h-routes">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-routes">VPN装置を狙う攻撃の道筋</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-17　VPN装置を狙う主な攻撃の道筋</caption>
+          <thead><tr><th scope="col">道筋</th><th scope="col">内容</th><th scope="col">多要素認証で止まるか</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">VPN装置の脆弱性</th><td>更新されていない装置の弱点を突き、ログインせずに装置を乗っ取る</td><td>止まらないことがある（認証の前の弱点の場合）</td><td>この節、第13章</td></tr>
+          <tr><th scope="row">盗まれた認証情報</th><td>漏れたパスワード、情報窃取型マルウェアで盗まれた情報、パスワード攻撃で当てたものでログインする</td><td>多くは止まる。ただし、すり抜ける手口がある（11.6）</td><td>10.5、11.6</td></tr>
+          <tr><th scope="row">使われていないアカウント</th><td>退職者や、テスト用のアカウントが残っている</td><td>そのアカウントが多要素認証の対象外なら止まらない</td><td>9.3、11.6</td></tr>
+          <tr><th scope="row">公開された管理の画面</th><td>VPN装置の管理の画面に、インターネットから接続できる</td><td>管理の画面の認証次第</td><td>11.5</td></tr>
+          <tr><th scope="row">サポートの切れた装置</th><td>新しく見つかった弱点が、もう修正されない</td><td>止まらないことがある</td><td>6.1</td></tr>
+          <tr><th scope="row">接続してくる端末</th><td>マルウェアに感染した端末が、正しくVPNにつなぐ</td><td>止まらない（本人の正しいログインのため）</td><td>3.12</td></tr>
+          </tbody></table></div>
+          <p>表のとおり、多要素認証が効くのは、認証情報を使う道筋です。<span class="marker">装置そのものの弱点を突かれると、ログインの手順を通らずに入られることがあります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="vuln" aria-labelledby="h-vuln">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vuln">脆弱性を突かれると、多要素認証は役に立たない</h2></div>
+        <div class="article-content">
+          <p>実際の例を見てみましょう。JPCERT/CCは、2025年1月9日に、ある製品のVPN装置などの脆弱性（CVE-2025-0282）について注意を呼びかけました。この脆弱性は、遠くの攻撃者が、認証なしで任意のコードを実行できる可能性があるものでした。JPCERT/CCは、この脆弱性が公開される前の2024年12月下旬から、国内で悪用された被害を複数確認したと追記しています。</p>
+          <p>JPCERT/CCは、修正のパッチを適用することに加えて、<b>侵害されていないかを確かめる調査</b>を勧めています。製品の提供元が用意した整合性の確認の仕組みを使うことが推奨されていますが、攻撃者がその確認を逃れようとしたり、侵害の後に、偽の更新の進み具合を表示して更新を妨げたりする事例も報告されています。</p>
+          <p>この例から、次のことが言えます。</p>
+          <ul class="dot-list">
+          <li>公表される前から悪用される脆弱性（ゼロデイ脆弱性。第13章）があるため、更新だけでは防ぎきれない期間がある</li>
+          <li><span class="marker">更新は、終わりではない</span>。更新の前に入られていた可能性を考え、侵害の確認と、必要なら認証情報の変更まで行う</li>
+          <li>装置の表示だけを信じず、提供元やJPCERT/CCの情報と、装置の外の記録を合わせて確かめる（10.8）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p class="box__title">「VPNを使っているから、社内のネットワークは安全だ」</p>
+          <p>3.12で学んだように、VPNは通り道を守る仕組みで、万能な対策ではありません。VPN装置そのものが入口として狙われ、入られた後は社内のネットワークに届きます。VPN装置を守り、入られた後に届く範囲を絞ることが、両方とも必要です。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="operate" aria-labelledby="h-operate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-operate">VPN装置の運用で備える</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-18　VPN装置の運用で確かめること</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">確かめること</th><th scope="col">関連する節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">情報を受け取る</th><td>製品の提供元の脆弱性情報や、JPCERT/CCの注意喚起を、誰が受け取り、誰に知らせるか</td><td>第13章</td></tr>
+          <tr><th scope="row">早く更新する</th><td>定期の更新に加えて、緊急の脆弱性のときに、何日以内に適用するか。委託先との分担（3.12）</td><td>第13章</td></tr>
+          <tr><th scope="row">侵害を確かめる</th><td>更新の後に、提供元が示す確認の手順を行うか。疑わしいときの相談先</td><td>第24章</td></tr>
+          <tr><th scope="row">サポートの期限</th><td>装置と、使っている版のサポートがいつまでか</td><td>6.1</td></tr>
+          <tr><th scope="row">入口を絞る</th><td>管理の画面を公開しない（11.5）。必要なら国外などからの接続を制限する（11.2）</td><td>第15章</td></tr>
+          <tr><th scope="row">アカウントを絞る</th><td>使われていないアカウントがないか。すべてが多要素認証の対象か（11.6）</td><td>第17章</td></tr>
+          <tr><th scope="row">記録と通知</th><td>ログインの成功と失敗、設定の変更の記録を残し、いつもと違う動きが知らされるか（9.9、11.6）</td><td>第23章</td></tr>
+          <tr><th scope="row">入った後の範囲</th><td>VPNでつないだ後に届く範囲が、業務に必要な分だけになっているか（1.9、11.10）</td><td>第15章</td></tr>
+          </tbody></table></div>
+          <p>VPN装置を使わずに、アプリごとに接続を確かめるゼロトラストの考え方による接続の仕組みもあります。これは第15章で学びます。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">緊急の更新は、誰が、何日以内に</p>
+          <p>3.12で、VPN装置の更新は毎月の作業になっていました。情報システム担当者は、JPCERT/CCの注意喚起を読み、「毎月では間に合わないことがある」と気付きました。また、これまで装置の提供元の脆弱性情報を受け取る登録をしていなかったことにも気付きました。</p>
+          <p>担当者は、提供元の脆弱性情報のメールと、JPCERT/CCの注意喚起の配信に登録しました。そのうえで、導入業者と話し合い、悪用が確認されている脆弱性のときは、知らせを受けてから数日以内に更新を適用し、その後に提供元が示す確認の手順も行う、という取り決めを結びました。装置のサポートの期限は、攻撃対象領域の一覧（表9-13）に書き加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>VPN装置はインターネットに見えている入口で、破られると社内のネットワークに通じるため、狙われやすい</li>
+            <li>攻撃の道筋には、脆弱性、盗まれた認証情報、使われていないアカウント、公開された管理の画面、サポートの切れた装置、感染した端末がある</li>
+            <li>認証の前の脆弱性を突かれると、多要素認証は役に立たないことがある</li>
+            <li>公表の前から悪用される脆弱性もあるため、更新で終わりにせず、侵害の確認まで行う</li>
+            <li>情報の受け取り、早い更新、侵害の確認、入口とアカウントの絞り込み、記録、入った後の範囲を、運用で確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>VPN装置<small>VPN Gateway / VPN Appliance</small></dt><dd>会社の側でVPNの接続を受け付ける機器。インターネットに見えている入口になる。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>外部リモートサービスの悪用<small>External Remote Services</small></dt><dd>VPNなどの外から使う接続の仕組みを、攻撃者が侵入や居座りに使うこと。</dd></div>
+            <div class="terms__item"><dt>ゼロデイ脆弱性<small>Zero-day Vulnerability</small></dt><dd>修正の方法が提供される前、または公表される前から悪用される脆弱性。<span class="terms__ref">→ 第13章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>侵害の確認</dt><dd>更新の前に入られていなかったか、装置や記録を調べて確かめること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">VPN装置を狙う攻撃のうち、多要素認証を設定していても止まらないことがあるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>漏れたパスワードでのログイン</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>認証の前に装置を乗っ取れる脆弱性の悪用</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>パスワードスプレー</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　装置そのものの弱点を突かれると、ログインの手順を通らずに入られることがあります。<a href="#routes">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">VPN装置の脆弱性の修正のパッチを適用すれば、それまでに入られていた可能性を考える必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　公表の前から悪用されることもあります。更新の後に、侵害の確認まで行います。<a href="#vuln">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">2025年1月にJPCERT/CCが注意を呼びかけたVPN装置などの脆弱性について、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>公開される前の2024年12月下旬から、国内で悪用された被害が複数確認された</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>認証に成功した利用者だけが悪用できる脆弱性だった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>パッチを適用すれば、確認の手順は不要とされた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　認証なしで任意のコードを実行できる可能性がある脆弱性で、パッチの適用と侵害の確認が勧められました。<a href="#vuln">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">VPN装置の更新を毎月の作業にしていますが、悪用が確認されている緊急の脆弱性が公表されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>次の月の定期の作業まで待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>VPNを使う社員に、注意して使うよう伝えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>決めておいた手順で数日以内に更新を適用し、提供元が示す侵害の確認も行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　緊急のときの期限と分担を、事前に委託先と決めておきます。<a href="#operate">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性情報の読み方とパッチ管理：第13章「脆弱性とエクスプロイト」</li>
+              <li>安全なリモートアクセスと、ゼロトラストの考え方による接続：第15章「ネットワークセキュリティ」</li>
+              <li>侵害の確認と対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>VPN装置を破った攻撃者は、そこで止まりません。次の節では、ネットワークに入り込んだ攻撃者が、社内のほかの機器へ広がっていく横展開を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Ivanti Connect Secureなどにおける脆弱性（CVE-2025-0282）に関する注意喚起」（JPCERT/CC、JPCERT-AT-2025-0001、2025年1月9日公開・2025年2月13日更新、https://www.jpcert.or.jp/at/2025/at250001.html）：認証なしで任意のコードを実行できる可能性、公開前の国内での悪用、パッチの適用と侵害有無の確認、整合性の確認の回避と偽の更新の表示</li>
+            <li>「External Remote Services」（T1133）、「Exploit Public-Facing Application」（T1190）、「Valid Accounts」（T1078）（MITRE ATT&amp;CK v20.1、2026年10月13日〜、https://attack.mitre.org/techniques/T1133/）：VPNなどの外から使う接続の悪用</li>
+            <li>ランサムウェアの被害の侵入経路の数値は、9.3の参考資料（『令和8年版 警察白書』、警察庁「令和７年におけるサイバー空間をめぐる脅威の情勢等について」）を参照しています。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-08.html"><small>PREV</small>11.8 無線LANへの攻撃</a>
+          <a class="next" href="ch11-10.html"><small>NEXT</small>11.10 ネットワーク侵入後の横展開</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.7 攻撃対象領域 | 第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃者が入り込もうとしたり、データを取り出そうとしたりできる点の集まりである攻撃対象領域の種類、知らないうちに広がる理由、洗い出して減らし、守り、見張る手順と、自社が外からどう見えているかを安全に確かめる方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch09-index.html">第9章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch09-index.html">第9章 攻撃者とサイバー攻撃</a></li>
+          <li aria-current="page">9.7 攻撃対象領域</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第9章 攻撃者とサイバー攻撃</span>
+          <span class="article-hero__no">SECTION 9.7</span>
+        </div>
+        <h1 class="article-hero__title">攻撃対象領域</h1>
+        <p class="article-hero__lead">6.4では、不要なアプリやサービスを減らすと、攻撃の入口になりうる場所の集まり、つまり攻撃対象領域が小さくなることを学びました。この節では、この考え方を、端末一台から組織全体に広げます。インターネットに見えている機器だけでなく、人、つながり、公開している情報まで含めて洗い出し、減らし、守り、見張る方法を考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">攻撃対象領域とは</a></li>
+            <li><a href="#grow">攻撃対象領域は、知らないうちに広がる</a></li>
+            <li><a href="#reduce">洗い出し、減らし、守り、見張る</a></li>
+            <li><a href="#outside">外から見た自社を知る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">攻撃対象領域とは</h2></div>
+        <div class="article-content">
+          <p><strong>攻撃対象領域</strong>（アタックサーフェス）は、NISTの用語集では、システムや環境の境界の上で、攻撃者が入り込もうとしたり、影響を与えようとしたり、データを取り出そうとしたりできる点の集まり、と説明されています。カナダのサイバーセキュリティセンターは、攻撃対象領域が広いほど、守ることが難しくなるとしています。</p>
+          <p>攻撃対象領域は、インターネットに公開している機器だけではありません。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-12　攻撃対象領域の種類</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">インターネットから届く機器とサービス</th><td>VPN装置、Webサイトとその管理画面、メールのサーバー、遠隔操作のための入口</td><td>3.7、3.12、3.14</td></tr>
+          <tr><th scope="row">クラウドとSaaS</th><td>ログインの画面、共有や公開の設定、APIキー、連携しているアプリ</td><td>4.5、4.9</td></tr>
+          <tr><th scope="row">人</th><td>メール、電話、SNSで、外から直接話しかけられる社員</td><td>7.1、7.9</td></tr>
+          <tr><th scope="row">物理</th><td>事務所の入口、持ち歩く端末、外部媒体</td><td>6.6、6.9</td></tr>
+          <tr><th scope="row">つながり</th><td>委託先の接続、取引先とのやり取り、Webサイトが読み込む外部の部品</td><td>9.5</td></tr>
+          <tr><th scope="row">公開している情報</th><td>Webサイトの社員の紹介、求人の情報、DNSのレコード、社員のSNS</td><td>7.7</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch09/ch09-07-attack-surface.png">
+          <figcaption><span>図9-3</span>攻撃対象領域は、建物の扉と窓だけではない</figcaption>
+          <div class="figure__ph" role="img" aria-label="会社の建物が描かれている。正面の扉、窓、通用口、屋上の出入口、建物から伸びる配管、配送業者用の搬入口、外に向けた掲示板、外で電話をしている社員に、それぞれ淡い黄色の丸の印が付いている。建物の外には、業者の車と、建物を遠くから観察する人物がいる。"><span class="en">IMAGE</span>画像準備中：ch09-07-attack-surface.png</div>
+          <p class="figure__note">正面の扉に鍵をかけても、通用口、搬入口、掲示板の情報、外にいる社員など、外から届く点はほかにもあります。攻撃者は、その中で最も入りやすい点を探します。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="grow" aria-labelledby="h-grow">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-grow">攻撃対象領域は、知らないうちに広がる</h2></div>
+        <div class="article-content">
+          <p>攻撃対象領域は、何もしなくても、時間とともに広がっていきます。</p>
+          <ul class="dot-list">
+          <li><b>新しく使い始めたサービス</b>：便利なSaaSを部署ごとに契約し、情報システム担当者が知らないまま使われる。会社が把握していないIT機器やサービスの利用は、<strong>シャドーIT</strong>と呼ばれる</li>
+          <li><b>一時的のつもりの公開</b>：試験や作業のために外から使えるようにした機器やポートが、そのまま残る（3.7）</li>
+          <li><b>使わなくなったのに残っているもの</b>：終わったキャンペーンのためのサイトやサブドメイン、古い機器、退職者のアカウント（9.3）</li>
+          <li><b>増えていくつながり</b>：新しい委託先、新しく連携したアプリ</li>
+          </ul>
+          <p>どれも、<span class="marker">管理する人が知らないものは、更新も設定の確認もされず、守られない</span>という点で共通しています。1.2で学んだ情報資産の台帳と、3.14の構成図は、攻撃対象領域を知るための出発点になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reduce" aria-labelledby="h-reduce">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-reduce">洗い出し、減らし、守り、見張る</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>洗い出す</b><span>情報資産の台帳と構成図をもとに、外から届く機器とサービス、アカウント、委託先の接続、公開している情報を一覧にします。</span></div></li>
+          <li><div><b>減らす</b><span>使っていないもの、目的のなくなったものを止め、閉じ、削除します（6.4）。減らしたものは、もう守る必要がありません。</span></div></li>
+          <li><div><b>守る</b><span>残したものは、更新し、多要素認証を使い、外から使える範囲を絞ります。</span></div></li>
+          <li><div><b>見張る</b><span>ログインや設定の変更の記録を残し、いつもと違う動きに気付けるようにします。</span></div></li>
+          <li><div><b>繰り返す</b><span>サービスや委託先、機器を追加したり変えたりするたびに、一覧を更新します。</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">最も効く対策は「なくす」こと</p>
+          <p>守る対象が一つ減れば、その更新も、監視も、設定の確認も要らなくなります。新しい守りを足す前に、なくせるものがないかを確かめましょう。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="outside" aria-labelledby="h-outside">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outside">外から見た自社を知る</h2></div>
+        <div class="article-content">
+          <p>攻撃者は、攻撃の前に、相手が外からどう見えるかを調べます。守る側も、自社が外からどう見えているかを知っておく必要があります。外から見える自社のIT資産を見つけ、継続して管理する取り組みは、<strong>ASM</strong>（Attack Surface Management）と呼ばれ、経済産業省は2023年5月に、その導入のためのガイダンスをまとめています。</p>
+          <p>はじめは、次のような、自社の情報を自社の立場で確かめる方法から始められます。</p>
+          <ul class="dot-list">
+          <li>自社の会社名やドメイン名で検索し、どんな情報が誰でも見られるかを確かめる</li>
+          <li>ドメインの管理画面で、DNSのレコードの一覧を確かめ、使っていない名前が残っていないかを見る</li>
+          <li>自社のWebサイト、求人の情報、会社のSNSのアカウントに、載せる必要のない情報がないかを見直す（7.7）</li>
+          <li>外から見える機器の状態は、許可と範囲を決めて、契約している診断事業者に確かめてもらう（3.7）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>「外から見た自社」を確かめるときも、調べてよいのは自社が管理し、調べる許可を持つものだけです。自社のWebサイトでも、制作会社が管理するサーバーや、クラウドの事業者の設備には、契約や利用の規約で決まりがあります。他社の機器や、範囲の決まっていないIPアドレスを、ポートスキャンなどで調べてはいけません（3.7）。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">あおば商事の攻撃対象領域の一覧</p>
+          <p>情報システム担当者は、3.14の構成図と4.10の表4-29をもとに、あおば商事の攻撃対象領域を一覧にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表9-13　あおば商事の攻撃対象領域（一部）</caption>
+          <thead><tr><th scope="col">入口</th><th scope="col">管理する人</th><th scope="col">いまの守り</th><th scope="col">これからの対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">本社のVPN装置</th><td>情報システム担当者</td><td>更新、多要素認証</td><td>退職者のアカウントを止める手順（9.3）</td></tr>
+          <tr><th scope="row">Webサイトの管理画面</th><td>制作会社とあおば商事</td><td>個人ごとのアカウント（9.5）</td><td>管理画面を使える接続元を絞るよう、制作会社に相談する</td></tr>
+          <tr><th scope="row">SaaSのログインの画面</th><td>情報システム担当者</td><td>多要素認証</td><td>一括の書き出しの承認制（9.6）</td></tr>
+          <tr><th scope="row">社員あてのメール</th><td>全社員</td><td>報告の窓口</td><td>受け付ける経路の決まりを広げる（9.4）</td></tr>
+          <tr><th scope="row">保守業者の遠隔接続</th><td>情報システム担当者</td><td>作業の期間だけ接続（3.7）</td><td>接続の記録を残す</td></tr>
+          <tr><th scope="row">DNSのレコード</th><td>情報システム担当者</td><td>—</td><td>使っていないレコードを削除する</td></tr>
+          </tbody></table></div>
+          <p>DNSのレコードを確かめると、数年前のキャンペーンのために作ったサブドメインが、すでに解約した外部のサービスを指したまま残っていました。こうした名前が残っていると、第三者がそのサービス側で同じ名前を使えるようになったときに、あおば商事のドメイン名で偽のページを出されるおそれがあります。担当者は、そのレコードを削除し、キャンペーンを終えるときの手順に、DNSのレコードの削除を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>攻撃対象領域は、攻撃者が入り込もうとしたり、データを取り出そうとしたりできる点の集まりで、広いほど守りにくい</li>
+            <li>インターネットから届く機器とサービスだけでなく、クラウドの設定、人、物理、つながり、公開している情報も含まれる</li>
+            <li>新しいサービス、一時的な公開、使わなくなったもの、増えるつながりで、知らないうちに広がる</li>
+            <li>洗い出し、減らし、守り、見張り、変更のたびに繰り返す。最も効くのは、なくすこと</li>
+            <li>外から見た自社は、自社の情報と許可された方法で確かめる。他社の機器や範囲外を調べない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃対象領域<small>attack surface</small></dt><dd>攻撃者が入り込もうとしたり、影響を与えようとしたり、データを取り出そうとしたりできる点の集まり。<span class="terms__ref">→ 第22章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>シャドーIT</dt><dd>会社が把握していないまま、業務で使われているIT機器やサービス。<span class="terms__ref">→ 第18章・第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>使われていない資産</dt><dd>目的がなくなったのに残っている機器、サイト、レコード、アカウント。守られないまま入口になる。</dd></div>
+            <div class="terms__item"><dt>ASM<small>Attack Surface Management</small></dt><dd>外から見える自社のIT資産を見つけ、継続して管理する取り組み。<span class="terms__ref">→ 第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サブドメイン</dt><dd>ドメイン名の前に名前を付けて作る、下の階層の名前。使わなくなったら削除する。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">攻撃対象領域の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者が住んでいる国や地域</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者が入り込もうとしたり、データを取り出そうとしたりできる点の集まり</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ファイアウォールの内側にある機器だけの一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃対象領域が広いほど、守ることが難しくなります。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">攻撃対象領域は、インターネットに公開している機器とサービスだけを指す。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　クラウドの設定、人、物理、取引先とのつながり、公開している情報も含まれます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">攻撃対象領域が知らないうちに広がる例として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>試験のために外から使えるようにしたサーバーが、作業の後もそのまま残っている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社内のパソコンのOSを最新の状態に更新した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>退職した社員のアカウントを、退職日に止めた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　一時的のつもりの公開や、使わなくなったのに残っているものは、守られないまま入口になります。<a href="#grow">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">攻撃対象領域を小さくする方法として、最も効果が大きいと考えられるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>使っていないものを止め、閉じ、削除する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>すべての機器に、同じ長いパスワードを設定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>一覧を作らずに、気付いたものから守りを足していく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　なくしたものは、もう守る必要がありません。<a href="#reduce">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">自社が外からどう見えているかを確かめたいと考えました。最も適切な方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>取引先のサーバーも含めて、まとめてポートスキャンをする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>インターネットで見つけた道具で、自社のIPアドレスに近い範囲を広く調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>自社のドメイン名での検索やDNSの管理画面、公開している情報を確かめ、機器の確認は許可と範囲を決めて診断事業者に依頼する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　調べてよいのは、自社が管理し、調べる許可を持つものだけです。<a href="#outside">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>外部に公開した資産の診断：第28章「脆弱性診断」</li>
+              <li>ドメインとDNSのレコードの安全な管理：第16章「メールとドメインのセキュリティ」</li>
+              <li>シャドーITとクラウドの利用のルール：第18章「クラウドセキュリティ」、第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>攻撃対象領域は、攻撃者が最初に調べる「入口の地図」です。次の節では、攻撃者が入口を調べてから目的を果たすまでの流れを、段階に分けて表すサイバーキルチェーンを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「attack surface」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/attack_surface）：攻撃対象領域の定義（NIST SP 800-53 Rev. 5 ほかによる）</li>
+            <li>「An introduction to the cyber threat environment」（Canadian Centre for Cyber Security、2022年、https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment）：攻撃対象領域が広いほど守ることが難しくなること</li>
+            <li>「ASM（Attack Surface Management）導入ガイダンス～外部から把握出来る情報を用いて自組織のIT資産を発見し管理する～」（経済産業省、2023年5月、https://www.meti.go.jp/press/2023/05/20230529001/20230529001.html）</li>
+            <li>表9-13とサブドメインの例は、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch09-06.html"><small>PREV</small>9.6 内部不正</a>
+          <a class="next" href="ch09-08.html"><small>NEXT</small>9.8 サイバーキルチェーン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21.1 DevOpsとDevSecOps | 第21章 DevSecOps | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="DevOpsとDevSecOpsの考え方を学びます。作る人と動かす人をつなぐDevOps、守りを届ける道に組み込むDevSecOps、コードから動いている環境までの道の全体と段階ごとの守り、自社で開発しない会社が決めることを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch21-index.html">第21章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch21-index.html">第21章 DevSecOps</a></li>
+          <li aria-current="page">21.1 DevOpsとDevSecOps</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第21章 DevSecOps</span>
+          <span class="article-hero__no">SECTION 21.1</span>
+        </div>
+        <h1 class="article-hero__title">DevOpsとDevSecOps</h1>
+        <p class="article-hero__lead">第20章では、作る過程の段階ごとに守りを入れ、頼む側が成果物を受け取る方法を学びました。しかし、変更が週に何度も本番に届くようになると、人がその都度すべてを確かめることはできません。この節では、作る人と動かす人をつなぐDevOpsと、そこに守りを組み込むDevSecOpsの考え方を学び、この章で扱う、コードが動いている環境に届くまでの道の全体を見渡します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">DevOps：作る人と、動かす人をつなぐ</a></li>
+            <li><a href="#devsecops">DevSecOps：守りを、届ける道に組み込む</a></li>
+            <li><a href="#path">作って届ける道を、見渡す</a></li>
+            <li><a href="#buyer">作らない会社にとっての、DevSecOps</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">DevOps：作る人と、動かす人をつなぐ</h2></div>
+        <div class="article-content">
+          <p>以前のシステムの開発では、作るチームと、本番で動かすチームが分かれていることが多くありました。作るチームは新しい機能を早く出したく、動かすチームは本番を止めたくないため、変更は数か月に一度、大きな塊でまとめて渡されました。大きな変更は、試すにも、問題の原因を探すにも、元に戻すにも時間がかかります。問題が起きると、どちらのチームの責任かという話になりがちでした。</p>
+          <p><strong>DevOps</strong>は、開発（Development）と運用（Operations）を合わせた言葉で、作る人と動かす人が「変更を速く、確実に利用者に届け続ける」という同じ目標を持って働くための考え方と実践です。主な特徴は次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>小さく、こまめに変える</b>：変更を小さく分けて、何度も届ける</li>
+          <li><b>自動にする</b>：ビルド、試験、配備（本番の環境に反映すること）を、人の手順ではなく仕組みで毎回同じように行う</li>
+          <li><b>すぐに知る</b>：本番で起きたことを、作る人もすぐに見られるようにし、次の変更に生かす</li>
+          <li><b>責任を分け合う</b>：作った物が本番で動き続けることに、作る人も責任を持つ</li>
+          </ul>
+          <p>DevOpsは、製品や職種の名前ではありません。ソフトウェアを届ける力を長く研究しているDORA（DevOps Research and Assessment）は、こうした実践の中心にある継続的デリバリーを「あらゆる種類の変更を、必要なときに、速く、安全に、持続的に届けられる力」と説明しています。速さだけを求める考え方ではないことに注意してください（21.12）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="devsecops" aria-labelledby="h-devsecops">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-devsecops">DevSecOps：守りを、届ける道に組み込む</h2></div>
+        <div class="article-content">
+          <p><strong>DevSecOps</strong>は、DevOpsの中に、セキュリティ（Security）を最初から組み込む考え方です。NISTのSP 800-204D（2024年2月）は、DevSecOpsで使われる仕組み（21.2のCI/CDパイプライン）を、ソースコードがビルド、試験、梱包、配備の段階を通って新しい版のソフトウェアになる流れとして描き、その流れの全体をソフトウェアサプライチェーン（9.5）として守る方法を示しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-1　従来の進め方と、DevSecOpsの進め方</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">従来の進め方</th><th scope="col">DevSecOps</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめる時期</th><td>公開の直前に、まとめて</td><td>変更のたびに、段階ごとに</td></tr>
+          <tr><th scope="row">確かめる人</th><td>セキュリティの担当者や診断事業者が、最後に</td><td>決まった形の確かめは道具が毎回行い、人は判断と例外と設計を担う</td></tr>
+          <tr><th scope="row">結果の届き方</th><td>報告書で、後から</td><td>変更を出した人に、その場で</td></tr>
+          <tr><th scope="row">直すまで</th><td>大きく直すことになり、公開が延びる</td><td>小さいうちに直す</td></tr>
+          <tr><th scope="row">守る対象</th><td>できあがったアプリ</td><td>アプリと、それを作って届ける仕組みそのもの</td></tr>
+          </tbody></table></div>
+          <p>表の最後の行が大切です。DevSecOpsには二つの面があります。一つは、届ける道の上に、決めた確かめを自動で置くことです。もう一つは、<span class="marker">道そのもの（ソースコードの保管場所、パイプライン、ビルドの環境、署名の鍵、配布物の置き場所）も、守る対象にすること</span>です。道は本番を変えられる強い権限を持つため、乗っ取られると、正しい手順を通って悪意のある変更が届いてしまいます。</p>
+          <p>確かめを、作る過程の早い段階（時間の流れを左から右に描いたときの左側）に移すことを<strong>シフトレフト</strong>と呼びます。早く見つけるほど、直す手間は小さくなります（20.1）。ただし、早い段階だけでは足りません。公開の後に新しく見つかる脆弱性や、本番での設定のずれ、攻撃は、動いている環境で見張る必要があります。左にも右にも、確かめを置きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="path" aria-labelledby="h-path">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-path">作って届ける道を、見渡す</h2></div>
+        <div class="article-content">
+          <p>この章では、開発者が書いたコードが、利用者が使う本番の環境に届くまでの道を、段階に分けて見ていきます。</p>
+          <figure class="figure">
+          <figcaption><span>図21-1</span>コードが、動いている環境に届くまでの道</figcaption>
+          <pre class="code"><code> [Developer PC] --(1) push--> [Source repository]
+                                   |  (2) pull request + review (20.9)
+                                   v
+ [Dependencies] ------------> [CI: build + tests]
+  (libraries, base images,         |  (3) automated security tests (21.3)
+   pipeline components: 21.7)      v
+                          [Artifact + SBOM + signature + provenance]
+                                   |  (4) store in registry (21.5, 21.9)
+                                   v
+                          [CD: deploy with approval (21.2)]
+                                   |
+                     +-------------+--------------+
+                     v                            v
+            [Verification env]  ------->  [Production env (IaC: 21.4)]
+                                                  |  (5) run + watch
+                                                  v
+                                   [Containers / Kubernetes (21.5, 21.6)]
+
+ Protect the road itself: build environment (21.10), secrets (21.8),
+ signing keys (21.9), the whole supply chain (21.11)</code></pre>
+          <p class="figure__note">（1）から（5）の段階ごとに、確かめる場所があります。道の上を通る物だけでなく、道そのもの（下の2行）も守る対象です。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表21-2　道の段階と、狙われ方と、主な守り</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">起きること</th><th scope="col">狙われ方の例</th><th scope="col">主な守り</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">コード</th><td>変更を書いて、保管場所に入れる</td><td>シークレットの混入、承認のない変更</td><td>レビュー、枝の保護、シークレットスキャン</td><td>20.8、20.9、21.8</td></tr>
+          <tr><th scope="row">部品</th><td>ライブラリやイメージの土台を取り込む</td><td>脆弱な版、悪意のある版</td><td>SCA、版の固定、更新の続け方</td><td>21.7</td></tr>
+          <tr><th scope="row">ビルドと検査</th><td>コードと部品から配布物を作り、自動で確かめる</td><td>ビルドの環境の乗っ取り、検査の抜け</td><td>使い捨ての環境、自動の検査と止める基準</td><td>21.3、21.10</td></tr>
+          <tr><th scope="row">配布物</th><td>作った物を置き場所に置く</td><td>置き場所でのすり替え</td><td>署名、来歴</td><td>21.9、21.11</td></tr>
+          <tr><th scope="row">配備</th><td>検証の環境と本番の環境に反映する</td><td>承認の抜け、強すぎる権限、手作業の反映</td><td>承認の設定、一時的な認証情報</td><td>21.2</td></tr>
+          <tr><th scope="row">動いている環境</th><td>サーバーやコンテナで動き続ける</td><td>設定のずれ、古いイメージ、強すぎるコンテナ</td><td>IaC、コンテナとKubernetesの守り、作り直し</td><td>21.4〜21.6</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch21/ch21-01-line.png">
+          <figcaption><span>図21-2</span>最後の一人の検査係と、流れの途中の確かめ</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に二つの場面が並んでいる。左では、長いベルトコンベアの終わりに検査係が一人だけ立ち、流れてくる箱の山に追われている。右では、同じベルトコンベアの途中に小さな検査の台がいくつも置かれ、箱は一つずつ確かめられて流れていく。右の場面の工場の建物の入口には、鍵のかかった扉がある。"><span class="en">IMAGE</span>画像準備中：ch21-01-line.png</div>
+          <p class="figure__note">最後の一人がすべてを確かめるより、流れの途中で一つずつ確かめるほうが、見落としも手直しも少なくなります。工場そのものの扉にも鍵が要ります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="buyer" aria-labelledby="h-buyer">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-buyer">作らない会社にとっての、DevSecOps</h2></div>
+        <div class="article-content">
+          <p>あおば商事は、自社ではプログラムを書かず、パイプラインも動かしていません。動かしているのは制作会社です。それでも、DevSecOpsはあおば商事に関わります。Webサイトとマイページはあおば商事が契約するIaaSのアカウント（18.1）で動き、本番に配備する権限は、あおば商事が制作会社の仕組みに渡しているからです。18.8で「開発の段階の確認は、自社で開発をしない会社では、委託先の仕組みで行うことになる」としたのは、このためです。</p>
+          <p>頼む側が決めることは、主に次の四つです。</p>
+          <ul class="dot-list">
+          <li><b>誰が、どの道を通って、自社の環境に変更を入れられるか</b>：パイプライン以外の道（手作業の反映）を残すか（21.2）</li>
+          <li><b>道の上で、何を確かめ、何があれば止めるか</b>：止める基準と例外を認める人（21.3、21.12）</li>
+          <li><b>リリースのたびに、何を受け取るか</b>：検査の結果、SBOM、署名、来歴（21.9、21.11）</li>
+          <li><b>道そのものを、委託先がどう守っているか</b>：ビルドの環境、鍵、記録（21.10）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>DevSecOpsとは、パイプラインにセキュリティの検査の道具を足すことである。道具を入れれば、DevSecOpsになる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>道具は手段の一つです。誰が結果を見るか、何があれば止めるか、例外を誰が認めるかを決めなければ、知らせが積み上がるだけです。また、道そのものを守らなければ、検査の道具を入れたパイプラインが、本番への近道として狙われます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">変更が本番に届くまでを、図に描いてもらう</p>
+          <p>13.11の四半期ごとの見直しで、情報システム担当者は、相談先のセキュリティ会社と制作会社の開発の責任者に集まってもらい、マイページの変更が本番に届くまでを、図21-1のような図に描いてもらいました。20.12で定めた「開発のセキュリティの取り決め 第1版」の多くは、変更のたびに自動で動く仕組みで行う前提だったからです。図をたどると、次のことがわかりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表21-3　図をたどって見つかったことと、扱う節</caption>
+          <thead><tr><th scope="col">見つかったこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><td>配備の仕組みが引き受ける本番の役割（18.7）は、制作会社の保管場所からなら、どの枝の作業からでも引き受けられる条件だった。障害のときに、開発者が自分のパソコンで作った配布物を「設定の変更」の役割（18.2）で本番に直接置いたことが、この半年で2回あった</td><td>21.2</td></tr>
+          <tr><td>パイプラインの中で使う外部の部品を、版の名前（タグ）だけで指定していた</td><td>21.2、21.8</td></tr>
+          <tr><td>IaaSの環境は画面の操作で作られ、設計の図にないリソースが残っていた。18.11の検証用の保存先も、その一つだった</td><td>21.4</td></tr>
+          <tr><td>第2期で図面のサムネイルを作る処理（20.12）はコンテナで動かす予定で、元にしたイメージは2年前に作られた公開のもので、管理者の権限で動き、コンパイラなどの道具も入っていた</td><td>21.5</td></tr>
+          <tr><td>そのイメージを検査に加えると、部品の脆弱性の知らせが一度に300件を超え、誰も見ていなかった</td><td>21.7</td></tr>
+          <tr><td>ビルドの作業の記録に、検証用のデータベースへの接続の文字列が出ていた</td><td>21.8</td></tr>
+          <tr><td>本番で動いている配布物が、パイプラインで作った物と同じかを確かめる方法がなかった</td><td>21.9、21.11</td></tr>
+          <tr><td>ビルドは、制作会社の事務所にある1台のビルド用のサーバーで、あおば商事を含むすべての顧客の分が動いていた。開発者は全員が管理者でログインでき、OSの更新は1年止まっていた</td><td>21.10</td></tr>
+          </tbody></table></div>
+          <p>制作会社の責任者は、「SASTもSBOMも、取り決めどおりにパイプラインで動かしています」と説明しました。どれも本当でした。抜けていたのは、道の上の確かめではなく、道そのものの守りと、道を通らない変更の扱いでした。担当者は、この表を相談先との見直しの議題にし、節ごとに直していくことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>DevOpsは、作る人と動かす人が同じ目標を持ち、小さく、こまめに、自動で変更を届け、本番から学ぶ考え方と実践である。製品や職種の名前ではない</li>
+            <li>DevSecOpsは、DevOpsに守りを最初から組み込む考え方で、届ける道の上に確かめを自動で置くことと、道そのものを守ることの二つの面がある</li>
+            <li>確かめを早い段階に移すシフトレフトは手直しを減らすが、動いている環境での見張りも要る</li>
+            <li>コードから動いている環境までの道は、コード、部品、ビルドと検査、配布物、配備、動いている環境に分けて、段階ごとに守りを置ける</li>
+            <li>作らない会社も、自社の環境に変更を入れる道、止める基準と例外、受け取る物、委託先の道の守り方を決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>DevOps</dt><dd>作る人と動かす人が同じ目標を持ち、小さく、こまめに、自動で変更を届け、本番から学ぶ考え方と実践。<span class="terms__ref">→ 21.12で詳しく</span></dd></div>
+            <div class="terms__item"><dt>DevSecOps</dt><dd>DevOpsにセキュリティを最初から組み込み、届ける道の上の確かめと、道そのものの守りを行う考え方。</dd></div>
+            <div class="terms__item"><dt>シフトレフト<small>shift left</small></dt><dd>確かめを、作る過程の早い段階に移すこと。動いている環境での見張りと組み合わせる。</dd></div>
+            <div class="terms__item"><dt>配布物<small>artifact</small></dt><dd>ビルドで作られ、配備される物。実行ファイル、パッケージ、コンテナイメージなど。<span class="terms__ref">→ 21.9・21.11で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">DevSecOpsは特定のセキュリティ製品の名前で、その製品を導入すれば、DevSecOpsを実践していることになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　DevSecOpsは考え方と実践です。道具は手段の一つで、誰が結果を見て何で止めるかを決め、道そのものも守ります。<a href="#devsecops">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">DevSecOpsで守る対象として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>できあがったアプリだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>開発者のパソコンだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>アプリと、ソースコードの保管場所、パイプライン、ビルドの環境、署名の鍵など、作って届ける仕組みそのもの</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　道は本番を変えられる強い権限を持つため、道そのものも守る対象です。<a href="#devsecops">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">図21-1の道のうち、ライブラリやイメージの土台などの部品を取り込む段階で起こりうる狙われ方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>脆弱な版や、悪意のある版が取り込まれる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>利用者のパスワードが、画面からのぞき見される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>本社の複合機の管理の画面が、初期のパスワードのままになる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　部品の段階では、SCA、版の固定、更新の続け方で守ります（21.7）。<a href="#path">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">自社ではプログラムを書かず、委託先のパイプラインで自社のIaaSのアカウントに配備してもらっている会社が、決めることとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>委託先が動かしている仕組みなので、何も決めなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社の環境に変更を入れられる道と人、止める基準と例外を認める人、リリースのたびに受け取る物、委託先の道の守り方を決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>委託先のパイプラインの道具を自社で選び、自社の担当者が毎回操作する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　本番の環境と、そこに配備する権限は、頼む側のものです。頼む側にしか決められないことがあります。<a href="#buyer">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>開発の段階ごとの守りと、頼む側が受け取る成果物：第20章「安全な設計と開発」</li>
+              <li>委託先とソフトウェアサプライチェーンの管理：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>次の節では、図21-1の道の中心にある、変更を受け取ってビルドし、試験し、配備する仕組み、CI/CDパイプラインを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-204D, Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines」（NIST、2024年2月、https://csrc.nist.gov/pubs/sp/800/204/d/final）：DevSecOpsとCI/CDパイプライン、ビルド・試験・梱包・配備の段階、ソフトウェアサプライチェーンの守りをパイプラインに組み込む方法</li>
+            <li>「Capabilities: Continuous delivery」（DORA、2026年12月9日確認、https://dora.dev/capabilities/continuous-delivery/）：継続的デリバリーの定義（あらゆる種類の変更を、必要なときに、速く、安全に、持続的に届ける力）</li>
+            <li>表21-1、表21-2の分け方は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-index.html"><small>PREV</small>第21章 DevSecOps</a>
+          <a class="next" href="ch21-02.html"><small>NEXT</small>21.2 CI/CDパイプライン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

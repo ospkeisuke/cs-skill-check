@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第35章 事業継続と災害対策 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="BCPとBCM、災害・障害・攻撃の違い、BIA、RTOとRPO、バックアップ戦略、冗長化、ディザスタリカバリー、ランサムウェア対応、緊急連絡網、復旧訓練、復旧計画の継続的改善を、止まっても大切な業務を続け、決めた時間の中で戻す視点で学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+            <li aria-current="page">第35章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第8部 組織のセキュリティを管理する</span>
+          <span class="ch-hero__chapter">CHAPTER 35</span>
+        </div>
+        <h1 class="ch-hero__title">事業継続と災害対策</h1>
+        <p class="ch-hero__lead">第34章では、外の相手と一緒に守る方法を学び、最後に、多くの業務が同じ相手や基盤に頼る四つの集まりを見つけました。この章では、災害、システムの障害、サイバー攻撃のどれが起きても、大切な業務を続け、決めた時間の中で戻す方法を学びます。BCPとBCM、災害・障害・攻撃の違い、BIA、RTOとRPOで目標を決め、バックアップ戦略、冗長化、ディザスタリカバリー、ランサムウェア対応で備えを組み立て、緊急連絡網、復旧訓練、継続的な改善で、計画が本当に動き続けるようにします。止まらないことだけを目指すのではなく、止まっても回る会社をつくります。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「全部のシステムを二重にすれば、止まらないだろう」</h2>
+          <p>第34章の後の四半期ごとの見直しで、社長は、サプライチェーンの地図で見つかった四つの集まりを、事業継続の計画の最初の議題にするよう指示しました。会社のアカウントの仕組み、同じクラウドの同じ地域で動く顧客管理と受注管理のサービス、多くの役割を持つ相談先、代わりのない配送の委託先です。</p>
+          <p>情報システム担当者が、会社の中にある「止まったとき」の決まりを集めると、総務部の10年前の防災マニュアル、22.6の「出入口の機器が止まったときの手順」、24.3のインシデント対応の手引き、19.8で社長が指示した「紙と受注管理のサービスで受注を続ける手順」の宿題、24.13の訓練で残った身代金の判断の材料が、ばらばらに見つかりました。どの業務を、何日で戻すかを決めた文書は、どこにもありませんでした。19.7で測ったファイルサーバー全体の復元は14時間、19.8の攻撃の場面の見積もりは2日でした。</p>
+          <p>部長会で担当者が説明すると、社長は言いました。「防災マニュアルはあるし、バックアップも毎晩取っている。足りないなら、全部のシステムを二重にすれば止まらないだろう。BCPは、担当者がITの分を作ってくれればいい」</p>
+          <p>担当者は、システムを二重にすることと、受注を止めないことが同じなのかを、すぐには説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>災害、障害、攻撃のどれが起きても、会社の大切な業務を続け、決めた時間の中で戻すには、何を先に決め、どんな備えを組み合わせ、どう確かめ、どう保ち続ければよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>BCPとBCMの意味と、防災、インシデント対応、ディザスタリカバリーの計画との関係を説明できる</li>
+            <li>災害、障害、攻撃の違いを踏まえ、失うものごとに備え、攻撃のときに加わる手順を説明できる</li>
+            <li>BIAで業務の影響と頼り先を調べ、最大許容停止時間、RTO、RPO、目標復旧レベルを決め、実力との差を示せる</li>
+            <li>バックアップ戦略、冗長化、ディザスタリカバリー、ランサムウェアのときの判断を、目標に合わせて組み合わせられる</li>
+            <li>緊急連絡網と復旧訓練で計画を確かめ、変化に合わせて直し続ける方法を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch06-07.html">第6章 6.7 バックアップの取り方</a></li>
+              <li><a href="ch10-04.html">第10章 10.4 ランサムウェア</a></li>
+              <li><a href="ch19-07.html">第19章 19.7 バックアップと復元</a></li>
+              <li><a href="ch19-08.html">第19章 19.8 ランサムウェアに強いバックアップ</a></li>
+              <li><a href="ch22-06.html">第22章 22.6 可用性と冗長化</a></li>
+              <li><a href="ch24-03.html">第24章 24.3 準備</a></li>
+              <li><a href="ch24-07.html">第24章 24.7 復旧</a></li>
+              <li><a href="ch24-13.html">第24章 24.13 インシデント対応訓練</a></li>
+              <li><a href="ch31-03.html">第31章 31.3 発生可能性と影響度</a></li>
+              <li><a href="ch34-10.html">第34章 34.10 サプライチェーン全体の可視化</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch35-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">BCPとBCM</span><span class="lesson__desc">事業継続計画と事業継続マネジメントの意味、ほかの計画との関係、BCMの一回り、ISO 22301と中小企業向けの制度を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">災害・障害・攻撃の違い</span><span class="lesson__desc">三つの原因の止まり方と戻し方の違い、攻撃を想定した計画で変わること、失うものごとに備える考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">BIA</span><span class="lesson__desc">業務が止まったときの影響を時間の流れで調べ、最大許容停止時間と、業務が頼っているものを書き出す方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">RTOとRPO</span><span class="lesson__desc">四つの目標の関係、業務の目標とシステムの目標、攻撃のときに目標が届かなくなる理由、目標と実力の差の示し方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">バックアップ戦略</span><span class="lesson__desc">目標から逆算して決める項目、完全・差分・増分、戻すための道具一式、SaaSのデータの書き出しを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">冗長化</span><span class="lesson__desc">人、場所、外の相手を含めた業務の段の冗長化、SLAの読み方、冗長化が攻撃に効かない場面を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">ディザスタリカバリー</span><span class="lesson__desc">代わりの場所の形、クラウドでの四つの形、戻す順番と切り替え、復旧の手順書に書くことを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">ランサムウェア対応</span><span class="lesson__desc">止めながら業務を続ける判断、身代金を求められたときの判断の材料、盗まれたことへの対応を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">緊急連絡網</span><span class="lesson__desc">安否の確認、対応の連絡、社外への連絡の違い、性質の違う道の重ね方、個人の連絡先の扱いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">復旧訓練</span><span class="lesson__desc">訓練で確かめること、訓練の種類、年間の計画と評価、業務を止めずに安全に行う注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch35-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">復旧計画の継続的改善</span><span class="lesson__desc">見直しのきっかけ、計画が古くなっていないかを確かめる指標、既存の仕組みへの組み込み方を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch35-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第35章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-summary.html"><small>PREV</small>第34章 章末</a>
+          <a class="next" href="ch35-01.html"><small>NEXT</small>35.1 BCPとBCM</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.1 デジタルフォレンジックとは何か | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="デジタルフォレンジックの意味と、インシデントの調査、内部不正の調査、法的な争いなどの使い道、NISTのSP 800-86が示す収集・検査・分析・報告の四つの段階、調べる前に問いを決める理由、社内と外部の専門家の分担を学び、あおば商事で起きた営業所のパソコンの遠隔操作を、この章を通じてたどる出来事として確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.1 デジタルフォレンジックとは何か</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.1</span>
+        </div>
+        <h1 class="article-hero__title">デジタルフォレンジックとは何か</h1>
+        <p class="article-hero__lead">第24章では、インシデントに気付いてから閉じるまでの流れを学び、その間に手がかりを変えずに残すことを続けました。残した手がかりから、何が起きたのかを、後から誰が確かめても同じ答えになる形で明らかにする技術が、デジタルフォレンジックです。この節では、その目的と進め方の全体を見渡します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">デジタルフォレンジックとは</a></li>
+            <li><a href="#process">四つの段階</a></li>
+            <li><a href="#questions">調べる前に問いを決める</a></li>
+            <li><a href="#who">誰が行うか</a></li>
+            <li><a href="#aoba">あおば商事で起きたこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">デジタルフォレンジックとは</h2></div>
+        <div class="article-content">
+          <p><b>デジタルフォレンジック</b>は、コンピューターや記憶装置、ネットワーク、クラウドのサービスに残った電子的な記録を、変えずに集め、調べ、そこから事実を明らかにして、ほかの人が確かめられる形で示すための技術と手順です。「フォレンジック」は、もともと「法廷の」という意味の言葉で、裁判で使える証拠を扱う科学を指していました。</p>
+          <p>米国のNISTは、2006年8月のSP 800-86「Guide to Integrating Forensic Techniques into Incident Response」で、フォレンジックを、警察の捜査の視点ではなく、組織のIT部門の視点から説明しています。インシデントの調査だけでなく、システムの障害の原因を調べることにも使えるとしています。この章も、同じ立場で、会社が自分の環境で起きたことを調べるためのフォレンジックを扱います。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-1　デジタルフォレンジックが使われる主な場面</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">知りたいことの例</th><th scope="col">関連する章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">サイバー攻撃の調査</th><td>どこから入られ、何をされ、何が外に出たか。まだ残っているものはないか</td><td>第24章</td></tr>
+          <tr><th scope="row">内部不正の調査</th><td>社員や委託先の人が、決まりに反してデータを持ち出したり、消したりしていないか</td><td>9.6、第33章</td></tr>
+          <tr><th scope="row">法的な争いへの備え</th><td>契約上の争いや訴訟で、いつ誰が何をしたかを示す</td><td>第33章、第34章</td></tr>
+          <tr><th scope="row">障害や事故の原因の調査</th><td>設定の誤りや操作の誤りが、いつ、どの操作で起きたか</td><td>18.11</td></tr>
+          </tbody></table></div>
+          <p>24.8で学んだ<b>証拠保全</b>は、フォレンジックの入口に当たります。手がかりを変えずに残しておかなければ、どれほど優れた技術でも、確かな答えは出せません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="process" aria-labelledby="h-process">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-process">四つの段階</h2></div>
+        <div class="article-content">
+          <p>SP 800-86は、フォレンジックの進め方を、<b>収集</b>、<b>検査</b>、<b>分析</b>、<b>報告</b>の四つの段階で示しています。記憶装置などの媒体から、調べられる形のデータを取り出し、データから意味のある情報を見つけ、情報を組み合わせて事実を明らかにし、それを伝えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-2　フォレンジックの四つの段階（NIST SP 800-86をもとに）</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">すること</th><th scope="col">この章の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">収集</th><td>関係する記録を見つけ、変えずに写し取り、変わっていないことを示せるように扱う</td><td>25.2〜25.6</td></tr>
+          <tr><th scope="row">検査</th><td>集めた写しから、関係するデータを取り出して読める形にする。量を絞る</td><td>25.4〜25.7</td></tr>
+          <tr><th scope="row">分析</th><td>取り出したデータを組み合わせ、時刻の順に並べ、問いに答える</td><td>25.7〜25.9</td></tr>
+          <tr><th scope="row">報告</th><td>わかったこと、その根拠、わからないこと、勧めを、読む人に合わせて伝える</td><td>25.10、25.11</td></tr>
+          </tbody></table></div>
+          <p>国際規格のISO/IEC 27037:2012は、このうち収集の部分を詳しく扱い、電子的な証拠の「識別」「収集」「取得」「保全」の指針を示しています。ISOのWebサイトによると、この規格は2018年に見直されて現行の版とされ、確認時点では再び見直しの段階にあります。日本では、特定非営利活動法人デジタル・フォレンジック研究会が「証拠保全ガイドライン」を公開しており、確認時点の最新は第10版で、クラウドのサービスの証拠保全の参考情報も加えられています。</p>
+          <figure class="figure figure--image" data-img="images/ch25/ch25-01-before-cleanup.png">
+          <figcaption><span>図25-1</span>片付ける前に、残っているものを調べる</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に二つの場面が並んでいる。左では、事務所の机の上を、作業着の人が雑巾で急いで拭き、書類や小物を箱に詰めて片付けている。右では、同じ机の前で、調査の係の人が手袋をはめ、机の上の小物に番号の札を置き、写真を撮り、手元の用紙に書き留めている。そばで、机の持ち主が説明している。"><span class="en">IMAGE</span>画像準備中：ch25-01-before-cleanup.png</div>
+          <p class="figure__note">初期化や作り直しは、片付けに当たります。片付けた後では、何があったかを確かめられません。片付ける前に、何を確かめたいかを決め、変えずに残してから調べます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="questions" aria-labelledby="h-questions">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-questions">調べる前に問いを決める</h2></div>
+        <div class="article-content">
+          <p>フォレンジックは、記憶装置の中を隅から隅まで眺める作業ではありません。会社のパソコン1台の中にも、数十万のファイルと、何年分もの記録があります。<span class="marker">先に「何に答えたいか」という問いを決め、その問いに答えるために必要な証拠を集めて調べます</span>。問いが決まっていないと、時間と費用がかかるうえに、大事な手がかりを見落とします。</p>
+          <p>サイバー攻撃の調査では、24.4の表24-12の問いが出発点になります。入口はどこか、いつからか、何をしたか、どこまで広がったか、誰に影響したか、今も続いているか、です。フォレンジックは、これらの問いに、記録の写しを使って、より深く、より確かに答えます。</p>
+          <ul class="dot-list">
+          <li><b>問いは、決めることにつなげる</b>：「外に出たか」は、個人情報保護委員会への報告や取引先への連絡を決める問いです（24.9、24.10）。「入口は何か」は、直す対策を決める問いです</li>
+          <li><b>問いには、答えの期限がある</b>：報告の期限や、業務を戻す予定から、いつまでにどの問いに答えるかを決めます</li>
+          <li><b>問いは、途中で増える</b>：調べていくうちに、新しい通信先やアカウントが見つかれば、問いを加えます</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>フォレンジックは、犯人の名前や居場所を突き止めるための技術である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>会社が行うフォレンジックで答えられるのは、多くの場合、自社の環境の中で何が起きたかです。攻撃者が誰かを突き止めることは、ほとんどの場合できず、それは捜査機関の仕事です。会社にとって大切なのは、入口、範囲、影響、残っているものを確かめ、報告と対策を決めることです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="who" aria-labelledby="h-who">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-who">誰が行うか</h2></div>
+        <div class="article-content">
+          <p>メモリやディスクの写しを取り、その中身を分析する作業には、専門の知識、道具、経験が要ります。手順を誤ると証拠を変えてしまい、後から取り戻せません。中小の会社では、社内では次のことを行い、写しの取得と分析は外部の専門家に頼む形が現実的です。</p>
+          <ul class="dot-list">
+          <li><b>社内で行うこと</b>：調べる問いと期限を決める、端末を切り離して電源を入れたままにする（10.12）、記録が消えないようにする（24.8）、端末と記録を誰がいつ扱ったかを書き残す（25.3）、専門家への依頼と費用を決める</li>
+          <li><b>外部の専門家に頼むこと</b>：メモリとディスクの写しの取得、写しの分析、マルウェアの解析、調査報告書の作成</li>
+          </ul>
+          <p>外部の専門家を選ぶ材料の一つとして、経済産業省の「情報セキュリティサービス基準」があります。IPAは、この基準に適合すると審査された事業者のサービスの一覧を公開しており、その中に「デジタルフォレンジックサービス」の一覧があります（確認時点の最終更新は2026年10月9日）。一覧への掲載は、IPAによる保証ではありません。費用の見積もり、作業の範囲、報告書の形、守秘の取り決めを確かめて選びます。<span class="marker">インシデントが起きてから探すのではなく、前もって頼む先と連絡の方法を決めておく</span>ことが大切です（24.3）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事で起きたこと</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">月曜日の深夜の、営業所のパソコンの遠隔操作</p>
+          <p>この章では、あおば商事で起きた一つの出来事を、節ごとにたどります。ある月曜日の午前2時過ぎ、相談先のセキュリティ会社から、情報システム担当者の携帯電話に連絡が入りました。営業所の社員のパソコンから、サーバーの区画のいくつものアドレスへの接続が試され、出入口の機器が拒否して、検知ルールAB-01（区画の間の探索）の知らせが出たこと。続けてEDRが、そのパソコンで資格情報を盗もうとする動きを確かさの高い知らせとして出し、表23-12の取り決めどおり、パソコンを自動で隔離したことでした。パソコンは、金曜日の夕方から営業所の席に置かれたまま、電源が入っていました。</p>
+          <p>担当者は、プレイブックPB-03に沿って、インシデントの重さを「重大」として宣言し、総務部長と社長に電話しました。相談先が朝までに記録を調べると、その夜、社員のアカウントで、ファイルサーバーの営業部のフォルダーの中の、営業所の案件のファイルが多数読まれ、その直後に、パソコンから社外の見慣れない宛先への通信が数分間続いていたことがわかりました。</p>
+          <p>朝8時30分の打ち合わせで、社長は言いました。「隔離したんだから、もう広がらないんだろう。パソコンは初期化して、社員にすぐ返せばいい。どのファイルを見られたかは、ファイルサーバーの記録でわかるじゃないか。何日もかけてパソコンの中まで調べて、何がわかるというんだ」。</p>
+          <p>担当者は、ファイルサーバーの記録からわかるのは「読まれたファイル」だけで、どうやって入られたのか、いつから何が動いていたのか、外に出たのは何か、ほかのパソコンにも入られていないかは、パソコンの中を調べなければわからないと説明しました。そして、相談先と、調べる問いを表25-3のように決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-3　あおば商事の調査の問い</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">決めることへのつながり</th><th scope="col">主に使う証拠</th><th scope="col">答えの目安</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Q1 入口は何か</th><td>再発を防ぐ対策</td><td>ディスクの写し、端末の記録</td><td>3日</td></tr>
+          <tr><th scope="row">Q2 いつから、何が動いていたか</th><td>影響の期間と、ほかに盗まれたもの</td><td>メモリとディスクの写し、EDRの記録</td><td>3日</td></tr>
+          <tr><th scope="row">Q3 攻撃者は何をしたか。どのファイルに触れたか</th><td>影響を受けた取引先と個人の範囲</td><td>ファイルサーバーの記録、メモリ、EDRの記録</td><td>2日</td></tr>
+          <tr><th scope="row">Q4 外に何が出たか</th><td>個人情報保護委員会への報告、取引先への連絡</td><td>出入口の機器とDNSの記録、ディスクの写し</td><td>2日</td></tr>
+          <tr><th scope="row">Q5 ほかの端末やアカウントに広がったか</th><td>封じ込めと作り直しの範囲</td><td>EDR、IdP、ファイルサーバーの記録</td><td>2日</td></tr>
+          <tr><th scope="row">Q6 パソコンの外に残っているものはないか</th><td>インシデントを閉じる条件（24.7）</td><td>IdP、メール、VPNの記録、解析の結果</td><td>5日</td></tr>
+          </tbody></table></div>
+          <p>社長は、調査の費用の上限と、この問いに答えることを相談先に頼むことを承認しました。パソコンは隔離したまま、電源を入れた状態で残し、社員には予備のパソコンを渡すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>デジタルフォレンジックは、電子的な記録を変えずに集め、調べ、事実を明らかにして、ほかの人が確かめられる形で示す技術と手順である</li>
+            <li>攻撃の調査のほか、内部不正の調査、法的な争いへの備え、障害の原因の調査にも使う。証拠保全はその入口に当たる</li>
+            <li>NISTのSP 800-86は、収集、検査、分析、報告の四つの段階を示す。ISO/IEC 27037は収集の部分（識別・収集・取得・保全）の指針である</li>
+            <li>調べる前に、決めることにつながる問いと、答えの期限を決める。会社のフォレンジックで答えるのは、多くの場合、自社の環境で何が起きたかである</li>
+            <li>写しの取得と分析は外部の専門家に頼み、社内では問いと期限、端末と記録の扱い、扱った記録、依頼と費用を決める。頼む先は前もって決めておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>デジタルフォレンジック<small>digital forensics</small></dt><dd>電子的な記録を変えずに集め、調べ、事実を明らかにして、ほかの人が確かめられる形で示す技術と手順。<span class="terms__ref">→ 第37章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SP 800-86<small>NIST Special Publication 800-86</small></dt><dd>NISTの、フォレンジックをインシデント対応に組み込むための指針（2006年8月）。</dd></div>
+            <div class="terms__item"><dt>収集・検査・分析・報告<small>collection, examination, analysis, reporting</small></dt><dd>SP 800-86が示すフォレンジックの四つの段階。</dd></div>
+            <div class="terms__item"><dt>ISO/IEC 27037<small>ISO/IEC 27037:2012</small></dt><dd>電子的な証拠の識別、収集、取得、保全の指針を示す国際規格。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>調査の問い</dt><dd>フォレンジックで答える問い。決めることにつながる問いと、答えの期限を先に決める。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">会社が行うデジタルフォレンジックの主な目的は、攻撃者の名前と居場所を突き止めることである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　会社のフォレンジックで答えるのは、多くの場合、自社の環境の中で何が起きたかです。攻撃者を突き止めるのは捜査機関の仕事です。<a href="#questions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">NISTのSP 800-86が示すフォレンジックの段階を、進む順に並べたものとして、最も適切なものはどれですか。<br>① 分析　② 収集　③ 報告　④ 検査</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>④ → ② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>② → ④ → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　媒体からデータを取り出し、データから情報を見つけ、事実を明らかにして、伝えます。<a href="#process">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">フォレンジックを始める前に問いを決める理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>何に答えたいかによって、集める証拠と調べる範囲が決まり、時間と費用をかけすぎずに大事な手がかりを見落とさないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>問いを決めれば、証拠を変えずに残す必要がなくなるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>問いを決めておけば、調べなくても答えがわかるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　問いは、報告や対策など、決めることにつなげて立てます。<a href="#questions">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">専任のセキュリティ担当者がいない会社で、社員のパソコンがマルウェアに感染した疑いがあります。フォレンジックの進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>担当者が、ネットで見つけた調査の道具をそのパソコンで動かして、まず自分で中身を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社内では問いと期限を決め、端末と記録を変えずに残して扱いを記録し、写しの取得と分析は外部の専門家に頼む</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>調べるとパソコンが使えなくなるため、すぐに初期化して返す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　手順を誤ると証拠を変えてしまい、後から取り戻せません。頼む先は前もって決めておきます。<a href="#who">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「どのファイルを見られたかは、ファイルサーバーの記録でわかる」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ファイルサーバーの記録で十分なので、パソコンは初期化してよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ファイルサーバーの記録には、入口も、外に出たものも、すべて記録されている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ファイルサーバーの記録でわかるのは読まれたファイルで、入口、いつから何が動いていたか、外に出たもの、ほかへの広がりは、パソコンの中などを調べなければわからない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　担当者は、決めることにつながる六つの問いを表25-3にまとめました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>証拠保全の基本：<a href="ch24-08.html">24.8 証拠保全</a></li>
+              <li>分析で確かめる問い：<a href="ch24-04.html">24.4 検知と分析</a></li>
+              <li>デジタルフォレンジック担当者の仕事：第37章「セキュリティ専門職を知る」</li>
+            </ul>
+            <p>フォレンジックの答えが信頼されるには、使った証拠が、集めたときから変わっていないことを示せなければなりません。次の節では、証拠の完全性を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-86 Guide to Integrating Forensic Techniques into Incident Response」（NIST、2006年8月、https://csrc.nist.gov/pubs/sp/800/86/final）：警察の捜査ではなくITの視点からの説明、障害の調査にも使えること、収集・検査・分析・報告の段階、管理者と法務の担当に相談してから当てはめること</li>
+            <li>「ISO/IEC 27037:2012 Information technology — Security techniques — Guidelines for identification, collection, acquisition and preservation of digital evidence」（ISO、第1版、2012年10月、https://www.iso.org/standard/44381.html）：識別・収集・取得・保全の指針、2018年に見直されて現行の版とされたこと、確認時点（2026年12月9日）で見直しの段階（90.60）にあること</li>
+            <li>「証拠保全ガイドライン第10版」（特定非営利活動法人デジタル・フォレンジック研究会、2026年12月9日確認、https://digitalforensic.jp/home/act/products/df-guideline-10th/）：目次（インシデント発生前の準備、発生直後の対応、立会人、同一性の検証、アウトソーシング、クラウドサービス、Chain of Custodyシート例など）と、クラウドフォレンジックの参考情報</li>
+            <li>「情報セキュリティサービス基準適合サービスリスト」（IPA、2018年6月5日公開・2026年10月9日最終更新、https://www.ipa.go.jp/security/service_list.html）：経済産業省の「情報セキュリティサービス基準」、デジタルフォレンジックサービスの一覧、IPAによる保証を意味しないこと</li>
+            <li>表25-1〜表25-3は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-index.html"><small>PREV</small>第25章 デジタルフォレンジック</a>
+          <a class="next" href="ch25-02.html"><small>NEXT</small>25.2 証拠の完全性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

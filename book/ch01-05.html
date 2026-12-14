@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.5 技術だけでは防げない理由 | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="人を狙う攻撃、人のミスと内部の人による不正、ミスを個人の責任だけにしない考え方、技術的・人的・物理的・組織的対策の組み合わせを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.5 技術だけでは防げない理由</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.5</span>
+        </div>
+        <h1 class="article-hero__title">技術だけでは防げない理由</h1>
+        <p class="article-hero__lead">高価なセキュリティ製品を入れても、事故がなくなるわけではありません。情報を扱うのは人であり、攻撃者もまた人を狙うからです。この節では、技術だけでは防げない理由と、人・物理・組織の対策を組み合わせる考え方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#target">攻撃者は人を狙う</a></li>
+            <li><a href="#mistake">ミスと内部の人による不正</a></li>
+            <li><a href="#blame">ミスを個人の責任だけにしない</a></li>
+            <li><a href="#four">四つの対策を組み合わせる</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="target" aria-labelledby="h-target">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-target">攻撃者は人を狙う</h2></div>
+        <div class="article-content">
+          <p>システムの守りが固くなるほど、攻撃者は、システムではなく人をだます方法を選ぶようになります。人をだまして情報を聞き出したり、操作をさせたりする手口を、<strong>ソーシャルエンジニアリング</strong>と呼びます。</p>
+          <ul class="dot-list">
+            <li>取引先や社内の人を名乗って電話をかけ、パスワードや社内の情報を聞き出す</li>
+            <li>本物そっくりのメールで偽のログイン画面に誘導し、パスワードを入力させる</li>
+            <li>上司を名乗るメールで、急ぎの振り込みを指示する</li>
+          </ul>
+          <p>こうした手口では、利用者が自分の意思で情報を入力したり、操作したりします。システムから見ると「正しい利用者の正しい操作」に見えるため、<span class="marker">技術的な対策だけでは見分けにくい</span>のです。メールやSNSを使った手口の見分け方は、第7章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="mistake" aria-labelledby="h-mistake">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mistake">ミスと内部の人による不正</h2></div>
+        <div class="article-content">
+          <h3 class="article-h3">悪意のないミス</h3>
+          <p>1.4で学んだように、脅威には悪意のない偶発的なものも含まれます。メールの宛先の間違い、共有設定の誤り、書類やパソコンの置き忘れなどです。どれだけ注意深い人でも、ミスをゼロにすることはできません。</p>
+
+          <h3 class="article-h3">内部の人による不正</h3>
+          <p>正当な権限を持つ社員や委託先の人が、情報を不正に持ち出すこともあります。内部の人は、正しい手順でシステムにログインできるため、外部からの攻撃を防ぐための技術的な対策が働きにくいという特徴があります。内部不正の考え方は、第9章で学びます。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>最新のセキュリティ製品を入れれば、情報漏えいは起きない。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>人をだます攻撃、悪意のないミス、内部の人による不正は、製品だけでは防ぎきれません。人、物理、組織の対策を組み合わせる必要があります。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="blame" aria-labelledby="h-blame">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-blame">ミスを個人の責任だけにしない</h2></div>
+        <div class="article-content">
+          <p>ミスが起きたとき、「本人の注意が足りなかった」で終わらせると、同じミスは別の人によって繰り返されます。ミスの多くは、本人の不注意だけでなく、<span class="marker">ミスが起きやすい状況や仕組み</span>から生まれるからです。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-14　ミスが起きやすい状況と、仕組みでの防ぎ方の例</caption>
+              <thead>
+                <tr><th scope="col">ミスが起きやすい状況</th><th scope="col">仕組みでの防ぎ方の例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">宛先の候補に、似た名前が並んで表示される</th><td>社外宛てのメールで、送信前に宛先の確認画面を出す</td></tr>
+                <tr><th scope="row">急いでいて、確認の手順を飛ばしてしまう</th><td>重要な操作は、二人で確認する手順にする</td></tr>
+                <tr><th scope="row">手順書がわかりにくく、人によってやり方が違う</th><td>手順を短く、わかりやすく書き直す</td></tr>
+                <tr><th scope="row">設定画面で、公開範囲の初期値が「全員」になっている</th><td>初期値を「関係者のみ」にする</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">報告しやすい雰囲気をつくる</h3>
+          <p>ミスを強く責める職場では、ミスをした人が報告をためらい、隠そうとします。報告が遅れると、被害は大きくなります。<span class="marker">早く報告した人を責めず、感謝する</span>ことが、組織全体の被害を小さくします。報告しやすい文化については、第36章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">名前が似ていた二つの取引先</p>
+              <p>営業部の社員が、見積書を、名前の似た別の取引先に送ってしまいました。メールソフトが宛先の候補を自動で表示したとき、一つ下の候補を選んでいたのです。社員はすぐに気付き、上司と情報システム担当者に報告しました。</p>
+              <p>担当者は、社員の素早い報告に感謝したうえで、「似た名前の候補が並ぶ」ことが原因の一つだと考えました。そこで、社外宛てのメールでは送信前に宛先を確認する画面が出る設定を導入し、全社に案内しました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">四つの対策を組み合わせる</h2></div>
+        <div class="article-content">
+          <p>セキュリティ対策は、大きく四つに分けて考えることができます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-15　四つの対策</caption>
+              <thead>
+                <tr><th scope="col">対策</th><th scope="col">内容</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">技術的対策</th><td>機器やソフトウェアの仕組みで守る</td><td>ソフトウェアの更新、ウイルス対策、暗号化、多要素認証</td></tr>
+                <tr><th scope="row">人的対策</th><td>人の知識や行動で守る</td><td>教育、訓練、相談しやすい窓口</td></tr>
+                <tr><th scope="row">物理的対策</th><td>建物や部屋、機器そのものを守る</td><td>入退室の管理、鍵のかかる保管庫、のぞき見防止</td></tr>
+                <tr><th scope="row">組織的対策</th><td>ルールや体制で守る</td><td>規程の整備、責任者の決定、事故が起きたときの手順</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>四つは、互いに補い合います。たとえば、多要素認証（技術的対策）を入れても、使い方を知らなければ効果は下がります（人的対策）。ルールを作っても（組織的対策）、守れる仕組みがなければ形だけになります。<span class="marker">一つの種類の対策に偏らず、組み合わせる</span>ことが大切です。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">対策を考えたら、四つのどれにあたるかを確かめる</p>
+              <p>技術的対策ばかり、ルールばかりに偏っていないかを見直すと、抜けている守りに気付けます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>攻撃者は人をだます手口を使い、利用者自身の操作は技術的な対策では見分けにくい</li>
+            <li>悪意のないミスや、内部の人による不正は、製品だけでは防ぎきれない</li>
+            <li>ミスを個人の注意不足だけにせず、ミスが起きにくい仕組みと、報告しやすい雰囲気をつくる</li>
+            <li>技術的・人的・物理的・組織的な対策を組み合わせる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ソーシャルエンジニアリング</dt><dd>人をだまして、情報を聞き出したり操作をさせたりする手口。<span class="terms__ref">→ 第7章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>内部不正</dt><dd>正当な権限を持つ社員や委託先の人による、不正な持ち出しなどの行為。<span class="terms__ref">→ 第9章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>技術的対策</dt><dd>機器やソフトウェアの仕組みで守る対策。</dd></div>
+            <div class="terms__item"><dt>人的対策</dt><dd>教育や訓練など、人の知識や行動で守る対策。<span class="terms__ref">→ 第36章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>物理的対策</dt><dd>入退室の管理など、建物や機器そのものを守る対策。</dd></div>
+            <div class="terms__item"><dt>組織的対策</dt><dd>規程や体制など、ルールと仕組みで守る対策。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ソーシャルエンジニアリングが技術的な対策だけでは見分けにくい理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>必ず新しいマルウェアを使うから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>夜間にだけ行われるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>利用者自身が操作するため、システムからは正しい操作に見えるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　だまされた利用者が自分の意思で入力や操作をするため、システムからは見分けにくくなります。<a href="#target">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員がメールを誤送信し、すぐに報告してきました。組織の対応として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>全社に名前を公表して注意し、再発を防ぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>報告に感謝し、ミスが起きた状況を確かめて仕組みで防ぐ方法を考える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>本人の注意不足として、反省文を書かせて終わりにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　強く責めると、次から報告が遅れたり隠されたりします。ミスが起きやすい状況を仕組みで改善します。<a href="#blame">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「入退室の管理」は、四つの対策のうちどれにあたりますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>物理的対策</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>人的対策</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>技術的対策</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　建物や部屋そのものを守る対策は、物理的対策です。<a href="#four">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">内部の人は正しい手順でログインできるため、外部からの攻撃を防ぐ技術的な対策だけでは不正を防ぎにくい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　内部不正には、権限の管理や記録の確認など、組織的な対策も組み合わせます。<a href="#mistake">→ Section 02</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フィッシングとソーシャルエンジニアリング：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>内部不正：第9章「攻撃者とサイバー攻撃」</li>
+              <li>教育と、報告しやすい文化：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>対策を組み合わせるほど、費用と手間がかかります。次の節では、限られた予算と人手で、どの対策から取り組むかを考えます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-04.html"><small>PREV</small>1.4 脅威・脆弱性・リスクの違い</a>
+          <a class="next" href="ch01-06.html"><small>NEXT</small>1.6 セキュリティ対策の費用対効果</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

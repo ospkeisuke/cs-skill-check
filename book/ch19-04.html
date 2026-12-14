@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19.4 アクセス制御 | 第19章 データセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="データの側から考えるアクセス制御を学びます。データに届く道がいくつもの場所で決まること、分類に合わせた置き場所と権限の作り方、権限の継承とグループ、検索やAIのアシスタントで広がる見えすぎの問題、データへのアクセスの記録と見直しを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch19-index.html">第19章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch19-index.html">第19章 データセキュリティ</a></li>
+          <li aria-current="page">19.4 アクセス制御</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第19章 データセキュリティ</span>
+          <span class="article-hero__no">SECTION 19.4</span>
+        </div>
+        <h1 class="article-hero__title">アクセス制御</h1>
+        <p class="article-hero__lead">2.6では、ファイルシステムのアクセス権を、第17章では、人に役割と権限を付ける方法を学びました。第17章は「人」から見て、その人が何をできるかを整えました。この節では、向きを変えて「データ」から見て、そのデータに誰が届くのかを確かめます。19.1で見つかった、全員が開けた健康診断の結果のような状態を、どう防ぐかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#where">データに届く道は、いくつもの場所で決まる</a></li>
+            <li><a href="#design">分類に合わせて、置き場所と権限を作る</a></li>
+            <li><a href="#oversharing">検索とAIで、見えすぎが表に出る</a></li>
+            <li><a href="#watch">届いた記録を残し、見直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">データに届く道は、いくつもの場所で決まる</h2></div>
+        <div class="article-content">
+          <p>あるファイルに誰が届くかは、一つの設定だけでは決まりません。入口から順に、いくつもの場所の設定が重なっています。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-10　データに届くかどうかを決める主な場所</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">決めること</th><th scope="col">関わる節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">入口</th><td>誰がログインでき、どの端末や条件で入れるか</td><td>17.6、17.9</td></tr>
+          <tr><th scope="row">アプリやSaaSの役割</th><td>その人がアプリの中で何をできるか（閲覧、編集、一括の書き出し）</td><td>17.3、17.4</td></tr>
+          <tr><th scope="row">保存先の権限</th><td>フォルダーやファイルごとに、誰が読み、書き、権限を変えられるか</td><td>2.6、18.2</td></tr>
+          <tr><th scope="row">共有のリンク</th><td>リンクを持つ人が、権限の外から届けるか</td><td>18.3</td></tr>
+          <tr><th scope="row">ファイルの暗号化</th><td>ファイルが置き場所を離れた後も、誰が開けるか</td><td>19.3</td></tr>
+          </tbody></table></div>
+          <p>実際に届く範囲は、これらのうち<span class="marker">最も広く開いた道で決まります</span>。フォルダーの権限を絞っても、誰でも開ける共有のリンクが残っていれば、そのリンクから届きます。顧客管理のサービスで閲覧を絞っても、一括の書き出しの写しがファイルサーバーの全社共有に置かれていれば、そこから届きます。データから見たアクセス制御は、元の置き場所だけでなく、19.1の地図に載せた写しの置き場所も含めて確かめます。</p>
+          <p>考え方の土台は、17.4の最小権限と、<strong>知る必要性</strong>（need-to-know）です。業務でそのデータを知る必要がある人だけが届くようにし、「同じ部署だから」「念のため」は理由にしません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">分類に合わせて、置き場所と権限を作る</h2></div>
+        <div class="article-content">
+          <p>権限を一つずつ正しく付けるより、<b>正しい権限になりやすい作り</b>にするほうが、続けやすくなります。</p>
+          <ol class="steps">
+          <li><div><b>分類ごとに置き場所を分ける</b><span>「社内」「機密」「限定」のデータを、同じフォルダーに混ぜません。置き場所を分ければ、権限もラベルも、置き場所ごとにまとめて付けられます。</span></div></li>
+          <li><div><b>権限は、人ではなくグループに付ける</b><span>17.3の役割ごとのグループに付け、人に直接付けません。人に直接付けた権限は、異動や退職のときに外し忘れやすくなります。</span></div></li>
+          <li><div><b>上から引き継ぐ形を使い、例外を少なくする</b><span>多くの保存先では、上のフォルダーの権限が下に<strong>継承</strong>されます。例外の権限を下のフォルダーに付けると、どこで誰が届くのかがわからなくなります。例外は、理由と期限を記録します。</span></div></li>
+          <li><div><b>読む権限と、書く権限、権限を変える権限を分ける</b><span>多くの人は読むだけで足ります。権限を変えられる人は、データの持ち主と管理の担当者に絞ります。</span></div></li>
+          <li><div><b>「全員」のグループに注意する</b><span>「全社員」「認証されたすべての利用者」のような広いグループは、「社内」の段階の置き場所だけに使います。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>フォルダーの名前に「人事」「秘」と書いてあれば、ほかの部署の社員は開かないので、権限を絞らなくてもよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>名前は、開けないことの理由になりません。検索やバックアップの仕組み、乗っ取られたアカウント、AIのアシスタントは、名前を気にせずに、権限のあるデータを読みます。12.9で学んだように、見せないことと、届かないことは違います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="oversharing" aria-labelledby="h-oversharing">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-oversharing">検索とAIで、見えすぎが表に出る</h2></div>
+        <div class="article-content">
+          <p>権限が広すぎても、これまでは「誰もそのフォルダーを開きに行かない」ことで、問題が表に出なかったことがあります。ところが、会社のデータ全体を探せる検索や、生成AIのアシスタントが入ると、事情が変わります。</p>
+          <p>たとえば、Microsoftは、Microsoft 365のCopilotが、利用者が少なくとも閲覧の権限を持つ組織のデータだけを示すと説明し、SharePointなどの権限の仕組みを使って、正しい人やグループが正しい内容に届くようにすることが大切だとしています。裏を返せば、<b>権限が広すぎるデータは、質問するだけで誰の目にも触れるようになる</b>ということです。このように、必要以上の人に見える状態を<strong>過剰な共有</strong>（オーバーシェアリング）と呼びます。</p>
+          <p>会社のデータを読む検索やAIのアシスタントを使い始める前に、限定や機密のデータの置き場所の権限と共有を見直し、ラベル（19.1）を付けておきます。生成AIの導入の進め方は、第42章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="watch" aria-labelledby="h-watch">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-watch">届いた記録を残し、見直す</h2></div>
+        <div class="article-content">
+          <p>アクセス制御は、決めた後も、ずれていきます（17.10）。データの側からは、次の二つを続けます。</p>
+          <ul class="dot-list">
+          <li>見直し：データの持ち主が、置き場所ごとに、誰が届くかの一覧を定期的に確かめる。限定のデータは、名前の一人ひとりまで確かめる</li>
+          <li>記録：機密と限定の置き場所では、誰が、いつ、何を開き、写し、消したかの記録を残す。多くのファイルサーバーやファイル共有のサービスは、こうした監査の記録を残す機能を持つが、初めは無効のことがある（18.6）</li>
+          </ul>
+          <p>記録は、何かあったときに調べるためだけのものではありません。9.6で学んだように、退職前の大量の書き出しや、ふだん開かない人が限定のデータを開いたことに気付く手がかりになり、潔白を示す材料にもなります。大量に開いたり写したりした操作を見つける仕組みは、19.5と第23章で扱います。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ファイルサーバーのフォルダーを、分類で作り直す</p>
+          <p>情報システム担当者がファイルサーバーの権限を書き出すと、最上位のフォルダーの多くで、下のフォルダーに個別の例外の権限が付いていました。人に直接付けた権限が38件あり、そのうち9件は退職した社員のものでした。全社共有のフォルダーは、全社員が読み書きできる設定でした。</p>
+          <p>担当者は、部長たちと、表19-11の形に作り直すことにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表19-11　あおば商事のファイルサーバーの作り直し</caption>
+          <thead><tr><th scope="col">置き場所</th><th scope="col">段階</th><th scope="col">読める</th><th scope="col">書ける</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">全社共有</th><td>社内</td><td>全社員</td><td>各部の担当者のグループ</td></tr>
+          <tr><th scope="row">部署のフォルダー</th><td>機密</td><td>その部署の役割のグループ（17.3）</td><td>同じ</td></tr>
+          <tr><th scope="row">案件のフォルダー</th><td>機密</td><td>案件の担当者のグループ（期限付き）</td><td>同じ</td></tr>
+          <tr><th scope="row">人事と給与のフォルダー</th><td>限定</td><td>総務部長と名前を決めた2人</td><td>同じ</td></tr>
+          </tbody></table></div>
+          <p>権限は会社のアカウントの仕組みのグループに付け、人に直接付けた38件は外しました。部署と案件のフォルダーは、上から引き継ぐ形にし、例外は理由と期限を書いた一覧で管理します。全社共有に置かれていた顧客の一覧の写しは、営業部のフォルダーに移しました。退職した社員の個人フォルダーの扱いは、19.9の保管期限の決まりで判断します。</p>
+          <p>機密と限定のフォルダーでは、開いた、写した、消したの記録を残す設定を有効にし、記録を相談先の監視の仕組みに送ることにしました（14.3）。人事と給与のフォルダーの一覧は、総務部長が四半期ごとに確かめ、17.10のレビューに加えます。</p>
+          <p>営業部からは、メールサービスに付いたAIのアシスタントを使いたいという要望がありました。担当者は、フォルダーの作り直しと、19.3のラベルの試行が終わるまで待ってもらい、使い方の決まりは第42章の方法と合わせて決めることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>データに届くかどうかは、入口、アプリの役割、保存先の権限、共有のリンク、ファイルの暗号化で決まり、実際の範囲は最も広く開いた道で決まる。写しの置き場所も含めて確かめる</li>
+            <li>最小権限と知る必要性を土台に、分類ごとに置き場所を分け、グループに付け、継承を使って例外を減らし、読む・書く・権限を変えるを分ける</li>
+            <li>フォルダーの名前で見せないようにすることは、アクセス制御ではない</li>
+            <li>会社のデータを探す検索やAIのアシスタントは、利用者が届くデータを示すため、過剰な共有が表に出る。使い始める前に、権限と共有を見直す</li>
+            <li>データの持ち主が届く人の一覧を定期的に見直し、機密と限定の置き場所では、開いた・写した・消したの記録を残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>知る必要性<small>need-to-know</small></dt><dd>業務でそのデータを知る必要がある人だけが届くようにする考え方。<span class="terms__ref">→ 17.4を参照</span></dd></div>
+            <div class="terms__item"><dt>権限の継承<small>inheritance</small></dt><dd>上のフォルダーに付けた権限が、下のフォルダーやファイルに引き継がれる仕組み。<span class="terms__ref">→ 2.6を参照</span></dd></div>
+            <div class="terms__item"><dt>過剰な共有<small>oversharing</small></dt><dd>データが、業務で必要な範囲を超えた人に見える状態。検索やAIのアシスタントで表に出やすい。<span class="terms__ref">→ 第42章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>監査の記録<small>audit log</small></dt><dd>データを誰が、いつ、どう扱ったかの記録。初めは無効のことがある。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">フォルダーの権限を営業部だけに絞りましたが、同じファイルに「リンクを知っている全員」の共有のリンクが残っていました。実際に届く範囲についての説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>フォルダーの権限が優先されるので、営業部だけが届く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>最も広く開いた道で決まるため、リンクを持つ人は誰でも届く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>リンクは社外の人には使えないので、社員だけが届く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　データに届く道はいくつもあり、実際の範囲は最も広く開いた道で決まります。<a href="#where">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">分類に合わせて権限を作るときの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>異動の多い社員には、毎回、人に直接権限を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>下のフォルダーごとに例外の権限を付け、細かく調整する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>分類ごとに置き場所を分け、役割のグループに付け、上から引き継ぐ形にして例外は理由と期限を記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　正しい権限になりやすい作りにすると、異動や退職のときにも外し忘れが起きにくくなります。<a href="#design">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">フォルダーの名前に「人事」と書いておけば、ほかの部署の社員は開かないので、AIのアシスタントもそのフォルダーの内容を答えに使わない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　AIのアシスタントや検索は、名前ではなく権限に従って、届くデータを示します。<a href="#oversharing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のデータを読めるAIのアシスタントを、全社員で使い始めたいという要望がありました。始める前に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>機密と限定のデータの置き場所の権限と共有を見直し、ラベルを付けておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>アシスタントは便利なので、権限はそのままですぐに全社員に使わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>社員に、限定のデータについては質問しないよう頼むだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　権限が広すぎるデータは、質問するだけで誰の目にも触れるようになります。<a href="#oversharing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">機密と限定のデータの置き場所で、開いた・写した・消したの記録を残す理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>大量の書き出しやふだんと違う閲覧に気付き、何かあったときに調べ、潔白を示す材料にもなるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>記録を残せば、権限の見直しをしなくてよくなるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>記録を残すと、ファイルが自動で暗号化されるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　記録は、気付くため、調べるため、潔白を示すために使います。見直しの代わりにはなりません。<a href="#watch">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>人の側から見た権限の付け方と見直し：<a href="ch17-03.html">17.3 RBACとABAC</a>、<a href="ch17-10.html">17.10 定期的なアクセス権レビュー</a></li>
+              <li>認可の作り方：第20章「安全な設計と開発」</li>
+              <li>生成AIの安全な導入：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>アクセス制御は、届く人を絞ります。しかし、届く人が、うっかり、または意図して社外に送ることは止められません。次の節では、データの中身を見て、持ち出しに気付いたり止めたりするDLPを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Data, Privacy, and Security for Microsoft Copilot」（Microsoft Learn、2026年12月8日確認、https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy）：利用者が少なくとも閲覧の権限を持つ組織のデータだけを示すこと、権限の仕組みで正しい人やグループが正しい内容に届くようにすることが大切であること</li>
+            <li>この節の権限の作り方は、第2章・第17章で扱った最小権限と役割の考え方を、データの側からまとめた一般的な整理です。</li>
+            <li>CASEは、説明のための架空の会社の例です。製品名は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch19-03.html"><small>PREV</small>19.3 保存時・通信時・利用時の保護</a>
+          <a class="next" href="ch19-05.html"><small>NEXT</small>19.5 DLP</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

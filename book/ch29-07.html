@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.7 権限昇格 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="権限昇格（得た足場で、できることを増やす縦の動き）の意味、よくある糸口（設定の不備、古いソフト、過剰な権限、保存された資格情報）、最小権限と端末ごとの管理者パスワードがどう止めるかを学び、あおば商事のシナリオ2の権限昇格の確認を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.7 権限昇格</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.7</span>
+        </div>
+        <h1 class="article-hero__title">権限昇格</h1>
+        <p class="article-hero__lead">足場を得た攻撃者は、次に、その足場でできることを増やそうとします。ふつうの社員の権限から、管理者の権限へ。これが権限昇格です。できることが増えると、攻撃者は横に広がりやすくなります。この節では、権限昇格の糸口と、それを止める守りの効き目を、テストでどう確かめるかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">権限昇格とは</a></li>
+            <li><a href="#ways">権限昇格の糸口</a></li>
+            <li><a href="#defense">備えが、どう止めるか</a></li>
+            <li><a href="#aoba">あおば商事のシナリオ2の権限昇格</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">権限昇格とは</h2></div>
+        <div class="article-content">
+          <p><strong>権限昇格</strong>（privilege escalation）は、得た足場で、できることを増やす動きです。攻撃経路（29.5）の中では、「縦」の動きに当たります。ふつうの社員の権限から、その端末の管理者の権限へ上げたり、一般の利用者から、より強い権限の利用者になりすましたりします。</p>
+          <p>なぜ権限を上げたいかというと、できることが増えると、守りを止めたり、ほかの端末の資格情報を読んだり、横に広がったり（29.8）しやすくなるからです。第14章で学んだ「一般の社員は標準ユーザーで管理者の権限を持たない」という備えは、この権限昇格を難しくするためのものでした。</p>
+          <p>権限昇格は、一つの端末の中で上げる場合と、会社全体のアカウントの仕組み（ドメイン、IdP）の中で上げる場合があります。後者に届くと、会社全体の鍵を握られることになり、最も重い結果につながります（17章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ways" aria-labelledby="h-ways">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ways">権限昇格の糸口</h2></div>
+        <div class="article-content">
+          <p>権限昇格は、たいてい、設定や運用の小さなほころびを糸口にします。よくある糸口と、あおば商事の備えは、次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-12　権限昇格のよくある糸口と、守りの備え</caption>
+          <thead><tr><th scope="col">糸口</th><th scope="col">攻撃者が使う形</th><th scope="col">守りの備え（これまでの章）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">過剰な権限</th><td>一般の利用者に、管理者の権限が付いたままになっている</td><td>標準ユーザーと最小権限、権限の棚卸し（14.7、17.10）</td></tr>
+          <tr><th scope="row">古いソフトや設定の不備</th><td>端末やサーバーの、更新されていない弱点や、危ない設定を突く</td><td>更新の管理（13章）、端末の設定の基準（14.9）</td></tr>
+          <tr><th scope="row">保存された資格情報</th><td>端末やファイルに、パスワードや鍵が平文で残っている</td><td>資格情報の管理、シークレットスキャン（21.8）、保存の見直し</td></tr>
+          <tr><th scope="row">共通の管理者パスワード</th><td>一台の管理者パスワードが、ほかの端末でも同じで使い回せる</td><td>端末ごとに違う管理者パスワードの自動管理（14.8、11.10）</td></tr>
+          <tr><th scope="row">強い権限のアカウントの乗っ取り</th><td>管理者や、会社全体のアカウントの仕組みの管理者を狙う</td><td>特権の最小化、パスキー、承認と時間制限（17章）、緊急用のアカウントの保護（17章）</td></tr>
+          </tbody></table></div>
+          <p>糸口の多くは、第13章と第14章で学んだ、更新、最小権限、設定の基準、資格情報の管理で塞げるものです。権限昇格のテストは、これらの備えが、本当にほころびを塞いでいるかを確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defense" aria-labelledby="h-defense">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defense">備えが、どう止めるか</h2></div>
+        <div class="article-content">
+          <p>権限昇格を止める備えは、一つの大きな壁ではなく、小さなほころびを一つずつなくすことの積み重ねです。テストでは、次の見方で、備えの効き目を確かめます。</p>
+          <ul class="dot-list">
+          <li><b>そもそも上げられない</b>：一般の利用者が標準ユーザーで、管理者の権限を持たなければ、端末の中で上げる糸口が減る（14.7）</li>
+          <li><b>上げても広がらない</b>：一台の管理者権限を得ても、ほかの端末の管理者パスワードが違えば、その権限は横に使えない（14.8）。これは次の節の横展開につながる</li>
+          <li><b>強い権限に手が届かない</b>：会社全体のアカウントの仕組みの管理者が、パスキーと承認と時間制限で守られていれば、乗っ取りが難しい（17章）</li>
+          <li><b>上げようとすると気付く</b>：権限を上げる動きや、資格情報を読もうとする動きを、EDR（14.3）が検知する（25章で、資格情報を盗もうとする動きが検知された）</li>
+          </ul>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>権限昇格のテストで「上げられなかった」という結果は、第14章で入れた最小権限や設定の基準が効いている証拠です。反対に、どこかで上げられてしまったら、それは、どの備えにほころびがあったかを具体的に教えてくれます。どちらも、守りを直すための大切な材料です（29.9）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のシナリオ2の権限昇格</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">検証環境のLAB-PC01で、標準ユーザーから上げられるかを確かめる</p>
+          <p>診断事業者は、シナリオ2（侵入済みの端末からゴールG2）の権限昇格を、検証環境で確かめました。LAB-PC01（27.2）を、本番の「端末の設定の基準」第4版（14.9、26.11）に合わせて用意し、ふつうの社員の権限の状態から始めました。</p>
+          <ul class="dot-list">
+          <li><b>過剰な権限</b>：LAB-PC01の利用者は標準ユーザーで、管理者の権限を持っていませんでした（14.7の棚卸しのとおり）。端末の中で管理者に上げる糸口は、限られていました</li>
+          <li><b>共通の管理者パスワード</b>：端末ごとに違う管理者パスワードの自動管理（14.8）を、検証環境でも再現しました。一台の管理者パスワードがわかっても、ほかの端末では使えない設定でした</li>
+          <li><b>気付く仕組み</b>：権限を上げようとする動きと、資格情報を読もうとする動きを、検証環境のSysmonと、本番と同じ監査の設定（27.6）で記録しました。本番なら、この動きがEDR（14.3）の検知の対象になることを、担当者と確かめました</li>
+          </ul>
+          <p>診断事業者は、標準ユーザーの状態から、その端末の管理者へ上げる確かな道は、設定の基準の範囲では見つからなかったと記録しました。あわせて、「もし一般の利用者に管理者の権限が残っていたら」という比較のため、権限を付けた状態でも確かめ、その場合は端末の中で上げやすくなることを示しました。これは、14.7で管理者の権限を外したことの値打ちを、具体的に裏づける結果になりました。本番のEDRが実際にこの動きを検知するかは、第30章の、手口を無害に再現して検知を確かめる演習で確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>権限昇格は、得た足場でできることを増やす縦の動き。端末の中で上げる場合と、会社全体のアカウントの仕組みで上げる場合がある</li>
+            <li>糸口は、過剰な権限、古いソフトや設定の不備、保存された資格情報、共通の管理者パスワード、強い権限のアカウントの乗っ取りなど</li>
+            <li>糸口の多くは、更新、最小権限、設定の基準、資格情報の管理（13章、14章、17章）で塞げる</li>
+            <li>備えは、そもそも上げられない・上げても広がらない・強い権限に届かない・上げようとすると気付く、の積み重ね</li>
+            <li>「上げられなかった」は備えが効いている証拠、「上げられた」はどの備えにほころびがあるかを教える。どちらも守りを直す材料</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>権限昇格<small>privilege escalation</small></dt><dd>得た足場で、できることを増やす縦の動き。標準ユーザーから管理者へなど。<span class="terms__ref">→ 第14章を参照</span></dd></div>
+            <div class="terms__item"><dt>最小権限<small>least privilege</small></dt><dd>業務に必要な最小限の権限だけを与える考え方。権限昇格の糸口を減らす。<span class="terms__ref">→ 第14章を参照</span></dd></div>
+            <div class="terms__item"><dt>保存された資格情報<small>stored credentials</small></dt><dd>端末やファイルに平文で残ったパスワードや鍵。権限昇格の糸口になる。<span class="terms__ref">→ 第21章を参照</span></dd></div>
+            <div class="terms__item"><dt>端末ごとの管理者パスワード<small>per-device admin password</small></dt><dd>端末ごとに違う管理者パスワードを自動で管理すること。一台の権限が横に使えないようにする。<span class="terms__ref">→ 第14章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">得た足場で、できることを増やす縦の動き（標準ユーザーから管理者へなど）を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>横展開</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>権限昇格</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>偵察</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　縦の動きが権限昇格、横の動きが横展開です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">権限昇格の糸口として、よくあるものの組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>強いパスワードと、多要素認証</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ネットワークの区切りと、記録の一元管理</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>過剰な権限、設定の不備、保存された資格情報、共通の管理者パスワード</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　糸口の多くは、更新、最小権限、設定の基準、資格情報の管理で塞げます。<a href="#ways">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">一般の利用者を標準ユーザーにして管理者の権限を持たせないことは、端末の中での権限昇格の糸口を減らす。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　そもそも上げられなければ、糸口が減ります（14.7）。<a href="#defense">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">権限昇格のテストで「その端末の管理者へ上げる確かな道が見つからなかった」という結果の意味として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>テストが失敗したので、記録しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>最小権限や設定の基準が効いている証拠として記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>守りが強すぎるので、設定をゆるめるべき</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　上げられなかったことは、備えが効いている証拠です。<a href="#defense">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、権限を付けた状態でも比較のために確かめた理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>権限を付けたほうが安全だと示すため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>本番で管理者権限を復活させるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>一般の利用者に管理者の権限が残っていると上げやすくなることを示し、14.7で権限を外した値打ちを具体的に裏づけるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　比較することで、守りの値打ちを具体的に示せます。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>標準ユーザーと最小権限、権限の棚卸し：<a href="ch14-07.html">14.7 最小権限と管理者権限</a></li>
+              <li>端末ごとの管理者パスワードの自動管理：<a href="ch14-08.html">14.8 特権アカウントの保護</a></li>
+              <li>資格情報の保存と漏れ：<a href="ch21-08.html">21.8 シークレットスキャン</a></li>
+              <li>権限昇格の動きの検知を演習で確かめる：第30章「レッドチーム・ブルーチーム・パープルチーム」</li>
+            </ul>
+            <p>権限を得た攻撃者は、ほかの端末やサーバーへ移ろうとします。次の節では、横展開を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-115, Technical Guide to Information Security Testing and Assessment」（NIST、2008年9月、https://csrc.nist.gov/pubs/sp/800/115/final、2026年12月10日確認）：攻撃の段階で、足場を得た後に権限を上げること（Escalating Privileges）</li>
+            <li>「MITRE ATT&CK」（The MITRE Corporation、エンタープライズ、https://attack.mitre.org/、2026年12月10日確認）：権限昇格（Privilege Escalation、TA0004）が一つの段階として置かれていること。版はv20.1（9.2）に合わせた</li>
+            <li>表29-12は、この本で整理したものです。権限昇格の具体的な手順は示していません。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-06.html"><small>PREV</small>29.6 初期侵入の検証</a>
+          <a class="next" href="ch29-08.html"><small>NEXT</small>29.8 横展開</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

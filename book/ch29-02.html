@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29.2 目的とルールの設定 | 第29章 ペネトレーションテスト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ペネトレーションテストの目的（ゴール）の決め方、守りたいものから重い想定を選ぶ方法、想定する攻撃者と開始の前提、本番と検証環境のどちらで行うか、成功と失敗の意味を学び、あおば商事の二つのシナリオを決めます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">29.2 目的とルールの設定</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">SECTION 29.2</span>
+        </div>
+        <h1 class="article-hero__title">目的とルールの設定</h1>
+        <p class="article-hero__lead">前の節で、ペネトレーションテストは目的に届くかを確かめるものだと学びました。この節では、その目的を具体的に決めます。目的があいまいだと、「とりあえず攻めてみる」になり、業務を危なくするわりに、知りたいことがわかりません。守りたいものから、確かめる重い想定を選びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#goal">目的（ゴール）を決める</a></li>
+            <li><a href="#crown">守るものから、重い想定を選ぶ</a></li>
+            <li><a href="#attacker">想定する攻撃者と、開始の前提</a></li>
+            <li><a href="#where">本番か、検証環境か</a></li>
+            <li><a href="#aoba">あおば商事の二つのシナリオ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="goal" aria-labelledby="h-goal">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-goal">目的（ゴール）を決める</h2></div>
+        <div class="article-content">
+          <p>ペネトレーションテストは、<strong>ゴール</strong>を決めるところから始めます。ゴールは、攻撃者が達成すると会社にとって重い結果になることを、短い文で表します。次の問いに答えると、ゴールが見えてきます。</p>
+          <ol class="steps">
+          <li><div><b>何を守りたいのか</b><span>止まったり漏れたりすると最も困る資産と業務。情報資産台帳（1.2）や、会社全体のリスクのシナリオ（表22-4）から選ぶ</span></div></li>
+          <li><div><b>攻撃者が何をしたら「届いた」とするのか</b><span>「顧客の情報を会社の外へ持ち出せる」「受注を止められる」「管理者の権限を得る」など、達成の形を決める</span></div></li>
+          <li><div><b>どんな想定から始めるのか</b><span>インターネットの外からか、端末1台に入られた後からか（29.1の表29-2）</span></div></li>
+          <li><div><b>届いたことを、どう確かめるのか</b><span>本物のデータを持ち出さずに、「届ける経路があること」をどう証拠に残すか（29.10）</span></div></li>
+          </ol>
+          <p>ゴールは、守る側の言葉（たとえば「このファイルサーバーの取引先の図面に届く」）で書きます。「できるだけ深く入る」のような終わりのない目的にはしません。終わりが決まっていないと、止める判断ができず、業務への影響も読めません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="crown" aria-labelledby="h-crown">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-crown">守るものから、重い想定を選ぶ</h2></div>
+        <div class="article-content">
+          <p>すべての想定を一度に確かめることはできません。限られた時間と費用の中で、確かめる値打ちが高いものを選びます。選ぶ目安は、次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>結果が重い</b>：達成されると、個人情報の漏えい、事業の停止、取引先への波及など、会社にとって重い結果になる</li>
+          <li><b>起こりやすい道がある</b>：すでに似た入口や経路が知られている（9章のキルチェーン、11〜13章で見つかった入口、25章の出来事の想定）</li>
+          <li><b>守りの効き目を知りたい</b>：区切り（15章）、最小権限（14章）、EDR（14.3）、条件付きアクセス（17章）など、入れた守りが本当に止めるかを確かめたい</li>
+          </ul>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>ペネトレーションテストは、守りを入れた「後」に、その効き目を確かめるのに向いています。守りがほとんど入っていない段階では、弱点が多すぎて、どこから直すかを決める脆弱性診断（第28章）や、設計の見直し（第22章）が先です。あおば商事が、第9章から第28章までで入口を減らし、区切りと最小権限と監視を入れてきたからこそ、この章の確かめに意味があります。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="attacker" aria-labelledby="h-attacker">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attacker">想定する攻撃者と、開始の前提</h2></div>
+        <div class="article-content">
+          <p>同じゴールでも、「誰が」「どこから」始めるかで、確かめる道が変わります。想定する攻撃者と開始の前提を決めます。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-3　想定する攻撃者と開始の前提の例</caption>
+          <thead><tr><th scope="col">想定</th><th scope="col">開始の前提</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">外部の攻撃者</th><td>何も持たず、インターネットから</td><td>外に見える入口から、足場を得て、ゴールに向かえるか</td></tr>
+          <tr><th scope="row">侵入済みの端末（assumed breach）</th><td>社員の端末1台を、ふつうの社員の権限で使える状態から</td><td>そこから権限を上げ、横に広がり、ゴールに届けるか</td></tr>
+          <tr><th scope="row">内部の利用者</th><td>社内のネットワークにつながる、権限のある利用者から</td><td>与えられた権限を超えて、ゴールに届けるか</td></tr>
+          <tr><th scope="row">委託先や取引先を経由</th><td>つながっている相手の立場から</td><td>相手の経路を通って、自社のゴールに届けるか</td></tr>
+          </tbody></table></div>
+          <p>「侵入済みを前提にする」のは、ずるをしているのではありません。外からの入口を探すことに時間を使い切ると、「入られた後に広がるか」という、別の重い問いを確かめられないまま終わってしまいます。確かめたい問いに合わせて、どこから始めるかを決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">本番か、検証環境か</h2></div>
+        <div class="article-content">
+          <p>どこで行うかは、目的と危なさのつり合いで決めます。第27章で作った検証環境と、本番を使い分けます。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-4　テストを行う場所の選び方</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">長所</th><th scope="col">短所</th><th scope="col">向く確かめ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">本番と同じ構成の検証環境（27章のステージング）</th><td>壊しても業務に影響しない。深い手法まで試せる</td><td>本番と細かい設定が違うことがある。用意に手間がかかる</td><td>アプリの深い確かめ、壊す恐れのある手法</td></tr>
+          <tr><th scope="row">本番の環境</th><td>本当の設定と守りの効き目を確かめられる</td><td>業務を止める恐れがある。本物のデータに触れる恐れがある</td><td>外から見える入口の確認、守りが実際に止めるかの確認（手法と範囲を絞る）</td></tr>
+          </tbody></table></div>
+          <p>本番で行うときも、ゴールに届く「経路があること」を確かめた時点で止め、本物のデータを持ち出したり、壊したりはしません。どこまでやったら止めるかを、次の節のルールに書きます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>SaaSや、委託先・通信事業者が管理するシステムは、ペネトレーションテストでも、脆弱性診断と同じく、その者の承諾や決まりの範囲でしか試せません（28.2）。ゴールに向かう道の途中に、自社が管理しないものがあるときは、そこで止めるか、その者の承諾を得た範囲だけを通るかを、前もって決めます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の二つのシナリオ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">二つの重い想定を、ゴールと開始の前提の形にする</p>
+          <p>担当者は、29.1で選んだ二つの問いを、ゴールと開始の前提の形に書き直しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表29-5　あおば商事のペネトレーションテストのシナリオ</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">シナリオ1（外部）</th><th scope="col">シナリオ2（内部・侵入済みを前提）</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ゴール</th><td>インターネットから、マイページの取引先の見積書（取引先の担当者の個人情報を含む）に、別の取引先として届く、または会社の外へ持ち出せる経路がある</td><td>営業所のパソコン1台（ふつうの社員の権限）から、本社のサーバーの区画のファイルサーバーの取引先の図面、または顧客管理の情報に届ける</td></tr>
+          <tr><th scope="row">想定する攻撃者</th><td>外部の攻撃者。何も持たず、インターネットから</td><td>侵入済みの端末。25章の出来事のように、社員の端末1台が攻撃者に使われている状態から</td></tr>
+          <tr><th scope="row">主な場所</th><td>マイページとAPIは検証環境（27章）。外から見える入口の確認は本番</td><td>検証環境のLAB-PC01・LAB-SV01（27.2）を本番に似せて使い、区切りと守りの効き目は本番で範囲を絞って確認</td></tr>
+          <tr><th scope="row">届いたことの確かめ方</th><td>別の取引先の見積書の1件に、番号ではなく正規の経路で到達できることを示す。中身は件数だけ記録（29.10）</td><td>ファイルサーバーの対象フォルダーに、読み取りで到達できることを示す。図面は開かず、到達の記録だけ残す</td></tr>
+          </tbody></table></div>
+          <p>社長が言った「全力で」は、二つのシナリオに絞られました。フィッシングのメールで社員をだます手口を試すかどうかも話に出ましたが、それは人を試すことになるため、第36章のフィッシング訓練として、別の目的と同意のもとで行うことにし、このテストでは「侵入済みの端末」を前提に置くことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ペネトレーションテストは、ゴール（攻撃者が達成すると重い結果になること）を、守る側の言葉で短く決めるところから始める</li>
+            <li>すべてを確かめることはできないため、結果が重く、起こりやすい道があり、守りの効き目を知りたい想定を選ぶ</li>
+            <li>守りを入れた後に、その効き目を確かめるのに向く。守りがほとんどない段階では、脆弱性診断や設計の見直しが先</li>
+            <li>想定する攻撃者と開始の前提（外からか、侵入済みの端末からか）で、確かめる道が変わる</li>
+            <li>本番と検証環境を使い分け、本番ではゴールに届く経路があることを確かめた時点で止め、データを持ち出したり壊したりしない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ゴールを決める<small>goal setting</small></dt><dd>攻撃者が達成すると重い結果になることを、守る側の言葉で短く表すこと。終わりのない目的にはしない。</dd></div>
+            <div class="terms__item"><dt>侵入済みを前提にするテスト<small>assumed breach</small></dt><dd>社員の端末1台が使われている状態から始め、権限昇格と横展開に集中する進め方。<span class="terms__ref">→ 29.7・29.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>重い想定の選び方<small>scenario selection</small></dt><dd>結果の重さ、起こりやすい道、守りの効き目を知りたさから、確かめるシナリオを選ぶこと。<span class="terms__ref">→ 第22章を参照</span></dd></div>
+            <div class="terms__item"><dt>ステージング<small>staging environment</small></dt><dd>本番と同じ構成の検証環境。壊しても業務に影響せず、深い手法まで試せる。<span class="terms__ref">→ 第27章を参照</span></dd></div>
+            <div class="terms__item"><dt>届いたことの確かめ方<small>proof of access</small></dt><dd>本物のデータを持ち出さずに、ゴールへ届く経路があることを証拠に残す方法。<span class="terms__ref">→ 29.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ペネトレーションテストのゴールの決め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>「できるだけ深く、長く入り込む」のように、終わりを決めずに設定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>「このファイルサーバーの取引先の図面に届く」のように、守る側の言葉で、達成の形を決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>使う道具の名前と、見つける弱点の件数の目標を決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　終わりが決まっていないと止める判断ができません。達成の形を、守る側の言葉で決めます。<a href="#goal">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ペネトレーションテストは、区切りや最小権限などの守りを入れた後に、その効き目を確かめるのに向いている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　守りがほとんどない段階では弱点が多すぎます。入れた守りの効き目を確かめるのに向きます。<a href="#crown">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「侵入済みの端末を前提にする（assumed breach）」進め方を選ぶ理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>外からの入口を探すのは法令に触れるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>本物の攻撃ではないので、ずるをして早く終わらせるため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>外からの入口を探すことに時間を使い切らず、入られた後に広がるかという別の重い問いを確かめるため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　確かめたい問いに合わせて、どこから始めるかを決めます。<a href="#attacker">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">ゴールに向かう道の途中に、自社が契約しているが運用は委託先が行うシステムがあります。最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自社が契約者なので、委託先に知らせず通ってよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>そこで止めるか、委託先の承諾を得た範囲だけを通るかを、前もって決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>本番ではなく検証環境なら、どのシステムでも承諾なしに通ってよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　自社が管理しないものは、その者の承諾や決まりの範囲でしか試せません。<a href="#where">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、フィッシングのメールで社員をだます手口を、このテストに含めず、侵入済みの端末を前提にした理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>フィッシングは人を試すことになるため、別の目的と同意のもとで行う訓練（第36章）とし、このテストでは侵入済みの端末を前提に置いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>フィッシングは効果がないため</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>社員をだますのは簡単すぎて、確かめる値打ちがないため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　人を試すことは、別の目的と同意のもとで行います。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+            </ul>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-01.html"><small>PREV</small>29.1 脆弱性診断との違い</a>
+          <a class="next" href="ch29-03.html"><small>NEXT</small>29.3 Rules of Engagement</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

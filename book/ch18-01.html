@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18.1 クラウドにおける責任分界 | 第18章 クラウドセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="4.9の共有責任モデルを、実際の運用の分担に落とす方法を学びます。サービスごとに違う分界、CSAの2026年の調査に見るクラウドの主な懸念、委託先が入ったときの三者の分担表、クラウドのアカウントの持ち主と最上位の管理者の守り方、クラウドの利用の一覧を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch18-index.html">第18章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch18-index.html">第18章 クラウドセキュリティ</a></li>
+          <li aria-current="page">18.1 クラウドにおける責任分界</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第18章 クラウドセキュリティ</span>
+          <span class="article-hero__no">SECTION 18.1</span>
+        </div>
+        <h1 class="article-hero__title">クラウドにおける責任分界</h1>
+        <p class="article-hero__lead">4.9では、事業者はクラウドそのものを守り、利用者はクラウドの中で使うものを守るという共有責任モデルを学びました。しかし、「利用者が守る」と決めただけでは、誰が、いつ、何をするのかは決まりません。この節では、責任の分界を、運用の分担と、アカウントの持ち主の決め方に落とし込み、第18章の地図を作ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#split">分界は、サービスごとに引かれる</a></li>
+            <li><a href="#threats">クラウドで心配されていること</a></li>
+            <li><a href="#third">委託先が入ると、分界は三者になる</a></li>
+            <li><a href="#owner">アカウントの持ち主と、最上位の管理者</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="split" aria-labelledby="h-split">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-split">分界は、サービスごとに引かれる</h2></div>
+        <div class="article-content">
+          <p>4.9の表4-25で見たように、事業者と利用者の境目（<strong>責任分界</strong>）は、IaaS、PaaS、SaaSで変わります。実際には、同じ事業者の中でも、サービスごとに境目が違います。たとえば、仮想サーバーではOSの更新は利用者の仕事ですが、事業者が運用するデータベースのサービスでは、OSやデータベースの本体の更新は事業者が行い、利用者は接続の設定、利用者のアカウント、バックアップの設定を受け持ちます。</p>
+          <p>米国のNSAとCISAが2024年3月に公表した「Top Ten Cloud Security Mitigation Strategies」は、クラウドの利用者向けの十の対策をまとめたもので、その最初が、共有責任モデルを守ることです。どの対策も、まず「どこからが自社の仕事か」がわかっていなければ始まらないからです。</p>
+          <p>どのモデルでも利用者に残るものを、この章の節に対応させると、次のようになります。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-1　クラウドで利用者が守るものと、この章の節</caption>
+          <thead><tr><th scope="col">守るもの</th><th scope="col">問い</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">契約とアカウント</th><td>クラウドの契約者と、最上位の管理者は誰か。誰の手を離れても会社が入れるか</td><td>18.1</td></tr>
+          <tr><th scope="row">IDと権限</th><td>人と人以外のIDが、何をできるか（第17章をクラウドの中に広げる）</td><td>18.2、18.7</td></tr>
+          <tr><th scope="row">届く範囲</th><td>保存先やサーバーが、どこから届くか。誰でも読める状態になっていないか</td><td>18.3、18.4</td></tr>
+          <tr><th scope="row">データと鍵</th><td>データが読まれても困らないか。鍵は誰が持つか</td><td>18.5</td></tr>
+          <tr><th scope="row">記録</th><td>何が起きたかを、後から確かめられるか</td><td>18.6</td></tr>
+          <tr><th scope="row">設定を保つ</th><td>決めた設定から、いつの間にかずれていないか。ずれたときにどう直すか</td><td>18.8〜18.11</td></tr>
+          <tr><th scope="row">起きたときに動く</th><td>クラウドで事故が起きたとき、誰が、何から止めるか</td><td>18.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="threats" aria-labelledby="h-threats">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-threats">クラウドで心配されていること</h2></div>
+        <div class="article-content">
+          <p>クラウドの業界団体であるCSA（Cloud Security Alliance）は、専門家への調査をもとに、クラウドの主な懸念の順位を公表しています。2026年8月に公表した「Top Threats to Cloud Computing Survey Report 2026」の上位は次のとおりです。</p>
+          <div class="table-wrap"><table>
+          <caption>表18-2　CSAの2026年の調査で上位の懸念（一部）</caption>
+          <thead><tr><th scope="col">順位</th><th scope="col">懸念</th><th scope="col">2024年の順位</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>IDとアクセス管理の不備（Inadequate Identity and Access Management）</td><td>2位</td></tr>
+          <tr><th scope="row">2</th><td>AIで強化された攻撃（AI-Enhanced Attacks）</td><td>新しく入った</td></tr>
+          <tr><th scope="row">3</th><td>安全でない第三者の資源（Insecure Third-Party Resources）</td><td>5位</td></tr>
+          <tr><th scope="row">4</th><td>安全でないインターフェースとAPI（Insecure Interfaces and APIs）</td><td>3位</td></tr>
+          <tr><th scope="row">5</th><td>設定の誤りと、不十分な変更管理（Misconfiguration &amp; Inadequate Change Control）</td><td>1位</td></tr>
+          </tbody></table></div>
+          <p>この順位は、専門家が何を心配しているかの調査で、事故の件数の順ではありません。それでも、読み取れることがあります。CSAは、クラウドの土台や事業者に関する懸念が、順位に入らないほど下がったと説明しています。上位に並ぶのは、ID、委託先や部品、API、設定と変更の管理です。<span class="marker">クラウドで心配されていることの多くは、利用者の側と、利用者がつないだ相手の側にある</span>ということです。</p>
+          <p>総務省も、クラウドサービスの設定の不備による事故が多いことを受けて、2022年10月に設定のためのガイドラインを公表しています（4.9）。表の日本語の名前は、この資料での訳です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="third" aria-labelledby="h-third">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-third">委託先が入ると、分界は三者になる</h2></div>
+        <div class="article-content">
+          <p>4.9の事例のように、委託先がクラウドを運用すると、事業者、委託先、自社の三者で分担することになります。NSAとCISAの十の対策の一つも、クラウドの運用を任せる事業者（MSP：Managed Service Provider）のリスクを扱っています。委託先は、自社のクラウドに入る強い権限を持つため、攻撃者に狙われやすく、委託先を使うことで攻撃される面が広がることがあると説明しています。9.5で学んだサプライチェーン攻撃の道筋の一つです。</p>
+          <p>三者で分けるときは、「事業者」「委託先」「自社」の列を持つ表を作り、作業ごとに担当を書きます。どの欄も空けないことと、<b>委託先に任せる作業でも、確かめる責任は自社に残る</b>ことを、表の中で示すのがこつです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>クラウドの運用を委託先に任せているので、クラウドのセキュリティは委託先の責任である。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>作業は任せられますが、データの持ち主としての責任は自社に残ります。委託先が何をしているかを確かめられるように、記録を見る権限、報告の取り決め、契約が終わったときの引き継ぎを、自社の側で用意します。委託先との契約は第34章で学びます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="owner" aria-labelledby="h-owner">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-owner">アカウントの持ち主と、最上位の管理者</h2></div>
+        <div class="article-content">
+          <p>IaaSやPaaSを使うときは、まずクラウドの事業者と契約して、<strong>クラウドのアカウント</strong>（事業者によって、アカウント、サブスクリプション、プロジェクトなどと呼ぶ）を作ります。サーバーや保存先などの<strong>リソース</strong>は、その中に作られます。</p>
+          <p>アカウントを作ると、そのアカウントのすべてを操作できる最上位の管理者が生まれます。AWSでは<strong>ルートユーザー</strong>と呼び、アカウントのすべての資源に完全に届く認証情報だと説明しています。AWSは、ルートユーザーが必要な作業以外では使わないこと、多要素認証で守ること、アクセスキーを作らないこと、登録するメールアドレスを個人ではなくグループのアドレスにすること、アカウントの回復の手段に届く人を限ることを勧めています。ほかの事業者にも、契約やすべての管理を握る同じような立場のアカウントがあります。</p>
+          <ol class="steps">
+          <li><div><b>契約者を会社にする</b><span>クラウドの契約者と支払いを、会社の名前と会社の支払い方法にします。委託先の名前で契約すると、契約が終わったときにデータとアカウントを取り戻せなくなることがあります。</span></div></li>
+          <li><div><b>最上位の管理者を、ふだんは使わない</b><span>日々の作業は、権限を絞った別のIDで行います（18.2）。最上位の管理者は、セキュリティキーなどフィッシング耐性のある方式で守り、金庫などに分けて保管します（17.5）。</span></div></li>
+          <li><div><b>連絡先を役割のアドレスにする</b><span>事業者からの知らせや回復の連絡が、担当者の退職で届かなくならないよう、複数の人に届く役割のアドレスにします（16.12）。</span></div></li>
+          <li><div><b>一覧に載せる</b><span>どのクラウドに、どのアカウントがあり、誰が契約者で、誰が管理者かを一覧にします。</span></div></li>
+          </ol>
+          <p>シャドーIT（1.7、9.7）は、この一覧に載っていないクラウドのことです。載っていないものは、守ることも、事故に気付くこともできません。SaaSを含めた一覧の作り方は、18.9でもう一度扱います。</p>
+          <figure class="figure">
+          <figcaption><span>図18-1</span>あおば商事が使うクラウド（第18章の始まりの時点）</figcaption>
+          <pre class="code"><code> [Company ID system (IdP) + mail service]   ...SaaS, contracted by Aoba
+        |  SSO / SCIM (17.6)
+        +-- [Customer mgmt SaaS] [Order mgmt SaaS] [Attendance SaaS] [File sharing SaaS]
+        +-- (not connected) [Business card SaaS]  [Free trial form service: unknown to IT]
+
+ [Website cloud account (IaaS)]   ...contracted by the web agency, not by Aoba
+        +-- CDN / WAF (15.4)
+        +-- virtual server (web app)  -- API -->  [Order mgmt SaaS] (12.12)
+        +-- database
+        +-- storage for uploaded drawings (12.8)  + test storage (public?)
+
+ [Head office file server]  ...on-premises (4.10)</code></pre>
+          <p class="figure__note">第17章でSaaSの入口は整えましたが、Webサイトのクラウドのアカウントは制作会社の名前で契約されていて、あおば商事からは中が見えませんでした。営業部が試していたサービスは、どの一覧にも載っていませんでした。</p>
+          </figure>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">Webサイトのクラウドは、誰のものか</p>
+          <p>章の導入の見直しで、相談先のセキュリティ会社と制作会社の画面を一緒に確かめると、リニューアルしたWebサイト（12.13）が動くクラウドのアカウントは、制作会社の名前で契約され、最上位の管理者のメールアドレスは制作会社の元担当者のもので、多要素認証も設定されていませんでした。あおば商事の担当者は、そのアカウントの設定も記録も見られませんでした。</p>
+          <p>担当者は、制作会社と話し合い、あおば商事が契約者となるクラウドのアカウントを新しく作って、Webサイトの環境を移してもらうことにしました。移す作業は、制作会社が検証用の環境から順に2週間かけて行いました。新しいアカウントの最上位の管理者は、担当者と総務部長に届く役割のアドレスで登録し、セキュリティキー2本（1本は本社の金庫）で守り、日々の作業には使わないことにしました。</p>
+          <p>あわせて、Webサイトの環境の作業ごとに、クラウドの事業者・制作会社・あおば商事の担当を書いた三者の分担表を作り、4.9で作った表と契約の書類に加えました。15.10と17.2で作ったクラウドサービスの一覧には、「契約者」「最上位の管理者」「分担表」「記録の保存先」の欄を加え、IaaSのアカウントも載せることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>責任の分界は、IaaS・PaaS・SaaSの違いだけでなく、同じ事業者の中のサービスごとにも違う。使うサービスごとに確かめる</li>
+            <li>CSAの2026年の調査では、ID、第三者の資源、API、設定と変更の管理が上位で、事業者の土台の懸念は順位から外れた</li>
+            <li>委託先が入ると分界は三者になる。作業ごとに担当を表にし、任せた作業も確かめる責任は自社に残る</li>
+            <li>クラウドのアカウントの契約者は会社にし、最上位の管理者はふだん使わず、強い方式で守り、連絡先を役割のアドレスにする</li>
+            <li>クラウドの利用の一覧に、契約者、管理者、分担表、記録の保存先を載せる。載っていないクラウドは守れない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>責任分界<small>demarcation of responsibility</small></dt><dd>事業者、委託先、利用者のそれぞれが、どこまでを担当するかの境目。</dd></div>
+            <div class="terms__item"><dt>クラウドのアカウント<small>account / subscription / project</small></dt><dd>クラウドの事業者と契約して作る、リソースを入れる単位。事業者によって呼び方が違う。<span class="terms__ref">→ 18.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ルートユーザー<small>root user</small></dt><dd>AWSで、アカウントのすべての資源に完全に届く最上位の認証情報。ほかの事業者にも同じような立場のアカウントがある。<span class="terms__ref">→ 18.2で詳しく</span></dd></div>
+            <div class="terms__item"><dt>MSP<small>Managed Service Provider</small></dt><dd>利用者に代わって、クラウドやシステムの運用を引き受ける事業者。<span class="terms__ref">→ 第34章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>シャドーIT<small>shadow IT</small></dt><dd>会社が把握していないところで使われているIT機器やサービス。<span class="terms__ref">→ 18.9で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">同じクラウドの事業者のサービスであれば、利用者が受け持つ範囲は、どのサービスでも同じである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　仮想サーバーと、事業者が運用するデータベースのサービスでは、OSの更新を誰が行うかが違います。サービスごとに確かめます。<a href="#split">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CSAの2026年の調査の結果から読み取れることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>クラウドの事故の多くは、事業者のデータセンターの故障で起きている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>調査の順位は、事故の件数の多い順である</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>上位の懸念の多くは、ID、第三者の資源、API、設定と変更の管理など、利用者の側とつないだ相手の側にある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　順位は専門家の懸念の調査で、件数の順ではありません。事業者の土台の懸念は、順位から外れました。<a href="#threats">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">委託先がクラウドを運用するときの分担の決め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>事業者・委託先・自社の列を持つ表を作り、作業ごとに担当を書き、任せた作業を確かめる方法も決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>委託先に任せたので、自社は何も決めない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>事業者がすべてを守るので、委託先とは何も決めない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　三者が関わると、すき間ができやすくなります。任せた作業でも、確かめる責任は自社に残ります。<a href="#third">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">自社のWebサイトが動くクラウドのアカウントが、委託先の名前で契約され、最上位の管理者のメールアドレスが委託先の元担当者のものでした。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>そのまま使い続け、元担当者に連絡がつくことを祈る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>自社が契約者のアカウントに移し、最上位の管理者を役割のアドレスと強い方式で守り、ふだんは使わないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>最上位の管理者のパスワードを、社員全員に共有して、誰でも入れるようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　契約者を会社にし、最上位の管理者は強く守ってふだん使いません。連絡先は、退職で届かなくならない役割のアドレスにします。<a href="#owner">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>共有責任モデルの基本：<a href="ch04-09.html">4.9 共有責任モデル</a></li>
+              <li>委託先やクラウドの事業者との契約と評価：第34章「サードパーティーとサプライチェーン」</li>
+              <li>クラウドの利用の規程：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>アカウントの持ち主が決まったら、次は、その中で誰が何をできるかです。次の節では、第17章のIDとアクセス管理を、クラウドの中のリソースと人以外のIDに広げるクラウドIAMを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Top Threats to Cloud Computing Survey Report 2026」の公表（Cloud Security Alliance、2026年8月13日、https://cloudsecurityalliance.org/press-releases/2026/08/13/ai-emerges-as-an-attack-enabler-and-target-in-csa-2026-top-threats-report）：表18-2の順位と2024年の順位、クラウドの土台と事業者に関する懸念が順位から外れたこと</li>
+            <li>「Top Ten Cloud Security Mitigation Strategies」（NSA・CISA、2024年3月7日、https://media.defense.gov/2024/Mar/07/2003407860/-1/-1/0/CSI-CloudTop10-Mitigation-Strategies.PDF）：十の情報シートの一覧。「Uphold the Cloud Shared Responsibility Model」「Mitigate Risks from Managed Service Providers in Cloud Environments」を含む</li>
+            <li>「Root user best practices for your AWS account」（AWS Identity and Access Management User Guide、2026年12月8日確認、https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html）：ルートユーザーがすべての資源に完全に届くこと、必要な作業以外で使わないこと、多要素認証、アクセスキーを作らないこと、グループのメールアドレス、回復の手段に届く人を限ること</li>
+            <li>「クラウドサービス利用・提供における適切な設定のためのガイドライン」（総務省、2022年10月、https://www.soumu.go.jp/main_content/000843323.pdf）</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch18-index.html"><small>PREV</small>第18章 クラウドセキュリティ</a>
+          <a class="next" href="ch18-02.html"><small>NEXT</small>18.2 クラウドIAM</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

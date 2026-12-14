@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34.1 委託先管理の重要性 | 第34章 サードパーティーとサプライチェーン | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="委託先、クラウドの事業者、製品の提供元など、自社の外にいて自社のデータや業務に関わる相手を、データを預ける、接続と権限を与える、業務を頼るという三つの関わり方で整理し、任せても残る責任、相手を重要度で分ける考え方、委託先管理の一生を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch34-index.html">第34章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch34-index.html">第34章 サードパーティーとサプライチェーン</a></li>
+          <li aria-current="page">34.1 委託先管理の重要性</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第34章 サードパーティーとサプライチェーン</span>
+          <span class="article-hero__no">SECTION 34.1</span>
+        </div>
+        <h1 class="article-hero__title">委託先管理の重要性</h1>
+        <p class="article-hero__lead">会社の仕事の多くは、外の会社やサービスに支えられています。顧客の情報はクラウドサービスに置かれ、Webサイトは制作会社が作り、商品は配送の委託先が届けます。この節では、こうした相手との関わり方を整理し、任せた後も自社に残る責任と、限られた人手で相手を管理するための分け方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#third">サードパーティーとは、誰のことか</a></li>
+            <li><a href="#responsibility">任せても、責任は残る</a></li>
+            <li><a href="#tiers">相手を、重要度で分ける</a></li>
+            <li><a href="#lifecycle">委託先管理の一生</a></li>
+            <li><a href="#aoba">あおば商事の委託先の台帳</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="third" aria-labelledby="h-third">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-third">サードパーティーとは、誰のことか</h2></div>
+        <div class="article-content">
+          <p><strong>サードパーティー</strong>（third party）は、自社の外にいて、自社のデータ、システム、業務に関わる会社やサービスのことです。この章では、次のような相手をまとめてこう呼びます。</p>
+          <ul class="dot-list">
+          <li><b>委託先</b>：業務の一部を任せている会社。Webサイトの制作と運用、システムの導入と保守、給与の計算、配送など</li>
+          <li><b>クラウドサービスの事業者</b>：SaaS、IaaSなどを提供する会社（4.8）</li>
+          <li><b>製品とソフトウェアの提供元</b>：出入口の機器、業務アプリ、部品などを作って配る会社（34.6）</li>
+          <li><b>専門の事業者</b>：監視、診断、調査など、守りそのものを任せる会社（第23章、第28章）</li>
+          </ul>
+          <p>9.5では、攻撃者がこうした相手を足がかりにする道筋を学びました。この章では、守る側として、相手をどう選び、何を約束し、どう確かめ続けるかを学びます。</p>
+          <p>相手との関わり方は、おおむね三つに分けられます。どの関わり方をしているかで、起こりうることと確かめることが変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-1　サードパーティーとの三つの関わり方</caption>
+          <thead><tr><th scope="col">関わり方</th><th scope="col">相手に起きたことで、自社に起こりうること</th><th scope="col">あおば商事の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">預ける（データ）</th><td>預けたデータが漏れる、消える、目的の外で使われる</td><td>配送の委託先に渡す出荷先の一覧、社会保険労務士の事務所に渡す給与の情報、顧客管理のクラウドサービスに置く顧客の情報</td></tr>
+          <tr><th scope="row">つなぐ（接続・権限）</th><td>相手のアカウントや端末が乗っ取られ、与えた接続と権限で自社に入られる</td><td>制作会社の「運用」の役割（18.2）、導入業者の保守の接続（22.3）、相談先の「対応」の役割（18.12）</td></tr>
+          <tr><th scope="row">頼る（業務）</th><td>相手が止まると、自社の業務も止まる</td><td>会社のアカウントの仕組み（IdP）、受注管理のクラウドサービス、配送</td></tr>
+          </tbody></table></div>
+          <p>一つの相手と、複数の関わり方をしていることもよくあります。たとえば制作会社には、取引先の図面を預け、クラウドの環境への接続を与え、Webサイトの運用を頼っています。</p>
+          <figure class="figure figure--image" data-img="images/ch34/ch34-01-relations.png">
+          <figcaption><span>図34-1</span>会社を支える外の相手と、三つのつながり</figcaption>
+          <div class="figure__ph" role="img" aria-label="中央に小さな会社の建物があり、周りに、配送のトラックの車庫、制作会社の事務所、クラウドのデータセンター、保守の業者の作業車、会計の事務所などの建物が輪のように並んでいる。中央の建物と周りの建物は、三種類の線でつながっている。荷物の箱が行き来する実線、鍵の形の印が付いた点線、二重の太い線である。手前で、簡略な人物二人が、つながりを書き込んだ一枚の大きな紙を見ながら話し合っている。"><span class="en">IMAGE</span>画像準備中：ch34-01-relations.png</div>
+          <p class="figure__note">データを預ける、接続と権限を与える、業務を頼るという三つのつながりを、相手ごとに書き出します。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="responsibility" aria-labelledby="h-responsibility">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-responsibility">任せても、責任は残る</h2></div>
+        <div class="article-content">
+          <p>業務を外に任せても、自社の責任が相手に移るわけではありません。法律も、そのことをはっきり求めています。</p>
+          <p>個人情報保護法の第25条は、個人データの取扱いの全部または一部を委託する会社に、委託先に対する必要かつ適切な監督を求めています。個人情報保護委員会のガイドライン（通則編）は、監督として次の三つを示しています。</p>
+          <ol class="steps">
+          <li><div><b>適切な委託先の選定</b><span>委託先の安全管理措置が、自社に求められるものと同等であることを、委託する業務に沿って前もって確かめる</span></div></li>
+          <li><div><b>委託契約の締結</b><span>安全管理措置として双方が同意した内容と、委託先での取扱いの状況を委託元が把握できることを、契約に盛り込む</span></div></li>
+          <li><div><b>委託先における取扱状況の把握</b><span>定期的な監査などで、契約の内容がどこまで実施されているかを確かめ、委託の内容の見直しも含めて評価する</span></div></li>
+          </ol>
+          <p>ガイドラインは、委託する業務に必要のない個人データを渡さないことも、当然のこととして挙げています。委託に伴って個人データを渡すことは、本人の同意が要る第三者への提供には当たりません（第27条第5項第1号）。そのかわり、委託した会社が監督の責任を負います。ガイドラインは、注文を受けた商品を届けるために宅配業者に個人データを渡す場合を、委託の例として挙げています。</p>
+          <p>クラウドサービスでは、事業者が預けた個人データを取り扱わないことが契約で決まっていて、アクセスの制御も適切に行われている場合、委託には当たらないとされています。それでも、利用する会社は、自ら行う安全管理措置の一つとして、適切な措置を講じる必要があります（個人情報保護委員会のQ&amp;A Q7-53、Q7-54）。<span class="marker">委託に当たるかどうかで法律上の整理は変わりますが、相手を確かめる必要があることは変わりません。</span></p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>契約に「事故が起きたら委託先が損害を賠償する」と書いてあれば、委託先で情報が漏れても、自社の責任ではない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>損害の賠償を求めることはできても、監督の責任、委員会への報告や本人への通知、取引先への説明、止まった業務の立て直しは、自社に残ります。31.5で学んだように、委託や契約は、リスクの一部を分け合う方法で、責任のすべてを移す方法ではありません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tiers" aria-labelledby="h-tiers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tiers">相手を、重要度で分ける</h2></div>
+        <div class="article-content">
+          <p>相手の数は、思っているより多いものです。すべての相手を同じ深さで確かめようとすると、人手が足りなくなり、結局どれも浅くなります。そこで、表34-1の三つの関わり方の重さで、相手を分けます。NIST CSF 2.0も、統治の機能のサプライチェーンのリスクの管理（GV.SC）の中で、供給者を把握し、重要度で優先順位を付けることを求めています（GV.SC-04、33.7）。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-2　重要度の区分の例</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">当てはまる相手（どれか一つでも）</th><th scope="col">確かめ方の深さ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">A</th><td>「機密」「限定」のデータ（19.1）を預ける。管理者の権限や社内への接続を与える。止まると受注や出荷が3日を超えて止まる</td><td>選ぶ前に詳しく確かめ、契約に条項を入れ、年1回確かめ直す</td></tr>
+          <tr><th scope="row">B</th><td>「社内」のデータを預ける。一般の利用者の権限だけを与える。止まると一部の業務が遅れる</td><td>基本の質問と認証などの材料で確かめ、契約の更新のときに確かめ直す</td></tr>
+          <tr><th scope="row">C</th><td>「公開」のデータだけを扱う。接続や権限を与えない。止まっても代わりがすぐ見つかる</td><td>使う前の相談の数問（18.9）で確かめる</td></tr>
+          </tbody></table></div>
+          <p>区分を決める基準の「3日」は、31.9でリスクの方針に書いた「受注が3日を超えて止まる」に合わせた、あおば商事の例です。基準は、自社のリスクの方針とデータの分類から決めます。区分は、相手の会社の大きさや有名さでは決めません。大きな会社のサービスでも、預けるデータが重ければ区分Aです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="lifecycle" aria-labelledby="h-lifecycle">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-lifecycle">委託先管理の一生</h2></div>
+        <div class="article-content">
+          <p>委託先の管理は、選ぶときの一回の確認で終わりません。関わりが始まる前から終わった後までを、一続きの流れとして扱います。</p>
+          <ol class="steps">
+          <li><div><b>分ける</b><span>関わり方と重要度の区分を決める（この節）</span></div></li>
+          <li><div><b>確かめる</b><span>チェックシート、認証や報告書、公開の資料で、選ぶ前に相手の守りを確かめる（34.2、34.4、34.6）</span></div></li>
+          <li><div><b>約束する</b><span>確かめたことと求めることを、契約の条項にする（34.3）。再委託の扱いも決める（34.5）</span></div></li>
+          <li><div><b>使い始める</b><span>必要なデータだけを渡し、アカウントは人ごとに、期限と条件付きで与える（17.7）</span></div></li>
+          <li><div><b>見守る</b><span>決めた間隔で確かめ直し、変化の知らせを受け取る（34.8）</span></div></li>
+          <li><div><b>事故に備える</b><span>相手で事故が起きたときの連絡と動き方を決めておく（34.7）</span></div></li>
+          <li><div><b>終える</b><span>データを返してもらうか消してもらい、接続と権限を止める（34.9）</span></div></li>
+          </ol>
+          <p>NIST CSF 2.0のGV.SCの細分類も、関係を結ぶ前の確かめ（GV.SC-06）、契約への要件の組み込み（GV.SC-05）、関係が続く間のリスクの把握と見守り（GV.SC-07）、事故への備えへの供給者の組み込み（GV.SC-08）、関係が終わった後の活動（GV.SC-10）を、それぞれ挙げています。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>委託先の管理で最初にすることは、相手を一覧にすることです。<span class="marker">どの相手に、何を預け、どこにつなぎ、何を頼っているかが書かれていなければ、確かめる順番も、事故のときに連絡する先も決められません。</span></p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の委託先の台帳</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">二つの一覧を、一冊の台帳にする</p>
+          <p>大口の取引先との要件書（33.5）では、取引先の情報に触れる委託先とクラウドサービスの一覧を示すと約束しました。情報システム担当者は、9.5で作った委託先の接続とアカウントの一覧と、15.10から書き足してきたクラウドサービスの一覧を突き合わせ、一冊の「委託先の台帳」にまとめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表34-3　委託先の台帳の主な欄</caption>
+          <thead><tr><th scope="col">欄</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">相手と担当の窓口</th><td>会社名、サービス名、窓口と夜間の連絡先</td></tr>
+          <tr><th scope="row">業務の持ち主</th><td>その相手を使う部署の部長</td></tr>
+          <tr><th scope="row">預けるデータ</th><td>データの種類と分類（19.1）、個人データを含むか、取引先から預かった情報を含むか</td></tr>
+          <tr><th scope="row">つながり</th><td>アカウント、接続、APIキー、権限（17.7、12.12の一覧の番号）</td></tr>
+          <tr><th scope="row">止まったとき</th><td>止まる業務と、代わりの手段</td></tr>
+          <tr><th scope="row">区分</th><td>表34-2のA・B・C</td></tr>
+          <tr><th scope="row">契約と確かめ</th><td>契約書の置き場所、最後に確かめた日、次に確かめる日、再委託の有無</td></tr>
+          </tbody></table></div>
+          <p>台帳には、委託先が17、クラウドサービスが24、合わせて41の行ができました。区分は、Aが10、Bが13、Cが18でした。区分Aには、制作会社、導入業者、相談先のセキュリティ会社、配送の委託先、社会保険労務士の事務所、メールとIdP、顧客管理、受注管理、ファイル共有、クラウドのバックアップのサービスが入りました。</p>
+          <p>書き込んでみると、契約書の置き場所が分かったのは29の行で、「最後に確かめた日」が書けたのは11の行だけでした。31.6のリスク登録簿で「委託先を確かめるまで受け入れない」としていたR-10（配送の委託先からの出荷先の一覧の漏えい）も、確かめた記録がないままでした。</p>
+          <p>総務部長は、台帳の持ち主を自分にし、各行の業務の持ち主を部長たちに割り当てました。担当者は事務局として台帳を更新します。委託を始めるとき、替えるとき、確かめ直すときの手順は、「委託先管理の基準 第1版」として情報セキュリティ管理規程（P-01）の下に置き、規程の持ち主である総務部長が承認しました。区分Aの10社から、次の節のチェックシートで確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>サードパーティーは、自社の外にいて、自社のデータ、システム、業務に関わる会社やサービスで、委託先、クラウドの事業者、製品の提供元、専門の事業者などがいる</li>
+            <li>関わり方は、データを預ける、接続と権限を与える、業務を頼るの三つに分けられ、それぞれ起こりうることが違う</li>
+            <li>業務を任せても責任は残る。個人情報保護法は委託先の監督を求め、ガイドラインは選定、契約、取扱状況の把握を示している</li>
+            <li>相手は、関わり方の重さで区分し、区分に合わせて確かめ方の深さを変える。会社の大きさや有名さでは決めない</li>
+            <li>委託先の管理は、分ける、確かめる、約束する、使い始める、見守る、事故に備える、終えるの一続きの流れで、最初に相手を一覧にする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>サードパーティー<small>third party</small></dt><dd>自社の外にいて、自社のデータ、システム、業務に関わる会社やサービス。<span class="terms__ref">→ 9.5を参照</span></dd></div>
+            <div class="terms__item"><dt>委託先の監督<small>supervision of trustees</small></dt><dd>個人データの扱いを任せた委託先が、適切に扱っているかを監督すること。選定、契約、取扱状況の把握からなる。<span class="terms__ref">→ 33.2を参照</span></dd></div>
+            <div class="terms__item"><dt>重要度の区分<small>criticality tier</small></dt><dd>預けるデータ、与える接続と権限、頼る業務の重さで相手を分けたもの。確かめ方の深さを決める。</dd></div>
+            <div class="terms__item"><dt>委託先の台帳<small>third-party inventory</small></dt><dd>相手ごとに、預けるデータ、つながり、止まったときの影響、区分、契約と確かめの日付を書いた一覧。<span class="terms__ref">→ 34.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">配送の委託先に、出荷のために顧客の届け先の一覧を渡しています。表34-1の三つの関わり方のうち、主に当てはまるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>つなぐ（接続・権限）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>預ける（データ）</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>当てはまるものはない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　届け先の一覧というデータを相手に渡しているため、「預ける」に当たります。配送が止まれば出荷も止まるので、「頼る」も重なります。<a href="#third">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">委託契約に損害賠償の条項があれば、委託先で個人データが漏れても、委託元は監督の責任や報告の対応を負わない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　賠償を求めることはできても、監督の責任、報告や通知、取引先への説明は委託元に残ります。<a href="#responsibility">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">個人情報保護委員会のガイドラインが、委託先の監督として示しているものの組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>委託先の株価の確認、役員の面接、毎日の立ち入り</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>委託先の社員全員の身元調査、契約の自動更新、損害保険への加入</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>適切な委託先の選定、委託契約の締結、委託先における取扱状況の把握</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　選ぶ前に確かめ、契約に盛り込み、その後も取扱いの状況を把握します。<a href="#responsibility">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">有名な大手の事業者が提供するクラウドサービスに、「限定」に分類した人事のデータを置くことになりました。重要度の区分の考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>預けるデータが重いので、大手の事業者でも区分Aとして詳しく確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>大手の事業者なので、区分Cとして確かめを省く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>費用が安いので、区分Bにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　区分は、相手の大きさや有名さではなく、預けるデータ、与える接続と権限、頼る業務の重さで決めます。<a href="#tiers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が委託先の台帳を作ったときに分かったこととして、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すべての行で、最後に確かめた日が書けた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>区分Aに当たる相手は一つもなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>41の行のうち、最後に確かめた日が書けたのは11の行だけで、R-10の配送の委託先も確かめた記録がなかった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　一覧にして初めて、確かめていない相手が見えました。区分Aの10社から確かめることにしました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>サプライチェーン攻撃の道筋：<a href="ch09-05.html">9.5 サプライチェーン攻撃</a></li>
+              <li>委託先の監督と個人情報保護法：<a href="ch33-02.html">33.2 個人情報保護</a></li>
+              <li>リスクの移転と、残る責任：<a href="ch31-05.html">31.5 リスク回避・低減・移転・受容</a></li>
+              <li>相手が止まったときの事業の続け方：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>台帳ができたら、次は相手の守りを確かめます。次の節では、その道具として広く使われるセキュリティチェックシートの作り方と読み方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「個人情報の保護に関する法律についてのガイドライン（通則編）」3-4-4（委託先の監督）、3-6-3（第三者に該当しない場合）（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/）：第25条の条文、選定・契約・取扱状況の把握、必要のない個人データを渡さないこと、委託に伴う提供が第三者提供に当たらないこと、宅配業者に配送のために個人データを渡す事例</li>
+            <li>「「個人情報の保護に関する法律についてのガイドライン」に関するQ&amp;A」Q7-53、Q7-54（個人情報保護委員会、2026年12月10日確認、https://www.ppc.go.jp/personalinfo/faq/APPI_QA/）：クラウドサービスの事業者が個人データを取り扱わないこととなっている場合の考え方と、利用する事業者の安全管理措置</li>
+            <li>「NIST Cybersecurity Framework 2.0」GV.SC（Cybersecurity Supply Chain Risk Management）の細分類GV.SC-01〜GV.SC-10（NIST、2024年2月、細分類の文はCSF Toolsの掲載で2026年12月10日確認、https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-sc/）</li>
+            <li>表34-1〜表34-3は、この本で整理したものです。区分の基準は、架空の会社の方針に合わせた例です。CASEは、説明のための架空の会社の例で、相手の数は架空です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch34-index.html"><small>PREV</small>第34章 サードパーティーとサプライチェーン</a>
+          <a class="next" href="ch34-02.html"><small>NEXT</small>34.2 セキュリティチェックシート</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

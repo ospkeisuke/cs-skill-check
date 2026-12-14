@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6.3 ファイアウォール | 第6章 パソコンとスマートフォンを守る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="端末上のファイアウォールが通信をどう許可・拒否するのか、許可を求める画面への対応、ネットワークの種類に応じた設定、ファイアウォールで防げないことを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch06-index.html">第6章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch06-index.html">第6章 パソコンとスマートフォンを守る</a></li>
+          <li aria-current="page">6.3 ファイアウォール</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第6章 パソコンとスマートフォンを守る</span>
+          <span class="article-hero__no">SECTION 6.3</span>
+        </div>
+        <h1 class="article-hero__title">ファイアウォール</h1>
+        <p class="article-hero__lead">ファイアウォールは、端末に出入りする通信を、決められた規則に従って通したり止めたりする仕組みです。この節では、パソコンに組み込まれたファイアウォールの基本的な役割と、利用者が気を付ける設定を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">ファイアウォールの役割</a></li>
+            <li><a href="#prompt">「通信を許可しますか」と聞かれたら</a></li>
+            <li><a href="#profile">ネットワークの種類に合わせた設定</a></li>
+            <li><a href="#limits">ファイアウォールで防げないこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">ファイアウォールの役割</h2></div>
+        <div class="article-content">
+          <p>第3章で学んだように、端末の通信は、IPアドレスで相手を、ポート番号で相手のどのサービスかを区別しています。<strong>ファイアウォール</strong>は、こうした情報をもとに、「この通信は通す」「この通信は止める」を規則（ルール）に従って判断します。</p>
+          <p>ファイアウォールには、会社のネットワークの出入口に置く機器と、パソコンなどの端末に組み込まれたものがあります。この節では、端末上のファイアウォールを扱います。ネットワーク全体の設計は、第15章「ネットワークセキュリティ」で学びます。</p>
+
+          <h3 class="article-h3">受信と送信で、扱いが違う</h3>
+          <p>端末上のファイアウォールは、通信の向きによって扱いを変えるのが一般的です。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-7　通信の向きと、端末上のファイアウォールの一般的な扱い</caption>
+              <thead>
+                <tr><th scope="col">向き</th><th scope="col">例</th><th scope="col">一般的な扱い</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">受信（外から端末へ）</th><td>ほかの端末が、このパソコンの共有フォルダーにつなごうとする</td><td>許可したもの以外は止める</td></tr>
+                <tr><th scope="row">送信（端末から外へ）</th><td>ブラウザーがWebサイトに接続する</td><td>多くの場合、通す</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>受信を基本的に止めることで、外から端末のサービスに勝手につながれるのを防ぎます。第2章で学んだサービスの中には、外からの接続を待ち受けるものがあります。ファイアウォールは、その入口に鍵をかける役割を持ちます。</p>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図6-3</span>端末上のファイアウォールのイメージ</figcaption>
+            <img class="figure__img" src="images/ch06/ch06-03-firewall.png" width="1600" height="900" alt="ノートパソコンの手前に門があり、外から入ろうとする通信の矢印の多くが門で止められ、パソコンから外へ出る矢印は門を通過しているイメージ。">
+            <p class="figure__note">外から入ってくる通信は、許可したものだけを通します。外へ出ていく通信は、多くの場合そのまま通ります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="prompt" aria-labelledby="h-prompt">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prompt">「通信を許可しますか」と聞かれたら</h2></div>
+        <div class="article-content">
+          <p>新しく入れたアプリが外からの接続を受け付けようとすると、OSが「このアプリの通信を許可しますか」と確認する画面を表示することがあります。ここで許可すると、ファイアウォールの規則に例外が加わり、そのアプリへの受信が通るようになります。</p>
+          <ul class="dot-list">
+            <li>自分で入れた覚えがあり、外からの接続が必要な理由がわかるアプリだけを許可する</li>
+            <li>何のアプリかわからない場合は、許可しない</li>
+            <li>会社の端末では、自分で判断せず、情報システム担当者に確認する</li>
+          </ul>
+          <p>一度許可した例外は、使わなくなっても残り続けます。例外が増えるほど、外から入れる入口が増えることになります。6.4で学ぶ「不要なものを減らす」考え方は、ファイアウォールの例外にも当てはまります。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">展示会のあと、無効のままだったファイアウォール</p>
+              <p>展示会で製品のデモをするとき、ある社員はデモ用のアプリがうまく動かなかったため、パソコンのファイアウォールを無効にしました。展示会が終わった後も、そのままの状態で社内ネットワークにつないでいました。</p>
+              <p>情報システム担当者は、急いでいるときほど「とりあえず無効にする」ことが起きやすいと考えました。そこで、設定を変える必要があるときの相談窓口と、例外を申請する簡単な手順を用意しました。例外申請の管理は、第32章で学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="profile" aria-labelledby="h-profile">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-profile">ネットワークの種類に合わせた設定</h2></div>
+        <div class="article-content">
+          <p>同じパソコンでも、自宅、会社、カフェなど、つなぐ場所によって周りにいる端末は変わります。Windowsでは、接続したネットワークごとに「パブリック」か「プライベート」かを選び、それに応じてファイアウォールや共有の設定を切り替えられます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表6-8　Windowsのネットワークの種類（例）</caption>
+              <thead>
+                <tr><th scope="col">種類</th><th scope="col">選ぶ場面</th><th scope="col">特徴</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">パブリック</th><td>カフェ、駅、ホテルなどの公衆Wi-Fi。迷ったときもこちら</td><td>ほかの端末から見つけられにくく、共有が制限される</td></tr>
+                <tr><th scope="row">プライベート</th><td>信頼できる自宅のネットワークなど</td><td>プリンターやファイルの共有がしやすくなる</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>macOSやLinuxにも、ファイアウォールの機能があります。名前や設定画面はOSによって異なりますが、「外からの接続は、必要なものだけを許可する」という考え方は共通です。スマートフォンでは、OSがアプリの通信を管理しているため、利用者がファイアウォールを直接設定する場面は多くありません。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">ファイアウォールが有効になっているかを、ときどき確認する</p>
+              <p>確認するだけなら、設定を変える必要はありません。会社の端末では、組織が設定を管理しているため、表示の内容に疑問があれば担当者に聞きましょう。公衆Wi-Fiでの注意点は、6.8で詳しく学びます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">ファイアウォールで防げないこと</h2></div>
+        <div class="article-content">
+          <p>ファイアウォールは、通してよい通信かどうかを、主に相手のアドレスやポート番号、アプリの種類で判断します。通信の中身が危険かどうかまでは、基本的には判断しません。</p>
+          <ul class="dot-list">
+            <li>利用者が自分で開いたWebサイトが偽物でも、その通信は「送信」として通る</li>
+            <li>メールで届いた添付ファイルは、メールの受信という許可された通信の中に含まれている</li>
+            <li>端末に入り込んだマルウェアが外部と通信する場合、送信が通る設定なら止められないことがある</li>
+          </ul>
+          <p>だからこそ、6.1の更新、6.2のウイルス対策ソフト、そして利用者自身の慎重な操作を組み合わせる必要があります。</p>
+
+          <div class="box box--myth">
+            <div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div>
+            <div class="box__body">
+              <div class="myth-row myth-row--wrong"><b>誤解</b><p>ファイアウォールが有効なら、インターネットからの攻撃はすべて防げる。</p></div>
+              <div class="myth-row myth-row--right"><b>実際</b><p>ファイアウォールが止めるのは、規則で許可されていない通信です。許可された通信の中に含まれる危険や、利用者の操作から始まる攻撃は止められません。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ファイアウォールは、通信を規則に従って通したり止めたりする仕組みである</li>
+            <li>端末上のファイアウォールは、外からの受信を基本的に止め、端末から外への送信は多くの場合通す</li>
+            <li>通信の許可を求められたら、必要な理由がわかるアプリだけを許可する。会社の端末では担当者に確認する</li>
+            <li>公衆Wi-Fiなど、信頼できないネットワークでは「パブリック」を選ぶ</li>
+            <li>許可された通信の中の危険や、利用者の操作から始まる攻撃は、ファイアウォールでは防げない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ファイアウォール</dt><dd>通信を規則に従って許可・拒否する仕組み。端末に組み込まれたものと、ネットワークに置く機器がある。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>受信と送信</dt><dd>通信の向き。端末上のファイアウォールは、外から端末への受信を基本的に止める。</dd></div>
+            <div class="terms__item"><dt>例外（許可ルール）</dt><dd>特定のアプリや通信を通すために、ファイアウォールの規則に加える設定。増えるほど入口が増える。</dd></div>
+            <div class="terms__item"><dt>パブリックネットワーク</dt><dd>Windowsで、公衆Wi-Fiなど信頼できない場所に使うネットワークの種類。共有が制限される。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">端末上のファイアウォールの一般的な扱いとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>外からの受信は許可したもの以外を止め、外への送信は多くの場合通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>外への送信をすべて止め、外からの受信はすべて通す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>受信も送信もすべて止める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　受信を基本的に止めることで、外から端末のサービスに勝手につながれるのを防ぎます。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社のパソコンで、見覚えのないアプリについて「このアプリの通信を許可しますか」と表示されました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>作業が止まらないよう、すぐに許可する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>ファイアウォールを無効にして、表示を出なくする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>許可せず、情報システム担当者に確認する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　許可すると、そのアプリへの受信が通るようになります。何のアプリかわからない場合は許可せず、会社の端末では担当者に確認します。<a href="#prompt">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Windowsのパソコンをカフェの公衆Wi-Fiにつなぐとき、選ぶべきネットワークの種類はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>プライベート</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>パブリック</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　パブリックを選ぶと、ほかの端末から見つけられにくくなり、共有が制限されます。迷ったときもパブリックを選びます。<a href="#profile">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイアウォールが有効であれば、利用者が偽のWebサイトを開いても、その通信は止められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　利用者が自分で開いたWebサイトへの通信は送信として通ります。ファイアウォールは、通信の中身が危険かどうかまでは基本的に判断しません。<a href="#limits">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ネットワークの出入口に置くファイアウォール、WAF、IDS・IPS：第15章「ネットワークセキュリティ」</li>
+              <li>通信を盗み見る攻撃やポートスキャン：第11章「ネットワーク攻撃」</li>
+            </ul>
+            <p>ファイアウォールの例外は、増えるほど入口が増えます。次の節では、アプリ、拡張機能、サービス、管理者権限など、端末の中の「使っていないもの」を減らす考え方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>Windowsの「パブリック」「プライベート」は、ネットワークの種類の例として挙げています。表示名や設定画面はOSの版によって異なる場合があります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch06-02.html"><small>PREV</small>6.2 ウイルス対策ソフトの役割</a>
+          <a class="next" href="ch06-04.html"><small>NEXT</small>6.4 不要なアプリとサービスの削除</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

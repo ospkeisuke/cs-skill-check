@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.3 SPF | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ドメインのメールを送ってよいサーバーの一覧をDNSに公開し、受け取る側が送ってきたサーバーを確かめるSPFの仕組み、記録の書き方と結果の種類、DNSの問い合わせの回数の上限と記録を一つにする決まり、SPFで確かめられないことを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.3 SPF</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.3</span>
+        </div>
+        <h1 class="article-hero__title">SPF</h1>
+        <p class="article-hero__lead">7.3では、SPFを「送ってよいサーバーの一覧をDNSに公開する仕組み」と学びました。この節では、その一覧がどのように書かれ、受け取る側がどのように確かめるのかを学びます。そして、SPFが確かめているのは16.1のどちらの差出人なのかを確かめ、SPFだけでは足りない理由を整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">SPFの仕組み</a></li>
+            <li><a href="#limits">10回の上限と、一つだけの記録</a></li>
+            <li><a href="#cannot">SPFで確かめられないこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">SPFの仕組み</h2></div>
+        <div class="article-content">
+          <p><strong>SPF</strong>（Sender Policy Framework、RFC 7208）では、ドメインの持ち主が、そのドメインのメールを送ってよいサーバーの一覧を、DNSのTXTレコード（3.8）として公開します。受け取る側のサーバーは、メールを受け取るとき、次のように確かめます。</p>
+          <ol class="steps">
+          <li><div><b>エンベロープの差出人のドメインを取り出す</b><span>SMTPのやり取りで伝えられたエンベロープの差出人（16.1）の、@より右のドメインです。</span></div></li>
+          <li><div><b>そのドメインのSPFの記録をDNSで調べる</b><span>「v=spf1」で始まるTXTレコードを探します。</span></div></li>
+          <li><div><b>つないできたサーバーのIPアドレスと比べる</b><span>一覧に含まれていれば合格（pass）、含まれていなければ記録の指定に従って失敗（fail）などとします。</span></div></li>
+          </ol>
+          <pre class="code"><code><span class="cmt"># aoba-shoji.example のSPFの記録（例）</span>
+aoba-shoji.example.  TXT  "v=spf1 include:spf.mail-service.example include:spf.order-cloud.example ip4:192.0.2.40 ~all"</code></pre>
+          <div class="table-wrap"><table>
+          <caption>表16-8　SPFの記録の主な部分</caption>
+          <thead><tr><th scope="col">部分</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><code>v=spf1</code></th><td>SPFの記録であることを示す。先頭に一つだけ書く</td></tr>
+          <tr><th scope="row"><code>ip4:</code>・<code>ip6:</code></th><td>送ってよいサーバーのIPアドレスや、その範囲を直接書く</td></tr>
+          <tr><th scope="row"><code>include:</code></th><td>別のドメインのSPFの記録を、まとめて含める。クラウドのメールサービスや配信サービスが案内する値を書くことが多い</td></tr>
+          <tr><th scope="row"><code>a</code>・<code>mx</code></th><td>そのドメインのAレコードやMXレコードのサーバーも、送ってよいサーバーに含める</td></tr>
+          <tr><th scope="row"><code>all</code></th><td>ここまでのどれにも当てはまらない場合の扱い。前に付ける記号で、<code>-</code>（失敗）、<code>~</code>（弱い失敗：softfail）、<code>?</code>（どちらとも言わない：neutral）を表す</td></tr>
+          </tbody></table></div>
+          <p>SPFの結果は、合格や失敗のほか、記録がない（none）、一時的に確かめられない（temperror）、記録に誤りがある（permerror）などがあります。失敗したメールをどう扱うかは、受け取る側が決めます。SPFの失敗だけで受け取りを拒否する受信のサーバーもあれば、迷惑メールの判断の材料の一つにするだけのものもあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">10回の上限と、一つだけの記録</h2></div>
+        <div class="article-content">
+          <p>SPFの記録は、DNSの問い合わせを伴います。受け取る側の負担を抑えるため、RFC 7208は、問い合わせを伴う部分（<code>include</code>、<code>a</code>、<code>mx</code>、<code>ptr</code>、<code>exists</code>、<code>redirect</code>）の数を、確かめる間に合わせて<b>10まで</b>に制限しています。超えると、結果は記録の誤り（permerror）になります。</p>
+          <p><code>include</code>で含めた先の記録の中にも<code>include</code>があれば、その数も数えます。<span class="marker">クラウドのサービスを使うたびに<code>include</code>を足していくと、知らないうちに上限を超え、正しいメールまで認証に失敗する</span>ことがあります。</p>
+          <p>また、一つのドメインに、SPFの記録（<code>v=spf1</code>で始まるTXTレコード）は一つだけしか置けません。サービスを追加するたびに新しいSPFの記録を作ると、記録が二つになり、これも記録の誤りになります。新しいサービスの値は、今ある記録に書き足します。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">SPFの記録は、16.1の一覧と一緒に直す</p>
+          <p>SPFの記録は、「自社のドメインでメールを送っている仕組み」の一覧（表16-5）をDNSに書いたものです。送る仕組みを増やす、替える、やめるときは、一覧とSPFの記録を同時に直し、使わなくなったサービスの<code>include</code>を消します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cannot" aria-labelledby="h-cannot">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-cannot">SPFで確かめられないこと</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表16-9　SPFで確かめられないこと</caption>
+          <thead><tr><th scope="col">確かめられないこと</th><th scope="col">理由</th><th scope="col">補う仕組み</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">受け取った人に見える差出人</th><td>SPFが確かめるのは、エンベロープの差出人のドメインである。ヘッダーの差出人に別のドメインを書いても、SPFは関係なく合格する</td><td>DMARC（16.5）</td></tr>
+          <tr><th scope="row">転送されたメール</th><td>転送の途中のサーバーから送り出されると、つないできたIPアドレスが元のドメインの一覧に含まれなくなり、失敗しやすい</td><td>DKIM（16.4）</td></tr>
+          <tr><th scope="row">似たドメインからのメール</th><td>攻撃者が自分で取得したドメインに正しくSPFを設定すれば、合格する（7.3）</td><td>なりすまし対策（16.9）</td></tr>
+          <tr><th scope="row">メールの中身</th><td>送ってきたサーバーを確かめるだけで、内容が正しいかや、途中で書き換えられていないかは確かめない</td><td>DKIM（16.4）、中身の検査（16.7、16.8）</td></tr>
+          </tbody></table></div>
+          <p>特に一つ目が大切です。攻撃者は、エンベロープの差出人に自分のドメインを使い、そのドメインのSPFを正しく設定したうえで、ヘッダーのFromに本物の会社のアドレスを書くことができます。受け取った人に見えるのは本物のアドレスで、SPFは合格します。フィッシング対策協議会も、SPF単体では、エンベロープの差出人に独自のドメインを使ってSPFを合格させるなりすましは検出できないと説明しています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>自社のドメインにSPFを設定したので、自社を名乗るなりすましメールは見分けられる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>SPFだけでは、見える差出人に自社のアドレスを書いたなりすましを見分けられません。見える差出人のドメインとSPFやDKIMで確かめたドメインが一致しているかを確かめるDMARCと組み合わせて、初めて自社を名乗るメールを見分けられます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">二つあったSPFの記録</p>
+          <p>情報システム担当者がDNSの管理画面で確かめると、<code>aoba-shoji.example</code>には、SPFの記録が二つありました。一つは7.3より前からある記録で、もう一つは、受注管理のクラウドサービスを導入したときに、導入の手順に従って経理部が新しく作ったものでした。記録が二つあるため、どちらも記録の誤りとして扱われるおそれがありました。古い方の記録には、契約を終えた以前のメールの配信サービスの<code>include</code>も残っていました。</p>
+          <p>担当者は、表16-5をもとに、二つの記録を一つにまとめ、以前の配信サービスの<code>include</code>を消し、営業部が今使っている配信サービスの値を加えました。まとめた記録の<code>include</code>の先をたどり、問い合わせの数が10を超えないことを確かめました。最後の<code>all</code>は、DMARCの扱いを強めるまでの間、相談先のセキュリティ会社と相談して<code>~all</code>のままにしました。DNSの記録を変える作業は、変更の前の値を控えてから行い、変更の日時と理由を情報資産台帳に書くことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>SPFは、ドメインのメールを送ってよいサーバーの一覧をDNSのTXTレコードで公開し、受け取る側が、つないできたサーバーのIPアドレスと比べる仕組みである</li>
+            <li>記録は「v=spf1」で始まり、ip4、include、a、mxなどで送ってよいサーバーを示し、最後のallで当てはまらない場合の扱いを示す</li>
+            <li>DNSの問い合わせを伴う部分は合わせて10まで。SPFの記録は一つのドメインに一つだけ。超えたり二つあったりすると記録の誤りになる</li>
+            <li>SPFが確かめるのはエンベロープの差出人のドメインで、受け取った人に見える差出人ではない。転送にも弱い</li>
+            <li>送る仕組みの一覧とSPFの記録を同時に直し、使わなくなったサービスの値を消す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SPF<small>Sender Policy Framework</small></dt><dd>ドメインのメールを送ってよいサーバーの一覧をDNSに公開し、送ってきたサーバーを確かめる仕組み。RFC 7208で決められている。</dd></div>
+            <div class="terms__item"><dt>TXTレコード</dt><dd>DNSに自由な文字の情報を登録するレコード。SPF、DMARC、DKIMの公開鍵などの公開に使われる。<span class="terms__ref">→ 16.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>include</dt><dd>SPFの記録の中で、別のドメインのSPFの記録をまとめて含める書き方。DNSの問い合わせの回数に数えられる。</dd></div>
+            <div class="terms__item"><dt>softfail</dt><dd>SPFの「~all」による結果。失敗とまでは言い切らず、疑わしいことを示す。</dd></div>
+            <div class="terms__item"><dt>permerror</dt><dd>SPFの記録の誤り。問い合わせの上限を超えたときや、記録が二つあるときなどの結果。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SPFで、受け取る側のサーバーが比べるものとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>メールの本文と、ドメインの持ち主の電子署名</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>つないできたサーバーのIPアドレスと、エンベロープの差出人のドメインのSPFの記録にある一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>受け取った人に見える表示名と、会社の名前</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　SPFは、エンベロープの差出人のドメインの記録にある一覧と、つないできたサーバーを比べます。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">一つのドメインにSPFの記録（v=spf1で始まるTXTレコード）が二つあると、記録の誤りとして扱われるおそれがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　SPFの記録は一つだけにし、新しいサービスの値は今ある記録に書き足します。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドのサービスを使うたびにincludeを足していった結果、正しいメールまでSPFに失敗するようになりました。考えられる原因として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>includeは何個書いても制限がない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>includeを足すと、メールの本文が書き換えられる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>DNSの問い合わせを伴う部分が、合わせて10の上限を超えた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　includeの先の記録の中のincludeも数えます。上限を超えると記録の誤りになります。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">攻撃者が、エンベロープの差出人に自分のドメインを使ってSPFを合格させ、ヘッダーのFromに本物の会社のアドレスを書いたメールを送りました。このなりすましを見分けるために必要なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>見える差出人のドメインと、SPFやDKIMで確かめたドメインが一致しているかを確かめるDMARC</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>SPFの記録の最後を -all にすること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>SPFの記録にincludeを増やすこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　SPFが確かめるのはエンベロープの差出人です。見える差出人と結びつけるのがDMARCです。<a href="#cannot">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">SPFが転送されたメールに弱い理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>転送すると、メールの本文が必ず暗号化されるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>転送の途中のサーバーから送り出されると、つないできたIPアドレスが元のドメインの一覧に含まれなくなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>転送すると、DNSのMXレコードが消えるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　転送に強いのは、メールそのものに署名を付けるDKIMです。<a href="#cannot">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DNSのレコードの管理：16.11「DNSとドメインの安全な管理」</li>
+            </ul>
+            <p>SPFは、送ってきたサーバーを確かめますが、メールそのものには何の印も付けません。次の節では、メールに電子署名を付けて、送ったドメインと書き換えられていないことを確かめるDKIMを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1」（IETF、2014年4月、https://www.rfc-editor.org/rfc/rfc7208）：記録の書き方、結果の種類（pass、fail、softfail、neutral、none、temperror、permerror）、DNSの問い合わせを伴う部分を10までとする上限（4.6.4節）、記録が複数ある場合の扱い（4.5節）</li>
+            <li>「なりすまし送信メール対策について」（フィッシング対策協議会、https://www.antiphishing.jp/enterprise/domain_authentication.html）：SPFが検証するのはエンベロープの差出人であり、単体ではエンベロープの差出人に独自のドメインを使うなりすましを検出できないこと</li>
+            <li>SPFの記録の例とCASEは、説明のための架空の会社の例です。mail-service.example、order-cloud.example、192.0.2.40は、説明用に予約された名前とアドレス（RFC 2606、RFC 5737）です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-02.html"><small>PREV</small>16.2 SMTP・POP・IMAP</a>
+          <a class="next" href="ch16-04.html"><small>NEXT</small>16.4 DKIM</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

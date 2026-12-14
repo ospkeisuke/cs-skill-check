@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.4 公開鍵暗号 | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="公開してよい公開鍵と秘密にする秘密鍵の対を使う公開鍵暗号の仕組み、RSAと楕円曲線暗号、盗み見されても同じ鍵を作れる鍵の共有、共通鍵暗号との組み合わせ、残る「その公開鍵は本物か」という問題を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.4 公開鍵暗号</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.4</span>
+        </div>
+        <h1 class="article-hero__title">公開鍵暗号</h1>
+        <p class="article-hero__lead">共通鍵暗号には、鍵を安全に相手へ渡すという悩みがありました。公開鍵暗号は、誰に見られてもよい鍵と、自分だけが持つ鍵の二つを使うことで、この悩みを解きます。この節では、二つの鍵の関係と使い方を学び、5.8で学んだパスキーの仕組みの土台を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#pair">対になった二つの鍵</a></li>
+            <li><a href="#methods">代表的な方式と、二つの使い道</a></li>
+            <li><a href="#exchange">盗み見されても、同じ鍵を作れる</a></li>
+            <li><a href="#problem">残る問題：その公開鍵は、本当に相手のものか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="pair" aria-labelledby="h-pair">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pair">対になった二つの鍵</h2></div>
+        <div class="article-content">
+          <p><strong>公開鍵暗号</strong>は、対になった二つの鍵を使う方式です。一つは誰に見せてもよい<strong>公開鍵</strong>、もう一つは持ち主だけが秘密に持つ<strong>秘密鍵</strong>です。二つの鍵は数学的に結びついていますが、公開鍵から秘密鍵を割り出すことは、現実的な時間ではできないように作られています。暗号化と復号に違う鍵を使うことから、<strong>非対称鍵暗号</strong>とも呼ばれます。</p>
+          <p>公開鍵で暗号化したデータは、対になる秘密鍵でしか復号できません。そのため、自分に秘密のデータを送ってほしい人は、公開鍵を誰にでも配っておけば済みます。</p>
+          <figure class="figure figure--image" data-img="images/ch08/ch08-04-padlock.png">
+          <figcaption><span>図8-1</span>公開鍵は、誰でも閉じられる「開いた南京錠」</figcaption>
+          <div class="figure__ph" role="img" aria-label="受け取る人が、開いた状態の南京錠をたくさん用意して、机の上に並べて配っている。送る人は、その南京錠の一つを受け取り、書類を入れた箱に掛けて閉じている。閉じた南京錠を開けられる鍵は、受け取る人だけが首から下げて持っている。"><span class="en">IMAGE</span>画像準備中：ch08-04-padlock.png</div>
+          <p class="figure__note">開いた南京錠（公開鍵）は誰に配ってもかまいません。誰でも閉じられますが、開けられるのは鍵（秘密鍵）を持つ人だけです。</p>
+          </figure>
+          <ol class="steps">
+          <li><div><b>受け取る人が鍵の対を作る</b><span>公開鍵と秘密鍵の対を作り、秘密鍵は自分だけが持ちます。</span></div></li>
+          <li><div><b>公開鍵を配る</b><span>公開鍵は、Webサイトに載せても、メールで送ってもかまいません。</span></div></li>
+          <li><div><b>送る人が、相手の公開鍵で暗号化する</b><span>送る人は、受け取る人の公開鍵でデータを暗号化して送ります。</span></div></li>
+          <li><div><b>受け取る人が、自分の秘密鍵で復号する</b><span>暗号文を開けられるのは、秘密鍵を持つ受け取る人だけです。送った本人でさえ、暗号文を元に戻せません。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="methods" aria-labelledby="h-methods">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-methods">代表的な方式と、二つの使い道</h2></div>
+        <div class="article-content">
+          <p>代表的な公開鍵暗号の方式には、<strong>RSA</strong>と<strong>楕円曲線暗号</strong>があります。楕円曲線暗号は、RSAより短い鍵で、同じくらいの強さを得られるため、スマートフォンなど計算の力が限られる機器でも使いやすい方式です。</p>
+          <p>公開鍵暗号の鍵の対は、大きく二つの使い道に使われます。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-6　鍵の対の二つの使い道</caption>
+          <thead><tr><th scope="col">使い道</th><th scope="col">使う鍵</th><th scope="col">できること</th><th scope="col">学ぶ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">秘密を送る・鍵を共有する</th><td>相手の公開鍵で暗号化し、相手が秘密鍵で復号する。または、互いの公開の値から共通の鍵を作る</td><td>相手だけが読めるように送る（機密性）</td><td>この節</td></tr>
+          <tr><th scope="row">電子署名</th><td>自分の秘密鍵で署名し、相手が自分の公開鍵で確かめる</td><td>本人が作り、書き換えられていないことを示す（真正性、完全性）</td><td>8.6</td></tr>
+          </tbody></table></div>
+          <p><a href="ch05-08.html#how">5.8</a>で学んだパスキーは、二つ目の使い道です。サービスに預けるのは公開鍵だけで、ログインのたびに端末が秘密鍵で署名します。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>自分の秘密鍵でデータを暗号化して送れば、秘密を守って送れる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>秘密鍵で処理したデータは、対になる公開鍵で確かめられます。公開鍵は誰でも手に入るので、秘密は守れません。秘密を送るときは、受け取る人の公開鍵を使います。秘密鍵で処理するのは、本人が作ったことを示す署名のためです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="exchange" aria-labelledby="h-exchange">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-exchange">盗み見されても、同じ鍵を作れる</h2></div>
+        <div class="article-content">
+          <p>公開鍵暗号は、共通鍵暗号に比べて計算に時間がかかります。大きなデータをすべて公開鍵暗号で暗号化するのは、現実的ではありません。</p>
+          <p>そこで実際の通信では、二つを組み合わせます。まず、公開鍵暗号の仕組みを使って、その通信だけで使う共通鍵を相手と安全に共有します。その後のデータの本体は、速い共通鍵暗号で暗号化します。この組み合わせを<strong>ハイブリッド暗号</strong>と呼びます。</p>
+          <h3 class="article-h3">鍵を送らずに、同じ鍵を作る</h3>
+          <p>共通鍵を共有する方法の一つに、<strong>ディフィー・ヘルマン鍵共有</strong>があります。二人がそれぞれ秘密の値を持ち、そこから作った公開の値だけを交換します。<span class="marker">交換した値を途中ですべて盗み見されても、二人だけが同じ共通鍵を計算でき、盗み見た人には計算できません</span>。鍵そのものは一度もネットワークを流れません。</p>
+          <p>8.9で学ぶTLSでは、接続のたびに新しい値を作ってこの方法で鍵を共有します。そのため、後になってサーバーの秘密鍵が漏れても、過去に記録された通信の鍵までは割り出せないように作られています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="problem" aria-labelledby="h-problem">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-problem">残る問題：その公開鍵は、本当に相手のものか</h2></div>
+        <div class="article-content">
+          <p>公開鍵暗号で鍵を渡す悩みは解けましたが、新しい問題が残ります。受け取った公開鍵が、本当に相手のものかどうかです。</p>
+          <p>もし攻撃者が通信の途中に入り込み、相手の公開鍵を自分の公開鍵にすり替えたら、送る人は攻撃者の公開鍵で暗号化してしまいます。攻撃者はそれを自分の秘密鍵で読み、本物の相手の公開鍵で暗号化し直して渡せば、どちらにも気付かれずに中身を読めます。このように通信の間に入り込む攻撃を<strong>中間者攻撃</strong>と呼び、手口の詳細は第11章で学びます。</p>
+          <p>公開鍵が誰のものかを、信頼できる第三者に証明してもらう仕組みが、8.7で学ぶデジタル証明書と、8.8で学ぶ認証局です。</p>
+          <h3 class="article-h3">将来の計算機への備え</h3>
+          <p>現在のRSAや楕円曲線暗号は、将来、十分な性能の量子コンピューターが実現すると、解読されるおそれがあると考えられています。NISTは2024年8月、量子コンピューターでも解読が難しいと考えられる方式の標準（FIPS 203など）を公表しました。移行の考え方は、8.11と第44章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>公開鍵暗号は、公開してよい公開鍵と、持ち主だけが持つ秘密鍵の対を使う</li>
+            <li>秘密を送るときは、受け取る人の公開鍵で暗号化し、受け取る人が秘密鍵で復号する</li>
+            <li>鍵の対は、秘密を送る・鍵を共有する使い道と、電子署名の使い道に使われる</li>
+            <li>実際の通信では、公開鍵暗号の仕組みで共通鍵を共有し、本体は速い共通鍵暗号で暗号化する</li>
+            <li>受け取った公開鍵が本物の相手のものかという問題が残り、証明書と認証局で解く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>公開鍵・秘密鍵</dt><dd>対になった二つの鍵。公開鍵は誰に見せてもよく、秘密鍵は持ち主だけが持つ。</dd></div>
+            <div class="terms__item"><dt>公開鍵暗号<small>非対称鍵暗号</small></dt><dd>公開鍵と秘密鍵の対を使う方式。RSAや楕円曲線暗号がある。</dd></div>
+            <div class="terms__item"><dt>ハイブリッド暗号</dt><dd>公開鍵暗号で共通鍵を共有し、データの本体を共通鍵暗号で暗号化する組み合わせ。<span class="terms__ref">→ 8.9で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ディフィー・ヘルマン鍵共有</dt><dd>公開の値だけを交換して、二人だけが同じ共通鍵を計算できる方法。<span class="terms__ref">→ 8.9で詳しく</span></dd></div>
+            <div class="terms__item"><dt>中間者攻撃</dt><dd>通信の間に入り込み、両者になりすまして中身を読んだり書き換えたりする攻撃。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AさんがBさんに、Bさんだけが読めるようにデータを送ります。Aさんが暗号化に使う鍵はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>Aさんの秘密鍵</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>Aさんの公開鍵</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>Bさんの公開鍵</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　受け取る人の公開鍵で暗号化すると、受け取る人の秘密鍵でしか復号できません。<a href="#pair">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">自分の秘密鍵で暗号化したデータは、対になる公開鍵を持つ人にも読めないので、秘密を守って送れる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　秘密鍵で処理したデータは、誰でも手に入る公開鍵で確かめられます。秘密鍵で処理するのは署名のためです。<a href="#methods">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">実際の通信で、公開鍵暗号と共通鍵暗号を組み合わせる理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>公開鍵暗号は計算に時間がかかるため、共通鍵の共有にだけ使い、本体は速い共通鍵暗号で暗号化する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>共通鍵暗号は解読されやすいため、公開鍵暗号で二重に暗号化する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>公開鍵暗号では、短いデータしか送れないと法律で決まっているため</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　速さの違いを生かし、鍵の共有と本体の暗号化を分担させます。これをハイブリッド暗号と呼びます。<a href="#exchange">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">通信の途中で、相手の公開鍵が攻撃者の公開鍵にすり替えられるおそれがあります。この問題を解くために使われる仕組みはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>鍵をより長くすること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>公開鍵が誰のものかを、信頼できる第三者が証明する証明書</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>公開鍵を秘密にして配ること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　すり替えの問題は、鍵の長さでは解けません。公開鍵と持ち主の結びつきを証明する証明書を使います。<a href="#problem">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>中間者攻撃の手口と検知：第11章「ネットワーク攻撃」</li>
+              <li>量子コンピューターと耐量子暗号：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>次の節では、鍵を使わずにデータから「指紋」のような値を作るハッシュ関数を学びます。ハッシュ関数は、8.6で学ぶ電子署名の部品にもなります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>FIPS 186-5「Digital Signature Standard (DSS)」（米国国立標準技術研究所、2023年2月、https://csrc.nist.gov/pubs/fips/186-5/final）：RSA、楕円曲線を使う署名の方式</li>
+            <li>NIST Special Publication 800-57 Part 1 Rev. 5「Recommendation for Key Management: Part 1 – General」（米国国立標準技術研究所、2020年5月、https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final）：公開鍵と秘密鍵、鍵共有、方式ごとの鍵の長さと強さの比較</li>
+            <li>RFC 9846「The Transport Layer Security (TLS) Protocol Version 1.3」（IETF、2026年7月、https://www.rfc-editor.org/rfc/rfc9846）：接続ごとのディフィー・ヘルマン鍵共有と、秘密鍵が漏れた後も過去の通信を守る性質</li>
+            <li>FIPS 203「Module-Lattice-Based Key-Encapsulation Mechanism Standard」（米国国立標準技術研究所、2024年8月13日、https://csrc.nist.gov/pubs/fips/203/final）：量子コンピューターを持つ攻撃者にも安全と考えられる鍵共有の方式</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-03.html"><small>PREV</small>8.3 共通鍵暗号</a>
+          <a class="next" href="ch08-05.html"><small>NEXT</small>8.5 ハッシュ関数</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

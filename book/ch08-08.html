@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.8 認証局 | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="証明書を発行する認証局の役割、ルート証明書から始まる信頼の連鎖、OSやブラウザーが持つ信頼するルート証明書の一覧、証明書の失効、認証局が厳しく管理される理由、社内の認証局とルート証明書のインストールの危険を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.8 認証局</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.8</span>
+        </div>
+        <h1 class="article-hero__title">認証局</h1>
+        <p class="article-hero__lead">証明書を信頼できるのは、発行した認証局を信頼しているからです。では、その認証局は、なぜ信頼できるのでしょうか。この節では、信頼がどこから始まり、どのようにつながっているのかをたどります。そして、「この証明書をインストールしてください」と言われたときに、何に注意すべきかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">認証局の仕事</a></li>
+            <li><a href="#chain">信頼は、ルート証明書から始まる</a></li>
+            <li><a href="#revoke">期限の前に無効にする：失効</a></li>
+            <li><a href="#private">社内の認証局と、ルート証明書のインストール</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">認証局の仕事</h2></div>
+        <div class="article-content">
+          <p><strong>認証局</strong>は、証明書の申し込みを審査し、証明書を発行し、必要なときには取り消す組織です。認証局の仕事は、次の四つにまとめられます。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-14　認証局の主な仕事</caption>
+          <thead><tr><th scope="col">仕事</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">審査する</th><td>申し込んだ人が、証明書に書く名前を名乗ってよいかを確かめる。サーバー証明書では、そのドメイン名を管理していることを、DNSへの値の登録やWebサーバーへのファイルの設置などで確かめる</td></tr>
+          <tr><th scope="row">発行する</th><td>確かめた名前と公開鍵を証明書にまとめ、認証局の秘密鍵で電子署名をする</td></tr>
+          <tr><th scope="row">失効させる</th><td>秘密鍵が漏れた、誤って発行した、などの理由で、期限の前に証明書を無効にする</td></tr>
+          <tr><th scope="row">公開する</th><td>失効させた証明書の一覧などを公開し、誰でも確かめられるようにする</td></tr>
+          </tbody></table></div>
+          <p>証明書の信頼は、認証局の審査が正しく行われていることと、認証局の秘密鍵が守られていることに支えられています。認証局の秘密鍵が盗まれれば、攻撃者は、どんなドメイン名の証明書でも作れてしまいます。そのため、インターネットで使われる認証局には、秘密鍵を専用の安全な装置に保管することや、発行の操作をするアカウントに多要素認証を使うことなどが、基準として求められています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="chain" aria-labelledby="h-chain">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-chain">信頼は、ルート証明書から始まる</h2></div>
+        <div class="article-content">
+          <p>Webサイトのサーバー証明書は、多くの場合、ルート認証局から直接ではなく、その下の<strong>中間認証局</strong>から発行されます。証明書は、次のように、上の認証局の署名でつながっています。</p>
+          <figure class="figure">
+          <figcaption><span>図8-3</span>証明書の信頼の連鎖</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:4"><b>ルート証明書</b><span>ルート認証局が、自分で自分に署名した証明書。OSやブラウザーの「信頼する一覧」に、最初から入っている</span></div>
+          <div class="layer" style="--lv:3"><b>中間証明書</b><span>ルート認証局が署名した、中間認証局の証明書。日々の発行は中間認証局が行う</span></div>
+          <div class="layer" style="--lv:1"><b>サーバー証明書</b><span>中間認証局が署名した、Webサイトの証明書。Webサーバーは、中間証明書と一緒にブラウザーへ送る</span></div>
+          </div>
+          <p class="figure__note">ブラウザーは、サーバー証明書の署名を中間証明書で、中間証明書の署名をルート証明書で確かめ、信頼する一覧にあるルート証明書までたどれれば、信頼できると判断します。</p>
+          </figure>
+          <p>ルート証明書は、誰かに署名してもらったものではありません。<span class="marker">信頼の出発点は、OSやブラウザーに最初から入っている「信頼するルート証明書の一覧」</span>です。OSやブラウザーの提供元は、認証局を審査し、基準を満たした認証局のルート証明書だけを一覧に入れます。基準を守らなかった認証局は、一覧から外されることがあります。</p>
+          <p>ルート認証局の秘密鍵は、利用者の証明書の発行には直接使わず、厳重に保管します。日々の発行を中間認証局に任せておけば、中間認証局に問題が起きても、その中間証明書を失効させて立て直せます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="revoke" aria-labelledby="h-revoke">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-revoke">期限の前に無効にする：失効</h2></div>
+        <div class="article-content">
+          <p>証明書の秘密鍵が漏れたときは、有効期間が残っていても、その証明書を使わせないようにする必要があります。認証局が期限の前に証明書を無効にすることを<strong>失効</strong>と呼びます。</p>
+          <p>失効の情報は、主に二つの方法で公開されます。</p>
+          <ul class="dot-list">
+          <li><b>CRL</b>（Certificate Revocation List）：認証局が、失効させた証明書のシリアル番号の一覧を、署名を付けて定期的に公開する</li>
+          <li><b>OCSP</b>（Online Certificate Status Protocol）：一枚の証明書について、今有効かどうかを、その都度問い合わせる</li>
+          </ul>
+          <p>OCSPには、問い合わせを受ける認証局に、利用者がどのサイトを見ているかが伝わるという問題があります。無料で証明書を発行する認証局のLet's Encryptは、この点などを理由に、2025年8月にOCSPの提供を終え、CRLだけで失効の情報を公開しています。失効をどう確かめるかは、ブラウザーによっても異なります。</p>
+          <h3 class="article-h3">発行された証明書を、誰でも確かめられる仕組み</h3>
+          <p>認証局が誤って、あるいは攻撃を受けて、持ち主の知らない証明書を発行することもありえます。これに気付けるように、発行された証明書を公開の記録（ログ）に登録する<strong>Certificate Transparency</strong>という仕組みがあります。ドメイン名の持ち主は、ログを調べて、自分のドメイン名に覚えのない証明書が発行されていないかを確かめられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="private" aria-labelledby="h-private">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-private">社内の認証局と、ルート証明書のインストール</h2></div>
+        <div class="article-content">
+          <p>会社の中だけで使う証明書を、会社が自分で運用する認証局（プライベート認証局）で発行することがあります。社内のシステムや、会社の端末を確かめるクライアント証明書などです。社外の人の端末は、その認証局を信頼していないため、証明書のエラーになります。</p>
+          <p>また、会社によっては、通信の中身を検査するため、HTTPSの通信をいったん復号して検査する装置（プロキシ）を使います。この場合、装置が作った証明書を信頼させるために、会社のルート証明書を、管理している端末に入れておきます。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>ルート証明書をインストールすることは、「この認証局が署名した証明書は、どのドメイン名のものでも信頼する」と、端末に設定することです。攻撃者のルート証明書を入れてしまうと、偽サイトの証明書でもエラーが出なくなり、HTTPSの通信を読まれるおそれがあります。</p>
+          <p>メールやWebサイト、電話で「この証明書をインストールしてください」と求められても、従ってはいけません。会社の端末では、ルート証明書は情報システム部門が管理の仕組みで入れるものです。自分で入れるよう求められたら、別の経路で情報システム部門に確かめてください。</p>
+          </div></div>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">「自己署名証明書」は、信頼の出発点がない証明書</p>
+          <p>認証局を通さず、自分の秘密鍵で自分に署名した証明書を、自己署名証明書と呼びます。家庭用のルーターの管理画面などで使われることがあります。暗号化はできますが、信頼する一覧にたどれないため、ブラウザーは「発行元を確かめられない」というエラーを出します。エラーの読み方は8.10で学びます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>認証局は、申し込みを審査し、証明書を発行し、必要なら失効させ、その情報を公開する</li>
+            <li>証明書は、サーバー証明書、中間証明書、ルート証明書と、署名でつながっている</li>
+            <li>信頼の出発点は、OSやブラウザーに入っている「信頼するルート証明書の一覧」</li>
+            <li>失効の情報は、CRLやOCSPで公開される。Certificate Transparencyで、覚えのない発行に気付ける</li>
+            <li>ルート証明書のインストールは、その認証局のすべての証明書を信頼する設定。求められても自分で入れない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>認証局<small>Certificate Authority：CA</small></dt><dd>証明書の申し込みを審査し、発行し、失効させる組織。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ルート証明書</dt><dd>ルート認証局が自分に署名した証明書。OSやブラウザーの信頼する一覧に入っており、信頼の出発点になる。</dd></div>
+            <div class="terms__item"><dt>中間認証局</dt><dd>ルート認証局の下で、日々の証明書の発行を行う認証局。</dd></div>
+            <div class="terms__item"><dt>失効</dt><dd>期限の前に、認証局が証明書を無効にすること。CRLやOCSPで公開される。</dd></div>
+            <div class="terms__item"><dt>Certificate Transparency</dt><dd>発行された証明書を公開のログに登録し、覚えのない発行に気付けるようにする仕組み。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>自己署名証明書</dt><dd>認証局を通さず、自分で自分に署名した証明書。ブラウザーは発行元を確かめられない。<span class="terms__ref">→ 8.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ブラウザーがサーバー証明書を信頼できると判断するための出発点はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>Webサイトに書かれた運営会社の名前</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>OSやブラウザーに入っている、信頼するルート証明書の一覧</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>証明書の有効期間の長さ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　サーバー証明書から中間証明書、ルート証明書へと署名をたどり、信頼する一覧にあるルート証明書に着けば信頼します。<a href="#chain">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">秘密鍵が漏れた証明書は、有効期間が残っていても、認証局が失効させて無効にできる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　失効は、期限の前に証明書を無効にする仕組みです。失効の情報は、CRLやOCSPで公開されます。<a href="#revoke">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">認証局の秘密鍵が攻撃者に盗まれた場合に起こりうることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>認証局のWebサイトが表示されなくなるだけで、利用者への影響はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>すべての証明書の有効期間が、自動的に延長される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>攻撃者が、どんなドメイン名の証明書でも、信頼される形で作れてしまう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　証明書の信頼は、認証局の秘密鍵が守られていることに支えられています。そのため、認証局には厳しい基準が求められます。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">取引先を名乗るメールで「新しいシステムを使うため、添付のルート証明書をパソコンにインストールしてください」と依頼されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>インストールせず、別の経路で情報システム部門に確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>取引先からの依頼なので、すぐにインストールする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>インストールしてから、問題があれば削除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ルート証明書を入れると、その認証局が署名したどんな証明書も信頼するようになります。会社の端末では、情報システム部門が管理します。<a href="#private">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Certificate Transparencyを使ったドメインの監視：第16章「メールとドメインのセキュリティ」</li>
+              <li>HTTPSの通信を検査するプロキシ：第15章「ネットワークセキュリティ」</li>
+              <li>社内の認証局と証明書の管理の設計：第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>ここまでで、暗号化、ハッシュ関数、電子署名、証明書、認証局という部品がそろいました。次の節では、これらの部品が組み合わさって動くTLSとHTTPSの仕組みを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates」（CA/Browser Forum、2026年12月7日確認時点の版 2.3.2、https://cabforum.org/working-groups/server/baseline-requirements/requirements/）：3.2.2.4 ドメインの管理の確認方法、6.1.7 ルート認証局の秘密鍵の使い方、6.2.7 秘密鍵の保管装置、6.5.1 発行の操作をするアカウントの多要素認証</li>
+            <li>RFC 5280「Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile」（IETF、2008年5月、https://www.rfc-editor.org/rfc/rfc5280）：証明書の連鎖の確認とCRL</li>
+            <li>RFC 6960「X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP」（IETF、2013年6月、https://www.rfc-editor.org/rfc/rfc6960）</li>
+            <li>「OCSP Service Has Reached End of Life」（Let's Encrypt、2025年8月6日、https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life）：OCSPの提供の終了と、その理由</li>
+            <li>RFC 6962「Certificate Transparency」（IETF、2013年6月、https://www.rfc-editor.org/rfc/rfc6962）</li>
+            <li>「Chrome の一般的なエラー メッセージを解決する」（Google Chrome ヘルプ、https://support.google.com/chrome/answer/95669?hl=ja）：HTTPSの通信を検査するプロキシと、証明書を自分でインストールすることを勧めないこと</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-07.html"><small>PREV</small>8.7 デジタル証明書</a>
+          <a class="next" href="ch08-09.html"><small>NEXT</small>8.9 TLSとHTTPS</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

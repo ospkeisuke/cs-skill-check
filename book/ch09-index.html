@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第9章 攻撃者とサイバー攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃者の種類と目的、分業するサイバー犯罪、標的型攻撃、サプライチェーン攻撃、内部不正、攻撃対象領域、サイバーキルチェーン、MITRE ATT&amp;CKを学び、攻撃者の視点で自社の守りのすき間を見つける考え方を身につけます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+            <li aria-current="page">第9章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第3部 サイバー攻撃の仕組み</span>
+          <span class="ch-hero__chapter">CHAPTER 09</span>
+        </div>
+        <h1 class="ch-hero__title">攻撃者とサイバー攻撃</h1>
+        <p class="ch-hero__lead">第2部では、パスワード、端末、メール、暗号という身近な守りを学びました。第3部では、攻撃する側に目を向けます。この章では、攻撃者が誰で、何を求め、どのような道筋で攻めてくるのかを整理し、攻撃を段階に分けて見る考え方を学びます。攻撃の手順を覚えるためではなく、これまでに学んだ守りが、攻撃のどこを止めるためのものなのかを見えるようにすることが目的です。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「なぜ、あの会社が狙われたのか」</h2>
+          <p>ある朝、あおば商事に、商品を仕入れている取引先の一社から、お知らせが届きました。「ランサムウェアの被害により、受注の受付を停止しています」。続報では、侵入の入口は、テレワークに使っていたVPN装置だったと説明されていました。</p>
+          <p>知らせを読んだ社長は、情報システム担当者に言いました。「あの会社は、うちと同じくらいの規模だよね。有名な大企業でもないのに、なぜ狙われたんだろう。うちには、盗られて困るような秘密もないし、狙われる理由はないと思うんだけど」。担当者は、すぐには答えられませんでした。</p>
+          <p class="question"><small>この章の問い</small>攻撃者は誰で、何を求め、どのような道筋で攻めてくるのでしょうか。それを知ると、守り方はどう変わるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>攻撃者の種類と目的を整理し、自社の資産が攻撃者にとってどんな価値を持つかを説明できる</li>
+            <li>分業したサイバー犯罪の仕組みと、手当たり次第の攻撃が規模に関係なく届く理由を説明できる</li>
+            <li>標的型攻撃、サプライチェーン攻撃、内部不正の特徴と、それぞれの守り方の違いを説明できる</li>
+            <li>攻撃対象領域を洗い出し、減らし、守り、見張る手順を説明できる</li>
+            <li>サイバーキルチェーンとMITRE ATT&amp;CKを使って、守りの穴を探す考え方と、その安全な使い方を説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-04.html">第1章 1.4 脅威・脆弱性・リスクの違い</a></li>
+              <li><a href="ch01-05.html">第1章 1.5 技術だけでは防げない理由</a></li>
+              <li><a href="ch01-10.html">第1章 1.10 セキュリティ担当者に必要な視点</a></li>
+              <li><a href="ch03-14.html">第3章 3.14 ネットワーク構成図の読み方</a></li>
+              <li><a href="ch06-04.html">第6章 6.4 不要なアプリとサービスの削除</a></li>
+              <li><a href="ch07-09.html">第7章 7.9 ソーシャルエンジニアリング</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch09-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">攻撃者の種類</span><span class="lesson__desc">攻撃者を動機と能力で分け、手当たり次第に狙う攻撃と、狙いを定めた攻撃の違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">攻撃者の目的</span><span class="lesson__desc">お金、情報、機器、足がかり、混乱という目的と、「盗られて困るものはない」という考えの落とし穴を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">サイバー犯罪のビジネス化</span><span class="lesson__desc">役割を分けて取引する犯罪の仕組みと、日本のランサムウェアの被害の入口を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">標的型攻撃</span><span class="lesson__desc">下調べから目的を果たすまでの流れと、入口で止めきれないことを前提にした守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">サプライチェーン攻撃</span><span class="lesson__desc">取引先、委託先、製品、サービスを足がかりにする攻撃の道筋と、信頼の上に確かめる仕組みを置く方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">内部不正</span><span class="lesson__desc">内部の人が正当な権限を使う不正の種類と、不正が起きにくい仕組みの作り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">攻撃対象領域</span><span class="lesson__desc">攻撃者から見た入口の集まりを洗い出し、減らし、守り、見張る方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">サイバーキルチェーン</span><span class="lesson__desc">攻撃を七つの段階に分けて見る考え方と、その限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">MITRE ATT&amp;CKの考え方</span><span class="lesson__desc">実際の攻撃者の行動を、戦術と技術で整理した知識ベースと、守る側の使い方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch09-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">攻撃者視点で考える重要性</span><span class="lesson__desc">攻撃者の視点で問う七つのことと、その考え方を安全に使うための注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch09-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第9章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-summary.html"><small>PREV</small>第8章 章末</a>
+          <a class="next" href="ch09-01.html"><small>NEXT</small>9.1 攻撃者の種類</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

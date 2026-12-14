@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33.4 著作権とライセンス | 第33章 法令・規格・コンプライアンス | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="プログラムやWebサイトの著作権、社員が作ったものと委託して作ったものの権利の違い、セキュリティの仕事に関わる著作権の例外、ソフトウェアとサービスのライセンスの管理、オープンソースのライセンスの種類と守ることを学び、あおば商事が制作会社との契約とソフトウェアの一覧を確かめる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch33-index.html">第33章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch33-index.html">第33章 法令・規格・コンプライアンス</a></li>
+          <li aria-current="page">33.4 著作権とライセンス</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第33章 法令・規格・コンプライアンス</span>
+          <span class="article-hero__no">SECTION 33.4</span>
+        </div>
+        <h1 class="article-hero__title">著作権とライセンス</h1>
+        <p class="article-hero__lead">20.12では、オープンソースソフトウェアを使うときにライセンスを確かめることを学びました。ソフトウェアやWebサイトは、使う人が持っている物ではなく、作った人の権利のもとで、許された範囲で使うものです。この節では、著作権の基本と、ライセンスを守るための管理を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#program">プログラムとWebサイトの著作権</a></li>
+            <li><a href="#license">ソフトウェアとサービスのライセンスを管理する</a></li>
+            <li><a href="#oss">オープンソースのライセンス</a></li>
+            <li><a href="#aoba">あおば商事のK-03とC-04</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="program" aria-labelledby="h-program">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-program">プログラムとWebサイトの著作権</h2></div>
+        <div class="article-content">
+          <p><strong>著作権法</strong>は、プログラムも著作物として守っています。Webサイトの画面のデザイン、文章、写真、イラストも、多くは著作物です。著作権を持つ人は、複製、改変（翻案）、インターネットでの送信などを、自分以外の人がすることを止められます。ほかの人は、権利を持つ人の許しがある範囲で使います。</p>
+          <p>誰が権利を持つかは、作り方で変わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-9　作り方ごとの著作権の考え方と、確かめること</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">考え方（要約）</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">社員が仕事で作ったプログラム</th><td>会社の発意に基づき、仕事として作ったプログラムは、作ったときの契約や勤務規則に別の定めがない限り、会社が著作者になる（職務著作、第15条第2項）</td><td>就業規則や雇用の契約に別の定めがないか</td></tr>
+          <tr><th scope="row">外の会社に作ってもらったプログラムとデザイン</th><td>作った会社に権利が生じる。契約で譲り受けるか、使い方の許しを得る。譲り受ける契約で、改変の権利などを特に挙げていないと、作った側に残ると推定される（第61条第2項）</td><td>契約書で、権利を譲り受けるのか、使う許しなのか。改修や、別の会社に保守を任せることができるか</td></tr>
+          <tr><th scope="row">買ったソフトウェア、使っているSaaS</th><td>権利は提供元にある。使える範囲は、利用許諾の契約（ライセンス）や利用規約で決まる</td><td>台数、人数、用途、期間、契約を終えたときの扱い</td></tr>
+          <tr><th scope="row">Webサイトの写真や素材</th><td>素材を作った人や配布する事業者の権利。使える範囲は素材のライセンスで決まる</td><td>商用で使えるか、改変できるか、表示が要るか</td></tr>
+          </tbody></table></div>
+          <p>セキュリティの仕事に関わる例外もあります。プログラムの複製物を持つ人は、自分のコンピューターで実行するために必要な限度で、そのプログラムを複製できます（第47条の3）。2018年の改正で設けられた第30条の4は、著作物に表現された思想や感情を味わうことを目的としない利用を、必要な限度で認めています。文化庁は、その例として、プログラムの調査や解析を目的とする利用（いわゆるリバース・エンジニアリング）を挙げています。ただし、ソフトウェアの利用の契約が解析を禁じていることがあり、契約の違反は著作権とは別の問題として残ります（26.2、27.2）。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>例外の規定には、「必要と認められる限度」や「著作権者の利益を不当に害する場合は除く」といった条件があります。解析の結果を公開する、解析したプログラムを配るといった場面では、判断が変わることがあります。業務で解析するときは、会社の手順と許可のもとで行い、迷うときは専門家に確かめてください。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="license" aria-labelledby="h-license">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-license">ソフトウェアとサービスのライセンスを管理する</h2></div>
+        <div class="article-content">
+          <p><strong>ライセンス</strong>は、権利を持つ人が、決めた条件で使うことを許すことです。市販のソフトウェアには、端末ごと、利用者ごと、同時に使う数ごと、期間ごとなど、さまざまな数え方があります。無料で配られているものでも、「個人で使う場合に限る」「商用には使えない」といった条件が付いていることがあります。</p>
+          <p>ライセンスの管理が崩れると、二つの問題が起きます。一つは、許された数や用途を超えて使い、権利を持つ人から使用料や損害の賠償を求められることです。契約によっては、提供元が利用の状況を確かめる（ライセンスの監査）ことを定めています。もう一つは、誰も知らないソフトウェアが動いていることです。これはセキュリティの問題でもあります（10.3、14.4、32.5）。</p>
+          <ul class="dot-list">
+          <li><b>一覧に契約の欄を加える</b>：会社で使ってよいソフトの一覧（10.3）とクラウドサービスの一覧に、ライセンスの種類、数、期限、契約の置き場所を書く</li>
+          <li><b>実際の数と突き合わせる</b>：端末管理の仕組み（14.1）の導入状況や、SaaSの利用者の数と、契約の数を定期的に比べる</li>
+          <li><b>入れる前に条件を確かめる</b>：無料の版を業務で使いたいという相談は、相談の窓口で、用途の条件とセキュリティの両方を確かめる</li>
+          <li><b>やめるときも記録する</b>：使わなくなったソフトの削除と契約の解約を、退職・異動の手順と同じように扱う</li>
+          </ul>
+          <p>CIS Controlsも、ソフトウェアの資産の一覧と管理を、優先して取り組むコントロールの一つにしています（33.8）。ライセンスの管理とセキュリティの管理は、同じ一覧で行えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="oss" aria-labelledby="h-oss">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-oss">オープンソースのライセンス</h2></div>
+        <div class="article-content">
+          <p>オープンソースソフトウェアは、自由に使えますが、条件なしではありません。ライセンスごとに、使う人が守ることが決められています。大きく分けると、次の種類があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表33-10　オープンソースのライセンスの主な種類（要約）</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">主な条件</th><th scope="col">注意する場面</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">許容型</th><td>MIT License、BSD License、Apache License 2.0</td><td>著作権の表示とライセンスの文を残す。Apache License 2.0は、変更したことの表示、NOTICEファイルの扱い、特許の許諾の条件も定める</td><td>配る製品やアプリに、表示を含め忘れる</td></tr>
+          <tr><th scope="row">コピーレフト型</th><td>GNU GPL（v2、v3）</td><td>プログラムを配るときは、ソースコードを入手できるようにし、同じライセンスで配る</td><td>自社の製品に組み込んで配る。社内だけで使う場合とは扱いが違う</td></tr>
+          <tr><th scope="row">弱いコピーレフト型</th><td>GNU LGPL、Mozilla Public License 2.0</td><td>そのソフトウェア自体を変えた部分などについて、ソースコードの提供を求める</td><td>どこまでが「そのソフトウェア」かの判断</td></tr>
+          <tr><th scope="row">ネットワーク越しの利用も対象にするもの</th><td>GNU AGPL v3</td><td>変えたプログラムを、ネットワーク越しに人に使わせる場合にも、ソースコードの提供を求める</td><td>自社のWebサービスとして提供する</td></tr>
+          </tbody></table></div>
+          <p>表は大まかな整理で、条件の正確な内容は、それぞれのライセンスの本文で確かめます。ライセンスは、SPDXという共通の識別子（たとえば<code>MIT</code>、<code>Apache-2.0</code>、<code>GPL-3.0-only</code>）で書き表すことができ、20.11のソフトウェア部品表（SBOM）にも載せられます。部品表があれば、脆弱性と同じように、ライセンスも部品ごとに確かめられます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>インターネットで公開されているコードは、誰でも自由に使ってよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>公開されていても、ライセンスが書かれていなければ、使ってよい範囲は分かりません。権利を持つ人の許しがないと、複製や改変はできないのが原則です。使う前に、ライセンスの有無と条件を確かめます。生成AIが出力したコードや文章の扱いについては、文化庁が2024年3月に「AIと著作権に関する考え方について」を取りまとめています（第42章）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のK-03とC-04</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「自社のWebサイト」は、誰のものか</p>
+          <p>担当者は、法令と約束の一覧のK-03（制作会社との契約）を読み直しました。マイページを含むWebサイトのプログラムとデザインの著作権は制作会社に残り、あおば商事には「本サイトを運営するために使う権利」が許されている、と書かれていました。改修を別の会社に頼めるか、契約を終えたときにプログラムを引き渡してもらえるかは、書かれていませんでした。</p>
+          <p>総務部長は、顧問の弁護士に相談しました。弁護士からは、制作会社が以前から持っている部品やオープンソースの部品まで譲り受けることは現実的ではないこと、マイページの画面とプログラムのようにあおば商事のために作った部分は、改変の権利も含めて譲り受けるか、改修と別の会社への保守の委託を認める許しを得る形にすること、の二つの助言がありました。次の契約の更新で、この点と、契約を終えるときのプログラムと設定の引き渡しを交渉することにしました。</p>
+          <p>あわせて、制作会社が公開する版ごとに渡しているSBOM（20.11）に、部品ごとのライセンスが書かれていることを確かめました。マイページで使っている部品は許容型のライセンスで、画面に組み込んだ部品の著作権の表示がファイルに残っていることを、制作会社に確かめてもらいました。</p>
+          <p>C-04（著作権法）では、会社で使ってよいソフトの一覧（10.3）に、ライセンスの種類、数、期限の欄を加え、端末管理の仕組みの導入状況と突き合わせました。営業部の数人が、図面を見るソフトの個人向けの無料版を使っていました。その版の利用の条件は個人の非商用に限られていたため、会社の契約の版に入れ替えました。社員は条件を知らなかっただけで、相談の窓口で入れる前に確かめる手順が、使われていなかったのでした。担当者は、この例を4ページの要点（32.10）の「端末」の見出しに加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>プログラム、Webサイトのデザイン、写真なども著作物。使える範囲は、権利を持つ人の許しで決まる</li>
+            <li>社員が仕事で作ったプログラムは、別の定めがない限り会社が著作者になる。外の会社に作ってもらったものは、契約で譲り受けるか、使い方の許しを得る。改変の権利は特に挙げないと作った側に残ると推定される</li>
+            <li>自分で実行するための複製や、調査や解析のための利用などの例外があるが、条件があり、契約が別に制限することもある</li>
+            <li>ソフトウェアとサービスのライセンスは、一覧に種類、数、期限を書き、実際の利用と突き合わせる。無料の版の用途の条件にも気を付ける</li>
+            <li>オープンソースは、許容型とコピーレフト型などで守ることが違う。SPDXの識別子と部品表で、部品ごとに確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>職務著作<small>work made for hire</small></dt><dd>会社の発意に基づき、社員が仕事として作った著作物を、会社の著作物とする仕組み。プログラムは公表の名義を問わない。</dd></div>
+            <div class="terms__item"><dt>ライセンス<small>license</small></dt><dd>権利を持つ人が、決めた条件で使うことを許すこと。台数、人数、用途、期間などの条件がある。</dd></div>
+            <div class="terms__item"><dt>許容型ライセンス<small>permissive license</small></dt><dd>著作権の表示などを残せば、改変や再配布を広く認めるオープンソースのライセンス。MIT、BSD、Apache 2.0など。<span class="terms__ref">→ 20.12を参照</span></dd></div>
+            <div class="terms__item"><dt>コピーレフト<small>copyleft</small></dt><dd>プログラムを配るときに、ソースコードの提供と同じライセンスでの配布を求める考え方。GPLなど。<span class="terms__ref">→ 20.12を参照</span></dd></div>
+            <div class="terms__item"><dt>SPDX<small>Software Package Data Exchange</small></dt><dd>ソフトウェアの部品やライセンスを書き表す共通の形式と識別子。<span class="terms__ref">→ 20.11を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">外の制作会社に作ってもらったWebサイトのプログラムについて、契約で確かめるべきこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>代金を払えば、権利は自動的にすべて発注した会社のものになるので、何も確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>権利を譲り受けるのか、使う許しなのか、改修や別の会社への保守の委託ができるか、契約を終えたときの引き渡し</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>プログラムの行数</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　外の会社が作ったものは、作った会社に権利が生じます。改変の権利は、特に挙げないと作った側に残ると推定されます。<a href="#program">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">著作権法の例外で調査や解析のためのプログラムの利用が認められる場合があるので、ソフトウェアの利用の契約で解析が禁じられていても、契約上の問題は一切生じない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　契約の違反は、著作権とは別の問題として残ります。<a href="#program">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員から「無料で配られている図面を見るソフトを、仕事で使いたい」と相談がありました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>無料なので、すぐに使ってよいと答える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>有名なソフトなので、条件は確かめなくてよいと答える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>用途の条件（商用に使えるか）とセキュリティを確かめ、条件が合わなければ会社の契約の版を検討する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　無料の版にも、個人の非商用に限るなどの条件が付いていることがあります。<a href="#license">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">プログラムを配るときに、ソースコードを入手できるようにし、同じライセンスで配ることを求めるオープンソースのライセンスの考え方を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>コピーレフト</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>許容型</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>職務著作</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　GPLがその代表です。許容型は、表示などを残せば広く使えます。<a href="#oss">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が制作会社との契約について、次の更新で交渉することにした内容として、本文で示されたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>制作会社が以前から持っている部品も含め、すべての権利を無償で譲り受ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>契約を打ち切り、Webサイトを作り直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>あおば商事のために作った部分の改変の権利を含む譲り受けか、改修と別の会社への保守の委託を認める許しと、契約を終えるときの引き渡し</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　顧問の弁護士の助言をもとに、現実的な形で権利を確かめました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>オープンソースの管理：<a href="ch20-12.html">20.12 オープンソースソフトウェアの管理</a></li>
+              <li>ソフトウェア部品表：<a href="ch20-11.html">20.11 ソフトウェア部品表</a></li>
+              <li>解析と契約：<a href="ch26-02.html">26.2 安全な解析環境</a></li>
+              <li>生成AIと著作権：第42章「AIとセキュリティ」</li>
+            </ul>
+            <p>権利やライセンスの多くは、契約で決まっていました。次の節では、取引先との契約に書かれるセキュリティの要件を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「著作権法」（昭和四十五年法律第四十八号、e-Gov法令検索、2026年12月10日確認、https://laws.e-gov.go.jp/law/345AC0000000048）：第15条第2項（職務上作成するプログラムの著作物の著作者）、第30条の4（著作物に表現された思想又は感情の享受を目的としない利用）、第47条の3（プログラムの著作物の複製物の所有者による複製等）、第61条第2項（翻案権等の特掲がないときの推定）</li>
+            <li>「著作権法の一部を改正する法律（平成30年法律第30号）について」（文化庁、2026年12月10日確認、https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h30_hokaisei/）：改正法Q&amp;Aの問1（第30条の4の対象の例として、プログラムの調査解析を目的とするいわゆるリバース・エンジニアリング）</li>
+            <li>「AIと著作権に関する考え方について」（文化審議会著作権分科会法制度小委員会、2024年3月、https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf）：生成AIと著作権の考え方の整理</li>
+            <li>「SPDX License List」（The Linux Foundation、2026年12月10日確認、https://spdx.org/licenses/）：ライセンスの識別子</li>
+            <li>「GNU Affero General Public License v3」（Free Software Foundation、2026年12月10日確認、https://www.gnu.org/licenses/agpl-3.0.html）：第13条（ネットワーク越しの利用者へのソースの提供）</li>
+            <li>表33-9と表33-10は、この本で整理した要約で、法的な助言ではありません。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch33-03.html"><small>PREV</small>33.3 不正アクセスに関する規制</a>
+          <a class="next" href="ch33-05.html"><small>NEXT</small>33.5 契約上のセキュリティ要件</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37.7 マルウェアアナリスト | 第37章 セキュリティ専門職を知る | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="不正なプログラムが何をするのかを明らかにし、守りに使える形にするマルウェアアナリストの仕事を、職業として学びます。働く場所と成果物、解析の深さを目的で決めること、脅威インテリジェンスと検知への橋渡し、検体の扱いと法令を確かめ、あおば商事の担当者が第26章の解析報告書を書いた相談先の担当者に話を聞く場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch37-index.html">第37章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch37-index.html">第37章 セキュリティ専門職を知る</a></li>
+          <li aria-current="page">37.7 マルウェアアナリスト</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第37章 セキュリティ専門職を知る</span>
+          <span class="article-hero__no">SECTION 37.7</span>
+        </div>
+        <h1 class="article-hero__title">マルウェアアナリスト</h1>
+        <p class="article-hero__lead">第26章では、解析の結果を読み、守りに生かす方法を学びました。そのとき社長は、「解析に3日もかけて、わかったのは通信先の名前くらいじゃないか」と言いました。この節では、解析をする側のマルウェアアナリストの仕事を見て、その3日間に何をしているのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#role">マルウェアアナリストとは</a></li>
+            <li><a href="#depth">解析の深さは、目的で決める</a></li>
+            <li><a href="#bridge">解析を、守りに橋渡しする</a></li>
+            <li><a href="#ethics">検体の扱いと法令</a></li>
+            <li><a href="#aoba">解析報告書を書いた担当者に話を聞く</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="role" aria-labelledby="h-role">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-role">マルウェアアナリストとは</h2></div>
+        <div class="article-content">
+          <p><strong>マルウェアアナリスト</strong>は、見つかった不正なプログラム（検体）を、動かさずに調べる方法（静的解析）と、隔離した環境で動かして観察する方法（動的解析）で調べ、何をするのか、どう入り、どう居座り、どこと通信するのかを明らかにする仕事です（26.1）。NICE Frameworkには「マルウェアアナリスト」という名前のワークロールはなく、仕事は「Digital Forensics」や「Threat Analysis」（脅威の評価を集めて分析し、指標を作って伝える役割）などにまたがります。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-13　マルウェアアナリストの働く場所と、主な成果物</caption>
+          <thead><tr><th scope="col">場所</th><th scope="col">主な目的</th><th scope="col">主な成果物</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">守りの製品の提供元</th><td>多くの利用者の端末で止め、気付けるようにする</td><td>検知の定義と振る舞いのルール、公開の解説</td></tr>
+          <tr><th scope="row">監視や調査の事業者</th><td>顧客のインシデントで、何をされたかと、広がりを確かめる</td><td>解析報告書、IOC、顧客向けの検知ルール</td></tr>
+          <tr><th scope="row">大きな組織のCSIRT</th><td>自社を狙う手口を知り、自社の守りに反映する</td><td>社内の検知ルール、手口の記録</td></tr>
+          <tr><th scope="row">公的な機関や研究の場</th><td>手口の流行を知らせ、社会全体の備えを助ける</td><td>注意喚起、技術の解説、研究の成果</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="depth" aria-labelledby="h-depth">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-depth">解析の深さは、目的で決める</h2></div>
+        <div class="article-content">
+          <p>解析は、深く調べるほど時間がかかります。表層解析（文字列、ハッシュ値、メタデータ）は数分から数時間、命令を読む解析（アセンブリ、デバッガー）は数日以上かかることがあります（26.4、26.7、26.8）。アナリストは、すべての検体を最後まで読むわけではありません。<span class="marker">頼んだ会社が何を決めたいのかで、どこまで調べるかを決めます</span>。</p>
+          <ul class="dot-list">
+          <li><b>今すぐ止めたい</b>：通信先とファイルの特徴を急いで出し、止める一覧と検索に使えるようにする</li>
+          <li><b>何をされたかを知りたい</b>：情報を盗む機能があるか、何を外に送るかを確かめ、フォレンジックの調査と照らし合わせる（25.9）</li>
+          <li><b>次に形を変えて来ても気付きたい</b>：包み直しても変わりにくい特徴を見つけ、YARAのルールや振る舞いの検知ルールにする（26.10、26.11）</li>
+          </ul>
+          <p>第26章で社長が気にした3日間は、三つめの目的のための時間でした。ハッシュ値は包み直せば変わりますが、解析で見つけた包み方と振る舞いの特徴は変わりにくく、次の検体に気付く材料になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="bridge" aria-labelledby="h-bridge">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-bridge">解析を、守りに橋渡しする</h2></div>
+        <div class="article-content">
+          <p>マルウェアアナリストの仕事は、解析報告書を出して終わりではありません。解析でわかったことを、ほかの専門職が使える形にして渡します。</p>
+          <div class="table-wrap"><table>
+          <caption>表37-14　解析の結果の渡し先</caption>
+          <thead><tr><th scope="col">渡す形</th><th scope="col">受け取る専門職</th><th scope="col">本書の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IOC（ハッシュ値、通信先、ファイルの場所）と期限</th><td>SOCアナリスト、セキュリティエンジニア</td><td>26.10</td></tr>
+          <tr><th scope="row">YARAのルール、振る舞いの検知ルール</th><td>検知のエンジニア、SOC</td><td>26.11、23.7</td></tr>
+          <tr><th scope="row">何をするか、何を外に送るか</th><td>デジタルフォレンジック担当者、CSIRT担当者</td><td>25.9</td></tr>
+          <tr><th scope="row">手口の名前と位置付け（ATT&amp;CKの技術など）</th><td>脅威インテリジェンスの担当、レッドチーム</td><td>23.10、30.7</td></tr>
+          </tbody></table></div>
+          <p>アナリストには、OSの仕組み、ファイル形式、アセンブリ言語、プログラミングの深い知識が要ります（第38章）。同時に、技術のわからない読者にも、わかったことと、まだわからないことを伝える力が要ります（第39章）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ethics" aria-labelledby="h-ethics">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ethics">検体の扱いと法令</h2></div>
+        <div class="article-content">
+          <p>マルウェアアナリストは、本物の不正なプログラムを扱います。扱い方を誤ると、解析の環境の外に広がったり、ほかの人を傷つけたりします。</p>
+          <ul class="dot-list">
+          <li><b>隔離した環境で扱う</b>：解析の環境は、業務の環境とインターネットから切り離し、仮想マシンも完全に安全とは考えない（26.2）</li>
+          <li><b>渡し方と置き場所を決める</b>：検体は暗号化した圧縮ファイルなどで、誤って開かれない形で受け渡し、置き場所と持ち出せる人を決める</li>
+          <li><b>公開のサービスに上げる前に考える</b>：検査のサービスに上げると、ほかの人に見られることがある。顧客の情報が含まれていないか、顧客が同意しているかを確かめる（10.13）</li>
+          <li><b>作らない、広めない</b>：正当な理由がないのに不正なプログラムを作ったり、人に渡したり、手に入れたり、保管したりすることは、刑法の罪にあたりうる。解析の仕事も、契約と組織の決まりの中で行う（第33章）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>マルウェアの解析を学ぶときに、本物の検体を自分の端末や会社の端末に持ち込んで動かしてはいけません。学習には、解析の練習のために用意された教材と、隔離した検証環境（第27章）を使ってください。会社に届いた不審なファイルは、自分で解析しようとせず、決められた窓口に報告します（第26章の表26-7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">解析報告書を書いた担当者に話を聞く</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「通信先の名前より、包み方の癖のほうが長持ちします」</p>
+          <p>担当者は、第26章の解析報告書を書いた相談先のマルウェアの解析の担当者に、3日間の使い方を聞きました。解析の担当者は答えました。「最初の数時間で、通信先とハッシュ値を出して、止める一覧と検索に回しました。残りは、次に形を変えて来ても気付ける特徴を探す時間でした。通信先の名前は、すぐに変わります。包み方の癖のほうが長持ちします」</p>
+          <p>担当者は、26.11で、約1か月後に届いた仲間の検体が、ハッシュ値では止まらず、許可リストで止まり、YR-01とYR-02で仲間だとすぐにわかったことを思い出しました。解析の担当者は、「あのとき役に立ったのは、御社が検体を自分で動かさずに、すぐに渡してくれたことと、ルールを四半期ごとの見直しの項目にしてくれたことです」と話しました。</p>
+          <p>担当者は、表37-2のマルウェアアナリストの行に、「相談先が担う。あおば商事に残るのは、検体を自分で動かさずに決めた手続きで渡すこと、IOCの期限とルールを見直すこと、解析の結果を守りの決まりに反映すること」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>マルウェアアナリストは、検体を静的解析と動的解析で調べ、何をするのか、どう入り、居座り、通信するのかを明らかにする仕事である</li>
+            <li>解析の深さは、今すぐ止めたいのか、何をされたかを知りたいのか、次に気付きたいのかという、頼んだ会社の目的で決める</li>
+            <li>包み直しで変わるハッシュ値より、包み方や振る舞いの特徴のほうが、次の検体に気付く材料として長持ちする</li>
+            <li>解析の結果は、IOC、検知ルール、何をするかの説明、手口の位置付けとして、ほかの専門職に渡して初めて守りになる</li>
+            <li>検体は隔離した環境で扱い、渡し方と置き場所を決め、公開のサービスに上げる前に考え、作らず広めない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>マルウェアアナリスト<small>malware analyst</small></dt><dd>不正なプログラムを調べ、何をするのか、どう入り、居座り、通信するのかを明らかにする仕事。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>検体<small>sample</small></dt><dd>解析のために集めた、不正なプログラムの疑いのあるファイル。決めた手続きで扱う。</dd></div>
+            <div class="terms__item"><dt>脅威インテリジェンス<small>threat intelligence</small></dt><dd>攻撃者と手口の情報を集めて分析し、自社の守りの判断に使える形にしたもの。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>YARAのルール<small>YARA rule</small></dt><dd>ファイルの文字列やバイトの並びの特徴で、検体とその仲間を見つけるためのルール。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NICE Frameworkで、マルウェアアナリストの仕事について正しい説明はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>「マルウェアアナリスト」という名前のワークロールはなく、Digital Forensics や Threat Analysis などにまたがる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>「マルウェアアナリスト」という名前のワークロールが一つだけある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>マルウェアの解析は、NICE Frameworkの対象外である</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　専門職の名前とワークロールは、一対一には対応しません。<a href="#role">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">頼んだ会社が「次に形を変えて届いても気付けるようにしたい」と言いました。アナリストが特に時間を使う作業として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ハッシュ値だけを出して終える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>通信先の名前だけを調べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>包み直しても変わりにくい特徴を見つけ、YARAのルールや振る舞いの検知ルールにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ハッシュ値は包み直せば変わるため、変わりにくい特徴を探します。<a href="#depth">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">解析の結果と、主に受け取る専門職の組み合わせとして、適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>何を外に送るか → 会社の経理の担当</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>IOCと期限 → SOCアナリストとセキュリティエンジニア</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>YARAのルール → 社外の取引先</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　解析の結果は、ほかの専門職が使える形にして渡します。<a href="#bridge">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">検体を検査の公開のサービスに上げることには、注意すべき点はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　上げたファイルがほかの人に見られることがあるため、顧客の情報が含まれていないか、同意があるかを確かめます。<a href="#ethics">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">相談先の解析の担当者が、第26章で役に立ったこととして挙げた、あおば商事の行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>検体を自分で動かさずにすぐに渡したことと、ルールを四半期ごとの見直しの項目にしたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>担当者が自分のパソコンで検体を動かしたこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>解析を途中でやめさせたこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　約1か月後の仲間の検体は、許可リストで止まり、YARAのルールで仲間だとすぐにわかりました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>解析の結果の読み方：<a href="ch26-01.html">26.1 静的解析と動的解析</a>、<a href="ch26-10.html">26.10 IOCの作成</a>、<a href="ch26-11.html">26.11 検知ルールへの反映</a></li>
+              <li>コンピューター・ウイルスに関する罪：第33章「法令・規格・コンプライアンス」</li>
+              <li>解析に要る技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>ここまでは、起きたことに向き合う仕事でした。次の節では、起きる前に、会社全体の守りを設計するセキュリティアーキテクトの仕事を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NICE Framework」のワークロールの一覧（CISA NICCS、2026年12月11日確認、https://niccs.cisa.gov/tools/nice-framework）：Digital Forensics、Threat Analysis の説明。「マルウェアアナリスト」という名前のワークロールがないことも、この一覧で確かめた</li>
+            <li>不正指令電磁的記録に関する罪の内容は、法務省「いわゆるコンピュータ・ウイルスに関する罪について」によります。第10章と第33章で扱っています</li>
+            <li>表37-13、表37-14は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月11日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch37-06.html"><small>PREV</small>37.6 デジタルフォレンジック担当者</a>
+          <a class="next" href="ch37-08.html"><small>NEXT</small>37.8 セキュリティアーキテクト</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.6 リスク登録簿 | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="リスク登録簿の役割、書く項目（リスクの文、資産、今の守り、大きさと根拠、扱い方、対策の持ち主と期限、目標の残余リスク、所有者、受け入れの記録、見直しの日、状態）、例外の一覧や改善の計画など細かな一覧とのつなぎ方、登録簿そのものを守る方法を学び、あおば商事が社内のあちこちの一覧を一冊の登録簿にまとめる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.6 リスク登録簿</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.6</span>
+        </div>
+        <h1 class="article-hero__title">リスク登録簿</h1>
+        <p class="article-hero__lead">31.1で、あおば商事のリスクは、六つもの一覧に分かれていました。分かれたままでは、どれが重いのか、誰が受け入れたのか、いつ見直すのかを、誰も答えられません。この節では、会社のリスクを一か所にまとめるリスク登録簿の書き方と使い方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">リスク登録簿とは</a></li>
+            <li><a href="#items">書く項目</a></li>
+            <li><a href="#links">細かな一覧とつなぐ</a></li>
+            <li><a href="#keep">登録簿を守り、使い続ける</a></li>
+            <li><a href="#aoba">あおば商事のリスク登録簿</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">リスク登録簿とは</h2></div>
+        <div class="article-content">
+          <p><strong>リスク登録簿</strong>は、会社が今抱えているリスクと、それぞれの評価、扱い方、責任者、状態を、一か所にまとめた記録です。NISTの用語集は、リスク登録簿を、リスクの情報を時間とともに蓄える置き場所であり、受け入れたリスクと、減らす計画のあるリスクの両方を含む、現在のリスクの中心の記録だと説明しています。</p>
+          <p>NISTのIR 8286のシリーズ（2025年12月に改訂）は、システムや部署ごとのサイバーセキュリティのリスク登録簿に、脅威の出来事の発生可能性と影響を記録し、それを会社全体のリスク登録簿と、会社のリスクの全体像（リスクプロファイル）にまとめていく考え方を示しています。大きな組織では登録簿が何段にも分かれますが、あおば商事のような会社では、一冊の登録簿で足ります。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>登録簿は、評価の結果を保管する書類ではなく、判断と見直しに使う道具です。「誰が、何を、いつまでに決めるか」「次にいつ見るか」が、ひと目でわかる形にします。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">書く項目</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表31-16　リスク登録簿に書く項目</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">書くこと</th><th scope="col">学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">番号とリスクの文</th><td>R-01などの番号と、原因・出来事・影響の一文</td><td>31.1</td></tr>
+          <tr><th scope="row">関わる資産と業務</th><td>損なわれる資産と、止まる・漏れる業務</td><td>31.2</td></tr>
+          <tr><th scope="row">今の守りと、確かめた段階</th><td>守りの名前と、「ある・動いている・効いている」のどこまで確かめたか</td><td>31.2</td></tr>
+          <tr><th scope="row">今の大きさ</th><td>発生可能性、影響度、大きさの段階と、根拠、確かさ</td><td>31.3、31.4</td></tr>
+          <tr><th scope="row">扱い方と対策</th><td>回避・低減・移転・受容のどれか。対策ごとの持ち主と期限</td><td>31.5</td></tr>
+          <tr><th scope="row">目標の残余リスク</th><td>対策が終わった後に見込む大きさ</td><td>31.7</td></tr>
+          <tr><th scope="row">リスク所有者</th><td>そのリスクに責任を持ち、扱い方と受け入れを決める人</td><td>31.8</td></tr>
+          <tr><th scope="row">受け入れの記録</th><td>受け入れた人、日付、理由、期限、条件</td><td>31.5、31.9</td></tr>
+          <tr><th scope="row">見直しの日ときっかけ</th><td>次に見る日と、前倒しで見る出来事</td><td>31.10</td></tr>
+          <tr><th scope="row">状態と履歴</th><td>対応中、受け入れ中、閉じた、など。いつ何が変わったか</td><td>31.10</td></tr>
+          <tr><th scope="row">つながり</th><td>関係する例外、改善の計画、ほかのリスクの番号</td><td>この節</td></tr>
+          </tbody></table></div>
+          <p>項目が多いと感じたら、まず、番号とリスクの文、今の大きさ、扱い方、所有者、見直しの日の五つから始めます。空欄があることも、情報の一つです。「確かさ」や「所有者」が空いているリスクは、次に手を付けるべきところを示しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="links" aria-labelledby="h-links">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-links">細かな一覧とつなぐ</h2></div>
+        <div class="article-content">
+          <p>登録簿に、脆弱性の一つずつや、対策の作業の一つずつまで書くと、すぐに読めない量になります。<span class="marker">登録簿には、業務への影響が見える単位のリスクを書き、細かな一覧とは番号でつなぎます。</span></p>
+          <div class="table-wrap"><table>
+          <caption>表31-17　リスク登録簿と、これまでの一覧の関係</caption>
+          <thead><tr><th scope="col">一覧</th><th scope="col">書いてあること</th><th scope="col">登録簿とのつなぎ方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">情報資産台帳（1.2）</th><td>何を守るか</td><td>登録簿の「関わる資産」から、台帳の資産を指す</td></tr>
+          <tr><th scope="row">脆弱性を管理するための一覧（13.1）</th><td>製品と版、更新の状態</td><td>重い脆弱性が見つかったら、関係するリスクの発生可能性を見直す</td></tr>
+          <tr><th scope="row">例外の一覧（13.9、28.8）</th><td>当てない修正、直せない指摘と、期限と代わりの守り</td><td>例外ごとに「関係するリスクの番号」を書く。例外の期限は、登録簿の見直しの日に合わせる</td></tr>
+          <tr><th scope="row">対策の一覧・改善の計画（24.12、28.9、30.9）</th><td>対策の作業、持ち主、期限、確かめ方</td><td>登録簿の「扱い方と対策」から、作業の番号を指す</td></tr>
+          <tr><th scope="row">リスクのシナリオ（表22-4）</th><td>設計のためのシナリオ</td><td>登録簿に移し、表22-4は登録簿の番号で参照する</td></tr>
+          <tr><th scope="row">設計の判断の記録（22.10）</th><td>決めたこと、比べた案、残るリスク</td><td>残るリスクは、登録簿に書き、判断の記録から番号で指す</td></tr>
+          </tbody></table></div>
+          <p>こうしておくと、例外の期限が来たときや、演習で新しいすき間が見つかったときに、どのリスクの大きさを見直せばよいかが、番号ですぐにわかります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keep" aria-labelledby="h-keep">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keep">登録簿を守り、使い続ける</h2></div>
+        <div class="article-content">
+          <p>登録簿は、一人の担当（事務局）が書式と版を管理し、内容は各リスクの所有者が確かめます。閉じたリスクも消さず、履歴として残します。同じ出来事がまた起きたとき、前にどう判断したかがわかるからです。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>リスク登録簿には、会社の弱いところと、まだ直していないところが、まとめて書かれています。攻撃者にとっては、入口の地図になります。見られる人を、所有者、経営層、事務局、相談先などに絞り、保存先のアクセスの権限を決めてください（19.4）。取引先の質問票や監査には、登録簿そのものではなく、評価を行ったこと、経営者が承認したこと、主なリスクの分類と扱い方の要約で答えます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のリスク登録簿</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">六つの一覧から、一冊の登録簿へ</p>
+          <p>担当者は、表31-16の項目で、表計算のファイルの登録簿を作りました。保存先は、総務部長と担当者だけが書き込め、社長と部長たちは自分が所有者のリスクを含めて読めるフォルダーにしました。相談先には、四半期ごとの見直しの日に画面で共有することにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-18　あおば商事のリスク登録簿（抜粋・要約）</caption>
+          <thead><tr><th scope="col">番号</th><th scope="col">今の大きさ</th><th scope="col">扱い方と主な対策（持ち主・期限）</th><th scope="col">目標の残余</th><th scope="col">所有者</th><th scope="col">状態・次の見直し</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">R-01 暗号化と業務の停止</th><td>高（2×4）</td><td>低減＋移転。出入口の入れ替えとZTNAの試し（担当者・2年後のサポートの期限まで）、復元の訓練（担当者・半年ごと）、サイバー保険（経理部長・翌月）</td><td>中</td><td>社長</td><td>対応中・次の四半期</td></tr>
+          <tr><th scope="row">R-07 メールアカウントの乗っ取り</th><td>高（3×3）</td><td>低減。監査の記録をSIEMに送る（担当者・次の月）、30.9の確かめ直し（相談先・2週間ごと）</td><td>中</td><td>総務部長</td><td>対応中・次の四半期</td></tr>
+          <tr><th scope="row">R-09 機器からの探索</th><td>中（2×2）</td><td>低減＋受容。AB-01の条件を機器の区画に広げる（相談先・1か月）。残りは録画機の入れ替えまで受け入れる</td><td>低〜中</td><td>総務部長</td><td>対応中・入れ替えの予定の日</td></tr>
+          <tr><th scope="row">R-11 担当者の長い不在</th><td>中（2×3）</td><td>低減。手順書（担当者・3か月）、相談先が代わりに動ける範囲の取り決め（総務部長・2か月）、総務部長を副担当に（社長・すぐ）</td><td>低</td><td>社長</td><td>対応中・次の四半期</td></tr>
+          </tbody></table></div>
+          <p>表22-4のシナリオは、R-01〜R-06として登録簿に移しました。例外の一覧には「関係するリスク」の欄を加え、たとえば28.8で例外にした本社の複合機の管理の画面のTLS 1.0は、R-09に結び付けました。演習の改善の計画（表30-19）の各行にも、R-07やR-09の番号を書きました。</p>
+          <p>大口の取引先の質問票には、「年1回、全社のリスクアセスメントを行い、結果を社長が承認している。主なリスクは、外部からの侵入による業務の停止、アカウントの乗っ取り、委託先からの漏えい、人への依存で、それぞれに対策の計画がある」と要約して答えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>リスク登録簿は、今抱えているリスクの評価、扱い方、責任者、状態を一か所にまとめた記録で、判断と見直しに使う道具である。NIST IR 8286のシリーズは、部署ごとの登録簿を会社全体の登録簿とリスクの全体像にまとめる考え方を示している</li>
+            <li>項目は、リスクの文、資産と業務、今の守りと確かめた段階、今の大きさと根拠、扱い方と対策、目標の残余リスク、所有者、受け入れの記録、見直し、状態と履歴、つながりである。まずは五つの項目から始めてよい</li>
+            <li>登録簿には業務への影響が見える単位のリスクを書き、脆弱性の一覧、例外の一覧、改善の計画とは番号でつなぐ</li>
+            <li>登録簿は会社の弱いところの地図なので、見られる人を絞る。社外には要約で答える。閉じたリスクも履歴として残す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>リスク登録簿<small>risk register</small></dt><dd>今抱えているリスクの評価、扱い方、責任者、状態をまとめ、時間とともに更新する記録。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>リスクプロファイル<small>risk profile</small></dt><dd>会社全体のリスクの種類と大きさを、まとめて見渡せるようにしたもの。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>目標の残余リスク<small>target residual risk</small></dt><dd>決めた対策が終わった後に見込むリスクの大きさ。<span class="terms__ref">→ 31.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>つながり<small>linkage</small></dt><dd>登録簿のリスクと、例外の一覧や改善の計画などの細かな一覧を、番号で結び付けること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">リスク登録簿の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>一度作って金庫にしまっておく、評価の報告書</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>今抱えているリスクの評価、扱い方、責任者、状態を一か所にまとめ、判断と見直しに使う記録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>製品ごとの版と更新の状態を書いた一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　製品と版の一覧は、13.1の脆弱性を管理するための一覧です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">登録簿を作り始めるとき、まず書く項目として、この節で示した五つの組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>番号とリスクの文、今の大きさ、扱い方、所有者、見直しの日</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>製品名、版、ライセンスの期限、価格、購入日</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>攻撃者の名前、出身国、使う道具、目的、時刻</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　空欄も情報です。所有者や確かさが空いているところが、次に手を付けるところです。<a href="#items">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">例外の一覧に、修正を当てない機器が期限付きで書かれています。登録簿との扱い方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>例外の一行ずつを、そのまま登録簿のリスクとして増やす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>例外の一覧は登録簿と関係がないので、別々に管理する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>例外ごとに関係するリスクの番号を書き、例外の期限を登録簿の見直しの日に合わせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　登録簿には業務への影響が見える単位で書き、細かな一覧とは番号でつなぎます。<a href="#links">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">リスク登録簿は、取引先から求められたら、そのまま渡すのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　登録簿は会社の弱いところの地図です。社外には、評価を行ったこと、承認、主なリスクと扱い方の要約で答えます。<a href="#keep">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が登録簿を作るときに、表22-4のシナリオをどう扱いましたか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>R-01〜R-06として登録簿に移し、ほかの一覧からは登録簿の番号で参照するようにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>設計のための表なので、登録簿とは別に残した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>古いので削除した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　例外の一覧や改善の計画にも、関係するリスクの番号を書きました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>例外の一覧：<a href="ch13-09.html">13.9 パッチ管理</a></li>
+              <li>再発防止の対策の一覧：<a href="ch24-12.html">24.12 再発防止</a></li>
+              <li>設計の判断の記録：<a href="ch22-10.html">22.10 セキュリティレビュー</a></li>
+              <li>規程と例外の申請の管理：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>登録簿の「目標の残余」の欄には、対策の後に何が残るかを書きます。次の節では、残余リスクを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Risk Register」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/risk_register）：リスクの情報を時間とともに蓄える置き場所（SP 800-221、NISTIR 8286。出典はOMB Circular A-11）、受け入れたリスクと減らす計画のあるリスクを含む現在のリスクの中心の記録（NISTIR 8170）</li>
+            <li>「NIST IR 8286 Rev. 1 Integrating Cybersecurity and Enterprise Risk Management (ERM)」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/r1/final）：リスク登録簿を使ってサイバーセキュリティのリスクを示し、会社全体に集約すること</li>
+            <li>「NIST IR 8286A Rev. 1 Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/a/r1/final）：脅威の出来事の発生可能性と影響を、サイバーセキュリティのリスク登録簿に記録すること</li>
+            <li>「NIST IR 8286C Rev. 1 Staging Cybersecurity Risks for Enterprise Risk Management and Governance Oversight」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/c/r1/final）：登録簿の情報を、会社全体のリスク登録簿とリスクプロファイルにまとめること</li>
+            <li>表31-16〜表31-18は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-05.html"><small>PREV</small>31.5 リスク回避・低減・移転・受容</a>
+          <a class="next" href="ch31-07.html"><small>NEXT</small>31.7 残余リスク</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

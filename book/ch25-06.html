@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.6 ネットワークフォレンジック | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="通信の記録から、誰が、いつ、どこと、どれだけやり取りしたかを明らかにするネットワークフォレンジックを学びます。パケットの記録、フローの記録、出入口の機器やDNSやEDRの記録の違い、暗号化された通信で見えることと見えないこと、送った量から持ち出しを考える方法、通信を記録するときの注意を確かめ、あおば商事が営業所のパソコンから外へ出た通信を確かめるまでを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.6 ネットワークフォレンジック</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.6</span>
+        </div>
+        <h1 class="article-hero__title">ネットワークフォレンジック</h1>
+        <p class="article-hero__lead">端末の中を調べると、どのプログラムが、どこへつながろうとしたかがわかります。しかし、実際にどれだけのデータが外へ出たのかは、端末の外の、通信が通った場所の記録で確かめます。この節では、ネットワークの記録を証拠として使う方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ネットワークフォレンジックとは</a></li>
+            <li><a href="#kinds">通信の証拠の種類</a></li>
+            <li><a href="#encrypted">暗号化された通信で見えること</a></li>
+            <li><a href="#volume">送った量から考える</a></li>
+            <li><a href="#capture">通信を記録するときの注意</a></li>
+            <li><a href="#aoba">営業所から外へ出た通信</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ネットワークフォレンジックとは</h2></div>
+        <div class="article-content">
+          <p><b>ネットワークフォレンジック</b>は、ネットワークを通った通信の記録を集めて調べ、攻撃者の通信、データの持ち出し、ほかの端末への広がりを明らかにすることです。端末の記録は、攻撃者に消されたり、端末ごと暗号化されたりすることがありますが、<span class="marker">通信が通った途中の機器の記録は、攻撃者の手が届きにくい場所に残る</span>ことがあります。</p>
+          <p>ネットワークフォレンジックで答えやすい問いは、次のようなものです。</p>
+          <ul class="dot-list">
+          <li>いつから、どの端末が、外のどの相手と通信していたか</li>
+          <li>どれだけの量のデータを、外へ送ったか</li>
+          <li>社内のほかの端末やサーバーへ、つなごうとしたか</li>
+          <li>同じ相手と通信している端末が、ほかにないか</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">通信の証拠の種類</h2></div>
+        <div class="article-content">
+          <p>通信の記録には、細かさと量の違う、いくつもの種類があります。3.13で学んだパケットの観察は最も細かい記録ですが、ふだんから会社のすべての通信を残している会社は多くありません。多くの調査では、表25-14の記録を組み合わせます。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-14　通信の証拠の種類</caption>
+          <thead><tr><th scope="col">記録</th><th scope="col">わかること</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">パケットの記録</th><td>通信の中身まで（暗号化されていなければ）</td><td>量がとても多い。ふだんは残していないことが多い。社員の私的な通信も含む</td></tr>
+          <tr><th scope="row">フローの記録</th><td>送り主と宛先のアドレスとポート、時刻、送った量と受けた量</td><td>中身はない。IPFIXなどの決まった形式で、機器から集める</td></tr>
+          <tr><th scope="row">出入口の機器やルーターの記録</th><td>許可した通信と拒否した通信、続いた時間、送った量</td><td>機器の中だけに残る記録は、短い期間で上書きされることがある（22.8）</td></tr>
+          <tr><th scope="row">DNSの記録</th><td>どの端末が、いつ、どのドメイン名を調べたか（15.7）</td><td>調べたことと、実際につないだことは別</td></tr>
+          <tr><th scope="row">Webのフィルタリングやプロキシの記録</th><td>開いたサイト。TLSの検査をしていなければ、多くはドメイン名まで（15.6）</td><td>出入口を通らない通信は残らない</td></tr>
+          <tr><th scope="row">EDRの通信の記録</th><td>どのプロセスが、どの相手とつないだか（14.3）</td><td>送った量は残らない製品もある</td></tr>
+          <tr><th scope="row">VPNとクラウドの通信の記録</th><td>誰がいつどこからつないだか。仮想ネットワークの中の通信（18.4）</td><td>有効にしていなければ残らない</td></tr>
+          </tbody></table></div>
+          <p>フローの記録の形式の例に、IETFが2013年9月にRFC 7011として定めたIPFIX（IP Flow Information Export）があります。フローの記録は、パケットの記録よりずっと少ない量で、「誰と誰が、いつ、どれだけやり取りしたか」を長い期間残せます。</p>
+          <p>大切なのは、<b>どの記録が、どの場所の、どの期間について残っているか</b>を、インシデントの前に知っておくことです。22.8の記録の設計表は、そのための表でした。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="encrypted" aria-labelledby="h-encrypted">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-encrypted">暗号化された通信で見えること</h2></div>
+        <div class="article-content">
+          <p>今のWebやメールの通信の多くは、TLSで暗号化されています（8.9）。攻撃者の通信も同じで、途中の機器の記録からは、通信の中身は読めません。あおば商事のように、TLSの検査（15.6）を行っていない会社では、なおさらです。</p>
+          <p>それでも、暗号化された通信からも、次のことはわかります。</p>
+          <ul class="dot-list">
+          <li><b>相手</b>：宛先のアドレス、DNSで調べたドメイン名、多くの場合TLSの接続の最初に送られる宛先の名前</li>
+          <li><b>時刻と長さ</b>：いつ始まり、どれだけ続いたか</li>
+          <li><b>量と向き</b>：どちらへ、どれだけのデータが流れたか</li>
+          <li><b>くり返しの形</b>：決まった間隔で短い通信をくり返していないか</li>
+          </ul>
+          <p>決まった間隔でくり返す短い通信は、マルウェアが外から指示を受け取るための通信によく見られる形です。<span class="marker">中身が読めなくても、相手、時刻、量、くり返しの形を、端末の中の手がかりと組み合わせれば、多くのことがわかります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="volume" aria-labelledby="h-volume">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-volume">送った量から考える</h2></div>
+        <div class="article-content">
+          <p>持ち出しを確かめるときは、端末から外へ送った量と、攻撃者が集めたデータの大きさを比べます。たとえば、ファイルを一つにまとめた圧縮ファイルの大きさがわかっていて、ほぼ同じ量の通信が同じ時間帯に外へ出ていれば、そのファイルが送られた可能性が高いと考えられます。</p>
+          <p>ただし、量だけで言い切ることはできません。暗号化や通信の仕組みで量は少し増えます。送り直しがあれば、量はさらに増えます。途中で通信が切れていれば、一部しか届いていないこともあります。<span class="marker">量の一致は、持ち出しを強く示す材料の一つで、送ったものそのものの証明ではない</span>ことを、報告書の書き方に反映します（25.10）。</p>
+          <p>MITRE ATT&amp;CKは、集めたデータを送る前に一か所に集め（T1074）、圧縮や暗号化でまとめ（T1560）、指示を受ける通信と同じ経路で送る（T1041）手口を整理しています。端末の中で集めてまとめた跡と、外への通信の量を組み合わせて確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="capture" aria-labelledby="h-capture">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-capture">通信を記録するときの注意</h2></div>
+        <div class="article-content">
+          <p>インシデントの調査のために、新しく通信を記録し始めることもあります。たとえば、攻撃者がまだ通信しているかを確かめるために、出入口でパケットを記録する場合です。このとき、次のことに注意します。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>通信の記録には、社員の私的なやり取りや、取引先とのやり取りの中身も含まれます。会社のネットワークでも、記録する範囲、期間、見る人、目的を決め、責任者の承認を得てから行います（3.13）。社外のネットワークや他人の通信を記録することは、法令に触れるおそれがあります。攻撃者のサーバーに、こちらからつないで調べることもしません。調べてよいのは、自分たちが管理し、許可された範囲だけです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">営業所から外へ出た通信</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">機器の中に3日だけ残っていた記録</p>
+          <p>営業所のパソコンのインターネットへの通信は、拠点間VPNを通らず、営業所の出口のルーターから直接出ていきます（15.8）。23.3で、社員の端末からインターネットへの許可した通信の記録は、DNSフィルタリングの記録で代えることにしていたため、そのルーターの通信の記録は相談先のSIEMには送られず、ルーターの中に約3日分だけ残る設定でした。</p>
+          <p>相談先は、月曜日の朝、まずルーターの記録を書き出すよう担当者に頼みました。担当者は9時過ぎに書き出し、ハッシュ値を計算して記録票に書きました（E-06）。表25-15は、通信の記録からわかったことです。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-15　通信の記録からわかったこと（日本時間）</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">わかったこと</th><th scope="col">記録</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">金 16:31〜月 02:06</th><td>パソコンが、ドメインAのアドレスと、約10分ごとに短い通信をくり返していた。1回に送った量は数キロバイト</td><td>DNSフィルタリング、EDR、ルーター</td></tr>
+          <tr><th scope="row">月 01:51</th><td>パソコンが、ドメインBを調べた。それまで社内で調べた端末はなかった</td><td>DNSフィルタリング</td></tr>
+          <tr><th scope="row">月 01:52〜01:58</th><td>パソコンが、ドメインBのアドレスへ、約47メガバイトを送った。受けた量はわずか</td><td>ルーター（EDRには相手と時刻だけ）</td></tr>
+          <tr><th scope="row">月 02:02〜02:05</th><td>パソコンが、拠点間VPNを通って本社のサーバーの区画の多くのアドレスへつなごうとし、出入口の機器が拒否した</td><td>出入口の機器、SIEM（AB-01）</td></tr>
+          <tr><th scope="row">月 02:06以降</th><td>EDRの隔離の後、外への通信は、EDRの管理の仕組みとの通信だけになった</td><td>EDR、ルーター</td></tr>
+          </tbody></table></div>
+          <p>ドメインAとBは、どちらもDNSフィルタリングの危険の分類に入っていませんでした。社内のほかの端末がドメインAやBを調べた記録は、DNSフィルタリングに残る1年分の中にありませんでした（25.7）。</p>
+          <p>月曜日の朝の時点では、ドメインBへ送った約47メガバイトが何なのかは、わかっていませんでした。それがファイルサーバーから写したファイルをまとめたものかどうかは、25.7でファイルサーバーとEDRの記録と照らし合わせて確かめました。担当者は、ルーターの記録が3日で消える設定だったことを、振り返りで直すことの一覧に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ネットワークフォレンジックは、通信の記録から、外の相手との通信、データの持ち出し、ほかの端末への広がりを明らかにする。途中の機器の記録は、攻撃者の手が届きにくい</li>
+            <li>パケット、フロー、出入口の機器やルーター、DNS、Webのフィルタリング、EDR、VPNとクラウドの記録を組み合わせる。どの記録がどの期間残るかを前もって知っておく</li>
+            <li>暗号化された通信でも、相手、時刻と長さ、量と向き、くり返しの形はわかる。端末の中の手がかりと組み合わせる</li>
+            <li>送った量と集めたデータの大きさの一致は、持ち出しを強く示す材料の一つだが、送ったものそのものの証明ではない</li>
+            <li>新しく通信を記録するときは、範囲、期間、見る人、目的を決めて承認を得る。自分たちが管理し許可された範囲だけを調べる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ネットワークフォレンジック<small>network forensics</small></dt><dd>通信の記録から、外の相手との通信、データの持ち出し、ほかへの広がりを明らかにすること。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>フローの記録<small>flow records</small></dt><dd>送り主と宛先、時刻、送った量などを、中身なしで記録したもの。IPFIXなどの形式がある。</dd></div>
+            <div class="terms__item"><dt>IPFIX<small>IP Flow Information Export</small></dt><dd>フローの記録を機器から集めるための形式。2013年9月のRFC 7011。</dd></div>
+            <div class="terms__item"><dt>くり返しの通信<small>beaconing</small></dt><dd>マルウェアが外から指示を受けるために、決まった間隔でくり返す短い通信。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>持ち出し<small>exfiltration</small></dt><dd>攻撃者が、集めたデータを外へ送ること。MITRE ATT&amp;CKのT1041など。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">中身を記録せず、送り主と宛先、時刻、送った量を残す記録として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>パケットの記録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>フローの記録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>対応の記録</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　フローの記録は、少ない量で長い期間残せます。<a href="#kinds">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">攻撃者の通信がTLSで暗号化されていると、途中の機器の記録からは、相手も時刻も量も何もわからない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　中身は読めなくても、相手、時刻と長さ、量と向き、くり返しの形はわかります。<a href="#encrypted">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">圧縮ファイルの大きさとほぼ同じ量の通信が、同じ時間帯に外へ出ていました。報告での考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>持ち出しを強く示す材料の一つとして扱い、送ったものそのものの証明ではないことを書き分ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>量が一致したので、送ったファイルの中身まで確かめられたと書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>量は少しずれているので、持ち出しはなかったと書く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　暗号化や送り直しで量は増え、途中で切れれば一部しか届いていないこともあります。<a href="#volume">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">調査のために、会社の出入口で新しくパケットを記録することにしました。進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>社員の私的な通信も含めて、期間を決めずにすべて記録し続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>攻撃者のサーバーにこちらからつないで、通信を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>記録する範囲、期間、見る人、目的を決め、責任者の承認を得てから行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　調べてよいのは、自分たちが管理し、許可された範囲だけです。<a href="#capture">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の営業所のルーターの通信の記録は、機器の中に約3日分だけ残る設定でした。この事例から学べることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>どの記録が、どの場所に、どの期間残るかを前もって知り、短い期間で消える記録はインシデントのときに真っ先に書き出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ルーターの記録は調査には使えないので、集めなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>記録が消える前に、ルーターを初期化しておけばよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　送った量がわかったのは、消える前に書き出したルーターの記録だけでした。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>パケットを観察してよい範囲：<a href="ch03-13.html">3.13 パケット通信を観察する</a></li>
+              <li>TLSの検査を行わない判断と、DNSフィルタリング：<a href="ch15-06.html">15.6 プロキシサーバー</a>、<a href="ch15-07.html">15.7 DNSフィルタリング</a></li>
+              <li>記録の設計表：<a href="ch22-08.html">22.8 ログ設計</a></li>
+            </ul>
+            <p>ここまで、端末の中と、通信の途中の記録を見てきました。次の節では、ファイルサーバー、IdP、EDRなど、さまざまな仕組みの記録を読み合わせて問いに答える、ログ分析を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Specification of the IP Flow Information Export (IPFIX) Protocol for the Exchange of Flow Information」（RFC 7011、STD 77、2013年9月、https://www.rfc-editor.org/info/rfc7011）：フローの情報を機器から集めるための形式</li>
+            <li>「Data Staged（T1074）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1074/）：送る前に、集めたデータを一か所に集めること</li>
+            <li>「Archive Collected Data（T1560）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1560/）：送る前に圧縮や暗号化でまとめること</li>
+            <li>「Exfiltration Over C2 Channel（T1041）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1041/）：指示を受ける通信と同じ経路でデータを送ること</li>
+            <li>「SP 800-86 Guide to Integrating Forensic Techniques into Incident Response」（NIST、2006年8月、https://csrc.nist.gov/pubs/sp/800/86/final）：ネットワークの通信を調べる元としての扱い</li>
+            <li>表25-14、表25-15は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-05.html"><small>PREV</small>25.5 メモリフォレンジック</a>
+          <a class="next" href="ch25-07.html"><small>NEXT</small>25.7 ログ分析</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

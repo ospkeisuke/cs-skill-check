@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 守るべき情報資産 | 第1章 ITセキュリティとは何か | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="情報資産とは何か、電子データ以外にどんな資産があるのか、資産ごとに価値が違う理由、情報資産を洗い出して台帳にまとめる方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch01-index.html">第1章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch01-index.html">第1章 ITセキュリティとは何か</a></li>
+          <li aria-current="page">1.2 守るべき情報資産</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第1章 ITセキュリティとは何か</span>
+          <span class="article-hero__no">SECTION 1.2</span>
+        </div>
+        <h1 class="article-hero__title">守るべき情報資産</h1>
+        <p class="article-hero__lead">何を守るのかがわからなければ、どう守るかは決められません。セキュリティ対策の出発点は、守るべきものを知ることです。この節では、「情報資産」という考え方と、それを洗い出して整理する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">情報資産とは何か</a></li>
+            <li><a href="#value">資産ごとに、大切さは違う</a></li>
+            <li><a href="#list">情報資産を洗い出す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">情報資産とは何か</h2></div>
+        <div class="article-content">
+          <p>組織にとって価値がある情報と、その情報を保存したり、処理したり、やり取りしたりするためのものを、まとめて<strong>情報資産</strong>と呼びます。</p>
+          <p>「情報資産」と聞くと、パソコンの中のデータを思い浮かべるかもしれません。しかし、1.1で学んだように、情報は形を問いません。<span class="marker">情報資産は、電子データだけに限られません</span>。</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-4　情報資産の種類と例</caption>
+              <thead>
+                <tr><th scope="col">種類</th><th scope="col">例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">情報</th><td>顧客データ、受注データ、見積書、契約書、紙の名簿、設計図</td></tr>
+                <tr><th scope="row">ソフトウェア</th><td>業務アプリ、OS、自社で作ったプログラム</td></tr>
+                <tr><th scope="row">機器</th><td>パソコン、スマートフォン、サーバー、ネットワーク機器、USBメモリ</td></tr>
+                <tr><th scope="row">サービス</th><td>クラウドサービス、インターネット回線、電気や空調</td></tr>
+                <tr><th scope="row">人</th><td>社員の知識や技能、業務の手順を知っている担当者</td></tr>
+                <tr><th scope="row">形のない資産</th><td>会社の信用、ブランド、取引先との信頼関係</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure figure--image">
+            <figcaption><span>図1-3</span>オフィスの中の情報資産</figcaption>
+            <img class="figure__img" src="images/ch01/ch01-02-assets.png" width="1600" height="900" alt="オフィスの一角を描いたイラスト。机の上の紙の書類とノートパソコン、棚の上のサーバー、天井のWi-Fi機器、窓の外に見えるクラウド、会話をしている社員が描かれ、それぞれに小さな印が付いて、すべてが情報資産であることを示している。">
+            <p class="figure__note">机の上の紙も、社員の頭の中にある知識も、情報資産です。</p>
+          </figure>
+
+          <h3 class="article-h3">人と信用も資産である</h3>
+          <p>業務の手順を一人の社員だけが知っている場合、その社員が急に休むと業務が止まります。人の知識は、守り、引き継ぐべき資産です。また、情報漏えいが起きると、取引先や顧客からの信用が失われます。信用は目に見えませんが、一度失うと取り戻すのに長い時間がかかります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="value" aria-labelledby="h-value">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-value">資産ごとに、大切さは違う</h2></div>
+        <div class="article-content">
+          <p>すべての情報資産を、同じ強さで守る必要はありません。時間も予算も限られているため、大切な資産ほど手厚く守ります。</p>
+          <p>大切さを考えるときは、「その資産に何か起きたら、どれくらい困るか」を考えます。ただし、困り方は資産によって違います。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表1-5　困り方の違い</caption>
+              <thead>
+                <tr><th scope="col">資産</th><th scope="col">特に困ること</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">顧客の連絡先の一覧</th><td>外部に漏れること</td></tr>
+                <tr><th scope="row">取引先に出す見積書</th><td>金額を書き換えられること</td></tr>
+                <tr><th scope="row">受注を受け付けるクラウドサービス</th><td>使えなくなること</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>「漏れると困る」「書き換えられると困る」「使えないと困る」という三つの困り方は、次の節で学ぶ機密性・完全性・可用性に対応しています。</p>
+
+          <h3 class="article-h3">資産には、管理する人を決める</h3>
+          <p>資産ごとに、その資産の扱いに責任を持つ人（管理責任者）を決めておきます。管理する人が決まっていない資産は、誰も気にかけないまま放置されがちです。たとえば、顧客データなら営業部の責任者、ファイルサーバーなら情報システム担当者、というように決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="list" aria-labelledby="h-list">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-list">情報資産を洗い出す</h2></div>
+        <div class="article-content">
+          <p>守るべきものを知るには、組織にどんな情報資産があるのかを一覧にします。この一覧を<strong>情報資産台帳</strong>と呼びます。</p>
+
+          <h3 class="article-h3">業務の流れからたどる</h3>
+          <p>いきなりファイルや機器を数え上げようとすると、抜け漏れが起きやすくなります。おすすめは、業務の流れをたどる方法です。たとえば「注文を受けてから商品を届けるまで」の流れで、どんな情報が生まれ、どこに保存され、誰に渡るのかを順に書き出します。</p>
+          <ol class="steps">
+            <li><div><b>業務を一つ選ぶ</b><span>受注、請求、採用など、会社の主な業務から始めます。</span></div></li>
+            <li><div><b>流れの中で使う情報を書き出す</b><span>紙、電子データ、口頭のやり取りも含めます。</span></div></li>
+            <li><div><b>保存場所と使う人を書く</b><span>クラウド、ファイルサーバー、社員のパソコン、委託先など、社外も忘れずに含めます。</span></div></li>
+            <li><div><b>大切さと管理責任者を決める</b><span>困り方（漏れる、書き換えられる、使えない）を考えて、大切さを付けます。</span></div></li>
+          </ol>
+
+          <div class="table-wrap">
+            <table>
+              <caption>表1-6　情報資産台帳の例（あおば商事・受注業務の一部）</caption>
+              <thead>
+                <tr><th scope="col">資産</th><th scope="col">形</th><th scope="col">保存場所</th><th scope="col">管理責任者</th><th scope="col">特に困ること</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">顧客情報</th><td>電子データ</td><td>顧客管理のクラウドサービス</td><td>営業部長</td><td>漏れる</td></tr>
+                <tr><th scope="row">受注データ</th><td>電子データ</td><td>受注管理のクラウドサービス</td><td>営業部長</td><td>使えない、書き換えられる</td></tr>
+                <tr><th scope="row">見積書</th><td>電子データ・紙</td><td>ファイルサーバー、営業担当者の机</td><td>各営業所長</td><td>書き換えられる、漏れる</td></tr>
+                <tr><th scope="row">出荷先の一覧</th><td>電子データ</td><td>配送を委託している外部企業</td><td>総務部長</td><td>漏れる</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>台帳は、一度作って終わりではありません。新しいクラウドサービスを使い始めたとき、委託先が変わったときなどに更新します。リスクの評価への使い方は、第31章で学びます。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">台帳を作ってわかったこと</p>
+              <p>情報システム担当者は、各部署に受注業務の流れを聞いて回りました。すると、配送を委託している外部企業にも出荷先の一覧が渡っていること、営業所の一部では顧客の連絡先を社員の私物スマートフォンに登録していることがわかりました。</p>
+              <p>どちらも、担当者がそれまで「守る対象」として意識していなかったものでした。担当者は、社外や私物の端末にある情報も、台帳に含めることにしました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>情報資産は、価値のある情報と、それを扱うためのソフトウェア、機器、サービス、人、信用まで含む</li>
+            <li>情報資産は電子データだけに限られず、紙の書類や人の知識も含まれる</li>
+            <li>資産ごとに「漏れる」「書き換えられる」「使えない」のどれで困るかが違い、大切さも違う</li>
+            <li>資産ごとに管理責任者を決め、業務の流れをたどって情報資産台帳にまとめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>情報資産</dt><dd>組織にとって価値がある情報と、それを保存・処理・やり取りするためのもの。電子データに限らない。</dd></div>
+            <div class="terms__item"><dt>形のない資産</dt><dd>信用やブランドなど、目に見えないが価値のある資産。情報漏えいで損なわれる。</dd></div>
+            <div class="terms__item"><dt>管理責任者</dt><dd>情報資産ごとに決める、その資産の扱いに責任を持つ人。</dd></div>
+            <div class="terms__item"><dt>情報資産台帳</dt><dd>組織の情報資産を、形、保存場所、管理責任者、大切さなどとともにまとめた一覧。<span class="terms__ref">→ 第31章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">次のうち、情報資産に含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>机の上の、紙の顧客名簿</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>業務の手順を知っているベテラン社員の知識</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>この中に、含まれないものはない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　情報資産は電子データに限られず、紙の書類や人の知識も含みます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">受注を受け付けるクラウドサービスについて、特に困ることとして最も当てはまるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>画面のデザインが古いこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>使えなくなり、注文を受けられないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>社員が使い方を覚える必要があること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　資産ごとに困り方は違います。受注のサービスは、使えないと業務が止まります。<a href="#value">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">情報資産を抜け漏れなく洗い出すための方法として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>業務の流れをたどり、使う情報と保存場所を書き出す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社内のパソコンの台数だけを数える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>社外にある情報は対象外として除く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　業務の流れをたどると、紙、口頭、委託先など、見落としやすい資産にも気付けます。<a href="#list">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">情報資産台帳は、一度作れば、その後は見直す必要がない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　新しいサービスを使い始めたときや、委託先が変わったときなどに更新します。<a href="#list">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>資産の評価とリスクの特定：第31章「リスクマネジメント」</li>
+              <li>データの分類と、個人情報・機密情報の扱い：第19章「データセキュリティ」</li>
+            </ul>
+            <p>次の節では、「漏れる」「書き換えられる」「使えない」という三つの困り方を、機密性・完全性・可用性という言葉で整理します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>この節では、特定の製品の仕様や数値を根拠にした記述はしていません。情報資産台帳の項目は一例です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch01-01.html"><small>PREV</small>1.1 情報セキュリティとサイバーセキュリティ</a>
+          <a class="next" href="ch01-03.html"><small>NEXT</small>1.3 機密性・完全性・可用性</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

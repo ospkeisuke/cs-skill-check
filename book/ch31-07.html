@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31.7 残余リスク | 第31章 リスクマネジメント | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="守りがないとした固有のリスク、今の守りがある今のリスク、対策を終えた後の残余リスクの違い、固有のリスクから「欠かせない守り」を見つける方法、残余リスクを演習や設定の確認などの根拠で確かめる方法、守りが弱まると残余リスクが増えること、残余リスクを基準と比べて受け入れる進め方を学び、あおば商事のR-09の残余リスクを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="8">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch31-index.html">第31章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-8">第8部 組織のセキュリティを管理する</a></li>
+          <li><a href="ch31-index.html">第31章 リスクマネジメント</a></li>
+          <li aria-current="page">31.7 残余リスク</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第31章 リスクマネジメント</span>
+          <span class="article-hero__no">SECTION 31.7</span>
+        </div>
+        <h1 class="article-hero__title">残余リスク</h1>
+        <p class="article-hero__lead">1.6では、リスクはゼロにならず、残ったリスクに備えると学びました。22.2では、設計で残るリスクを書き出しました。この節では、対策の後に何が残るのかを、見積もるだけでなく確かめ、受け入れられる大きさかを判断する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#kinds">三つのリスクの大きさ</a></li>
+            <li><a href="#evidence">残余リスクを、根拠で確かめる</a></li>
+            <li><a href="#drift">守りが弱まると、残余リスクは増える</a></li>
+            <li><a href="#accept">残余リスクを、基準と比べて受け入れる</a></li>
+            <li><a href="#aoba">あおば商事のR-09の残余リスク</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="kinds" aria-labelledby="h-kinds">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kinds">三つのリスクの大きさ</h2></div>
+        <div class="article-content">
+          <p>同じリスクでも、どの時点の守りを前提にするかで、大きさが変わります。この本では、次の三つを区別します。</p>
+          <figure class="figure">
+          <figcaption><span>図31-3</span>固有のリスク・今のリスク・残余リスク</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:3"><b>固有のリスク</b><span>守りがまったくないとした場合の大きさ。どれだけ守りに頼っているかがわかる</span></div>
+          <div class="layer" style="--lv:2"><b>今のリスク</b><span>今の守りが、確かめた段階どおりに働いている前提の大きさ（31.3で見積もったもの）</span></div>
+          <div class="layer" style="--lv:1"><b>残余リスク</b><span>決めた対策を終えた後に残る大きさ。根拠で確かめ、基準と比べて受け入れる</span></div>
+          <div class="layer" style="--lv:0"><b>守りが弱まったとき</b><span>守りが止まると、リスクは今の大きさから固有の大きさへ戻っていく</span></div>
+          </div>
+          <p class="figure__note">上ほど大きく、守りを重ねるほど下の段に下がります。下の点線の段は、守りが働かなくなると上に戻ることを表します。</p>
+          </figure>
+          <p><strong>残余リスク</strong>について、NISTの用語集は「守りを当てた後に残るリスクの部分」、NIST IR 8286は「リスク対応を記録して実行した後に残るリスク」と説明しています。日本の規格（JIS Q 27001など）では「残留リスク」と訳されており、22.2でもその言葉を使いました。この章では、目次に合わせて「残余リスク」と呼びますが、同じ意味です。</p>
+          <p>NIST CSF 2.0のID.RA-05は、脅威、脆弱性、発生可能性、影響を使って<strong>固有のリスク</strong>を理解し、対応の優先順位に生かすことを挙げています。固有のリスクを見ると、<span class="marker">どの守りが止まると、リスクが大きく戻るか</span>がわかります。固有のリスクと今のリスクの差が大きいリスクは、守りに大きく頼っているリスクです。その守りは、毎月の確認や演習で、働き続けているかを特に見ます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="evidence" aria-labelledby="h-evidence">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-evidence">残余リスクを、根拠で確かめる</h2></div>
+        <div class="article-content">
+          <p>対策を決めた時点の残余リスクは、まだ見込みです。<b>計画の残余リスク</b>と、<b>確かめた残余リスク</b>は分けて書きます。対策が終わったら、次のような根拠で、見込みどおりに下がったかを確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表31-19　残余リスクを確かめる根拠</caption>
+          <thead><tr><th scope="col">根拠</th><th scope="col">確かめられること</th><th scope="col">学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">設定と状態の確認</th><td>守りが、対象のすべてで決めたとおりに動いているか</td><td>14.9、18.11</td></tr>
+          <tr><th scope="row">記録と指標</th><td>知らせが出ているか、見逃しが増えていないか</td><td>23.12</td></tr>
+          <tr><th scope="row">再診断</th><td>直した弱点が、直っているか</td><td>28.10</td></tr>
+          <tr><th scope="row">演習と確かめ直し</th><td>攻撃者の手順で、止まる、気付けるか</td><td>30.6、30.9</td></tr>
+          <tr><th scope="row">復元と訓練</th><td>起きたときに、決めた時間で戻せるか、動けるか</td><td>19.8、24.13</td></tr>
+          <tr><th scope="row">委託先の報告と質問票</th><td>委託先の側の守りが、取り決めどおりか</td><td>13.7、第34章</td></tr>
+          </tbody></table></div>
+          <p>根拠がまだないうちは、登録簿の残余リスクの欄に「計画」と書き、確かめる予定の日を書き添えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="drift" aria-labelledby="h-drift">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-drift">守りが弱まると、残余リスクは増える</h2></div>
+        <div class="article-content">
+          <p>残余リスクは、一度確かめれば終わりではありません。これまでの章で、守りが知らないうちに弱まった例を見てきました。</p>
+          <ul class="dot-list">
+          <li>定義の更新が止まった端末（14.2）</li>
+          <li>修理の後、暗号化の保護が一時停止のまま返された端末（14.6）</li>
+          <li>シグネチャの更新のライセンスが切れ、知らせを誰も見ていなかったIPS（15.5）</li>
+          <li>検知のルールの条件が狭く、ゆっくりした手順に気付けなかったこと（30.6）</li>
+          </ul>
+          <p>守りが弱まると、リスクは図31-3の点線の段のように、今の大きさから固有の大きさへ戻っていきます。人の異動、委託先の交代、システムの変更、契約の切れ目も、守りを弱めるきっかけになります。こうした兆しを見つけて見直す方法は、31.10で学びます。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>対策を入れたら、残余リスクは自動的に小さくなり、その後もずっと小さいままである。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>残余リスクは、対策が働き続けていることが前提です。対策を入れた後に確かめ、その後も定期的に確かめなければ、知らないうちに今のリスクや固有のリスクに戻っていることがあります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="accept" aria-labelledby="h-accept">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-accept">残余リスクを、基準と比べて受け入れる</h2></div>
+        <div class="article-content">
+          <p>確かめた残余リスクは、会社の受け入れの基準（31.9）と比べます。基準の範囲なら、権限のある人が受け入れ、記録します。範囲を超えるなら、対策を加えるか、扱い方を見直します。</p>
+          <p>ISMSの要求事項の規格ISO/IEC 27001:2022（JIS Q 27001:2023）は、リスク対応の計画について、リスク所有者の承認を得ることと、残留している情報セキュリティのリスクをリスク所有者が受け入れることを求めています。残余リスクを受け入れるのは、作業をした人ではなく、そのリスクに責任を持つ人です（31.8）。</p>
+          <p>受け入れの記録には、受け入れた人、日付、残余リスクの大きさと根拠、受け入れの理由、期限、<b>見直す条件</b>を書きます。22.12で社長が署名した三つの残るリスクにも、見直す条件が書かれていました（「ファイルサーバーの移行が終わったときに見直す」など）。条件のない受け入れは、いつまでも見直されません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事のR-09の残余リスク</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">見込みではなく、確かめてから受け入れる</p>
+          <p>担当者は、R-09の三つの大きさを書きました。固有のリスクは、第15章の前の状態、つまり防犯カメラの録画機が社員のパソコンと同じネットワークにあった状態を思い出して見積もり、「高」としました。今のリスクは「中」（2×2）です。差を生んでいたのは、機器の区画（15.2）、区画の間の許可の一覧（表15-26）、MAC認証（15.9）でした。担当者は、この三つを、R-09の「欠かせない守り」として登録簿に書き、四半期ごとの見直しで設定の控えと突き合わせることにしました。</p>
+          <p>対策（AB-01の条件を機器の区画から出る拒否に広げる）を相談先が設定した後、確かめ直しを行いました。相談先が、演習用の端末を期限付きでMAC認証に登録して機器の区画につなぎ、決めた宛先以外へ、無害な接続をゆっくり試しました。1時間の幅の条件で知らせが出て、夜間の当番が担当者に連絡するまでを確かめました。演習用の端末の登録は、その日のうちに外しました。</p>
+          <p>確かめた残余リスクは、機器の区画から外へ広がる動きについては、早く気付けるため影響度が下がり「低」（2×1）になりました。ただし、機器の区画の中の機器どうしの動きは、引き続き見えません。担当者は、これを条件として書き、総務部長が次のように受け入れました。</p>
+          <ul class="dot-list">
+          <li><b>残余リスク</b>：低（機器の区画の中の動きは見えない）</li>
+          <li><b>根拠</b>：機器の区画からの確かめ直しで知らせが出た（日付と記録の場所）</li>
+          <li><b>受け入れた人</b>：総務部長（R-09の所有者。31.9で部長会が決めた基準では、「低」は所有者が受け入れる）</li>
+          <li><b>期限と見直す条件</b>：営業所の防犯カメラの録画機の入れ替えの予定の日、機器の区画に機器を加えたとき、表15-26を変えたとき、次の演習のとき</li>
+          </ul>
+          <p>同じように、R-01の固有のリスクは「重大」で、今の「高」との差は、EDR、区画、消せないバックアップ、相談先の24時間の監視が生んでいました。担当者は、この四つも欠かせない守りとして書き、毎月の確認の項目と照らし合わせました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>守りがないとした固有のリスク、今の守りがある今のリスク、決めた対策を終えた後の残余リスクを区別する。日本の規格の「残留リスク」と同じ意味である</li>
+            <li>固有のリスクと今のリスクの差が大きいリスクは、守りに大きく頼っている。その守りを「欠かせない守り」として特に確かめる</li>
+            <li>計画の残余リスクと確かめた残余リスクを分け、設定の確認、指標、再診断、演習、復元と訓練、委託先の報告などの根拠で確かめる</li>
+            <li>守りが弱まると、残余リスクは今の大きさや固有の大きさへ戻る。人、委託先、システム、契約の変化もきっかけになる</li>
+            <li>残余リスクは基準と比べ、リスク所有者が受け入れる。ISO/IEC 27001はリスク所有者による計画の承認と残留リスクの受容を求めている。記録には見直す条件を書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>固有のリスク<small>inherent risk</small></dt><dd>守りがまったくないとした場合のリスクの大きさ。今のリスクとの差で、守りへの頼り方がわかる。</dd></div>
+            <div class="terms__item"><dt>残余リスク<small>residual risk</small></dt><dd>リスク対応を記録して実行した後に残るリスク。日本の規格では残留リスクと訳される。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>欠かせない守り<small>key control</small></dt><dd>それが止まると、リスクが大きく戻る守り。働き続けているかを特に確かめる。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>確かめた残余リスク<small>verified residual risk</small></dt><dd>対策の後に、設定、演習、再診断などの根拠で確かめた残余リスク。計画の見込みと分けて書く。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「固有のリスク」の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>守りがまったくないとした場合のリスクの大きさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>今の守りが働いている前提のリスクの大きさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>決めた対策を終えた後に残るリスクの大きさ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　固有のリスクと今のリスクの差を見ると、どの守りが止まるとリスクが大きく戻るかがわかります。<a href="#kinds">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">対策を決めたので、登録簿の残余リスクの欄に「低」と書きました。まだ対策は終わっていません。この書き方を直すとすれば、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>低なので、そのままでよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>対策が終わるまで、残余リスクの欄は書かない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>「計画：低」と書き、確かめる予定の日を書き添え、対策の後に根拠で確かめてから「確かめた」とする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　計画の残余リスクと、確かめた残余リスクを分けて書きます。<a href="#evidence">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">一度確かめた残余リスクは、対策を変えないかぎり、その後も同じ大きさのままである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　更新の停止、ライセンスの切れ目、人の異動などで守りが弱まると、残余リスクは戻ります。<a href="#drift">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ISO/IEC 27001:2022が、残留している情報セキュリティのリスクの受け入れについて求めていることとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>情報システム担当者が受け入れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>外部の認証機関が受け入れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>リスク所有者が、リスク対応の計画を承認し、残留しているリスクを受け入れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　受け入れるのは、作業をした人ではなく、そのリスクに責任を持つ人です。<a href="#accept">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事がR-09の残余リスクを受け入れる前に行ったこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>演習用の端末を期限付きで機器の区画につなぎ、無害な接続で知らせが出て連絡が届くことを確かめ、その日のうちに登録を外した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>見込みの値を、そのまま確かめた残余リスクとして書いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>本物の録画機に攻撃の道具を入れて試した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　確かめてから受け入れ、機器の区画の中が見えないことを条件として書きました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>残るリスクの受け入れの記録：<a href="ch22-12.html">22.12 経営層への設計説明</a></li>
+              <li>演習での確かめ直し：<a href="ch30-09.html">30.9 改善計画への反映</a></li>
+              <li>監視の評価指標：<a href="ch23-12.html">23.12 セキュリティ監視の評価指標</a></li>
+              <li>ISMSの要求事項：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>残余リスクは、リスク所有者が受け入れます。では、リスク所有者とは誰で、対策の持ち主や情報システム担当者とどう違うのでしょうか。次の節で学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「residual risk」（NIST Computer Security Resource Center Glossary、https://csrc.nist.gov/glossary/term/residual_risk）：守りを当てた後に残るリスクの部分（CNSSI 4009-2022、SP 800-30 Rev. 1）、リスク対応を記録して実行した後に残るリスク（NISTIR 8286）</li>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月、https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final）：ID.RA-05（脅威、脆弱性、発生可能性、影響を使って固有のリスクを理解し、対応の優先順位に生かす）。小分類の文はcsf.toolsの掲載で確認（https://csf.tools/reference/nist-cybersecurity-framework/v2-0/id/id-ra/、2026年12月10日確認）</li>
+            <li>「ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — Information security management systems — Requirements」（ISO/IEC、2022年10月、https://www.iso.org/standard/27001）と「JIS Q 27001:2023」（日本規格協会。追補1は2025年）：6.1.2でリスク所有者を特定すること、6.1.3でリスク対応の計画についてリスク所有者の承認を得て、残留しているリスクの受容を得ること（規格の解説と日本規格協会の案内の検索結果で確認）</li>
+            <li>図31-3、表31-19は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch31-06.html"><small>PREV</small>31.6 リスク登録簿</a>
+          <a class="next" href="ch31-08.html"><small>NEXT</small>31.8 リスク所有者</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

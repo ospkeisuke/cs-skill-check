@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30.2 レッドチーム演習 | 第30章 レッドチーム・ブルーチーム・パープルチーム | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="レッドチーム演習の意味と、ペネトレーションテストとの違い（確かめたいこと、知る人、期間、成果）、本番の環境で手口を無害に再現する考え方、Rules of Engagementに加える決めごと（見分け、社外への連絡の前の確認、やめ方）を学び、あおば商事の演習の決めごとを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">30.2 レッドチーム演習</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">SECTION 30.2</span>
+        </div>
+        <h1 class="article-hero__title">レッドチーム演習</h1>
+        <p class="article-hero__lead">ペネトレーションテストは、決めた目的に弱点をつないで届くかを確かめました。レッドチーム演習は、同じように攻撃者の手口をたどりながら、守る側が気付き、対応できるかまでを確かめます。この節では、ペネトレーションテストとの違いと、本番の環境で安全に行うための決めごとを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">レッドチーム演習とは</a></li>
+            <li><a href="#diff">ペネトレーションテストとの違い</a></li>
+            <li><a href="#safe">本番で、無害に再現する</a></li>
+            <li><a href="#rules">Rules of Engagementに加える決めごと</a></li>
+            <li><a href="#aoba">あおば商事の演習の決めごと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">レッドチーム演習とは</h2></div>
+        <div class="article-content">
+          <p><strong>レッドチーム演習</strong>（red team exercise）は、現実に近い条件で、攻撃者が組織の業務を損なおうとする試みを再現し、組織とシステムの守りの力を全体として評価する演習です。NISTのSP 800-53 Rev. 5は、管理策CA-8(2)で、レッドチーム演習を、ペネトレーションテストの目的を広げて、組織が実際に守りを働かせられるかまで確かめるものと説明しています。</p>
+          <p>SP 800-53は、レッドチーム演習には技術を使う攻撃のほかに、メールや電話などで人に働きかける手口も含まれうるとし、結果を、教育や訓練の改善と、管理策が実際に効いているかの評価に使えるとしています。この本では、人をだます手口は、社員を試すことになるため、フィッシング訓練として第36章で扱います。</p>
+          <p>金融の分野では、脅威の情報をもとに会社ごとにシナリオを作って行うテストを、<strong>脅威ベースのペネトレーションテスト</strong>（Threat-Led Penetration Testing、TLPT）と呼びます。金融庁は、2018年5月に諸外国のTLPTについての報告書を公表し、技術だけでなく、人や組織、手順も含めて対応の態勢を高めることが大切だとしています。欧州のTIBER-EUも、この形の枠組みです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="diff" aria-labelledby="h-diff">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-diff">ペネトレーションテストとの違い</h2></div>
+        <div class="article-content">
+          <p>レッドチーム演習とペネトレーションテストは、どちらも攻撃者の立場で道をたどります。違うのは、主に確かめたいことです。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-3　ペネトレーションテストとレッドチーム演習の違い</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">ペネトレーションテスト（第29章）</th><th scope="col">レッドチーム演習</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめたいこと</th><td>決めた目的に、弱点をつないで届くか</td><td>守る側が、気付き、判断し、対応できるか</td></tr>
+          <tr><th scope="row">守る側が知っているか</th><td>多くは前もって知らせる（29.3）</td><td>ごく一部（ホワイトチーム）だけが知る</td></tr>
+          <tr><th scope="row">進め方</th><td>見つけた道を、時間内にできるだけ深く確かめる</td><td>決めたシナリオの手口を、気付かれにくい形も含めて再現する</td></tr>
+          <tr><th scope="row">期間</th><td>数日から数週間</td><td>数週間程度。夜間や休日を含めることもある</td></tr>
+          <tr><th scope="row">主な成果</th><td>通れた道と、止まった関所（表29-15）</td><td>手順ごとに、記録が残ったか、知らせが出たか、誰がいつ判断し、どう対応したか</td></tr>
+          </tbody></table></div>
+          <p>レッドチーム演習は、ペネトレーションテストの代わりではありません。<span class="marker">入口と道の弱さを確かめるのがペネトレーションテスト、気付きと対応の弱さを確かめるのがレッドチーム演習</span>です。第29章で道を直した後に、気付きと対応を確かめるのは、自然な順番です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="safe" aria-labelledby="h-safe">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safe">本番で、無害に再現する</h2></div>
+        <div class="article-content">
+          <p>気付きと対応を確かめるには、ふだん監視している本番の環境で行う必要があります。検証環境（第27章）では、本番の監視の記録も知らせも出ないからです。そこで、本番の環境で、<b>手口の形だけを、害のない形で再現する</b>ことが基本になります。</p>
+          <ul class="dot-list">
+          <li><b>害のない材料を使う</b>：実際のマルウェアや、壊す力のある道具は使わない。無害なプログラム、架空のデータ、演習のために作ったファイルで、検知の条件に当たる振る舞いだけを起こす（27.5）</li>
+          <li><b>演習用の足場を用意する</b>：社員の本物の端末やアカウントは使わない。会社の端末として登録した演習用の端末と、演習の期間だけ有効な架空の社員のアカウントを、ホワイトチームが用意する</li>
+          <li><b>守りを止めない</b>：EDRや記録を止める操作は、本物の守りに穴を開けるため行わない。守りを止める手口に気付けるかは、パープルの会で、知らせた上で確かめる（30.4）</li>
+          <li><b>壊さない、持ち出さない</b>：本物のデータを開かない、書き換えない、社外に送らない。業務を止める手法は使わない</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>レッドチーム演習は、会社が許可し、範囲とルールを文書で決め、承諾を得た事業者が行うものです。社員が、自分の判断で会社のシステムに対して手口を試すことは、演習ではありません。SaaSなど自社が管理しないものは、その事業者の決まりの範囲でしか扱えません（28.2、29.3）。法令に関わる判断は、顧問の弁護士に確かめます（第33章）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">Rules of Engagementに加える決めごと</h2></div>
+        <div class="article-content">
+          <p>演習のルールは、第29章のRules of Engagement（表29-6）を土台にします。知らせずに行う演習では、次の決めごとを加えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-4　知らせずに行う演習で加える決めごと</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めること</th><th scope="col">決めないと起こりうること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">知る人</th><td>ホワイトチームの名前。それ以外には知らせない</td><td>話が広がり、気付きと対応が確かめられない</td></tr>
+          <tr><th scope="row">見分け</th><td>ブルーが本物か迷ったときに、ホワイトが演習かどうかを確かめる方法</td><td>本物の攻撃を「演習だろう」と見過ごす。または演習を本物として扱い続ける</td></tr>
+          <tr><th scope="row">社外への連絡の前の確認</th><td>取引先、警察、個人情報保護委員会などへ連絡する前に、ホワイトの責任者が確かめる</td><td>演習なのに、社外に被害の連絡が届く</td></tr>
+          <tr><th scope="row">ブルーの対応の扱い</th><td>隔離やアカウントの停止は止めずに行わせる。演習用の足場が隔離されたら、その手順はそこで終わる</td><td>演習を続けるために守りの動きを止め、本当の力が測れない</td></tr>
+          <tr><th scope="row">記録</th><td>レッドは手順ごとに時刻と送り元を残す（29.10）。ブルーはふだんどおりに記録する</td><td>後で突き合わせられない</td></tr>
+          <tr><th scope="row">終わり方</th><td>決めた手順を終えたとき、足場が封じ込められたとき、本物のインシデントのときに、ホワイトが終わりを告げる。作ったものを戻す（29.11）</td><td>ブルーが対応を続け、業務に負担が残る</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の演習の決めごと</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">本番で、知らせずに、無害に</p>
+          <p>ホワイトチームは、第29章のRoEを土台に、演習の決めごとを作りました。社長が計画を承認し、総務部長と診断事業者が署名しました。相談先とは、監視の契約に演習の取り決めを書き加えました。</p>
+          <div class="table-wrap"><table>
+          <caption>表30-5　あおば商事のレッドチーム演習の主な決めごと</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">目的</th><td>二つのシナリオ（30.5）で、記録・知らせ・見極め・連絡・封じ込めが働くかを確かめる</td></tr>
+          <tr><th scope="row">期間</th><td>翌月の2週間。平日の昼と夜間をそれぞれ1回以上含める。日時はホワイトチームだけが知る</td></tr>
+          <tr><th scope="row">足場</th><td>端末管理の仕組みとEDRに登録した演習用の端末1台（名前はふつうの社員の端末と同じ形）と、演習の期間だけ有効な架空の社員のアカウント2つ。端末は営業所の会議室で事業者の担当者が操作する（営業所の所長には、総務部長の依頼の作業とだけ伝える）</td></tr>
+          <tr><th scope="row">材料</th><td>無害なプログラムと、架空のデータ（27.8の作り方）だけ。本物のマルウェア、本物のデータ、守りを止める操作、業務を止める操作、社員をだます手口は使わない</td></tr>
+          <tr><th scope="row">利用者への確認</th><td>ブルーが演習用のアカウントの「本人」に電話で確かめるときは、総務部長が受け、覚えがないと答える</td></tr>
+          <tr><th scope="row">見分けと社外への連絡</th><td>相談先のSOCの管理者が、知らせの送り元を演習の記録と照らす。社外への連絡の前には、総務部長が確かめる</td></tr>
+          <tr><th scope="row">止める</th><td>業務への影響、本物のインシデント、範囲の外への到達の疑いのときは、ホワイトの誰からでも止める</td></tr>
+          <tr><th scope="row">後始末</th><td>終わった日に、演習用のアカウントを止め、端末を回収し、作った登録とファイルの一覧で戻したことを確かめる（29.11）</td></tr>
+          </tbody></table></div>
+          <p>総務部長は、演習の期間中に本物のインシデントが起きたら、すぐに演習を止め、手引き（24.3）どおりに対応すると、相談先の管理者と確かめ合いました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>レッドチーム演習は、現実に近い条件で攻撃者の試みを再現し、守る側が気付き、判断し、対応できるかまで確かめる演習</li>
+            <li>ペネトレーションテストは入口と道の弱さを、レッドチーム演習は気付きと対応の弱さを確かめる。道を直した後に行うのが自然な順番</li>
+            <li>気付きを確かめるため本番で行い、手口の形だけを、害のない材料と演習用の足場で再現する。守りを止める操作や本物のデータは使わない</li>
+            <li>RoEに、知る人、見分け、社外への連絡の前の確認、ブルーの対応の扱い、記録、終わり方を加える</li>
+            <li>人をだます手口は社員を試すことになるため、この本では第36章のフィッシング訓練で扱う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>レッドチーム演習<small>red team exercise</small></dt><dd>現実に近い条件で攻撃者の試みを再現し、組織の守りの力を全体として評価する演習。</dd></div>
+            <div class="terms__item"><dt>脅威ベースのペネトレーションテスト<small>Threat-Led Penetration Testing（TLPT）</small></dt><dd>脅威の情報をもとに会社ごとのシナリオを作り、人・組織・手順も含めて対応の態勢を確かめるテスト。金融の分野で使われる。<span class="terms__ref">→ 30.5を参照</span></dd></div>
+            <div class="terms__item"><dt>無害な再現<small>benign emulation</small></dt><dd>実際のマルウェアや壊す道具を使わず、検知の条件に当たる振る舞いだけを、害のない材料で起こすこと。<span class="terms__ref">→ 第27章を参照</span></dd></div>
+            <div class="terms__item"><dt>演習用の足場<small>exercise foothold</small></dt><dd>社員の本物の端末やアカウントの代わりに、ホワイトチームが用意する演習用の端末と架空のアカウント。</dd></div>
+            <div class="terms__item"><dt>社外への連絡の前の確認<small>pre-notification check</small></dt><dd>演習を本物と取り違えて社外に連絡しないよう、連絡の前にホワイトの責任者が確かめる取り決め。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">レッドチーム演習で主に確かめたいこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>守る側が、気付き、判断し、対応できるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>弱点の件数を、去年より減らせたか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>道具の性能</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　入口と道の弱さはペネトレーションテスト、気付きと対応の弱さはレッドチーム演習で確かめます。<a href="#diff">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">守る側の気付きを確かめるレッドチーム演習は、本番の監視に影響しないよう、検証環境の中だけで行うのが基本である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　検証環境では本番の記録も知らせも出ません。本番で、手口の形だけを無害に再現します。<a href="#safe">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本番で行うレッドチーム演習で、使ってよいものとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>実際のマルウェアの検体</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>社員がふだん使っている本物のアカウント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>演習用の端末と架空のアカウント、無害なプログラムと架空のデータ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ホワイトチームが演習用の足場と害のない材料を用意します。<a href="#safe">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">知らせずに行う演習の最中、ブルーチームが「取引先に被害を知らせるべきだ」と判断しました。決めておくべき取り決めとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ブルーにそのまま連絡させ、後で取引先に謝る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社外へ連絡する前に、ホワイトの責任者が演習かどうかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>演習中は、社外への連絡を一切考えない決まりにしておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　社外への連絡の前の確認を決めておけば、本物のときの対応も妨げません。<a href="#rules">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の演習で、ブルーが演習用のアカウントの「本人」に電話で確かめたとき、どうすることにしましたか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ホワイトの総務部長が受け、覚えがないと答える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>事業者の担当者が受け、演習だと伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>誰も出ないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　ブルーがふだんどおりの確かめを最後まで行えるようにします。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ペネトレーションテストのRoE：<a href="ch29-03.html">29.3 Rules of Engagement</a></li>
+              <li>無害な試しの材料と架空のデータ：<a href="ch27-05.html">27.5 攻撃対象環境の準備</a>、<a href="ch27-08.html">27.8 実験データの取り扱い</a></li>
+              <li>フィッシング訓練：第36章「セキュリティ教育と組織文化」</li>
+              <li>許可と法令：第33章「法令・規格・コンプライアンス」</li>
+            </ul>
+            <p>レッドチームが手口を再現するとき、ブルーチームは何を見て、どう動くのでしょうか。次の節では、ブルーチームによる検知と対応を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations」（NIST、2020年9月、2020年12月10日までの更新を含む。管理策の文はカタログRelease 5.2.0）のCA-8(2) Red Team Exercises（csf.toolsの掲載で確認、https://csf.tools/reference/nist-sp-800-53/r5/ca/ca-8/ca-8-2/、2026年12月10日確認）：ペネトレーションテストの目的を広げ、守りを働かせる力まで確かめること、技術の攻撃と人への働きかけ、結果を訓練と管理策の評価に使えること</li>
+            <li>「red team exercise」（NIST CSRC Glossary、出典はSP 800-53 Rev. 5ほか、https://csrc.nist.gov/glossary/term/red_team_exercise、2026年12月10日確認）</li>
+            <li>「諸外国の『脅威ベースのペネトレーションテスト（TLPT）』に関する報告書の公表について」（金融庁、平成30年5月16日、https://www.fsa.go.jp/common/about/research/20180516.html、2026年12月10日確認）：会社ごとの脅威分析とシナリオに基づくTLPT、人・組織・プロセスを含めた態勢の向上</li>
+            <li>「What is TIBER-EU?」（European Central Bank、https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html、2026年12月10日確認）：脅威インテリジェンスに基づくレッドチームのテストの枠組みであること、ブルーチームが前もって知らないこと</li>
+            <li>表30-3〜表30-5は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-01.html"><small>PREV</small>30.1 各チームの役割</a>
+          <a class="next" href="ch30-03.html"><small>NEXT</small>30.3 ブルーチームによる検知と対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="盗聴と中間者攻撃、IPアドレスの偽装、DNSを狙う攻撃、DoS・DDoS攻撃、ポートスキャン、パスワード攻撃、セッションハイジャック、無線LANへの攻撃、VPNを狙う攻撃、侵入後の横展開を、第3章で学んだ通信の仕組みと結びつけて学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+            <li aria-current="page">第11章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第3部 サイバー攻撃の仕組み</span>
+          <span class="ch-hero__chapter">CHAPTER 11</span>
+        </div>
+        <h1 class="ch-hero__title">ネットワーク攻撃</h1>
+        <p class="ch-hero__lead">第10章では、端末に入り込むマルウェアを学びました。この章では、ネットワークを通じて行われる攻撃を学びます。通信の通り道で読み取る、送り主や名前の答えを偽る、大量の通信で止める、入口を探して鍵を破る、ログインの後を横取りする、入った後に広がる。それぞれの攻撃を、第3章で学んだ通信の仕組みのどこを突くものかと結びつけて整理し、止める仕組みと気付く仕組みを確かめます。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>週末に届いた、数千回のログイン</h2>
+          <p>月曜日の朝、あおば商事の情報システム担当者は、毎月のVPN装置の確認の作業で、ログインの記録を開きました。土曜日と日曜日の二日間に、海外のIPアドレスから、ログインの失敗が数千件記録されていました。試されたアカウント名は数百種類あり、社員のメールアドレスの@より前の部分と同じ形の名前や、すでに止めた退職者の名前も含まれていました。成功したログインはなく、通知はログインに成功したときだけ届く設定だったため、担当者は週末の間、何も知りませんでした。</p>
+          <p>報告を聞いた社長は言いました。「多要素認証があるから、入られなかったんだよね。それなら、何もしなくていいんじゃないかな。それにしても、ネットワークの攻撃というのは、通信を盗み見るようなものだと思っていたよ」。担当者は、入口で止まったことと、安全であることは同じなのか、うまく説明できませんでした。</p>
+          <p class="question"><small>この章の問い</small>ネットワークを通じた攻撃は、通信の仕組みのどこを突き、何を手に入れようとするのでしょうか。入口で攻撃を止められたとき、ほかに何を確かめておけばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>盗聴、中間者攻撃、IPアドレスの偽装、DNSを狙う攻撃が、通信の仕組みのどこを突くのかを説明できる</li>
+            <li>DoS・DDoS攻撃の種類と反射・増幅の仕組みを説明し、止まることを前提にした備えを挙げられる</li>
+            <li>ポートスキャンとパスワード攻撃の手口を区別し、記録の傾向から攻撃の種類を見分ける考え方を説明できる</li>
+            <li>セッションハイジャック、無線LANへの攻撃、VPN装置を狙う攻撃で、多要素認証だけでは守れない理由を説明できる</li>
+            <li>侵入した後の横展開の流れと、広がりを止める仕組み、気付く仕組みを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch03-05.html">第3章 3.5 MACアドレスとARP</a></li>
+              <li><a href="ch03-08.html">第3章 3.8 DNSの仕組み</a></li>
+              <li><a href="ch03-12.html">第3章 3.12 VPNの基本</a></li>
+              <li><a href="ch04-04.html">第4章 4.4 Cookieとセッション</a></li>
+              <li><a href="ch05-05.html">第5章 5.5 多要素認証</a></li>
+              <li><a href="ch08-09.html">第8章 8.9 TLSとHTTPS</a></li>
+              <li><a href="ch09-08.html">第9章 9.8 サイバーキルチェーン</a></li>
+              <li><a href="ch10-07.html">第10章 10.7 ボットネット</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch11-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">盗聴と中間者攻撃</span><span class="lesson__desc">攻撃者が通信の間に入り込む方法と、暗号化と証明書の確認が最後の守りになる理由を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">IPアドレスの偽装</span><span class="lesson__desc">送り主のIPアドレスを偽る仕組みと限界、ログに残ったIPアドレスの読み方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">DNSを狙う攻撃</span><span class="lesson__desc">キャッシュポイズニングやルーターの設定の書き換えなど、名前の答えをすり替える攻撃と備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">DoS・DDoS攻撃</span><span class="lesson__desc">サービスを止める攻撃の種類と、反射と増幅の仕組み、止まることを前提にした備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ポートスキャン</span><span class="lesson__desc">攻撃者が入口を探す方法と、公開した機器が絶えず調べられている現状、守る側がすることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">パスワード攻撃</span><span class="lesson__desc">パスワードスプレーなどの手口と、記録の傾向による見分け方、多要素認証をすり抜ける手口を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">セッションハイジャック</span><span class="lesson__desc">ログインした後のセッションが盗まれる経路と、多要素認証では防げない理由、セッションの守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">無線LANへの攻撃</span><span class="lesson__desc">偽アクセスポイントや接続の妨害などの攻撃と、WPA3を基本にした会社の無線LANの守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">VPNを狙う攻撃</span><span class="lesson__desc">VPN装置を狙う攻撃の道筋と、更新の後の侵害の確認を含む、VPN装置の運用を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch11-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">ネットワーク侵入後の横展開</span><span class="lesson__desc">入り込んだ攻撃者が社内に広がる流れと、広がりを止める仕組み、気付く仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch11-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第11章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch10-summary.html"><small>PREV</small>第10章 章末</a>
+          <a class="next" href="ch11-01.html"><small>NEXT</small>11.1 盗聴と中間者攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

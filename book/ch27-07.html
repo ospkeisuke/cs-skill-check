@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.7 安全なツール管理 | 第27章 セキュリティ検証環境の構築 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="検証に使う道具そのものが持つリスク（仕込まれたマルウェア、偽の配布サイト、二重用途、古い版の脆弱性、ライセンス）と、公式の入手元、ハッシュ値と電子署名による確かめ、道具の台帳の項目、置き場所と受け渡しと廃棄の決まりを学び、あおば商事が道具の台帳を作った様子を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch27-index.html">第27章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch27-index.html">第27章 セキュリティ検証環境の構築</a></li>
+          <li aria-current="page">27.7 安全なツール管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第27章 セキュリティ検証環境の構築</span>
+          <span class="article-hero__no">SECTION 27.7</span>
+        </div>
+        <h1 class="article-hero__title">安全なツール管理</h1>
+        <p class="article-hero__lead">検証環境には、記録を集める道具、通信を見る道具、設定を確かめる道具など、さまざまな道具を持ち込みます。守るための道具も、ソフトウェアである以上、入手の道に罠があり、弱点があり、使い方を誤れば害になります。この節では、道具そのものを守りの対象として管理する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#risks">道具そのもののリスク</a></li>
+            <li><a href="#source">入手と確かめ</a></li>
+            <li><a href="#register">道具の台帳</a></li>
+            <li><a href="#keep">置き場所、受け渡し、廃棄</a></li>
+            <li><a href="#aoba">あおば商事の道具の台帳</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="risks" aria-labelledby="h-risks">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risks">道具そのもののリスク</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表27-16　検証に使う道具のリスク</caption>
+          <thead><tr><th scope="col">リスク</th><th scope="col">内容</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">道具に仕込まれたマルウェア</th><td>公開されたPoCの中に、悪意のある動きの兆候があるものが見つかっている。守る側の担当者を狙った罠もある</td><td>13.8</td></tr>
+          <tr><th scope="row">偽の配布サイト</th><td>検索の広告から、有名なソフトに似せたサイトに誘い込み、偽のプログラムを配る手口がある。第25章のインシデントの入口だった</td><td>25.1、26.11</td></tr>
+          <tr><th scope="row">二重用途</th><td>通信を見る道具や、ポートやサービスを確かめる道具は、守る側にも攻める側にも使える。対象と場所を誤れば、法令に触れたり、相手のシステムに害を与えたりする</td><td>3.7、11.5、27.9</td></tr>
+          <tr><th scope="row">古い版の脆弱性</th><td>解析や検証の道具にも脆弱性があり、更新しなければ、道具が攻撃の入口になる</td><td>13.1、第26章</td></tr>
+          <tr><th scope="row">ライセンスと利用の条件</th><td>無料で配られていても、業務での利用、改変、配布に条件があることがある</td><td>20.12</td></tr>
+          <tr><th scope="row">記録と情報の持ち出し</th><td>道具によっては、結果や使用の情報を、提供元のサーバーに送る</td><td>27.8</td></tr>
+          </tbody></table></div>
+          <p>どのリスクも、<span class="marker">「守るための道具だから安全」とは言えない</span>ことを示しています。20.12で学んだオープンソースのソフトウェアの選び方と、21.11で学んだソフトウェアのサプライチェーンの考え方は、検証の道具にもそのまま当てはまります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="source" aria-labelledby="h-source">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-source">入手と確かめ</h2></div>
+        <div class="article-content">
+          <ol class="steps">
+          <li><div><b>公式の入手元を確かめる</b><span>提供元の公式のWebサイトや、提供元が案内するリポジトリから入手します。検索の結果の広告や、まとめのサイト、個人のブログの配布の場所は使いません。入手元のURLは、提供元の公式の文書と照らします。</span></div></li>
+          <li><div><b>ハッシュ値を照らす</b><span>提供元がハッシュ値を公開していれば、入手したファイルのハッシュ値を計算して照らします（8.5）。WindowsのPowerShellでは、Get-FileHashで計算できます（初めの設定はSHA-256）。</span></div></li>
+          <li><div><b>電子署名を確かめる</b><span>署名があれば、署名が有効で、署名した者が提供元であることを確かめます（21.9）。Get-AuthenticodeSignatureで、署名の状態と署名した者を表示できます。署名は、改ざんされていないことと、誰が署名したかを示すもので、安全であることの証明ではありません（26.4）。</span></div></li>
+          <li><div><b>版と評判以外の情報も見る</b><span>最新の版か、更新が続いているか、既知の脆弱性がないかを確かめます。利用者が多いことや、評価の数が多いことは、安全の保証になりません。</span></div></li>
+          <li><div><b>台帳に書き、承認を得る</b><span>入手元、版、ハッシュ値、確かめた結果を台帳に書き、決めた人の承認を得てから、検証環境に入れます。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="register" aria-labelledby="h-register">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-register">道具の台帳</h2></div>
+        <div class="article-content">
+          <p>検証環境に入れる道具は、台帳で管理します。10.3の「会社で使ってよいソフトの一覧」の、検証環境の版です。</p>
+          <div class="table-wrap"><table>
+          <caption>表27-17　道具の台帳の項目の例</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">書くこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">番号と名前</th><td>T-01のような番号、道具の名前</td></tr>
+          <tr><th scope="row">目的</th><td>何を確かめるために使うか。どの検証の記録票で使ったか</td></tr>
+          <tr><th scope="row">版と入手元</th><td>版、入手したURL、入手した日</td></tr>
+          <tr><th scope="row">確かめた結果</th><td>ハッシュ値（SHA-256）と照らした結果、署名の状態と署名した者</td></tr>
+          <tr><th scope="row">ライセンス</th><td>業務での利用の条件</td></tr>
+          <tr><th scope="row">置き場所と使う人</th><td>入れた仮想マシン、使ってよい人</td></tr>
+          <tr><th scope="row">外への通信</th><td>結果や使用の情報を外に送るか、その設定</td></tr>
+          <tr><th scope="row">承認と見直し</th><td>承認した人と日、次に見直す日（更新を確かめる日）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keep" aria-labelledby="h-keep">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keep">置き場所、受け渡し、廃棄</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>置き場所を検証環境に限る</b>：検証の道具は、検証環境の中だけに置きます。会社の端末は、会社で使ってよいソフトの一覧（10.3）と許可リスト（14.4）で、一覧にないソフトを動かせない設定です。二重用途の道具を会社の端末に入れません</li>
+          <li><b>受け渡しの道を一つに決める</b>：ホストで確かめた道具を仮想マシンに入れる道を、一つに決めます（26.2）。たとえば、受け渡し用の仮想のディスクに入れて仮想マシンにつなぎ、入れ終わったら外します。クリップボードや、書き込みを許したフォルダーの共有は使いません（27.2）</li>
+          <li><b>更新を続ける</b>：台帳の見直しの日に、新しい版と脆弱性の情報を確かめます。更新したら、入手と確かめの手順をやり直し、基準の状態を作り直します（27.3）</li>
+          <li><b>要らなくなったら消す</b>：使わなくなった道具は、検証環境から消し、台帳に消した日を書きます。置いたままの道具は、古い版のまま残ります</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>攻撃に使える道具の使い方を学ぶことと、それを使ってよいことは、別のことです。学んだ道具を、自分が管理していない、または許可を得ていない機器やネットワークに向けて使ってはいけません（9.10）。会社の端末で、インターネットから入手したPoCや攻撃用のコード、マルウェアの検体を扱わないでください（13.8、表26-7）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">あおば商事の道具の台帳</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">入手元のわからない道具は、すべて入れ直さない</p>
+          <p>以前の予備のパソコンには、担当者が少しずつ入れた道具がありました。担当者が相談先と一つずつ見ると、そのうちのいくつかは、個人のブログの配布の場所から入手したもので、提供元の公式の版とハッシュ値が一致するかを確かめられませんでした。一つは、検索の広告から開いたサイトで入手したものでした。相談先がそのファイルのハッシュ値を確かめると、提供元の公式の版とは一致せず、ほかの手がかりから無害とも言えませんでした。</p>
+          <p>担当者は、ホストを作り直すときに、入手元のわからない道具を一つも入れ直さないことにしました。偽の配布サイトのファイルは、相談先と決めた方法で渡し（表26-7）、予備のパソコンが社員の端末の区画にあった間のEDRとDNSの記録を相談先が確かめ、怪しい動きは見つかりませんでした。担当者は、この件をインシデントの重さ「低」（表24-3）として記録し、「第25章の社員と同じ道を、自分も通りかけていた」と振り返りました。</p>
+          <p>新しい道具の台帳（表27-17）には、Sysmonなど、検証の目的に要る道具だけを、公式の入手元、版、SHA-256のハッシュ値、署名の状態とともに書き、相談先が確かめてから、総務部長が承認しました。台帳に加えるたびに、同じ手順を踏みます。診断の道具は、第28章で診断事業者が使うものとし、あおば商事の検証環境には入れないことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>検証の道具も、仕込まれたマルウェア、偽の配布サイト、二重用途、古い版の脆弱性、ライセンス、情報の持ち出しのリスクを持つ。守るための道具だから安全とは言えない</li>
+            <li>公式の入手元から入手し、ハッシュ値と電子署名を確かめ、版と更新の状況を見て、台帳に書いて承認を得てから入れる</li>
+            <li>道具の台帳には、目的、版と入手元、確かめた結果、ライセンス、置き場所と使う人、外への通信、承認と見直しを書く</li>
+            <li>道具は検証環境の中だけに置き、受け渡しの道を一つに決め、更新を続け、要らなくなったら消す</li>
+            <li>道具の使い方を学ぶことと、使ってよいことは別で、管理していない機器に向けて使わない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>二重用途の道具<small>dual-use tool</small></dt><dd>守る側にも攻める側にも使える道具。対象と場所を誤れば、法令に触れたり害を与えたりする。<span class="terms__ref">→ 第33章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>道具の台帳<small>tool register</small></dt><dd>検証環境に入れる道具の目的、版と入手元、ハッシュ値と署名の確かめ、ライセンス、使う人、承認と見直しを書いた一覧。</dd></div>
+            <div class="terms__item"><dt>公式の入手元<small>official source</small></dt><dd>提供元の公式のWebサイトや、提供元が案内するリポジトリ。検索の広告やまとめのサイトは使わない。</dd></div>
+            <div class="terms__item"><dt>受け渡しの道<small>transfer path</small></dt><dd>ホストと仮想マシンの間で道具やデータを出し入れする、決めた一つの方法。ふだんは閉じる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検証の道具の入手として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>検索の結果のいちばん上に出た広告のサイトから入手する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>提供元の公式の入手元から入手し、公開されたハッシュ値と電子署名を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>利用者の評価の数が多いまとめのサイトから入手する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　偽の配布サイトに誘い込む手口があります。評判や評価の数は、安全の保証になりません。<a href="#source">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">道具に有効な電子署名があり、署名した者が提供元であれば、その道具は安全であると判断できる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　署名が示すのは、改ざんされていないことと、誰が署名したかです。安全であることの証明ではありません（26.4）。<a href="#source">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">道具の台帳の項目として、表27-17に含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>結果や使用の情報を外に送るか、その設定</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ハッシュ値と照らした結果、署名の状態</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>道具を使って調べた他社のシステムの一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　道具を他社のシステムに向けて使うことは、そもそも行いません（27.9）。<a href="#register">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">検証環境で使っている道具の新しい版が出て、古い版に脆弱性があると公表されました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>公式の入手元から新しい版を入手し、ハッシュ値と署名を確かめて台帳を更新し、基準の状態を作り直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>検証環境はインターネットにつながないので、古い版のまま使い続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>新しい版を、会社の端末で先に試してから検証環境に入れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　古い版の道具は、検証環境の中の弱点になります。更新のときも、入手と確かめの手順をやり直します。<a href="#keep">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者が、以前の予備のパソコンの道具について決めたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>よく使っていた道具は、入手元がわからなくても、そのまま新しいホストに入れ直した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>入手元のわからない道具を一つも入れ直さず、偽の配布サイトのファイルは相談先と決めた方法で渡した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>偽の配布サイトのファイルを、オンラインの検査サービスに上げて確かめた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　検体かもしれないファイルは、表26-7のとおり、担当者が開いたり外のサービスに上げたりしません。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ハッシュ値と電子署名：<a href="ch08-05.html">8.5 ハッシュ関数</a>、<a href="ch21-09.html">21.9 コード署名</a></li>
+              <li>オープンソースのソフトウェアの選び方：<a href="ch20-12.html">20.12 オープンソースソフトウェアの管理</a></li>
+              <li>PoCを扱うときの注意：<a href="ch13-08.html">13.8 PoCとエクスプロイト</a></li>
+              <li>診断の道具の使い方：第28章「脆弱性診断」</li>
+            </ul>
+            <p>道具と同じく、検証環境に持ち込むデータも管理の対象です。次の節では、実験データの取り扱いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Get-FileHash」（Microsoft Learn、2025年3月24日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash）：初めの設定でSHA-256を使うこと。第26章の章末で参照した資料</li>
+            <li>「Get-AuthenticodeSignature」（Microsoft Learn、2026年6月15日更新、https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodesignature）：署名の状態と署名した者を表示すること。第26章の章末で参照した資料</li>
+            <li>PoCに悪意のある動きの兆候があったとする研究と、検索の広告の偽のサイトの手口は、13.8と第25章で参照した資料によります。</li>
+            <li>表27-16と表27-17は、この本で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch27-06.html"><small>PREV</small>27.6 ログ収集環境の準備</a>
+          <a class="next" href="ch27-08.html"><small>NEXT</small>27.8 実験データの取り扱い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13.5 ゼロデイ脆弱性 | 第13章 脆弱性とエクスプロイト | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="修正が公開される前から悪用されるゼロデイ脆弱性の意味と、Nデイ脆弱性との違い、Google Threat Intelligence Groupの2025年の分析に見る狙われる製品の傾向、修正がない間に、届く範囲を絞り、回避策を当て、広がりを抑え、気付き、修正の後に侵害を確かめる備え方を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch13-index.html">第13章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch13-index.html">第13章 脆弱性とエクスプロイト</a></li>
+          <li aria-current="page">13.5 ゼロデイ脆弱性</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第13章 脆弱性とエクスプロイト</span>
+          <span class="article-hero__no">SECTION 13.5</span>
+        </div>
+        <h1 class="article-hero__title">ゼロデイ脆弱性</h1>
+        <p class="article-hero__lead">11.9では、VPN装置の脆弱性が、公表される前から国内で悪用されていた例を学びました。このように、守る側が修正を当てる準備の日数がない状態で悪用される脆弱性を、ゼロデイ脆弱性と呼びます。この節では、ゼロデイ脆弱性の意味と、どんな製品が狙われているかを確かめ、修正がない間に守る側にできることを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ゼロデイ脆弱性とは</a></li>
+            <li><a href="#trend">どんな製品が狙われているか</a></li>
+            <li><a href="#defend">修正がない間に、できること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ゼロデイ脆弱性とは</h2></div>
+        <div class="article-content">
+          <p><strong>ゼロデイ脆弱性</strong>は、修正の方法が公開される前から悪用されている脆弱性です。修正が出てから「0日目」、つまり<span class="marker">守る側が準備できる日数がゼロ</span>の状態で攻撃される、という意味から、この名前が付いています。ゼロデイ脆弱性を突く攻撃は<b>ゼロデイ攻撃</b>と呼ばれます。NISTの用語集は、ゼロデイ攻撃を、それまで知られていなかったハードウェア、ファームウェア、ソフトウェアの脆弱性を突く攻撃、と定義しています。</p>
+          <p>修正が出た後に悪用されるNデイ脆弱性（13.4）とは、守る側にできることが違います。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-7　ゼロデイ脆弱性とNデイ脆弱性</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">ゼロデイ脆弱性</th><th scope="col">Nデイ脆弱性</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">悪用が始まる時期</th><td>修正が公開される前</td><td>修正が公開された後</td></tr>
+          <tr><th scope="row">修正を当てれば防げるか</th><td>修正が出るまでは防げない。出た時点で、すでに入られていることがある</td><td>当てれば防げる。当てるまでの日数が狙われる期間になる</td></tr>
+          <tr><th scope="row">守る側の主な手段</th><td>届く範囲を絞る、回避策、広がりを抑える、気付く、修正の後の侵害の確認</td><td>早く当てる。当てる前に入られていないかを確かめる</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch13/ch13-05-zero-day.png">
+          <figcaption><span>図13-3</span>守る側の地図に載っていない扉</figcaption>
+          <div class="figure__ph" role="img" aria-label="塀に囲まれた建物の前で、警備員が建物の扉と窓の一覧の地図を持って見回っている。地図に描かれた扉と窓には、すべて鍵がかかっている。建物の裏側の壁には、地図に描かれていない小さな扉があり、そこから人影が中に入ろうとしている。警備員はその扉に気付いていない。建物の中には、人の出入りを記録する装置が置かれている。"><span class="en">IMAGE</span>画像準備中：ch13-05-zero-day.png</div>
+          <p class="figure__note">ゼロデイ脆弱性は、守る側の地図に載っていない扉です。その扉に鍵をかけること（修正）はまだできませんが、塀の外から近づける範囲を絞り、中で広がれないようにし、出入りの記録で気付くことはできます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="trend" aria-labelledby="h-trend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-trend">どんな製品が狙われているか</h2></div>
+        <div class="article-content">
+          <p>Google Threat Intelligence Group（GTIG）は、2025年に実際に悪用され、ゼロデイとして追跡した脆弱性が90件だったと報告しています。2023年の100件より少なく、2024年の78件より多く、過去4年は60件から100件の間で推移しています。</p>
+          <ul class="dot-list">
+          <li>企業向けの製品に影響するものが43件（48%）で、件数も割合も過去最高だった</li>
+          <li>セキュリティの機器やネットワークの機器など、会社の境目に置く<b>エッジデバイス</b>が、侵入の入口として狙われ続けている</li>
+          <li>スマートフォンなどのモバイルのゼロデイは15件で、いくつもの脆弱性を組み合わせて使う例が多い（13.8）</li>
+          <li>金銭目的の攻撃グループによるとされたものは9件だった</li>
+          </ul>
+          <p>ゼロデイ脆弱性は、見つけるのにも、攻撃に使える形にするのにも、手間と費用がかかります。GTIGの報告でも、使った者がわかったもののうち、国家の支援を受けるとされるスパイ活動のグループや、監視のための商用のスパイウェアを作る業者によるものが中心です。そのため、すべての会社が日常的にゼロデイ攻撃を受けるわけではありません。しかし、<span class="marker">VPN装置のように、多くの会社が同じ製品をインターネットに向けて置いている機器は、一つのゼロデイ脆弱性で多くの会社が一度に狙われる</span>ことがあります。11.9の例がそれにあたります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">修正がない間に、できること</h2></div>
+        <div class="article-content">
+          <p>ゼロデイ脆弱性は、修正が出るまで直せません。しかし、図13-1のほかの段の条件を崩すことはできます。</p>
+          <div class="table-wrap"><table>
+          <caption>表13-8　修正がない間に、守る側ができること</caption>
+          <thead><tr><th scope="col">手段</th><th scope="col">内容</th><th scope="col">関連する節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">減らす</th><td>使っていない機器、機能、公開を止める。なくしたものは狙われない</td><td>9.7、13.3</td></tr>
+          <tr><th scope="row">届く範囲を絞る</th><td>管理の画面を公開しない。接続できる国や相手を絞る</td><td>11.2、11.5、第15章</td></tr>
+          <tr><th scope="row">回避策を当てる</th><td>提供元が示す、特定の機能を止める、設定を変えるなどの回避策を、修正が出るまでの間に当てる</td><td>13.7、13.9</td></tr>
+          <tr><th scope="row">広がりを抑える</th><td>入られても、届く範囲と権限が業務に必要な分だけになっているようにする</td><td>11.10、第14章、第15章</td></tr>
+          <tr><th scope="row">気付く</th><td>機器の外に記録を残し、いつもと違う動きを知らせる。端末の動きを見張る仕組み</td><td>10.8、第14章、第23章</td></tr>
+          <tr><th scope="row">修正の後に確かめる</th><td>修正を当てたら、それまでに入られていないかを、提供元の手順などで確かめる</td><td>11.9、第24章</td></tr>
+          <tr><th scope="row">情報を受け取る</th><td>提供元とJPCERT/CCの知らせを、すぐ受け取って判断できるようにする</td><td>13.7</td></tr>
+          </tbody></table></div>
+          <p>これらは、ゼロデイ脆弱性のためだけの対策ではありません。<span class="marker">特定の脆弱性によらない守りを普段から重ねておくこと</span>が、ゼロデイ脆弱性への備えにもなります。13.4で学んだ未知の脆弱性への備えと同じ考え方です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ゼロデイ攻撃は修正がないので防げない。だから、対策をしても意味がない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>修正は当てられなくても、届く範囲を絞る、回避策を当てる、入られても広がらないようにする、気付く、という手は打てます。また、ゼロデイ脆弱性は、修正が出た後も、当てていない相手に対して使われ続けることがあります。修正が出たら早く当て、侵害を確かめることが大切です。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">修正が出る前の手順を、先に決めておく</p>
+          <p>情報システム担当者は、11.9で結んだ導入業者との取り決めを見直しました。取り決めは、悪用が確認された脆弱性の修正を「数日以内に当てる」というものでした。しかし、修正がまだ出ていない段階で、悪用の知らせが届いた場合に何をするかは、決まっていませんでした。</p>
+          <p>担当者は、導入業者と相談して、修正が出る前の手順を加えました。提供元が回避策を示した場合は、その日のうちに導入業者が当てること。VPN装置の管理の画面が社内からしか開けないこと（11.5）と、国外からの接続の状態（11.2）を、あらためて確かめること。VPN装置のログインと設定の変更の記録に、いつもと違う動きがないかを確かめること。装置の表示だけを信じず、提供元が示す確認の方法も使うこと（10.8）。疑わしい点があれば、相談先のセキュリティ会社に連絡すること。修正が出たら、取り決めどおり数日以内に当て、提供元の確認の手順を行うことです。</p>
+          <p>担当者は、この手順を1枚の紙にまとめ、導入業者と相談先の連絡先を書いて、VPN装置の項目と一緒に一覧（13.1）に付けました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ゼロデイ脆弱性は、修正の方法が公開される前から悪用されている脆弱性で、守る側が準備できる日数がゼロの状態で攻撃される</li>
+            <li>GTIGの分析では、2025年のゼロデイは90件で、企業向けの製品が48%と過去最高だった。境目に置くエッジデバイスが狙われ続けている</li>
+            <li>多くの会社が同じ製品を置く機器では、一つのゼロデイ脆弱性で多くの会社が一度に狙われることがある</li>
+            <li>修正がない間も、減らす、届く範囲を絞る、回避策を当てる、広がりを抑える、気付く、修正の後に確かめる、という手が打てる</li>
+            <li>修正が出る前に何をするかを、委託先と先に決めておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ゼロデイ脆弱性<small>zero-day vulnerability</small></dt><dd>修正の方法が公開される前から悪用されている脆弱性。<span class="terms__ref">→ 第23章・第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ゼロデイ攻撃<small>zero-day attack</small></dt><dd>それまで知られていなかった脆弱性を突く攻撃。</dd></div>
+            <div class="terms__item"><dt>Nデイ脆弱性<small>n-day vulnerability</small></dt><dd>修正が公開された後に悪用される脆弱性。当てるまでの日数が狙われる期間になる。</dd></div>
+            <div class="terms__item"><dt>エッジデバイス<small>edge device</small></dt><dd>VPN装置やファイアウォールなど、会社のネットワークの境目に置く機器。インターネットから届くため狙われやすい。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>回避策<small>workaround</small></dt><dd>脆弱性そのものは直さないが、特定の機能を止めるなどして、悪用されたときの影響を抑える手段。<span class="terms__ref">→ 13.7で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">修正の方法が公開される前から悪用されている脆弱性を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>Nデイ脆弱性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ゼロデイ脆弱性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>設定ミス</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　守る側が準備できる日数がゼロの状態で攻撃される、という意味から名付けられています。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">GTIGの2025年の分析で、ゼロデイ脆弱性について報告されたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ゼロデイ脆弱性は、もう悪用されなくなった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>悪用されたのは、個人向けのゲームだけだった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>企業向けの製品に影響するものが48%で、エッジデバイスが入口として狙われ続けている</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　件数も割合も過去最高で、境目に置く機器が狙われています。<a href="#trend">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ゼロデイ脆弱性は修正がないので、修正が出るまでの間、守る側にできることは何もない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　届く範囲を絞る、回避策を当てる、広がりを抑える、気付く、などの手を打てます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">VPN装置について、修正はまだ出ていないが悪用が確認されているという知らせが、提供元から届きました。回避策も示されています。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>回避策をすぐに当て、管理の画面に届く範囲と記録を確かめ、修正が出たら早く当てて侵害を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>修正が出るまで何もせず待つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>VPNを使う社員に、気を付けて使うよう伝えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　修正が出る前の手順を先に決めておくと、慌てずに動けます。<a href="#defend">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の動きを見張る仕組み（EDR）：第14章「エンドポイントセキュリティ」</li>
+              <li>境目の機器と、届く範囲の絞り方：第15章「ネットワークセキュリティ」</li>
+              <li>侵害の確認と対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>ここまでで、脆弱性を「どこで生まれたか」「誰が知っているか」で整理しました。次の節では、脆弱性の情報を読むときに必ず出てくる、CVE、CWE、CVSSという三つの言葉を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「zero-day attack」（NIST Computer Security Resource Center Glossary、2026年12月7日確認、https://csrc.nist.gov/glossary/term/zero_day_attack）：ゼロデイ攻撃の定義（CNSSI 4009-2022、NISTIR 8011 Vol. 3）</li>
+            <li>「脆弱性の状況: 2025 年のゼロデイを振り返る」（Google Threat Intelligence Group、Google Cloud ブログ、米国時間2026年3月6日公開の抄訳、https://cloud.google.com/blog/ja/topics/threat-intelligence/2025-zero-day-review）：2025年の90件、2023年の100件、2024年の78件、企業向けの43件（48%）、エッジデバイスとセキュリティ機器、モバイルの15件、金銭目的の9件、ゼロデイの定義</li>
+            <li>VPN装置のゼロデイ脆弱性の例は、11.9の参考資料（JPCERT/CC「Ivanti Connect Secureなどにおける脆弱性（CVE-2025-0282）に関する注意喚起」）を参照しています。</li>
+            <li>CASEの例は、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch13-04.html"><small>PREV</small>13.4 既知の脆弱性と未知の脆弱性</a>
+          <a class="next" href="ch13-06.html"><small>NEXT</small>13.6 CVE・CWE・CVSS</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

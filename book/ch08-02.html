@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.2 平文と暗号文 | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="平文、暗号文、暗号化、復号、鍵という基本の言葉、古典的な暗号でわかる総当たりと鍵の長さの関係、暗号化とまぎらわしいエンコード、圧縮、ハッシュ、マスキングとの違いを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.2 平文と暗号文</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.2</span>
+        </div>
+        <h1 class="article-hero__title">平文と暗号文</h1>
+        <p class="article-hero__lead">暗号の説明では、平文、暗号文、復号といった言葉が当たり前のように使われます。この節では、それらの言葉の意味を、簡単な昔の暗号を例に確かめます。あわせて、「暗号化してあります」という説明が、実は暗号化ではないことがある理由を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#terms">暗号の基本の言葉</a></li>
+            <li><a href="#classic">昔の暗号で仕組みを見る</a></li>
+            <li><a href="#confusing">暗号化とまぎらわしい処理</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="terms" aria-labelledby="h-terms">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-terms">暗号の基本の言葉</h2></div>
+        <div class="article-content">
+          <p>暗号の仕組みは、次の言葉で説明されます。この章の後の節でも、ここで決めた意味で使います。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-3　暗号の基本の言葉</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">平文（ひらぶん）</th><td>暗号化する前の、誰でも読める元のデータ。文章に限らず、画像やプログラムも平文と呼ぶ</td></tr>
+          <tr><th scope="row">暗号文</th><td>暗号化した後の、鍵がなければ意味のわからないデータ</td></tr>
+          <tr><th scope="row">暗号化</th><td>平文を、鍵を使って暗号文に変えること</td></tr>
+          <tr><th scope="row">復号</th><td>暗号文を、鍵を使って平文に戻すこと</td></tr>
+          <tr><th scope="row">鍵</th><td>暗号化と復号の結果を決める秘密の値。同じ方式でも、鍵が違えば暗号文が変わる</td></tr>
+          </tbody></table></div>
+          <p>正しい鍵を持つ人が平文に戻すことを「復号」と呼び、鍵を持たない人が暗号文から平文を割り出そうとすることは「解読」と呼んで区別します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="classic" aria-labelledby="h-classic">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-classic">昔の暗号で仕組みを見る</h2></div>
+        <div class="article-content">
+          <p>古くから知られる暗号に、文字をアルファベットの順に決まった数だけずらす方法があります。ずらす数が鍵です。鍵を「3」とすると、AはD、BはEに変わります。</p>
+          <pre class="code"><code><span class="cmt"># 鍵：3（3文字ずらす）</span>
+平文　：AOBA
+暗号文：DRED</code></pre>
+          <p>受け取った人は、同じ鍵で逆向きに3文字戻せば、平文のAOBAに戻せます。</p>
+          <h3 class="article-h3">鍵の数が少ないと、総当たりで破られる</h3>
+          <p>この暗号の鍵は、ずらす数の1から25までしかありません。鍵がわからなくても、25通りをすべて試せば、意味の通る平文が見つかります。このように、考えられる鍵をすべて試すことを<strong>総当たり</strong>と呼びます。</p>
+          <p>現在の暗号では、鍵は128ビットや256ビットといった長い値です。鍵が128ビットなら、組み合わせは2の128乗（およそ3.4×10の38乗）通りあり、総当たりで試しきることは現実的ではありません。<span class="marker">鍵が1ビット長くなるごとに、試す数は2倍になります</span>。</p>
+          <p>ただし、鍵の長さだけで強さが決まるわけではありません。方式そのものに弱点があれば、総当たりよりずっと少ない手間で解読されることがあります。そのため、評価を受けた方式を使うことが前提になります（8.1）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="confusing" aria-labelledby="h-confusing">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-confusing">暗号化とまぎらわしい処理</h2></div>
+        <div class="article-content">
+          <p>データの見た目を変える処理は、暗号化のほかにもあります。見た目が読めなくなっていても、暗号化とは限りません。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-4　暗号化とまぎらわしい処理</caption>
+          <thead><tr><th scope="col">処理</th><th scope="col">目的</th><th scope="col">元に戻せるか</th><th scope="col">秘密を守れるか</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">暗号化</th><td>鍵を持たない人に読ませない</td><td>鍵を持つ人だけが戻せる</td><td>守れる（鍵を秘密にできる限り）</td></tr>
+          <tr><th scope="row">エンコード（Base64など）</th><td>データを、送りやすい文字の並びに変える</td><td>誰でも戻せる</td><td>守れない</td></tr>
+          <tr><th scope="row">圧縮</th><td>データを小さくする</td><td>誰でも戻せる</td><td>守れない（パスワード付きの圧縮は、暗号化を組み合わせたもの）</td></tr>
+          <tr><th scope="row">ハッシュ</th><td>データから、決まった長さの値を作り、変化を確かめる</td><td>戻せない</td><td>中身の秘密を守る道具ではない（8.5）</td></tr>
+          <tr><th scope="row">マスキング</th><td>画面や書類で、一部を「＊」などで隠して表示する</td><td>元のデータは別に残っている</td><td>表示の上だけ。元のデータは守れない</td></tr>
+          </tbody></table></div>
+          <p>たとえば、文字列 <code>aoba</code> をBase64でエンコードすると、<code>YW9iYQ==</code> になります。意味のない文字に見えますが、決まった手順で誰でも元に戻せます。鍵はありません。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>設定ファイルのパスワードが、読めない文字の並びになっているので、暗号化されている。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>Base64のようなエンコードでも、読めない文字の並びに見えます。暗号化かどうかは、見た目ではなく、どの方式で、どこにある鍵で処理しているかで判断します。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「暗号化して保存」と書かれていたパスワード</p>
+          <p>あおば商事では、営業所で古い業務用のツールを使っています。情報システム担当者がツールの設定ファイルを確かめると、「暗号化パスワード」という欄に読めない文字の並びがありました。調べると、それはBase64で変換しただけの値で、誰でも元のパスワードに戻せる状態でした。</p>
+          <p>担当者は、ツールの提供元に保存の方式を問い合わせるとともに、設定ファイルを見られる人を限り、そのパスワードを変更しました。さらに、新しいソフトウェアを導入するときの確認表に、「暗号化の方式と、鍵の置き場所が説明されているか」という項目を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>平文は元のデータ、暗号文は暗号化した後のデータ。鍵を使って平文に戻すことを復号と呼ぶ</li>
+            <li>鍵の数が少ない暗号は、総当たりで破られる。現在の暗号は、128ビットや256ビットの長い鍵を使う</li>
+            <li>鍵の長さだけでなく、方式に弱点がないことも強さの条件になる</li>
+            <li>エンコード、圧縮、マスキングは暗号化ではない。読めない見た目でも、秘密は守れないことがある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>平文・暗号文</dt><dd>暗号化する前の元のデータと、暗号化した後のデータ。</dd></div>
+            <div class="terms__item"><dt>復号</dt><dd>鍵を使って、暗号文を平文に戻すこと。鍵を持たずに割り出すことは解読と呼ぶ。</dd></div>
+            <div class="terms__item"><dt>総当たり</dt><dd>考えられる鍵やパスワードを、すべて試すこと。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>鍵の長さ</dt><dd>鍵のビット数。1ビット長くなるごとに、総当たりで試す数は2倍になる。<span class="terms__ref">→ 8.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>エンコード</dt><dd>データを、送りやすい文字の並びなどに変えること。誰でも元に戻せ、暗号化ではない。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">暗号文を、正しい鍵を使って平文に戻すことを何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>暗号化</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>解読</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>復号</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　鍵を持つ人が戻すことは復号、鍵を持たない人が割り出そうとすることは解読と呼びます。<a href="#terms">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">文字を決まった数だけずらす昔の暗号が、総当たりで簡単に破られる理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>考えられる鍵が25通りしかなく、すべて試せるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>暗号文が平文より長くなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>鍵が公開されているから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　鍵の数が少ないと、すべて試して意味の通る平文を探せます。<a href="#classic">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Base64でエンコードしたパスワードは、鍵がなければ元に戻せないので、暗号化したパスワードと同じように安全である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　エンコードには鍵がなく、決まった手順で誰でも元に戻せます。<a href="#confusing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">業務用のツールの説明書に「パスワードは暗号化して保存しています」とありますが、方式の説明がありません。情報システム担当者として最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>読めない文字の並びで保存されていれば暗号化なので、確かめなくてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>提供元に、暗号化の方式と鍵の置き場所を問い合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自分で設定ファイルを書き換えて、独自の方法で暗号化し直す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　見た目では、暗号化かどうか判断できません。方式と鍵の置き場所を確かめます。<a href="#confusing">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>総当たりなど、パスワードを狙う攻撃：第11章「ネットワーク攻撃」</li>
+              <li>鍵の長さと方式の選び方：8.11「暗号鍵の管理」、第22章「セキュリティアーキテクチャ」</li>
+            </ul>
+            <p>次の節では、現在の暗号の代表である共通鍵暗号を学び、暗号化と復号に同じ鍵を使う方法の強みと、鍵を渡すときの悩みを確かめます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>RFC 4648「The Base16, Base32, and Base64 Data Encodings」（IETF、2006年10月、https://www.rfc-editor.org/rfc/rfc4648）：Base64の変換の手順</li>
+            <li>FIPS 197「Advanced Encryption Standard (AES)」（米国国立標準技術研究所、2001年11月、2023年5月更新、https://csrc.nist.gov/pubs/fips/197/final）：128ビット、192ビット、256ビットの鍵の長さ</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-01.html"><small>PREV</small>8.1 暗号化とは何か</a>
+          <a class="next" href="ch08-03.html"><small>NEXT</small>8.3 共通鍵暗号</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.11 退職者・異動者の権限管理 | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="これまでの章で少しずつ加えてきた退職・異動時の作業を、一つの手順にまとめます。退職のときに止めるものと止める順番、セッションとトークンと認証器の扱い、急な退職や心配のある退職のときの注意、異動のときに古い役割を外す方法、委託先の担当者の交代への備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.11 退職者・異動者の権限管理</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.11</span>
+        </div>
+        <h1 class="article-hero__title">退職者・異動者の権限管理</h1>
+        <p class="article-hero__lead">9.3では退職者のVPNのアカウントを止め、退職・異動時の一覧を作りました。その後、11.8でWi-Fiのパスワード、14.10で認証器と端末の登録、15.9で端末の証明書を、一覧に加えてきました。この節では、この章で整えたIDの仕組みを中心に、その一覧を一つの手順にまとめ直します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#risk">退職と異動に潜むもの</a></li>
+            <li><a href="#leaver">退職のときに止めるもの</a></li>
+            <li><a href="#timing">止める時刻と、急な退職</a></li>
+            <li><a href="#mover">異動のとき：付ける前に外す</a></li>
+            <li><a href="#vendor">委託先の担当者の交代</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="risk" aria-labelledby="h-risk">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risk">退職と異動に潜むもの</h2></div>
+        <div class="article-content">
+          <p>9.6では、退職の前後は内部不正が起きやすい時期の一つであり、退職した人のアカウントを止め忘れると、本人や外部の攻撃者の入口になることを学びました。IPAの「組織における内部不正防止ガイドライン」第5版（2022年4月）も、雇用の流動化による退職者の増加がもたらすリスクを減らす対策を、改訂の柱の一つとして加えています。</p>
+          <p>NISTのSP 800-53 Rev. 5は、人の安全の管理策として、<b>退職のとき</b>（PS-4 Personnel Termination）と<b>異動のとき</b>（PS-5 Personnel Transfer）を分けて挙げています。退職は「すべてを止める」、異動は「要らなくなったものを外し、新しく要るものを付ける」で、行うことが違うからです。</p>
+          <p>退職者のアカウントが残る問題の多くは、悪意より、<span class="marker">止めるきっかけが、止める人に届かないこと</span>から起きます。17.2で、人事の届けをアカウントの出発点にしたのは、このためです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="leaver" aria-labelledby="h-leaver">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-leaver">退職のときに止めるもの</h2></div>
+        <div class="article-content">
+          <p>退職のときは、IDの仕組みでアカウントを止めるだけでは足りません。17.6と17.8で見たように、セッション、トークン、つながっていないSaaS、端末や証明書が残るからです。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-21　退職のときに止めるものと、その順番</caption>
+          <thead><tr><th scope="col">順</th><th scope="col">止めるもの</th><th scope="col">理由</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>IDの仕組みのアカウント</td><td>つながるSaaS、メール、パソコンへの新しいログインを止める</td><td>17.2、17.6</td></tr>
+          <tr><th scope="row">2</th><td>セッションとトークン</td><td>始まっているアプリのセッションと、連携アプリのトークンを無効にする</td><td>17.6、17.8</td></tr>
+          <tr><th scope="row">3</th><td>つながっていないSaaSとシステムのアカウント</td><td>IDの仕組みの外のものは、一覧で一つずつ止める</td><td>17.2、17.6</td></tr>
+          <tr><th scope="row">4</th><td>VPN、端末の証明書、Wi-Fi</td><td>ネットワークに入る道を止める。共有のパスワードは変える</td><td>9.3、11.8、15.9</td></tr>
+          <tr><th scope="row">5</th><td>会社の端末と、認証器の登録</td><td>端末を回収して端末管理の仕組みから外し、パスキーやセキュリティキーの登録を消す。セキュリティキーを回収する</td><td>14.10、17.5</td></tr>
+          <tr><th scope="row">6</th><td>持っていた強い権限と、知っていた共有の秘密</td><td>特権の資格を外す。本人が知っていた共有のパスワードや金庫の暗証番号を変える</td><td>17.5</td></tr>
+          <tr><th scope="row">7</th><td>メールとデータの引き継ぎ</td><td>メールの自動の返信や転送の先、ファイルやSaaSの中のデータの持ち主を、後任に替える</td><td>16.9、17.2</td></tr>
+          <tr><th scope="row">8</th><td>外部の取引先への知らせ</td><td>必要に応じて、担当の交代を取引先に知らせる</td><td>7.2</td></tr>
+          </tbody></table></div>
+          <p>メールの転送の先を変えるときは、社外の私用のアドレスへの転送にしないよう注意します（16.9）。引き継ぎのために、退職した人のメールボックスを後任が見るときは、見る人と期間を決めて記録します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="timing" aria-labelledby="h-timing">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-timing">止める時刻と、急な退職</h2></div>
+        <div class="article-content">
+          <p>止める時刻は、ふつうは最終の出勤日の業務の終わりです。そのために、総務部から退職日と最終の出勤日が、前もって情報システム担当者に届くようにします。</p>
+          <p>急な退職や、会社との間に心配がある退職では、<b>本人に伝えるのと同じ時刻に止める</b>ことを、総務部と情報システム担当者が前もって打ち合わせます。止めた後に、退職の前の操作の記録を確かめることもあります。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>退職する社員の記録を確かめたり、メールボックスを開いたりすることは、社員のプライバシーや、就業規則、労働に関わる法令に関わります。誰が、どの理由で、どこまで確かめるかを、就業規則や社内の規程で前もって決め、その範囲で行ってください。情報システム担当者が一人の判断で行わないようにします。社員の監視とプライバシーの法令は第33章、内部不正の疑いがあるときの調査は第24章と第25章で学びます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="mover" aria-labelledby="h-mover">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mover">異動のとき：付ける前に外す</h2></div>
+        <div class="article-content">
+          <p>異動では、17.4で学んだように、新しい権限が付き、古い権限が残る権限の膨張が起きやすくなります。次の三つを決めておきます。</p>
+          <ol class="steps">
+          <li><div><b>同じ日に、役割を付け替える</b><span>新しい役割を付けるのと同じ日に、前の役割を外します。IDの仕組みの所属のグループを替えると、つながるSaaSの役割がまとめて替わるようにしておきます（17.3）。</span></div></li>
+          <li><div><b>引き継ぎの分だけ、期限付きで残す</b><span>前の仕事の引き継ぎに必要な閲覧だけを、期限（たとえば2週間）を付けて残します。期限は自動で外れるようにします。</span></div></li>
+          <li><div><b>強い権限は付け直す</b><span>前の部署で持っていた特権の資格や例外は、引き継がずに外し、新しい部署で必要なら改めて申請してもらいます（17.5）。</span></div></li>
+          </ol>
+          <p>休職や長い出張のように、しばらく使わない場合は、アカウントを一時的に止めておき、戻るときに本人を確かめてから使えるようにする方法もあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="vendor" aria-labelledby="h-vendor">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vendor">委託先の担当者の交代</h2></div>
+        <div class="article-content">
+          <p>委託先や取引先の担当者は、自社の人事の情報に載りません。9.5の制作会社の例のように、相手の会社で退職しても、自社には伝わらないことがあります。17.7のとおり、外部の利用者には期限と招いた社員を決め、さらに次のことを契約や取り決めに入れます。</p>
+          <ul class="dot-list">
+          <li>担当者が交代するとき、退職するときは、前もって知らせてもらう</li>
+          <li>契約が終わったら、自社のアカウントと、相手の手元にある自社のデータの扱いを確かめる（第34章）</li>
+          <li>担当者どうしでアカウントを引き継がない。新しい担当者には、新しいアカウントを作る</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">一枚の「退職・異動の手順」</p>
+          <p>情報システム担当者は、9.3から少しずつ項目を足してきた退職・異動時の一覧を、表17-21の順に並べ直しました。会社のアカウントの仕組みを止めると、SCIMでつないだ顧客管理、受注管理、勤怠管理、ファイル共有のアカウントも止まり、セッションの無効化も同時に行われる設定にしました。名刺管理のサービスなど、つながっていないものは「手作業の欄」にまとめ、終わった日と作業した人を書く欄を付けました。VPN、端末の証明書、端末の回収、セキュリティキーの回収、共有のパスワードの変更（11.8）は、端末とネットワークの欄にまとめました。</p>
+          <p>総務部とは、退職日と最終の出勤日を、決まった時点で担当者に知らせることと、急な退職のときは、本人に伝える時刻を前もって打ち合わせることを決めました。退職する社員の記録やメールボックスを確かめるときの範囲と手続きは、端末利用規程の改定（14.11）と合わせて、総務部と就業規則の見直しを進めることにしました。</p>
+          <p>異動では、所属のグループを替えるだけで、つながるSaaSの役割が替わるようになりました。引き継ぎのための前の部署の閲覧は2週間で自動で外れます。導入の場面で見つかった、経理部に異動した社員の権限のような残り方は、これで防げます。この手順は、四半期ごとの相談先との見直しで、その間の退職と異動が手順どおりだったかを確かめます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>退職と異動のアカウントの問題の多くは、止めるきっかけが止める人に届かないことから起きる。人事の届けを出発点にする</li>
+            <li>退職のときは、IDの仕組みのアカウント、セッションとトークン、つながっていないSaaS、ネットワーク、端末と認証器、強い権限と共有の秘密、データの引き継ぎ、取引先への知らせの順に止める</li>
+            <li>急な退職では、本人に伝えるのと同じ時刻に止める。記録やメールボックスを確かめる範囲は、規程で前もって決める</li>
+            <li>異動では、新しい役割を付けるのと同じ日に前の役割を外し、引き継ぎの分だけ期限付きで残し、強い権限は付け直す</li>
+            <li>委託先の担当者の交代は自社に届かないため、期限と招いた社員を決め、交代の知らせと新しいアカウントの作成を取り決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>退職時の手順<small>offboarding</small></dt><dd>退職のときに、アカウント、セッション、トークン、端末、認証器、共有の秘密などを止め、データを引き継ぐ手順。<span class="terms__ref">→ 第32章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>異動時の付け替え</dt><dd>異動のときに、新しい役割を付けるのと同じ日に前の役割を外し、引き継ぎの分だけ期限付きで残すこと。</dd></div>
+            <div class="terms__item"><dt>セッションの無効化<small>session revocation</small></dt><dd>始まっているセッションや、発行済みのトークンを使えなくすること。</dd></div>
+            <div class="terms__item"><dt>共有の秘密</dt><dd>共有のパスワードや金庫の暗証番号など、複数の人が知っている秘密。知っていた人が辞めたら変える。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">退職のときに、IDの仕組みでアカウントを止めた後に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>始まっているセッションと連携アプリのトークンを無効にし、つながっていないSaaSのアカウントも止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>IDの仕組みで止めたので、ほかには何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>本人のメールボックスを、すぐに削除する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　セッション、トークン、つながっていないSaaSは、IDの仕組みで止めても残ることがあります。<a href="#leaver">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">退職した社員の引き継ぎのため、その社員のメールを、社外の後任の私用のアドレスに自動で転送する設定にしてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　転送の先は、社外の私用のアドレスにしません。引き継ぎは、見る人と期間を決めて記録します。<a href="#leaver">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">会社との間にトラブルのある社員が、急に退職することになりました。アカウントを止める時刻として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>退職の書類が届いてから1週間後</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>本人が自分で止めると言った時刻</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>総務部と前もって打ち合わせ、本人に伝えるのと同じ時刻</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　急な退職では、伝えた後に止めるまでの間に、操作が行われることがあります。<a href="#timing">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">異動のときの権限の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>前の部署の権限は、聞かれたときのために期限なしで残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>新しい部署の権限は、前の部署の権限を外した翌月に付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>新しい役割を付けるのと同じ日に前の役割を外し、引き継ぎの閲覧だけを期限付きで残す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　付ける前に外す、が異動の基本です。引き継ぎの分は期限付きで残します。<a href="#mover">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">制作会社の担当者が退職したのに、あおば商事の管理画面のアカウントが残っていました。再び起きないようにする取り決めとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>新しい担当者に、前の担当者のアカウントをそのまま引き継いでもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>担当者の交代や退職を前もって知らせてもらい、新しい担当者には新しいアカウントを作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>制作会社のアカウントは、期限を決めずに作る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　委託先の退職は自社に届きません。知らせの取り決めと、期限付きの個人のアカウントで防ぎます。<a href="#vendor">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>退職者のアカウントを狙う攻撃者と内部不正：<a href="ch09-03.html">9.3 サイバー犯罪のビジネス化</a>、<a href="ch09-06.html">9.6 内部不正</a></li>
+              <li>委託先との契約と契約の終了のとき：第34章「サードパーティーとサプライチェーン」</li>
+              <li>社員の監視とプライバシーの法令：第33章「法令・規格・コンプライアンス」</li>
+              <li>退職のときの教育：第36章「セキュリティ教育と組織文化」</li>
+            </ul>
+            <p>この章では、IDを作り、権限を決め、入口をまとめ、条件で判断し、見直し、止める方法を学んできました。次の節では、これらがゼロトラストの中でどのような役割を果たすのかを、第17章のまとめとして整理します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「組織における内部不正防止ガイドライン」（IPA 独立行政法人情報処理推進機構、第5版、2022年4月公開、2026年11月10日最終更新、https://www.ipa.go.jp/security/guide/insider.html）：10の観点と33項目の対策、雇用の流動化による退職者の増加がもたらすリスクを減らす人的管理の対策の追記</li>
+            <li>「SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations」（NIST、2020年9月、2020年12月10日の更新を含む、https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final）：人の安全（Personnel Security）の管理策の分類に、退職のとき（PS-4）と異動のとき（PS-5）が含まれること</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-10.html"><small>PREV</small>17.10 定期的なアクセス権レビュー</a>
+          <a class="next" href="ch17-12.html"><small>NEXT</small>17.12 IDを中心としたゼロトラスト</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

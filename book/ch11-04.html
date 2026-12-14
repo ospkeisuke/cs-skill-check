@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.4 DoS・DDoS攻撃 | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="サービスを使えなくするDoS攻撃とDDoS攻撃の違い、回線・機器・アプリの処理を狙う三つの種類、送り主の偽装を使った反射と増幅の仕組み、2024年末から2025年初めの国内の事例とNISCの注意喚起、止まることを前提にした備えと、攻撃に加担しないための対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.4 DoS・DDoS攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.4</span>
+        </div>
+        <h1 class="article-hero__title">DoS・DDoS攻撃</h1>
+        <p class="article-hero__lead">DoS・DDoS攻撃は、情報を盗むのではなく、サービスを使えなくする攻撃です。機密性ではなく、可用性を狙います。この節では、攻撃の種類と、送り主の偽装を使って通信を何倍にも増やす仕組みを学び、すべてを防ぐことはできない攻撃に、どう備えるかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">サービスを使えなくする攻撃</a></li>
+            <li><a href="#types">何を使い果たさせるのか</a></li>
+            <li><a href="#amplify">反射と増幅</a></li>
+            <li><a href="#japan">国内の事例と、NISCの注意喚起</a></li>
+            <li><a href="#prepare">止まることを前提に備える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">サービスを使えなくする攻撃</h2></div>
+        <div class="article-content">
+          <p>大量の通信などで相手の資源を使い果たさせ、サービスを使えなくする攻撃を<strong>DoS攻撃</strong>（Denial of Service attack）と呼びます。そのうち、多くの機器から一斉に行うものを<strong>DDoS攻撃</strong>（Distributed Denial of Service attack）と呼びます。NISTの用語集は、DDoSを「多数のホストを使って攻撃を行う、サービス妨害の手法」と説明しています。</p>
+          <p>1.3で学んだ情報の三つの性質のうち、DoS・DDoS攻撃が損なうのは<strong>可用性</strong>です。9.2で学んだように、思想や主張を示すため、混乱を起こすため、ほかの攻撃から目をそらすためなど、目的はさまざまです。多くの機器を集めるためには、10.7で学んだボットネットが使われます。</p>
+          <p>一台からの攻撃であれば、その送り主からの通信を止めれば済みます。DDoS攻撃では、送り主が数千、数万の機器に分かれているため、<span class="marker">送り主を一つずつ止める方法では追いつかない</span>ことが、守りを難しくしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">何を使い果たさせるのか</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-6　DoS・DDoS攻撃の主な種類</caption>
+          <thead><tr><th scope="col">使い果たさせるもの</th><th scope="col">攻撃の例</th><th scope="col">仕組み</th><th scope="col">主な対策の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">回線の帯域</th><td>UDPフラッド、反射と増幅（次の小見出し）</td><td>回線に流しきれない量の通信を送り、正規の通信が届かないようにする</td><td>通信事業者やクラウド事業者のDDoS対策サービス</td></tr>
+          <tr><th scope="row">機器の資源</th><td>SYNフラッド</td><td>TCPの接続の始まりの合図だけを大量に送り、接続の準備で資源を使い果たさせる（3.6）</td><td>SYN Cookie などの機能、接続の待ち時間の短縮、DDoS対策装置</td></tr>
+          <tr><th scope="row">アプリの処理</th><td>HTTPフラッド</td><td>Webページの表示や検索など、処理の重い要求を大量に送る。ふつうの利用者の通信と見分けにくい</td><td>CDN、WAF、同じ送り主からの要求の数の制限</td></tr>
+          </tbody></table></div>
+          <p>TCPのSYNフラッドへの対策は、RFC 4987にまとめられています。その一つの<strong>SYN Cookie</strong>は、接続の準備のための情報を記憶せずに、返事の中に計算した値を入れておく方法で、合図を大量に送られても資源を使い果たしにくくします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="amplify" aria-labelledby="h-amplify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-amplify">反射と増幅</h2></div>
+        <div class="article-content">
+          <p>11.2で学んだように、送り主を偽ったパケットへの返事は、偽ったアドレスの持ち主に届きます。この性質を悪用するのが<strong>反射攻撃</strong>です。攻撃者は、送り主を攻撃したい相手のアドレスに偽って、インターネット上のサーバーに問い合わせを送ります。サーバーは、何も知らずに、相手に返事を送ります。</p>
+          <p>さらに、小さな問い合わせに大きな返事を返すサービスを使うと、攻撃者が送った量の何倍もの通信を、相手に送りつけられます。これを<strong>増幅攻撃</strong>と呼びます。米国のCISAは、UDPを使うサービスごとの増幅の倍率を公表しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-7　増幅攻撃に使われるサービスと、増幅の倍率の例（CISA）</caption>
+          <thead><tr><th scope="col">サービス</th><th scope="col">増幅の倍率</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">DNS</th><td>28～54倍</td><td>3.8、11.3</td></tr>
+          <tr><th scope="row">NTP（時刻合わせ）</th><td>556.9倍</td><td>第23章</td></tr>
+          <tr><th scope="row">SSDP（機器の発見）</th><td>30.8倍</td><td>―</td></tr>
+          <tr><th scope="row">CLDAP（ディレクトリの問い合わせ）</th><td>56～70倍</td><td>―</td></tr>
+          <tr><th scope="row">Memcached（データの一時保存）</th><td>10,000～51,000倍</td><td>―</td></tr>
+          </tbody></table></div>
+          <p>倍率は、問い合わせのデータの大きさに対する返事のデータの大きさの比です。実際の例として、ソフトウェア開発の共有サービスのGitHubは、2018年2月28日に、Memcachedを使った増幅攻撃を受け、ピークで毎秒1.35テラビットの通信が届いて、約5分間サービスが使えなくなったと報告しています。</p>
+          <figure class="figure figure--image" data-img="images/ch11/ch11-04-reflection.png">
+          <figcaption><span>図11-2</span>送り主を偽って返事を集中させる、反射と増幅</figcaption>
+          <div class="figure__ph" role="img" aria-label="左に攻撃者の機器があり、小さな封筒を、中央に並んだ何台ものサーバーに送っている。封筒の差出人の欄には、右側にいる被害者のサーバーの住所が書かれている。中央のサーバーは、それぞれ大きな箱の返事を、右側の被害者のサーバーに送り、被害者のサーバーの前には大きな箱が山のように積み上がっている。"><span class="en">IMAGE</span>画像準備中：ch11-04-reflection.png</div>
+          <p class="figure__note">返事を送るサーバーの持ち主も、知らないうちに攻撃に使われています。外部の不特定の相手からの問い合わせに答える設定のサーバーは、増幅の道具になります。</p>
+          </figure>
+          <p>たとえば、外部の不特定の相手からの再帰的な問い合わせに答えるDNSサーバーは<strong>オープンリゾルバ</strong>と呼ばれ、JPCERT/CCは2013年に、オープンリゾルバを使ったDDoS攻撃について注意を呼びかけています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="japan" aria-labelledby="h-japan">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-japan">国内の事例と、NISCの注意喚起</h2></div>
+        <div class="article-content">
+          <p>2024年12月から2025年1月の年末年始にかけて、国内の航空事業者、金融機関、通信事業者などに対するDDoS攻撃が相次ぎました。NISC（内閣サイバーセキュリティセンター。2025年7月に国家サイバー統括室に移行）は、2025年2月4日に注意喚起を出し、これらの攻撃にはIoTボットネットなどが使われ、UDPフラッドやHTTPフラッドなど複数の種類の攻撃が行われたとしています。</p>
+          <p>この注意喚起は、DDoS攻撃への対策には費用と時間がかかるものもあり、すべてを未然に防ぐことはできないとしたうえで、対策を三つに分けて示しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表11-8　NISCの注意喚起が示すDDoS攻撃への対策（主なもの）</caption>
+          <thead><tr><th scope="col">分類</th><th scope="col">対策の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">被害を抑える</th><td>海外などに割り当てられたIPアドレスからの通信の遮断（国内からだけ使われるシステムの場合）、同じ送り主からの大量の要求の遮断、DDoS対策の装置やサービス、CDN（オリジンのサーバーのIPアドレスを隠す）、通信事業者やクラウド事業者の対策サービス、冗長化、サーバーなどの設定の見直し</td></tr>
+          <tr><th scope="row">被害を想定する</th><td>システムの重要度による選別と分離、平常時の通信量の監視と記録の保存、異常な通信のアラート、つながらないときのお知らせのページやSNSでの案内、通報先・連絡先の一覧と対策の手順の作成</td></tr>
+          <tr><th scope="row">攻撃に加担しない</th><td>オープンリゾルバにしない、セキュリティの更新を適用する、送り主を偽ったパケットを自組織から送信しないためのフィルタリング</td></tr>
+          </tbody></table></div>
+          <p>注意喚起は、インターネットの利用者に対しても、ルーターやネットワークカメラなどのIoT機器がマルウェアに感染してボットネットに組み込まれないよう、設定や更新を適切に行うことを求めています（10.7）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="prepare" aria-labelledby="h-prepare">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prepare">止まることを前提に備える</h2></div>
+        <div class="article-content">
+          <p>DDoS攻撃は、相手が送ってくる通信の量で勝負が決まるため、自社の機器だけで受け止めることは困難です。中小規模の組織が、まず考えることは次のとおりです。</p>
+          <ol class="steps">
+          <li><div><b>止まると困るものを選ぶ</b><span>どのサービスが、どれくらいの時間止まると困るのかを決めます。すべてを同じ強さで守る必要はありません。</span></div></li>
+          <li><div><b>回線やサービスの提供者に確かめる</b><span>Webサイトを置くクラウドや、通信事業者に、どのような対策があり、攻撃を受けたときにどこへ連絡すればよいかを確かめます。</span></div></li>
+          <li><div><b>止まったときの知らせ方を決める</b><span>SNSや、別の場所に置いたお知らせのページで、利用者に状況を伝えられるようにします。</span></div></li>
+          <li><div><b>普段の通信の量を知っておく</b><span>平常時の量を知っていれば、異常に早く気付けます。記録と監視は第23章で学びます。</span></div></li>
+          <li><div><b>加担しない</b><span>IoT機器の初期パスワードとファームウェア、外から問い合わせに答えるサーバーの設定を確かめます。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">Webサイトが止まったら、どうするか</p>
+          <p>あおば商事の自社Webサイトは、制作会社が契約したクラウドの仮想サーバーで動いています（4.10）。情報システム担当者は、NISCの注意喚起を読み、制作会社に「DDoS攻撃でWebサイトが止まったら、どうなりますか」と尋ねました。制作会社の答えは、契約しているクラウドの標準の対策のほかには、特別な備えはないというものでした。</p>
+          <p>担当者と社長は、まず止まると困るものを整理しました。Webサイトは会社の案内と問い合わせの受付で、受注は別のクラウドサービスで行っているため、数時間止まっても業務は続けられると判断しました。そこで、止まったときに取引先へ案内するためのお知らせの文面と、制作会社、クラウドの事業者の窓口、警察の相談窓口の連絡先の一覧を用意しました。CDNの利用は、次の契約の更新のときに制作会社と検討することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>DoS攻撃はサービスを使えなくする攻撃で、多くの機器から一斉に行うものがDDoS攻撃。損なうのは可用性である</li>
+            <li>回線の帯域、機器の資源、アプリの処理のどれを使い果たさせるかで、種類と対策が違う</li>
+            <li>反射と増幅は、送り主を偽った問い合わせで、第三者のサーバーから大量の返事を相手に送らせる</li>
+            <li>国内でも2024年末から2025年初めにDDoS攻撃が相次ぎ、NISCは被害を抑える、想定する、加担しない、の三つの対策を示した</li>
+            <li>すべては防げないため、止まると困るものを選び、提供者と連絡先を確かめ、止まったときの知らせ方を決めておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>DoS攻撃<small>Denial of Service attack</small></dt><dd>大量の通信などで相手の資源を使い果たさせ、サービスを使えなくする攻撃。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>DDoS攻撃<small>Distributed Denial of Service attack</small></dt><dd>多くの機器から一斉に行うDoS攻撃。ボットネットが使われることが多い。<span class="terms__ref">→ 第15章・第35章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>SYNフラッド<small>SYN Flood</small></dt><dd>TCPの接続の始まりの合図だけを大量に送り、接続の準備で資源を使い果たさせる攻撃。</dd></div>
+            <div class="terms__item"><dt>増幅攻撃<small>Amplification Attack</small></dt><dd>小さな問い合わせに大きな返事を返すサービスを使い、送り主を偽って、相手に大量の返事を送りつける攻撃。</dd></div>
+            <div class="terms__item"><dt>オープンリゾルバ<small>Open Resolver</small></dt><dd>外部の不特定の相手からの再帰的な問い合わせに答えるDNSサーバー。増幅攻撃に使われる。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CDN<small>Content Delivery Network</small></dt><dd>Webサイトの内容を各地のサーバーから配る仕組み。大量の通信を分散して受け止める役にも立つ。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">DoS・DDoS攻撃が主に損なう情報の性質はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>可用性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>機密性</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>完全性</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　サービスを使えなくする攻撃なので、使いたいときに使える性質（可用性）が損なわれます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">送り主を攻撃したい相手のアドレスに偽り、小さな問い合わせに大きな返事を返すサービスを使って、相手に大量の通信を送りつける攻撃を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>SYNフラッド</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>キャッシュポイズニング</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>増幅攻撃</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　反射に加えて、返事が問い合わせより大きいことを利用して、通信を何倍にも増やします。<a href="#amplify">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">DDoS攻撃は、送り主のIPアドレスを一つずつ止めれば、自社の機器だけで確実に防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　送り主が多くの機器に分かれているため、一つずつ止める方法では追いつきません。提供者の対策や、止まることを前提にした備えを組み合わせます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">NISCの注意喚起が示した「攻撃に加担しない」ための対策として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>自社のWebサイトにCDNを使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>外部の不特定の相手からの再帰的な問い合わせに、自社のDNSサーバーが答えないようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>つながらないときのお知らせのページを用意する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　CDNは被害を抑える対策、お知らせのページは被害を想定した対策です。<a href="#japan">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">自社WebサイトへのDDoS攻撃に備えて、中小規模の会社がまず行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>大量の通信に耐えられるよう、自社で高性能のサーバーを買い増す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>攻撃の送り主を突き止めるまで、何も準備しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>止まると困るものを選び、提供者の対策と連絡先を確かめ、止まったときの知らせ方を決める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　すべては防げない攻撃なので、止まることを前提に備えます。<a href="#prepare">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DDoS対策の装置、WAF、ネットワークの設計：第15章「ネットワークセキュリティ」</li>
+              <li>通信の量の監視と異常への気付き方：第23章「ログ管理とセキュリティ監視」</li>
+              <li>止まったときの事業の続け方：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>DDoS攻撃は相手を止める攻撃でした。一方、攻撃者が侵入を狙うときは、まず相手のどこに入口があるかを調べます。次の節では、その調べ方であるポートスキャンを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「DDoS攻撃への対策について（注意喚起）」（内閣サイバーセキュリティセンター、2025年2月4日、https://www.cyber.go.jp/pdf/news/press/20250204_ddos.pdf）：2024年12月から2025年1月の国内のDDoS攻撃、IoTボットネットとUDPフラッド・HTTPフラッド、被害を抑える・想定する・加担しないための対策</li>
+            <li>「国家サイバー統括室の概要」（国家サイバー統括室、https://www.cyber.go.jp/about/overview）：2025年7月の内閣サイバーセキュリティセンターの改組</li>
+            <li>「UDP-Based Amplification Attacks」（CISA、Alert TA14-017A、2014年初版・2019年12月18日改訂、https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks）：サービスごとの増幅の倍率</li>
+            <li>「February 28th DDoS Incident Report」（GitHub Blog、2018年、https://blog.github.com/news-insights/company-news/ddos-incident-report/）：Memcachedを使った増幅攻撃、1.35Tbps</li>
+            <li>「RFC 4987 TCP SYN Flooding Attacks and Common Mitigations」（IETF、2007年8月、https://www.rfc-editor.org/rfc/rfc4987）：SYNフラッドとSYN Cookieなどの対策</li>
+            <li>「DNS の再帰的な問い合わせを使った DDoS 攻撃に関する注意喚起」（JPCERT/CC、JPCERT-AT-2013-0022、2013年4月18日、https://www.jpcert.or.jp/at/2013/at130022.html）：オープンリゾルバを使ったDNSの増幅攻撃</li>
+            <li>「distributed denial of service (DDoS)」（NIST CSRC Glossary、出典 NISTIR 7711、https://csrc.nist.gov/glossary/term/distributed_denial_of_service）：DDoSの定義</li>
+            <li>「Network Denial of Service」（T1498）、「Endpoint Denial of Service」（T1499）（MITRE ATT&amp;CK v20.1、https://attack.mitre.org/techniques/T1498/）：攻撃の分類</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-03.html"><small>PREV</small>11.3 DNSを狙う攻撃</a>
+          <a class="next" href="ch11-05.html"><small>NEXT</small>11.5 ポートスキャン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25.5 メモリフォレンジック | 第25章 デジタルフォレンジック | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="電源を切ると消えるメモリの内容を写し取り、調べるメモリフォレンジックを学びます。メモリにしか残らない手がかり、取得の順番と取得の操作が残す跡、プロセス・通信・入り込んだコード・コマンドなどわかること、限界と注意、EDRの記録との違いを確かめ、あおば商事が営業所のパソコンのメモリから見つけたものを見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch25-index.html">第25章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch25-index.html">第25章 デジタルフォレンジック</a></li>
+          <li aria-current="page">25.5 メモリフォレンジック</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第25章 デジタルフォレンジック</span>
+          <span class="article-hero__no">SECTION 25.5</span>
+        </div>
+        <h1 class="article-hero__title">メモリフォレンジック</h1>
+        <p class="article-hero__lead">ディスクを調べても見つからないマルウェアがあります。正規のプログラムの中に入り込んで動くもの、記憶装置にファイルを残さないもの、通信の中身をメモリの中でだけ解くものです。それらの手がかりは、メモリの中にあり、電源を切ると消えます。この節では、メモリを写し取って調べる方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">メモリにしかないもの</a></li>
+            <li><a href="#acquire">取り方と順番</a></li>
+            <li><a href="#find">何がわかるか</a></li>
+            <li><a href="#limits">限界と注意</a></li>
+            <li><a href="#edr">EDRの記録との違い</a></li>
+            <li><a href="#aoba">営業所のパソコンのメモリ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">メモリにしかないもの</h2></div>
+        <div class="article-content">
+          <p>2.2で学んだように、メモリは、動いているプログラムとそのデータを一時的に置く場所で、電源を切ると内容が消えます。そのため、メモリには、記憶装置には残らない次のような手がかりがあります。</p>
+          <ul class="dot-list">
+          <li><b>今動いているもの</b>：動いているプロセスとその親子関係、読み込まれた部品、開いているファイル</li>
+          <li><b>今つながっている先</b>：通信の相手のアドレスと、どのプロセスが通信しているか</li>
+          <li><b>入り込んだコード</b>：正規のプロセスの中に、別のコードを入り込ませて動かす手口（プロセスインジェクション）で置かれたもの。MITRE ATT&amp;CKではT1055として整理されています</li>
+          <li><b>メモリの中でだけ解かれたもの</b>：マルウェアの設定、通信先の一覧、暗号化を解いた後のデータ</li>
+          <li><b>直前の操作</b>：実行されたコマンドの文字列、クリップボードの中身など</li>
+          </ul>
+          <p>10.9で学んだファイルレスマルウェアは、ディスクの写しだけでは見つけにくく、メモリが主な手がかりになります。<span class="marker">感染が疑われる端末の電源を切らない理由の一つは、メモリを写し取れるようにするため</span>です（10.12）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="acquire" aria-labelledby="h-acquire">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-acquire">取り方と順番</h2></div>
+        <div class="article-content">
+          <p>24.8の揮発性の順番のとおり、メモリは、ディスクより先に取ります。電源が入っている端末では、専門家が次の流れで取ります。</p>
+          <ol class="steps">
+          <li><div><b>画面と状態を記録する</b><span>画面に出ているもの、動いているように見えるもの、時刻を写真に撮り、記録票に書く。</span></div></li>
+          <li><div><b>守られた媒体から、取得の道具を動かす</b><span>端末の中のプログラムを信頼せず、持ち込んだ道具を使う（RFC 3227）。管理者の権限が要るため、使った権限と時刻も記録する。</span></div></li>
+          <li><div><b>写しを、端末の外の媒体に書き出す</b><span>写しを端末の記憶装置に書くと、消されたファイルの跡を上書きするおそれがある。</span></div></li>
+          <li><div><b>書き出した写しのハッシュ値を計算する</b><span>元とは比べられないため、取得の操作とその影響を記録して示す（25.2）。</span></div></li>
+          </ol>
+          <p>取得の道具を動かすと、その道具自体がメモリの一部を使い、中身を少し変えます。この変化は避けられないため、<span class="marker">どの道具の、どの版を、いつ動かしたかを記録し、道具の跡と攻撃者の跡を区別できるようにします</span>。メモリの大きさの分だけ、書き出す媒体の容量と時間も要ります。</p>
+          <p>メモリの一部は、Windowsのページファイル（メモリに入りきらない内容を一時的に記憶装置に書く仕組み）として、記憶装置に書かれていることがあります。電源を切ってしまった端末でも、ディスクの写しから、メモリの内容の一部を調べられる場合があります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="find" aria-labelledby="h-find">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-find">何がわかるか</h2></div>
+        <div class="article-content">
+          <p>メモリの写しは、OSがメモリの中でプロセスや通信を管理している仕組みを読み解く道具で調べます。代表的な道具の例に、オープンソースのVolatilityがあり、Volatility Foundationが開発を続けています。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-12　メモリの写しからわかることの例</caption>
+          <thead><tr><th scope="col">調べるもの</th><th scope="col">わかること</th><th scope="col">怪しさの手がかり</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">プロセスの一覧と親子関係</th><td>何が、何から起動されたか</td><td>ふつうはその親から起動されないプロセス。正規の名前なのに場所が違う</td></tr>
+          <tr><th scope="row">通信の一覧</th><td>どのプロセスが、どのアドレスとつながっていたか</td><td>通信するはずのないプロセスの外への通信</td></tr>
+          <tr><th scope="row">プロセスの中のコード</th><td>読み込まれた部品と、実行できる状態のメモリの領域</td><td>記憶装置のどのファイルとも結び付かない、実行できるコード</td></tr>
+          <tr><th scope="row">コマンドの文字列</th><td>実行されたコマンドとその引数</td><td>情報を集める、圧縮する、送る、跡を消す操作</td></tr>
+          <tr><th scope="row">メモリの中の文字列</th><td>通信先のドメイン名、マルウェアの設定</td><td>23.10のIOCとして、ほかの記録を探す手がかりになるもの</td></tr>
+          </tbody></table></div>
+          <p>2.4で学んだとおり、<span class="marker">名前だけでマルウェアと決めつけない</span>ことは、メモリの調査でも同じです。正規のプログラムにも、見慣れない名前や動きのものがあります。親子関係、置かれた場所、署名、通信先、時刻を組み合わせて判断します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">限界と注意</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>一瞬の写真である</b>：メモリの写しは、取った瞬間の状態です。その前に終わったプロセスや、切れた通信は、多くの場合残っていません</li>
+          <li><b>OSの版に左右される</b>：メモリの中の仕組みはOSの版で変わるため、道具が対応していないと読み解けないことがある</li>
+          <li><b>攻撃者が妨げることがある</b>：取得の道具の動きを見つけて止める、メモリの中の手がかりを隠す仕掛けを持つマルウェアもある</li>
+          <li><b>個人の情報も含む</b>：メモリには、社員のメールやチャットの中身、パスワードなども入っていることがある。調べる人と目的を絞る（25.11）</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>インターネットで見つけたメモリの取得や分析の道具を、担当者が感染の疑われる会社のパソコンで試すことはしないでください。道具が本物かを確かめずに動かすと、別のマルウェアを入れるおそれがあり、正しく動かなければ証拠を変えます。メモリの取得は、手順と道具を持つ専門家に頼みます。道具を試すのは、第27章で作る検証の環境で行います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="edr" aria-labelledby="h-edr">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-edr">EDRの記録との違い</h2></div>
+        <div class="article-content">
+          <p>14.3で学んだEDRは、端末で起きたプロセスの起動、ファイルの作成、通信などを、時刻の順に記録し続けます。EDRの記録とメモリの写しは、得意なことが違い、組み合わせて使います。</p>
+          <ul class="dot-list">
+          <li><b>EDRの記録</b>：時間の流れに沿って、何がいつ起きたかがわかる。終わったプロセスや切れた通信も残る。ただし、記録するのは製品が決めた種類の出来事だけで、プロセスの中身までは残らないことが多い</li>
+          <li><b>メモリの写し</b>：取った瞬間の中身を、細かく調べられる。入り込んだコードや、メモリの中でだけ解かれた設定がわかる。ただし、過去の出来事はわからない</li>
+          </ul>
+          <p>EDRの記録で「いつ、何が起きたか」の流れをつかみ、メモリの写しで「今、何が中に隠れているか」を確かめる、という使い分けです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">営業所のパソコンのメモリ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">正規の名前のプロセスの中に、ファイルのないコード</p>
+          <p>相談先は、営業所に着いた後、最初にメモリの写し（表25-5のE-01）を取りました。分析の結果は表25-13のとおりでした。</p>
+          <div class="table-wrap"><table>
+          <caption>表25-13　メモリの写しから見つかったこと（抜粋）</caption>
+          <thead><tr><th scope="col">見つかったこと</th><th scope="col">意味</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">25.4で見つけたプログラムは、独立したプロセスとしては動いていなかった。代わりに、Windowsの正規のプログラムと同じ名前のプロセスの中に、記憶装置のどのファイルとも結び付かない、実行できるコードがあった</td><td>プログラムが、起動の後に正規のプロセスの中に入り込んで動いていた（T1055）</td></tr>
+          <tr><th scope="row">そのプロセスから、外の一つのドメイン名（この章ではドメインAと呼ぶ）のアドレスへの接続の試みが繰り返されていた。隔離のため、つながっていなかった</th><td>外から指示を受ける通信の相手。ほかの記録を探す手がかり</td></tr>
+          <tr><th scope="row">メモリの中で解かれた設定に、ドメインAと、もう一つのドメイン名（ドメインB）と、約10分の通信の間隔があった</th><td>送る先が別に用意されていた可能性</td></tr>
+          <tr><th scope="row">月曜日の深夜に実行された、ファイルを集めて一つに圧縮するコマンドの文字列が残っていた</th><td>攻撃者が手で操作して、ファイルをまとめた跡（25.7で記録と照らす）</td></tr>
+          <tr><th scope="row">管理者の権限で動くプロセスに入り込んだ跡や、管理者の権限を得た跡は見つからなかった</th><td>社員の権限の範囲で動いていた可能性が高い（EDRの知らせの動きは失敗していた）</td></tr>
+          </tbody></table></div>
+          <p>EDRの記録には、金曜日の夕方にそのプログラムが起動された記録が残っていましたが、正規のプロセスの中に入り込んだ後の動きは、一部しか記録されていませんでした。メモリの写しを取らずに電源を切っていたら、ドメインBの存在に気付くのは、ずっと遅れていたと考えられました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>メモリには、動いているプロセス、通信の相手、入り込んだコード、メモリの中でだけ解かれた設定、直前の操作など、記憶装置に残らない手がかりがある。電源を切ると消える</li>
+            <li>メモリはディスクより先に取る。守られた媒体から道具を動かし、写しは端末の外に書き出し、ハッシュ値と、使った道具・版・権限・時刻を記録する</li>
+            <li>プロセスの親子関係、通信、結び付くファイルのないコード、コマンド、文字列を組み合わせて調べる。名前だけでマルウェアと決めつけない</li>
+            <li>メモリの写しは一瞬の状態で、OSの版に左右され、攻撃者に妨げられることがあり、個人の情報も含む。道具を会社の端末で試さない</li>
+            <li>EDRの記録は時間の流れを、メモリの写しは取った瞬間の中身を示す。組み合わせて使う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>メモリフォレンジック<small>memory forensics</small></dt><dd>メモリの内容を写し取り、動いていたプロセス、通信、入り込んだコードなどを調べること。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>プロセスインジェクション<small>process injection</small></dt><dd>正規のプロセスの中に別のコードを入り込ませて動かす手口。MITRE ATT&amp;CKのT1055。<span class="terms__ref">→ 第26章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ページファイル<small>page file</small></dt><dd>メモリに入りきらない内容を、一時的に記憶装置に書く仕組み。メモリの内容の一部が残ることがある。</dd></div>
+            <div class="terms__item"><dt>EDRの記録<small>EDR telemetry</small></dt><dd>EDRが端末で記録し続ける、プロセスの起動やファイルの作成、通信などの出来事。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ファイルを記憶装置に残さないマルウェアは、ディスクの写しだけでは見つけにくく、メモリの写しが主な手がかりになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　感染が疑われる端末の電源を切らない理由の一つは、メモリを写し取れるようにするためです。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">電源が入った端末からメモリを取るときの進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>端末に入っている道具を使い、写しは端末の記憶装置に保存する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>まずディスクの写しを取り、時間が余ればメモリを取る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>守られた媒体から道具を動かし、写しを端末の外に書き出し、ハッシュ値と道具・版・権限・時刻を記録する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　取得の道具はメモリを少し変えるため、道具の跡と攻撃者の跡を区別できるように記録します。<a href="#acquire">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">メモリの写しから、見慣れない名前のプロセスが見つかりました。判断の進め方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>名前が見慣れないので、その場でマルウェアと断定して報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>親子関係、置かれた場所、署名、通信先、時刻を組み合わせて判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>名前が正規のプログラムと同じなら、怪しくないと判断する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　名前だけでマルウェアと決めつけません。正規の名前でも、中にコードが入り込んでいることがあります。<a href="#find">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">EDRの記録とメモリの写しの違いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>EDRの記録は時間の流れに沿った出来事を示し、メモリの写しは取った瞬間の中身を細かく示す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>メモリの写しには、過去に終わったプロセスがすべて残っている</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>EDRがあれば、メモリの写しは要らない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　二つは得意なことが違うため、組み合わせて使います。<a href="#edr">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のパソコンのメモリの写しから、ドメインBの存在がわかりました。この発見が大切だった理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ドメインBは、社員がふだん使う正規のサービスだったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ドメインBがわかったので、出入口の機器の記録は調べなくてよくなったから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>ドメインBは、メモリの中で解かれた設定にしかなく、送る先が別に用意されていた可能性を示し、ほかの記録を探す手がかりになるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　メモリの写しを取らずに電源を切っていたら、気付くのはずっと遅れていたと考えられました。<a href="#aoba">→ Section 06</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>揮発性の順番と、電源を切らない理由：<a href="ch24-08.html">24.8 証拠保全</a>、<a href="ch10-12.html">10.12 感染時の初動対応</a></li>
+              <li>EDRが記録するもの：<a href="ch14-03.html">14.3 EPP・EDR・XDR</a></li>
+              <li>プロセスと通信の観察、検証の環境：第26章「マルウェア解析とリバースエンジニアリング」、第27章「セキュリティ検証環境の構築」</li>
+            </ul>
+            <p>メモリの写しは、端末の中から見た通信の相手を示しました。端末の外では、その通信が実際にどれだけ出ていったのかを、ネットワークの記録で確かめます。次の節では、ネットワークフォレンジックを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Guidelines for Evidence Collection and Archiving」（RFC 3227、BCP 55、2002年2月、https://www.rfc-editor.org/rfc/rfc3227）：揮発性の順番（メモリはディスクより先）、調べる機器の中のプログラムを信頼しないこと</li>
+            <li>「Process Injection（T1055）」（MITRE ATT&amp;CK、2026年12月9日確認、https://attack.mitre.org/techniques/T1055/）：正規のプロセスにコードを入り込ませる手口と、その例</li>
+            <li>「fsutil behavior」（Microsoft Learn、2026年10月21日更新、https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior）：Windowsのメモリのページファイル（paging file）と、その暗号化の設定</li>
+            <li>「The Volatility Framework」（The Volatility Foundation、2026年12月9日確認、https://volatilityfoundation.org/the-volatility-framework/）：オープンソースのメモリフォレンジックの枠組みと、Volatility 3の公開の履歴</li>
+            <li>表25-12、表25-13は、この本での整理です。CASEは、説明のための架空の会社の例です。道具の名前は、仕組みを理解するための例として挙げています。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch25-04.html"><small>PREV</small>25.4 ディスクイメージの取得</a>
+          <a class="next" href="ch25-06.html"><small>NEXT</small>25.6 ネットワークフォレンジック</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

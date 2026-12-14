@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23.2 OS・ネットワーク・アプリのログ | 第23章 ログ管理とセキュリティ監視 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="監視の材料になる記録が、どこに、どんな形で残るのかを学びます。WindowsとLinuxのOSの記録、出入口の機器・VPN・DNS・DHCP・Wi-Fiなどネットワークの記録、IdP・SaaS・クラウド・Webアプリ・EDRの記録を、答えられる問いと初めの設定では残らないものに分けて確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="6">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch23-index.html">第23章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-6">第6部 監視・検知・インシデント対応</a></li>
+          <li><a href="ch23-index.html">第23章 ログ管理とセキュリティ監視</a></li>
+          <li aria-current="page">23.2 OS・ネットワーク・アプリのログ</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第23章 ログ管理とセキュリティ監視</span>
+          <span class="article-hero__no">SECTION 23.2</span>
+        </div>
+        <h1 class="article-hero__title">OS・ネットワーク・アプリのログ</h1>
+        <p class="article-hero__lead">23.1では、記録があっても気付けない場面があることを確かめました。気付くための規則を作るには、まず、どの記録に、何が残るのかを知る必要があります。この節では、OS、ネットワーク、アプリとクラウドの記録の主な種類と、初めの設定では残らないものを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#os">OSの記録</a></li>
+            <li><a href="#network">ネットワークの記録</a></li>
+            <li><a href="#app">アプリとクラウドの記録</a></li>
+            <li><a href="#aoba">初めの設定では残っていなかった記録</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="os" aria-labelledby="h-os">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-os">OSの記録</h2></div>
+        <div class="article-content">
+          <p>Windowsは、出来事を<b>イベントログ</b>に記録します。イベントログには、セキュリティ、システム、アプリケーションなどの種類（チャネル）があり、出来事はイベントIDという番号で区別されます。Linuxでは、多くの記録が<b>syslog</b>の仕組みやjournaldで集められ、ディストリビューションによって /var/log/auth.log や /var/log/secure に認証の記録が残ります。</p>
+          <div class="table-wrap"><table>
+          <caption>表23-3　監視でよく使うWindowsの記録の例</caption>
+          <thead><tr><th scope="col">イベントID</th><th scope="col">出来事</th><th scope="col">答えられる問い</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">4624・4625</th><td>ログオンの成功と失敗（セキュリティ）</td><td>誰が、いつ、どこから、どの方法で入ったか。失敗が続いていないか（11.6）</td><td>ログオンの種類（対話、ネットワーク、リモートデスクトップなど）で意味が変わる</td></tr>
+          <tr><th scope="row">4688</th><td>新しいプロセスの作成（セキュリティ）</td><td>どのプログラムが、どのプログラムから起動されたか</td><td>監査の設定を有効にしないと残らない。コマンドラインは、さらに別の設定が要る</td></tr>
+          <tr><th scope="row">4720・4732</th><td>アカウントの作成、セキュリティが有効なローカルグループへのメンバーの追加</td><td>知らないうちに、アカウントや管理者が増えていないか（14.7）</td><td>正しい作業か、作業の予定と照らす</td></tr>
+          <tr><th scope="row">1102</th><td>監査の記録（セキュリティのログ）の消去</td><td>誰かが跡を消そうとしていないか</td><td>ふだんはほとんど起きないため、すぐ確かめる</td></tr>
+          <tr><th scope="row">7045</th><td>サービスの新しい登録（システム）</td><td>居座るための仕組みが作られていないか（10.12）</td><td>ソフトウェアの導入や更新でも起きる</td></tr>
+          <tr><th scope="row">4104</th><td>PowerShellのスクリプトブロックの記録</td><td>どんなスクリプトが実行されたか（14.4）</td><td>有効にする設定が要る。記録の量が増える</td></tr>
+          </tbody></table></div>
+          <p>Microsoftの文書は、4688のコマンドラインの項目は初めは空で、グループポリシーの設定を有効にしたときだけ記録されると説明しています。<span class="marker">OSの記録の多くは、初めの設定のままでは、監視に要る項目が残らない</span>ことがあります。どの監査の設定を有効にするかは、端末の設定の基準（14.9）の一部として決めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="network" aria-labelledby="h-network">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-network">ネットワークの記録</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表23-4　ネットワークの主な記録</caption>
+          <thead><tr><th scope="col">出どころ</th><th scope="col">主な項目</th><th scope="col">答えられる問い</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ファイアウォール・UTM</th><td>送り主と宛先のアドレスとポート、許可か拒否か、規則の番号</td><td>どこからどこへ届こうとし、通ったか止められたか</td><td>15.3</td></tr>
+          <tr><th scope="row">IPS</th><td>当てはまったシグネチャ、止めたか知らせただけか</td><td>既知の攻撃の通信が来ていないか</td><td>15.5</td></tr>
+          <tr><th scope="row">VPN・ZTNA</th><td>利用者、端末、接続の時刻と元のアドレス、つないだ先</td><td>誰が、いつ、どこから社内に入ったか</td><td>15.8、22.5</td></tr>
+          <tr><th scope="row">DNS（フィルタリング）</th><td>問い合わせた端末、名前、答え、止めたかどうか</td><td>端末が、どんな名前の相手と通信しようとしたか</td><td>15.7</td></tr>
+          <tr><th scope="row">DHCP</th><td>貸し出したアドレス、端末のMACアドレス、時刻</td><td>そのアドレスを、その時刻に使っていた端末はどれか</td><td>3.9</td></tr>
+          <tr><th scope="row">Wi-Fiの認証（802.1X）</th><td>利用者や端末の証明書、つないだアクセスポイント</td><td>どの端末が、いつ、どこで社内のWi-Fiに入ったか</td><td>15.9</td></tr>
+          <tr><th scope="row">Webのフィルタリング・プロキシ</th><td>URLや分類、止めたかどうか</td><td>危ない分類のサイトに行こうとしていないか</td><td>15.6</td></tr>
+          </tbody></table></div>
+          <p>HTTPSの中身は、ネットワークの記録には残りません（15.5）。一方で、<b>誰が、いつ、どこと、どれだけ</b>通信したかは残ります。中身が見えなくても、夜間に見慣れない宛先と通信が続いていないか、一台の端末が多くの相手に次々と接続していないかは、ネットワークの記録からわかります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="app" aria-labelledby="h-app">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-app">アプリとクラウドの記録</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表23-5　アプリとクラウドの主な記録</caption>
+          <thead><tr><th scope="col">出どころ</th><th scope="col">主な出来事</th><th scope="col">注意</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">IdP</th><td>サインインの成功と失敗、条件付きアクセスの判断、特権の有効化、設定の変更</td><td>サインインの記録と、管理の操作の記録（監査の記録）が別になっていることが多い</td><td>17.5、17.9</td></tr>
+          <tr><th scope="row">メールサービス</th><td>送受信の追跡、転送や削除の規則の作成、リンクを開いた記録</td><td>規則の作成は、サインインの記録ではなく監査の記録に残る</td><td>16.8、16.9</td></tr>
+          <tr><th scope="row">SaaS</th><td>書き出し、社外への共有、権限の変更、管理者の操作</td><td>料金のプランによって、残る期間や取り出し方が違う</td><td>18.6、18.9</td></tr>
+          <tr><th scope="row">IaaS</th><td>管理の操作、データの操作、通信の記録</td><td>データの操作の記録は、初めは残らないことが多い</td><td>18.6</td></tr>
+          <tr><th scope="row">Webアプリ</th><td>ログイン、認可の拒否、重要な操作</td><td>作る側と取り決めて記録させる（20.7）</td><td>20.7</td></tr>
+          <tr><th scope="row">CDN・WAF</th><td>リクエスト、止めた規則</td><td>量が多い。要約と止めた記録を中心に見る</td><td>15.4</td></tr>
+          <tr><th scope="row">EDR</th><td>プロセス、ファイル、通信、レジストリの動きと、製品の知らせ</td><td>端末の中の細かな動きを、OSの記録より多く残す。残る期間は契約による</td><td>14.3</td></tr>
+          </tbody></table></div>
+          <p>SIEMとSOARの導入について2025年5月に各国の機関が共同で公表した指針の一つ「Priority logs for SIEM ingestion」は、SIEMに優先して取り込む記録の種類として、EDR、WindowsとLinuxのOS、ネットワークの機器、クラウドなどを取り上げています。どれを優先するかは、会社のシナリオ（22.2）で決めます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p>記録を選ぶときは、「この記録で、どの問いに答えられるか」を先に書きます。誰が（ID）、どの端末で（EDR、DHCP）、どこへ（ネットワーク、DNS）、何をしたか（OS、アプリ、SaaS）の四つの問いを、記録を組み合わせて答えられるようにします。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">初めの設定では残っていなかった記録</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">プロセスの作成と、営業所のDHCPの記録</p>
+          <p>担当者は、22.8の記録の設計表を、表23-3から表23-5と照らし合わせました。会社のパソコンでは、ログオンの記録は残っていましたが、プロセスの作成の記録（4688）とPowerShellのスクリプトの記録（4104）は、監査の設定が初めのままで残っていませんでした。EDRはプロセスの動きを記録していましたが、EDRの記録だけに頼ると、EDRが止められたときに手がかりがなくなります。</p>
+          <p>営業所のルーターのDHCPの記録は、3.9で長くしたものの、機器の中に7日分だけ残る設定でした。</p>
+          <p>担当者は、相談先と相談して、次のことを決めました。ログオン、アカウントの管理、プロセスの作成（コマンドラインを含む）、PowerShellのスクリプトの記録を有効にし、セキュリティのログの大きさを広げる設定を、端末管理の仕組みで全台に配り、「端末の設定の基準」の第3版とすること。コマンドラインには、パスワードなどが入ることがあるため、記録を読める人を絞ること（22.8）。営業所のDHCPの記録は、出入口の機器と同じく機器の外に送ること（23.3）。記録の設計表に「答えられる問い」の列を加え、問いに答えられない出どころがないかを、四半期ごとの見直しで確かめることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>Windowsはイベントログに、イベントIDで区別して出来事を記録する。Linuxはsyslogやjournaldで記録を集める</li>
+            <li>ログオンの成功と失敗、プロセスの作成、アカウントと管理者の追加、記録の消去、サービスの登録、スクリプトの記録などが、監視でよく使われる</li>
+            <li>OSの記録の多くは、初めの設定では監視に要る項目が残らない。監査の設定は、端末の設定の基準として決める</li>
+            <li>ネットワークの記録からは、中身が見えなくても、誰が、いつ、どこと、どれだけ通信したかがわかる</li>
+            <li>IdP、メール、SaaS、IaaS、Webアプリ、EDRの記録は、出来事の種類と残る期間が、サービスや契約ごとに違う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>イベントログ<small>event log</small></dt><dd>Windowsが出来事を記録する仕組み。種類（チャネル）とイベントIDで区別される。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>syslog</dt><dd>機器やOSの記録を、決まった形で書き残し、ほかの場所に送るための仕組みと形式。<span class="terms__ref">→ 23.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>監査の設定<small>audit policy</small></dt><dd>OSが、どの種類の出来事を記録するかを決める設定。初めの設定では残らないものがある。<span class="terms__ref">→ 第38章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>監査の記録<small>audit log</small></dt><dd>管理の操作や設定の変更を残す記録。サインインの記録とは別になっていることが多い。<span class="terms__ref">→ 第25章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Windowsで、監査の記録（セキュリティのログ）が消去されたことを示すイベントIDとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>4624</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>4688</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>1102</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　4624はログオンの成功、4688はプロセスの作成です。1102は、ふだんほとんど起きないため、すぐに確かめます。<a href="#os">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">Windowsのプロセスの作成の記録（4688）には、初めの設定のままでも、実行されたコマンドラインが必ず記録される。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　コマンドラインの項目は初めは空で、グループポリシーの設定を有効にしたときだけ記録されます。<a href="#os">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">HTTPSで暗号化された通信について、ネットワークの記録からわかることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>どの端末が、いつ、どの相手と、どれだけ通信したか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>送られたファイルの中身</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>入力されたパスワード</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　中身が見えなくても、相手、時刻、量からわかることがあります。<a href="#network">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">「そのIPアドレスを、昨日の夜に使っていた社内の端末はどれか」を調べたいとき、組み合わせると最も役に立つ記録はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>WAFの止めた規則と、SaaSの料金の記録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>通信の記録の時刻とアドレスと、DHCPの貸し出しの記録</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>メールの送受信の追跡と、Webサイトのアクセスの数</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　DHCPの記録には、いつ、どの端末に、どのアドレスを貸し出したかが残ります（3.9）。<a href="#network">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">記録を選ぶときに、最初に書いておくとよいこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>その記録で、どの問い（誰が、どの端末で、どこへ、何をしたか）に答えられるか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>その記録の製品の名前と値段</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>その記録の一日の件数だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　問いから記録を選び、組み合わせて答えられるようにします。<a href="#app">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>DHCPの記録で端末を特定する：第3章 3.9「DHCPの仕組み」</li>
+              <li>EDRが記録するもの：第14章 14.3「EPP・EDR・XDR」</li>
+              <li>アプリが記録すべき出来事：第20章 20.7「エラー処理とログ」</li>
+              <li>WindowsとLinuxの管理とログの分析の技術：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>記録の種類がわかったら、次は、それらを機器の外の一か所に集めて、並べて読めるようにします。次の節では、ログの収集と一元管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「4688(S): A new process has been created.」（Microsoft Learn、2026年12月9日確認、https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688）：プロセスの作成の記録の項目、コマンドラインの項目はグループポリシーの「Include command line in process creation events」を有効にしたときだけ記録され初めは空であること、監視の推奨</li>
+            <li>Microsoft Learnのセキュリティ監査のイベントの説明（4624、4625、4720、4732、1102）とPowerShellのスクリプトブロックの記録（4104）：イベントIDと出来事の対応。製品名は仕組みを理解するための例として扱っています</li>
+            <li>「Guidance for SIEM and SOAR Implementation」（CISA、2025年5月27日、https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation）と、NSAの発表（2025年5月27日）：「Priority logs for SIEM ingestion: Practitioner guidance」が、EDR、WindowsとLinuxのOS、ネットワークの機器、クラウドなどの記録の種類ごとの技術的な指針であること。CISAとNSAのWebサイトは確認時点で直接は開けなかったため、検索結果と共同で発行した機関の発表で確かめた</li>
+            <li>表23-3〜表23-5の答えられる問いと注意は、この本での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月9日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch23-01.html"><small>PREV</small>23.1 ログが必要な理由</a>
+          <a class="next" href="ch23-03.html"><small>NEXT</small>23.3 ログの収集と一元管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

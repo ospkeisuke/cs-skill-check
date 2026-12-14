@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.1 暗号化とは何か | 第8章 暗号技術の基本 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="暗号技術が守る機密性・完全性・真正性・否認防止と、それぞれに使う技術、暗号化が使われる場面、方式は公開して鍵だけを秘密にする考え方、暗号化では守れないことを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch08-index.html">第8章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch08-index.html">第8章 暗号技術の基本</a></li>
+          <li aria-current="page">8.1 暗号化とは何か</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第8章 暗号技術の基本</span>
+          <span class="article-hero__no">SECTION 8.1</span>
+        </div>
+        <h1 class="article-hero__title">暗号化とは何か</h1>
+        <p class="article-hero__lead">HTTPSの鍵のマーク、端末のストレージ暗号化、パスキー、メールの電子署名。ここまでの章で、暗号の技術は何度も登場しました。この節では、暗号技術が何を守るための道具なのかを整理し、この章で学ぶ技術の全体の地図を作ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#purpose">暗号技術は何を守るのか</a></li>
+            <li><a href="#where">暗号技術が使われている場面</a></li>
+            <li><a href="#kerckhoffs">秘密にするのは、方式ではなく鍵</a></li>
+            <li><a href="#limits">暗号化で守れないこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="purpose" aria-labelledby="h-purpose">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-purpose">暗号技術は何を守るのか</h2></div>
+        <div class="article-content">
+          <p><strong>暗号化</strong>は、データを、決められた手順と<strong>鍵</strong>を使って、鍵を持たない人には意味のわからない形に変えることです。鍵を持つ人だけが、元のデータに戻せます。</p>
+          <p>ただし、暗号の技術が守るのは、「中身を読まれないこと」だけではありません。<a href="ch01-03.html#three">1.3</a>で学んだ情報の性質に当てはめると、暗号技術は次のような性質を支えています。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-1　暗号技術が支える性質と、主に使う技術</caption>
+          <thead><tr><th scope="col">性質</th><th scope="col">確かめたいこと</th><th scope="col">主に使う技術</th><th scope="col">学ぶ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">機密性</th><td>許された人以外に、中身を読まれないか</td><td>暗号化（共通鍵暗号、公開鍵暗号）</td><td>8.3、8.4</td></tr>
+          <tr><th scope="row">完全性</th><td>途中や保存中に、中身が書き換えられていないか</td><td>ハッシュ関数、電子署名</td><td>8.5、8.6</td></tr>
+          <tr><th scope="row">真正性</th><td>相手やデータの作り手が、名乗っているとおりの本物か</td><td>電子署名、デジタル証明書、認証局</td><td>8.6〜8.8</td></tr>
+          <tr><th scope="row">否認防止</th><td>作った人が、後から「作っていない」と言えないか</td><td>電子署名</td><td>8.6</td></tr>
+          </tbody></table></div>
+          <p>Webサイトとの通信を守るTLS（8.9）は、これらの技術を組み合わせて、機密性、完全性、真正性をまとめて守る仕組みです。この章は、部品となる技術を一つずつ学び、最後に組み合わせを見る順番で進みます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="where" aria-labelledby="h-where">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-where">暗号技術が使われている場面</h2></div>
+        <div class="article-content">
+          <p>暗号の技術は、特別な場面だけでなく、ふだんの操作の裏側で動いています。守っている場面は、大きく三つに分けられます。</p>
+          <div class="table-wrap"><table>
+          <caption>表8-2　暗号技術が使われている身近な場面</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">例</th><th scope="col">これまでに学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">送っている間を守る</th><td>HTTPSでのWebサイトの閲覧、VPN、Wi-Fiの暗号化</td><td><a href="ch03-10.html#https">3.10</a>、<a href="ch03-12.html#what">3.12</a>、<a href="ch03-11.html">3.11</a></td></tr>
+          <tr><th scope="row">保存している間を守る</th><td>ストレージ暗号化、ファイル暗号化、バックアップの暗号化</td><td><a href="ch06-05.html#storage">6.5</a></td></tr>
+          <tr><th scope="row">本物であることを確かめる</th><td>パスキーでのログイン、プログラムの発行元の確認、メールのDKIM</td><td><a href="ch05-08.html#how">5.8</a>、<a href="ch02-04.html#check-process">2.4</a>、<a href="ch07-03.html#auth">7.3</a></td></tr>
+          </tbody></table></div>
+          <p>送っている間と保存している間の守りは、別々に考えます。HTTPSで送ったデータも、サーバーに届けば暗号化は外れます。そこで保存されたデータを守るのは、サーバー側の別の暗号化とアクセス制御です。データの状態ごとの守り方は、第19章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kerckhoffs" aria-labelledby="h-kerckhoffs">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-kerckhoffs">秘密にするのは、方式ではなく鍵</h2></div>
+        <div class="article-content">
+          <p>暗号化の手順そのものを<strong>暗号方式</strong>（アルゴリズム）と呼びます。現在広く使われている暗号方式は、仕組みが公開され、世界中の研究者が弱点を探したうえで使われています。<span class="marker">守りの強さを支えるのは、方式を隠すことではなく、鍵を秘密にすること</span>です。</p>
+          <p>方式を秘密にして守ろうとすると、仕組みが知られたとたんに、すべての守りが崩れます。一方、方式が公開されていれば、鍵が一つ漏れても、その鍵を替えれば守りを立て直せます。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">「独自の暗号」を信用しない</p>
+          <p>製品の説明で「独自の暗号化方式で安全」とうたわれている場合は、方式が公開されて評価を受けたものかを確かめます。日本では、デジタル庁、総務省、経済産業省がCRYPTRECの活動を通して評価した暗号を「CRYPTREC暗号リスト」として公開しており、方式を選ぶときの参考になります。</p>
+          </div></div>
+          <p>鍵が秘密である限り守れるということは、裏を返すと、鍵が漏れれば、どれほど強い方式でも守れないということです。鍵の扱い方は、8.11で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">暗号化で守れないこと</h2></div>
+        <div class="article-content">
+          <p>暗号化は強力な道具ですが、守れる範囲は限られています。</p>
+          <ul class="dot-list">
+          <li><b>使っている間のデータ</b>：画面に表示したり、計算に使ったりするとき、データは元の形に戻っています。ロックを解除した端末を盗み見られれば、暗号化していても読まれます（<a href="ch06-05.html#storage">6.5</a>）</li>
+          <li><b>鍵を持つ人の操作</b>：正しい鍵やパスワードを盗んだ人は、正規の利用者と同じようにデータを読めます</li>
+          <li><b>相手そのものの正しさ</b>：偽サイトとの通信も、きちんと暗号化されます。暗号化は「誰と」話しているかまでは保証しません（<a href="ch03-10.html#limits">3.10</a>）</li>
+          <li><b>可用性</b>：暗号化はデータを使えなくすることを防ぎません。鍵をなくせば、正当な持ち主も読めなくなります</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>暗号化は守る側だけが使う技術なので、暗号化されているデータは安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>ランサムウェアは、被害者のファイルを攻撃者の鍵で暗号化し、使えなくします。攻撃者も暗号の技術を使います。暗号化されているかどうかではなく、誰が鍵を持っているかが大切です。ランサムウェアは第10章で学びます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>暗号化は、鍵を使ってデータを、鍵を持たない人には意味のわからない形に変えること</li>
+            <li>暗号技術は、機密性だけでなく、完全性、真正性、否認防止も支える</li>
+            <li>暗号の守りは、送っている間、保存している間、本物かを確かめる場面で使われる</li>
+            <li>広く使われる暗号方式は公開されている。守りの強さは、鍵を秘密にすることで保たれる</li>
+            <li>暗号化は、使っている間のデータ、盗まれた鍵、偽の相手、可用性までは守れない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>暗号化</dt><dd>鍵を使って、データを鍵を持たない人には意味のわからない形に変えること。</dd></div>
+            <div class="terms__item"><dt>鍵</dt><dd>暗号化や元に戻す処理に使う秘密の値。守りの強さは、鍵を秘密にできるかで決まる。<span class="terms__ref">→ 8.11で詳しく</span></dd></div>
+            <div class="terms__item"><dt>暗号方式<small>アルゴリズム</small></dt><dd>暗号化の手順。広く使われる方式は公開され、評価を受けている。</dd></div>
+            <div class="terms__item"><dt>否認防止</dt><dd>行ったことを、後から否定できないようにすること。電子署名で支える。<span class="terms__ref">→ 8.6で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CRYPTREC暗号リスト</dt><dd>デジタル庁、総務省、経済産業省が評価した暗号技術の一覧。方式を選ぶときの参考になる。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の確かめたいことと、主に使う暗号技術の組み合わせとして、正しいものはどれですか。<br>① 中身を読まれないか　② 書き換えられていないか　③ 作った人が後から否定できないか</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>① 電子署名　② 暗号化　③ ハッシュ関数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>① 暗号化　② ハッシュ関数　③ 電子署名</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>① ハッシュ関数　② 電子署名　③ 暗号化</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　機密性は暗号化、完全性はハッシュ関数や電子署名、否認防止は電子署名で支えます。<a href="#purpose">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">暗号方式の仕組みを秘密にしておくことが、暗号の守りの強さを支える一番の理由である。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　広く使われる方式は公開されています。守りの強さは、方式ではなく鍵を秘密にすることで保たれます。<a href="#kerckhoffs">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">暗号化だけでは守れないものとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しいパスワードを盗んだ人による、正規の利用者と同じ操作</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>通信の途中での盗み見</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>盗まれたノートパソコンのストレージの中身</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　鍵やパスワードを持つ人は、正規の利用者と同じようにデータを読めます。途中の盗み見や盗難には、暗号化が役立ちます。<a href="#limits">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">製品の説明に「独自に開発した秘密の暗号化方式で、絶対に安全です」と書かれていました。最も適切な受け止め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>秘密の方式なので、攻撃者に知られず安全だと考える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>「絶対に安全」と書かれているので、そのまま採用する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>方式が公開され評価を受けたものかを確かめ、CRYPTREC暗号リストなども参考にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　方式を隠す守りは、仕組みが知られると崩れます。評価を受けた方式かを確かめます。<a href="#kerckhoffs">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>データの状態（保存時・通信時・利用時）ごとの守り方：第19章「データセキュリティ」</li>
+              <li>暗号技術を選ぶときの設計の考え方：第22章「セキュリティアーキテクチャ」</li>
+              <li>暗号化を悪用するランサムウェア：第10章「マルウェア」</li>
+            </ul>
+            <p>次の節では、暗号の話に必ず出てくる、平文、暗号文、鍵という言葉を確かめ、暗号化とまぎらわしい処理との違いを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「CRYPTREC暗号リスト（電子政府推奨暗号リスト）」（デジタル庁・総務省・経済産業省、CRYPTREC LS-0001-2022R2、2026年3月30日最終更新、https://www.cryptrec.go.jp/list.html）：リストの位置づけと構成</li>
+            <li>NIST Special Publication 800-57 Part 1 Rev. 5「Recommendation for Key Management: Part 1 – General」（米国国立標準技術研究所、2020年5月、https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final）：暗号技術が提供する機能（機密性、完全性、認証、否認防止）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch08-index.html"><small>PREV</small>第8章 暗号技術の基本</a>
+          <a class="next" href="ch08-02.html"><small>NEXT</small>8.2 平文と暗号文</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

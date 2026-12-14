@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15.4 WAF | 第15章 ネットワークセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="Webアプリの手前でリクエストの中身を調べるWAFの仕組み、攻撃の特徴で止める方法と許可した形だけを通す方法、回数の制限、置き場所（クラウドやCDN、サーバーの中、専用の機器）、記録だけの段階から始める導入、誤検知への対応、WAFでは防げないことを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch15-index.html">第15章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch15-index.html">第15章 ネットワークセキュリティ</a></li>
+          <li aria-current="page">15.4 WAF</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第15章 ネットワークセキュリティ</span>
+          <span class="article-hero__no">SECTION 15.4</span>
+        </div>
+        <h1 class="article-hero__title">WAF</h1>
+        <p class="article-hero__lead">12.2では、WAFを、Webアプリの不備を直す根本の対策を補う「保険的な対策」として学びました。12.13で、あおば商事はWAFの利用を、CDNと合わせて次の契約の更新で検討することにしていました。この節では、WAFが何を確かめているのかを学び、根本の対策の代わりにしないための使い方を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">WAFとは</a></li>
+            <li><a href="#how">何を見て止めるのか</a></li>
+            <li><a href="#place">WAFの置き場所</a></li>
+            <li><a href="#rollout">記録だけの段階から始める</a></li>
+            <li><a href="#limits">WAFで防げないこと</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">WAFとは</h2></div>
+        <div class="article-content">
+          <p><strong>WAF</strong>（Web Application Firewall）は、Webアプリの手前に置き、HTTPのリクエストの中身を規則と比べて、攻撃に見えるものを止める仕組みです。OWASPは、WAFを、HTTPのやり取りに規則を当てるアプリケーション用のファイアウォールで、一般に、クロスサイトスクリプティングやSQLインジェクションなどのよくある攻撃を対象にするものと説明しています。</p>
+          <p>15.3のファイアウォールとの違いは、<span class="marker">見ているものの深さ</span>です。</p>
+          <ul class="dot-list">
+          <li><b>ファイアウォール</b>：宛先のアドレスとポート番号を見て、「Webサーバーの443番へは通す」と決める</li>
+          <li><b>WAF</b>：その443番への通信の中の、URL、入力の値、Cookie、ヘッダーを見て、「検索の欄にSQLの命令のような文字列が入っているので止める」と決める</li>
+          </ul>
+          <p>OWASPは、プロキシが利用者の側を守るのに対し、WAFはサーバーの側を守るもので、リバースプロキシ（15.6）の一種と考えられるとしています。HTTPSのリクエストを見るため、WAFは通信の暗号化をいったん解いて中身を確かめます。そのため、WAFにはWebサイトの証明書と秘密鍵、または同じ働きをする設定が置かれます（8.11）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">何を見て止めるのか</h2></div>
+        <div class="article-content">
+          <p>WAFの守り方には、大きく三つあります。多くのWAFは、これらを組み合わせて使います。</p>
+          <ul class="dot-list">
+          <li><b>攻撃の特徴で止める</b>：SQLインジェクションやクロスサイトスクリプティング（12.3、12.4）、ディレクトリトラバーサル（12.7）などに典型的な文字列の並びを規則にしておき、当てはまるリクエストを止める。OWASPは、こうした汎用の規則の集まりとして「ModSecurity Core Rule Set（CRS）」を公開している</li>
+          <li><b>許可した形だけを通す</b>：「この欄は数字だけ」「このURLにはPOSTだけ」のように、アプリが受け付ける形を決め、それ以外を止める。強いが、アプリを変えるたびに規則を直す必要がある</li>
+          <li><b>回数を制限する</b>：同じ送り主からの、短い時間の大量のリクエストを止める。パスワード攻撃（11.6）、HTTPフラッド（11.4）、APIの使いすぎ（12.12）への備えになる</li>
+          </ul>
+          <p>OWASPは、WAFをアプリに合わせて調整する手間は大きく、アプリが変わるたびに保ち続ける必要があるとしています。<b>WAFは入れて終わりではなく、アプリと一緒に手入れを続ける仕組み</b>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="place" aria-labelledby="h-place">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-place">WAFの置き場所</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表15-9　WAFの主な置き場所</caption>
+          <thead><tr><th scope="col">置き場所</th><th scope="col">内容</th><th scope="col">向いている場面と注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">クラウドやCDNの機能</th><td>Webサイトへのリクエストが、まず事業者のWAFを通るようにする</td><td>機器が要らず、CDN（11.4）と一緒に使える。サーバーに直接届く道を閉じないと、WAFを迂回される</td></tr>
+          <tr><th scope="row">サーバーの中</th><td>Webサーバーのソフトウェアに、WAFの機能を組み込む</td><td>費用を抑えやすい。サーバーの負荷が増え、サーバーを乗っ取られると止められる</td></tr>
+          <tr><th scope="row">専用の機器</th><td>Webサーバーの手前に、WAFの機器や仮想の機器を置く</td><td>多くのサイトをまとめて守れる。機器の更新と保守が要る</td></tr>
+          </tbody></table></div>
+          <p>クラウドやCDNのWAFを使うときは、<span class="marker">Webサーバーが、WAFを通ったリクエストだけを受け付けるようにする</span>ことが大切です。サーバーのIPアドレスに直接リクエストを送れると、WAFを通らずに届いてしまいます。11.4で学んだNISCの注意喚起も、CDNでオリジンのサーバーのIPアドレスを隠すことを挙げていました。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="rollout" aria-labelledby="h-rollout">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rollout">記録だけの段階から始める</h2></div>
+        <div class="article-content">
+          <p>WAFは、正しいリクエストを攻撃と見なして止めてしまうこと（<b>誤検知</b>）があります。たとえば、問い合わせの本文に、SQLの命令と同じ英単語が並んでいるだけで止められることがあります。そのため、14.4のアプリケーション制御と同じく、段階を踏んで当てます。</p>
+          <ol class="steps">
+          <li><div><b>記録だけの段階で当てる</b><span>止めずに、どのリクエストが規則に当てはまったかを記録します。普段の利用が一通り含まれる期間をとります。</span></div></li>
+          <li><div><b>当てはまったものを確かめる</b><span>攻撃の試みか、正しい利用かを見分けます。正しい利用なら、そのURLと欄、その規則に絞って例外を作ります。WAF全体を止めたり、サイト全体を例外にしたりしません。</span></div></li>
+          <li><div><b>止める段階に切り替える</b><span>確かめが終わった規則から止めます。止めたときに利用者に出す画面と、問い合わせ先を用意します。</span></div></li>
+          <li><div><b>手入れを続ける</b><span>規則の更新、アプリの改修のときの見直し、記録の定期的な確認を、誰が行うかを決めます。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">見積もり依頼のフォームが止まる</p>
+          <p>制作会社との契約の更新の時期が来て、あおば商事は、12.13で検討するとしていたCDNとWAFを、制作会社が契約するクラウドの機能で使うことにしました。制作会社は、まず2週間、記録だけの段階で当てました。</p>
+          <p>記録を見ると、製品検索の欄に記号を並べたリクエスト（第12章の導入で報告されたものと似たもの）が、毎日のように当てはまっていました。一方で、取引先が見積もり依頼のフォームに書いた仕様の説明が、SQLの命令に似ているとして当てはまったものもありました。制作会社は、見積もり依頼の本文の欄だけ、その規則を外す例外を作り、ほかの規則とほかの欄はそのまま止める段階にしました。</p>
+          <p>あわせて、マイページのログインと見積もり依頼のAPIに回数の制限を設け（12.12）、Webサーバーは、CDNを通ったリクエストだけを受け付ける設定にしました。担当者は、WAFの記録の要約を毎月の報告に加えてもらい、例外を作るときは理由を報告してもらう取り決めを、制作会社と結びました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">WAFで防げないこと</h2></div>
+        <div class="article-content">
+          <p>WAFは便利ですが、12.2で学んだ根本の対策の代わりにはなりません。</p>
+          <ul class="dot-list">
+          <li><b>アプリの理屈の誤り</b>：12.9の、URLの番号を書き換えるとほかの取引先の見積書が見える不備は、リクエストの形は正しいため、WAFでは見分けられない</li>
+          <li><b>正しい認証情報での不正</b>：盗まれたパスワードでのログインは、形の上では正しいリクエスト</li>
+          <li><b>WAFを通らない道</b>：サーバーに直接届く道、管理の画面への別の入口</li>
+          <li><b>規則のすり抜け</b>：文字の書き方を変えるなどして、規則に当てはまらない形にしたリクエスト</li>
+          </ul>
+          <p>緊急の脆弱性が公表され、修正をすぐには当てられないとき、その脆弱性を突くリクエストを止める規則を、WAFに先に入れることがあります（<b>仮想パッチ</b>と呼ばれることがあります）。13.5で学んだ「修正が出る前の手順」の一つとして役立ちますが、<span class="marker">修正を当てるまでの時間をかせぐもの</span>で、修正の代わりではありません。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>WAFを入れたので、Webアプリの脆弱性の診断や改修は後回しにしてよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>WAFは、明らかな攻撃を止め、試みに気付くための保険的な対策です。認可の抜けのような不備は止められず、規則をすり抜ける形もあります。不備は、作り方で直します（12.2、第20章）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>WAFは、Webアプリの手前でHTTPのリクエストの中身を調べ、攻撃に見えるものを止める仕組みで、サーバーの側を守る</li>
+            <li>攻撃の特徴で止める、許可した形だけを通す、回数を制限する、の組み合わせで守る</li>
+            <li>置き場所には、クラウドやCDN、サーバーの中、専用の機器があり、WAFを迂回してサーバーに届く道を閉じる</li>
+            <li>誤検知があるため、記録だけの段階から始め、例外は欄と規則に絞り、手入れを続ける</li>
+            <li>認可の抜けや正しい認証情報での不正は防げない。仮想パッチは修正までの時間をかせぐもので、根本の対策の代わりではない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>WAF<small>Web Application Firewall</small></dt><dd>Webアプリの手前でHTTPのリクエストの中身を調べ、攻撃に見えるものを止める仕組み。<span class="terms__ref">→ 第20章・第21章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>誤検知<small>false positive</small></dt><dd>正しい通信や操作を、攻撃や異常と見なしてしまうこと。<span class="terms__ref">→ 第23章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>回数の制限<small>rate limiting</small></dt><dd>同じ送り主や利用者からの、時間あたりのリクエストの数を制限すること。</dd></div>
+            <div class="terms__item"><dt>仮想パッチ<small>virtual patching</small></dt><dd>修正をすぐ当てられない脆弱性を突くリクエストを、WAFなどで先に止めること。修正の代わりではない。<span class="terms__ref">→ 第13章を参照</span></dd></div>
+            <div class="terms__item"><dt>オリジンのサーバー<small>origin server</small></dt><dd>CDNやWAFの後ろにある、本来のWebサーバー。直接届く道を閉じる。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ファイアウォールとWAFの違いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ファイアウォールは主にアドレスとポート番号を見るが、WAFはHTTPのリクエストの中のURLや入力の値まで見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>WAFは、ファイアウォールの代わりにネットワークのすべての通信を見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>どちらも同じものを見ており、名前が違うだけである</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　WAFは、Webサーバーへ通してよいと決めた通信の中身を確かめます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">クラウドのWAFを使い始めたのに、WebサーバーのIPアドレスに直接リクエストを送ると、そのまま届くことがわかりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>WAFの規則を増やす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>問題はないので、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>Webサーバーが、WAFを通ったリクエストだけを受け付けるように設定する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　直接届く道が残っていると、WAFを迂回されます。<a href="#place">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">WAFを当てたところ、取引先が書いた見積もり依頼の本文が攻撃と見なされて止まりました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>WAFをすべて止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>その欄とその規則に絞って例外を作り、理由を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>サイト全体を、WAFの対象から外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　例外は最小にします。記録だけの段階で、誤検知を先に見つけておくのが基本です。<a href="#rollout">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">WAFを入れていれば、URLの番号を書き換えるとほかの取引先の情報が見える認可の不備も止められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　リクエストの形が正しいため、WAFでは見分けられません。作り方で直します。<a href="#limits">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">緊急の脆弱性に対して、WAFで先にリクエストを止める「仮想パッチ」の位置付けとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>修正を当てる必要がなくなる、恒久的な対策</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>脆弱性の診断の代わりになる対策</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>修正を当てるまでの時間をかせぐ、一時的な対策</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　修正が出たら、できるだけ早く当てます（13.5、13.9）。<a href="#limits">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>入力の扱いと認可の作り方：第20章「安全な設計と開発」</li>
+              <li>WAFの記録とアクセスログの分析：第23章「ログ管理とセキュリティ監視」</li>
+              <li>許可を得たWebアプリの診断：第28章「脆弱性診断」</li>
+            </ul>
+            <p>WAFは、Webサイトという特定の入口の前で中身を確かめました。次の節では、ネットワークを流れる通信全体から、攻撃や侵入の跡に気付き、止めるIDS・IPSを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Web Application Firewall」（OWASP Foundation、2026年12月8日確認、https://community.owasp.org/Web_Application_Firewall）：WAFの定義、サーバーを守るリバースプロキシとしての性質、調整の手間、ModSecurity CRSとCoraza</li>
+            <li>「DDoS攻撃への対策について（注意喚起）」（内閣サイバーセキュリティセンター、2025年2月4日、https://www.cyber.go.jp/pdf/news/press/20250204_ddos.pdf）：CDNでオリジンのサーバーのIPアドレスを隠すこと（11.4で扱った資料）</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）：根本的解決と保険的対策の考え方（12.2で扱った資料）</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch15-03.html"><small>PREV</small>15.3 ファイアウォール</a>
+          <a class="next" href="ch15-05.html"><small>NEXT</small>15.5 IDS・IPS</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

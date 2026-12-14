@@ -1,0 +1,119 @@
+@chapter 4|Webとクラウドの基礎|1|第1部 ITとセキュリティの基礎
+@no 4.3
+@file ch04-03.html
+@title URL・ドメイン・DNSの関係
+@desc URLの各部分の意味、ドメイン名の階層と持ち主の読み取り方、URLからDNSで接続先が決まる流れ、使い終わったDNSの設定が残ることの危険を学びます。
+@lead メールのリンクを開く前に「URLを確かめましょう」とよく言われます。しかし、URLのどこを見れば、接続先が本物かを判断できるのでしょうか。この節では、URLを部分に分けて読み、ドメイン名の持ち主を見分ける方法と、3.8で学んだDNSとのつながりを学びます。
+@prev ch04-02.html|4.2 ブラウザーとWebサーバー
+@next ch04-04.html|4.4 Cookieとセッション
+
+== url | URLの構造
+<p><strong>URL</strong>（Uniform Resource Locator）は、インターネット上の情報の場所を示す書き方です。次のURLを例に、部分ごとの意味を見ます。</p>
+<pre class="code"><code>https://shop.example.com:443/products/list?category=pen#top</code></pre>
+<div class="table-wrap"><table>
+<caption>表4-6　URLの各部分</caption>
+<thead><tr><th scope="col">部分</th><th scope="col">例</th><th scope="col">意味</th></tr></thead>
+<tbody>
+<tr><th scope="row">スキーム</th><td><code>https</code></td><td>どの方法でやり取りするか（<a href="ch03-10.html#https">3.10</a>）</td></tr>
+<tr><th scope="row">ホスト名</th><td><code>shop.example.com</code></td><td>接続先の名前。DNSでIPアドレスを調べる対象になる</td></tr>
+<tr><th scope="row">ポート番号</th><td><code>443</code></td><td>接続先のどのサービスか（<a href="ch03-07.html#port">3.7</a>）。httpsなら443、httpなら80が決まりで、その場合は普通は省略される</td></tr>
+<tr><th scope="row">パス</th><td><code>/products/list</code></td><td>サーバーの中の、どの情報か</td></tr>
+<tr><th scope="row">クエリ</th><td><code>?category=pen</code></td><td>サーバーに渡す追加の条件。検索の言葉などが入る</td></tr>
+<tr><th scope="row">フラグメント</th><td><code>#top</code></td><td>ページの中の位置。サーバーには送られず、ブラウザーの中だけで使われる</td></tr>
+</tbody></table></div>
+<p>4.2で学んだ<strong>オリジン</strong>は、このうちスキーム、ホスト名、ポート番号の組み合わせです。<code>https://shop.example.com</code> と <code>https://www.example.com</code> は、ホスト名が違うため、別のオリジンとして扱われます。</p>
+<h3 class="article-h3">URLに秘密を入れない</h3>
+<p>HTTPSでは、パスとクエリも暗号化されて送られます。しかし、URLはブラウザーの履歴やWebサーバーのアクセスログに残り、画面の共有やスクリーンショットで人の目にも触れます。<span class="marker">パスワードや個人情報などの秘密は、URLに入れて送らない</span>ように作るのが基本です。</p>
+
+== domain | ドメイン名の階層と持ち主
+<p>3.8で学んだように、ドメイン名は右から左へ、大きな区分から小さな区分へと並んでいます。</p>
+<div class="table-wrap"><table>
+<caption>表4-7　ドメイン名の区分（shop.example.com の場合）</caption>
+<thead><tr><th scope="col">区分</th><th scope="col">例</th><th scope="col">決める人</th></tr></thead>
+<tbody>
+<tr><th scope="row">トップレベルドメイン</th><td><code>com</code></td><td>国際的な取り決めで定められている。<code>jp</code>、<code>com</code>、<code>org</code>など</td></tr>
+<tr><th scope="row">登録したドメイン</th><td><code>example.com</code></td><td>登録の窓口（レジストラ）を通じて、申し込んだ人が登録する</td></tr>
+<tr><th scope="row">サブドメイン</th><td><code>shop</code></td><td>登録したドメインの持ち主が、自由に作れる</td></tr>
+</tbody></table></div>
+<p><code>co.jp</code> のように、二段で一つの区分になっているものもあります。この場合、持ち主を示すのは、その左にある名前です。</p>
+<p>大切なのは、<span class="marker">サブドメインは、登録したドメインの持ち主なら、どんな名前でも作れる</span>ことです。つまり、URLの左の方に有名な会社名が書かれていても、その会社のサイトとは限りません。</p>
+<h3 class="article-h3">持ち主を読み取る</h3>
+<p>次の表では、あおば商事のドメイン名を、架空の <code>aoba-shoji.example</code> として、持ち主の読み取り方を確かめます。<code>evil.example</code> は、あおば商事とは関係のない第三者のドメインとします。</p>
+<div class="table-wrap"><table>
+<caption>表4-8　URLとドメインの持ち主</caption>
+<thead><tr><th scope="col">URL</th><th scope="col">ホスト名の持ち主</th><th scope="col">読み取り方</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>https://www.aoba-shoji.example/</code></th><td>あおば商事</td><td>トップレベルドメインのすぐ左が <code>aoba-shoji</code></td></tr>
+<tr><th scope="row"><code>https://login.aoba-shoji.example.evil.example/</code></th><td>第三者</td><td>右から読むと <code>evil.example</code>。<code>aoba-shoji</code> はその中のサブドメインにすぎない</td></tr>
+<tr><th scope="row"><code>https://evil.example/aoba-shoji.example/login</code></th><td>第三者</td><td>ホスト名は <code>evil.example</code>。<code>aoba-shoji.example</code> はパスの一部</td></tr>
+<tr><th scope="row"><code>https://aoba-shoji.example@evil.example/</code></th><td>第三者</td><td><code>@</code> より前はホスト名ではない。接続先は <code>evil.example</code></td></tr>
+</tbody></table></div>
+<p>最後の例の <code>@</code> を使う書き方は、HTTPの仕様（RFC 9110）でも、接続先をごまかすためにフィッシングで使われるおそれがあると注意されています。見た目の似た文字を使う偽のドメイン名や、偽サイトの見分け方は、第7章で学びます。</p>
+<div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+<p class="box__title">ホスト名を、右から読む</p>
+<p>URLを確かめるときは、スキームの後ろから最初の <code>/</code> までのホスト名を取り出し、右から読んで、登録したドメインが本物かどうかを確かめます。</p>
+</div></div>
+
+== dns | URLからDNSへ
+<p>ブラウザーは、URLからホスト名を取り出し、DNSでIPアドレスを調べます（<a href="ch03-08.html#flow">3.8</a>）。このとき使われるのが、3.8で学んだDNSのレコードです。</p>
+<ul class="dot-list">
+<li><b>Aレコード・AAAAレコード</b>：ホスト名に、IPアドレスを直接結びつける</li>
+<li><b>CNAMEレコード</b>：ホスト名に、別のホスト名を結びつける。クラウドサービスやWebサイトの配信サービスを使うとき、自社のサブドメインを、事業者が用意したホスト名に向けるためによく使われる</li>
+</ul>
+<p>たとえば、<code>campaign.aoba-shoji.example</code> をCNAMEで外部のサービスのホスト名に向けると、利用者には自社のドメイン名のまま、外部のサービスのページが表示されます。</p>
+<h3 class="article-h3">使い終わったDNSの設定が残る危険</h3>
+<p>外部のサービスの契約をやめても、DNSのCNAMEレコードを消し忘れると、自社のサブドメインが、もう使っていない向け先を指したまま残ります。このような設定を、宙に浮いたDNSの設定（dangling DNS）と呼びます。</p>
+<p>サービスによっては、その向け先の名前を、別の利用者が新しく取得できることがあります。そうなると、<span class="marker">自社のドメイン名のまま、第三者が用意した内容が表示される</span>おそれがあります。これを<strong>サブドメインの乗っ取り</strong>と呼びます。利用者から見ると、URLは本物の会社のドメインなので、偽物と気付くのは困難です。</p>
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">終わったはずのキャンペーンサイト</p>
+<p>情報システム担当者は、3.8で見直したドメインの管理画面で、DNSのレコードを一覧にしました。すると、以前のキャンペーンで使った <code>campaign.aoba-shoji.example</code> のCNAMEレコードが、契約をやめた外部のサービスを指したまま残っていました。</p>
+<p>担当者は、不要になったレコードを削除しました。そして、DNSのレコードを情報資産台帳に加え、レコードごとに、目的、担当者、使い終わる予定日を書き、外部のサービスの契約をやめるときは、DNSの設定も見直す手順にしました。</p>
+</div></div>
+
+@summary
+- URLは、スキーム、ホスト名、ポート番号、パス、クエリ、フラグメントからなる
+- URLは履歴やログに残るため、秘密をURLに入れて送らない
+- ドメイン名は右から読む。サブドメインは、登録したドメインの持ち主が自由に作れる
+- ブラウザーはホスト名をDNSで調べる。CNAMEは、自社の名前を外部のサービスに向けるときに使われる
+- 使い終わったDNSの設定が残ると、自社のドメイン名のまま第三者の内容が表示されるおそれがある
+
+@keywords
+URL|Uniform Resource Locator|インターネット上の情報の場所を示す書き方。|
+ホスト名||URLの中の、接続先の名前。DNSでIPアドレスを調べる対象。|
+サブドメイン||登録したドメインの持ち主が、その左側に自由に作れる名前。|
+レジストラ||ドメイン名の登録を受け付ける窓口となる事業者。|→ 第16章で詳しく
+CNAMEレコード||ホスト名に、別のホスト名を結びつけるDNSのレコード。|
+サブドメインの乗っ取り||使い終わったDNSの設定を悪用され、自社のドメイン名で第三者の内容が表示されること。|→ 第16章で詳しく
+
+@quiz
+Q 選択 b | <code>https://shop.example.com/list?item=10#review</code> のうち、サーバーに送られず、ブラウザーの中だけで使われる部分はどれですか。
+- <code>?item=10</code>
+- <code>#review</code>
+- <code>/list</code>
+E #url|Section 01|フラグメントはページの中の位置を示し、サーバーには送られません。クエリは送られ、ログにも残ります。
+Q ケース c | あおば商事（<code>aoba-shoji.example</code>）を名乗るメールに、次のURLが書かれていました。あおば商事が持つドメインのURLはどれですか。
+- <code>https://aoba-shoji.example.evil.example/login</code>
+- <code>https://aoba-shoji.example@evil.example/</code>
+- <code>https://support.aoba-shoji.example/login</code>
+E #domain|Section 02|ホスト名を取り出して右から読みます。Cのホスト名は <code>support.aoba-shoji.example</code> で、あおば商事のサブドメインです。
+Q 正誤 a | 登録したドメインの持ち主は、そのドメインの左側に、どんな名前のサブドメインでも作ることができる。
+- 正しい
+- 誤り
+E #domain|Section 02|そのため、URLの左の方に有名な会社名が書かれていても、その会社のサイトとは限りません。
+Q 状況判断 b | 外部のサービスで作ったキャンペーンサイトの契約を終了しました。自社のサブドメインがそのサービスを指すCNAMEレコードは、まだ残っています。最も適切な対応はどれですか。
+- サイトはもう見られないので、レコードはそのままでよい
+- 不要になったレコードを削除し、契約の終了時にDNSも見直す手順にする
+- レコードのことは、ドメインの登録の窓口がすべて管理してくれる
+E #dns|Section 03|使い終わったDNSの設定が残ると、自社のドメイン名のまま、第三者の内容が表示されるおそれがあります。
+
+@nextbox
+- 見た目の似たドメイン名と、偽サイトの見分け方：第7章「メール・Web・SNSの安全な利用」
+- DNSとドメインの安全な管理、レジストラとDNS事業者の保護：第16章「メールとドメインのセキュリティ」
+URLでつながったブラウザーとサーバーは、何度もやり取りを繰り返します。次の節では、サーバーがそのやり取りの相手を覚えておくための、Cookieとセッションを学びます。
+
+@sources
+- RFC 3986「Uniform Resource Identifier (URI): Generic Syntax」（IETF、2005年1月、https://www.rfc-editor.org/rfc/rfc3986）：URLの構造
+- RFC 9110「HTTP Semantics」（IETF、2022年6月、https://www.rfc-editor.org/rfc/rfc9110）：既定のポート番号、<code>@</code> を含むURLへの注意（4.2.4節）
+- RFC 6454「The Web Origin Concept」（IETF、2011年12月、https://www.rfc-editor.org/rfc/rfc6454）：オリジン
+- 「Prevent dangling DNS entries and avoid subdomain takeover」（Microsoft Learn、2026年7月更新、https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover）：サブドメインの乗っ取り
+- <code>example.com</code> と <code>.example</code> は、説明用に予約された名前（RFC 2606）です。

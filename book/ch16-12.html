@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16.12 レジストラとDNS事業者の保護 | 第16章 メールとドメインのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ドメインを支える登録者・レジストラ・レジストリ・DNS事業者の関係、ドメインの乗っ取りに使われる道（連絡先のメールの乗っ取り、窓口へのなりすまし、更新の抜け、管理画面の乗っ取り）、管理画面のアカウントと連絡先と更新の守り方、移転や変更を止めるロック、乗っ取られたときや止まったときの備えを、第16章のまとめとして学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch16-index.html">第16章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch16-index.html">第16章 メールとドメインのセキュリティ</a></li>
+          <li aria-current="page">16.12 レジストラとDNS事業者の保護</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第16章 メールとドメインのセキュリティ</span>
+          <span class="article-hero__no">SECTION 16.12</span>
+        </div>
+        <h1 class="article-hero__title">レジストラとDNS事業者の保護</h1>
+        <p class="article-hero__lead">3.8では、ドメインの管理画面のアカウントが以前の担当者の個人のアドレスで登録されていたのを直し、5.8ではパスキーに切り替えました。この節では、その管理画面の向こう側にある、ドメインを支える事業者と手続きの全体を学びます。ドメインは、メールもWebサイトも支える土台で、そこを奪われると、この章で整えた設定のすべてが書き換えられます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#chain">ドメインを支える事業者</a></li>
+            <li><a href="#hijack">ドメインの乗っ取りの道</a></li>
+            <li><a href="#account">管理画面、連絡先、更新を守る</a></li>
+            <li><a href="#locks">移転と変更を止める鍵</a></li>
+            <li><a href="#prepare">乗っ取られたとき、止まったときに備える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="chain" aria-labelledby="h-chain">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-chain">ドメインを支える事業者</h2></div>
+        <div class="article-content">
+          <p>自社のドメインは、自社だけで管理しているわけではありません。登録の情報も、DNSの答えも、いくつかの事業者を通して扱われています。</p>
+          <figure class="figure">
+          <figcaption><span>図16-5</span>ドメインを支える事業者</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:1"><b>登録者（自社）</b><span>ドメインの持ち主。登録の情報と、使うDNSサーバー（ネームサーバー）を決める</span></div>
+          <div class="layer" style="--lv:2"><b>リセラー・レジストラ（登録の窓口）</b><span>登録者の申し込みを受け付け、レジストリに取り次ぐ。JPドメイン名では指定事業者と呼ぶ。管理画面と、更新や移転の手続きを提供する</span></div>
+          <div class="layer" style="--lv:3"><b>レジストリ</b><span>そのトップレベルドメイン（.jp、.comなど）の登録の情報を管理し、どのネームサーバーに聞けばよいかをDNSで公開する</span></div>
+          <div class="layer" style="--lv:4"><b>DNS事業者</b><span>自社のドメインのレコード（16.11）を持つ権威DNSサーバーを動かす。レジストラが兼ねることも、クラウドの事業者や制作会社のことも多い</span></div>
+          </div>
+          <p class="figure__note">JPRSは、ネームサーバーの情報が、登録者からリセラー、レジストラ、レジストリへと申請され、レジストリが自らのDNSサーバーに登録・公開すると説明しています。どこかで登録の情報を書き換えられると、ドメインの答えそのものが攻撃者のDNSサーバーから返るようになります。</p>
+          </figure>
+          <p>ここで大切なのは、<span class="marker">ドメインの管理画面のアカウントと、登録の情報の連絡先が、ドメインそのものの鍵になっている</span>ことです。アカウントに入られれば、ネームサーバーを書き換えられ、MXもSPFもDMARCも、攻撃者の思いどおりにされます。JPRSも、企業のドメイン名が乗っ取られると、正しいURLで偽のWebサイトが表示されたり、企業宛てのメールが盗まれたり、ドメイン名の名義を書き換えられたりする被害が起きるとしています。</p>
+          <figure class="figure figure--image" data-img="images/ch16/ch16-12-registrar.png">
+          <figcaption><span>図16-6</span>住所の案内板を書き換えられると、正しい住所でも別の建物に着く</figcaption>
+          <div class="figure__ph" role="img" aria-label="町の入口に、住所ごとに行き先の建物を示す大きな案内板が立っている。案内板の横には鍵のかかった管理の箱があり、その鍵を会社の係の人が首から下げている。右側の場面では、鍵を手に入れた別の人物が案内板の矢印を付け替えていて、正しい住所の書かれた手紙を持った配達の人が、本物の会社の建物ではなく、そっくりな別の建物へ向かっている。"><span class="en">IMAGE</span>画像準備中：ch16-12-registrar.png</div>
+          <p class="figure__note">利用者は正しい名前（住所）を使っていても、案内板（登録の情報とDNS）を書き換えられると、別の場所へ導かれます。案内板の鍵（管理画面のアカウントと連絡先）が守りの中心です。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="hijack" aria-labelledby="h-hijack">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-hijack">ドメインの乗っ取りの道</h2></div>
+        <div class="article-content">
+          <p>MITRE ATT&amp;CKは、ドメインの登録の乗っ取り（T1584.001）について、いくつかの道を挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-26　ドメインの乗っ取りの道と備え</caption>
+          <thead><tr><th scope="col">道</th><th scope="col">内容</th><th scope="col">備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">連絡先のメールのアカウントを乗っ取る</th><td>登録の情報に書かれた持ち主のメールのアカウントに入り、管理画面のパスワードの再設定を行う</td><td>連絡先を、強い認証で守った会社の役割のアドレスにする。個人のアドレスにしない（3.8）</td></tr>
+          <tr><th scope="row">窓口になりすます</th><td>レジストラのサポートの窓口に、持ち主を装って連絡し、アカウントの回復や変更をさせる（7.9）</td><td>レジストラの本人確認の手順を確かめる。変更を止めるロックを使う</td></tr>
+          <tr><th scope="row">更新の抜けを突く</th><td>更新の手続きの隙や、期限切れを狙う</td><td>自動更新と、会社で管理する支払いの方法。期限を一覧で見る</td></tr>
+          <tr><th scope="row">管理画面のアカウントに入る</th><td>レジストラや、ドメインを管理できるクラウドのサービスのアカウントを乗っ取る</td><td>人ごとのアカウント、フィッシング耐性のある認証（5.8）、業者の権限を絞る</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKは、ドメインを乗っ取った攻撃者が、今あるレコードを残したまま、自分のサブドメインだけを加えることがあるとも説明しています（ドメインシャドーイング）。サービスが止まらないため、長い間気付かれないことがあります。16.11のレコードの一覧と管理画面を突き合わせる作業は、これに気付くためにも役立ちます。</p>
+          <p>米国のCISAは、2019年1月、政府機関のDNSが書き換えられる攻撃が続いたことを受けて、緊急の指令（ED 19-01）を出しました。求めた対策は、公開しているDNSのレコードの確認、DNSを変更できるアカウントのパスワードの変更、そのアカウントの多要素認証、Certificate Transparencyのログの見張りでした。この指令はすでに終了していますが、どれも、規模を問わずに当てはまる備えです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="account" aria-labelledby="h-account">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-account">管理画面、連絡先、更新を守る</h2></div>
+        <div class="article-content">
+          <p>JPRSと、ICANNのSSAC（Security and Stability Advisory Committee）の報告書SAC044は、ドメインの登録者が行うべきことをまとめています。共通するのは、次の点です。</p>
+          <ul class="dot-list">
+          <li><b>組織として管理する</b>：部署ごとにばらばらにドメインを取らず、担当する部門と人、ルールと手順を決める。JPRSは、全体を把握できない状態が、管理が放置されたドメインを生み、乗っ取りのリスクを大きくするとしている</li>
+          <li><b>認証を強くする</b>：推測されにくいパスワードと、二要素認証など強い認証を使う。管理画面には人ごとのアカウントを作り、権限を分ける</li>
+          <li><b>連絡先を最新に保つ</b>：レジストラからの、移転、更新、廃止、レジストラの変更などの確認の連絡を、確実に受け取れるようにする。ドメインが止まると、そのドメインのアドレスには知らせが届かないことも考えて、連絡先を決める</li>
+          <li><b>変更に気付く</b>：登録の情報の変更の知らせのメールを一か所で確かめ、登録の情報を公開の検索（Whois）で定期的に確かめる</li>
+          <li><b>更新を切らさない</b>：自動更新を使い、支払いの方法を、個人ではなく会社として管理する。数年分をまとめて更新することもできる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="locks" aria-labelledby="h-locks">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-locks">移転と変更を止める鍵</h2></div>
+        <div class="article-content">
+          <p>管理画面のアカウントを守っても、手続きそのものを止める仕組みを重ねておくと、乗っ取りの被害を防ぎやすくなります。</p>
+          <div class="table-wrap"><table>
+          <caption>表16-27　移転と変更を止める仕組み</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">移転のロック</th><td>レジストラの管理画面で、ドメインを別のレジストラに移す手続きを止めておく。移転の手続きに使う認証のための情報（認証コードなど）は、必要なときだけ出す。手続きの名前と方法は、ドメインの種類やレジストラによって違う</td></tr>
+          <tr><th scope="row">レジストリロック</th><td>レジストリの側で、登録の情報の変更を止める。JPRSのレジストリロックサービスは、JPドメイン名の登録者の名前、組織名、ネームサーバーの設定などが意図せず書き換えられることを防ぐため、登録の情報の変更、移転、廃止、指定事業者の変更などの申請の受け付けを制限する。指定事業者を通して提供され、取り扱わない事業者もある</td></tr>
+          <tr><th scope="row">変更の前の確認</th><td>レジストラによっては、大事な変更の前に、登録された連絡先への確認や、追加の認証を求める設定がある</td></tr>
+          </tbody></table></div>
+          <p>ロックをかけると、正しい変更の手続きにも時間がかかるようになります。ネームサーバーを替える予定（DNS事業者の変更など）があるときは、ロックを外す手順と、外せる人を決めておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="prepare" aria-labelledby="h-prepare">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prepare">乗っ取られたとき、止まったときに備える</h2></div>
+        <div class="article-content">
+          <p>DNSは、レコードの中身と、名前を答える仕組みの両方が働いて初めて使えます。JPRSは、2025年10月に大手のクラウドのサービスで起きた大規模な障害で、DNSのデータや名前の解決にも影響が及んだことから、DNSの構成要素とDNSデータの両方を守る重要性が改めて認識されたと振り返っています。</p>
+          <ul class="dot-list">
+          <li><b>連絡先を手元に置く</b>：レジストラとDNS事業者の緊急の連絡先と、本人確認に必要な情報を、ドメインが使えないときでも見られる場所に控える</li>
+          <li><b>レコードの控えを取る</b>：DNSのレコードの一覧（16.11）と、DNS事業者から書き出した設定を、定期的に控える。乗っ取られたり、誤って消したりしたときに戻すために使う</li>
+          <li><b>止まったときの影響を知る</b>：DNS事業者が止まると、Webサイトもメールも止まる。別の事業者のDNSサーバーを予備にする方法もあるが、DNSSECや設定の同期の手間を確かめて判断する</li>
+          <li><b>乗っ取りに気付いたら</b>：すぐにレジストラに連絡し、管理画面の記録を確かめ、メールとWebサイトの利用者に知らせる。対応の流れは第24章で学ぶ</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">ドメインの鍵を、誰が持っているのか</p>
+          <p>章の導入で、ドメインの更新は、総務部の一人の社員が、案内のメールを受けて手作業で行っていることがわかりました。支払いのクレジットカードは、その社員が持つ会社のカードで、翌月に有効期限が切れる予定でした。移転のロックもかかっていませんでした。</p>
+          <p>情報システム担当者は、総務部長と相談して、ドメインの更新を自動更新にし、支払いを総務部が管理する会社のカードに替え、5年分をまとめて更新しました。登録の情報の連絡先は、担当者と総務部長の2人に届く役割のアドレスにし、ドメインが止まったときにも知らせが届くよう、メールサービスの事業者のドメインの予備のアドレスも加えました。移転のロックをかけ、レジストラがレジストリロックの取り次ぎを行っていることを確かめて申し込みました。ロックを外せるのは担当者と総務部長の2人と決めました。</p>
+          <p>管理画面を見直すと、Webサイトの公開のときに制作会社のために作った、すべての操作ができるアカウントが残っていました。担当者は制作会社と話し、このアカウントを止め、Webサイトに関わるDNSのレコードの変更は、制作会社から依頼を受けて、あおば商事の担当者が行うことにしました。管理画面の操作の記録と、登録の情報の変更の知らせは、毎月の相談先との確認で見ることにしました。</p>
+          <p>最後に、担当者は、表16-5の送る仕組みの一覧、16.11のDNSのレコードの一覧、レジストラとDNS事業者の情報（契約、連絡先、ロック、外せる人、レコードの控えの場所）を「メールとドメインの台帳」の1枚にまとめ、四半期ごとの相談先との見直し（13.11、15.12）の対象に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ドメインは、登録者、レジストラ（指定事業者）、レジストリ、DNS事業者の手続きと仕組みに支えられている</li>
+            <li>管理画面のアカウントと登録の情報の連絡先が、ドメインそのものの鍵になる。奪われると、メールとWebサイトの設定がすべて書き換えられる</li>
+            <li>乗っ取りの道には、連絡先のメールの乗っ取り、窓口へのなりすまし、更新の抜け、管理画面のアカウントの乗っ取りがある</li>
+            <li>組織として管理し、強い認証、最新の連絡先、変更の知らせ、自動更新と会社の支払いで守り、移転のロックやレジストリロックを重ねる</li>
+            <li>緊急の連絡先とレコードの控えを手元に置き、乗っ取られたときと止まったときに備える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>レジストラ<small>registrar</small></dt><dd>ドメイン名の登録の申し込みを受け付け、レジストリに取り次ぐ事業者。JPドメイン名では指定事業者と呼ぶ。</dd></div>
+            <div class="terms__item"><dt>レジストリ<small>registry</small></dt><dd>トップレベルドメインの登録の情報を管理し、DNSで公開する組織。</dd></div>
+            <div class="terms__item"><dt>ドメインの乗っ取り<small>domain hijacking</small></dt><dd>管理画面のアカウントや手続きの隙を使い、持ち主の許しなくドメインの登録の情報を書き換えること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>レジストリロック<small>registry lock</small></dt><dd>レジストリの側で、ドメインの登録の情報の変更や移転の申請の受け付けを制限する仕組み。</dd></div>
+            <div class="terms__item"><dt>ドメインシャドーイング<small>domain shadowing</small></dt><dd>乗っ取ったドメインに、今あるレコードを残したまま、攻撃者のサブドメインを加えること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ドメインの管理画面のアカウントを乗っ取られた場合に起こりうることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社員のパソコンのストレージが暗号化される</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ネームサーバーやMX、SPF、DMARCのレコードを書き換えられ、メールとWebサイトが攻撃者の思いどおりにされる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>社員のパスワードマネージャーが使えなくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　管理画面のアカウントと連絡先は、ドメインそのものの鍵です。<a href="#chain">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ドメインの登録の情報の連絡先を、退職した担当者の個人のアドレスのままにしておくことの危険として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>ドメインの名前が自動で変わる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>DNSSECの署名が消える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>そのアドレスを乗っ取られると、管理画面のパスワードを再設定されるおそれがあり、確認の連絡も受け取れない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　連絡先のメールのアカウントを乗っ取る道があります。会社の役割のアドレスにし、強い認証で守ります。<a href="#hijack">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ドメインの更新の支払いを一人の社員の個人のカードに頼っていると、カードの期限切れや異動で更新が抜け、ドメインを失うおそれがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　自動更新を使い、支払いの方法を会社として管理します。<a href="#account">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">レジストリロックの説明として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ドメインのDNSの答えに電子署名を付ける仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>レジストリの側で、登録の情報の変更や移転などの申請の受け付けを制限する仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>メールを送らないドメインであることを示すDNSのレコード</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ロックをかけると正しい変更にも時間がかかるため、外す手順と外せる人を決めておきます。<a href="#locks">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事のレジストラの管理画面に、Webサイトの公開のときに制作会社のために作った、すべての操作ができるアカウントが残っていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>制作会社と話してアカウントを止め、必要なDNSのレコードの変更は、依頼を受けて自社の担当者が行う形にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>制作会社が困らないよう、そのまま残す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>アカウントのパスワードを、制作会社の全員に知らせる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　業者の権限は、必要な分だけにします。管理画面の操作の記録も確かめます。<a href="#prepare">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>乗っ取られたときの対応の流れ：第24章「インシデントレスポンス」</li>
+              <li>委託先や事業者の評価と契約：第34章「サードパーティーとサプライチェーン」</li>
+              <li>止まったときの事業の続け方：第35章「事業継続と災害対策」</li>
+            </ul>
+            <p>これで第16章の各節は終わりです。章末ページで、メールとドメインの守りを四つの層で振り返り、確認問題と実践課題に取り組みましょう。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ドメイン名の乗っ取りに関する注意」（JPRS、2026年12月8日確認、https://jprs.jp/registration/domain-hijacking/）：乗っ取りの被害と手法、社内のドメイン名の管理体制、Whoisでの確認と変更の通知の確認、連絡先を最新に保つこと、適切な認証の設定</li>
+            <li>「レジストリロックサービス」（JPRS、2026年12月8日確認、https://jprs.jp/about/dom-rule/registry-lock/）：制限される申請、指定事業者を通して提供されること</li>
+            <li>「ドメイン名重要ニュース」（JPRS、2014年12月17日、https://jprs.jp/related-info/important/2014/141217.html）：ネームサーバーの情報が登録者からリセラー、レジストラ、レジストリへと申請される流れ</li>
+            <li>「ドメイン名重要ニュース 2025年」（JPRS、2025年12月19日、https://jprs.jp/related-info/important/2025/251219.html）：2025年10月の大手クラウドのサービスの障害と、DNSの構成要素とデータの両方を守る重要性</li>
+            <li>「Compromise Infrastructure: Domains (T1584.001)」（MITRE ATT&amp;CK、v20.1、https://attack.mitre.org/techniques/T1584/001/）：連絡先のメールの乗っ取りによる再設定、窓口へのソーシャルエンジニアリング、更新の隙、ドメインを管理できるクラウドのサービスの乗っ取り、ドメインシャドーイング</li>
+            <li>「ED 19-01: Mitigate DNS Infrastructure Tampering (Closed)」（CISA、2019年1月22日発行、現在は終了、https://www.cisa.gov/news-events/directives/ed-19-01-mitigate-dns-infrastructure-tampering-closed）：DNSのレコードの確認、パスワードの変更、多要素認証、Certificate Transparencyのログの見張り</li>
+            <li>「SAC044 A Registrant's Guide to Protecting Domain Name Registration Accounts」（ICANN SSAC、2010年11月5日、https://www.icann.org/groups/ssac/documents/sac-044-en）：登録者がドメインの登録のアカウントを守るための対策</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch16-11.html"><small>PREV</small>16.11 DNSとドメインの安全な管理</a>
+          <a class="next" href="ch16-summary.html"><small>NEXT</small>第16章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

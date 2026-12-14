@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20.1 セキュリティ・バイ・デザイン | 第20章 安全な設計と開発 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティ・バイ・デザインの考え方を学びます。後から足す守りと設計に入れる守りの違い、最小権限や初めは拒否などの安全な設計の原則、安全な初めの設定、作らない会社が企画と発注の段階で決めることを確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch20-index.html">第20章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+          <li><a href="ch20-index.html">第20章 安全な設計と開発</a></li>
+          <li aria-current="page">20.1 セキュリティ・バイ・デザイン</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第20章 安全な設計と開発</span>
+          <span class="article-hero__no">SECTION 20.1</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティ・バイ・デザイン</h1>
+        <p class="article-hero__lead">13.2では、仕様どおりに作っても弱い「設計上の欠陥」は、プログラムを一か所直すだけでは済まないことを学びました。守りは、できあがった後に足すより、作る前の設計に入れておくほうが、確かで手間も少なくなります。この節では、その考え方と、設計で使う原則を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">守りを、設計に入れる</a></li>
+            <li><a href="#principles">安全な設計の原則</a></li>
+            <li><a href="#defaults">安全な初めの設定</a></li>
+            <li><a href="#buyer">作らない会社が、企画で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">守りを、設計に入れる</h2></div>
+        <div class="article-content">
+          <p><strong>セキュリティ・バイ・デザイン</strong>（Security by Design）は、システムやソフトウェアを作るときに、セキュリティを後から足す部品ではなく、最初から設計の条件の一つとして扱う考え方です。何を守るのか、誰が何をしてよいのか、壊れたときにどう振る舞うのかを、機能と同じように企画と設計の段階で決めます。</p>
+          <p>第4部で学んだ守りの多くは、すでにあるシステムの外側に重ねるものでした。WAF（15.4）は明らかな攻撃を止めますが、認可の抜けは止められません。EDR（14.3）は端末の上の怪しい動きに気付きますが、Webアプリがほかの取引先の見積書を返してしまう作りは直せません。<span class="marker">外側の守りは、作りの弱さを補う保険で、作りの代わりにはなりません</span>（12.2）。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-1　後から足す守りと、設計に入れる守り</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">後から足す</th><th scope="col">設計に入れる</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">見つかる時期</th><td>受け入れや診断、公開の後</td><td>企画と設計の話し合いの中</td></tr>
+          <tr><th scope="row">直し方</th><td>画面や処理を作り直す。データの持ち方から変えることもある</td><td>図や表を書き直す</td></tr>
+          <tr><th scope="row">直すときの影響</th><td>公開の延期、作り直しの費用、利用者への影響</td><td>ほとんどない</td></tr>
+          <tr><th scope="row">守りの形</th><td>部分ごとの手当てが重なり、抜けが残りやすい</td><td>共通の仕組みで、まとめて当てられる</td></tr>
+          </tbody></table></div>
+          <p>OWASP Top 10:2025の「安全でない設計」（A06 Insecure Design、12.13）は、必要な対策が設計の段階で考えられていないことを分類したものです。実装をどれだけ正しくしても、設計にない確認は生まれません。米国国立標準技術研究所（NIST）の安全な開発の枠組み（20.2）も、守りの要件を決め、設計をリスクの観点で確かめることを、実装より前の作業として挙げています。</p>
+          <figure class="figure figure--image" data-img="images/ch20/ch20-01-design.png">
+          <figcaption><span>図20-1</span>建てた後に穴を開けるか、図面に描いておくか</figcaption>
+          <div class="figure__ph" role="img" aria-label="横に二つの場面が並んでいる。左では、完成した家の壁に作業員が穴を開けて配線を通していて、壁のあちこちに補修の跡がある。右では、建てる前の机の上に家の図面が広げられ、設計者と施主が図面の中の配線の位置を指さして話し合っている。"><span class="en">IMAGE</span>画像準備中：ch20-01-design.png</div>
+          <p class="figure__note">完成した家に配線を通すと、壁を壊して直す手間がかかり、補修の跡が残ります。図面の段階なら、線を一本描き足すだけです。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="principles" aria-labelledby="h-principles">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-principles">安全な設計の原則</h2></div>
+        <div class="article-content">
+          <p>設計の原則の多くは、1975年にSaltzerとSchroederが論文「The Protection of Information in Computer Systems」で示した考え方にさかのぼり、今も多くの手引きに受け継がれています。これまでの章で学んだことも、設計の原則として並べ直せます。</p>
+          <div class="table-wrap"><table>
+          <caption>表20-2　安全な設計の主な原則</caption>
+          <thead><tr><th scope="col">原則</th><th scope="col">意味</th><th scope="col">これまでの例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最小権限</th><td>人にも仕組みにも、業務に必要な最小限の権限だけを与える</td><td>読み取りだけのデータベースのアカウント（12.3）、Webアプリのサーバーの役割（18.2）</td></tr>
+          <tr><th scope="row">初めは拒否</th><td>許すと決めたものだけを許し、決まっていないものは断る</td><td>許可リストによる入力値検証（12.2）、ファイアウォールの規則（15.3）</td></tr>
+          <tr><th scope="row">毎回確かめる</th><td>一度確かめた結果を使い回さず、操作のたびに権限を確かめる</td><td>番号を書き換えた要求での持ち主の確認（12.9）</td></tr>
+          <tr><th scope="row">失敗したら閉じる</th><td>エラーや想定外の状態では、通さない側に倒す</td><td>20.7で学ぶ</td></tr>
+          <tr><th scope="row">攻撃対象を小さく</th><td>使わない機能、入口、項目を作らない</td><td>作らなかった参考URLのプレビュー（12.11）、使っていない追加機能の削除（13.10）</td></tr>
+          <tr><th scope="row">多層防御</th><td>一つの守りが破られても、次の守りで止める</td><td>1.8、WAFと作りの両方（15.4）</td></tr>
+          <tr><th scope="row">職務の分離</th><td>一人で完結させず、重要な操作は別の人の確認を通す</td><td>振込先の登録と承認の分離（17.3）、20.9のコードレビュー</td></tr>
+          <tr><th scope="row">隠すことに頼らない</th><td>仕組みが知られても守れるようにする。秘密にするのは鍵だけ</td><td>公開された暗号の方式と、秘密の鍵（第8章）</td></tr>
+          <tr><th scope="row">使いやすい守り</th><td>正しい使い方がいちばん楽になるようにする</td><td>パスキー（5.8）、会社の配布の画面（14.7）</td></tr>
+          </tbody></table></div>
+          <p>原則どうしは、ぶつかることがあります。たとえば、守りを重ねすぎると使いにくくなり、利用者が守りを避ける道を探し始めます（1.7）。原則は、当てはめるかどうかを機械的に決めるものではなく、業務とリスクに合わせて、どこまで当てるかを話し合うための共通の言葉です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>管理画面のURLを推測されにくい名前にしておけば、管理画面を守れる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>URLは、記録、ブラウザーの履歴、検索、通信の観察から知られることがあります。隠すことは見つかるまでの時間を少し延ばすだけで、守りの中心にはなりません。管理画面は、届く範囲を絞り、強い認証と権限の確認で守ります（11.5、17.5）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="defaults" aria-labelledby="h-defaults">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defaults">安全な初めの設定</h2></div>
+        <div class="article-content">
+          <p>原則の中でも、利用者に最も影響が大きいのが<strong>安全な初めの設定</strong>（Secure by Default）です。作る側が、何もしなくても安全な状態で届くように作り、守りを弱める変更は、利用者が理由を持って選んだときだけにします。</p>
+          <p>この本では、すでに多くの例を見てきました。クラウドの保存先は初めは公開されず（18.3）、OSのマクロは初めはインターネットから来たものを止めます（14.4）。逆に、初めのパスワードのまま動く機器（13.3）や、記録が初めは短い期間しか残らないサービス（18.6）は、利用者が気付いて直さなければ危ないままでした。<span class="marker">利用者の多くは、初めの設定を変えません</span>。作る側が初めの設定を選ぶことは、利用者全員の守りを選ぶことです。</p>
+          <ul class="dot-list">
+          <li>初めのパスワードを共通にしない。最初に使うときに、利用者ごとに決めさせる</li>
+          <li>管理の機能や試験用の機能は、初めは無効にしておく</li>
+          <li>多要素認証や記録など、守りの機能を追加の料金や設定の奥に隠さない</li>
+          <li>守りを弱める設定を選ぶときは、何が弱くなるかを画面で示す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="buyer" aria-labelledby="h-buyer">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-buyer">作らない会社が、企画で決めること</h2></div>
+        <div class="article-content">
+          <p>この本の読者の多くは、システムを自分で作るより、作ってもらう立場にいます。それでも、<span class="marker">設計に何を入れるかは、頼む側の決めることでもあります</span>。頼む側にしかわからないことが多いからです。12.13の表12-28の「企画」の段階を、設計の原則に沿って広げると、次のようになります。</p>
+          <ol class="steps">
+          <li><div><b>扱うデータと、その重さを伝える</b><span>データの分類（19.1）と、漏れたとき、書き換えられたとき、使えなくなったときの影響を、作る側に伝えます。</span></div></li>
+          <li><div><b>誰が、何をしてよいかを表にする</b><span>利用者の種類ごとに、見てよいもの、変えてよいものを決めます（13.2、17.3）。作る側は、この表を設計と試験に使います。</span></div></li>
+          <li><div><b>作らないものを決める</b><span>業務に必要のない機能、項目、つなぎ先を、企画の段階で外します。後から外すより、作らないほうが確かです。</span></div></li>
+          <li><div><b>失敗したときに困ることを伝える</b><span>二重の注文、途中で止まった処理、誤った宛先への送付など、業務で起きては困ることを挙げます。</span></div></li>
+          <li><div><b>確かめ方を、先に決める</b><span>どの段階で、誰が、何を確かめて受け取るかを、発注の前に決めます（20.2）。</span></div></li>
+          </ol>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「十分に配慮すること」の一行を、書き直す</p>
+          <p>第1期の発注書の「セキュリティに十分に配慮すること」は、何を作り、何を確かめるかを決めていませんでした。そのため、制作会社は機能と見た目の確認を優先し、あおば商事は受け入れのときに初めてセキュリティを確かめることになりました。番号の確認の抜け（12.9）が公開の直前に見つかったのは、確かめる時期が遅かったためで、制作会社の開発者一人の不注意だけが原因ではありませんでした。</p>
+          <p>社長は、「最後に診断すればいい」と言いました。情報システム担当者は、相談先のセキュリティ会社と一緒に、第1期の直しにかかった日数と、公開を延ばした影響を表にして示しました。診断は欠かせない確かめですが、診断で見つかるのは作り終えた後で、設計から直すには時間がかかります。社長は、第2期では企画の段階から守りを決めることに同意しました。</p>
+          <p>担当者は、営業部長と一緒に、第2期で扱うデータ（注文の内容、取引先の担当者の氏名と連絡先、請求書）の分類を表19-2で確かめ、「取引先の管理者」と「取引先の担当者」が何をしてよいかの表の案を作りました（20.6）。請求書の一括のダウンロードは、取引先からの要望がなく、まとめて漏れる道になるため、第2期では作らないことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティ・バイ・デザインは、セキュリティを後から足す部品ではなく、企画と設計の段階で決める条件の一つとして扱う考え方である</li>
+            <li>外側の守りは作りの弱さを補う保険で、作りの代わりにはならない。設計にない確認は、実装をどれだけ正しくしても生まれない</li>
+            <li>最小権限、初めは拒否、毎回確かめる、失敗したら閉じる、攻撃対象を小さく、多層防御、職務の分離、隠すことに頼らない、使いやすい守りなどの原則を、業務に合わせて当てる</li>
+            <li>利用者の多くは初めの設定を変えないため、作る側は、何もしなくても安全な状態で届くように作る</li>
+            <li>作らない会社も、データの重さ、誰が何をしてよいか、作らないもの、困る失敗、確かめ方を、企画の段階で決めて伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セキュリティ・バイ・デザイン<small>Security by Design</small></dt><dd>セキュリティを、企画と設計の段階で決める条件の一つとして扱う考え方。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>安全な初めの設定<small>Secure by Default</small></dt><dd>利用者が何もしなくても安全な状態で届くように作り、守りを弱める変更は利用者が選んだときだけにすること。<span class="terms__ref">→ 第22章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>初めは拒否<small>deny by default</small></dt><dd>許すと決めたものだけを許し、決まっていないものは断る設計の原則。<span class="terms__ref">→ 20.6で詳しく</span></dd></div>
+            <div class="terms__item"><dt>攻撃対象を小さくする<small>attack surface reduction</small></dt><dd>使わない機能、入口、項目を作らず、狙われる場所を減らすこと。<span class="terms__ref">→ 9.7を参照</span></dd></div>
+            <div class="terms__item"><dt>職務の分離<small>separation of duties</small></dt><dd>重要な操作を一人で完結させず、別の人の確認を通すこと。<span class="terms__ref">→ 17.3を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">WAFとEDRを入れているWebサイトで、ほかの取引先の見積書が見えてしまう認可の抜けが見つかりました。この抜けについての説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>WAFとEDRがあるので、作りを直す必要はない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>外側の守りは作りの弱さを補う保険で、認可の抜けは作りで直す必要がある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>認可の抜けは、EDRの設定を強めれば防げる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　WAFは明らかな攻撃を止めますが、正しい形の要求で起きる認可の抜けは止められません。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「許すと決めたものだけを許し、決まっていないものは断る」という設計の原則はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>多層防御</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>職務の分離</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>初めは拒否</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　入力値検証の許可リストや、ファイアウォールの規則も、この原則に沿っています。<a href="#principles">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">管理画面のURLを推測されにくい名前にしておくことは、管理画面を守る中心の対策になる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　URLは記録や履歴などから知られることがあります。届く範囲を絞り、強い認証と権限の確認で守ります。<a href="#principles">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">安全な初めの設定の考え方に沿った作り方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>初めのパスワードを共通にせず、最初に使うときに利用者ごとに決めさせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>多要素認証を、上位の料金のプランだけで使えるようにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>試験用の機能を、初めから有効にしておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　利用者の多くは初めの設定を変えないため、作る側が安全な状態で届けます。<a href="#defaults">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">Webアプリを制作会社に頼む会社が、企画の段階で行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>扱うデータの重さと、誰が何をしてよいかの表、作らない機能を決めて、作る側に伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>セキュリティは制作会社の専門なので、発注書に「十分に配慮すること」とだけ書く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>企画では何も決めず、公開の前の診断で見つかったものだけを直す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　頼む側にしかわからないことが多いため、設計に入れることを企画の段階で伝えます。<a href="#buyer">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>信頼境界、多層防御、フェイルセーフの設計：第22章「セキュリティアーキテクチャ」</li>
+              <li>委託先との契約に入れるセキュリティの条項：第34章「サードパーティーとサプライチェーン」</li>
+            </ul>
+            <p>設計に守りを入れるには、企画から運用までの段階ごとに、誰が何をするかを決めておく必要があります。次の節では、その段階と活動をまとめたセキュア開発ライフサイクルを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OWASP Top 10:2025」（OWASP Foundation、2026年12月8日確認、https://top10.owasp.org/2025/）：A06 安全でない設計（Insecure Design）の分類</li>
+            <li>「SP 800-218, Secure Software Development Framework (SSDF) Version 1.1」（NIST、2022年2月、https://csrc.nist.gov/pubs/sp/800/218/final）：安全な開発の実践の枠組み。設計を含む実践を開発の各段階に組み込むこと</li>
+            <li>「Authorization Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月8日確認、https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html）：最小権限、初めは拒否（Deny by Default）、要求ごとの権限の確認</li>
+            <li>J. H. Saltzer、M. D. Schroeder「The Protection of Information in Computer Systems」（Proceedings of the IEEE、1975年）：最小権限、安全な初めの状態、すべての要求の確認などの設計の原則</li>
+            <li>「Microsoft Security Development Lifecycle Practices」（Microsoft、2026年12月8日確認、https://www.microsoft.com/en-us/securityengineering/sdl/practices）：設計、コード、ビルドと配備、運用の各段階でリスクが生じること</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch20-index.html"><small>PREV</small>第20章 安全な設計と開発</a>
+          <a class="next" href="ch20-02.html"><small>NEXT</small>20.2 セキュア開発ライフサイクル</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

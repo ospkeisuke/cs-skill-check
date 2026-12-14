@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.4 クロスサイトスクリプティング | 第12章 Webアプリケーション攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="外から届いた値がページの中でスクリプトとして動いてしまうクロスサイトスクリプティングの仕組み、反射型・格納型・DOMベースの違い、同一オリジンポリシーの中で起こるため被害が大きくなる理由、表示する場所に合わせた置き換えとCSPなどの対策を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch12-index.html">第12章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch12-index.html">第12章 Webアプリケーション攻撃</a></li>
+          <li aria-current="page">12.4 クロスサイトスクリプティング</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第12章 Webアプリケーション攻撃</span>
+          <span class="article-hero__no">SECTION 12.4</span>
+        </div>
+        <h1 class="article-hero__title">クロスサイトスクリプティング</h1>
+        <p class="article-hero__lead">4.2では、ブラウザーが、オリジンの違うページどうしが互いのデータを読めないように分けていること（同一オリジンポリシー）を学びました。この節で学ぶクロスサイトスクリプティングは、攻撃者のスクリプトを、狙ったサイトのページの中で動かすことで、この分け方をくぐり抜けます。値を渡す先がHTMLのページである場合の、インジェクションの一つです。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#how">値が、ページの中でスクリプトとして動く</a></li>
+            <li><a href="#types">三つの型</a></li>
+            <li><a href="#impact">起こりうる被害</a></li>
+            <li><a href="#defend">表示する場所に合わせて置き換える</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">値が、ページの中でスクリプトとして動く</h2></div>
+        <div class="article-content">
+          <p>Webアプリは、外から届いた値を使ってHTMLのページを作ります。検索の結果の画面で「（入力した言葉）の検索結果」と表示したり、問い合わせの内容を管理画面に表示したりします。</p>
+          <pre class="code"><code><span class="cmt"># 届いた値を、HTMLにそのまま埋め込んで作る（よくない作り）</span>
+&lt;p&gt;<span class="cmt">（ここに、届いた値がそのまま入る）</span>の検索結果&lt;/p&gt;</code></pre>
+          <p>この作りで、届いた値に「&lt;」や「&gt;」などのHTMLの記号が含まれていると、ブラウザーはそれを文字ではなく、ページの部品として読みます。その結果、攻撃者が用意したスクリプト（JavaScript。<a href="ch04-01.html#parts">4.1</a>）が、そのサイトのページの一部として動きます。これを<strong>クロスサイトスクリプティング</strong>（Cross-Site Scripting：XSS）と呼びます。</p>
+          <p>問題は、そのスクリプトが<span class="marker">狙われたサイトのオリジンで動く</span>ことです。ブラウザーから見ると、本物のサイトのページの中のスクリプトなので、同一オリジンポリシー（<a href="ch04-02.html#roles">4.2</a>）の分け方の内側にいます。そのため、そのページで本人ができることの多くを、スクリプトもできてしまいます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">三つの型</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表12-8　クロスサイトスクリプティングの三つの型</caption>
+          <thead><tr><th scope="col">型</th><th scope="col">スクリプトが入り込む道</th><th scope="col">被害に遭う人</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">反射型</th><td>URLのパラメーターなどに入れた値が、その場の応答のページにそのまま表示される。攻撃者は、その値を入れたリンクを踏ませる</td><td>リンクを開いた人</td></tr>
+          <tr><th scope="row">格納型（持続型）</th><td>投稿や問い合わせなどで保存された値が、後で別の人が開くページに表示される</td><td>そのページを開いたすべての人。管理画面なら、管理者</td></tr>
+          <tr><th scope="row">DOMベース</th><td>ページのJavaScriptが、URLの一部などの値を、ブラウザーの中でページに書き込む。サーバーを通らずに起こることもある</td><td>リンクを開いた人</td></tr>
+          </tbody></table></div>
+          <p>OWASPは、この三つの型が重なり合うこともあると説明しています（保存された値を、ページのJavaScriptが書き込む場合など）。型の名前より、値がどこから来て、どこで部品として読まれるかを確かめることが大切です。</p>
+          <p>格納型は、リンクを踏ませる必要がなく、ページを開いた人すべてに影響します。特に、問い合わせの内容を社内の担当者が管理画面で読む作りでは、<span class="marker">外から届いた問い合わせが、管理者の画面の中で動く</span>おそれがあります。管理者は強い権限を持っているため、被害も大きくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="impact" aria-labelledby="h-impact">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-impact">起こりうる被害</h2></div>
+        <div class="article-content">
+          <ul class="dot-list">
+          <li><b>セッションの横取り</b>：CookieにHttpOnly属性（<a href="ch04-04.html#cookie">4.4</a>）が付いていなければ、スクリプトでセッションIDを読み、攻撃者に送られる（<a href="ch11-07.html#routes">11.7</a>）</li>
+          <li><b>本人としての操作</b>：Cookieを読めなくても、スクリプトはそのページの中から、本人のログインした状態のままリクエストを送れる。設定の変更や、管理者の追加をされるおそれがある</li>
+          <li><b>表示のすり替え</b>：本物のサイトの中に、偽のログイン欄や偽の案内を表示する。アドレスバーのドメイン名は本物のままなので、見分けにくい</li>
+          <li><b>入力の横取り</b>：入力欄に打ち込んだカード番号などを、外へ送る命令を仕込まれる（<a href="ch10-06.html">10.6</a>）</li>
+          </ul>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>CookieにHttpOnly属性を付ければ、クロスサイトスクリプティングは防げる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>HttpOnly属性は、スクリプトにCookieを読まれにくくするだけです。スクリプトがページの中で動くこと自体は止められず、本人としての操作や表示のすり替えは防げません。保険的な対策の一つです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">表示する場所に合わせて置き換える</h2></div>
+        <div class="article-content">
+          <p>根本的な対策は、<span class="marker">外から届いた値をページに表示するときに、表示する場所に合わせて、記号を「文字として表す形」に置き換える</span>ことです。この置き換えを<strong>エスケープ</strong>（出力のエンコード）と呼びます。たとえば、HTMLの本文に表示するときは、「&lt;」を「&amp;lt;」に、「&amp;」を「&amp;amp;」に置き換えます。ブラウザーは、置き換えた記号を部品としてではなく、文字として表示します。</p>
+          <p>OWASPのXSSの対策の手引きは、表示する場所（HTMLの本文、属性の値、JavaScriptの中、URLの中など）ごとに、必要な置き換えが違うことを示しています。多くのWebアプリの開発の仕組み（フレームワーク）には、自動で置き換える機能があり、それを外して使う書き方が問題の原因になりやすいとしています。</p>
+          <div class="table-wrap"><table>
+          <caption>表12-9　クロスサイトスクリプティングへの対策</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">対策</th><th scope="col">役割</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">根本的な対策</th><td>表示する場所に合わせてエスケープする。フレームワークの自動の置き換えを使い、外す書き方を避ける</td><td>値がページの部品として読まれる原因をなくす</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>太字やリンクなどを許す入力欄では、許可した部品だけを残す仕組み（サニタイズ）を、実績のある部品で行う</td><td>許可していない部品を取り除く</td></tr>
+          <tr><th scope="row">根本的な対策</th><td>ページのJavaScriptで値を書き込むときは、文字として書き込む方法を使う</td><td>DOMベースの原因をなくす</td></tr>
+          <tr><th scope="row">保険的な対策</th><td><strong>CSP</strong>（Content Security Policy）で、ページで動かしてよいスクリプトの出どころを、レスポンスのヘッダーで指定する</td><td>入り込んだスクリプトが動きにくくなる</td></tr>
+          <tr><th scope="row">保険的な対策</th><td>セッションのCookieにHttpOnly属性を付ける。入力値検証（12.2）</td><td>セッションIDを読まれにくくする。明らかにおかしな値を止める</td></tr>
+          </tbody></table></div>
+          <p>CSPは、ブラウザーに「このページでは、この出どころのスクリプトだけを動かしてよい」と伝える仕組みです。正しく設定すれば、入り込んだスクリプトの多くを止められますが、ページが使っている外部の部品（<a href="ch04-01.html#thirdparty">4.1</a>）をすべて把握していないと、設定が緩くなりがちです。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">問い合わせは、誰の画面に表示されるのか</p>
+          <p>新しいサイトでは、見積もり依頼や問い合わせの内容が、営業部の担当者が使う管理画面の一覧に表示されます。情報システム担当者は、外から届いた文章が社内の管理画面に表示されることを、格納型の入り口になりうる場所として、制作会社に確かめました。</p>
+          <p>制作会社は、管理画面も含めて、フレームワークの自動の置き換えを使っていること、置き換えを外している箇所がないことを検証用の環境で確かめたと答えました。担当者は、管理画面のセッションのCookieにHttpOnly属性が付いていることも確かめたうえで、保険的な対策としてCSPを設定することを依頼しました。CSPの設定のために、サイトが読み込む外部の部品の一覧（<a href="ch09-05.html">9.5</a>）を、リニューアルに合わせて作り直すことにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>クロスサイトスクリプティングは、外から届いた値が、ページの中でスクリプトとして動いてしまう問題を突く攻撃である</li>
+            <li>スクリプトは狙われたサイトのオリジンで動くため、そのページで本人ができることの多くができてしまう</li>
+            <li>反射型、格納型、DOMベースの三つの型があり、格納型は管理画面を開いた管理者も狙われる</li>
+            <li>根本的な対策は、表示する場所に合わせたエスケープで、フレームワークの自動の置き換えを外さない</li>
+            <li>HttpOnly属性とCSPは被害を小さくする保険的な対策で、それだけでは防げない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>クロスサイトスクリプティング<small>Cross-Site Scripting：XSS</small></dt><dd>外から届いた値が、ページの中でスクリプトとして動いてしまう問題を突く攻撃。<span class="terms__ref">→ 第20章・第28章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>格納型XSS<small>Stored XSS</small></dt><dd>保存された値が、後で別の人が開くページで動く型。管理画面を開いた管理者も狙われる。</dd></div>
+            <div class="terms__item"><dt>エスケープ<small>Output Encoding</small></dt><dd>値を表示する場所に合わせて、記号を文字として表す形に置き換えること。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>CSP<small>Content Security Policy</small></dt><dd>ページで動かしてよいスクリプトの出どころを、ブラウザーに伝える仕組み。<span class="terms__ref">→ 第20章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サニタイズ<small>Sanitization</small></dt><dd>許可した部品だけを残し、それ以外を取り除くこと。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クロスサイトスクリプティングの被害が大きくなりやすい理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>攻撃者のスクリプトが、攻撃者のサイトのオリジンで動くから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>攻撃者のスクリプトが、狙われたサイトのオリジンで、ページの一部として動くから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>攻撃者のスクリプトが、データベースのサーバーで動くから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　同一オリジンポリシーの分け方の内側で動くため、本人ができることの多くができてしまいます。<a href="#how">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">問い合わせなどで保存された値が、後で管理者が開く管理画面でスクリプトとして動く型を何と呼びますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>反射型</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>DOMベース</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>格納型</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　格納型は、リンクを踏ませなくても、ページを開いた人すべてに影響します。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">セッションのCookieにHttpOnly属性を付けていれば、クロスサイトスクリプティングによる被害はすべて防げる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　HttpOnly属性はCookieを読まれにくくするだけです。本人としての操作や表示のすり替えは防げません。<a href="#impact">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クロスサイトスクリプティングへの根本的な対策はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>値を表示する場所に合わせてエスケープし、フレームワークの自動の置き換えを外さない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>CSPを設定する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>問い合わせの文字数を制限する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　CSPや入力の制限は、被害を小さくする保険的な対策です。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>エスケープ、サニタイズ、CSPの実装：第20章「安全な設計と開発」</li>
+              <li>Webサイトの改ざんへの対応：第24章「インシデントレスポンス」</li>
+            </ul>
+            <p>クロスサイトスクリプティングでは、スクリプトが本人のブラウザーからリクエストを送れることを学びました。次の節では、スクリプトを動かさなくても、別のサイトから本人のブラウザーにリクエストを送らせる攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Cross Site Scripting Prevention Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html）：表示する場所ごとのエンコード、フレームワークの保護を外すことの危険、HTMLのサニタイズ、CSPは多層防御の一つであること</li>
+            <li>「Types of XSS」（OWASP Foundation、2026年12月7日確認、https://community.owasp.org/Types_of_Cross-Site_Scripting）：反射型、格納型、DOMベースの定義と、三つの型が重なり合うこと</li>
+            <li>「Content Security Policy (CSP)」（MDN Web Docs、2026年12月7日確認、https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP）：CSPの仕組み</li>
+            <li>「Set-Cookie header」（MDN Web Docs、2026年12月7日確認、https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie）：HttpOnly属性はJavaScriptからの読み取りを防ぐが、JavaScriptが送るリクエストにはCookieが付くこと</li>
+            <li>「安全なウェブサイトの作り方」改訂第7版 1.5 クロスサイト・スクリプティング（IPA 独立行政法人情報処理推進機構、2021年3月31日 第4刷、https://www.ipa.go.jp/security/vuln/websecurity/about.html）</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch12-03.html"><small>PREV</small>12.3 SQLインジェクション</a>
+          <a class="next" href="ch12-05.html"><small>NEXT</small>12.5 クロスサイトリクエストフォージェリ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

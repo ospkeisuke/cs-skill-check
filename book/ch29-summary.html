@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第29章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第29章「ペネトレーションテスト」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンで標準ユーザーと管理者の権限の違いを表示で確かめる課題、架空の会社のゴールとRules of Engagementの骨組みを紙で作る課題、攻撃経路の地図を紙で描いて関所を置く課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch29-index.html">第29章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch29-index.html">第29章 ペネトレーションテスト</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第29章 ペネトレーションテスト</span>
+          <span class="article-hero__no">CHAPTER 29 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第29章のまとめと確認</h1>
+        <p class="article-hero__lead">第29章では、決めた目的（ゴール）に、攻撃者がたどりうる道を通って本当に届くかを、許可とルールの範囲で、安全を保ちながら確かめる方法を学びました。脆弱性診断との違い、目的とルールの設定、Rules of Engagement、偵察と情報収集、攻撃経路の分析、初期侵入・権限昇格・横展開の検証、影響範囲の評価、証拠の記録、環境の復旧、そして経営層向け報告です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch29-01.html"><span class="recap__no">29.1</span><span class="recap__title">脆弱性診断との違い</span><span class="recap__text">診断は弱点を広く数え、テストは目的に届くかを深く確かめる。届かないは安全の証明ではない。</span></a></li>
+            <li><a href="ch29-02.html"><span class="recap__no">29.2</span><span class="recap__title">目的とルールの設定</span><span class="recap__text">ゴールを守る側の言葉で決める。守りを入れた後に効き目を確かめる。本番と検証環境を使い分ける。</span></a></li>
+            <li><a href="ch29-03.html"><span class="recap__no">29.3</span><span class="recap__title">Rules of Engagement</span><span class="recap__text">目的・手法・到達点・連絡・やめ方を文書にし署名。許可書を持つ。本物のインシデントとは見分ける。</span></a></li>
+            <li><a href="ch29-04.html"><span class="recap__no">29.4</span><span class="recap__title">偵察と情報収集</span><span class="recap__text">触れずに集めるOSINTと、問いかける偵察。ゴールに向けて絞る。自社と承諾の範囲で。</span></a></li>
+            <li><a href="ch29-05.html"><span class="recap__no">29.5</span><span class="recap__title">攻撃経路の分析</span><span class="recap__text">入口からゴールの道を地図にする。段階ごとに関所を重ねる。止まった場所も記録する。</span></a></li>
+            <li><a href="ch29-06.html"><span class="recap__no">29.6</span><span class="recap__title">初期侵入の検証</span><span class="recap__text">最初の足場を得られるか。検証環境を優先。実証コードは中身を確かめて。示したら止める。</span></a></li>
+            <li><a href="ch29-07.html"><span class="recap__no">29.7</span><span class="recap__title">権限昇格</span><span class="recap__text">できることを増やす縦の動き。最小権限と設定の基準が糸口を塞ぐ。上げられないは効いた証拠。</span></a></li>
+            <li><a href="ch29-08.html"><span class="recap__no">29.8</span><span class="recap__title">横展開</span><span class="recap__text">ほかの端末へ移る横の動き。区切りが届く範囲を決める。設計とのずれを探す。</span></a></li>
+            <li><a href="ch29-09.html"><span class="recap__no">29.9</span><span class="recap__title">影響範囲の評価</span><span class="recap__text">届いたかを業務の言葉で。効いた関所とすり抜けた関所を残す。侵入不可とは言わない。</span></a></li>
+            <li><a href="ch29-10.html"><span class="recap__no">29.10</span><span class="recap__title">証拠の記録</span><span class="recap__text">後から信じられる形で残す。データは件数だけ。記録は社外秘。監視の記録と突き合わせる。</span></a></li>
+            <li><a href="ch29-11.html"><span class="recap__no">29.11</span><span class="recap__title">環境の復旧</span><span class="recap__text">作ったものを戻す。戻し残しは新たな入口。戻すことと直すことを分ける。</span></a></li>
+            <li><a href="ch29-12.html"><span class="recap__no">29.12</span><span class="recap__title">経営層向け報告</span><span class="recap__text">ゴールに届いたか、効いた守り、直すほころびを業務の言葉で。取引先には事実の要約を。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>決めた目的に、攻撃者がたどりうる道を通って本当に届くかを、業務と第三者を傷つけず、後からも信頼できる形で確かめ、守りの改善と経営の判断につなげるには、何を目的に、どんなルールで、どこまで、どう進め、何を記録し、どう元に戻し、どう伝えればよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">ペネトレーションテストは、弱点を数え上げることでも、無制限に攻め込むことでもなく、決めた目的に、攻撃者がたどりうる道を通って本当に届くかを、許可とルールの範囲で安全に確かめ、守りの改善と経営の判断に変える、目的に向けた一連の検証</span>だということです（29.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表29-21　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">何を目的に</th><td>守る側の言葉でゴールを決め、守りたいものから重い想定を選ぶ</td><td>「侵入不可の証明」を、二つの重い想定に置き換えた（表29-5）</td><td>29.1、29.2</td></tr>
+                <tr><th scope="row">どんなルールで</th><td>目的・手法・到達点・連絡・やめ方をRoEに書き、署名し、許可書を持つ</td><td>範囲の文書にテストの決めごとを足して署名した（表29-6）</td><td>29.3</td></tr>
+                <tr><th scope="row">どこまで、どう進めるか</th><td>偵察から経路の分析、初期侵入・権限昇格・横展開を、検証環境を優先し、示したら止める</td><td>二つの入口は止まり、内部は手前で止まった（表29-10、29-15）</td><td>29.4〜29.8</td></tr>
+                <tr><th scope="row">結果をどう読むか</th><td>ゴールに届いたかと業務への影響で評価する。届かないは安全の証明ではない</td><td>外部は止まり、内部は複合機への経路が一本残った（表29-15）</td><td>29.9</td></tr>
+                <tr><th scope="row">何を記録し、どう戻すか</th><td>後から信じられる形で残し、データは件数だけ。作ったものを元に戻す</td><td>到達は件数だけ、検証環境はスナップショットで戻した（表29-16、29-17）</td><td>29.10、29.11</td></tr>
+                <tr><th scope="row">どう伝えるか</th><td>ゴールへの到達、効いた守り、直すほころびを業務の言葉で。取引先には事実の要約</td><td>社長向けの1枚と、取引先への書き方を決めた（表29-19）</td><td>29.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「制限なしで全力で攻めて、侵入不可を証明してもらい、取引先に『侵入不可』と言いたい」と言いました。しかし、制限のないテストは、業務を止めたり、第三者に影響したり、法令や契約に触れたりします。「全力で」は、目的、範囲、手法、到達点、やめ方を決めてこそ、安全に深く確かめられます。そして、テストでゴールに届かなかったことは、「侵入不可」の証明ではなく、「この想定で、この期間、試した道では届かず、これらの関所が効いていた」という、条件つきの結果でした。</p>
+          <p><b>守る側の言葉でゴールを決め、Rules of Engagementで安全の枠を決め、偵察から経路を分析し、初期侵入・権限昇格・横展開で守りの効き目を確かめ、結果を業務の言葉で評価し、後から信じられる証拠を残し、作ったものを元に戻し、ゴールへの到達と効いた守りを経営層に伝える</b>ことが、この章の答えです。「侵入不可」とは言わず、重い想定で守りが実際に効くかを確かめ、見つかったほころびを直して、また確かめ続けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ペネトレーションテスト</dt><dd>決めた目的に、攻撃者がたどりうる道を通って本当に届くかを、許可とルールの範囲で確かめること。侵入テストとも呼ぶ。<span class="terms__ref"><a href="ch29-01.html#whatis">29.1</a> → 第30章</span></dd></div>
+            <div class="terms__item"><dt>ゴール</dt><dd>届くかを確かめる目的。たとえば「顧客の情報に届く」。弱点の数ではなく、ここに届くかで結果を見る。<span class="terms__ref"><a href="ch29-02.html#goal">29.2</a></span></dd></div>
+            <div class="terms__item"><dt>侵入済みを前提にするテスト</dt><dd>社員の端末1台が使われている状態から始め、権限昇格と横展開に集中する進め方。<span class="terms__ref"><a href="ch29-02.html#attacker">29.2</a> → 29.7・29.8</span></dd></div>
+            <div class="terms__item"><dt>Rules of Engagement</dt><dd>テストの目的、範囲、手法、日時、連絡、やめ方を定めた文書。交戦規定とも呼ぶ。始める前に署名する。<span class="terms__ref"><a href="ch29-03.html#what">29.3</a></span></dd></div>
+            <div class="terms__item"><dt>許可書</dt><dd>会社が、事業者に、この範囲と期間のテストを許可したことを示す、責任者が署名した文書。<span class="terms__ref"><a href="ch29-03.html#authorize">29.3</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>偵察</dt><dd>攻撃の道を見つけるための情報を集める段階。相手に触れずに集めるOSINTと、問いかける偵察がある。<span class="terms__ref"><a href="ch29-04.html#why">29.4</a> → 第9章</span></dd></div>
+            <div class="terms__item"><dt>攻撃経路</dt><dd>攻撃者が入口からゴールまでたどる道筋。いくつかの弱点や設定を順につないで近づく。<span class="terms__ref"><a href="ch29-05.html#path">29.5</a></span></dd></div>
+            <div class="terms__item"><dt>初期侵入</dt><dd>攻撃者が外から最初の足場を得る段階。入口が本当に使えるかを確かめる。<span class="terms__ref"><a href="ch29-06.html#what">29.6</a> → 第9章</span></dd></div>
+            <div class="terms__item"><dt>権限昇格</dt><dd>得た足場で、できることを増やす縦の動き。最小権限と設定の基準が糸口を塞ぐ。<span class="terms__ref"><a href="ch29-07.html#what">29.7</a> → 第14章</span></dd></div>
+            <div class="terms__item"><dt>横展開</dt><dd>得た足場や権限で、ほかの端末やサーバーへ移る横の動き。区切りが届く範囲を決める。<span class="terms__ref"><a href="ch29-08.html#what">29.8</a> → 第15章</span></dd></div>
+            <div class="terms__item"><dt>影響範囲の評価</dt><dd>結果を、ゴールに届いたかと、届いたとき何がどこまで危なかったかで読むこと。<span class="terms__ref"><a href="ch29-09.html#what">29.9</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>証拠の記録</dt><dd>テストの一つひとつを、時刻・送り元・手順・結果の形で、後から信じられるように残すこと。<span class="terms__ref"><a href="ch29-10.html#why">29.10</a> → 第25章</span></dd></div>
+            <div class="terms__item"><dt>環境の復旧</dt><dd>テストで作ったものを、始める前の状態に戻すこと。戻し残しは新たな入口になる。<span class="terms__ref"><a href="ch29-11.html#why">29.11</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>経営層向け報告</dt><dd>ゴールに届いたか、効いた守り、直すほころびを、業務の言葉で伝える報告。弱点の件数ではない。<span class="terms__ref"><a href="ch29-12.html#what">29.12</a> → 第28章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第29章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">脆弱性診断とペネトレーションテストの違いの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>どちらも同じもので、呼び方が違うだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>診断は目的に届くかを深く確かめ、テストは弱点を広く数える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>診断は弱点がどれだけあるかを広く確かめ、テストは目的に届くかを深く確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　問いが違います。網羅と道筋、幅と深さの違いです。<a href="ch29-01.html#diff">→ 29.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">良いペネトレーションテストとは、手法や範囲に一切の制限を付けず、プロに全力で攻めてもらうものである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　制限のないテストは、業務や第三者に影響します。目的、範囲、手法、到達点、やめ方を決めてこそ、安全に深く確かめられます。<a href="ch29-01.html#kinds">→ 29.1</a>・<a href="ch29-03.html#what">29.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">Rules of Engagement（RoE）に書く項目として、最も適切な組み合わせはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>ゴールと想定、許される手法、開始点と到達点、連絡、監視チームへの通知、やめ方</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>使う道具の名前と、見つける弱点の件数の目標</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>「全力で攻める」という一行だけ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　第28章の範囲の文書に、テストならではの決めごとを加えて署名します。<a href="ch29-03.html#items">→ 29.3を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">ペネトレーションテストのおおまかな流れとして、最も適切な順番はどれですか。<br>① 偵察と攻撃経路の分析　② 目的とルールを決めて署名する　③ 初期侵入・権限昇格・横展開を確かめる　④ 影響を評価し、証拠を残し、環境を戻して報告する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>② → ① → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>③ → ① → ② → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　目的とルールを決めてから偵察し、道を分析して確かめ、評価・記録・復旧・報告の順に進めます。<a href="ch29-02.html#goal">→ 29.2</a>・<a href="ch29-11.html#why">29.11を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">内部からのテストで、侵入済みの端末から試した道が、ネットワークの区切りの関所で行き止まりになりました。この結果の扱いとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>失敗なので、記録しない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>区切りを一時的に外して、先に進めてもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>区切りが効いている証拠として記録し、同時に設定とのずれがほかにないかを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　止まった場所は、守りが効いている証拠として残します。通れた道だけでなく、止まった場所も結果です。<a href="ch29-05.html#choose">→ 29.5</a>・<a href="ch29-08.html#stop">29.8を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の社長は「ペネトレーションテスト済み、侵入不可と取引先に伝えたい」と言いました。担当者の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>テストは網羅ではなく決めた想定の確かめなので「侵入不可」とは書かず、いつ・どんな想定で受け、守りが効き、ほころびを直して再テストで確かめたかの事実を伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>社長の言うとおり、ゴールに届かなかったので「侵入不可」と書いてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>テストは危険なので、取引先には何も伝えない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「侵入不可」はできないことの約束になります。条件つきの事実の要約を伝えます。<a href="ch29-09.html#notfound">→ 29.9</a>・<a href="ch29-12.html#outside">29.12を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコンの表示</b>と、<b>紙の上の設計</b>で行うことを前提にしています。どの課題も、表示を確かめ、紙に書き出すだけです。ほかの人の機器、会社の機器、インターネット上のサーバーに対して、偵察やスキャンや侵入の試みは、いっさい行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>この章で学んだ偵察、初期侵入、権限昇格、横展開は、許可と範囲を文書（Rules of Engagement）で決めたテストの中で、承諾を得た事業者が行うものです。自分のパソコンからであっても、家族の機器、他人のWi-Fi、会社のシステム、インターネット上のサーバーに問いかけたり、入ろうとしたりしてはいけません（29.3、27.9）。他社や他人の弱点に気付いたときは、自分で確かめず、相手やIPAの窓口に知らせます（13.4）。課題は、自分のパソコンの表示を見るか、架空の会社について紙に書くだけです。画面の写しや紙には、実在の名前やアドレスを入れず、人に見せたりSNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンで、権限の違いを表示で確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>権限昇格の糸口を減らすのは、ふだんから管理者の権限で作業しないことだと、自分のパソコンの表示で理解する（29.7、14.7）</dd>
+              <dt>対象</dt><dd>自分が管理する個人のWindowsのパソコン。表示だけを行う。設定は変えない</dd>
+              <dt>手順</dt><dd>①「設定」の「アカウント」で、今使っているアカウントの種類（管理者か標準ユーザーか）を見て、紙に書く　②PowerShellで <code>whoami /groups</code> を実行し、表示された所属のうち、「Administrators」や「管理者」に当たる行があるかを紙に書く（このコマンドは、今の権限を表示するだけで、何も変えない）　③もし、ふだん使うアカウントが管理者だった場合、標準ユーザーのアカウントを別に作って、ふだんはそちらを使う、という進め方の利点を一文で書く（14.7を参考に。この課題では、実際にアカウントは作らない）</dd>
+              <dt>確認すること</dt><dd>自分のふだんのアカウントの種類を書けたか。管理者の権限を持つ利用者で日ごろ作業していると、入られたときに「できること」が多くなり、権限昇格の糸口になることを、自分の言葉で一文書けたか。この課題では、アカウントの種類や設定を変えない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>架空の会社の、ゴールとRules of Engagementの骨組みを紙で作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>ゴールの決め方と、安全の枠をルールにする考え方を、一つの小さな計画にまとめる練習をする（29.2、29.3）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員20名の架空の設計事務所。事務所は、①制作会社が管理するクラウドの上の自社のWebサイト（取引先がログインするページあり）、②事務所の中のファイルサーバー（取引先の図面を保管、事務所が管理）、③クラウドの会計のSaaSを使っている</dd>
+              <dt>手順</dt><dd>①表29-5にならって、確かめたいゴールを一つ、守る側の言葉で書く（例：「インターネットから、ファイルサーバーの取引先の図面に届く経路があるか」）　②想定する攻撃者と開始の前提（外部からか、侵入済みの端末からか）を書く　③表29-6にならって、RoEの骨組みを書く（許される手法と禁止する手法、開始点と到達点、本番か検証環境か、データの扱い、重大発見時の連絡、監視チームへ知らせるか、やめ方）　④会計のSaaSを、このテストの範囲に入れるか入れないかと、その理由を書く</dd>
+              <dt>確認すること</dt><dd>ゴールを、終わりのない形ではなく、達成の形で書けたか。会計のSaaSを、事業者が管理するため原則として範囲に入れない、と書けたか（29.2、29.5）。到達点として「経路があることを示したら止める」を書けたか。禁止する手法に「本物のデータの持ち出し」「業務を止める手法」を入れられたか。この課題では、実在の組織やサービスの名前、実在しうるドメイン名やIPアドレスを使わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の会社の攻撃経路の地図を紙で描き、関所を置く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>攻撃経路を地図にして、入口からゴールまでの道と、どこで道を断てるか（関所）を考える練習をする（29.5、29.8）</dd>
+              <dt>対象</dt><dd>TASK 02と同じ架空の設計事務所。紙の上の設計だけを行う</dd>
+              <dt>手順</dt><dd>①紙の左端に「入口」、右端に「ゴール（ファイルサーバーの取引先の図面）」を書く　②図29-2と図29-3にならって、入口から、足場 → 権限 → ほかの端末 → サーバーへと、丸を線でつないで、ゴールへ向かう道を2本描く　③道の途中に、置けそうな関所（多要素認証、標準ユーザーと最小権限、ネットワークの区切り、EDRなど、第14章・第15章・第17章で学んだもの）を、縦の線で書き込む　④2本の道のうち、関所で止まる道と、関所が足りずにゴールまで通ってしまう道を、それぞれ一本ずつ作り、通ってしまう道には、どの関所を足せば止まるかを書く</dd>
+              <dt>確認すること</dt><dd>一つの弱点だけでなく、いくつかをつないでゴールに近づく道を描けたか。段階ごとに関所を重ねると、どこか一つで止まれば届かないこと（多層防御）を、自分の言葉で一文書けたか。関所で止まった道を「守りが効いている」と書けたか。この課題では、実在の組織やサービスの名前を使わない</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第30章　レッドチーム・ブルーチーム・パープルチーム</p>
+            <p>第29章では、決めた目的に弱点をつないで届くかを確かめました。今回は、監視チームに前もって知らせ、弱点がつながるかに集中しました。だから、「守る側が気付き、対応できるか」は、まだ確かめていません。</p>
+            <p>第30章では、その先を学びます。攻撃者の役（レッドチーム）が守る側に知らせずに手口を再現し、守る側（ブルーチーム）が気付いて対応し、両者が協力して（パープルチーム）守りを改善します。各チームの役割、攻撃シナリオの作成、検知のすき間の確認、MITRE ATT&CKによる評価、演習結果の測定、継続的な演習体制です。この章で学んだゴールの決め方、Rules of Engagement、証拠の記録と監視の記録との突き合わせは、そのまま第30章の演習の土台になります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「whoami」（Microsoft Learn、Windows Commands、https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami）：実践課題1で使うコマンド。/groups で今の利用者の所属のグループを表示すること。</li>
+            <li>実践課題で示した画面の名前と場所は、目安です。OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch29-12.html"><small>PREV</small>29.12 経営層向け報告</a>
+          <a class="next" href="ch30-index.html"><small>NEXT</small>第30章 レッドチーム・ブルーチーム・パープルチーム</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

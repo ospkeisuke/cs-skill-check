@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.9 コマンドラインの基本 | 第2章 コンピューターの仕組み | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="文字でコンピューターを操作するコマンドラインの仕組み、コマンドの読み方、状態を確かめるだけの基本的なコマンド、コマンドを安全に使うための注意と、貼り付けさせる手口を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch02-index.html">第2章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch02-index.html">第2章 コンピューターの仕組み</a></li>
+          <li aria-current="page">2.9 コマンドラインの基本</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第2章 コンピューターの仕組み</span>
+          <span class="article-hero__no">SECTION 2.9</span>
+        </div>
+        <h1 class="article-hero__title">コマンドラインの基本</h1>
+        <p class="article-hero__lead">マウスで画面を操作する代わりに、文字で命令を入力してコンピューターを動かす方法があります。セキュリティの仕事では、この方法を使う場面が多くあります。この節では、コマンドラインの基本と、状態を確かめるだけの安全なコマンド、そしてコマンドを使った手口への注意を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">コマンドラインとは</a></li>
+            <li><a href="#read">コマンドの読み方</a></li>
+            <li><a href="#basic">状態を確かめるだけのコマンド</a></li>
+            <li><a href="#safety">安全に使うために</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">コマンドラインとは</h2></div>
+        <div class="article-content">
+          <p>文字で命令（<strong>コマンド</strong>）を入力してコンピューターを操作する方法を、<strong>コマンドライン</strong>と呼びます。英語の略でCLIとも呼ばれます。これに対して、マウスで画面の部品を操作する方法をGUIと呼びます。</p>
+          <p>コマンドを受け取って、OSに伝える役割のプログラムを<strong>シェル</strong>と呼びます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-17　主なOSのコマンドラインの例</caption>
+              <thead>
+                <tr><th scope="col">OS</th><th scope="col">使う道具の例</th><th scope="col">シェルの例</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Windows</th><td>ターミナル、PowerShell</td><td>PowerShell、コマンドプロンプト</td></tr>
+                <tr><th scope="row">macOS</th><td>ターミナル</td><td>zsh（現在の標準）</td></tr>
+                <tr><th scope="row">Linux</th><td>端末（ターミナル）</td><td>bashなど</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="article-h3">セキュリティの仕事でよく使う理由</h3>
+          <ul class="dot-list">
+            <li>多くのサーバーは画面を持たず、コマンドラインで操作する</li>
+            <li>端末の状態を、すばやく正確に確かめられる</li>
+            <li>同じ確認を、何台もの端末で繰り返したり、自動化したりできる（第38章）</li>
+            <li>入力した命令と結果が文字で残るため、何をしたかを記録しやすい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="read" aria-labelledby="h-read">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-read">コマンドの読み方</h2></div>
+        <div class="article-content">
+          <p>コマンドラインでは、入力を待っていることを示す記号（<strong>プロンプト</strong>）の後に、コマンドを入力してEnterキーを押します。この資料では、プロンプトを「<code>$</code>」（macOS・Linux）や「<code>PS&gt;</code>」（Windows PowerShell）で表します。プロンプトの記号そのものは入力しません。</p>
+          <pre class="code"><code><span class="prompt">$ </span>ls -l /home/aoba-sato</code></pre>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-18　コマンドの組み立て</caption>
+              <thead>
+                <tr><th scope="col">部分</th><th scope="col">例</th><th scope="col">意味</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">コマンド</th><td><code>ls</code></td><td>何をするか（この例では、ファイルの一覧を表示する）</td></tr>
+                <tr><th scope="row">オプション</th><td><code>-l</code></td><td>どのようにするか（この例では、詳しく表示する）</td></tr>
+                <tr><th scope="row">引数</th><td><code>/home/aoba-sato</code></td><td>何に対してするか（この例では、このディレクトリ）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>2.6で見た「<code>-rw-r-----</code>」のようなアクセス権の表示は、このコマンドで確かめられます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="basic" aria-labelledby="h-basic">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-basic">状態を確かめるだけのコマンド</h2></div>
+        <div class="article-content">
+          <p>次のコマンドは、端末の状態を表示するだけで、設定やファイルを変えません。自分が管理するパソコンで、練習に使えます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表2-19　状態を確かめるだけの基本的なコマンド</caption>
+              <thead>
+                <tr><th scope="col">確かめたいこと</th><th scope="col">Windows（PowerShell）</th><th scope="col">macOS・Linux</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">今のユーザー名</th><td><code>whoami</code></td><td><code>whoami</code></td></tr>
+                <tr><th scope="row">今いるディレクトリ</th><td><code>Get-Location</code></td><td><code>pwd</code></td></tr>
+                <tr><th scope="row">ファイルの一覧</th><td><code>Get-ChildItem</code></td><td><code>ls -l</code></td></tr>
+                <tr><th scope="row">ファイルの中身</th><td><code>Get-Content ファイル名</code></td><td><code>cat ファイル名</code></td></tr>
+                <tr><th scope="row">動いているプロセス</th><td><code>Get-Process</code></td><td><code>ps aux</code></td></tr>
+                <tr><th scope="row">ネットワークの設定</th><td><code>ipconfig</code></td><td><code>ip addr</code>（Linux）、<code>ifconfig</code>（macOS）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="code-label">実行の例（Windows PowerShell）</p>
+          <pre class="code"><code><span class="prompt">PS&gt; </span>whoami
+<span class="out">aoba-pc01\aoba-sato</span>
+<span class="prompt">PS&gt; </span>Get-Location
+<span class="out">C:\Users\aoba-sato</span></code></pre>
+          <p>表示される名前は、端末によって違います。例の名前は架空のものです。ネットワークの設定の読み方は、第3章で学びます。</p>
+
+          <div class="box box--point">
+            <div class="box__tab">POINT</div>
+            <div class="box__body">
+              <p class="box__title">まずは「見るだけ」のコマンドから慣れる</p>
+              <p>状態を確かめるコマンドは、調査の第一歩です。誰の権限で動いているか（<code>whoami</code>）を確かめる習慣は、2.7で学んだ管理者権限の使いすぎに気付くことにもつながります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="safety" aria-labelledby="h-safety">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safety">安全に使うために</h2></div>
+        <div class="article-content">
+          <p>コマンドラインは強力な分、使い方を誤ると大きな影響が出ます。</p>
+          <ul class="dot-list">
+            <li><b>確認なしに実行される</b>：多くのコマンドは、Enterキーを押すとすぐに実行され、「元に戻す」機能もありません</li>
+            <li><b>削除したファイルは、ごみ箱に入らない</b>：コマンドで削除したファイルは、ごみ箱を通らずに消えることが多くあります</li>
+            <li><b>管理者権限では影響が大きい</b>：管理者権限で動かしたコマンドは、OSの重要な部分まで変更できます</li>
+          </ul>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>意味のわからないコマンドは実行しないでください。特に、ファイルの削除や移動、設定の変更、管理者権限を使うコマンドは、この資料の演習では扱いません。会社の端末では、コマンドラインの使用が規程で制限されている場合があります。</p>
+            </div>
+          </div>
+
+          <h3 class="article-h3">コマンドを貼り付けさせる手口</h3>
+          <p>Webページやメールで、「問題を解決するには、次の文字をコピーして貼り付け、実行してください」と指示し、不正なコマンドを利用者自身に実行させる手口があります。たとえば、「ロボットでないことを確認するため」と称して、キーボードの操作手順とともに貼り付けを指示するものがあります。</p>
+          <p>利用者自身の操作で実行されるため、1.5で学んだように、技術的な対策だけでは防ぎにくい手口です。<span class="marker">Webページやメールの指示で、コマンドを貼り付けて実行することはしない</span>、と覚えておきましょう。</p>
+
+          <div class="box box--case">
+            <div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div>
+            <div class="box__body">
+              <p class="box__title">「確認のため、貼り付けてください」</p>
+              <p>総務部の社員が、取引先の情報を調べようとWebサイトを開いたところ、「ロボットでないことを確認するため、表示された手順でキーを押して貼り付けてください」という画面が出ました。社員は、Webページの指示で何かを貼り付けて実行するのはおかしいと感じ、ページを閉じて情報システム担当者に報告しました。</p>
+              <p>担当者は、社員の判断に感謝し、同じ手口があることを全社に知らせました。そのWebサイトは、閲覧したことのある社員がほかにもいたため、その社員の端末も確かめました。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>コマンドラインは、文字で命令を入力してコンピューターを操作する方法で、シェルが命令をOSに伝える</li>
+            <li>コマンドは、コマンド・オプション・引数の組み合わせで書く</li>
+            <li>状態を確かめるだけのコマンドから慣れる。<code>whoami</code>で権限を確かめる習慣を持つ</li>
+            <li>多くのコマンドは確認なしに実行され、元に戻せない。意味のわからないコマンドは実行しない</li>
+            <li>Webページやメールの指示で、コマンドを貼り付けて実行しない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>コマンドライン（CLI）</dt><dd>文字で命令を入力してコンピューターを操作する方法。</dd></div>
+            <div class="terms__item"><dt>シェル</dt><dd>入力されたコマンドを受け取り、OSに伝えるプログラム。PowerShell、zsh、bashなど。</dd></div>
+            <div class="terms__item"><dt>プロンプト</dt><dd>コマンドの入力を待っていることを示す記号。</dd></div>
+            <div class="terms__item"><dt>オプションと引数</dt><dd>コマンドを「どのように」「何に対して」実行するかを指定する部分。</dd></div>
+            <div class="terms__item"><dt>コマンドを貼り付けさせる手口</dt><dd>Webページやメールの指示で、利用者自身に不正なコマンドを実行させる手口。<span class="terms__ref">→ 第7章・第10章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「<code>ls -l /home/aoba-sato</code>」の中で、「何に対して」実行するかを示す部分はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span><code>ls</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span><code>-l</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span><code>/home/aoba-sato</code></span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　「何に対して」を示す部分は引数です。<code>ls</code>はコマンド、<code>-l</code>はオプションです。<a href="#read">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">今、誰の権限でコマンドを実行しているかを確かめるコマンドはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span><code>whoami</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span><code>pwd</code></span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span><code>cat</code></span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　<code>whoami</code>は今のユーザー名を表示します。<code>pwd</code>は今いるディレクトリ、<code>cat</code>はファイルの中身を表示します。<a href="#basic">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">Webサイトに「問題を解決するため、次の文字をコピーして貼り付け、実行してください」と表示されました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>指示どおりに貼り付けて実行する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>実行せずにページを閉じ、会社の端末なら担当者に報告する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>管理者権限のシェルで実行すれば安全なので、そうする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　利用者自身に不正なコマンドを実行させる手口の可能性があります。管理者権限で実行すると、影響はさらに大きくなります。<a href="#safety">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">コマンドで削除したファイルは、必ずごみ箱に移されるので、後から元に戻せる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　コマンドで削除したファイルは、ごみ箱を通らずに消えることが多くあります。<a href="#safety">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ネットワークの設定と、通信を確かめる方法：第3章「ネットワークの基礎」</li>
+              <li>利用者に操作させる手口の見分け方：第7章「メール・Web・SNSの安全な利用」</li>
+              <li>Windows・Linuxの管理と、スクリプトによる自動化：第38章「プロに必要な技術力」</li>
+            </ul>
+            <p>この節では、WindowsとmacOS・Linuxで、同じことをするコマンドが違うことを見ました。次の節では、主なOSの違いと共通点を整理します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>標準のシェルや使える道具は、OSの版によって異なります。コマンドの実行例の名前は架空のものです。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch02-08.html"><small>PREV</small>2.8 仮想化とコンテナ</a>
+          <a class="next" href="ch02-10.html"><small>NEXT</small>2.10 Windows・Linux・macOSの違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

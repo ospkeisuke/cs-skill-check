@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.5 QRコードを悪用した攻撃 | 第7章 メール・Web・SNSの安全な利用 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="目で見ても行き先がわからないQRコードが悪用される理由、貼り替え、メールに載せたQRコード、返金や支払いを装う手口、読み取る前と後に確かめることと、自分のQRコードを送らせる手口への注意を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="2">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch07-index.html">第7章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-2">第2部 身近なセキュリティ対策</a></li>
+          <li><a href="ch07-index.html">第7章 メール・Web・SNSの安全な利用</a></li>
+          <li aria-current="page">7.5 QRコードを悪用した攻撃</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第7章 メール・Web・SNSの安全な利用</span>
+          <span class="article-hero__no">SECTION 7.5</span>
+        </div>
+        <h1 class="article-hero__title">QRコードを悪用した攻撃</h1>
+        <p class="article-hero__lead">ポスター、メール、注文票。スマートフォンのカメラを向けるだけで開けるQRコードは便利ですが、人の目では行き先を読めません。この節では、QRコードを使った攻撃の手口を学び、読み取る前と後に何を確かめればよいか、どの読み取り方なら安心しやすいかを整理します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">QRコードは、中身が見えないリンク</a></li>
+            <li><a href="#types">主な手口</a></li>
+            <li><a href="#verify">読み取る前と後に確かめること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">QRコードは、中身が見えないリンク</h2></div>
+        <div class="article-content">
+          <p>QRコードは、文字の情報を白と黒の模様に置き換えたものです。日本で開発された二次元のコードで、URLのほか、Wi-Fiの設定、支払いの情報、連絡先などを入れられます。</p>
+          <p>QRコードにURLを入れると、7.4で学んだリンクと同じ働きをします。違うのは、<span class="marker">読み取るまで、人の目では行き先がまったくわからない</span>ことです。表示の文字とリンク先を見比べることもできません。こうしたQRコードを使ったフィッシングは、QRコードとフィッシングを合わせて「クイッシング」と呼ばれることがあります。</p>
+          <p>もう一つの特徴は、読み取る端末がスマートフォンになりやすいことです。パソコンで受け取ったメールでも、QRコードを読み取ると、続きはスマートフォンの画面で進みます。画面が小さくアドレスを確かめにくいうえ、会社のパソコンのように管理された環境の外で開かれることがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="types" aria-labelledby="h-types">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-types">主な手口</h2></div>
+        <div class="article-content">
+          <p>日本スマートフォンセキュリティ協会（JSSEC）は、QRコードを使った詐欺として、次のような例を挙げています。</p>
+          <div class="table-wrap"><table>
+          <caption>表7-10　QRコードを使った主な手口</caption>
+          <thead><tr><th scope="col">手口</th><th scope="col">内容</th><th scope="col">狙うもの</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">貼り替え</th><td>飲食店の注文用や支払い用の本物のQRコードの上に、偽のQRコードのシールを貼る</td><td>カード番号、支払い</td></tr>
+          <tr><th scope="row">メールに載せたQRコード</th><td>カード会社などを名乗るメールに、ログイン用としてQRコードを載せる</td><td>ID、パスワード、カード情報</td></tr>
+          <tr><th scope="row">返金を装う</th><td>「返金のため」とQRコードの読み取りや操作をさせ、実際には利用者から送金させる</td><td>金銭</td></tr>
+          <tr><th scope="row">偽のアプリ</th><td>サービスを装ったQRコードから、偽のアプリを入れさせる</td><td>端末の中の情報、カード情報</td></tr>
+          <tr><th scope="row">偽のWi-Fi</th><td>Wi-Fiに接続するためのQRコードで、攻撃者のアクセスポイントにつながせる（<a href="ch06-08.html#risks">6.8</a>）</td><td>通信の内容</td></tr>
+          <tr><th scope="row">偽の問い合わせ先</th><td>QRコードから偽のサポートの電話番号を表示させ、電話をかけさせる</td><td>個人の情報、金銭</td></tr>
+          </tbody></table></div>
+          <figure class="figure figure--image" data-img="images/ch07/ch07-05-qr-sticker.png">
+          <figcaption><span>図7-1</span>本物のQRコードの上に貼られた偽のQRコード</figcaption>
+          <div class="figure__ph" role="img" aria-label="駐車場の精算機の案内板に、支払い用のQRコードが印刷されている。その上に、少しずれて別のQRコードのシールが貼られ、シールの端がわずかにめくれている。利用者がスマートフォンを向けようとしている。"><span class="en">IMAGE</span>画像準備中：ch07-05-qr-sticker.png</div>
+          <p class="figure__note">シールのずれ、めくれ、印刷の質の違いは手がかりになりますが、きれいに貼られていれば気付けません。読み取った後の確認と合わせて考えます。</p>
+          </figure>
+          <p>フィッシング対策協議会は2024年8月、メールに載せたQRコードから偽サイトに誘導するフィッシングの報告が増えているとして注意を呼びかけ、メールのQRコードからログインを促すメールは不正なメールの可能性が高いとしています。</p>
+          <h3 class="article-h3">自分のQRコードを送らせる手口</h3>
+          <p>QRコードは、読み取らされるだけではありません。7.2で見たニセ社長詐欺では、SNSグループの招待用のQRコードを返信させます。メッセージアプリのアカウントの登録や、支払いのアプリに関わるQRコードやコードを他人に送ると、自分のアカウントやお金を相手に使われるおそれがあります。<b>自分の画面に表示されたQRコードは、知らない人に送らない</b>ことも覚えておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="verify" aria-labelledby="h-verify">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-verify">読み取る前と後に確かめること</h2></div>
+        <div class="article-content">
+          <p>JSSECは、偽のQRコードを見た目で見分けるのは非常に難しいとしています。そこで、見分ける力より、読み取り方と、読み取った後の行動で守ります。</p>
+          <ol class="steps">
+          <li><div><b>読み取る前に、出どころを考える</b><span>サービスの提供元から直接受け取ったものか、誰でも貼れる場所にあるものかを考えます。シールの上貼りの跡にも目を向けます。</span></div></li>
+          <li><div><b>読み取ったら、開く前に行き先を見る</b><span>スマートフォンのカメラは、多くの場合、開く前にURLを表示します。ホスト名を右から読み、本物のドメイン名か確かめます（4.3）。</span></div></li>
+          <li><div><b>ログイン、支払い、アプリの導入を求められたら止まる</b><span>QRコードから開いた画面でこれらを求められたら、公式のアプリやブックマークから開き直します。</span></div></li>
+          <li><div><b>支払いは、サービスのアプリから読み取る</b><span>JSSECは、サービスの提供元のアプリの中でQRコードを読み取る方法を、安全な使い方の例として挙げています。</span></div></li>
+          </ol>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">「返金のためにQRコードを読み取って」は詐欺を疑う</p>
+          <p>お金を受け取る側が、QRコードを読み取って支払いのアプリを操作し、金額を入力する必要はありません。返金や給付を理由に、QRコードでの操作や送金を求められたら、手続きを止めて、公式の窓口に確かめます。</p>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「多要素認証を再設定してください」のQRコード</p>
+          <p>あおば商事の社員に、利用しているSaaSを名乗るメールが届きました。「多要素認証の更新が必要です。スマートフォンでQRコードを読み取ってください」と書かれ、QRコードだけが載っていました。社員は会社のスマートフォンで読み取りましたが、表示されたアドレスがSaaSのドメイン名と違ったため、開かずに報告しました。</p>
+          <p>情報システム担当者は、QRコードはメールの検査で中身を確かめにくく、社員もリンクとして意識しにくいと考えました。そこで、不審なメールの報告の対象にQRコードを含むメールも加えること、会社から認証の再設定をメールのQRコードで求めることはないことを、全社に案内しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>QRコードは、人の目では行き先がわからないリンクである。読み取った後の画面はスマートフォンで進むことが多い</li>
+            <li>本物の上への貼り替え、メールに載せたQRコード、返金を装う操作、偽のアプリやWi-Fi、偽の問い合わせ先などの手口がある</li>
+            <li>偽のQRコードは見た目で見分けにくい。出どころを考え、開く前にURLを確かめる</li>
+            <li>QRコードから開いた画面でログイン、支払い、アプリの導入を求められたら、公式の経路から開き直す</li>
+            <li>自分の画面に表示されたQRコードを、知らない人に送らない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>QRコード</dt><dd>URLなどの文字の情報を、白と黒の模様に置き換えた二次元のコード。人の目では中身を読めない。</dd></div>
+            <div class="terms__item"><dt>クイッシング<small>Quishing</small></dt><dd>QRコードを使って偽サイトなどに誘導するフィッシング。<span class="terms__ref">→ 第16章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>貼り替え</dt><dd>本物のQRコードの上に、偽のQRコードのシールを貼る手口。</dd></div>
+            <div class="terms__item"><dt>返金を装う詐欺</dt><dd>「返金のため」とQRコードの読み取りや支払いのアプリの操作をさせ、実際には送金させる手口。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">QRコードが攻撃に使われやすい理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>読み取るまで、人の目では行き先がわからないから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>QRコードを読み取るだけで、必ずマルウェアに感染するから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>QRコードには、URLを入れることができないから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　QRコードは中身が見えないリンクです。表示の文字とリンク先を見比べることもできません。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">カード会社を名乗るメールに「本人確認のため、スマートフォンでこのQRコードを読み取ってログインしてください」と書かれていました。最も適切な行動はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>パソコンより安全なので、スマートフォンで読み取ってログインする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>QRコードを読み取り、表示された画面がカード会社に似ていればログインする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>QRコードは使わず、公式のアプリかブックマークからカード会社のサイトを開いて確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　メールのQRコードからログインを促すメールは、不正なメールの可能性が高いとされています。<a href="#types">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">返金を受けるために、相手が送ってきたQRコードを読み取って支払いのアプリを操作するのは、一般的な手続きである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　お金を受け取る側が支払いのアプリで操作する必要はありません。返金を装う詐欺を疑います。<a href="#verify">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">QRコードを読み取ったとき、開く前に確かめることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>表示されたURLのホスト名を右から読み、本物のドメイン名か確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>QRコードの模様がきれいに印刷されているかだけを見る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>読み取った回数を数える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　多くのカメラは開く前にURLを表示します。4.3で学んだ読み方で、ドメイン名を確かめます。<a href="#verify">→ Section 03</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>QRコードを含むメールの検査と、メールの守りの仕組み：第16章「メールとドメインのセキュリティ」</li>
+              <li>スマートフォンの管理と、業務で使う端末の守り：第14章「エンドポイントセキュリティ」</li>
+            </ul>
+            <p>メール、リンク、QRコードの行き先には、多くの場合、偽サイトが待っています。次の節では、偽サイトと偽警告の種類と、そこへ誘い込まれる経路を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「第13回 スマートフォン・サイバー攻撃対策ガイド『広がるQRコード詐欺（クイッシング）と対策』」（日本スマートフォンセキュリティ協会 技術部会、2025年2月19日、https://www.jssec.org/column/20250219.html）：QRコードを使った詐欺の事例、偽のQRコードの見分けにくさ、サービスのアプリから読み取る方法</li>
+            <li>「QR コードから誘導するフィッシング (2024/08/28)」（フィッシング対策協議会、https://www.antiphishing.jp/news/alert/qr_20240828.html）：メールのQRコードから誘導するフィッシングの報告の増加</li>
+            <li>「法人を対象とした詐欺（ニセ社長詐欺）に注意！」（警察庁 SOS47特殊詐欺対策ページ、2026年2月13日、https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/260213/01.html）：SNSグループの招待用のQRコードを返信させる手口</li>
+            <li>「QRコード」は株式会社デンソーウェーブの登録商標です。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch07-04.html"><small>PREV</small>7.4 不審なURLと添付ファイル</a>
+          <a class="next" href="ch07-06.html"><small>NEXT</small>7.6 偽サイトと偽警告</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

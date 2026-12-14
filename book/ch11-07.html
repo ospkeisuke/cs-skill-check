@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11.7 セッションハイジャック | 第11章 ネットワーク攻撃 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ログインした後のセッションを横取りするセッションハイジャックの仕組み、セッションIDが盗まれる経路（暗号化されていない通信、マルウェア、中継型のフィッシング、Webアプリの不備）、多要素認証では防げない理由、サービス側と利用者側の備えを学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="3">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch11-index.html">第11章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-3">第3部 サイバー攻撃の仕組み</a></li>
+          <li><a href="ch11-index.html">第11章 ネットワーク攻撃</a></li>
+          <li aria-current="page">11.7 セッションハイジャック</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第11章 ネットワーク攻撃</span>
+          <span class="article-hero__no">SECTION 11.7</span>
+        </div>
+        <h1 class="article-hero__title">セッションハイジャック</h1>
+        <p class="article-hero__lead">4.4では、セッションIDは「ログインした状態」そのもので、持っている人がログイン済みとして扱われることを学びました。10.5では、情報窃取型マルウェアがCookieを盗むことを学びました。この節では、ログインした後のセッションを横取りする攻撃を、盗まれる経路ごとに整理し、どこで防ぐかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">ログインの後を狙う攻撃</a></li>
+            <li><a href="#routes">セッションIDが盗まれる経路</a></li>
+            <li><a href="#aitm">中継型のフィッシングで、セッションを奪う</a></li>
+            <li><a href="#defend">セッションを守る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">ログインの後を狙う攻撃</h2></div>
+        <div class="article-content">
+          <p>ログインした後のセッションを横取りし、本人になりすまして操作する攻撃を<strong>セッションハイジャック</strong>と呼びます。NISTの用語集は、認証のやり取りが成功した後に、攻撃者が利用者とサービスの間に入り込み、利用者になりすます攻撃と説明しています。</p>
+          <p>多くのWebサービスでは、ログインに成功すると、セッションIDを含むCookieがブラウザーに保存され、その後の操作ではCookieだけで本人と扱われます（4.4）。そのため、<span class="marker">セッションIDを手に入れた攻撃者は、パスワードも多要素認証も通らずに、本人として操作できます</span>。多要素認証は、ログインの時点の確認だからです（5.5）。</p>
+          <p>パスワード攻撃が「入口の鍵」を狙うのに対して、セッションハイジャックは「入った後の通行証」を狙う攻撃だと言えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="routes" aria-labelledby="h-routes">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-routes">セッションIDが盗まれる経路</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-13　セッションIDが盗まれる主な経路</caption>
+          <thead><tr><th scope="col">経路</th><th scope="col">仕組み</th><th scope="col">主な対策</th><th scope="col">扱う節・章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">暗号化されていない通信の盗聴</th><td>HTTPの通信を盗聴し、流れているCookieを読む（11.1）</td><td>サービス側で、すべての通信をHTTPSにし、CookieにSecure属性を付ける</td><td>4.4、11.1</td></tr>
+          <tr><th scope="row">端末のマルウェア</th><td>情報窃取型マルウェアが、ブラウザーに保存されたCookieを盗む</td><td>端末を守る。盗まれたらセッションを終了させる</td><td>10.5、第14章</td></tr>
+          <tr><th scope="row">中継型のフィッシング</th><td>偽のログイン画面が本物との間を中継し、ログインの後に発行されたCookieを受け取る</td><td>フィッシング耐性のある認証（パスキー）</td><td>この節、5.8</td></tr>
+          <tr><th scope="row">Webアプリの不備</th><td>不正なスクリプトでCookieを読む、推測しやすいセッションID、ログインの前後で変わらないセッションID</td><td>Webアプリの正しい作り方</td><td>第12章</td></tr>
+          <tr><th scope="row">共用の端末に残ったログイン</th><td>タブを閉じただけで、ログインが残っている</td><td>サインアウトし、無操作で切れる時間を短くする</td><td>4.4</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKでは、Cookieを盗むことを「Steal Web Session Cookie」（T1539、戦術は認証情報へのアクセス）、盗んだCookieで本人として入ることを「Web Session Cookie」（T1550.004、戦術は横展開）として分けています。盗むことと、使うことは、別の段階です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aitm" aria-labelledby="h-aitm">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aitm">中継型のフィッシングで、セッションを奪う</h2></div>
+        <div class="article-content">
+          <p>5.6では、偽サイトに入力したワンタイムパスワードが、その場で中継されることを学びました。攻撃者が最終的に手に入れているのは、ログインした後のセッションです。流れは次のとおりです。</p>
+          <ol class="steps">
+          <li><div><b>利用者が、偽のログイン画面を開く</b><span>メールやメッセージのリンクから、本物そっくりの画面を開きます。攻撃者の中継のサーバーが、裏で本物のサイトにつながっています。</span></div></li>
+          <li><div><b>パスワードとコードを入力する</b><span>中継のサーバーは、入力をそのまま本物のサイトに送ります。本物のサイトから見ると、正しいパスワードとコードでのログインです。</span></div></li>
+          <li><div><b>本物のサイトが、セッションのCookieを発行する</b><span>ログインに成功したので、本物のサイトはCookieを返します。これを受け取るのは、中継のサーバーです。</span></div></li>
+          <li><div><b>攻撃者が、Cookieを使って本人として操作する</b><span>利用者がパスワードを変えるまで、あるいはセッションが終了されるまで、攻撃者は操作を続けられることがあります。</span></div></li>
+          </ol>
+          <p>この手口に強いのがパスキーです。5.8で学んだように、パスキーは登録したドメイン名と結びついているため、<span class="marker">偽の画面には答えず、中継されるものがありません</span>。ただし、パスキーでログインした後でも、端末のマルウェアにCookieを盗まれれば、本人として使われることがあります（10.5）。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <p class="box__title">「パスワードを変えれば、攻撃者は追い出せる」</p>
+          <p>サービスによっては、パスワードを変えても、発行済みのセッションが残ることがあります。乗っ取りが疑われるときは、パスワードの変更に加えて、ほかのセッションを終了させ、認証器や連携アプリも確かめます（5.10）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defend" aria-labelledby="h-defend">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defend">セッションを守る</h2></div>
+        <div class="article-content">
+          <div class="table-wrap"><table>
+          <caption>表11-14　セッションハイジャックへの主な備え</caption>
+          <thead><tr><th scope="col">誰が</th><th scope="col">備え</th><th scope="col">詳しく学ぶ章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">サービスを作る側</th><td>すべての通信をHTTPSにし、CookieにSecure属性とHttpOnly属性を付ける。ログインなどで権限が変わったらセッションIDを作り直す。無操作の時間と、操作していても切れる最長の時間を決める</td><td>第12章、第20章</td></tr>
+          <tr><th scope="row">サービスを管理する側</th><td>ログインしたままでいられる期間を、業務に合わせて決める。重要な操作の前に、もう一度認証を求める設定を使う。いつもと違う場所や端末からの使われ方を確かめる</td><td>第17章、第18章</td></tr>
+          <tr><th scope="row">利用者</th><td>フィッシング耐性のある認証を使う。端末を最新に保つ。共用の端末ではサインアウトする。乗っ取りが疑われたら報告し、セッションを終了させる</td><td>第5章、第14章</td></tr>
+          </tbody></table></div>
+          <p>OWASP（Webアプリのセキュリティに取り組む国際的なコミュニティー）のセッション管理の手引きは、権限が変わった後にはセッションIDを作り直すこと、操作していても一定の時間で切れる最長の時間を、すべてのセッションに設けることなどを勧めています。</p>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">30日間、ログインしたまま</p>
+          <p>情報システム担当者は、この節を読んで、顧客管理のクラウドサービスの管理の画面を開きました。ログインしたままでいられる期間は30日に設定されていて、一度ログインすれば、ひと月の間、パスワードも多要素認証も求められない状態でした。</p>
+          <p>担当者は営業部と相談し、期間を7日に短くし、顧客データの一括の書き出し（9.6）の前には、もう一度認証を求める設定にしました。また、5.10の対応の手順に「管理の画面から、その社員のすべてのセッションを終了させる」が入っていることを確かめ、操作の場所を画面の写しと一緒に手順書に加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セッションハイジャックは、ログインした後のセッションを横取りし、本人になりすまして操作する攻撃である</li>
+            <li>セッションIDを手に入れた攻撃者は、パスワードも多要素認証も通らずに操作できる</li>
+            <li>セッションIDは、暗号化されていない通信、端末のマルウェア、中継型のフィッシング、Webアプリの不備、共用の端末から盗まれる</li>
+            <li>中継型のフィッシングには、ドメイン名と結びついたパスキーが強い</li>
+            <li>作る側、管理する側、利用者のそれぞれが備え、乗っ取りが疑われたらセッションを終了させる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セッションハイジャック<small>Session Hijacking</small></dt><dd>ログインした後のセッションを横取りし、本人になりすまして操作する攻撃。<span class="terms__ref">→ 第12章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>中継型のフィッシング<small>Adversary-in-the-Middle Phishing</small></dt><dd>偽のログイン画面が本物との間を中継し、入力やログイン後のCookieを横取りする手口。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>セッションの終了</dt><dd>サービスに残っているログインした状態を、管理の画面などから無効にすること。<span class="terms__ref">→ 第24章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>再認証</dt><dd>重要な操作の前に、ログインしていても、もう一度本人の確認を求めること。<span class="terms__ref">→ 第17章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ログインした後のセッションIDを盗まれると、多要素認証を使っていても、本人として操作されることがある。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　多要素認証はログインの時点の確認です。セッションIDを持っていれば、ログイン済みとして扱われます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セッションIDが盗まれる経路と、その対策の組み合わせとして、適切でないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>暗号化されていない通信の盗聴 ― すべての通信をHTTPSにし、Secure属性を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>端末のマルウェア ― 端末を守り、盗まれたらセッションを終了させる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>中継型のフィッシング ― ワンタイムパスワードを使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ワンタイムパスワードは中継されます。中継型のフィッシングには、フィッシング耐性のあるパスキーが強い対策です。<a href="#routes">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">中継型のフィッシングでセッションが奪われる流れとして、正しい順番はどれですか。<br>① 本物のサイトがCookieを発行し、中継のサーバーが受け取る　② 利用者が偽のログイン画面にパスワードとコードを入力する　③ 攻撃者がCookieを使って本人として操作する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① → ② → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>② → ① → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>② → ③ → ①</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　入力が本物に中継され、ログインの成功で発行されたCookieを攻撃者が使います。<a href="#aitm">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">顧客管理のクラウドサービスで、ログインしたままでいられる期間が30日になっていました。管理する側の見直しとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>業務に合わせて期間を短くし、重要な操作の前にはもう一度認証を求める設定を使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>社員が不便にならないよう、期間を無期限にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>期間はそのままにして、社員に毎日パスワードを変えてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　セッションが長いほど、盗まれたときに使われる期間も長くなります。<a href="#defend">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>Webアプリのセッション管理の不備と、不正なスクリプト：第12章「Webアプリケーション攻撃」</li>
+              <li>条件付きアクセスと再認証：第17章「IDとアクセス管理」</li>
+            </ul>
+            <p>ここまでの節では、盗聴や偽アクセスポイントが、何度も攻撃の入口として登場しました。次の節では、無線LANへの攻撃をまとめて学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Session Hijack Attack」（NIST CSRC Glossary、出典 NIST SP 800-63-4、https://csrc.nist.gov/glossary/term/session_hijack_attack）：セッションハイジャックの定義</li>
+            <li>「Steal Web Session Cookie」（T1539）、「Use Alternate Authentication Material: Web Session Cookie」（T1550.004）（MITRE ATT&amp;CK v20.1、2026年10月13日〜、https://attack.mitre.org/techniques/T1539/）：Cookieの窃取と利用、中継のプロキシを使う手口</li>
+            <li>「Session Management Cheat Sheet」（OWASP Cheat Sheet Series、2026年12月7日確認、https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html）：権限が変わった後のセッションIDの更新、無操作の時間と最長の時間、Secure属性とHttpOnly属性</li>
+            <li>情報の確認日：2026年12月7日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch11-06.html"><small>PREV</small>11.6 パスワード攻撃</a>
+          <a class="next" href="ch11-08.html"><small>NEXT</small>11.8 無線LANへの攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.11 ルーター・スイッチ・アクセスポイント | 第3章 ネットワークの基礎 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="ネットワークとネットワークをつなぐルーター、LANの中で機器をつなぐスイッチ、無線でつなぐアクセスポイントの役割、Wi-Fiの暗号化、ネットワーク機器そのものを守る方法を学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="1">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch03-index.html">第3章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-1">第1部 ITとセキュリティの基礎</a></li>
+          <li><a href="ch03-index.html">第3章 ネットワークの基礎</a></li>
+          <li aria-current="page">3.11 ルーター・スイッチ・アクセスポイント</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第3章 ネットワークの基礎</span>
+          <span class="article-hero__no">SECTION 3.11</span>
+        </div>
+        <h1 class="article-hero__title">ルーター・スイッチ・アクセスポイント</h1>
+        <p class="article-hero__lead">ここまで学んだ通信の仕組みは、実際には、ルーター、スイッチ、アクセスポイントといった機器が支えています。この節では、それぞれの機器の役割と、機器そのものが攻撃の対象になる理由、守り方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#roles">三つの機器の役割</a></li>
+            <li><a href="#router">ルーター：ネットワークの出入口</a></li>
+            <li><a href="#switch">スイッチ：LANの中の分配役</a></li>
+            <li><a href="#ap">アクセスポイントとWi-Fiの暗号化</a></li>
+            <li><a href="#protect">ネットワーク機器そのものを守る</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="roles" aria-labelledby="h-roles">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-roles">三つの機器の役割</h2></div>
+        <div class="article-content">
+          <figure class="figure figure--image">
+          <figcaption><span>図3-3</span>ルーター・スイッチ・アクセスポイントの役割</figcaption>
+          <img class="figure__img" src="images/ch03/ch03-11-devices.png" width="1600" height="900" alt="右上の雲の形のインターネットと、左側の事務所のLANの境目にルーターがある。ルーターの下にスイッチがあり、スイッチから複数のパソコンとサーバーにケーブルが伸びている。スイッチにはアクセスポイントもつながり、そこからノートパソコンとスマートフォンに電波が届いている。">
+          <p class="figure__note">ルーターはネットワークの出入口、スイッチはLANの中の分配役、アクセスポイントは無線の入口です。</p>
+          </figure>
+          <div class="table-wrap"><table>
+          <caption>表3-15　三つの機器の比較</caption>
+          <thead><tr><th scope="col">機器</th><th scope="col">役割</th><th scope="col">主に使う情報</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ルーター</th><td>異なるネットワークどうしをつなぎ、パケットを宛先のネットワークの方向へ送り出す</td><td>IPアドレス（第3層）</td></tr>
+          <tr><th scope="row">スイッチ</th><td>同じLANの中の機器をつなぎ、データを宛先の機器にだけ届ける</td><td>MACアドレス（第2層）</td></tr>
+          <tr><th scope="row">アクセスポイント</th><td>無線の端末を、有線のLANにつなぐ</td><td>SSID、無線の暗号化の設定</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="router" aria-labelledby="h-router">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-router">ルーター：ネットワークの出入口</h2></div>
+        <div class="article-content">
+          <p><strong>ルーター</strong>は、パケットの宛先のIPアドレスを見て、次にどこへ送ればよいかを判断します。この判断に使う表を<strong>経路表</strong>（ルーティングテーブル）と呼びます。3.9で学んだデフォルトゲートウェイは、LANからほかのネットワークへ出るときの出口となるルーターです。</p>
+          <p>家庭や小さな事務所のWi-Fiルーターは、ルーターのほかに、3.4のNAT、3.9のDHCP、簡易的なファイアウォール、アクセスポイントの役割を一台で兼ねていることが多くあります。そのため、<span class="marker">一台の設定の誤りや脆弱性が、ネットワーク全体に影響します</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="switch" aria-labelledby="h-switch">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-switch">スイッチ：LANの中の分配役</h2></div>
+        <div class="article-content">
+          <p><strong>スイッチ</strong>は、ケーブルでつながった機器のMACアドレスを覚えておき、届いたデータを、宛先の機器がつながった差し込み口にだけ送ります。関係のない機器にデータが届かないため、LANの中の通信を効率よく、また盗み見られにくくしています。</p>
+          <p>会社で使われる高機能なスイッチ（管理機能を持つスイッチ）では、一台のスイッチの中でネットワークを論理的に区切ったり、許可されていない機器の接続を制限したりできます。こうした機能は、第15章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ap" aria-labelledby="h-ap">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ap">アクセスポイントとWi-Fiの暗号化</h2></div>
+        <div class="article-content">
+          <p><strong>アクセスポイント</strong>は、Wi-Fiの電波で端末とつながり、有線のLANへの橋渡しをします。6.8で学んだように、Wi-Fiのネットワークには、SSIDという名前が付けられています。</p>
+          <p>電波は壁を越えて届くため、Wi-Fiの通信は、建物の外からも受け取られる可能性があります。そこで、端末とアクセスポイントの間の通信を暗号化します。</p>
+          <div class="table-wrap"><table>
+          <caption>表3-16　Wi-Fiの暗号化の方式</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">状況</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">WPA3</th><td>現在の新しい方式。対応した機器では、これを選ぶ</td></tr>
+          <tr><th scope="row">WPA2</th><td>広く使われている方式。推測されにくい長いパスワードと組み合わせる</td></tr>
+          <tr><th scope="row">WEP、暗号化なし</th><td>WEPは古く、安全ではない。事務所では使わない</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="protect" aria-labelledby="h-protect">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-protect">ネットワーク機器そのものを守る</h2></div>
+        <div class="article-content">
+          <p>ルーターやスイッチ、アクセスポイントも、中身はソフトウェアで動くコンピューターです（第2章 2.1）。ネットワークの出入口にある機器が乗っ取られると、そこを通るすべての通信が危険にさらされます。</p>
+          <ul class="dot-list">
+          <li><b>管理画面の初期のパスワードを変える</b>：初期のパスワードは、説明書などで広く知られていることがある</li>
+          <li><b>ファームウェアを更新する</b>：機器の脆弱性を修正する（第6章 6.1）</li>
+          <li><b>インターネット側からの管理画面への接続を止める</b>：必要がなければ、管理画面にはLANの中からだけつなげるようにする</li>
+          <li><b>サポートが終了した機器は買い替える</b>：更新が提供されない機器は、修正されない脆弱性を抱え続ける</li>
+          </ul>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">営業所のWi-Fiルーター</p>
+          <p>情報システム担当者が営業所を訪れると、Wi-Fiルーターは、開業時に家電量販店で買った家庭向けのものでした。管理画面のパスワードは初期のままで、ファームウェアも長い間更新されていませんでした。</p>
+          <p>担当者は、パスワードを変え、ファームウェアを更新したうえで、メーカーの公式情報でその機種のサポートの期間を確かめました。サポートの終了が近いことがわかったため、本社と同じ管理ができる機器への入れ替えを計画しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>ルーターはIPアドレスでネットワークどうしをつなぎ、スイッチはMACアドレスでLANの中の機器をつなぐ</li>
+            <li>アクセスポイントは、無線の端末を有線のLANにつなぐ</li>
+            <li>家庭向けのWi-Fiルーターは多くの役割を兼ねるため、一台の問題がネットワーク全体に影響する</li>
+            <li>Wi-FiはWPA3か、長いパスワードを使ったWPA2で暗号化し、WEPは使わない</li>
+            <li>ネットワーク機器も、初期パスワードの変更、ファームウェアの更新、管理画面の制限で守る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ルーター</dt><dd>異なるネットワークどうしをつなぎ、パケットを宛先の方向へ送り出す機器。</dd></div>
+            <div class="terms__item"><dt>経路表</dt><dd>ルーターが、パケットを次にどこへ送るかを判断するための表。ルーティングテーブルとも呼ぶ。</dd></div>
+            <div class="terms__item"><dt>スイッチ</dt><dd>同じLANの中の機器をつなぎ、データを宛先の機器にだけ届ける機器。<span class="terms__ref">→ 第15章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>アクセスポイント</dt><dd>Wi-Fiの電波で端末とつながり、有線のLANへ橋渡しする機器。</dd></div>
+            <div class="terms__item"><dt>WPA2・WPA3</dt><dd>Wi-Fiの通信を暗号化する方式。WPA3が新しい。<span class="terms__ref">→ 第11章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">機器と、主に使う情報の組み合わせとして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ルーター：MACアドレス　スイッチ：IPアドレス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>ルーター：IPアドレス　スイッチ：MACアドレス</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ルーター：ポート番号　スイッチ：SSID</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ルーターは第3層、スイッチは第2層で働きます。<a href="#roles">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">事務所のWi-Fiの暗号化の方式として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>対応した機器ならWPA3を使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>設定が簡単なWEPを使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>社内なので暗号化しない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　WEPは古く安全ではありません。WPA3か、長いパスワードを使ったWPA2を選びます。<a href="#ap">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ルーターは通信を中継するだけの機器なので、ファームウェアを更新する必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ネットワーク機器も中身はソフトウェアで動くコンピューターで、脆弱性が見つかることがあります。<a href="#protect">→ Section 05</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">営業所のWi-Fiルーターの管理画面のパスワードが、初期のままでした。最も優先して行うことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ルーターの置き場所を変える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>SSIDの名前を変えるだけにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>管理画面のパスワードを、推測されにくいものに変える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　初期のパスワードは広く知られていることがあり、誰でも管理画面に入れてしまうおそれがあります。<a href="#protect">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ネットワークの区切り方と、許可されていない機器の制限：第15章「ネットワークセキュリティ」</li>
+              <li>無線LANへの攻撃：第11章「ネットワーク攻撃」</li>
+              <li>初期パスワードや更新できない機器の問題：第43章「IoT・OT・制御システムのセキュリティ」</li>
+            </ul>
+            <p>次の節では、離れた場所のネットワークを、インターネットの上で安全につなぐVPNを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>Wi-Fiの暗号化の方式は、Wi-Fi Allianceが定めています。使える方式は、機器によって異なります。</li>
+            <li>情報の確認日：2026年12月4日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch03-10.html"><small>PREV</small>3.10 HTTPとHTTPS</a>
+          <a class="next" href="ch03-12.html"><small>NEXT</small>3.12 VPNの基本</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

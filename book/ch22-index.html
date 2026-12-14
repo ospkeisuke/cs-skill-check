@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第22章 セキュリティアーキテクチャ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="一つずつ整えた対策を、一つの仕組みとして組み立てる方法を学びます。セキュリティ要件の定義、リスクに基づく設計、信頼境界、多層防御、ゼロトラストアーキテクチャ、可用性と冗長化、フェイルセーフ設計、ログ設計、鍵・証明書の管理設計、セキュリティレビュー、技術選定と製品評価、経営層への設計説明の順に扱います。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="5">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-5">第5部 安全なシステムをつくる</a></li>
+            <li aria-current="page">第22章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第5部 安全なシステムをつくる</span>
+          <span class="ch-hero__chapter">CHAPTER 22</span>
+        </div>
+        <h1 class="ch-hero__title">セキュリティアーキテクチャ</h1>
+        <p class="ch-hero__lead">第14章から第21章までで、端末、ネットワーク、メール、ID、クラウド、データ、作り方、届け方の守りを一つずつ整えてきました。守りが増えると、それらをどうつなぎ、全体として何を守れるのかを決める設計が要ります。この章では、要件とリスクから出発し、信頼境界ごとに確かめる場所を置き、層とゼロトラストの判断の仕組みを組み、止まったときと失敗したときの振る舞い、記録、鍵を設計で決める方法を学びます。設計をレビューで確かめ、製品を要件で選び、経営層に説明して決めてもらうまでを扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「全部の対策がそろったのだから、もう設計なんて要らないだろう？」</h2>
+          <p>あおば商事の本社の出入口の機器は、2年後にサポートの期限を迎えます（15.8）。入れ替えについて、導入業者から「今と同じ製品の上位機種を2台にする」という提案書が届きました。13.11の四半期ごとの相談先のセキュリティ会社との見直しで、担当者はこの提案を取り上げ、相談先から「会社の全体を一枚に描いて、どこで何を確かめ、どこが止まると何が止まるかを確かめてから決めましょう」と勧められました。</p>
+          <p>一枚に描こうとすると、決めたことが、第14章から第21章までの取り決めや一覧に分かれていて、会社として何を守りたいかを書いた文書がないことがわかりました。出入口の機器は、ファイアウォール、VPN、IPS、Webのフィルタリングを一台で兼ねていました。守りの仕組みが止まったときに通信を通すのか止めるのかは、半分ほどが製品の初めの設定のままでした。区画の間の通信の記録は、機器の中で数日で上書きされていました。鍵と証明書の一覧に載っていない鍵もありました。導入業者は、ふだんメールを読むパソコンから機器を保守していました。</p>
+          <p>担当者が報告すると、社長は言いました。「これまで、一つずつ全部直してきたじゃないか。全部の対策がそろったのだから、もう設計なんて要らないだろう。入れ替えも、業者が勧めるいちばんいい製品を買えばいい」。</p>
+          <p class="question"><small>この章の問い</small>一つずつ整えた対策を、一つの仕組みとして組み立てるには、何を出発点にして、どこで何を確かめ、止まったときと失敗したときにどう振る舞わせ、どう確かめて、経営層に何を決めてもらえばよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>セキュリティ要件の種類と出どころを説明し、確かめられる形で要件を書ける</li>
+            <li>リスクのシナリオから守りの配り方を決め、会社全体の信頼境界と管理の通り道を地図にできる</li>
+            <li>多層防御を段階と層で確かめ、共通の原因を見つけ、ゼロトラストアーキテクチャへの移り方を計画できる</li>
+            <li>一か所に集まるところと冗長化、失敗したときの倒し方、記録の設計、鍵と証明書の管理の設計を説明できる</li>
+            <li>設計をレビューで確かめ、要件から製品を比べて選び、残るリスクを含めて経営層に説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch01-04.html">第1章 1.4 脅威・脆弱性・リスクの違い</a></li>
+              <li><a href="ch01-08.html">第1章 1.8 多層防御の考え方</a></li>
+              <li><a href="ch01-09.html">第1章 1.9 ゼロトラストの基本</a></li>
+              <li><a href="ch08-11.html">第8章 8.11 暗号鍵の管理</a></li>
+              <li><a href="ch12-01.html">第12章 12.1 Webアプリケーションの構造</a></li>
+              <li><a href="ch15-11.html">第15章 15.11 ゼロトラストネットワーク</a></li>
+              <li><a href="ch15-12.html">第15章 15.12 安全なネットワーク設計</a></li>
+              <li><a href="ch17-12.html">第17章 17.12 IDを中心としたゼロトラスト</a></li>
+              <li><a href="ch18-05.html">第18章 18.5 暗号化と鍵管理</a></li>
+              <li><a href="ch18-06.html">第18章 18.6 ログと監視</a></li>
+              <li><a href="ch20-01.html">第20章 20.1 セキュリティ・バイ・デザイン</a></li>
+              <li><a href="ch20-03.html">第20章 20.3 脅威モデリング</a></li>
+              <li><a href="ch20-07.html">第20章 20.7 エラー処理とログ</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch22-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">セキュリティ要件の定義</span><span class="lesson__desc">製品の前に「何を、どこまで守るか」を決める理由、要件の種類と出どころ、非機能要求グレードの使い方、確かめられる書き方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">リスクに基づく設計</span><span class="lesson__desc">リスクのシナリオの書き方と、回避・低減・移転・受容の設計での使い方、重さに合わせた守りと費用の配り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">信頼境界</span><span class="lesson__desc">会社全体の信頼境界の地図、境界を越えるときに確かめる四つのこと、管理の通り道と委託先の接続の守り方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">多層防御</span><span class="lesson__desc">シナリオを段階と層に当てはめる確かめ方、層が同時に破られる共通の原因、重ねるときの落とし穴を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ゼロトラストアーキテクチャ</span><span class="lesson__desc">SP 800-207の七つの原則と三つの進め方、判断する仕組みと実施ポイントの当てはめ方、段階的な移り方の計画を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">可用性と冗長化</span><span class="lesson__desc">止まる原因の広がり、一か所に集まるところの書き出し方、冗長化の形と共通の原因、冗長化とバックアップの違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">フェイルセーフ設計</span><span class="lesson__desc">閉じる・開く・機能を絞って続けるの三つの倒し方、設計で決めること、守りの仕組みごとの止まったときの振る舞いの表を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">ログ設計</span><span class="lesson__desc">目的から決める記録の設計、記録する出来事と項目と書かないもの、置き場所・保存期間・改ざんへの備え・時刻を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">鍵・証明書の管理設計</span><span class="lesson__desc">鍵管理の方針、置き場所とHSM、使う仕組みと管理する人の分け方、期限と更新、なくしたときと漏れたときの備え、台帳を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">セキュリティレビュー</span><span class="lesson__desc">設計を作る前に確かめるレビューの時期と観点、NCSCの六つの設計の悪い形、設計の判断の記録を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">技術選定と製品評価</span><span class="lesson__desc">要件からの評価の基準、確かめる材料と第三者の認証の限界、自社での試し、総費用とやめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch22-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">経営層への設計説明</span><span class="lesson__desc">経営層の役割、業務の言葉での話し方、説明の一枚、残るリスクの受け入れと記録を学び、章全体を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch22-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第22章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch21-summary.html"><small>PREV</small>第21章 章末</a>
+          <a class="next" href="ch22-01.html"><small>NEXT</small>22.1 セキュリティ要件の定義</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

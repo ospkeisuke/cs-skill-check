@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第30章 章末：まとめ・確認問題・実践課題 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="第30章「レッドチーム・ブルーチーム・パープルチーム」の内容を振り返り、章全体の重要用語、確認問題と、自分のパソコンの予定の登録を表示で確かめる課題、架空の会社の演習のシナリオをATT&amp;CKの技術で紙に書く課題、架空の演習の結果から検知のすき間と改善の計画を紙で作る課題の、安全な実践課題で理解を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="7">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch30-index.html">第30章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-7">第7部 実践的なセキュリティテスト</a></li>
+          <li><a href="ch30-index.html">第30章 レッドチーム・ブルーチーム・パープルチーム</a></li>
+          <li aria-current="page">章末</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第30章 レッドチーム・ブルーチーム・パープルチーム</span>
+          <span class="article-hero__no">CHAPTER 30 REVIEW</span>
+        </div>
+        <h1 class="article-hero__title">第30章のまとめと確認</h1>
+        <p class="article-hero__lead">第30章では、守る側が本当に気付き、対応できるかを、業務と第三者を傷つけずに確かめ、見つかったすき間を直し続ける方法を学びました。各チームの役割、レッドチーム演習、ブルーチームによる検知と対応、パープルチームによる改善、攻撃シナリオの作成、検知ギャップの確認、MITRE ATT&amp;CKによる評価、演習結果の測定、改善計画への反映、そして継続的な演習体制です。このページでは、章全体を振り返り、確認問題と実践課題で理解を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="このページの目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#recap">章のまとめ</a></li>
+            <li><a href="#answer">章の問いへの答え</a></li>
+            <li><a href="#keywords">重要用語</a></li>
+            <li><a href="#check">確認問題</a></li>
+            <li><a href="#tasks">実践課題</a></li>
+            <li><a href="#next">次章への案内</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="recap" aria-labelledby="h-recap">
+      <span class="block__label block__label--left" aria-hidden="true">Recap</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recap">章のまとめ</h2></div>
+        <div class="article-content">
+          <ul class="recap">
+            <li><a href="ch30-01.html"><span class="recap__no">30.1</span><span class="recap__title">各チームの役割</span><span class="recap__text">レッドは再現し、ブルーは守り、ホワイトは統制する。パープルは協力の進め方。勝ち負けではない。</span></a></li>
+            <li><a href="ch30-02.html"><span class="recap__no">30.2</span><span class="recap__title">レッドチーム演習</span><span class="recap__text">気付きと対応を確かめる。本番で、無害に、演習用の足場で。見分けと社外への連絡の前の確認を決める。</span></a></li>
+            <li><a href="ch30-03.html"><span class="recap__no">30.3</span><span class="recap__title">ブルーチームによる検知と対応</span><span class="recap__text">記録・知らせ・見極め・伝える・止める。いつもどおりに扱う。仮説から探すハンティング。</span></a></li>
+            <li><a href="ch30-04.html"><span class="recap__no">30.4</span><span class="recap__title">パープルチームによる改善</span><span class="recap__text">手順ごとに行う・見る・直す・もう一度行う。知らせない演習と組み合わせる。手順に合わせすぎない。</span></a></li>
+            <li><a href="ch30-05.html"><span class="recap__no">30.5</span><span class="recap__title">攻撃シナリオの作成</span><span class="recap__text">自社の脅威・リスク・起きたことを重ねる。技術の番号と「期待する気付き」を書く。公開の試しは中身を確かめる。</span></a></li>
+            <li><a href="ch30-06.html"><span class="recap__no">30.6</span><span class="recap__title">検知ギャップの確認</span><span class="recap__text">記録を時刻で突き合わせる。どの段で止まったかで分け、直す相手を決める。予防で止まったものも見る。</span></a></li>
+            <li><a href="ch30-07.html"><span class="recap__no">30.7</span><span class="recap__title">MITRE ATT&amp;CKによる評価</span><span class="recap__text">結果を技術の地図にする。未確認は「わからない」。カバー率や全部緑を目標にしない。</span></a></li>
+            <li><a href="ch30-08.html"><span class="recap__no">30.8</span><span class="recap__title">演習結果の測定</span><span class="recap__text">割合と時間と言葉で表す。手順の始まりから測れる。個人の成績にせず、条件を書き添える。</span></a></li>
+            <li><a href="ch30-09.html"><span class="recap__no">30.9</span><span class="recap__title">改善計画への反映</span><span class="recap__text">持ち主・期限・確かめ方を決める。確かめ直して、決まりと手順書に戻す。残すすき間は経営の判断へ。</span></a></li>
+            <li><a href="ch30-10.html"><span class="recap__no">30.10</span><span class="recap__title">継続的な演習体制</span><span class="recap__text">確かめ方を組み合わせ、変更のたびに確かめ直し、人を育てる。輪を回し続ける。</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="answer" aria-labelledby="h-answer">
+      <span class="block__label block__label--right" aria-hidden="true">Answer</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-answer">章の問いへの答え</h2></div>
+        <div class="article-content">
+          <p class="question"><small>この章の問い</small>守る側が本当に気付き、対応できるかを、業務と第三者を傷つけずに確かめ、見つかったすき間を直し続けるには、誰がどの役を担い、何を想定し、どこで気付けなかったかをどう確かめ、どう測り、どう改善につなげ、どう続ければよいのでしょうか。</p>
+          <p>答えの出発点は、<span class="marker">レッドチーム・ブルーチーム・パープルチームは勝ち負けを決める対戦ではなく、守る側が気付き対応できるかを、自社に関係の深い手口で確かめ、すき間を一緒に見つけて直し、確かめ直すことを続ける仕組み</span>だということです（30.1）。問いの部分ごとに、答えを並べます。</p>
+          <div class="table-wrap">
+            <table>
+              <caption>表30-22　章の問いの部分ごとの答えと、あおば商事が行ったこと</caption>
+              <thead>
+                <tr><th scope="col">問いの部分</th><th scope="col">答え</th><th scope="col">あおば商事が行ったこと</th><th scope="col">節</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">誰がどの役を担うか</th><td>手口を再現するレッド、ふだんどおりに守るブルー、少人数で統制するホワイトに分け、監視を担う会社の同意を得る</td><td>診断事業者がレッド、相談先の当番と担当者がブルー、総務部長と相談先の管理者らがホワイト（表30-2）</td><td>30.1</td></tr>
+                <tr><th scope="row">業務と第三者を傷つけずに</th><td>本番で、演習用の足場と害のない材料で再現し、見分け・社外への連絡の前の確認・やめ方を決める</td><td>演習用の端末と架空のアカウント、決めごと（表30-5）</td><td>30.2</td></tr>
+                <tr><th scope="row">何を想定するか</th><td>自社に関係の深い脅威、リスクのシナリオ、自社で起きたことを重ね、技術の番号と期待する気付きを書く</td><td>S1・S2の9手順（表30-11）</td><td>30.5</td></tr>
+                <tr><th scope="row">どこで気付けなかったか</th><td>レッドとブルーの記録を時刻で突き合わせ、記録・知らせ・見極め・伝える・止めるのどの段で止まったかで分ける</td><td>見極め、ルール、条件、記録のすき間を見つけた（表30-13）</td><td>30.3、30.6</td></tr>
+                <tr><th scope="row">どう測るか</th><td>ATT&amp;CKの技術の地図と、割合・時間・言葉で表す。全部緑や個人の成績にしない</td><td>9つの技術の評価と指標（表30-15、表30-17）</td><td>30.7、30.8</td></tr>
+                <tr><th scope="row">どう改善につなげるか</th><td>パープルの会で手順ごとに直し、持ち主・期限・確かめ方を決め、確かめ直して決まりに戻す</td><td>AB-08・AB-09と手順書を直し、確かめ直した（表30-19）</td><td>30.4、30.9</td></tr>
+                <tr><th scope="row">どう続けるか</th><td>知らせない演習、パープル、自動の確かめ、ハンティング、訓練を組み合わせ、変更のたびに確かめ直す</td><td>年1回の演習、半年ごとのパープル、毎月の確かめ（30.10）</td><td>30.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>章の導入で、社長は「相談先には内緒で抜き打ちで攻めさせ、見逃したら相談先の負け。社員にも内緒にし、ATT&amp;CKの表を全部緑にすれば完璧」と言いました。しかし、監視を担う会社に無断で行えば、本物の攻撃として社外に連絡が回り、契約にも反します。知らせないのは当番の担当者に対してで、相談先の会社には同意を得て、少人数のホワイトチームが安全を守ります。社員をだます手口は、社員を試すことになるため、この章の演習には入れず、フィッシング訓練として別に扱います。そして、表の色は試したやり方での結果にすぎず、「全部緑」は目指すものではありませんでした。</p>
+          <p><b>役割を分けて監視を担う会社の同意を得、本番で無害に再現する決めごとを作り、自社に関係の深いシナリオで手口をたどり、ブルーの気付きをどの段で止まったかで確かめ、ATT&amp;CKの地図と指標で評価し、パープルの会で直して確かめ直し、決まりに戻して、確かめ方を組み合わせて続ける</b>ことが、この章の答えです。演習で知りたかったのは勝ち負けではなく、攻められたとき、誰がいつ気付いて、どう止められるかでした。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要用語</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>レッドチーム</dt><dd>許可を受けて、攻撃者になりうる相手の手口を再現し、守りを試すチーム。目的は守りを強くすること。<span class="terms__ref"><a href="ch30-01.html#roles">30.1</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>ブルーチーム</dt><dd>ふだんどおりに守り、気付き、対応するチーム。監視の担当や対応チーム。<span class="terms__ref"><a href="ch30-03.html#stages">30.3</a> → 第37章</span></dd></div>
+            <div class="terms__item"><dt>ホワイトチーム</dt><dd>知らせずに行う演習を前もって知る少人数で、ルールを守らせ、本物と見分け、止め、結果をまとめる統制の役。<span class="terms__ref"><a href="ch30-01.html#white">30.1</a> → 第32章</span></dd></div>
+            <div class="terms__item"><dt>パープルチーム</dt><dd>レッドとブルーが同じ机で、手順ごとに記録と知らせを見比べ、直して確かめ直す進め方。<span class="terms__ref"><a href="ch30-04.html#how">30.4</a></span></dd></div>
+            <div class="terms__item"><dt>レッドチーム演習</dt><dd>現実に近い条件で攻撃者の試みを再現し、守る側が気付き、判断し、対応できるかまで確かめる演習。<span class="terms__ref"><a href="ch30-02.html#what">30.2</a> → 第33章</span></dd></div>
+            <div class="terms__item"><dt>脅威ベースのペネトレーションテスト（TLPT）</dt><dd>脅威の情報をもとに会社ごとのシナリオを作り、人・組織・手順も含めて対応の態勢を確かめるテスト。<span class="terms__ref"><a href="ch30-02.html#what">30.2</a> → 第34章</span></dd></div>
+            <div class="terms__item"><dt>無害な再現</dt><dd>実際のマルウェアや壊す道具を使わず、検知の条件に当たる振る舞いだけを、害のない材料で起こすこと。<span class="terms__ref"><a href="ch30-02.html#safe">30.2</a> → 第27章</span></dd></div>
+            <div class="terms__item"><dt>脅威ハンティング</dt><dd>すでに入られているかもしれないという前提で、仮説を立て、知らせを待たずに記録を探すこと。<span class="terms__ref"><a href="ch30-03.html#hunting">30.3</a> → 第38章</span></dd></div>
+            <div class="terms__item"><dt>攻撃シナリオ</dt><dd>演習でレッドが再現する手順の筋書き。手順ごとにATT&amp;CKの技術と期待する気付きを書く。<span class="terms__ref"><a href="ch30-05.html#items">30.5</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>検知ギャップ</dt><dd>攻撃者の行動に対して、気付けるはずだった状態と、実際に気付けた状態の差。どの段で止まったかで表す。<span class="terms__ref"><a href="ch30-06.html#what">30.6</a></span></dd></div>
+            <div class="terms__item"><dt>技術の地図</dt><dd>演習の結果を、ATT&amp;CKの技術ごとに塗り分けて見る表。未確認は「わからない」の意味。<span class="terms__ref"><a href="ch30-07.html#map">30.7</a> → 第41章</span></dd></div>
+            <div class="terms__item"><dt>カバー率</dt><dd>全技術のうち色が付いた割合。自社に関係のない技術も分母に入るため、目標にすると大切なすき間が薄まる。<span class="terms__ref"><a href="ch30-07.html#pitfalls">30.7</a></span></dd></div>
+            <div class="terms__item"><dt>気付くまでの時間</dt><dd>攻撃の手順が始まった時刻から、知らせが出た時刻や人が見始めた時刻までの時間。演習ではレッドの記録から測れる。<span class="terms__ref"><a href="ch30-08.html#measures">30.8</a> → 第41章</span></dd></div>
+            <div class="terms__item"><dt>改善の計画</dt><dd>すき間ごとに、直すこと、持ち主、期限、確かめ方を決めたもの。確かめ直して、決まりと手順書に戻す。<span class="terms__ref"><a href="ch30-09.html#plan">30.9</a> → 第31章</span></dd></div>
+            <div class="terms__item"><dt>BAS</dt><dd>Breach and Attack Simulation。攻撃の手順を安全に自動で再現し、守りの効き目を繰り返し測る製品やサービス。<span class="terms__ref"><a href="ch30-10.html#cadence">30.10</a> → 第38章</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">確認問題</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>第30章全体から出題します。解説から、復習する節に移動できます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">知らせずに行うレッドチーム演習で、ホワイトチームの役割として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>ブルーチームに攻撃の日時を教えて、見逃しを防ぐ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>レッドチームと一緒に、手口を再現する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>少人数でルールを守らせ、本物の出来事と見分け、必要なら止め、結果をまとめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　ホワイトチームは審判の役です。ブルーに日時を教えると、気付きと対応を確かめられません。<a href="ch30-01.html#white">→ 30.1を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">監視を外部の会社に任せている場合、その会社に無断で抜き打ちのレッドチーム演習を行うのが、最も本物に近く望ましい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　無断で行うと、本物の攻撃として社外に連絡が回り、契約にも反します。知らせないのは当番の担当者に対してで、会社には同意を得ます。<a href="ch30-01.html#aoba">→ 30.1</a>・<a href="ch30-02.html#rules">30.2を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">演習を続ける輪として、最も適切な順番はどれですか。<br>① 演習で手口を再現し、ブルーの気付きを確かめる　② 自社に関係の深い脅威とリスクからシナリオを作る　③ パープルの会で直し、確かめ直す　④ 記録を突き合わせ、すき間を段で分けて評価する</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>② → ① → ④ → ③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① → ② → ③ → ④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③ → ② → ① → ④</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　シナリオを作り、演習で確かめ、突き合わせて評価し、パープルで直して確かめ直します。<a href="ch30-05.html#source">→ 30.5</a>・<a href="ch30-06.html#match">30.6</a>・<a href="ch30-09.html#plan">30.9を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">演習の突き合わせで、ある手順の跡はSIEMに届いていたのに、知らせが出ていなかったことがわかりました。最も適切な次の一手はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>記録を新しく送る設定を加える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>その記録を見るルールがないのか、条件が狭いのかを確かめ、振る舞いでルールを書いて、やり方を変えた手順でも確かめ直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>当番のアナリストの評価を下げる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　記録はあるので、ルールのすき間です。手順に合わせすぎず、振る舞いで書いて確かめ直します。<a href="ch30-06.html#kinds">→ 30.6</a>・<a href="ch30-04.html#overfit">30.4を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">演習の結果をATT&amp;CKの技術の地図で評価するときの考え方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すべての技術を「知らせと対応」の色にすることを目標にする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>一つのやり方で知らせが出た技術は、どのやり方にも気付けると判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>自社のシナリオの技術で、どこまで気付けたかを見て、試したやり方と時点を書き添える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　色は試したやり方での結果です。カバー率や「全部緑」を目標にしません。<a href="ch30-07.html#pitfalls">→ 30.7を復習</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の演習で、夜間に受信箱の規則が作られた知らせは出たのに、担当者が気付いたのは翌朝でした。あおば商事が行った改善として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="a"><span class="quiz-opt__key">A</span><span>AB-02の条件に初めて見るクラウドの事業者のアドレスを加え、メールを隠す規則の作成だけで「高」とするAB-09を作って夜間も電話することにし、夜間の時間帯に確かめ直した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="b"><span class="quiz-opt__key">B</span><span>夜間の当番の担当者を替えた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q6" value="c"><span class="quiz-opt__key">C</span><span>規則の作成の知らせを止めた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　すき間を個人ではなくルールと手順の言葉で直し、同じ時間帯で確かめ直しました。<a href="ch30-06.html#aoba">→ 30.6</a>・<a href="ch30-09.html#aoba">30.9を復習</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tasks" aria-labelledby="h-tasks">
+      <span class="block__label block__label--left" aria-hidden="true">Practice</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tasks">実践課題</h2></div>
+        <div class="article-content">
+          <p>次の課題は、<b>自分が管理する個人のパソコンの表示</b>と、<b>紙の上の設計</b>で行うことを前提にしています。どの課題も、表示を確かめ、Webページを読み、紙に書き出すだけです。この章で学んだ手口の再現や、公開の検知の試しを動かすことは、自分のパソコンであっても行いません。</p>
+
+          <div class="box box--caution">
+            <div class="box__tab">CAUTION<span class="ja">注意</span></div>
+            <div class="box__body">
+              <p>レッドチーム演習は、会社が許可し、範囲とルールを文書で決め、監視を担う会社の同意を得て、承諾を得た事業者が行うものです（30.2）。会社の端末や、家族・他人の機器、インターネット上のサーバーに対して、手口を試したり、公開の試しの集まりやエミュレーションの道具を動かしたりしてはいけません。会社の端末で課題を行う場合は、表示を見るだけであっても、情報システム担当者の承認を得てください。画面の写しや紙には、実在の名前やアドレスを入れず、人に見せたりSNSに載せたりしないでください。</p>
+            </div>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 01</span><h3>自分のパソコンの予定の登録を、表示で確かめる</h3></div>
+            <dl>
+              <dt>目的</dt><dd>攻撃者が居座りに使うことがある「予定の登録」（ATT&amp;CKのT1053.005）が、ふだんのパソコンにもたくさんあることを知り、検知のルールやハンティングがなぜ「どこにあるプログラムを動かす登録か」を見るのかを理解する（30.3、30.5）</dd>
+              <dt>対象</dt><dd>自分が管理する個人のWindowsのパソコン。表示だけを行う。設定は変えない</dd>
+              <dt>手順</dt><dd>①PowerShellを開き、<code>Get-ScheduledTask | Select-Object TaskPath, TaskName, State | Select-Object -First 20</code> を実行する（このコマンドは登録の一覧を表示するだけで、何も変えない）　②表示された登録のうち、TaskPathが「\Microsoft\」で始まるものと、そうでないものの数を紙に書く　③「\Microsoft\」で始まらない登録の名前から、どのソフトの登録らしいかを、自分が入れたソフトの一覧と照らして紙に書く</dd>
+              <dt>確認すること</dt><dd>OSや入れたソフトが、多くの予定の登録を使っていることを確かめられたか。見覚えのない名前の登録があっても、<b>名前だけでマルウェアと断定せず</b>、登録を消したり止めたりしないこと。気になるときは、提供元の説明を調べるか、詳しい人に相談すると書けたか。この課題では、登録の作成、変更、削除、無効化を行わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 02</span><h3>架空の会社の演習のシナリオを、ATT&amp;CKの技術で紙に書く</h3></div>
+            <dl>
+              <dt>目的</dt><dd>自社に関係の深いリスクから、手順・技術の番号・期待する気付きを書いたシナリオを作る練習をする（30.5）</dd>
+              <dt>対象</dt><dd>机上の課題として、社員30名の架空の会計事務所。顧客の帳簿のデータをクラウドストレージに置き、全員がクラウドのメールを使い、監視は外部の会社に任せている。最も困るのは「顧客の帳簿のデータが盗まれること」とする</dd>
+              <dt>手順</dt><dd>①表30-11にならって、「社員のメールアカウントが乗っ取られた後」を開始の前提にした手順を4つ書く（例：サインイン、メールを隠す規則、クラウドストレージのファイルの大量のダウンロード、社外への共有のリンクの作成）　②MITRE ATT&amp;CKのWebサイト（attack.mitre.org）で、それぞれの手順に近い技術のページを読み、技術の番号と名前を書く（Webサイトを読むだけで、載っている手順を試さない）　③手順ごとに「期待する気付き」（どの記録が残り、どのルールが知らせを出し、誰が見るはずか）を書く　④手順ごとに、本番で再現するなら使う「害のない材料」（架空のファイル、演習用のアカウントなど）を一言で書く</dd>
+              <dt>確認すること</dt><dd>手順を、有名な攻撃者のまねではなく、この事務所で最も困ることにつながる形で書けたか。技術の番号を書いたうえで、同じ技術でもやり方で結果が変わることを一文で書けたか（30.7）。「期待する気付き」の欄に、見る人まで書けたか。この課題では、実在の組織やサービスの名前、実在しうるドメイン名やIPアドレスを使わない</dd>
+            </dl>
+          </div>
+
+          <div class="task">
+            <div class="task__head"><span class="en">TASK 03</span><h3>架空の演習の結果から、すき間と改善の計画を紙で作る</h3></div>
+            <dl>
+              <dt>目的</dt><dd>演習の結果を段で分け、指標にし、持ち主・期限・確かめ方のある改善の計画に変える練習をする（30.6、30.8、30.9）</dd>
+              <dt>対象</dt><dd>TASK 02の架空の会計事務所で、次の架空の結果が出たとする。手順1（サインイン）：記録あり・知らせなし。手順2（隠す規則）：記録あり・知らせあり・見極めは翌朝。手順3（大量のダウンロード）：記録あり・知らせなし。手順4（社外への共有のリンク）：設定で止まった・記録あり</dd>
+              <dt>手順</dt><dd>①表30-13にならって、四つの手順を「記録」「知らせ」「見極め・連絡・対応」「すき間の種類」の表にする　②表30-17にならって、記録が残った割合、知らせが出た割合、予防で止まった割合を計算して書く　③すき間のある手順ごとに、表30-19にならって「直すこと」「持ち主（役割の名前で）」「期限」「確かめ方」を一行ずつ書く　④この結果を、人の評価に使わない理由を一文で書く</dd>
+              <dt>確認すること</dt><dd>手順1と手順3を「記録はあるが知らせが出ない」すき間として、手順2を「見極めと連絡」のすき間として分けられたか。手順4を予防で止まったものとして書き、止まったことに気付けるかも考えられたか。すべての改善に「確かめ方」を書けたか。割合を書くとき、手順が4つしかないことを注記できたか（30.8）</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="next" aria-labelledby="h-next">
+      <span class="block__label block__label--right" aria-hidden="true">Next</span>
+      <div class="block__inner">
+        <div class="box box--next" style="margin-top:0 !important">
+          <div class="box__tab">NEXT CHAPTER<span class="ja">次章への案内</span></div>
+          <div class="box__body">
+            <p class="box__title" id="h-next">第31章　リスクマネジメント</p>
+            <p>第27章から第30章まで、第7部では、守りを試す場所を作り、弱点を調べ、目的に届くかを確かめ、気付きと対応を確かめてきました。そのたびに、「すぐには直せないすき間」「費用が見合わないかもしれない対策」が残りました。第30章でも、EDRの入っていない機器からの探索に気付けないことを、残すリスクとして書き出しました。</p>
+            <p>第31章からの第8部では、組織のセキュリティを管理する方法を学びます。最初の第31章では、リスクを特定し、資産・脅威・脆弱性を評価し、発生可能性と影響度を見積もり、回避・低減・移転・受容から選び、リスク登録簿に残し、残余リスクとリスク所有者を決め、経営の判断につなげる方法を学びます。この章で作った攻撃シナリオ、検知ギャップの表、改善の計画は、そのままリスクを評価し、判断するための材料になります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>各節の参考資料は、それぞれの節ページに記載しています。</li>
+            <li>「Get-ScheduledTask」（Microsoft Learn、ScheduledTasks Module、https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/get-scheduledtask）：実践課題1で使うコマンド。コンピューターに登録された予定の登録の定義を取得して表示すること。</li>
+            <li>「MITRE ATT&amp;CK」（The MITRE Corporation、v20.1、https://attack.mitre.org/）：実践課題2で読む技術のページ。</li>
+            <li>実践課題で示した画面の名前と場所、コマンドの表示は、目安です。OSの版によって違うことがあります。</li>
+            <li>情報の確認日：2026年12月10日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch30-10.html"><small>PREV</small>30.10 継続的な演習体制</a>
+          <a class="next" href="ch31-index.html"><small>NEXT</small>第31章 リスクマネジメント</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

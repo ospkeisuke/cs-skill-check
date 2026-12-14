@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17.4 最小権限の原則 | 第17章 IDとアクセス管理 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="最小権限を、端末の上だけでなく、SaaS、ファイル、データ、連携のためのAPIキーまで含めたアカウント全体の原則として学びます。対象、操作、期間、場所と端末の四つの観点での絞り方、異動で増える権限の膨張、人以外のIDの権限、業務を止めないための申請と期限の付け方を確かめます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="4">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch17-index.html">第17章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-4">第4部 防御技術を身につける</a></li>
+          <li><a href="ch17-index.html">第17章 IDとアクセス管理</a></li>
+          <li aria-current="page">17.4 最小権限の原則</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第17章 IDとアクセス管理</span>
+          <span class="article-hero__no">SECTION 17.4</span>
+        </div>
+        <h1 class="article-hero__title">最小権限の原則</h1>
+        <p class="article-hero__lead">14.7では、端末の上の最小権限として、一般の社員から管理者の権限を外しました。しかし、端末の管理者でなくても、顧客管理のサービスで全顧客を書き出せる社員は、端末の管理者より多くの情報に届くかもしれません。この節では、最小権限を、アカウントが届くすべての場所に広げて考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#principle">業務に必要な最小限の権限</a></li>
+            <li><a href="#scope">四つの観点で絞る</a></li>
+            <li><a href="#creep">権限の膨張は、会社全体で起きる</a></li>
+            <li><a href="#nonhuman">人以外のIDの権限</a></li>
+            <li><a href="#balance">業務を止めない絞り方</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="principle" aria-labelledby="h-principle">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-principle">業務に必要な最小限の権限</h2></div>
+        <div class="article-content">
+          <p><strong>最小権限</strong>（least privilege）は、利用者や、利用者の代わりに動くプロセスの権限を、与えられた仕事をするのに必要な最小限に絞る原則です。NISTの用語集はこのように定義しています。この資料では、1.9から、<b>業務に必要な最小限の権限</b>と説明してきました。</p>
+          <p>最小権限が大切なのは、権限の大きさが、<span class="marker">そのアカウントが乗っ取られたとき、または誤って操作したときに、被害が届く範囲</span>を決めるからです。強い認証で乗っ取りを減らしても、ゼロにはできません。最小権限は、乗っ取られた後の広がりを小さくする守りです。1.9で学んだゼロトラストの「侵入される前提で備える」にもつながります。</p>
+          <p>9.6の内部不正でも、権限の大きさが被害の大きさを決めました。悪意がある人にも、だまされた人にも、ミスをした人にも、同じように効くのが最小権限です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="scope" aria-labelledby="h-scope">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scope">四つの観点で絞る</h2></div>
+        <div class="article-content">
+          <p>権限を絞るときは、「使えるか、使えないか」の二択ではなく、次の四つの観点で考えます。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-8　権限を絞る四つの観点</caption>
+          <thead><tr><th scope="col">観点</th><th scope="col">問い</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">対象</th><td>どのデータやシステムに届くか</td><td>全顧客ではなく、担当の営業所の顧客だけ（17.3）。全社のフォルダーではなく、自部署のフォルダーだけ（1.9）</td></tr>
+          <tr><th scope="row">操作</th><td>見る、変える、書き出す、消す、権限を付けるの、どれができるか</td><td>閲覧と編集はできるが、一括の書き出しは承認が必要（9.6）。削除は責任者だけ</td></tr>
+          <tr><th scope="row">期間</th><td>いつまで持てるか</td><td>引き継ぎのための前の部署の閲覧は2週間まで。委託先は作業の日だけ（14.8、17.5）</td></tr>
+          <tr><th scope="row">場所と端末</th><td>どこから、どの端末で使えるか</td><td>顧客の情報は、会社の端末からだけ（14.11、17.9）</td></tr>
+          </tbody></table></div>
+          <p>四つの観点は、それぞれ違う仕組みで絞ります。対象と操作は各システムの役割の設定（17.3）、期間は申請と期限の仕組み（この節と17.5）、場所と端末は条件付きアクセス（17.9）で扱います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="creep" aria-labelledby="h-creep">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-creep">権限の膨張は、会社全体で起きる</h2></div>
+        <div class="article-content">
+          <p>14.7では、端末の上で、足された権限が外されないまま増えていく権限の膨張を学びました。同じことは、アカウント全体でも起きます。特に起きやすいのが<b>異動</b>です。</p>
+          <ul class="dot-list">
+          <li>新しい部署の権限は、仕事ができないと困るため、すぐに付けられる</li>
+          <li>前の部署の権限は、外さなくても誰も困らないため、そのまま残る</li>
+          <li>何度か異動すると、どの部署よりも多くの情報に届くアカウントになる</li>
+          </ul>
+          <p>もう一つは、<b>一時的な例外</b>です。「急ぎの案件のために、今週だけ」と付けた権限が、期限を決めずに付けられると、案件が終わっても残ります。<span class="marker">例外の権限には、付けるときに期限を決め、期限が来たら自動で外れるようにする</span>のが基本です。自動で外せないときは、期限の一覧を作り、17.10の見直しで確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="nonhuman" aria-labelledby="h-nonhuman">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-nonhuman">人以外のIDの権限</h2></div>
+        <div class="article-content">
+          <p>17.1で見たように、権限を持つのは人だけではありません。人以外のIDは、人より強い権限を持たされがちです。作るときに「動かなかったら困る」と、広い権限を付けることが多いからです。</p>
+          <div class="table-wrap"><table>
+          <caption>表17-9　人以外のIDの権限で、確かめること</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">サービスのアカウント</th><td>バックアップのソフトウェアが使うアカウント（2.4、10.4）</td><td>必要なフォルダーと操作だけか。人がそのアカウントでログインできないようにしているか</td></tr>
+          <tr><th scope="row">APIキー・トークン</th><td>Webサイトと受注管理のクラウドサービスをつなぐAPIキー（12.12）</td><td>必要な操作（読み取りだけか、書き込みもか）と対象だけか。持ち主と、入れ替える時期が決まっているか</td></tr>
+          <tr><th scope="row">連携アプリ</th><td>社員が許可した、メールやカレンダーを読むアプリ（4.5、5.9）</td><td>求めている権限が、使い道に見合っているか（17.8）</td></tr>
+          <tr><th scope="row">自動化の仕組み</th><td>決まった時間にデータを集計して送る仕組み</td><td>作った人が異動した後も、持ち主がわかるか</td></tr>
+          </tbody></table></div>
+          <p>人以外のIDには、持ち主（責任を持つ人）と、目的、期限を必ず記録します。APIキーやパスワードを、プログラムや設定のファイルにそのまま書かずに保管する方法は、第18章と第20章、第21章で学びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="balance" aria-labelledby="h-balance">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-balance">業務を止めない絞り方</h2></div>
+        <div class="article-content">
+          <p>最小権限は、絞りすぎると業務が止まり、社員は共用のアカウントや私用のサービスなどの抜け道を探すようになります。1.7で学んだ、セキュリティと利便性のバランスが必要です。</p>
+          <ol class="steps">
+          <li><div><b>今の使われ方を見る</b><span>最後に使った日や、使っている機能を記録から確かめ、使っていない権限から外します。</span></div></li>
+          <li><div><b>役割の表で基本を決める</b><span>表17-6の役割を基本にし、業務の責任者が「この仕事に必要か」を判断します。</span></div></li>
+          <li><div><b>足りないときの道を用意する</b><span>必要な権限を、申請して、承認を受けて、期限付きで使える手順を用意します。手順が遅すぎると、抜け道が生まれます。</span></div></li>
+          <li><div><b>例外を記録して見直す</b><span>例外は、理由、期限、承認した人を記録し、17.10の見直しで確かめます。例外の申請の管理は第32章で学びます。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>管理者の権限さえ持たせなければ、最小権限は守れている。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>管理者でなくても、全顧客の一括の書き出しや、全社のフォルダーの閲覧ができれば、乗っ取られたときの被害は大きくなります。最小権限は、端末の管理者の権限だけでなく、データへの届き方、操作、期間、場所の全部で考えます。</p></div>
+          </div></div>
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">経理部に移っても、全顧客を書き出せた</p>
+          <p>章の導入で見つかったのは、半年前に営業部から経理部へ異動した社員のアカウントでした。顧客管理のクラウドサービスには、営業部のときの権限がそのまま残り、9.6で部長の承認制にした一括の書き出しも、営業部のときに特別に認められた権限のまま、承認なしで行えました。経理部の請求と入金の権限も、新たに加わっていました。本人に悪意はなく、権限が残っていることも知りませんでした。</p>
+          <p>情報システム担当者は、本人と経理部長に事情を説明して、営業部の権限を外し、表17-6の経理の役割だけにしました。一括の書き出しは、営業の責任者の役割の承認がなければ行えない設定に統一し、特別に認めていた3人の例外も外しました。今後の異動では、新しい役割を付けるのと同じ日に前の役割を外し、引き継ぎに必要な閲覧は、2週間の期限付きで残すことにしました（17.11）。</p>
+          <p>Webサイトと受注管理のクラウドサービスをつなぐAPIキー（12.12）も確かめると、注文の状況を表示するためだけなのに、受注の登録と取り消しもできる権限で作られていました。担当者は制作会社に頼んで、読み取りだけのAPIキーに作り直してもらい、12.12で作ったAPIと連携の一覧に、持ち主と入れ替えの予定（年1回）を書き加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>最小権限は、利用者やプロセスの権限を、業務に必要な最小限に絞る原則で、乗っ取りやミスのときの被害の範囲を小さくする</li>
+            <li>対象、操作、期間、場所と端末の四つの観点で絞り、それぞれ違う仕組みで実現する</li>
+            <li>権限の膨張は、異動と一時的な例外で起きやすい。新しい権限を付けるときに古い権限を外し、例外には期限を付ける</li>
+            <li>人以外のIDは広い権限を持たされがち。持ち主、目的、期限を記録し、必要な操作だけにする</li>
+            <li>今の使われ方を見て、役割の表で基本を決め、足りないときの申請の道を用意して、抜け道を生まないようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>最小権限<small>least privilege</small></dt><dd>利用者や、利用者の代わりに動くプロセスの権限を、仕事に必要な最小限に絞る原則。</dd></div>
+            <div class="terms__item"><dt>権限の膨張<small>privilege creep</small></dt><dd>異動や例外で足された権限が外されないまま、時間とともに権限が増えること。<span class="terms__ref">→ 17.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>期限付きの権限<small>time-bound access</small></dt><dd>付けるときに期限を決め、期限が来たら外れるようにした権限。<span class="terms__ref">→ 17.5で詳しく</span></dd></div>
+            <div class="terms__item"><dt>サービスのアカウント<small>service account</small></dt><dd>プログラムやサービスが使う、人以外のアカウント。<span class="terms__ref">→ 第18章で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">最小権限が、強い認証とは別に必要な理由として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>最小権限にすると、パスワードが要らなくなるから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>最小権限にすると、ログインの回数が減るから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>乗っ取りやミスはゼロにできず、権限の大きさが被害の届く範囲を決めるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　最小権限は、乗っ取られた後やミスの後の広がりを小さくする守りです。<a href="#principle">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の絞り方と、表17-8の観点の組み合わせとして、正しいものはどれですか。<br>① 顧客の情報は会社の端末からだけ使える　② 一括の書き出しには承認が必要　③ 引き継ぎのための閲覧は2週間まで</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 場所と端末　② 操作　③ 期間</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 対象　② 期間　③ 操作</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 操作　② 場所と端末　③ 対象</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　四つの観点は、それぞれ違う仕組みで絞ります。<a href="#scope">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">異動した社員は、前の部署の仕事を聞かれることがあるため、前の部署の権限は期限を決めずに残しておくのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　前の部署の権限は、残しても誰も困らないため、権限の膨張の原因になります。引き継ぎに必要な分だけ、期限を付けて残します。<a href="#creep">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">注文の状況を表示するためだけのAPIキーに、受注の登録と取り消しもできる権限が付いていました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>動いているので、そのままにする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>読み取りだけの権限で作り直し、持ち主と入れ替えの予定を記録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>APIキーを、社員全員が見られる場所に書いておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　人以外のIDも、必要な操作と対象だけにします。持ち主と期限を決めます。<a href="#nonhuman">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">権限を厳しく絞ったところ、営業所の社員から「申請しても返事が数日かかるので、同僚のアカウントを借りている」と聞きました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>借りた社員を処分して、今の絞り方を続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>絞るのをやめて、全員に広い権限を戻す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>申請の手順を見直して早くし、期限付きで使える道を用意したうえで、アカウントを貸し借りしない決まりを伝える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　申請の道が遅すぎると抜け道が生まれます。人のせいにせず、手順を直します。<a href="#balance">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>端末の上の最小権限：<a href="ch14-07.html">14.7 最小権限</a></li>
+              <li>APIキーやパスワードをプログラムに書かない管理：第18章「クラウドセキュリティ」、第20章「安全な設計と開発」</li>
+              <li>例外の申請の管理：第32章「セキュリティポリシーと規程」</li>
+            </ul>
+            <p>最小権限で絞りきれないのが、管理者の権限です。システムを管理する人には、強い権限が必要です。次の節では、その強い権限を、人数と時間を絞って扱う特権アクセス管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「least privilege」（NIST CSRC Glossary、https://csrc.nist.gov/glossary/term/least_privilege）：利用者や利用者の代わりに動くプロセスの権限を、与えられた仕事に必要な最小限に制限する原則（CNSSI 4009-2022、NIST SP 800-12 Rev. 1、SP 800-53 Rev. 5）</li>
+            <li>「SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations」（NIST、2020年9月、2020年12月10日の更新を含む、https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final）：アクセス制御（Access Control）の管理策の分類に、最小権限（AC-6）とアカウントの管理（AC-2）が含まれること</li>
+            <li>CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月8日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch17-03.html"><small>PREV</small>17.3 RBACとABAC</a>
+          <a class="next" href="ch17-05.html"><small>NEXT</small>17.5 特権アクセス管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>
