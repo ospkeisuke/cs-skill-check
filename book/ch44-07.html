@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44.7 新しい認証技術 | 第44章 新しい技術と将来の脅威 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パスキーの次に広がる認証技術として、スマートフォンに入る身分証明（スマートフォンのマイナンバーカード）と、発行者・保有者・検証者の三者で証明を受け渡す検証可能な資格情報（W3C Verifiable Credentials 2.0）、ログインの後も状態を確かめ続ける考え方を学びます。新しい認証にも残る、復旧の手続き、端末への集中、確かめる側の実装、照合とプライバシー、偽の映像の弱さを確かめ、あおば商事が入社の手続きの本人確認を見直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch44-index.html">第44章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch44-index.html">第44章 新しい技術と将来の脅威</a></li>
+          <li aria-current="page">44.7 新しい認証技術</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第44章 新しい技術と将来の脅威</span>
+          <span class="article-hero__no">SECTION 44.7</span>
+        </div>
+        <h1 class="article-hero__title">新しい認証技術</h1>
+        <p class="article-hero__lead">第5章では、パスワード、多要素認証、パスキーを学び、第17章では、IDと条件付きアクセスを学びました。この節では、その先に広がる認証技術を学びます。身元の証明そのものがスマートフォンの中に入り、相手に必要な分だけを渡す時代に、何が強くなり、何が新しい弱さになるかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#trend">認証は、どこへ向かうのか</a></li>
+            <li><a href="#wallet">身分証が、スマートフォンに入る</a></li>
+            <li><a href="#continuous">ログインの後も、確かめ続ける</a></li>
+            <li><a href="#risks">新しい認証にも残る弱さ</a></li>
+            <li><a href="#aoba">入社の手続きの本人確認を見直す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="trend" aria-labelledby="h-trend">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-trend">認証は、どこへ向かうのか</h2></div>
+        <div class="article-content">
+          <p>これまでの章で見た認証の変化には、一つの流れがあります。<span class="marker">覚えて入力する秘密（パスワード）から、端末の中に守られた鍵で証明する方式へ</span>という流れです。パスキー（5.8）は、Webサイトごとの鍵の組を端末の中に持ち、偽のサイトには反応しないため、フィッシング耐性があります。</p>
+          <p>この流れは、ログインの場面だけでなく、「この人は誰か」「この人は何の資格を持つか」を証明する場面にも広がっています。身分証や資格の証明を、端末の中の鍵と、発行した機関の電子署名で示す仕組みです。</p>
+          <p>また、44.1と44.2で学んだ量子コンピューターへの備えは、認証にも関わります。パスキーや電子証明書は公開鍵暗号を使うためです。英国NCSCは、FIDO Allianceが、公開鍵暗号を使う認証の耐量子暗号への移行を、利用者にとって滑らかに行うことを約束していると紹介しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="wallet" aria-labelledby="h-wallet">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-wallet">身分証が、スマートフォンに入る</h2></div>
+        <div class="article-content">
+          <p>デジタル庁の「スマートフォンのマイナンバーカード」は、マイナンバーカードの機能をスマートフォンに追加して使えるサービスです。Android端末では2023年5月に提供が始まり、iPhoneでは2025年6月24日に始まりました。Android端末は2026年10月20日から「Androidのマイナンバーカード」として提供されています。暗証番号を入力する代わりに、顔や指紋などの生体認証で本人を確かめて使います。</p>
+          <p>デジタル庁は、機種を変えたりスマートフォンを手放したりする前に、スマートフォンからマイナンバーカードを削除するよう案内しています。ここにも、第5章で学んだ、認証の登録、利用、復旧、失効、削除のライフサイクルが表れています。生体認証は、端末の中の鍵を使うための本人の確かめであり、生体の情報そのものを相手に送るわけではありません（5.7）。</p>
+          <p>国際的には、W3Cが、身分証や資格の証明をデジタルで表す仕組みとして、<strong>検証可能な資格情報</strong>（Verifiable Credentials）のデータモデル2.0を勧告にしています（2025年5月）。この仕組みでは、三つの役割が証明を受け渡します（表44-16）。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-16　検証可能な資格情報の三つの役割</caption>
+          <thead><tr><th scope="col">役割</th><th scope="col">行うこと</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">発行者（issuer）</th><td>ある人についての主張（生年月日、資格、在籍など）を、自分の電子署名を付けて発行する</td><td>国や自治体、大学、資格の団体、勤め先</td></tr>
+          <tr><th scope="row">保有者（holder）</th><td>受け取った証明を、自分の端末のウォレットに持ち、必要なときに相手に示す</td><td>本人</td></tr>
+          <tr><th scope="row">検証者（verifier）</th><td>示された証明の署名、有効期間、失効していないかを確かめ、受け入れるかを決める</td><td>サービスの事業者、採用する会社、窓口</td></tr>
+          </tbody></table></div>
+          <p>この仕組みの利点の一つは、<span class="marker">必要な分だけを示せる</span>ことです。仕様は、データを必要な分だけにする原則や、抽象的な主張（「20歳以上である」）を好む考え方を、プライバシーの配慮として挙げています。身分証の写しを丸ごと渡す方法に比べて、相手に渡る情報を減らせます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="continuous" aria-labelledby="h-continuous">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-continuous">ログインの後も、確かめ続ける</h2></div>
+        <div class="article-content">
+          <p>もう一つの流れは、ログインの一度だけで終わらせず、使っている間も状態を確かめ続ける考え方です。17.9の条件付きアクセスでは、ログインのときに、場所、端末の状態、危険の度合いを見て判断しました。15.11と17.12のゼロトラストの考え方では、この判断を、資源を使うたびに行います。</p>
+          <ul class="dot-list">
+          <li><b>端末の状態を見続ける</b>：基準を満たさなくなった端末（14.9）からの利用を、ログインの後でも止める</li>
+          <li><b>危険が上がったら確かめ直す</b>：いつもと違う場所や操作が続いたら、もう一度認証を求める（12.5の再認証）</li>
+          <li><b>使い方の特徴を見る</b>：入力の速さや操作の癖などから、本人らしさを見る方式もある。本人の行動の情報を扱うため、目的と見られる人を説明する（14.11）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="risks" aria-labelledby="h-risks">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risks">新しい認証にも残る弱さ</h2></div>
+        <div class="article-content">
+          <p>新しい認証技術は、パスワードの弱さの多くを減らします。一方で、弱さの場所が移ることもあります（表44-17）。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-17　新しい認証技術に残る弱さと、備え</caption>
+          <thead><tr><th scope="col">弱さ</th><th scope="col">内容</th><th scope="col">備え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">復旧の手続き</th><td>端末をなくしたときの登録し直しや、窓口での本人確認が、新しい入口になる</td><td>復旧の手続きを、ログインと同じ強さにする（5.10）。ビデオ通話の顔と声だけで判断しない（42.5）</td></tr>
+          <tr><th scope="row">端末への集中</th><td>認証の鍵、身分証、支払いが一つのスマートフォンに集まる</td><td>画面ロック、遠隔ロック、なくしたときの失効の手順（6.9）を決めておく</td></tr>
+          <tr><th scope="row">確かめる側の実装</th><td>検証者が、署名、有効期間、失効、使い回し（同じ証明の再送）を確かめなければ、偽の証明や古い証明を受け入れてしまう</td><td>確かめる側の手順と実装を検査する（第20章）。方式を替えられる作りにする（44.2）</td></tr>
+          <tr><th scope="row">照合とプライバシー</th><td>同じ識別子や署名を何度も示すと、別々の場面の利用がつながり、行動がわかってしまう</td><td>必要な分だけ示す。示す相手と目的を確かめる</td></tr>
+          <tr><th scope="row">偽の映像と偽の書類</th><td>最初の発行や、端末への登録の場面で、偽の映像や書類で別人になりすまされる</td><td>発行の場面の本人確認の強さを確かめる（42.5）</td></tr>
+          </tbody></table></div>
+          <p>W3Cの仕様も、セキュリティの配慮として、暗号の方式や部品にはいつか寿命が来るため、古くなった方式を替え、証明を取り消して発行し直す仕組みが要ること、途中での盗み見、同じ証明の再送、なりすましへの備えが要ることを挙げています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>身分証がスマートフォンに入り、生体認証で使うようになれば、なりすましは起きなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>強くなるのは、示す場面の守りです。最初に発行する場面、端末をなくしたときの復旧の場面、確かめる側の実装には、これまでと同じ確かめが要ります。攻撃者は、守りの弱い場面を探します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">入社の手続きの本人確認を見直す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「写しを集めないほうが、守る物が減る」</p>
+          <p>42.5で、採用の手順に「入社の手続きで身分証を対面か本人確認のサービスで確かめる」を加えていました。総務部長は、遠くに住む中途の入社の予定者が増えたことから、本人確認のサービスを使う方法を具体的に決めることにしました。これまでは、身分証の両面の画像をメールで送ってもらい、総務部の共有のフォルダーに保存していました。</p>
+          <p>担当者は、総務部長と、表44-18のように手続きを見直しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-18　入社の手続きの本人確認の見直し（要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">これまで</th><th scope="col">見直した後</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">確かめ方</th><td>身分証の両面の画像をメールで受け取る</td><td>本人確認のサービスで、公的個人認証（マイナンバーカードやスマートフォンのマイナンバーカードの電子証明書）を使って確かめる。使えない人は、入社の日に対面で確かめる</td></tr>
+          <tr><th scope="row">残すもの</th><td>身分証の画像を共有のフォルダーに保存</td><td>確かめた日、方法、結果だけを人事の記録に残す。身分証の画像は受け取らない</td></tr>
+          <tr><th scope="row">サービスの評価</th><td>（なし）</td><td>本人確認のサービスを、34.2の区分Aのチェックシートで評価し、受け取る情報と保管の期間を確かめる</td></tr>
+          <tr><th scope="row">古い画像</th><td>共有のフォルダーに過去の画像が残っていた</td><td>保管の期間（19.9）を確かめ、期間を過ぎたものを総務部長の承認で消した</td></tr>
+          <tr><th scope="row">入社の後</th><td>（変更なし）</td><td>会社のアカウントのパスキーの登録は、本人確認の済んだ入社の日に、社内で行う（5.8）</td></tr>
+          </tbody></table></div>
+          <p>総務部長は、会社がスマートフォンのマイナンバーカードを使うよう社員に求めることはしない、と決めました。私物のスマートフォンに何を入れるかは、本人が決めることだからです（14.11）。担当者は、身分証の画像を集めなくなったことで、守らなければならない物が一つ減ったと、委員会に報告しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>認証は、覚えて入力する秘密から、端末の中の鍵で証明する方式へ移っている。身元と資格の証明にも広がっている</li>
+            <li>スマートフォンのマイナンバーカードは、生体認証で本人を確かめて使う。機種を変える前に削除する</li>
+            <li>検証可能な資格情報は、発行者、保有者、検証者の三つの役割で受け渡し、必要な分だけを示せる</li>
+            <li>ログインの後も、端末の状態や危険の度合いを見て確かめ続ける考え方が広がっている</li>
+            <li>復旧の手続き、端末への集中、確かめる側の実装、照合とプライバシー、偽の映像の弱さは残る。守りの弱い場面を作らない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>スマートフォンのマイナンバーカード</dt><dd>マイナンバーカードの機能をスマートフォンに追加して使えるデジタル庁のサービス。生体認証で本人を確かめて使う。</dd></div>
+            <div class="terms__item"><dt>検証可能な資格情報<small>Verifiable Credentials</small></dt><dd>発行者が電子署名を付けて発行した証明を、保有者が持ち、検証者が確かめる仕組み。W3Cがデータモデル2.0を勧告にしている。</dd></div>
+            <div class="terms__item"><dt>発行者・保有者・検証者<small>issuer / holder / verifier</small></dt><dd>検証可能な資格情報の三つの役割。発行者が署名し、保有者が示し、検証者が確かめる。</dd></div>
+            <div class="terms__item"><dt>必要な分だけ示す</dt><dd>証明のうち、相手が必要とする主張だけを示すこと。相手に渡る情報を減らす。<span class="terms__ref">→ 19.6を参照</span></dd></div>
+            <div class="terms__item"><dt>確かめ続ける認証</dt><dd>ログインの一度だけでなく、使っている間も端末の状態や危険の度合いを見て判断する考え方。<span class="terms__ref">→ 17.12を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本文で説明した認証の変化の流れとして、最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>覚えて入力する秘密から、端末の中に守られた鍵で証明する方式へ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>端末の中の鍵から、覚えて入力するパスワードへ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>認証をやめて、誰でも使えるようにする方向へ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　パスキーのように、端末の中の鍵で証明する方式へ移り、身元と資格の証明にも広がっています。<a href="#trend">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">デジタル庁は、スマートフォンを手放したり機種を変えたりする前に、スマートフォンからマイナンバーカードを削除するよう案内している。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　認証の登録、利用、復旧、失効、削除のライフサイクルが、スマートフォンの身分証にも当てはまります。<a href="#wallet">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">検証可能な資格情報の役割と、行うことの組み合わせとして、正しいものはどれですか。<br>① 発行者　② 保有者　③ 検証者</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① 証明を示す　② 証明を確かめる　③ 証明に署名して発行する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① 証明を確かめる　② 証明に署名して発行する　③ 証明を示す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① 証明に署名して発行する　② 証明を持って示す　③ 署名、期間、失効を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　発行者が署名して発行し、保有者がウォレットに持って示し、検証者が署名、有効期間、失効を確かめます。<a href="#wallet">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">新しい認証技術に残る弱さとして、本文の表に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>新しい認証技術では、復旧の手続きは不要になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>端末をなくしたときの登録し直しや窓口での本人確認が、新しい入口になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>確かめる側は、署名を確かめなくても安全に受け入れられる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　強くなるのは示す場面の守りです。復旧、発行、確かめる側の実装には、これまでと同じ確かめが要ります。<a href="#risks">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、入社の手続きの本人確認で見直したこととして、本文に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>社員全員に、私物のスマートフォンにマイナンバーカードを入れるよう求めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>身分証の両面の画像を、これまでより長く保存することにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>公的個人認証を使う本人確認のサービスで確かめ、確かめた日と方法と結果だけを残すことにした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　身分証の画像を集めなくなったことで、守る物が減りました。私物のスマートフォンに何を入れるかは本人が決めます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>パスキーと生体認証：<a href="ch05-07.html">5.7 生体認証</a>、<a href="ch05-08.html">5.8 パスキー</a></li>
+              <li>アカウントの復旧：<a href="ch05-10.html">5.10 アカウントが乗っ取られたときの対応</a></li>
+              <li>条件付きアクセスとIDを中心としたゼロトラスト：<a href="ch17-09.html">17.9 条件付きアクセス</a>、<a href="ch17-12.html">17.12 IDを中心としたゼロトラスト</a></li>
+              <li>ディープフェイクと本人確認：<a href="ch42-05.html">42.5 ディープフェイク</a></li>
+            </ul>
+            <p>次の節では、三つ目の問い「どれだけ速く、大きくなるか」から、サイバー攻撃の自動化を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「スマートフォンのマイナンバーカード」（デジタル庁、最終更新日2026年11月30日、https://www.digital.go.jp/policies/mynumber/smartphone-certification）：サービスの概要、生体認証での本人の確認、Android（2023年5月）とiPhone（2025年6月24日）の提供開始、Androidのマイナンバーカードの提供開始（2026年10月20日）、機種変更の前の削除、公的個人認証サービス（JPKI）</li>
+            <li>「Verifiable Credentials Data Model v2.0」（W3C、勧告、https://www.w3.org/TR/vc-data-model-2.0/）：発行者・保有者・検証者の三者の仕組み、データを必要な分だけにする原則と抽象的な主張、暗号の方式の寿命と取り消して発行し直す仕組み、途中での盗み見・再送・なりすましへの備え。勧告の公表の月（2025年5月）は、W3Cの公表による</li>
+            <li>「Timelines for migration to post-quantum cryptography」（英国NCSC、2025年3月20日、https://www.ncsc.gov.uk/guidance/pqc-migration-timelines）：FIDO Allianceが、公開鍵暗号を使う認証の耐量子暗号への滑らかな移行を約束していること</li>
+            <li>表44-16〜表44-18は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。本人確認の手続きは、仕組みを理解するための例で、法令にもとづく本人確認の義務がある事業者の手続きを説明するものではありません。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch44-06.html"><small>PREV</small>44.6 分散型技術</a>
+          <a class="next" href="ch44-08.html"><small>NEXT</small>44.8 サイバー攻撃の自動化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

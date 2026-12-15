@@ -1,0 +1,140 @@
+@chapter 42|AIとセキュリティ|10|第10部 これからのITセキュリティ
+@no 42.6
+@file ch42-06.html
+@title AIシステムへの攻撃
+@desc AIの仕組みが、作る・学ぶ・使うの段階ごとに受ける攻撃（回避、汚染、プライバシーの侵害、悪用）を、NISTの分類とOWASP Top 10 for LLM Applications 2026年版で整理します。モデル、データ、AIの道具のつなぎ口のサプライチェーン、AIエージェントの過剰な権限、使いすぎによる費用と停止を学び、あおば商事が制作会社にAIの機能について確かめる質問を作る場面を見ます。
+@lead 42.3では、AIが読む入力の中の指示に従ってしまう、プロンプトインジェクションを学びました。AIの仕組みが狙われる道は、それだけではありません。この節では、AIを作り、学ばせ、使う段階ごとの攻撃と、AIに道具と権限を与えたときのリスクを学びます。
+@prev ch42-05.html|42.5 ディープフェイク
+@next ch42-07.html|42.7 学習データと個人情報
+@checked 2026年12月14日
+
+== stages | 段階ごとの攻撃
+<p>AIの仕組みは、学習のためのデータを集め、モデルを学ばせ、出来上がったモデルを使う、という段階をたどります。NISTの「Adversarial Machine Learning」（NIST AI 100-2 E2025、2025年3月）は、AIへの攻撃を整理した文書で、主な攻撃の種類として、回避、データの汚染、プライバシーの侵害、悪用を挙げています。この文書は、機械学習を悪用したり欺いたりする攻撃を、<strong>敵対的機械学習</strong>と呼んでいます。</p>
+<div class="table-wrap"><table>
+<caption>表42-12　AIの仕組みへの主な攻撃</caption>
+<thead><tr><th scope="col">攻撃</th><th scope="col">狙う段階</th><th scope="col">どういうことか</th><th scope="col">会社での例</th></tr></thead>
+<tbody>
+<tr><th scope="row">回避</th><td>使う</td><td>AIが誤って判断するように、入力に小さな細工をする</td><td>迷惑メールやマルウェアの検知のAIを、細工でくぐり抜ける（42.9）</td></tr>
+<tr><th scope="row">汚染</th><td>学ぶ</td><td>学習のデータや、答えのために検索する文書に、誤りや細工を混ぜる</td><td>AIのチャットが読むFAQの文書を書き換え、誤った答えや指示を出させる</td></tr>
+<tr><th scope="row">プライバシーの侵害</th><td>使う</td><td>問い合わせを繰り返して、学習に使ったデータや、モデルそのものを推し量る</td><td>学習に使った顧客の情報の一部を、答えから引き出す（42.7）</td></tr>
+<tr><th scope="row">悪用</th><td>使う</td><td>生成AIの安全の決まりを破らせ、作ってはいけないものを作らせる。プロンプトインジェクションを含む</td><td>会社が提供するAIのチャットに、会社の名前で不適切な文を作らせる（42.3）</td></tr>
+</tbody></table></div>
+<p>攻撃者がAIの仕組みに対してとる戦術と技術は、MITREの<strong>ATLAS</strong>という知識のデータベースにもまとめられています。9.9で学んだATT&amp;CKと同じように、攻撃者の行動を共通の言葉で表すために使われます。国際規格では、AIの仕組みへの脅威と対策を扱うISO/IEC 27090が、2026年10月に発行されました。</p>
+
+== owasp | LLMを使うアプリの10のリスク
+<p>大規模言語モデルを組み込んだアプリを作る人と使う人のために、OWASPは「Top 10 for LLM Applications」をまとめています。確認時点の最新は2026年版です（表42-13）。</p>
+<div class="table-wrap"><table>
+<caption>表42-13　OWASP Top 10 for LLM Applications 2026年版</caption>
+<thead><tr><th scope="col">番号</th><th scope="col">項目（英語の正式名）</th><th scope="col">この資料での訳と要点</th><th scope="col">この章の節</th></tr></thead>
+<tbody>
+<tr><th scope="row">LLM01</th><td>Prompt Injection</td><td>プロンプトインジェクション。入力の中の言葉でAIの動きが変わる</td><td>42.3</td></tr>
+<tr><th scope="row">LLM02</th><td>Sensitive Information Disclosure</td><td>機微な情報の漏えい。出力から見せてはいけない情報が出る</td><td>42.2</td></tr>
+<tr><th scope="row">LLM03</th><td>Excessive Agency</td><td>過剰な権限。AIに与えた機能、権限、自律が大きすぎる</td><td>この節、42.10</td></tr>
+<tr><th scope="row">LLM04</th><td>Supply Chain</td><td>サプライチェーン。モデル、データ、部品、道具の出どころの問題</td><td>この節</td></tr>
+<tr><th scope="row">LLM05</th><td>Data and Model Poisoning</td><td>データとモデルの汚染。学習や調整のデータに細工が混ざる</td><td>この節、42.7</td></tr>
+<tr><th scope="row">LLM06</th><td>Unbounded Consumption</td><td>際限のない消費。使いすぎで費用がかさみ、止まる</td><td>この節</td></tr>
+<tr><th scope="row">LLM07</th><td>Misinformation</td><td>誤った情報。もっともらしい誤りを、人が信じて使う</td><td>42.12</td></tr>
+<tr><th scope="row">LLM08</th><td>Hidden Context Exposure</td><td>隠れた文脈の露出。システムプロンプトなど、利用者に見せない情報が出る</td><td>42.2、42.3</td></tr>
+<tr><th scope="row">LLM09</th><td>Vector and Embedding Weaknesses</td><td>検索のための文書の置き場所の弱さ。権限の区切りや汚染の問題</td><td>42.7</td></tr>
+<tr><th scope="row">LLM10</th><td>Improper Output Handling</td><td>出力の不適切な扱い。AIの出力を確かめずに次に渡す</td><td>42.3</td></tr>
+</tbody></table></div>
+<p>2025年版の「System Prompt Leakage（システムプロンプトの漏えい）」は、2026年版で範囲を広げて「Hidden Context Exposure」になり、順番も入れ替わりました。12.13のOWASP Top 10:2025と同じように、版によって番号と名前が変わるため、確認表に使うときは版を書き添えます。</p>
+
+== supply | モデルと部品のサプライチェーン
+<p>AIの機能は、多くの部品の組み合わせでできています。21.11で学んだソフトウェアのサプライチェーンと同じように、どの部品も攻撃の入口になり得ます。</p>
+<ul class="dot-list">
+<li><b>モデル</b>：事業者がAPIで提供するモデル、公開されているモデルのファイル。公開のファイルの中には、読み込むと中のプログラムが動く形式のものがある。入手元、版、形式を確かめて記録する</li>
+<li><b>データ</b>：学習や調整に使うデータ、答えのために検索する文書。誰が書き換えられるかで、汚染のしやすさが決まる</li>
+<li><b>AIの道具のつなぎ口</b>：AIエージェントが外部の道具やデータにつなぐための仕組み（例：Model Context Protocol、MCP）や、拡張機能。道具の説明文に、AIへの隠れた指示が書かれることもある（42.3）</li>
+<li><b>ふつうのソフトウェアの部品</b>：AIの機能を動かすライブラリやサーバーの部品。脆弱性の管理とSBOMは、ほかのソフトウェアと同じ（20.11、21.7）</li>
+</ul>
+<p>AIの機能を委託先に作ってもらうときは、これらの部品の一覧と、版と、入手元を、SBOMと同じように受け取ります（21.11）。</p>
+
+== agency | AIに道具を渡すときのリスク
+<p>AIエージェントは、メールの送信、ファイルの操作、外部のAPIの呼び出しなどの道具を使えます。OWASPは、AIに渡した道具と権限が大きすぎる状態を<strong>過剰な権限</strong>（Excessive Agency）と呼び、その原因を三つに分けています。</p>
+<div class="table-wrap"><table>
+<caption>表42-14　過剰な権限の三つの原因と、絞り方</caption>
+<thead><tr><th scope="col">原因</th><th scope="col">例</th><th scope="col">絞り方</th></tr></thead>
+<tbody>
+<tr><th scope="row">機能が多すぎる</th><td>メールを読む道具に、送信や削除の機能も付いている</td><td>必要な機能だけの道具にする。読むだけなら読むだけ</td></tr>
+<tr><th scope="row">権限が大きすぎる</th><td>一人の利用者のために動くのに、全社員のデータに届くアカウントで動く</td><td>利用者本人の権限で動かす。共通のアカウントは、業務に必要な最小限にする（14.7、17.4）</td></tr>
+<tr><th scope="row">自律が大きすぎる</th><td>取り消せない操作を、人の確認なしに行う</td><td>取り消せない操作と外に出る操作の前に、人の承認を求める（42.12）</td></tr>
+</tbody></table></div>
+<p>AIの誤りやプロンプトインジェクションは、AIが持つ道具と権限を通して、実際の被害になります。42.3の三つの条件と同じく、<span class="marker">AIが何をできるかを、AIの賢さではなく、渡した道具と権限で決める</span>と考えます。OWASPは、AIエージェントに特有のリスクを「Top 10 for Agentic Applications for 2026」にもまとめています。</p>
+<h3 class="article-h3">使いすぎによる費用と停止</h3>
+<p>多くのAIのサービスは、使った量に応じて料金がかかります。AIの機能を外に公開すると、大量の問い合わせや、とても長い入力で、費用がかさんだり、ほかの利用者が使えなくなったりします（11.4のDoS攻撃と似た問題）。OWASPは、これを「際限のない消費」（Unbounded Consumption）としています。利用者ごとの回数の上限（12.12）、入力の長さの上限、費用の上限と知らせを決めておきます。</p>
+
+== aoba | 制作会社への質問
+<div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+<p class="box__title">「AIの部品も、一覧で見せてください」</p>
+<p>マイページのAIのチャット（42.3）について、担当者は、制作会社にAIの機能の作りを尋ねることにしました。34.2で使っている区分Aのチェックシートには、AIの機能についての質問がなかったため、相談先と一緒に、表42-15の質問を加えました。</p>
+<div class="table-wrap"><table>
+<caption>表42-15　委託先にAIの機能について確かめる質問（抜粋）</caption>
+<thead><tr><th scope="col">分野</th><th scope="col">質問</th><th scope="col">制作会社の回答と決めたこと</th></tr></thead>
+<tbody>
+<tr><th scope="row">モデル</th><td>どの事業者の、どのモデルを、どの契約で使いますか。入力を学習に使わない条件ですか</td><td>事業者のAPIを法人の条件で使う。公開のモデルのファイルは使わない</td></tr>
+<tr><th scope="row">部品</th><td>AIの機能に使うライブラリと道具の一覧と版を、SBOMと一緒に出せますか</td><td>リリースごとのSBOM（21.11）に含める</td></tr>
+<tr><th scope="row">検索する文書</th><td>答えに使う文書は、誰が追加し、書き換えられますか</td><td>カタログとFAQだけ。書き換えは制作会社の2人と営業部の担当者1人で、変更は記録に残す。問い合わせの本文を自動でFAQに取り込む案は見送った</td></tr>
+<tr><th scope="row">権限</th><td>AIの機能は、どのアカウントで、どのデータに届きますか</td><td>AIはAPIキーを持たず、マイページのアプリが取引先の権限で取り出して渡す（表42-8）</td></tr>
+<tr><th scope="row">使いすぎ</th><td>回数、入力の長さ、費用に上限がありますか</td><td>取引先ごとに1日の回数の上限、入力の長さの上限。月の費用が予算の8割を超えたら、制作会社と担当者に知らせる（数は架空）</td></tr>
+<tr><th scope="row">記録</th><td>入力、答え、道具の呼び出しを、どれだけの期間残しますか</td><td>90日残し、相談先の監視の仕組みに送る（数は架空）</td></tr>
+<tr><th scope="row">事故の連絡</th><td>AIの機能が不適切な答えを出したり、汚染が見つかったりしたら、どう知らせますか</td><td>34.3の事故の連絡の条項（12時間以内）の対象に含める</td></tr>
+</tbody></table></div>
+<p>制作会社の開発の責任者は、「AIの部分は、事業者のサービスだから、こちらでは何もしなくていいと思っていました」と話しました。担当者は、モデルは事業者が守る部分でも、何を読ませ、どの権限で動かし、どこまで使わせるかは、作る側と頼む側が決める部分だと説明しました（4.9、18.1の責任分界と同じ考え方）。表42-15の質問は、チェックシートの区分Aの版に加え、AIの機能を持つ委託先とSaaSにも使うことにしました。</p>
+</div></div>
+
+@summary
+- AIの仕組みへの主な攻撃は、回避、汚染、プライバシーの侵害、悪用。作る・学ぶ・使うの段階で、狙うところが違う（NIST AI 100-2 E2025）
+- OWASP Top 10 for LLM Applicationsの確認時点の最新は2026年版。版によって番号と名前が変わるため、使うときは版を書き添える
+- モデル、データ、AIの道具のつなぎ口、ふつうの部品のどれもが、サプライチェーンの入口になる。入手元と版を記録し、書き換えられる人を絞る
+- 過剰な権限の原因は、機能、権限、自律が大きすぎること。AIができることは、AIの賢さではなく、渡した道具と権限で決まる
+- 使いすぎによる費用と停止に備え、回数、入力の長さ、費用の上限と知らせを決める
+
+@keywords
+敵対的機械学習|adversarial machine learning|機械学習の仕組みを悪用したり欺いたりする攻撃と、その対策を扱う分野。|
+データの汚染|data poisoning|学習のデータや検索する文書に、誤りや細工を混ぜて、AIの答えや判断をゆがめる攻撃。|→ 42.7で詳しく
+過剰な権限|Excessive Agency|AIに渡した機能、権限、自律が大きすぎる状態。誤りや攻撃が、実際の操作になる。|→ 42.10で詳しく
+MITRE ATLAS||AIの仕組みに対する攻撃者の戦術と技術をまとめた、MITREの知識のデータベース。|→ 9.9を参照
+際限のない消費|Unbounded Consumption|AIの機能を大量に使われ、費用がかさんだり止まったりすること。|→ 11.4を参照
+
+@quiz
+Q 組み合わせ c | 次の攻撃と説明の組み合わせとして、適切なものはどれですか。<br>① 回避　② 汚染　③ プライバシーの侵害
+- ① 学習のデータに細工を混ぜる　② 問い合わせを繰り返して学習のデータを推し量る　③ 入力に細工をして判断を誤らせる
+- ① 問い合わせを繰り返して学習のデータを推し量る　② 入力に細工をして判断を誤らせる　③ 学習のデータに細工を混ぜる
+- ① 入力に細工をして判断を誤らせる　② 学習のデータや検索する文書に細工を混ぜる　③ 問い合わせを繰り返して学習のデータを推し量る
+E #stages|Section 01|回避は使う段階の入力の細工、汚染は学ぶ段階のデータの細工、プライバシーの侵害は問い合わせからの推測です。
+Q 正誤 b | OWASP Top 10 for LLM Applicationsは、版が変わっても番号と名前が変わらないので、確認表に版を書き添える必要はない。
+- 正しい
+- 誤り
+E #owasp|Section 02|2025年版と2026年版で、名前と順番が変わった項目があります。使うときは版を書き添えます。
+Q 選択 a | 一人の社員のために動くAIのアシスタントが、全社員のデータに届くアカウントで動いていました。過剰な権限の三つの原因のうち、どれに当たりますか。
+- 権限が大きすぎる
+- 機能が多すぎる
+- 自律が大きすぎる
+E #agency|Section 04|利用者本人の権限で動かし、共通のアカウントは業務に必要な最小限にします。
+Q 選択 b | AIの機能を外に公開するとき、使いすぎによる費用と停止に備える対策として、最も適切なものはどれですか。
+- 利用者を増やすため、回数の上限は設けない
+- 利用者ごとの回数、入力の長さ、費用の上限と知らせを決める
+- 費用は月末にまとめて確かめれば十分である
+E #agency|Section 04|際限のない消費に備え、上限と知らせを前もって決めます。
+Q ケース c | 制作会社の「AIの部分は事業者のサービスだから、何もしなくていい」という考えに、担当者はどう説明しましたか。
+- 事業者のサービスなので、制作会社の考えのとおりでよい
+- AIの機能は危ないので、作るのをやめるように伝えた
+- モデルは事業者が守る部分でも、何を読ませ、どの権限で動かし、どこまで使わせるかは、作る側と頼む側が決める部分だと説明した
+E #aoba|Section 05|責任分界の考え方と同じく、利用する側と作る側に残る部分があります。
+
+@nextbox
+- 攻撃者の行動を共通の言葉で表す考え方：<a href="ch09-09.html">9.9 MITRE ATT&amp;CKの考え方</a>
+- ソフトウェアのサプライチェーンとSBOM：<a href="ch21-11.html">21.11 ソフトウェアサプライチェーン</a>
+- 委託先のチェックシート：<a href="ch34-02.html">34.2 セキュリティチェックシート</a>
+- 責任分界：<a href="ch18-01.html">18.1 クラウドにおける責任分界</a>
+汚染やプライバシーの侵害は、学習に使うデータと深く関わります。次の節では、学習データと個人情報、権利の問題を学びます。
+
+@sources
+- 「Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations」（NIST、NIST AI 100-2 E2025、2025年3月、https://csrc.nist.gov/pubs/ai/100/2/e2025/final）：回避、データの汚染、プライバシーの侵害、悪用などの攻撃の分類。確認時点で、AIエージェントへの攻撃に焦点を当てた次の版の案（2026年11月）が公開されている
+- 「OWASP Top 10 for Large Language Model Applications」（OWASP GenAI Security Project、Version 2026、https://github.com/GenAI-Security-Project/GenAI-LLM-Top10）：2026年版の10の項目、LLM03:2026 Excessive Agency、LLM04:2026 Supply Chain、LLM06:2026 Unbounded Consumption
+- 「LLM06:2025 Excessive Agency」（OWASP GenAI Security Project、2025年版、https://genai.owasp.org/llmrisk/llm062025-excessive-agency/）：過剰な権限の原因（機能、権限、自律が大きすぎること）。2025年版の項目の名前（System Prompt Leakageなど）
+- 「OWASP Top 10 for Agentic Applications for 2026」（OWASP GenAI Security Project、https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/）：AIエージェントに特有のリスクの一覧があること
+- 「MITRE ATLAS」（MITRE、データの版 v2026.11、https://atlas.mitre.org/ 、更新の履歴 https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md）：AIの仕組みに対する攻撃者の戦術、技術、緩和策の知識のデータベース
+- 「ISO/IEC 27090:2026 Cybersecurity — Artificial intelligence (AI) — Addressing security threats and compromises to AI systems」（ISO/IEC、第1版、2026年10月14日、https://webstore.iec.ch/en/publication/117332）：発行日と題名。内容は確かめていない
+- 表42-12、表42-14、表42-15は、この資料で整理したものです。OWASPとNISTの項目の日本語の名前は、この資料での訳です。CASEの数は、説明のための架空の値です。

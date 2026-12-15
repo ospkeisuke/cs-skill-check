@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.2 工場・設備・制御システム | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="工場や設備を動かす制御システムの主な部品（センサーとアクチュエーター、PLC、HMI、SCADA、DCS、エンジニアリングワークステーション、ヒストリアン、安全計装システム）と、工場のネットワークを階層で考えるモデルを学びます。ITの側から入ってOTに届いた攻撃、安全の仕組みを狙った攻撃、仕入先の障害で生産が止まった例を見て、あおば商事が取引先の工場の打ち合わせで、検査装置の置き場所を確かめる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.2 工場・設備・制御システム</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.2</span>
+        </div>
+        <h1 class="article-hero__title">工場・設備・制御システム</h1>
+        <p class="article-hero__lead">43.1では、会社の中のつながる機器を見渡しました。この節では、その中でも物を動かすOTの中心である、工場や設備の制御システムを学びます。どんな部品が、どんな順番でつながり、攻撃を受けると何が起こるのかを確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#ics">制御システムとは</a></li>
+            <li><a href="#parts">制御システムを作る部品</a></li>
+            <li><a href="#levels">工場のネットワークを、階層で考える</a></li>
+            <li><a href="#attacks">制御システムが狙われた例</a></li>
+            <li><a href="#aoba">検査装置は、ラインのどこに置かれるのか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="ics" aria-labelledby="h-ics">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ics">制御システムとは</h2></div>
+        <div class="article-content">
+          <p>工場では、材料を運び、加工し、組み立て、検査する機械が、決められた順番と条件で動いています。温度が上がりすぎたら冷やす、部品がそろったら次の工程に送る、といった判断を、人の代わりに行う仕組みが<strong>制御システム</strong>です。工場の生産ラインのほか、電気、ガス、水道、ビルの空調、交通の信号なども、制御システムで動いています。</p>
+          <p>工場などで使う制御システムは、産業制御システム（Industrial Control System：ICS）とも呼ばれます。制御システムは、次の三つの働きを繰り返しています。</p>
+          <ol class="steps">
+          <li><div><b>測る</b><span>センサーが、温度、圧力、位置、速さ、部品の有無などを測る。</span></div></li>
+          <li><div><b>判断する</b><span>制御装置が、測った値と決めた条件を比べ、次に何をするかを決める。</span></div></li>
+          <li><div><b>動かす</b><span>モーター、弁、ロボットの腕などを動かす部品（アクチュエーター）に指示を出す。</span></div></li>
+          </ol>
+          <p>この繰り返しは、短いものでは1秒に何十回、何百回と行われます。制御システムでは、正しい答えを出すことに加えて、<span class="marker">決まった時間の中で、止まらずに答え続けること</span>が求められます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">制御システムを作る部品</h2></div>
+        <div class="article-content">
+          <p>制御システムは、表43-4の部品でできています。名前は多いですが、役目は「測る・判断する・動かす」と、それを人が見て変えるための部品に分けられます。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-4　制御システムを作る主な部品</caption>
+          <thead><tr><th scope="col">部品</th><th scope="col">役目</th><th scope="col">セキュリティで気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">センサー、アクチュエーター</th><td>物の状態を測り、物を動かす</td><td>値を偽られたり、動きを変えられたりすると、物理的な影響が出る</td></tr>
+          <tr><th scope="row">PLC</th><td>Programmable Logic Controller。決めたプログラムで機械を制御する専用のコンピューター</td><td>プログラムを書き換えられると、機械の動きが変わる。長く使われる</td></tr>
+          <tr><th scope="row">HMI</th><td>Human Machine Interface。機械の状態を表示し、人が操作するための画面（タッチパネルなど）</td><td>中身が汎用のOSのことがあり、古い版のまま使われやすい</td></tr>
+          <tr><th scope="row">SCADA</th><td>Supervisory Control And Data Acquisition。離れた場所にある多くの設備を、まとめて見張り、指示する仕組み</td><td>多くの設備に届くため、乗っ取られたときの影響が広い</td></tr>
+          <tr><th scope="row">DCS</th><td>Distributed Control System。一つの工場の中の多くの制御装置を、まとめて動かす仕組み。化学やエネルギーの工場で多い</td><td>止められない工程を動かしていることが多い</td></tr>
+          <tr><th scope="row">エンジニアリングワークステーション</th><td>PLCなどのプログラムを作り、書き込むためのパソコン</td><td>制御装置を書き換える力を持つ。攻撃者にとって最も価値が高い端末の一つ</td></tr>
+          <tr><th scope="row">ヒストリアン</th><td>機械の値を時刻とともに記録するデータベース。生産管理など、ITの側にデータを渡す</td><td>ITとOTの両方とつながるため、通り道になりやすい</td></tr>
+          <tr><th scope="row">安全計装システム（SIS）</th><td>Safety Instrumented System。危険な状態を見つけたら、機械や工程を安全な状態に止める、通常の制御とは別の仕組み</td><td>人の命に関わる最後の守り。通常の制御とは分けて守る（43.9）</td></tr>
+          </tbody></table></div>
+          <p>あおば商事の営業所の梱包機（43.1）も、小さな制御システムです。中にはPLCがあり、倉庫の社員は制御盤のタッチパネル（HMI）で箱の大きさを選び、動きを止めたり再開したりしています。周りには安全のための柵と非常停止のボタンがあります。工場の大きな生産ラインと規模は違っても、部品の役目は同じです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>PLCは専用の機械なので、パソコン向けのマルウェアや攻撃とは関係がない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>PLCそのものは専用の機械でも、プログラムを書き込むエンジニアリングワークステーションやHMIは、汎用のOSで動いていることがあります。攻撃者は、こうしたパソコンを足がかりにして、PLCに届こうとします。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="levels" aria-labelledby="h-levels">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-levels">工場のネットワークを、階層で考える</h2></div>
+        <div class="article-content">
+          <p>工場のネットワークは、物に近いところから、会社の事務に近いところまで、階層に分けて考えると整理しやすくなります。よく使われるのは、パデューモデル（Purdue Model）と呼ばれる参照モデルをもとにした分け方です。図43-2は、それを簡略にしたものです。</p>
+          <figure class="figure">
+          <figcaption><span>図43-2</span>工場のネットワークの階層（簡略にした例）</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:7"><b>会社の事務（IT）</b><span>メール、受注、会計、生産の計画。インターネットとつながる</span></div>
+          <div class="layer" style="--lv:6"><b>ITとOTの間の中継の区画</b><span>ITとOTが直接つながらないよう、データの受け渡しだけを行う区画。ヒストリアンの写しや、遠隔保守の入口を置く（43.6）</span></div>
+          <div class="layer" style="--lv:5"><b>工場の操業の管理</b><span>工場全体の生産の指示と記録。ヒストリアン、生産の実行を管理する仕組み</span></div>
+          <div class="layer" style="--lv:4"><b>見張りと操作</b><span>SCADA、HMI、エンジニアリングワークステーション。人が状態を見て操作する</span></div>
+          <div class="layer" style="--lv:3"><b>制御</b><span>PLCなどの制御装置。測った値から、決めた時間の中で次の動きを決める</span></div>
+          <div class="layer" style="--lv:2"><b>物の動き</b><span>センサーとアクチュエーター、モーター、弁、ロボット。安全計装システムは、通常の制御と分けて置く</span></div>
+          </div>
+          <p class="figure__note">下の階層ほど物に近く、止まったときや動きを変えられたときの物理的な影響が大きくなります。工場によって階層の数と置き方は違います。図の分け方は、パデューモデルの考え方をこの資料で簡略にしたものです。</p>
+          </figure>
+          <p>階層で考えると、二つのことがわかります。一つは、<span class="marker">上の階層から下の階層へ、途中を飛ばして届く道があると危ない</span>ことです。会社の事務のパソコンから、PLCに直接届くような道です。もう一つは、守りの重さを階層ごとに変えられることです。物に近い階層ほど、止めずに守る工夫が要ります（43.6、43.9）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="attacks" aria-labelledby="h-attacks">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-attacks">制御システムが狙われた例</h2></div>
+        <div class="article-content">
+          <p>制御システムへの攻撃は、映画のような特別な出来事に見えるかもしれません。しかし実際の例を見ると、多くはITの側から入り、つながる道をたどってOTに届いています。表43-5は、公的な機関や当事者が公表している例です。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-5　制御システムが狙われた、または影響を受けた例</caption>
+          <thead><tr><th scope="col">例</th><th scope="col">何が起きたか（公表の内容）</th><th scope="col">この章での学び</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">2015年のウクライナの電力への攻撃</th><td>MITRE ATT&amp;CKの記録では、攻撃者は、Officeの添付ファイルのフィッシングで事務のITに入り、ITのネットワークから見えていたOTの仕組みを探し、ITとOTの間を移って制御の仕組みに届いた</td><td>入口はITのメール。ITからOTが見えていた（43.6）</td></tr>
+          <tr><th scope="row">安全計装システムを狙ったマルウェア（Triton）</th><td>MITRE ATT&amp;CKの記録では、特定の製品の安全計装システムのプログラムを書き換え、危険な状態のまま止まらないようにする力を持っていた</td><td>最後の守りである安全の仕組みも狙われる（43.9）</td></tr>
+          <tr><th scope="row">2022年の国内の自動車メーカーの生産の停止</th><td>自動車メーカーは、国内の仕入先のシステム障害の影響で、2022年3月1日に国内の全14工場28ラインの稼働を止め、翌日に再開したと公表した。仕入先は、のちにサイバー攻撃による被害だったと公表している</td><td>工場の設備が無事でも、つながる会社のITが止まると生産が止まる（43.8）</td></tr>
+          </tbody></table></div>
+          <p>MITRE ATT&amp;CKには、エンタープライズとは別に、制御システム向けの<strong>ATT&amp;CK for ICS</strong>があります（9.9）。ICSの表には12の戦術があり、エンタープライズにはない戦術として、安全や保護の働きが反応できないようにする「Inhibit Response Function」と、物理的な工程の制御を損なう「Impair Process Control」が含まれています。<span class="marker">制御システムへの攻撃の目的は、情報を盗むことより、物の動きを止めたり変えたりすることにある</span>ことが、戦術の名前にも表れています。</p>
+          <p>経済産業省の「工場システムにおけるサイバー・フィジカル・セキュリティ対策ガイドライン」も、工場のシステムは、インターネットなどにさらされないことを前提に設計されてきたが、IoT化や自動化で外とつながる必要と機会が増え、新しいリスクが生まれていると説明しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">検査装置は、ラインのどこに置かれるのか</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「事務所のネットワークとは、分けてあります」</p>
+          <p>担当者は、営業部の担当と一緒に、取引先の自動車部品の会社の工場を訪ね、生産技術の担当者と打ち合わせをしました。あおば商事が販売する画像の検査装置は、製造装置メーカーの製品で、部品の表面の傷をカメラで見つけ、結果をラインのPLCに返して、不合格の部品を外へ送る役目を持ちます。</p>
+          <p>生産技術の担当者は、工場の構成を図43-2の形で説明しました。「事務所のネットワークとは、分けてあります。検査装置は『制御』と『見張りと操作』の階層に入り、ラインのPLCとつながります。検査の結果の記録は、ヒストリアンを通って生産管理に渡ります」。そのうえで、質問票を送った理由を話しました。「去年、同業の別の工場で、設備のメーカーの保守用の機器から入られたという話を聞きました。新しく入る設備から、事務所の側やインターネットへの道ができないようにしたいのです」。</p>
+          <p>担当者は、聞いた内容を、営業所の梱包機に当てはめてみました。梱包機のPLCとタッチパネルは「制御」と「見張りと操作」の階層にあり、その上の階層を飛ばして、携帯回線のルーターがインターネットに直接つながっていました。規模は小さくても、図43-2で「途中を飛ばして届く道」と呼んだものでした。</p>
+          <p>帰りの車の中で、営業部の担当は「検査装置はメーカーの製品だから、メーカーが答えれば済むと思っていました」と言いました。担当者は、製品のことはメーカーに確かめてもらい、据え付けの作業や持ち込む機器のことは、売る側のあおば商事が答える必要があると話しました（43.8）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>制御システムは、測る・判断する・動かすを、決まった時間の中で止まらずに繰り返す仕組み。工場、電気・ガス・水道、ビルの設備などを動かす</li>
+            <li>主な部品は、センサーとアクチュエーター、PLC、HMI、SCADA、DCS、エンジニアリングワークステーション、ヒストリアン、安全計装システム</li>
+            <li>工場のネットワークは、物に近い階層から事務の階層まで分けて考える。途中を飛ばして下の階層に届く道が危ない</li>
+            <li>制御システムへの攻撃の多くは、ITの側から入り、つながる道をたどってOTに届く。安全の仕組みも狙われ、つながる会社のITが止まっても生産は止まる</li>
+            <li>ATT&amp;CK for ICSには、安全の働きを妨げる戦術と、工程の制御を損なう戦術がある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>制御システム<small>Industrial Control System：ICS</small></dt><dd>工場や設備で、測る・判断する・動かすを決まった時間の中で繰り返す仕組み。</dd></div>
+            <div class="terms__item"><dt>PLC<small>Programmable Logic Controller</small></dt><dd>決めたプログラムで機械を制御する専用のコンピューター。書き換えられると機械の動きが変わる。</dd></div>
+            <div class="terms__item"><dt>HMI<small>Human Machine Interface</small></dt><dd>機械の状態を表示し、人が操作するための画面。汎用のOSで動き、古い版のまま使われやすい。<span class="terms__ref">→ 43.4を参照</span></dd></div>
+            <div class="terms__item"><dt>安全計装システム<small>Safety Instrumented System：SIS</small></dt><dd>危険な状態を見つけたら、機械や工程を安全な状態に止める、通常の制御とは別の仕組み。<span class="terms__ref">→ 43.9で詳しく</span></dd></div>
+            <div class="terms__item"><dt>パデューモデル<small>Purdue Model</small></dt><dd>工場のネットワークを、物に近い階層から事務の階層まで分けて考える参照モデル。<span class="terms__ref">→ 43.6で詳しく</span></dd></div>
+            <div class="terms__item"><dt>ATT&amp;CK for ICS</dt><dd>MITRE ATT&amp;CKの制御システム向けの表。安全の働きを妨げる戦術などを含む12の戦術がある。<span class="terms__ref">→ 第9章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">PLCの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>決めたプログラムで機械を制御する専用のコンピューター</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>機械の値を時刻とともに記録するデータベース</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>危険な状態を見つけたら、工程を安全に止める別の仕組み</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　PLCはプログラムで機械を制御します。値を記録するのはヒストリアン、安全に止めるのは安全計装システムです。<a href="#parts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">PLCは専用の機械なので、プログラムを書き込むパソコンやHMIが汎用のOSで動いていても、PLCへの攻撃とは関係がない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　攻撃者は、エンジニアリングワークステーションやHMIのパソコンを足がかりにして、PLCに届こうとします。<a href="#parts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">工場のネットワークを階層で考えたとき、特に危ないとされる道はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>同じ階層の中で、決めた通信だけを通す道</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>中継の区画を通って、データの受け渡しだけを行う道</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>上の階層から、途中を飛ばして物に近い階層に直接届く道</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　会社の事務のパソコンからPLCに直接届くような、途中を飛ばす道が危険です。下の階層ほど物理的な影響が大きくなります。<a href="#levels">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">表43-5の2015年のウクライナの電力への攻撃の例から学べることとして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>制御システムへの攻撃は、必ず工場の中の機械から直接始まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>入口は事務のITのメールで、ITのネットワークからOTの仕組みが見えていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>制御システムは、インターネットとつながらなければ攻撃を受けない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ATT&amp;CKの記録では、フィッシングで事務のITに入り、ITから見えていたOTの仕組みへ移っています。<a href="#attacks">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者が、取引先の工場の説明を営業所の梱包機に当てはめて気付いたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>梱包機の制御とタッチパネルの階層から、上の階層を飛ばして、携帯回線のルーターがインターネットに直接つながっていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>梱包機は制御システムではないので、図43-2とは関係がなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>梱包機は工場の生産ラインと同じ規模なので、同じ製品で守る必要があった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　規模は小さくても、梱包機はPLCとHMIを持つ制御システムです。ルーターは途中を飛ばしてインターネットに届く道でした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>MITRE ATT&amp;CKの考え方：<a href="ch09-09.html">9.9 MITRE ATT&amp;CKの考え方</a></li>
+              <li>サプライチェーン攻撃：<a href="ch09-05.html">9.5 サプライチェーン攻撃</a></li>
+              <li>ネットワークの区画：<a href="ch15-01.html">15.1 ネットワーク分離</a></li>
+              <li>自動運転と組み込みシステム：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>次の節では、ITの守りの考え方がOTでそのまま使えない理由を、守る優先、使う年数、更新の進め方、通信の方式の違いから学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/82/r3/final）：OTの対象と、PLC、DCS、SCADAなどの用語（キーワード）。確認時点で第4版の案が2026年9月21日に公開されている（https://csrc.nist.gov/pubs/sp/800/82/r4/ipd）</li>
+            <li>「Tactics - ICS」（MITRE ATT&amp;CK、https://attack.mitre.org/tactics/ics/）：ICSの12の戦術。TA0107 Inhibit Response Function、TA0106 Impair Process Control</li>
+            <li>「2015 Ukraine Electric Power Attack, Campaign C0028」（MITRE ATT&amp;CK、https://attack.mitre.org/campaigns/C0028/）：Officeの添付ファイルのフィッシングによるITへの侵入（T1566.001）、ITのネットワークからOTの仕組みが見えていたこと（T1018）、ITとICSのネットワークの間での道具の移動（T1570）</li>
+            <li>「Triton, Software S1009」（MITRE ATT&amp;CK、https://attack.mitre.org/software/S1009/）：安全計装システムのプログラムの書き込みと、危険な状態を続けさせる力（T0843、T0880 Loss of Safety）</li>
+            <li>「3/2（水）以降の国内工場における稼働再開について」（トヨタ自動車、2022年3月1日、https://global.toyota/jp/newsroom/corporate/36964714.html）：国内の仕入先のシステム障害の影響による、2022年3月1日の国内全14工場28ラインの稼働の停止と、翌日の再開。仕入先がサイバー攻撃による被害と公表したことは、報道で確認した</li>
+            <li>「工場システムにおけるサイバー・フィジカル・セキュリティ対策ガイドライン」（経済産業省、Ver1.1、2025年4月11日、https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline.html）：工場のシステムがインターネットにさらされない前提で設計されてきたことと、IoT化や自動化で外とつながる機会が増えていること（経済産業省のページは直接開けず、検索結果に示された同ページの本文で確認）</li>
+            <li>表43-4、表43-5と図43-2は、この資料で整理したものです。図43-2は、パデューモデルの考え方を簡略にしたもので、階層の名前はこの資料での呼び方です。ATT&amp;CKの戦術の日本語の説明は、この資料での訳です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-01.html"><small>PREV</small>43.1 IoT機器の特徴</a>
+          <a class="next" href="ch43-03.html"><small>NEXT</small>43.3 ITとOTの違い</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

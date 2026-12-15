@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>終.2 技術・人・組織を総合的に見る | 終章 学び続けるセキュリティ専門家へ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティの問題を、技術、人、組織の三つの見方で重ねて見る考え方と、本書のあおば商事の出来事を三つの見方で読み直した結果、三つの見方のつながり、一つの見方に偏ったときの落とし穴を学びます。あおば商事で認めていない生成AIのサービスへの接続が増えたときに、三つの見方で対策を選ぶ場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch45-index.html">終章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch45-index.html">終章 学び続けるセキュリティ専門家へ</a></li>
+          <li aria-current="page">終.2 技術・人・組織を総合的に見る</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">終章 学び続けるセキュリティ専門家へ</span>
+          <span class="article-hero__no">SECTION 終.2</span>
+        </div>
+        <h1 class="article-hero__title">技術・人・組織を総合的に見る</h1>
+        <p class="article-hero__lead">1.5では、技術だけでは防げない理由を学び、技術・人・物理・組織の対策を組み合わせることを学びました。本書のあおば商事の出来事を振り返ると、どの出来事にも、技術、人、組織のすべてが関わっていました。この節では、三つの見方を重ねて、問題を総合的に見る方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#three">三つの見方</a></li>
+            <li><a href="#revisit">本書の出来事を、三つの見方で読み直す</a></li>
+            <li><a href="#connect">三つの見方は、つながっている</a></li>
+            <li><a href="#traps">一つの見方に偏ると</a></li>
+            <li><a href="#aoba">認めていない生成AIのサービスへの接続</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="three" aria-labelledby="h-three">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-three">三つの見方</h2></div>
+        <div class="article-content">
+          <p>セキュリティの問題は、次の三つの見方で見ると、全体がつかみやすくなります。1.5の物理の対策は、この節では「物と場所の仕組み」として、技術の見方に含めます。</p>
+          <figure class="figure">
+          <figcaption><span>図終-2</span>問題を見る三つの見方</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:2"><b>組織</b><span>決まり、役割と権限、予算、委託先との分担、教育、文化、経営の判断（第8部、第41章）</span></div>
+          <div class="layer" style="--lv:4"><b>人</b><span>行動、知識、間違いやすい条件、急ぎや圧力、報告と相談のしやすさ（第7章、第36章、第39章）</span></div>
+          <div class="layer" style="--lv:6"><b>技術</b><span>仕組み、設定、道具、記録、物と場所の守り（第2部〜第7部）</span></div>
+          </div>
+          <p class="figure__note">三つの見方の分け方は、この資料での整理です。外の相手（委託先、取引先、事業者）は、組織の見方の中で、分担と約束として扱います。</p>
+          </figure>
+          <p>三つの見方は、どれが一番大切というものではありません。<span class="marker">一つの出来事を、三つの見方で順に見て、それぞれの見方で「なぜ起きたか」「何で止めるか」を書く</span>と、対策を一つに偏らせずに選べます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="revisit" aria-labelledby="h-revisit">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-revisit">本書の出来事を、三つの見方で読み直す</h2></div>
+        <div class="article-content">
+          <p>表終-5は、本書であおば商事に起きた出来事のいくつかを、三つの見方で読み直したものです。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-5　あおば商事の出来事を、三つの見方で読み直す</caption>
+          <thead><tr><th scope="col">出来事</th><th scope="col">技術</th><th scope="col">人</th><th scope="col">組織</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">勤怠管理のSaaSへの不審なログイン（第5章）</th><td>パスワードだけで入れた。多要素認証がなかった</td><td>末尾の数字を変えるだけの変更で、個人の通販サイトと同じパスワードを使っていた</td><td>3か月ごとの変更の決まりが、使い回しを起こしやすくしていた</td></tr>
+          <tr><th scope="row">取引先を名乗る振込先の変更のメール（第7章）</th><td>乗っ取られた取引先の本物のアカウントから届き、見分けにくかった</td><td>経理担当者が、名刺の電話番号で取引先に確かめ、被害を防いだ</td><td>確かめ方が、一人の判断に任されていた。送金のルールがなかった</td></tr>
+          <tr><th scope="row">検証用の保存先の公開（18.11）</th><td>公開を禁止する設定と自動の点検、データの記録がなかった</td><td>開発者が、表示を試すために本物の図面をコピーした</td><td>検証に本物のデータを使わない決まりがなかった</td></tr>
+          <tr><th scope="row">営業所の報告の少なさ（36.5）</th><td>会社のスマートフォンのメールのアプリに、報告のボタンがなかった</td><td>報告の方法がわかりにくく、報告すると不利になるといううわさもあった（36.8）</td><td>報告への返事と、報告の後の扱いの線引きが決まっていなかった</td></tr>
+          <tr><th scope="row">月曜日の朝の「入れない」（39.1〜39.4）</th><td>新しいパソコンに、端末の基準が割り当てられていなかった</td><td>導入業者に渡した手順に、割り当ての作業がなかった</td><td>端末を入れるときの確認表に、確かめる行がなかった</td></tr>
+          </tbody></table></div>
+          <p>どの出来事も、一つの見方だけでは説明できません。そして、あおば商事が選んだ対策も、三つの見方にまたがっていました。たとえば第5章では、パスワードマネージャーと多要素認証を用意する（技術）、社員を責めずに使い回しが起きる理由を伝える（人）、パスワードのルールを見直す（組織）を組み合わせました。</p>
+          <p>第7章の出来事のように、人の見方は弱さだけを示すものではありません。経理担当者の確かめは、守りの力でした。あおば商事は、その確かめを一人の判断に任せず、送金のルールとして会社の決まりにしました。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="connect" aria-labelledby="h-connect">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-connect">三つの見方は、つながっている</h2></div>
+        <div class="article-content">
+          <p>三つの見方は、別々に見るだけでなく、互いにどう支え合っているかも見ます。</p>
+          <ul class="dot-list">
+          <li><b>技術は、人が使い、組織が保つ</b>：よい仕組みも、使い方が伝わらなければ使われず、持ち主と見直しがなければ古くなる（38.10、32.10）</li>
+          <li><b>人の間違いは、技術と組織で減らす</b>：注意を呼びかけるだけでなく、間違えにくい初めの設定や手順で減らす（1.5、36.1）</li>
+          <li><b>組織の決まりは、技術で支える</b>：「社外への共有は期限付き」という決まりは、共有の設定で期限を強制すると守られやすい（18.3）</li>
+          <li><b>外の相手との分担も、三つの見方で見る</b>：委託先の仕組み、委託先の人の手順、契約と確認の決まり（第34章）</li>
+          </ul>
+          <p>NIST CSF 2.0は、統治の機能を、ほかの五つの機能の中心に置いています。技術の対策は、組織がどう決め、どう確かめるかの中で働く、という考え方です。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>三つの見方で見るときは、「誰が悪かったか」ではなく、「どの仕組みがあれば、別の人でも同じことが起きにくいか」を問います。本書のCASEで、人の間違いを個人の注意不足だけで終わらせなかったのは、この考え方によるものです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="traps" aria-labelledby="h-traps">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-traps">一つの見方に偏ると</h2></div>
+        <div class="article-content">
+          <p>本書の各章の導入では、社長や部長が、一つの見方だけで答えを出そうとする場面が何度もありました。表終-6は、一つの見方に偏ったときに起きやすいことです。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-6　一つの見方に偏ったときに起きやすいこと</caption>
+          <thead><tr><th scope="col">偏り</th><th scope="col">よく聞く言葉</th><th scope="col">起きやすいこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">技術だけ</th><td>「製品を入れれば大丈夫」「全部AIに任せればいい」</td><td>製品の設定や知らせを誰も見ない。業務に合わず、使われずに迂回される</td></tr>
+          <tr><th scope="row">人だけ</th><td>「本人の注意が足りなかった」「引っかかった人の名前を発表しよう」</td><td>同じ間違いが別の人で繰り返される。報告が隠れる（36.5、36.8）</td></tr>
+          <tr><th scope="row">組織だけ</th><td>「規程を作ったから大丈夫」「全部禁止にしよう」</td><td>決まりが現場の業務に合わず、守られない。決まりの外で、別の道具が使われる（32.10、42.2）</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>技術の専門家は技術の見方だけ、管理の専門家は組織の見方だけを持っていればよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>深く扱う見方は役割で違っても、三つの見方で問題を見られることは、どの専門職にも求められます。技術の担当者が人と組織の見方を持つと、使われる設定を選べます。管理の担当者が技術の見方を持つと、守れる決まりを書けます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">認めていない生成AIのサービスへの接続</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「止める前に、なぜ使っているのかを聞こう」</p>
+          <p>四半期ごとの情報セキュリティ委員会の前に、情報システムの担当が、経営の指標のKRIの一つ「認めていない生成AIのサービスへの接続の件数」（第42章）が、二つの営業所で増えていることに気付きました。担当者に「DNSフィルタリングで、全部止めましょうか」と相談しました。</p>
+          <p>担当者は、止めることも選択肢の一つだとしたうえで、三つの見方で調べてから決めようと提案しました。営業所の推進役の社員に頼んで話を聞くと、営業所の社員は、海外の製造装置メーカーから届く英語の仕様書の翻訳に、私用の無料のサービスを使っていました。会社が認めた生成AIのサービスは、使える人を広げている途中で、営業所の順番はまだ来ていなかったのです。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-7　三つの見方で選んだ対策</caption>
+          <thead><tr><th scope="col">見方</th><th scope="col">わかったこと</th><th scope="col">選んだ対策</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">技術</th><td>私用のサービスには、会社の設定（学習に使わない設定など）が当たらない</td><td>営業所の社員が認めたサービスを使えるようにした後で、認めていないサービスへの接続を止める</td></tr>
+          <tr><th scope="row">人</th><td>翻訳が業務に必要で、認めたサービスを使えることを知らなかった</td><td>推進役の社員が朝礼で、使い方と入れてよい情報の分類を5分で説明する</td></tr>
+          <tr><th scope="row">組織</th><td>使える人を広げる順番に、業務の必要が反映されていなかった</td><td>営業所の順番を早め、広げる順番を決めるときに、各部長に業務の必要を聞くことにした</td></tr>
+          </tbody></table></div>
+          <p>3週間後（期間は架空）、営業所の社員が認めたサービスを使えるようになってから、認めていないサービスへの接続を止めました。止めた後も、KRIの件数は、委員会で見続けることにしました。</p>
+          <p>情報システムの担当は、「止めるのは一番早いけれど、止めるだけだと、また別のサービスが使われていたかもしれませんね」と話しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティの問題は、技術（物と場所の仕組みを含む）、人、組織の三つの見方を重ねて見ると、全体がつかみやすい</li>
+            <li>本書のあおば商事の出来事は、どれも一つの見方だけでは説明できず、対策も三つの見方にまたがっていた</li>
+            <li>技術は人が使い組織が保つ、人の間違いは技術と組織で減らす、組織の決まりは技術で支える、というように三つの見方はつながっている</li>
+            <li>一つの見方に偏ると、使われない製品、繰り返す間違い、守られない決まりが生まれやすい</li>
+            <li>三つの見方で見るときは、「誰が悪かったか」ではなく、「どの仕組みがあれば、別の人でも起きにくいか」を問う</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>三つの見方</dt><dd>問題を、技術（物と場所の仕組みを含む）、人、組織の三つから重ねて見る考え方。この資料での整理。<span class="terms__ref">→ 1.5を参照</span></dd></div>
+            <div class="terms__item"><dt>社会技術的な見方<small>sociotechnical view</small></dt><dd>技術の仕組みと、人や組織の働きを、切り離さずに一つの仕組みとして見る考え方。</dd></div>
+            <div class="terms__item"><dt>迂回<small>workaround</small></dt><dd>決まりや仕組みが業務に合わないときに、人が別の道を使うこと。止めるだけでは、別の迂回が生まれることがある。<span class="terms__ref">→ 36.1、42.2を参照</span></dd></div>
+            <div class="terms__item"><dt>仕組みで再発を防ぐ</dt><dd>間違いを個人の注意不足で終わらせず、別の人でも起きにくくなる設定、手順、決まりを選ぶこと。<span class="terms__ref">→ 24.12、36.1を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本書の三つの見方で、1.5の物理の対策をどこに含めて整理していますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>人の見方</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>組織の見方</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>技術の見方（物と場所の仕組み）</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　この節では、物理の対策を「物と場所の仕組み」として、技術の見方に含めています。<a href="#three">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">検証用の保存先の公開（18.11）を三つの見方で読み直したものとして、適切な組み合わせはどれですか。<br>① 技術　② 人　③ 組織</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 公開を禁止する設定と自動の点検がなかった　② 開発者が本物の図面をコピーした　③ 検証に本物のデータを使わない決まりがなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 検証に本物のデータを使わない決まりがなかった　② 公開を禁止する設定がなかった　③ 開発者が本物の図面をコピーした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 開発者が本物の図面をコピーした　② 検証に本物のデータを使わない決まりがなかった　③ 公開を禁止する設定がなかった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　仕組みと設定は技術、人の行動は人、決まりは組織の見方で書きます。<a href="#revisit">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">人の間違いが原因の出来事では、注意を呼びかけることが最も効く対策であり、技術や組織の対策は要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　人の間違いは、間違えにくい初めの設定や手順など、技術と組織の対策で減らします。<a href="#connect">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">「規程を作ったから大丈夫」と、組織の見方だけで判断したときに起きやすいこととして、本文に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>製品の知らせを誰も見なくなる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>決まりが現場の業務に合わず、決まりの外で別の道具が使われる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>引っかかった人の名前が発表される</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　組織だけに偏ると、守られない決まりと、決まりの外の迂回が生まれやすくなります。<a href="#traps">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">認めていない生成AIのサービスへの接続が増えたとき、あおば商事が選んだ進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>営業所の社員が使う理由を聞き、認めたサービスを先に使えるようにしてから、認めていないサービスへの接続を止めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>すぐにDNSフィルタリングで止め、理由は聞かなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>使っていた社員の名前を、委員会で発表した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　技術、人、組織の三つの見方で調べ、業務の必要に応える道を用意してから止めました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>技術だけでは防げない理由：<a href="ch01-05.html">1.5 技術だけでは防げない理由</a></li>
+              <li>人はなぜ間違えるのか：<a href="ch36-01.html">36.1 人はなぜ間違えるのか</a></li>
+              <li>生成AIからの情報漏えい：<a href="ch42-02.html">42.2 生成AIからの情報漏えい</a></li>
+              <li>次の節：三つの見方で見ても分からないことが残ったときに、推測で埋めず、安全に確かめる方法を学びます。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月、https://www.nist.gov/cyberframework）：統治の機能がほかの機能の中心にあること（22.12で確かめた内容）。新しく統治の機能が加わり、組織がセキュリティの戦略の判断をどう決めて実行するかを扱うことは、「NIST Releases Version 2.0 of Landmark Cybersecurity Framework」（NIST、2024年2月26日、https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework）で確認（2026年12月14日確認）</li>
+            <li>表終-5は、本書の第5章、第7章、第18章、第36章、第39章のCASEを、この資料で読み直したものです。図終-2、表終-6、表終-7と、三つの見方の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例で、期間は架空です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch45-01.html"><small>PREV</small>終.1 知識を実務につなげる</a>
+          <a class="next" href="ch45-03.html"><small>NEXT</small>終.3 分からないことを安全に検証する</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

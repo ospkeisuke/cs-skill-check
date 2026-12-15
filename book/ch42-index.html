@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="AIとセキュリティの関係を、業務で使う、攻撃者が使う、AIが狙われる、守りに使うの四つの面から、生成AIからの情報漏えい、プロンプトインジェクション、AIを利用したフィッシングとディープフェイク、AIシステムへの攻撃、学習データと個人情報、AIサービスの安全な導入、AIによる脅威検知、業務の自動化、AI利用ガイドライン、人間による最終判断の順に学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+            <li aria-current="page">第42章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第10部 これからのITセキュリティ</span>
+          <span class="ch-hero__chapter">CHAPTER 42</span>
+        </div>
+        <h1 class="ch-hero__title">AIとセキュリティ</h1>
+        <p class="ch-hero__lead">第10部では、これからのITセキュリティを学びます。最初の章はAIです。AIは、社員が業務で使う道具であり、攻撃者が使う道具であり、それ自体が狙われる仕組みであり、守りに使う道具でもあります。この章では、AIのリスクを、まったく新しいものとしてではなく、これまでの章で学んだ守り（データの分類と権限、信頼境界、別の経路での確認、委託先の評価、最小権限、記録）を、AIの性質に合わせて当て直す問題として学びます。これまでの章で「第42章で学ぶ」とした、プロンプトインジェクション、AIを使ったフィッシングとディープフェイク、生成AIのサービスの評価、学習データと著作権、AIの道具の利用の決まりも、ここで扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「全部使えるようにして、あとはAIに任せよう」</h2>
+          <p>41.12で社長が話したとおり、次の四半期の情報セキュリティ委員会で、生成AIの使い方がリスク登録簿のR-13として取り上げられました。32.5の暫定の決まりでは、会社が認めた生成AIのサービスはなく、入れてよいのは「公開」の情報だけです。</p>
+          <p>委員会では、いくつもの声が出ました。営業部長は、19.4から待っているメールサービスのAIのアシスタントを、すぐに全社員で使いたいと言いました。制作会社からは、マイページにAIのチャットを加え、取引先がチャットで注文の状況を尋ね、注文まで確定できるようにする提案が届いていました。相談先のセキュリティ会社からは、夜間の監視の知らせの要約にAIを使いたいという知らせがありました。相談の窓口には、生成AIの相談が増え続けていました。</p>
+          <p>社長は言いました。「他社はもう使っている。うちも全部使えるようにしよう。危ないことは、AIのセキュリティ製品が見つけてくれるのだろう。監視もAIに任せれば、費用も担当者の仕事も減る」。経理部長は反対しました。「AIは危ないから、全部禁止のままがいい」。</p>
+          <p>担当者は、どちらにもすぐには賛成できませんでした。会社の中で、AIがどこで、誰に、どう使われているのかも、まだ書き出したことがありませんでした。担当者は、AIの何が新しく、何はこれまでの守りで扱えるのかを、一つずつ確かめることにしました。</p>
+          <p class="question"><small>この章の問い</small>AIを業務で使い、攻撃者がAIを使い、AIそのものが狙われ、守りにもAIを使う時代に、何が新しく危なくなり、何はこれまでの守りで扱えるのでしょうか。どこまでをAIに任せ、何を人が決めればよいのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>AIの五つの性質と、業務で使う・攻撃者が使う・AIが狙われる・守りに使うの四つの面から、AIがこれまでのリスクの起こり方をどう変えるかを説明できる</li>
+            <li>生成AIに入力した情報の行き先、プロンプトインジェクション、AIシステムへの攻撃と過剰な権限、学習データと個人情報・著作権のリスクを説明し、作りと使い方で被害を小さくする方法を選べる</li>
+            <li>AIを使ったフィッシングとディープフェイクに、見分けの力だけでなく、仕組みと手順で備えられる</li>
+            <li>AIのサービスを評価の問いで確かめて小さく試し、AIによる検知と自動化に任せる範囲を、戻せるか・影響・確かさ・急ぐかで決められる</li>
+            <li>会社のAI利用ガイドラインを作り、人が最終的に判断することを形だけにしない仕組みを説明できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch07-10.html">第7章 7.10 ディープフェイクへの備え</a></li>
+              <li><a href="ch12-03.html">第12章 12.3 SQLインジェクション</a></li>
+              <li><a href="ch12-09.html">第12章 12.9 認証・認可の不備</a></li>
+              <li><a href="ch19-01.html">第19章 19.1 データの分類</a></li>
+              <li><a href="ch19-04.html">第19章 19.4 アクセス制御</a></li>
+              <li><a href="ch20-09.html">第20章 20.9 コードレビュー</a></li>
+              <li><a href="ch23-06.html">第23章 23.6 SOAR</a></li>
+              <li><a href="ch31-10.html">第31章 31.10 継続的なリスク評価</a></li>
+              <li><a href="ch32-05.html">第32章 32.5 クラウド利用規程</a></li>
+              <li><a href="ch34-04.html">第34章 34.4 SaaS・クラウドサービスの評価</a></li>
+              <li><a href="ch36-07.html">第36章 36.7 セキュリティ担当者への相談経路</a></li>
+              <li><a href="ch41-05.html">第41章 41.5 KPI・KRI</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch42-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">AIがもたらす新しいリスク</span><span class="lesson__desc">AIに関わる言葉、AIの五つの性質と変わるリスク、AIとセキュリティの四つの面を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">生成AIからの情報漏えい</span><span class="lesson__desc">入力したものの行き先、出力から漏れる道、サービスと契約の違い、私用のアカウントの問題を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">プロンプトインジェクション</span><span class="lesson__desc">直接と間接の形と起こることを学び、すり抜けられても被害にならない作りと三つの条件を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">AIを利用したフィッシング</span><span class="lesson__desc">AIで変わったことと変わらないこと、見分けの手がかりの見直し、仕組みの守りと訓練を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">ディープフェイク</span><span class="lesson__desc">声と顔の偽物が会社で使われる場面ごとの備えと、来歴の仕組みの役割と限界を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">AIシステムへの攻撃</span><span class="lesson__desc">回避、汚染、プライバシーの侵害、悪用、サプライチェーン、過剰な権限、使いすぎを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">学習データと個人情報</span><span class="lesson__desc">学ばせるか検索するかの違い、個人情報の利用目的、生成AIと著作権の考え方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">AIサービスの安全な導入</span><span class="lesson__desc">用途と分類、評価の問い、小さな試行の手順と、後から加わるAIの機能への備えを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">AIによる脅威検知</span><span class="lesson__desc">守りの中の機械学習の得意と苦手、監視の現場の生成AI、「AI搭載」の確かめ方を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">セキュリティ業務の自動化</span><span class="lesson__desc">自動化の段階、任せる範囲の三つの区分、AIの道具で作業するときの決まりを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-11.html"><span class="lesson__no">11</span><span><span class="lesson__title">AI利用ガイドライン</span><span class="lesson__desc">ガイドラインの置き場所と書く項目、分類ごとの入力の決まりの表、守られる決まりにする方法を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch42-12.html"><span class="lesson__no">12</span><span><span class="lesson__title">人間による最終判断</span><span class="lesson__desc">人が決める理由、人の関わり方の三つの形、判断を形だけにしない方法を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch42-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第42章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch41-summary.html"><small>PREV</small>第41章 章末</a>
+          <a class="next" href="ch42-01.html"><small>NEXT</small>42.1 AIがもたらす新しいリスク</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

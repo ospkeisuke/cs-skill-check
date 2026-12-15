@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>41.4 投資効果の説明 | 第41章 セキュリティリーダーへの成長 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティの投資の効果を説明する方法を学びます。「何も起きなかった」ことを、何もしない場合や別の案と比べて示す考え方、効果の四つの面（損失の見込みを減らす、業務を続けられる、取引の条件を満たす、手間と時間を減らす）、ROSIなどの計算の式の使い方と限界、言い過ぎない伝え方を確かめ、あおば商事の担当者が監視とEDRの費用の効果を説明する場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch41-index.html">第41章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch41-index.html">第41章 セキュリティリーダーへの成長</a></li>
+          <li aria-current="page">41.4 投資効果の説明</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第41章 セキュリティリーダーへの成長</span>
+          <span class="article-hero__no">SECTION 41.4</span>
+        </div>
+        <h1 class="article-hero__title">投資効果の説明</h1>
+        <p class="article-hero__lead">41.3で、社長は「いちばん大きい監視とEDRの費用が、何の役に立っているのかを説明してくれ」と言いました。セキュリティの効果は、事故が起きなかったという形で表れることが多く、目に見えにくいものです。この節では、その効果を経営層に説明する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#paradox">「何も起きなかった」をどう示すか</a></li>
+            <li><a href="#four">効果の四つの面</a></li>
+            <li><a href="#formula">計算の式と、その限界</a></li>
+            <li><a href="#aoba">監視とEDRは、何の役に立っているのか</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="paradox" aria-labelledby="h-paradox">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-paradox">「何も起きなかった」をどう示すか</h2></div>
+        <div class="article-content">
+          <p>セキュリティの投資がうまくいくと、多くの場合、何も起きません。そのため、「何も起きないのだから、要らなかったのではないか」と言われやすくなります。逆に、事故が起きると、「対策をしていたのに、役に立たなかった」と言われます。</p>
+          <p>この難しさを解くには、<span class="marker">効果を、比べる相手を置いて示す</span>ことです。比べる相手には、次のものがあります。</p>
+          <ul class="dot-list">
+          <li><b>何もしない場合</b>：その対策がなかったら、同じ出来事がどう進んでいたか</li>
+          <li><b>別の案</b>：もっと安い案、もっと強い案を選んでいたら、何が違っていたか</li>
+          <li><b>前の状態</b>：対策の前と後で、測れる数がどう変わったか（41.5）</li>
+          </ul>
+          <p>反対に、避けたい示し方もあります。</p>
+          <ul class="dot-list">
+          <li><b>止めた件数だけを並べる</b>：「攻撃を1か月に数万件止めた」は、ほとんどが自動で止まるありふれた通信で、経営の判断には役に立たない（23.12）</li>
+          <li><b>怖い事例だけを示す</b>：不安で予算を取ると、次の判断も怖さで決まる（22.12）</li>
+          <li><b>確かさを言い過ぎる</b>：「これで乗っ取られなくなる」とは言えない（39.8）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">効果の四つの面</h2></div>
+        <div class="article-content">
+          <p>セキュリティの投資の効果は、表41-8の四つの面から示せます。一つの面だけで説明しようとすると、効果を小さく見せたり、大きく見せたりしがちです。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-8　投資の効果の四つの面</caption>
+          <thead><tr><th scope="col">面</th><th scope="col">示すこと</th><th scope="col">根拠の例</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">損失の見込みを減らす</th><td>1回の損失の大きさや、起こりやすさがどれだけ下がるか</td><td>金額の幅の見積もり（31.4）、リスク登録簿の評価の変化（31.7）</td><td>見積もりは幅で示し、根拠と確かさを書く</td></tr>
+          <tr><th scope="row">業務を続けられる</th><td>止まる時間がどれだけ短くなるか、決めた時間に戻せるか</td><td>RTOと今の実力の差（35.4）、訓練の結果（35.10）</td><td>訓練で確かめた時間と、見積もりの時間を区別する</td></tr>
+          <tr><th scope="row">取引の条件を満たす</th><td>取引を続ける、始めるための要件を満たせるか</td><td>取引先の要件書（33.5）、評価制度（33.10）、質問票の回答（34.2）</td><td>満たさなかったときに何が起きるかを、取引先との合意の範囲で書く</td></tr>
+          <tr><th scope="row">手間と時間を減らす</th><td>人の作業の時間、確かめるまでの時間がどれだけ減るか</td><td>作業の記録、自動化の前後の時間（38.7）</td><td>減った時間を何に使うかも書く</td></tr>
+          </tbody></table></div>
+          <p>四つの面のどれが大きいかは、対策によって違います。監視やバックアップは「業務を続けられる」が、取引先の要件に答える仕組みは「取引の条件」が、自動化は「手間と時間」が大きくなりがちです。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p>効果を説明するときは、その対策で<b>言えないこと</b>も一緒に書きます。たとえば、監視は気付く速さを上げますが、入られないことを約束するものではありません。言えないことを先に示すと、事故が起きたときにも、説明の信頼が崩れません（41.12）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="formula" aria-labelledby="h-formula">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-formula">計算の式と、その限界</h2></div>
+        <div class="article-content">
+          <p>投資の効果を一つの数で表す式として、<strong>ROSI</strong>（Return on Security Investment、セキュリティ投資の収益率）があります。ENISA（欧州連合サイバーセキュリティ機関）が2012年に公表した入門の文書では、対策で減る年あたりの損失の見込みから対策の費用を引き、それを対策の費用で割る形が紹介されています。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-9　ROSIの考え方（一般的な形）</caption>
+          <thead><tr><th scope="col">要素</th><th scope="col">意味</th><th scope="col">この本での対応</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">年あたりの損失の見込み</th><td>1回の損失の大きさ × 1年に起こる見込みの回数</td><td>31.4の金額の幅の見積もり</td></tr>
+          <tr><th scope="row">減る割合</th><td>対策で、その損失の見込みがどれだけ減るか</td><td>31.7の残余リスクの評価</td></tr>
+          <tr><th scope="row">対策の費用</th><td>導入と運用の年あたりの費用</td><td>41.3の費用の一覧</td></tr>
+          <tr><th scope="row">ROSI</th><td>（年あたりの損失の見込み × 減る割合 − 対策の費用）÷ 対策の費用</td><td>—</td></tr>
+          </tbody></table></div>
+          <p>この式は、考え方を整理するのには役立ちます。しかし、次の限界があります。</p>
+          <ul class="dot-list">
+          <li><b>入れる数がどれも見積もり</b>：起こる見込みの回数と減る割合は、確かな数では得られないことが多い。一つの数ではなく、幅で示す（31.4）</li>
+          <li><b>対策が重なっている</b>：EDR、区画の分け方、バックアップは、同じリスクを一緒に下げている。一つの対策の効果を切り分けると、足し合わせたときに二重に数えやすい</li>
+          <li><b>損失の面しか表せない</b>：取引の条件や、業務を続けられることの価値は、損失の式には入りにくい</li>
+          </ul>
+          <p>そのため、<span class="marker">式の答えは、四つの面の一つとして、幅と根拠を付けて示し、それだけで決めない</span>ことが大切です。式の答えが小さくても、取引の条件や業務の継続で欠かせない対策があります。反対に、式の答えが大きくても、根拠の弱い見積もりなら、言い過ぎになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">監視とEDRは、何の役に立っているのか</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「式の答えだけなら、減らしてよいことになるのか」</p>
+          <p>担当者は、最初にROSIの式で計算してみました。31.4の見積もりでは、R-01（暗号化と業務の停止）の年あたりの損失の見込みは、おおよそ120万〜400万円でした。相談先の24時間の監視とEDRの年の費用（表41-7の続ける費用の大部分）と比べると、損失の見込みだけでは、式の答えは小さく、幅によってはマイナスになりました（値は架空）。</p>
+          <p>担当者は、この結果を隠さずに示したうえで、四つの面で説明し直し、三つの案と比べた一枚を作りました。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-10　監視とEDRの効果の説明（あおば商事の一枚。金額と時間は架空）</caption>
+          <thead><tr><th scope="col">面</th><th scope="col">変わったこと</th><th scope="col">根拠</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">損失の見込み</th><td>R-01の年あたりの見込みはおおよそ120万〜400万円。監視とEDRがなければ、気付くのが朝以降になり、1回の損失の幅の上側に寄る</td><td>31.4の見積もり。R-01のほか、R-07、R-09も一緒に下げているが、切り分けていない</td></tr>
+          <tr><th scope="row">業務の継続</th><td>夜間の検知で、相談先が端末を隔離できる。攻撃のときのファイルサーバーのRTO（3営業日）は、広がる前に止めることが前提</td><td>第25章の午前2時の自動の隔離、39.9の23時の隔離、35.4の目標</td></tr>
+          <tr><th scope="row">取引の条件</th><td>大口の取引先との約束（24時間以内の第一報）を、夜間にも守れる</td><td>表33-12の②</td></tr>
+          <tr><th scope="row">手間と時間</th><td>担当者が夜間に知らせを見なくてよい。社内で夜間の当番を置けば、担当者の時間では足りない</td><td>23.11の分担、41.3の担当者の時間</td></tr>
+          <tr><th scope="row">言えないこと</th><td>入られないことは約束できない。EDRの入っていない機器の中の動きは見えない（R-09）</td><td>31.7、30.9</td></tr>
+          </tbody></table></div>
+          <p>一枚の下には、三つの案を並べました。案Aは今のまま。案Bは、監視を営業時間だけにして年の費用を下げる案で、夜間の隔離がなくなり、第25章の夜は朝まで誰も気付かなかったことになります。案Cは、監視をやめてEDRだけを残す案で、知らせを見る人が担当者だけになります。</p>
+          <p>社長は言いました。「式の答えだけなら、減らしてよいことになるのか、と一瞬思った。でも、あの夜に隔離できなかったら、取引先への約束も、3営業日の目標も守れなかったわけだな。案Aで続ける。そのかわり、効いていることを、毎回同じ形で見せてくれ」</p>
+          <p>担当者は、社長の頼みを、次の節の経営の指標で答えることにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティの効果は「何も起きなかった」形で表れやすい。何もしない場合、別の案、前の状態と比べて示す</li>
+            <li>止めた件数の羅列、怖い事例だけ、言い過ぎた確かさは、経営の判断に役立たない</li>
+            <li>効果は、損失の見込みを減らす、業務を続けられる、取引の条件を満たす、手間と時間を減らす、の四つの面から示し、言えないことも一緒に書く</li>
+            <li>ROSIは、減る損失の見込みから費用を引いて費用で割る考え方だが、入れる数が見積もりで、対策が重なり、損失の面しか表せないという限界がある</li>
+            <li>式の答えは、四つの面の一つとして幅と根拠を付けて示し、それだけで決めない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>投資の効果の四つの面</dt><dd>損失の見込みを減らす、業務を続けられる、取引の条件を満たす、手間と時間を減らす。この章での整理。</dd></div>
+            <div class="terms__item"><dt>ROSI<small>Return on Security Investment</small></dt><dd>セキュリティ投資の収益率。対策で減る年あたりの損失の見込みから費用を引き、費用で割って求める考え方。</dd></div>
+            <div class="terms__item"><dt>年あたりの損失の見込み<small>annualized loss expectancy：ALE</small></dt><dd>1回の損失の大きさに、1年に起こる見込みの回数を掛けたもの。<span class="terms__ref">→ 31.4を参照</span></dd></div>
+            <div class="terms__item"><dt>比べる相手</dt><dd>効果を示すときに置く、何もしない場合、別の案、前の状態。</dd></div>
+            <div class="terms__item"><dt>言えないこと</dt><dd>その対策で約束できないこと。効果と一緒に示すと、説明の信頼が崩れにくい。<span class="terms__ref">→ 41.12で使う</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セキュリティの投資の効果を示す方法として、本文の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>1か月に自動で止めた通信の件数を、できるだけ多く並べる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>他社の大きな事故の事例を示して、同じことが起きると伝える</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>何もしない場合や別の案と比べて、変わったことを示す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　効果は比べる相手を置いて示します。止めた件数の羅列や怖い事例だけでは、判断の材料になりません。<a href="#paradox">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">表41-8の四つの面のうち、取引先の要件書や評価制度に答えられることを示すものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>取引の条件を満たす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>損失の見込みを減らす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>手間と時間を減らす</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　取引を続ける、始めるための要件を満たせるかは、「取引の条件」の面で示します。<a href="#four">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ROSIの答えがマイナスになった対策は、すべてやめるべきである。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　ROSIは損失の面しか表せず、入れる数も見積もりです。取引の条件や業務の継続で欠かせない対策もあります。<a href="#formula">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">EDR、区画の分け方、バックアップのそれぞれについてROSIを計算し、三つの効果を足して経営層に示そうとしています。気を付けることとして最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>足した数が大きいほど説得力があるので、そのまま示す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>三つは同じリスクを一緒に下げているため、二重に数えていないかを確かめ、幅と根拠を付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>計算は難しいので、効果は示さない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　対策が重なっていると、一つずつの効果を足したときに二重に数えやすくなります。<a href="#formula">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が作った監視とEDRの説明の一枚に、効果と一緒に書いたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>入られないことは約束できないなど、言えないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>監視があれば、二度と事故は起きないという見通し</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>他社の被害の金額の一覧</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　担当者は、四つの面と一緒に「言えないこと」を書き、三つの案と比べました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>金額の幅の見積もり：<a href="ch31-04.html">31.4 定性的評価と定量的評価</a></li>
+              <li>経営層への説明の一枚：<a href="ch22-12.html">22.12 経営層への設計説明</a></li>
+              <li>言い過ぎない伝え方：<a href="ch39-08.html">39.8 経営層とのコミュニケーション</a></li>
+            </ul>
+            <p>次の節では、社長の「効いていることを、毎回同じ形で見せてくれ」に答える、経営の指標を学びます。進み具合を測る指標と、リスクの兆しを測る指標の違いを確かめます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Introduction to Return on Security Investment」（ENISA、2012年12月、https://www.enisa.europa.eu/publications/introduction-to-return-on-security-investment、2026年12月14日確認）：CERTが費用対効果を測り、予算の説明に使うための入門の文書であること、組織が対策の効果と費用を正確に測ることの難しさ。式の形は、文書の紹介と解説の検索結果で確かめた</li>
+            <li>表41-8〜表41-10は、この資料で整理したものです。効果の四つの面、比べる相手、言えないことの考え方は、この資料での整理です。CASEの金額と時間は、説明のための架空の値です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch41-03.html"><small>PREV</small>41.3 セキュリティ予算</a>
+          <a class="next" href="ch41-05.html"><small>NEXT</small>41.5 KPI・KRI</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

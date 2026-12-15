@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42.8 AIサービスの安全な導入 | 第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="AIのサービスを会社に入れる前に決めること（用途、立場、入れる情報の分類）と、評価の問い（入力の扱い、出力と見えすぎ、アカウント、管理者の設定と連携、記録、国と地域、契約と事故の連絡、やめるとき）を学びます。準備から小さな試行、一覧への登録と見直しまでの手順、すでに使っている製品に後から加わるAIの機能への備えを整理し、あおば商事がメールサービスのAIのアシスタントと法人向けの生成AIのサービスを評価して試す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch42-index.html">第42章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch42-index.html">第42章 AIとセキュリティ</a></li>
+          <li aria-current="page">42.8 AIサービスの安全な導入</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第42章 AIとセキュリティ</span>
+          <span class="article-hero__no">SECTION 42.8</span>
+        </div>
+        <h1 class="article-hero__title">AIサービスの安全な導入</h1>
+        <p class="article-hero__lead">42.2から42.7で、AIを使うときと、AIが狙われるときのリスクを学びました。この節では、それらを確かめる項目にまとめ、AIのサービスを会社に入れるまでの進め方を学びます。18.9の「新しいクラウドサービスを使う前の相談」と、34.4のSaaSの評価を、AIに合わせて広げる形です。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#before">入れる前に決めること</a></li>
+            <li><a href="#evaluate">評価の問い</a></li>
+            <li><a href="#steps">導入の手順</a></li>
+            <li><a href="#builtin">後から加わるAIの機能</a></li>
+            <li><a href="#aoba">メールのAIのアシスタントを試す</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="before" aria-labelledby="h-before">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-before">入れる前に決めること</h2></div>
+        <div class="article-content">
+          <p>AIのサービスの評価は、製品の比較から始めると、機能の多さに目が向きがちです。先に、次の三つを書き出します。</p>
+          <ul class="dot-list">
+          <li><b>用途</b>：どの業務で、誰が、何を入れて、何を得るのか。例：「営業部の社員が、自分のメールの要約と返信の下書きを作る」</li>
+          <li><b>立場</b>：会社は利用者として使うのか、取引先に使わせる提供者になるのか（42.1）。提供者になるなら、42.3と42.6の作りの確認も要る</li>
+          <li><b>入れる情報の分類</b>：その用途で入力し、読ませる情報が、19.1の分類のどれに当たるか。分類が決まると、確かめる深さが決まる</li>
+          </ul>
+          <p>用途を書くと、要らない機能もわかります。メールの要約に使うなら、AIがメールを送ったり、予定表を書き換えたりする機能は要りません。42.6の過剰な権限は、導入のときに機能を絞ることで、いちばん防ぎやすくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="evaluate" aria-labelledby="h-evaluate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-evaluate">評価の問い</h2></div>
+        <div class="article-content">
+          <p>AIのサービスの評価では、クラウドのサービスとしての評価（18.9、34.4）に、AIに特有の問いを加えます。表42-18に、評価の問いをまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-18　AIのサービスの評価の問い</caption>
+          <thead><tr><th scope="col">分野</th><th scope="col">問い</th><th scope="col">関連する節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">入力の扱い</th><td>入力と添付を学習に使わないか。保存の期間は。事業者の人が見ることはあるか。どの文書で約束されているか</td><td>42.2</td></tr>
+          <tr><th scope="row">出力と見えすぎ</th><td>会社のデータを読むなら、利用者の権限に従うか。ラベルの付いたファイルを除けるか。ほかの会社のデータと混ざらないか</td><td>19.4、42.7</td></tr>
+          <tr><th scope="row">アカウント</th><td>会社のアカウントの仕組みからシングルサインオンで入れるか。私用のアカウントと分けられるか</td><td>17.6</td></tr>
+          <tr><th scope="row">管理者の設定と連携</th><td>使える機能、共有、外部のアプリや拡張機能との連携を、管理者が一律に決められるか。AIエージェントの機能を止められるか</td><td>18.9、42.6</td></tr>
+          <tr><th scope="row">記録</th><td>誰が、いつ、どの機能を使ったかの記録を、会社が取り出して監視の仕組みに送れるか。入力と出力の中身を残すかどうかを選べるか</td><td>22.8、23.5</td></tr>
+          <tr><th scope="row">国と地域</th><td>処理と保存の国と地域はどこか。混み合うときに別の地域で処理されることはあるか</td><td>19.10</td></tr>
+          <tr><th scope="row">契約と事故の連絡</th><td>AIの処理を別の事業者に任せているか（再委託）。事故や不適切な出力を知らせる道はあるか。条件が変わるときに知らせるか</td><td>34.3、34.5</td></tr>
+          <tr><th scope="row">やめるとき</th><td>契約を終えたとき、入力の履歴と、会社が読ませた文書の写しや索引は消えるか</td><td>34.9</td></tr>
+          </tbody></table></div>
+          <p>答えは、事業者の営業の説明ではなく、利用規約、契約の条件、データの扱いの説明、管理者向けの文書で確かめ、確かめた日と文書の名前を残します。公的な資料も参考になります。デジタル庁の「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン」（第2.0版、2026年6月）は、政府機関向けの文書ですが、生成AIのシステムの調達のチェックシートを別紙に付けています。そこでは、入力が学習に使われる設定のときに入力した人以外に漏れるリスクに対処すること、機密の情報を参照・学習するときは、権限のない人への答えに使われない仕組みにすることなどが挙げられています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>有名な事業者の法人向けのプランなら、評価しなくても、入力は学習に使われず、どの国でも処理されない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>法人向けのプランでも、条件はサービスと契約ごとに違い、変わることもあります。事業者の名前ではなく、その契約の文書で一つずつ確かめます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="steps" aria-labelledby="h-steps">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-steps">導入の手順</h2></div>
+        <div class="article-content">
+          <p>評価の後、いきなり全社員で使い始めず、小さく試して確かめてから広げます。14.4で、危ない入口を止めるルールを記録だけの段階で試したのと同じ考え方です。</p>
+          <ol class="steps">
+          <li><div><b>用途と分類を書く</b><span>相談の窓口に届いた業務の声をもとに、用途、使う人、入れる情報の分類を書く。</span></div></li>
+          <li><div><b>読ませるデータの権限を整える</b><span>会社のデータを読むAIなら、使い始める前に、過剰な共有を直し、ラベルを付ける（19.4）。</span></div></li>
+          <li><div><b>評価する</b><span>表42-18の問いで評価し、答えと根拠の文書を残す。区分はクラウド利用規程（32.5）に当てはめる。</span></div></li>
+          <li><div><b>小さく試す</b><span>期間と人数を決めて試す。要らない機能は止めておく。記録を見て、思わぬデータが答えに出ていないかを確かめる。</span></div></li>
+          <li><div><b>認めたサービスの一覧に載せる</b><span>持ち主、使える人、入れてよい情報の分類、設定の基準、見直しの日を、クラウドサービスの一覧に書く（15.10、32.5）。</span></div></li>
+          <li><div><b>見直す</b><span>四半期ごとの見直しと、事業者の条件や機能が変わったときに、評価をやり直す。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="builtin" aria-labelledby="h-builtin">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-builtin">後から加わるAIの機能</h2></div>
+        <div class="article-content">
+          <p>AIの機能は、新しく契約するサービスだけでなく、<span class="marker">すでに使っている製品やSaaSに、更新で後から加わる</span>ことがあります。メール、文書の編集、会議、顧客管理、チャットなどに、要約や下書きのAIの機能が加わると、その製品の評価のときにはなかったデータの流れが生まれます。</p>
+          <ul class="dot-list">
+          <li>事業者からの新しい機能の知らせと、管理の画面の変更を、毎月の確認に加える（18.9、34.8）</li>
+          <li>新しいAIの機能は、評価が済むまで、管理者が有効にしない設定にできるかを確かめる</li>
+          <li>利用規約やデータの扱いの説明の変更の知らせを、担当者に届くようにする</li>
+          <li>委託先が使う道具にAIの機能が加わったときも、委託先に知らせてもらう（34.3）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">メールのAIのアシスタントを試す</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「全社員で、明日から使いたい」</p>
+          <p>営業部長は、19.4から待っていたメールサービスのAIのアシスタントを、全社員ですぐに使いたいと言いました。担当者は、まず用途を書き出しました。営業部と経理部の声（42.2）から、「自分のメールと、自分が開けるファイルの要約と下書き」「会議の議事録の下書き」「英語のメールの翻訳」の三つでした。どれも、メールの送信や予定の変更をAIにさせる必要はありませんでした。</p>
+          <p>19.4の権限の作り直しと、19.3のラベルの試行は終わっていました。担当者は、メールサービスのAIのアシスタントと、それとは別の法人向けの生成AIのチャットのサービスを、表42-18で評価しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-19　あおば商事の評価の結果（要約）</caption>
+          <thead><tr><th scope="col">分野</th><th scope="col">メールサービスのAIのアシスタント</th><th scope="col">法人向けの生成AIのチャット</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">入力の扱い</th><td>学習に使わないと契約の文書に記載</td><td>学習に使わないと契約の文書に記載。保存の期間を管理者が選べる</td></tr>
+          <tr><th scope="row">出力と見えすぎ</th><td>利用者の権限に従う。「限定」のラベルの付いたファイルを答えに使わない設定がある</td><td>会社のデータは読まない（貼り付けた分だけ）</td></tr>
+          <tr><th scope="row">アカウント</th><td>会社のアカウントでそのまま使う</td><td>会社のアカウントの仕組みからシングルサインオンで入れる</td></tr>
+          <tr><th scope="row">管理者の設定と連携</th><td>人ごとに有効にできる。外部のアプリとの連携を止められる</td><td>外部のアプリとの連携、共有のリンク、AIエージェントの機能を止められる</td></tr>
+          <tr><th scope="row">記録</th><td>使った記録を監視の仕組みに送れる</td><td>使った記録を取り出せる</td></tr>
+          <tr><th scope="row">国と地域</th><td>保存は国内。混み合うときは国外の地域で処理されることがあると記載</td><td>処理と保存は国外の地域</td></tr>
+          </tbody></table></div>
+          <p>国外の地域で処理されることがある点は、19.10の一覧に書き、公表している安全管理措置の外的環境の把握の内容に加えるかを、総務部長が顧問の弁護士に確かめることにしました。</p>
+          <p>担当者は、全社員ではなく、営業部と経理部の10人と推進役の3人で、1か月試すことにしました。試行の間は、メールの送信や予定の変更をする機能は止め、毎週、記録を見て、思わぬファイルが答えに出ていないかを確かめました。2週目に、営業部の社員から「ほかの部の会議の議事録が要約に出てきた」と知らせがあり、調べると、その議事録のフォルダーが19.4の作り直しから漏れて全社共有のままでした。担当者は権限を直し、同じ漏れがないかを残りのフォルダーで確かめました。</p>
+          <p>試行の後、二つのサービスを認めたサービスの一覧に載せ、使える人を広げる前に、入れてよい情報を決める「生成AIの利用の基準」（42.11）を作ることにしました。営業部長は「1か月待ったおかげで、議事録の件が全社に広がる前に見つかった」と話しました（数は架空）。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>AIのサービスを入れる前に、用途、立場（利用者か提供者か）、入れる情報の分類を書く。用途を書くと、要らない機能がわかり、過剰な権限を防ぎやすい</li>
+            <li>評価の問いは、入力の扱い、出力と見えすぎ、アカウント、管理者の設定と連携、記録、国と地域、契約と事故の連絡、やめるとき</li>
+            <li>答えは事業者の営業の説明ではなく、契約と公式の文書で確かめ、確かめた日を残す。法人向けでも条件はサービスごとに違う</li>
+            <li>用途と分類を書き、権限を整え、評価し、小さく試し、一覧に載せ、見直す</li>
+            <li>AIの機能は、すでに使っている製品に更新で後から加わる。新しい機能の知らせと条件の変更を、毎月の確認に加える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>用途</dt><dd>どの業務で、誰が、何を入れて、何を得るか。AIのサービスの評価の出発点。この資料での呼び方。</dd></div>
+            <div class="terms__item"><dt>評価の問い</dt><dd>AIのサービスを入れる前に確かめる八つの分野の問い。クラウドのサービスの評価に、AIに特有の問いを加えたもの。この資料での整理。<span class="terms__ref">→ 34.4を参照</span></dd></div>
+            <div class="terms__item"><dt>小さな試行<small>pilot</small></dt><dd>期間と人数を決めて試し、記録で思わぬ動きがないかを確かめてから広げる進め方。<span class="terms__ref">→ 14.4を参照</span></dd></div>
+            <div class="terms__item"><dt>後から加わるAIの機能</dt><dd>すでに使っている製品やSaaSに、更新で加わる要約や下書きなどのAIの機能。評価のときになかったデータの流れが生まれる。<span class="terms__ref">→ 34.8を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AIのサービスの評価を始めるとき、最初に書き出すものとして、本文の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>事業者の売上と社員の数</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>製品ごとの機能の数の比較</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>用途、立場、入れる情報の分類</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　用途を書くと、要らない機能がわかり、確かめる深さも分類で決まります。<a href="#before">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">有名な事業者の法人向けのプランなら、入力が学習に使われないことや処理の地域は、契約の文書で確かめなくてよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　法人向けでも、条件はサービスと契約ごとに違い、変わることもあります。その契約の文書で確かめます。<a href="#evaluate">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社のデータを読むAIのアシスタントを試す前に行うこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>読ませるデータの過剰な共有を直し、ラベルを付ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>全社員の権限を、管理者と同じにそろえる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>試行の間は、記録を残さないようにする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　AIのアシスタントは利用者の権限で届くデータを使うため、使い始める前に権限を整えます。<a href="#steps">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">すでに使っている文書の編集のSaaSに、更新で要約のAIの機能が加わるという知らせが届きました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>すでに評価したサービスなので、何もしない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>評価が済むまで有効にしない設定にできるかを確かめ、新しいデータの流れを評価する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>そのSaaSの契約を、すぐに解約する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　後から加わるAIの機能は、評価のときになかったデータの流れを生みます。評価が済むまで有効にしない設定を確かめます。<a href="#builtin">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の試行の2週目に、ほかの部の会議の議事録が要約に出てきた原因として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>AIのアシスタントが、権限のないフォルダーに入り込んだ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>事業者が、ほかの会社のデータを混ぜた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>その議事録のフォルダーが、権限の作り直しから漏れて全社共有のままだった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　AIのアシスタントは利用者の権限に従っていました。権限の漏れが、答えを通して表に出ました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>新しいクラウドサービスを使う前の相談：<a href="ch18-09.html">18.9 SaaSのセキュリティ</a></li>
+              <li>SaaSとクラウドサービスの評価：<a href="ch34-04.html">34.4 SaaS・クラウドサービスの評価</a></li>
+              <li>過剰な共有とラベル：<a href="ch19-04.html">19.4 アクセス制御</a></li>
+              <li>継続的なモニタリング：<a href="ch34-08.html">34.8 継続的なモニタリング</a></li>
+            </ul>
+            <p>ここまでは、業務で使うAIと、狙われるAIの守りを見ました。次の節では、四つ目の面である「守りに使うAI」に移り、AIによる脅威の検知を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン」（デジタル庁、DS-920、第2.0版、2026年6月12日、https://www.digital.go.jp/news/decb64eb-f26e-41cb-8d37-f3dd173108b8）：別紙3の調達チェックシート（生成AIシステム用）と契約チェックシート、入力が学習される設定のときの漏えいへの対処、機密の情報を参照・学習するときに権限のない人への回答に使われない仕組み。政府機関向けの文書</li>
+            <li>「AI事業者ガイドライン」（総務省・経済産業省、第1.2版、2026年3月31日、https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html）：AI利用者とAI提供者の立場</li>
+            <li>「OWASP Top 10 for Large Language Model Applications」（OWASP GenAI Security Project、Version 2026、https://github.com/GenAI-Security-Project/GenAI-LLM-Top10）：LLM03:2026 Excessive Agency</li>
+            <li>表42-18、表42-19は、この資料で整理したものです。表42-19は架空の評価の結果で、特定のサービスの仕様ではありません。CASEの数は、説明のための架空の値です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-07.html"><small>PREV</small>42.7 学習データと個人情報</a>
+          <a class="next" href="ch42-09.html"><small>NEXT</small>42.9 AIによる脅威検知</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

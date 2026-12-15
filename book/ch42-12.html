@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42.12 人間による最終判断 | 第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="AIの時代に、なぜ人が最終的に判断するのか（責任と説明、もっともらしい誤り、自動化バイアス）を、AI事業者ガイドラインとEUのAI法の考え方から学びます。人の関わり方の三つの形と、承認を形だけにしない方法（見る材料、承認の数、反対できること、練習、測ること）を整理し、あおば商事が人の決めることの一覧を作ってR-13とR-14を評価する場面を見て、章全体を振り返ります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch42-index.html">第42章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch42-index.html">第42章 AIとセキュリティ</a></li>
+          <li aria-current="page">42.12 人間による最終判断</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第42章 AIとセキュリティ</span>
+          <span class="article-hero__no">SECTION 42.12</span>
+        </div>
+        <h1 class="article-hero__title">人間による最終判断</h1>
+        <p class="article-hero__lead">この章の多くの節で、「最後は人が確かめる」「人が決める」という言葉が出てきました。しかし、人が承認のボタンを押すだけでは、人が判断したことにはなりません。最後の節では、人による最終判断の意味と、それを形だけにしない方法を学び、章全体を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">なぜ、人が決めるのか</a></li>
+            <li><a href="#forms">人の関わり方の三つの形</a></li>
+            <li><a href="#real">判断を、形だけにしない</a></li>
+            <li><a href="#aoba">人が決めることの一覧</a></li>
+            <li><a href="#review">章の振り返り：四つの面で決めること</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">なぜ、人が決めるのか</h2></div>
+        <div class="article-content">
+          <p>AIが速く、多くの場面で人よりよい答えを出すようになっても、会社の判断の一部は人が行います。理由は三つあります。</p>
+          <ul class="dot-list">
+          <li><b>責任と説明</b>：AIの出力をもとにした行動の結果に責任を持ち、取引先、社員、監督する人に理由を説明するのは、使った会社と人。AI事業者ガイドラインも、共通の指針の一つにアカウンタビリティを挙げている</li>
+          <li><b>もっともらしい誤り</b>：AIは、誤っていても、自然で自信のある答えを出す（42.1）。OWASPは、もっともらしい誤りを人が信じて使うことを、LLMを使うアプリのリスクの一つ（Misinformation、誤った情報）にしている</li>
+          <li><b>自動化バイアス</b>：人は、機械の判断を、自分で確かめずに受け入れてしまいがち。AIが正しいことが多いほど、誤ったときに気付きにくくなる</li>
+          </ul>
+          <p><strong>自動化バイアス</strong>への備えは、公的な文書にも書かれています。AI事業者ガイドライン（第1.2版）は、人間中心の指針の中で、自動化バイアスへの対策として、AIの評価や判断などを人が承認することに触れ、安全性の指針の中で、人間の判断を介在させることを挙げています。EUのAI法（Regulation (EU) 2024/1689）は、高リスクのAIの人による監督を定めた第14条で、監督する人が自動化バイアスに気付いていられるようにすることを求めています。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>AIが提案し、人が承認のボタンを押す形にしておけば、人が最終的に判断したことになる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>承認する人が、判断の材料を見ず、時間もなく、反対もできなければ、承認は形だけになります。人の判断として意味を持つのは、見るべき材料が示され、考える時間があり、AIと違う判断をしてよいことになっているときです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="forms" aria-labelledby="h-forms">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-forms">人の関わり方の三つの形</h2></div>
+        <div class="article-content">
+          <p>人がAIの判断にどう関わるかは、作業によって変えます。42.10の任せる範囲の三つの区分と組み合わせると、図42-4のようになります。</p>
+          <figure class="figure">
+          <figcaption><span>図42-4</span>人の関わり方の三つの形</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:7"><b>人が一つずつ決める</b><span>AIは材料と案を出し、人が一件ずつ確かめて決める。戻せない操作、会社の外に影響する判断、責任と説明の要る判断（42.10の「人が行う」「提案して、人が承認する」）</span></div>
+          <div class="layer" style="--lv:6"><b>人が見張り、止める</b><span>AIや仕組みが自動で進め、人が動きを見張って、おかしければ止める。戻せて急ぐ作業（42.10の「自動で行う」）</span></div>
+          <div class="layer" style="--lv:5"><b>人が後から確かめる</b><span>AIの出力と判断の記録を、人が定期的に振り返り、決まりと区分を見直す。すべての作業に当てる</span></div>
+          </div>
+          <p class="figure__note">上の形ほど、人の関わりが深くなります。どの作業にも、一番下の「後から確かめる」を当てます。三つの形の分け方は、この資料での整理です。</p>
+          </figure>
+          <p>どの形でも、<span class="marker">人が止められること、人の判断が記録に残ること、後から振り返れること</span>が共通の条件です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="real" aria-labelledby="h-real">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-real">判断を、形だけにしない</h2></div>
+        <div class="article-content">
+          <p>人の判断を形だけにしないために、承認の仕組みを作るときに次の五つを確かめます。</p>
+          <ol class="steps">
+          <li><div><b>見る材料を示す</b><span>AIの要約だけでなく、元の記録と、実際に行われる操作そのものを示す（42.3、42.9）。AIの答えの根拠と、確かさの度合いもあれば示す。</span></div></li>
+          <li><div><b>承認の数を絞る</b><span>承認が多すぎると、人は中身を見ずに押すようになる。自動で行う作業と、人が見る作業を分け、人が見るものを絞る（42.10）。</span></div></li>
+          <li><div><b>反対できるようにする</b><span>AIの案と違う判断をしてよいことを、決まりに書く。覆したときに理由を書く欄を作り、覆したことを責めない。</span></div></li>
+          <li><div><b>練習する</b><span>机上の訓練（24.13、41.9）に、AIの要約や案が誤っている場面を入れ、人が気付けるかを確かめる。</span></div></li>
+          <li><div><b>測る</b><span>人がAIの案を覆した件数と理由、承認にかかった時間を見る。覆した件数がずっとゼロなら、人が確かめていない兆しかもしれない。</span></div></li>
+          </ol>
+          <p>人が判断するために、人が理解している必要もあります。AIの道具に頼って作業を続けると、自分で確かめる力が落ちることがあります。38.12の継続的に学ぶ力と、40.8の資格に頼りすぎない学び方は、AIの時代にこそ、人が最終判断を続けるための土台になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">人が決めることの一覧</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「AIに任せるのは、作業までだ」</p>
+          <p>四半期ごとの情報セキュリティ委員会で、担当者は、この章で決めてきたことを、R-13（社員の入力による漏えい）とR-14（マイページのAIのチャット）の評価としてまとめました。そのうえで、AIを使っても人が決めることを、表42-27の一覧にしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-27　あおば商事でAIを使っても人が決めること（抜粋）</caption>
+          <thead><tr><th scope="col">判断</th><th scope="col">AIが行ってよいこと</th><th scope="col">決める人</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">送金と振込先の変更</th><td>なし（声や文面で判断しない）</td><td>送金のルールの二人</td><td>42.5</td></tr>
+          <tr><th scope="row">注文の確定</th><td>見積もりの依頼の下書き</td><td>取引先の担当者（今のフォームで）</td><td>42.3</td></tr>
+          <tr><th scope="row">知らせを閉じる</th><td>要約と調べ方の提案</td><td>相談先の監視の当番</td><td>42.9</td></tr>
+          <tr><th scope="row">WAFの例外</th><td>案と理由の作成</td><td>制作会社の担当者（毎月報告）</td><td>42.10</td></tr>
+          <tr><th scope="row">アカウントの停止</th><td>突き合わせの結果の一覧</td><td>担当者</td><td>42.10</td></tr>
+          <tr><th scope="row">社外に出す文書と画像</th><td>下書き</td><td>担当の部長</td><td>42.7、42.11</td></tr>
+          <tr><th scope="row">取引先と顧客への事故の連絡、公表</th><td>文の下書き</td><td>社長（インシデント対応規程による）</td><td>24.10、32.8</td></tr>
+          </tbody></table></div>
+          <p>委員会は、R-13を「低減」とし、対策（認めたサービス、入力の決まりの表、相談の窓口）を記録しました。所有者の営業部長は、残るリスク（誤って入れること）を受け入れ、KRIに「認めていない生成AIのサービスへの接続の件数」を加えることにしました。R-14は、マイページのAIのチャットの第1段階の診断の結果を見るまで、受け入れを決めないことにしました（41.5、31.8）。</p>
+          <p>社長は、章の初めの自分の言葉を思い出して言いました。「全部使えるようにして、危ないことはAIの製品に見つけてもらい、監視もAIに任せればいい、と言ったのは早すぎた。使えるようにはした。でも、入れてよいものを決め、AIができることを絞り、最後に決める人を決めたから、使えるようにできたんだな」。経理部長も言いました。「全部禁止のままだったら、自宅で私用のアカウントを使う人が増えていただけかもしれません」。</p>
+          <p>社長は続けました。「マイページのAIのチャットの次は、営業所の倉庫の機械と、防犯カメラの録画機のことを考えないといけない。取引先の自動車部品の会社からも、工場の設備のことを聞かれている」。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch42/ch42-12-human.png">
+          <figcaption><span>図42-5</span>AIが材料と案を出し、人が元の記録を見て決める</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい事務室で、二人の人物が机の上の画面を並んで見ている。画面の左半分には文字の代わりに短い横線でまとめた要約の枠があり、右半分には細かい横線が並んだ元の記録の枠がある。一人が右側の元の記録の一行を指で示し、もう一人は手元の紙に印を付けている。"><span class="en">IMAGE</span>画像準備中：ch42-12-human.png</div>
+          <p class="figure__note">AIの要約や案は判断の材料の一つです。人が元の記録と実際の操作を見て、決めます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：四つの面で決めること</h2></div>
+        <div class="article-content">
+          <p>この章で学んだ、AIとセキュリティの四つの面で決めることと、あおば商事が決めたことを、表42-28にまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-28　四つの面で決めることと、あおば商事が決めたこと</caption>
+          <thead><tr><th scope="col">面</th><th scope="col">決めること</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">全体</th><td>会社の中のAIの棚卸し、立場、五つの性質</td><td>表42-3の棚卸しと、R-14の追加</td><td>42.1</td></tr>
+          <tr><th scope="row">業務で使う</th><td>入力の行き先、サービスと契約の違い、隠れた利用への対応</td><td>相談を受けて、認めた道具を用意する作業を第一にした</td><td>42.2</td></tr>
+          <tr><th scope="row">AIが狙われる</th><td>三つの条件、権限はアプリの側、出力の扱い</td><td>マイページのAIのチャットは読むだけで、注文の確定はしない</td><td>42.3</td></tr>
+          <tr><th scope="row">攻撃者が使う</th><td>見分けの手がかりの見直し、仕組みの守り、訓練</td><td>訓練の教材から日本語の不自然さの例を外した</td><td>42.4</td></tr>
+          <tr><th scope="row">攻撃者が使う</th><td>場面ごとの備え、かけ直し、止めた人を守る</td><td>留守番電話をかけ直しで止め、ヘルプデスクと採用の手順に一行を加えた</td><td>42.5</td></tr>
+          <tr><th scope="row">AIが狙われる</th><td>段階ごとの攻撃、サプライチェーン、過剰な権限、使いすぎ</td><td>委託先へのAIの機能の質問をチェックシートに加えた</td><td>42.6</td></tr>
+          <tr><th scope="row">業務で使う</th><td>学ばせるか検索するか、利用目的、著作権</td><td>追加の学習を見送り、画像の三つの決まりを決めた</td><td>42.7</td></tr>
+          <tr><th scope="row">業務で使う</th><td>用途、評価の問い、小さな試行、後から加わる機能</td><td>二つのサービスを評価して試し、権限の漏れを見つけた</td><td>42.8</td></tr>
+          <tr><th scope="row">守りに使う</th><td>得意と苦手、記録の中の指示、「AI搭載」の確かめ方</td><td>相談先のAIの要約は材料の一つで、閉じる判断は人</td><td>42.9</td></tr>
+          <tr><th scope="row">守りに使う</th><td>自動化の段階、任せる範囲の三つの区分、止める仕組み</td><td>WAFの例外は提案までにし、スクリプトの停止の行を消した</td><td>42.10</td></tr>
+          <tr><th scope="row">全体</th><td>ガイドラインの置き場所と項目、入力の決まりの表</td><td>生成AIの利用の基準 第1版</td><td>42.11</td></tr>
+          <tr><th scope="row">全体</th><td>人の関わり方の形、判断を形だけにしない方法</td><td>人が決めることの一覧と、R-13の受け入れ</td><td>42.12</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>人が最終的に判断する理由は、責任と説明、もっともらしい誤り、自動化バイアスの三つ</li>
+            <li>AI事業者ガイドラインは人の承認と人の判断の介在に触れ、EUのAI法は高リスクのAIの監督で自動化バイアスへの気付きを求めている</li>
+            <li>人の関わり方は、一つずつ決める、見張って止める、後から確かめるの三つの形がある。どの形でも、止められる、記録に残る、振り返れることが条件</li>
+            <li>承認を形だけにしないために、見る材料を示し、承認の数を絞り、反対できるようにし、練習し、測る</li>
+            <li>人が判断し続けるには、人が理解し続ける必要がある。学び続けることが、AIの時代の最終判断の土台になる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>人間による最終判断</dt><dd>AIの出力を材料にしても、責任と説明の伴う判断を人が行うこと。承認のボタンを押すだけでは足りない。<span class="terms__ref">→ 終章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>自動化バイアス<small>automation bias</small></dt><dd>機械の判断を、自分で確かめずに受け入れてしまう傾向。AIが正しいことが多いほど、誤りに気付きにくくなる。</dd></div>
+            <div class="terms__item"><dt>誤った情報<small>Misinformation</small></dt><dd>AIのもっともらしい誤りを、人が信じて使うこと。OWASP Top 10 for LLM Applicationsの項目の一つ。<span class="terms__ref">→ 42.6を参照</span></dd></div>
+            <div class="terms__item"><dt>人の関わり方の三つの形</dt><dd>人が一つずつ決める、人が見張り止める、人が後から確かめる。この資料での整理。<span class="terms__ref">→ 42.10を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動化バイアスの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>自動化の仕組みが、人より遅く判断すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>人が、機械の判断を必ず疑ってしまう傾向</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>人が、機械の判断を自分で確かめずに受け入れてしまう傾向</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　AIが正しいことが多いほど、誤ったときに気付きにくくなります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">AIが提案し、人が承認のボタンを押す形にしておけば、承認する人が材料を見る時間がなくても、人が最終的に判断したことになる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　材料を見ず、時間もなく、反対もできなければ、承認は形だけになります。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">戻せて急ぐ作業をAIや仕組みが自動で進めるときの、人の関わり方として最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>人が動きを見張り、おかしければ止める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>人は何も見ない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>人が一件ずつ事前に承認しないと、何も進めない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　戻せて急ぐ作業は自動で進め、人が見張って止めます。どの作業にも、後から確かめる形を当てます。<a href="#forms">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">監視の当番が、AIの案を覆した件数を毎月見ると、半年間ずっとゼロでした。最も適切な受け止め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>AIが完全なので、人の確認をやめてよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>人が中身を確かめずに承認している兆しかもしれないので、承認の数や見る材料を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>覆した件数を数えるのをやめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　覆した件数がずっとゼロなら、人が確かめていない兆しかもしれません。承認の仕組みを見直します。<a href="#real">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の委員会で、R-14（マイページのAIのチャット）について決めたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>すぐに全部の機能を加えることを決めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>リスクはないので、登録簿から消した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>第1段階の診断の結果を見るまで、受け入れを決めないことにした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　R-13は低減の対策の後に残るリスクを受け入れ、R-14は診断の結果を見るまで受け入れを決めないことにしました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>インシデント時の意思決定：<a href="ch41-09.html">41.9 インシデント時の意思決定</a></li>
+              <li>リスク所有者と受け入れ：<a href="ch31-08.html">31.8 リスク所有者</a></li>
+              <li>継続的に学ぶ力：<a href="ch38-12.html">38.12 継続的に学ぶ力</a></li>
+              <li>IoT・OT・制御システム：第43章「IoT・OT・制御システムのセキュリティ」</li>
+            </ul>
+            <p>この章の振り返りと確認問題、実践課題は、章末のページにまとめています。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「AI事業者ガイドライン」（総務省・経済産業省、第1.2版、2026年3月31日、https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html）：共通の指針のアカウンタビリティ、人間中心の指針の脚注での自動化バイアスへの対策（AIの評価や判断等を人が承認すること）、安全性の指針の適正利用での人間の判断の介在</li>
+            <li>「Regulation (EU) 2024/1689（AI Act）Article 14 Human oversight」（欧州連合、AI Act Service Desk、https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14）：高リスクのAIの人による監督と、監督する人が自動化バイアスに気付いていられるようにすること（第4項(b)）。高リスクのAIの義務の適用の時期は、2026年の改正で延期されている（第113条の確認時点の条文、https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113）</li>
+            <li>「OWASP Top 10 for Large Language Model Applications」（OWASP GenAI Security Project、Version 2026、https://github.com/GenAI-Security-Project/GenAI-LLM-Top10）：LLM07:2026 Misinformation、LLM01:2026の人の確認と承認の疲れ</li>
+            <li>表42-27、表42-28と図42-4は、この資料で整理したものです。人の関わり方の三つの形は、この資料での整理です。CASEは、説明のための架空の会社の例です。EUのAI法の説明は、考え方を理解するための一般的なもので、法的な助言ではありません。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-11.html"><small>PREV</small>42.11 AI利用ガイドライン</a>
+          <a class="next" href="ch42-summary.html"><small>NEXT</small>第42章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

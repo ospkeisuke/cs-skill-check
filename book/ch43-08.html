@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.8 サプライチェーンリスク | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="IoT・OTの機器に関わる作り手、組み込みの部品の作り手、販売と設置の業者、保守の業者、取引先のつながりと、それぞれから生まれるリスクを学びます。組み込みの通信の部品の脆弱性が多くの製品に広がった例、CISAなどのOTの製品選びの12の要素、IPAのJC-STAR、欧州のサイバーレジリエンス法を確かめ、調達で確かめることと、保守の作業と持ち込みの決まりを整理します。あおば商事が取引先の質問票に答え、録画機の後継を選ぶ場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.8 サプライチェーンリスク</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.8</span>
+        </div>
+        <h1 class="article-hero__title">サプライチェーンリスク</h1>
+        <p class="article-hero__lead">34.6では、ソフトウェアのサプライチェーンを学び、更新できない機器と機器の作り手を第43章へ回しました。この節では、IoTとOTの機器が、多くの手を経て作られ、届けられ、守られることから生まれるリスクと、買う側・売る側として確かめることを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#chain">機器に関わる、多くの手</a></li>
+            <li><a href="#parts">組み込みの部品の脆弱性</a></li>
+            <li><a href="#procure">買うときに、確かめること</a></li>
+            <li><a href="#vendor">保守の作業と、持ち込み</a></li>
+            <li><a href="#aoba">売る側として答え、買う側として選ぶ</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="chain" aria-labelledby="h-chain">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-chain">機器に関わる、多くの手</h2></div>
+        <div class="article-content">
+          <p>43.3で、IoT・OTの三つ目の違いを「多くの手で作られ、守られる」としました。工場に入る一台の検査装置にも、表43-19のように多くの会社が関わります。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-19　IoT・OTの機器に関わる会社と、生まれるリスク</caption>
+          <thead><tr><th scope="col">関わる会社</th><th scope="col">役目</th><th scope="col">生まれるリスク</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">機器の作り手</th><td>設計し、作り、更新を出す</td><td>初期の設定が弱い、更新の期間が短い、脆弱性の知らせが遅い</td></tr>
+          <tr><th scope="row">組み込みの部品の作り手</th><td>機器の中のOS、通信の部品、ライブラリを作る</td><td>部品の脆弱性が、その部品を使う多くの製品に広がる</td></tr>
+          <tr><th scope="row">販売と設置の業者</th><td>機器を売り、据え付け、初期の設定をする</td><td>初期パスワードのまま引き渡す、不要な機能を残す</td></tr>
+          <tr><th scope="row">保守の業者</th><td>点検し、修理し、遠くから保守する</td><td>遠隔保守の道、持ち込む端末と媒体、技術者のアカウント（43.6）</td></tr>
+          <tr><th scope="row">取引先</th><td>製品や部品を買い、つながる仕組みで受発注する</td><td>自社の事故が取引先の生産を止める。取引先の事故で自社が止まる（43.2の2022年の例）</td></tr>
+          </tbody></table></div>
+          <p>経済産業省は、2025年4月に、中小規模の製造事業者向けに工場のセキュリティの始め方をまとめた解説書を公表し、製造業全体を守るには、工場の規模を問わず、サプライチェーンを作るすべての会社で対策が要ると説明しています。<span class="marker">自社が小さくても、つながりの中の一つの弱いところになれば、取引先の工場を止める入口になり得ます</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="parts" aria-labelledby="h-parts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-parts">組み込みの部品の脆弱性</h2></div>
+        <div class="article-content">
+          <p>IoTとOTの機器の中には、作り手が自分では作っていない部品が多く入っています。通信を行う部品（TCP/IPのスタック）、OS、暗号のライブラリなどです。34.6で学んだSBOMは、機器にも当てはまります。</p>
+          <p>2020年6月には、組み込みの製品向けに広く使われていた、ある会社のTCP/IPのスタックに複数の脆弱性が見つかり、報告者によって「Ripple20」と名付けられました。JVNの記録では、サービスの妨害、情報の漏えい、任意のコードの実行につながるおそれがあり、国内の多くの機器の作り手が「該当製品あり」と答えています。部品の作り手が修正を出しても、利用者の機器に届くには、機器の作り手がその部品を組み込んだ新しいファームウェアを出す必要があります。</p>
+          <p>ここから、二つのことがわかります。一つは、<span class="marker">機器の作り手が、自分の製品にどの部品が入っているかを知っていなければ、脆弱性があるかどうかも答えられない</span>ことです。もう一つは、部品の修正が利用者に届くまでに、作り手の数だけ時間がかかることです。機器を選ぶときに、作り手に部品の一覧と、部品の脆弱性への対応の仕方を尋ねるのはこのためです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="procure" aria-labelledby="h-procure">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-procure">買うときに、確かめること</h2></div>
+        <div class="article-content">
+          <p>IoT・OTの機器の守りの多くは、買う前に決まります。買った後では、初期の設定の仕組みや更新の期間を変えられないからです。CISAなどが2025年1月に公表したOTの製品選びの指針は、作り手を選ぶときに優先して確かめる12の要素を挙げています。構成の管理、製品そのものでの記録、開かれた標準、持ち主としての管理、データの保護、初めから安全な設定（Secure by Default）、安全な通信、安全な制御、強い認証、脅威のモデル化、脆弱性の管理、更新と修正の道具です。</p>
+          <p>12の要素と、43.4、43.5で学んだことをもとに、買うときに確かめることを表43-20にまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-20　IoT・OTの機器を買うときに確かめること</caption>
+          <thead><tr><th scope="col">確かめること</th><th scope="col">尋ねる中身の例</th><th scope="col">関わる節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">更新の期間と方法</th><td>何年まで修正を出すか。修正はどう届き、当てる前に完全性を確かめられるか</td><td>43.4、43.5</td></tr>
+          <tr><th scope="row">認証情報の形</th><td>機器ごとに違うか。変えられない保守用の認証情報はあるか。多要素認証に対応するか</td><td>43.5</td></tr>
+          <tr><th scope="row">脆弱性の知らせ</th><td>脆弱性の連絡の窓口と、知らせの出し方はあるか（13.4）。部品の脆弱性に答えられるか</td><td>13.4、13.7</td></tr>
+          <tr><th scope="row">部品の一覧</th><td>中のOSや通信の部品の一覧（SBOM）を出せるか</td><td>34.6</td></tr>
+          <tr><th scope="row">要らない機能と通信</th><td>使わない通信の口や機能を止められるか。必要な通信の相手とポートの一覧はあるか</td><td>43.6</td></tr>
+          <tr><th scope="row">記録</th><td>ログインや設定の変更の記録を残し、外に送れるか</td><td>23.2</td></tr>
+          <tr><th scope="row">遠隔保守</th><td>遠隔保守は要るか。会社の入口を使えるか。業者の回線や機器を付けるか</td><td>43.6</td></tr>
+          <tr><th scope="row">制度の印</th><td>JC-STARの適合ラベルがあるか。どの段階か</td><td>この節</td></tr>
+          </tbody></table></div>
+          <h3 class="article-h3">JC-STAR</h3>
+          <p>IPAの<strong>JC-STAR</strong>（セキュリティ要件適合評価及びラベリング制度）は、インターネットとの通信が行える幅広いIoT製品を対象に、共通の物差しで製品のセキュリティの機能を評価し、見えるようにする日本の制度です。2025年3月25日に申請の受け付けが始まりました。国内外の規格（ETSI EN 303 645、NISTIR 8425など）と調和させた基準で、すべての製品に共通の最低限の基準の★1と、製品の種類ごとの★2、★3、★4があります。★1と★2は作り手が自分で評価して宣言する方式、★3と★4は独立した第三者の評価機関が評価する方式です。適合した製品には、製品の情報や問い合わせ先がわかる二次元バーコード付きのラベルが付きます。</p>
+          <p>IPAは、ラベルは製品が最低限満たしてほしい水準に達していることを確かめるもので、完全なセキュリティを保証するものではないと注意しています。<span class="marker">ラベルは、選ぶときの物差しの一つで、買った後の設定と運用は、使う会社が行います</span>。</p>
+          <h3 class="article-h3">欧州のサイバーレジリエンス法</h3>
+          <p>欧州連合のサイバーレジリエンス法（Cyber Resilience Act：CRA）は、つながるハードウェアとソフトウェアの作り手に、設計、開発、保守の各段階のセキュリティの要件と、製品の使われる期間を通じた脆弱性への対応を求める法律です。2024年12月10日に発効し、報告の義務は2026年9月11日から、主な義務は2027年12月11日から当てはまります。欧州に製品を売る作り手が対象ですが、作り手の対応は、日本で同じ製品を買う会社にも影響します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="vendor" aria-labelledby="h-vendor">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-vendor">保守の作業と、持ち込み</h2></div>
+        <div class="article-content">
+          <p>機器を買った後も、保守の業者は機器に触れ続けます。保守の作業で生まれる道は、遠隔保守（43.6）のほかに、現地の作業での持ち込みがあります。</p>
+          <ul class="dot-list">
+          <li><b>持ち込む端末</b>：業者のパソコンを制御のネットワークにつなぐ前に、何を確かめるか（更新の状態、マルウェアの検査、作業に要らないソフトウェアがないか）</li>
+          <li><b>持ち込む媒体</b>：プログラムや更新のファイルを運ぶUSBメモリを、決めた端末で検査してから使う（32.7）</li>
+          <li><b>作業の記録</b>：誰が、いつ、何を変えたかを、作業報告に書いてもらう。変えた版は台帳に反映する（43.7）</li>
+          <li><b>業者の人が代わったとき</b>：アカウントとパスワードを変え、知らせてもらう（43.5、9.5）</li>
+          </ul>
+          <p>こうした決まりは、34.3の契約のセキュリティの条項と、34.2のチェックシートに入れて、業者と前もって合意しておきます。<span class="marker">売る側と保守する側に立つ会社は、取引先の工場の決まりに従う側にもなります</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">売る側として答え、買う側として選ぶ</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「メーカーに聞いてください、では終われない」</p>
+          <p>取引先の自動車部品の会社の質問票は、工場領域版のガイドライン（43.6）をもとにしたものでした。担当者は、問いを「製品のこと」と「あおば商事の作業のこと」に分け、製品のことは製造装置メーカーに、表43-20の項目に沿って文書で尋ねました。メーカーからの答えを受け取ると、そのまま転送せず、答えられていない問いを確かめてから取引先に返しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-21　取引先の質問票への答え方（要約）</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">誰が答えるか</th><th scope="col">答えの要約</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">初期パスワード</th><td>メーカー</td><td>出荷時は機器ごとに違うパスワード。据え付けの日に、取引先の決まりで変える</td></tr>
+          <tr><th scope="row">更新の提供期間</th><td>メーカー</td><td>販売の終了から7年。修正は取引先の停止の日に、取引先の立ち会いで当てる（表43-7）</td></tr>
+          <tr><th scope="row">部品の一覧</th><td>メーカー</td><td>中のOSと主な部品の一覧を、契約の後に出せる。部品の脆弱性は、メーカーの窓口が調べて知らせる</td></tr>
+          <tr><th scope="row">遠隔保守</th><td>メーカー</td><td>遠隔保守の機器は付けない。必要なときは、取引先の入口と手順に従う</td></tr>
+          <tr><th scope="row">持ち込む端末と媒体</th><td>あおば商事</td><td>据え付けに立ち会う営業部の担当は、取引先の制御のネットワークに端末をつながない。メーカーの技術者の端末と媒体は、取引先の検査の手順に従う</td></tr>
+          <tr><th scope="row">作業する人と事故の連絡</th><td>あおば商事</td><td>立ち会う人の名前を前もって知らせる。検査装置の不具合や事故は、知ってから決めた時間の中で取引先に連絡する（33.5の取り決めと同じ形）</td></tr>
+          </tbody></table></div>
+          <p>営業部長は、「メーカーに聞いてください、と答えれば済むと思っていた」と言いました。担当者は、「取引先から見れば、窓口はうちです。うちが答えの中身を確かめないと、取引先は誰を信じればいいかわかりません」と答えました。営業部長は、工場に入る営業部の担当向けに、立ち会いのときの決まりを1枚にまとめることにしました。</p>
+          <p>同じ週、総務部長は、録画機の後継を表43-20で比べました。業者が勧めた二つの機種のうち、一方は更新の提供の期間を示しておらず、もう一方はJC-STARの★1の適合ラベルがあり、更新の提供の期間と脆弱性の連絡の窓口を公開していました。総務部長は後者を選び、R-09の受け入れの条件の期限を、入れ替えの日に置き直しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>IoT・OTの機器には、作り手、組み込みの部品の作り手、販売と設置の業者、保守の業者、取引先が関わる。自社の弱さが取引先の工場を止める入口にもなる</li>
+            <li>組み込みの部品の脆弱性は、その部品を使う多くの製品に広がる。作り手が部品の一覧を知らなければ答えられない</li>
+            <li>買うときに、更新の期間と方法、認証情報の形、脆弱性の知らせ、部品の一覧、要らない機能、記録、遠隔保守、制度の印を確かめる。CISAなどの指針は12の要素を挙げる</li>
+            <li>JC-STARは★1〜★4のラベルでIoT製品のセキュリティの機能を見えるようにする。ラベルは保証ではなく物差しの一つ。欧州のCRAは作り手に要件と脆弱性への対応を求める</li>
+            <li>保守の作業では、持ち込む端末と媒体、作業の記録、業者の人の交代の決まりを、契約とチェックシートで前もって合意する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>組み込みの部品<small>embedded component</small></dt><dd>機器の中で使われる、作り手以外が作ったOS、通信の部品、ライブラリなど。<span class="terms__ref">→ 第34章を参照</span></dd></div>
+            <div class="terms__item"><dt>Secure by Demand</dt><dd>買う側が、作り手に初めから安全な製品を求めることで、製品の安全を高める考え方。CISAが進める。</dd></div>
+            <div class="terms__item"><dt>JC-STAR<small>Labeling Scheme based on Japan Cyber-Security Technical Assessment Requirements</small></dt><dd>IPAが運用する、IoT製品のセキュリティの機能を★1〜★4のラベルで見えるようにする制度。</dd></div>
+            <div class="terms__item"><dt>サイバーレジリエンス法<small>Cyber Resilience Act：CRA</small></dt><dd>欧州連合で、つながる製品の作り手にセキュリティの要件と脆弱性への対応を求める法律。<span class="terms__ref">→ 第33章を参照</span></dd></div>
+            <div class="terms__item"><dt>持ち込みの管理</dt><dd>保守の業者が持ち込む端末と媒体を、使う前に確かめ、作業を記録する決まり。<span class="terms__ref">→ 第32章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">組み込みの通信の部品に脆弱性が見つかったとき、利用者の機器に修正が届くまでの流れとして、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>部品の作り手が修正を出せば、利用者の機器はすぐに直る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>利用者が、部品の作り手から直接修正を受け取って当てる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>機器の作り手が、その部品を組み込んだ新しいファームウェアを出す必要がある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　部品の修正が利用者に届くまでに、機器の作り手の数だけ時間がかかります。作り手が部品の一覧を知っていることが前提です。<a href="#parts">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">JC-STARの適合ラベルが付いた製品なら、完全なセキュリティが保証されているので、買った後の設定は要らない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　IPAは、ラベルは最低限の水準を確かめるもので、完全なセキュリティを保証しないと注意しています。設定と運用は使う会社が行います。<a href="#procure">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">JC-STARの★1の評価の方式として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>作り手が自分で評価して宣言する方式</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>独立した第三者の評価機関が、必ず現地で評価する方式</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>買った会社が評価して申請する方式</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　★1と★2は作り手の自己適合宣言、★3と★4は独立した第三者の評価機関による評価です。<a href="#procure">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">機器を買う前に確かめることとして、表43-20に含まれないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>何年まで修正を出すか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>機器の色と大きさが、置き場所の雰囲気に合っているか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>変えられない保守用の認証情報があるか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　更新の期間、認証情報の形、脆弱性の知らせ、部品の一覧、要らない機能、記録、遠隔保守、制度の印を確かめます。<a href="#procure">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、取引先の質問票の「製品のこと」の問いに答えたやり方として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>「メーカーに聞いてください」と答えた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>メーカーの答えを、確かめずにそのまま転送した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>メーカーに文書で尋ね、答えられていない問いを確かめてから、取引先に返した</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　取引先から見れば、窓口はあおば商事です。答えの中身を確かめてから返しました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>サプライチェーン攻撃：<a href="ch09-05.html">9.5 サプライチェーン攻撃</a></li>
+              <li>SBOMと買う製品の確かめ：<a href="ch34-06.html">34.6 ソフトウェアサプライチェーン</a></li>
+              <li>契約に含めるセキュリティ条項：<a href="ch34-03.html">34.3 契約に含めるセキュリティ条項</a></li>
+              <li>業界別ガイドライン：<a href="ch33-10.html">33.10 業界別ガイドライン</a></li>
+              <li>自動運転と組み込みシステム：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>次の節では、IoT・OTの三つの違いのうち「物を動かし、人の安全に関わる」から、安全性と可用性を優先する考え方と、ITの守りを当てるときの注意を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「中小規模の製造事業者向けに工場のセキュリティを確保するための具体的な手順や事例を紹介する解説書を策定しました」（経済産業省、2025年4月11日、https://www.meti.go.jp/press/2025/04/20250411005/20250411005.html）：製造業全体を守るには、工場の規模を問わず、サプライチェーンを構成するすべての企業で対策が必要なこと。解説書はガイドラインのAppendix【工場セキュリティの重要性と始め方】（検索結果に示された同ページの本文で確認）</li>
+            <li>「JVNVU#94736763 Treck 製 IP スタックに複数の脆弱性」（JVN、公開2020年6月18日・最終更新2023年6月6日、https://jvn.jp/vu/JVNVU94736763/）：組み込みの製品向けのIPスタックの複数の脆弱性（Ripple20）、想定される影響、製品の作り手と利用者の対策、国内の作り手の「該当製品あり」の回答</li>
+            <li>「Secure by Demand: Priority Considerations for Operational Technology Owners and Operators when Selecting Digital Products」（CISAほか、2025年1月13日、https://www.cisa.gov/resources-tools/resources/secure-demand-priority-considerations-operational-technology-owners-and-operators-when-selecting）：OTの製品選びで優先する12の要素。要素の一覧はカナダのサイバーセキュリティセンターの紹介（https://www.cyber.gc.ca/en/news-events/joint-guidance-secure-demand-and-priority-considerations-operational-technology-owners-and-operators-when-selecting-digital-products）で確認。要素の日本語の名前は、この資料での訳</li>
+            <li>「セキュリティ要件適合評価及びラベリング制度（JC-STAR）」（IPA、https://www.ipa.go.jp/security/jc-star/index.html）：制度の目的と対象、ETSI EN 303 645やNISTIR 8425などとの調和、★1〜★4、自己適合宣言と第三者評価、二次元バーコード付きの適合ラベル、ラベルは完全なセキュリティを保証しないこと、英国PSTI法とシンガポールCLSとの相互承認の申請。申請の受け付けの開始が2025年3月25日であることは、経済産業省の公表の検索結果で確認</li>
+            <li>「Cyber Resilience Act」（欧州委員会、2026年11月23日更新、https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act）：作り手への要件、脆弱性への対応、2024年12月10日の発効、報告の義務は2026年9月11日から、主な義務は2027年12月11日から、2026年7月27日の実務の手引きの公表</li>
+            <li>表43-19〜表43-21は、この資料で整理したものです。CASEの回答の内容と年数は、説明のための架空の例です。法令の説明は、仕組みを理解するための一般的なもので、法的な助言ではありません。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-07.html"><small>PREV</small>43.7 資産の可視化</a>
+          <a class="next" href="ch43-09.html"><small>NEXT</small>43.9 安全性と可用性の優先</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

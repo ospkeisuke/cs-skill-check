@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.9 安全性と可用性の優先 | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="OTで人の安全を最初に置く理由と、セーフティ（人や設備を害から守ること）とセキュリティ（攻撃から守ること）の関係、安全計装システムを通常の制御から分ける理由、設備での倒し方を学びます。自動の隔離、自動の更新、画面ロック、ログインの失敗での締め出し、全体の検査、スキャンといったITの守りを、OTに当てるときの注意を整理し、手作業への切り替えと控えによる事業継続を学びます。あおば商事が梱包機の止め方の決まりを作る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.9 安全性と可用性の優先</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.9</span>
+        </div>
+        <h1 class="article-hero__title">安全性と可用性の優先</h1>
+        <p class="article-hero__lead">43.3では、OTでは人と設備の安全が最初にあると学びました。この節では、その意味をもう一歩深く考えます。安全を守る仕組みと、攻撃から守る仕組みは、どう関わり、ときにどうぶつかるのか。ITの守りの「止める」「締め出す」「自動で行う」は、OTでどう変わるのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#safety">セーフティとセキュリティ</a></li>
+            <li><a href="#sis">最後の守りを、分けておく</a></li>
+            <li><a href="#conflict">ITの守りを、OTに当てるときの注意</a></li>
+            <li><a href="#continuity">止まっても、業務を続ける</a></li>
+            <li><a href="#aoba">梱包機の止め方を、決める</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="safety" aria-labelledby="h-safety">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-safety">セーフティとセキュリティ</h2></div>
+        <div class="article-content">
+          <p>日本語ではどちらも「安全」と言いますが、英語では二つの言葉を分けます。<strong>セーフティ</strong>（safety）は、機械の故障や人の誤りから、人、設備、環境を害から守ることです。<strong>セキュリティ</strong>（security）は、悪意のある攻撃から守ることです。工場では、セーフティの仕組みが長い歴史を持っています。安全の柵、非常停止のボタン、危険な状態で機械を止める安全計装システム（43.2）などです。</p>
+          <p>OTのセキュリティでは、<span class="marker">セキュリティは、セーフティを支えるために行う</span>と考えます。攻撃によって機械の動きが変われば、セーフティが損なわれます。逆に、セキュリティの守りが、セーフティの働きを妨げてはいけません。ISA/IEC 62443のシリーズも、工程の安全とサイバーセキュリティの橋渡しを考え方の一つにしています。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>OTで守りを決めるときは、「この守りは、攻撃から守るか」と同時に、「この守りが働いたとき、人と設備は安全なままか」を問います。二つ目の問いに「いいえ」となる守りは、形を変えて当てます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="sis" aria-labelledby="h-sis">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-sis">最後の守りを、分けておく</h2></div>
+        <div class="article-content">
+          <p>安全計装システムは、通常の制御が誤った動きをしても、危険な状態を見つけて工程を安全に止める、最後の守りです。このため、<span class="marker">通常の制御の仕組みとは分けて作り、通常の制御から書き換えられないようにする</span>のが基本です。43.6の図43-5で、安全計装のゾーンを別に置いたのはこのためです。</p>
+          <p>43.2の表43-5で見たTritonは、安全計装システムを狙いました。MITRE ATT&amp;CKの記録では、Tritonは安全計装システムのプログラムを書き換え、危険な状態が続いても止まらないようにする力を持っていました。ATT&amp;CK for ICSは、こうした攻撃の目的を「Inhibit Response Function」（安全や保護の働きが反応できないようにする）という戦術にまとめています。<span class="marker">攻撃者が安全の仕組みを止めようとするのは、それが最後の守りだから</span>です。</p>
+          <h3 class="article-h3">設備での倒し方</h3>
+          <p>22.7では、失敗したときに決めた安全な状態に倒すフェイルセーフの考え方を学び、「安全」が何を指すかで倒す向きが逆になることを見ました。設備では、倒し方が人の安全に直結します。</p>
+          <ul class="dot-list">
+          <li><b>止めるのが安全な機械</b>：梱包機やプレスの機械は、異常のときに動きを止め、人が近づける状態にする</li>
+          <li><b>止めると危ない設備</b>：冷やし続けないと危ない工程では、止めることがかえって危険になる（22.7の弁の例）</li>
+          <li><b>結果を止める検査</b>：検査装置が検査できなくなったら、部品を「合格」として流さず、不合格として外す</li>
+          </ul>
+          <p>倒し方は、設備の作り手と、生産と安全の担当が決めるものです。セキュリティの担当者は、<span class="marker">攻撃や守りの働きで機器が止まったときに、決めた倒し方のとおりに倒れるか</span>を一緒に確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="conflict" aria-labelledby="h-conflict">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-conflict">ITの守りを、OTに当てるときの注意</h2></div>
+        <div class="article-content">
+          <p>ITの端末では当たり前の守りも、OTでは、そのまま当てると設備を止めたり、人の操作を妨げたりします。表43-22は、よく使うITの守りを、OTに当てるときの注意です。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-22　ITの守りをOTに当てるときの注意</caption>
+          <thead><tr><th scope="col">ITの守り</th><th scope="col">OTでそのまま当てると</th><th scope="col">形を変えた当て方の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">異常があれば自動で隔離する（14.3）</th><td>HMIや制御のつながりが切れ、操作や見張りができなくなる</td><td>知らせだけにし、設備の担当の判断で切る。切ってよい機器を前もって決める</td></tr>
+          <tr><th scope="row">更新を自動で当てる（13.9）</th><td>動作の中で再起動したり、設備との組み合わせが崩れたりする</td><td>作り手が確かめた版を、停止の日に手で当てる</td></tr>
+          <tr><th scope="row">画面ロック</th><td>急ぐ操作のときに、HMIを操作できない</td><td>部屋への入り方と、操作の権限で守る。画面ロックの時間を作り手と決める</td></tr>
+          <tr><th scope="row">ログインの失敗が続いたら締め出す（11.6）</th><td>異常のときに、操作する人まで締め出される</td><td>締め出しの代わりに知らせを出す。非常の操作にはログインを求めない</td></tr>
+          <tr><th scope="row">全体の定期の検査（14.2）</th><td>計算の力を使い、制御の答えが遅れる</td><td>作り手が認めた設定で、停止の日や負荷の低い時間に行う</td></tr>
+          <tr><th scope="row">脆弱性のスキャン（28.5）</th><td>機器が止まったり、思わぬ動きをしたりする</td><td>止めない方法から先に使う（43.7）</td></tr>
+          </tbody></table></div>
+          <p>42.10では、AIや仕組みに任せる範囲を、戻せるか、影響の範囲、判断の確かさ、急ぐかで、「自動で行う」「提案して人が承認する」「人が行う」に分けました。OTでは、<span class="marker">物の動きは戻せず、影響が人と設備に及ぶため、「自動で行う」に入る守りは少なくなり、「人が行う」が多くなります</span>。そして、その「人」は、情報システムの担当者ではなく、設備の状態を知る現場の責任者です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>OTでは安全と止めないことが先なので、セキュリティの守りはなるべく入れないほうがよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>攻撃で機械の動きが変われば、安全も止めないことも損なわれます。守りを入れないのではなく、安全と止めないことを損なわない形に変えて入れます。区画、届く道の絞り込み、見守りは、設備を止めずに当てられる守りです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="continuity" aria-labelledby="h-continuity">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-continuity">止まっても、業務を続ける</h2></div>
+        <div class="article-content">
+          <p>35.3のBIAでは、業務が止まったときの影響を時間の流れで調べ、代わりの手順を決めました。工場や設備でも、同じ考え方で備えます。設備に特有の備えは、次のとおりです。</p>
+          <ul class="dot-list">
+          <li><b>手作業への切り替え</b>：機械が使えないときに、手作業や人の見張りで続けられる工程と、その人数と手順を決める</li>
+          <li><b>設定とプログラムの控え</b>：PLCのプログラム、HMIの設定、検査の条件の、正しく動いていたときの控えを、設備から離れた場所に保管する（19.7）。控えは版と日付を付けて、変えるたびに取り直す</li>
+          <li><b>予備の部品と機器</b>：すぐに手に入らない制御装置やタッチパネルの予備を持つか、作り手から届くまでの日数を確かめる</li>
+          <li><b>作り手と業者の駆け付け</b>：何時間で来てもらえるか、夜間や休日はどうかを、保守の契約で確かめる（35.6）</li>
+          </ul>
+          <p>工場や設備では、<span class="marker">「早く直す」より先に「止まっても安全に続ける」</span>を決めておくと、インシデントのときに慌てて危ない操作をせずに済みます（43.10）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">梱包機の止め方を、決める</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「非常停止は、誰が押してもいいんですよね」</p>
+          <p>担当者は、倉庫の責任者、営業所の所長、梱包機のメーカーと、梱包機が普段と違う動きをしたときの止め方を決めました。最初に倉庫の社員から出た問いは、「非常停止は、誰が押してもいいんですよね」でした。メーカーの答えは「はい。人や物が危ないと感じたら、誰でもすぐに押してください。押したことで叱られることはありません」でした。</p>
+          <p>話し合いで決めたことを、表43-23にまとめました。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-23　梱包機の止め方の決まり（要約）</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">誰が</th><th scope="col">行うこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">人や物が危ないと感じた</th><td>倉庫の誰でも</td><td>非常停止のボタンを押す。押した後は機械に近づかず、倉庫の責任者に知らせる</td></tr>
+          <tr><th scope="row">タッチパネルに見慣れない画面や設定が出た</th><td>倉庫の責任者</td><td>機械を通常の手順で止める。遠隔保守のスイッチが切れていることを確かめる。タッチパネルの操作はせず、写真を撮り、担当者とメーカーに知らせる</td></tr>
+          <tr><th scope="row">機械が使えない</th><td>倉庫の責任者</td><td>当日の出荷の分を手作業の梱包に切り替える。手作業の手順と、応援の人数（営業所の事務から2人）を決めておく</td></tr>
+          <tr><th scope="row">再び動かす</th><td>倉庫の責任者とメーカー</td><td>メーカーが控えと比べて設定とプログラムを確かめた後、倉庫の責任者が安全を確かめて動かす</td></tr>
+          </tbody></table></div>
+          <p>担当者は、梱包機の正しく動いていたときの設定とプログラムの控えをメーカーに取ってもらい、版と日付を付けて、本社の金庫と相談先のセキュリティ会社に1部ずつ預けることにしました。営業部長は、出荷のBIA（35.3）の代わりの手順の欄に、手作業の梱包の人数と、1日にできる量を書き加えました。</p>
+          <p>あわせて、相談先のセキュリティ会社と、機器の区画の取り決めを見直しました。14.3の夜間の自動の隔離は会社のパソコンとサーバーだけが対象で、機器の区画の録画機と複合機は対象外のままにし、知らせが出たら担当者と総務部長に電話することを確かめました。社長は「怪しければすぐ止める、と言ったのは、パソコンのことだけを考えていた」と言いました。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch43/ch43-09-safety.png">
+          <figcaption><span>図43-7</span>まず人の安全を確かめ、手作業に切り替えて続ける</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい倉庫で、止まった梱包の機械の前に、作業服の人物が一人立ち、機械から少し離れた場所で、手のひらを機械に向けて周りの人を止めている。その横の作業台では、二人の人物が落ち着いて段ボール箱を手で組み立て、荷物を詰めている。機械の非常停止のボタンは押し込まれた状態になっている。"><span class="en">IMAGE</span>画像準備中：ch43-09-safety.png</div>
+          <p class="figure__note">設備が普段と違う動きをしたときは、まず人の安全を確かめます。機械を急いで直そうとせず、決めた手作業の手順で業務を続けます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セーフティは故障や誤りから人と設備と環境を守ること、セキュリティは攻撃から守ること。OTのセキュリティはセーフティを支えるために行い、セーフティの働きを妨げない</li>
+            <li>安全計装システムは最後の守りなので、通常の制御から分け、書き換えられないようにする。攻撃者は最後の守りだから狙う</li>
+            <li>設備の倒し方は、作り手と生産と安全の担当が決める。セキュリティの担当者は、止まったときに決めたとおりに倒れるかを一緒に確かめる</li>
+            <li>自動の隔離、自動の更新、画面ロック、締め出し、全体の検査、スキャンは、OTでは形を変えて当てる。OTでは「人が行う」が多く、その人は現場の責任者</li>
+            <li>手作業への切り替え、設定とプログラムの控え、予備の部品、作り手の駆け付けで、止まっても安全に続ける</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>セーフティ<small>safety</small></dt><dd>機械の故障や人の誤りから、人、設備、環境を害から守ること。OTのセキュリティはセーフティを支えるために行う。</dd></div>
+            <div class="terms__item"><dt>非常停止<small>emergency stop</small></dt><dd>危ないときに、機械をすぐに止めるためのボタンなどの仕組み。ログインを求めず、誰でもすぐに使える。</dd></div>
+            <div class="terms__item"><dt>フェイルセーフ<small>fail-safe</small></dt><dd>失敗したときに、決めた安全な状態に倒す設計の考え方。設備では、倒し方が人の安全に直結する。<span class="terms__ref">→ 第22章を参照</span></dd></div>
+            <div class="terms__item"><dt>控え<small>known-good backup</small></dt><dd>正しく動いていたときの設定とプログラムの写し。版と日付を付け、設備から離れた場所に保管する。<span class="terms__ref">→ 43.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>手作業への切り替え<small>manual operation</small></dt><dd>機械が使えないときに、手作業や人の見張りで業務を続ける代わりの手順。<span class="terms__ref">→ 第35章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">セーフティとセキュリティの関係として、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>セキュリティはセーフティを支えるために行い、セーフティの働きを妨げてはいけない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>セキュリティとセーフティは関係がないので、別々に考えればよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>セキュリティのためなら、セーフティの働きを止めてよい</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　攻撃で機械の動きが変わればセーフティが損なわれます。守りが働いたときに人と設備が安全なままかも問います。<a href="#safety">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">安全計装システムは、通常の制御が誤っても工程を安全に止める最後の守りなので、通常の制御の仕組みとは分けて作り、通常の制御から書き換えられないようにする。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　最後の守りだからこそ、攻撃者にも狙われます。通常の制御から分けて守ります。<a href="#sis">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">検査装置が検査できなくなったときの倒し方として、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>検査をせずに、部品を「合格」として流し続ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>検査装置の電源を入れ直し、確かめずに再開する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>部品を「合格」として流さず、不合格として外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　検査の結果を止める側に倒します。倒し方は、作り手と生産と安全の担当が決め、セキュリティの担当者は決めたとおりに倒れるかを確かめます。<a href="#sis">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">工場のHMIに、ITの端末と同じく「ログインの失敗が5回続いたら30分締め出す」設定を入れる案が出ました。最も適切な判断はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>ITと同じ設定なので、そのまま入れる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>異常のときに操作する人まで締め出されるおそれがあるため、締め出しの代わりに知らせを出し、非常の操作にはログインを求めない形を作り手と決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>HMIにはパスワードを設けない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　ITの守りは、OTでは形を変えて当てます。人の操作を妨げない形にします。<a href="#conflict">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が決めた梱包機の止め方の決まりとして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>非常停止のボタンは、倉庫の責任者の許可がないと押してはいけない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>タッチパネルに見慣れない画面が出たら、倉庫の社員がタッチパネルを操作して直す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>人や物が危ないと感じたら倉庫の誰でも非常停止を押し、機械が使えないときは手作業の梱包に切り替える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　非常停止は誰でもすぐに押してよいことを確かめました。見慣れない画面のときは操作をせず、写真を撮って知らせます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>フェイルセーフ設計：<a href="ch22-07.html">22.7 フェイルセーフ設計</a></li>
+              <li>任せる範囲の三つの区分：<a href="ch42-10.html">42.10 セキュリティ業務の自動化</a></li>
+              <li>BIAと代わりの手順：<a href="ch35-03.html">35.3 BIA</a></li>
+              <li>EDRと夜間の隔離：<a href="ch14-03.html">14.3 EPP・EDR・XDR</a></li>
+            </ul>
+            <p>次の節では、ここまでの守りをもとに、IoT・OTの機器でインシデントが起きたときの、安全を先にした初動と、控えからの復旧を学び、章を振り返ります。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「ISA/IEC 62443 Series of Standards」（ISA、https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards）：工程の安全とサイバーセキュリティの橋渡しを考え方の一つにしていること</li>
+            <li>「Triton, Software S1009」（MITRE ATT&amp;CK、https://attack.mitre.org/software/S1009/）：安全計装システムのプログラムの書き込み（T0843）と、危険な状態を続けさせる力（T0880 Loss of Safety）</li>
+            <li>「Inhibit Response Function, Tactic TA0107」（MITRE ATT&amp;CK、https://attack.mitre.org/tactics/ics/）：安全、保護、品質の確保、人の介入の働きが、故障や危険な状態に反応できないようにする戦術</li>
+            <li>「SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/82/r3/final）：OTの性能、信頼性、安全の要件に配慮した守り</li>
+            <li>表43-22、表43-23は、この資料で整理したものです。セーフティとセキュリティの関係の説明は、一般的な考え方をこの資料でまとめたものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-08.html"><small>PREV</small>43.8 サプライチェーンリスク</a>
+          <a class="next" href="ch43-10.html"><small>NEXT</small>43.10 IoT・OTインシデント対応</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

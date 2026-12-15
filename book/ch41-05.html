@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>41.5 KPI・KRI | 第41章 セキュリティリーダーへの成長 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="進み具合と守りの働き具合を測るKPIと、リスクが許容できる範囲に近づいている兆しを測るKRIの違い、しきい値と超えたときの行動の決め方、よい指標の条件（決めることにつながる、定義が書ける、集めやすい、続けて比べられる、ゆがみにくい）、現場・委員会・経営の三つの層で指標を絞る方法を学びます。あおば商事が「経営の指標 第1版」を作る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch41-index.html">第41章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch41-index.html">第41章 セキュリティリーダーへの成長</a></li>
+          <li aria-current="page">41.5 KPI・KRI</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第41章 セキュリティリーダーへの成長</span>
+          <span class="article-hero__no">SECTION 41.5</span>
+        </div>
+        <h1 class="article-hero__title">KPI・KRI</h1>
+        <p class="article-hero__lead">41.4で、社長は「効いていることを、毎回同じ形で見せてくれ」と言いました。これまでの章で、監視、演習、委託先の見守り、教育の指標を作ってきましたが、全部を経営層に見せても、判断には使えません。この節では、経営層に見せる少数の指標を、進み具合とリスクの兆しに分けて作る方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#difference">KPIとKRI</a></li>
+            <li><a href="#good">よい指標の条件</a></li>
+            <li><a href="#layers">指標を三つの層で絞る</a></li>
+            <li><a href="#aoba">経営の指標 第1版</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="difference" aria-labelledby="h-difference">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-difference">KPIとKRI</h2></div>
+        <div class="article-content">
+          <p>経営の指標には、性格の違う二つがあります。</p>
+          <p><strong>KPI</strong>（Key Performance Indicator、重要業績評価指標）は、目標に向かってどれだけ進んだか、守りの仕組みがどれだけ働いているかを測る指標です。「悪用が確認された脆弱性に、決めた日数のうちに修正を当てた割合」のように、目標の値と比べて見ます。</p>
+          <p><strong>KRI</strong>（Key Risk Indicator、重要リスク指標）は、リスクが、会社が許容できる範囲（31.9のリスク許容度）に近づいている兆しを測る指標です。「期限が切れたままの例外の数」のように、あらかじめ決めた<strong>しきい値</strong>を超えたら、決めた人が決めた行動をとります。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-11　KPIとKRIの違い</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">KPI</th><th scope="col">KRI</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">答える問い</th><td>決めたことは進んでいるか。守りは働いているか</td><td>リスクは許容できる範囲に収まっているか。悪くなる兆しはないか</td></tr>
+          <tr><th scope="row">比べる相手</th><td>目標の値</td><td>しきい値（許容度から決める）</td></tr>
+          <tr><th scope="row">例</th><td>修正を期限内に当てた割合、基準を満たす端末の割合、訓練の報告の割合</td><td>期限切れの例外の数、見直しの済んでいない強い権限の数、一人しかできない作業の数</td></tr>
+          <tr><th scope="row">外れたとき</th><td>計画や手順を直す</td><td>決めた人に上げ、リスクの扱い方を見直す（31.5）</td></tr>
+          </tbody></table></div>
+          <p>同じ数が、使い方によってKPIにもKRIにもなります。大切なのは、<span class="marker">KPIで「やったこと」を見るだけでなく、KRIで「リスクが悪くなっていないか」を見ること</span>です。KPIがすべて目標どおりでも、新しいサービスが増えて強い権限が増えれば、リスクは上がります。</p>
+          <p>NISTのIR 8286のシリーズ（31.6、31.9）は、セキュリティのリスクを会社全体のリスク管理と経営の監督につなげる考え方を示しており、その第3部のIR 8286C Rev. 1（2025年12月）は、KPIとKRIを扱っています。指標の作り方そのものは、23.12で参照したSP 800-55 Vol. 1と、測る仕組みの作り方を扱うVol. 2（いずれも2024年12月）が手引きになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="good" aria-labelledby="h-good">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-good">よい指標の条件</h2></div>
+        <div class="article-content">
+          <p>指標は、作るのは簡単でも、役に立つものを選ぶのは難しいものです。次の条件で選びます。</p>
+          <ul class="dot-list">
+          <li><b>決めることにつながる</b>：その数が変わったら、誰が何を決めるかが言える。決めることにつながらない数は、経営層に見せない</li>
+          <li><b>定義が書ける</b>：何を数え、何を数えないか、出どころ、数える日を書ける。定義が変わったら、前の数と比べない</li>
+          <li><b>集めやすい</b>：仕組みの記録から、決まった手順で取り出せる（38.7）。毎回、人が手で集計する数は続かない</li>
+          <li><b>続けて比べられる</b>：同じ定義で、同じ間隔で測る（22.12）。一度だけの数より、変化が判断の材料になる</li>
+          <li><b>ゆがみにくい</b>：数を目標にすると、数だけをよくする行動が起きやすい。メールを開いた人の割合だけを追う（36.9）のではなく、報告の割合と組み合わせる</li>
+          </ul>
+          <p>測る数には、出来事の後に表れる<b>遅れて表れる指標</b>（事故の件数、止まった時間）と、出来事の前に表れる<b>先に表れる指標</b>（期限切れの例外、更新の止まった端末）があります。経営の判断に役立つのは、多くの場合、先に表れる指標です。事故の件数が増えてから手を打つのでは遅いからです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>指標は、担当者や部署の成績を付けるために使う。数の悪い部署を発表すれば、全体がよくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>指標を個人の成績にすると、数を隠す、悪い知らせを遅らせる、といった行動が起きやすくなります（30.8、36.8）。指標は、仕組みのどこを直すかを決めるために使います。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="layers" aria-labelledby="h-layers">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-layers">指標を三つの層で絞る</h2></div>
+        <div class="article-content">
+          <p>指標は、見る人によって、細かさと数を変えます。この本では、三つの層に分けます。</p>
+          <ol class="steps">
+          <li><div><b>現場の指標</b><span>担当者、相談先、委託先が、毎日から毎月見る数。監視の指標（23.12）、演習の指標（30.8）、委託先の見守り（34.8）、教育の指標（36.9）など。数は多くてよい。</span></div></li>
+          <li><div><b>委員会の指標</b><span>四半期ごとの見直しで見る数。現場の指標から、重点とリスクごとにまとめたもの。</span></div></li>
+          <li><div><b>経営の指標</b><span>社長と取締役会が見る数。KPIとKRIを合わせて10前後に絞り、しきい値を超えたものと、重点の進み具合を先に見せる。</span></div></li>
+          </ol>
+          <p>上の層には、下の層の数を全部載せるのではなく、選んで、まとめて載せます。経営層から細かい数を聞かれたときに、すぐに下の層をたどって答えられるように、どの数がどこから来たかを書いておきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">経営の指標 第1版</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「全部見せられても、何を決めればいいのかわからない」</p>
+          <p>担当者は、最初に、これまでの章で作った指標をすべて一枚に並べて、総務部長に見せました。30を超える数が並んだ表を見て、総務部長は言いました。「全部見せられても、社長は何を決めればいいのかわからないだろう。どれが、どの重点と、どのリスクに効いているのか」</p>
+          <p>二人は、41.1の三つの重点とリスク登録簿の重いリスクから、KPIを五つ、KRIを五つに絞り、表41-12の「経営の指標 第1版」にしました。しきい値は、31.9のリスクの方針と受け入れの基準に合わせて決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-12　あおば商事の経営の指標 第1版（目標としきい値の値は架空）</caption>
+          <thead><tr><th scope="col">指標</th><th scope="col">中身と種類</th><th scope="col">目標・しきい値</th><th scope="col">外れたときの行動</th><th scope="col">出どころ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">修正の期限</th><td>悪用が確認された脆弱性に、決めた日数のうちに修正を当てた割合。KPI（重点2）</td><td>100％</td><td>理由と代わりの対策を例外の一覧に記録し、委員会で確かめる</td><td>脆弱性の情報の確認票（表13-17）</td></tr>
+          <tr><th scope="row">端末の基準</th><td>設定の基準を満たす端末の割合。KPI（重点2）</td><td>98％以上</td><td>満たさない端末の理由を分けて、手順を直す</td><td>端末管理の仕組み（14.9、39.4）</td></tr>
+          <tr><th scope="row">訓練の報告</th><td>訓練のメールを報告した人の割合と、最初の報告までの時間。KPI（重点3）</td><td>前回より上がる・短くなる</td><td>教育と文化の計画を直す</td><td>訓練の事業者の記録（36.9）</td></tr>
+          <tr><th scope="row">受注の再開</th><td>代わりの手順で受注を再開するまでの時間。KPI（重点2）</td><td>半日以内</td><td>手順書と訓練の計画を直す</td><td>復旧訓練の結果（35.10）</td></tr>
+          <tr><th scope="row">戦略の進み</th><td>戦略の重点の、その年の段階の進み。KPI（重点1〜3）</td><td>予定どおり</td><td>遅れの理由と要るものを示し、段階を見直す</td><td>戦略の年ごとの段階（41.1）</td></tr>
+          <tr><th scope="row">期限切れの例外</th><td>期限が切れたままの例外の数。KRI</td><td>1件以上で委員会、30日を超えたら社長</td><td>延長か終了かを承認する人が決める</td><td>例外の一覧（32.9）</td></tr>
+          <tr><th scope="row">強い権限</th><td>見直しから90日を過ぎた、強い権限のアカウントの数。KRI</td><td>1件以上で委員会</td><td>持ち主を確かめ、外すか見直す</td><td>ディレクトリの毎月の確認（表38-12）</td></tr>
+          <tr><th scope="row">一人の作業</th><td>担当者一人しかできない作業の数と、担当者の残業の時間。KRI（R-11）</td><td>作業が増える、残業が2か月続けて決めた時間を超える</td><td>手順書と代わりの人を決め、作業を外に頼むか人を増やすかを決める</td><td>技術の棚卸し表（表38-27）、勤怠の記録</td></tr>
+          <tr><th scope="row">委託先の確認</th><td>区分Aの委託先で、最後の確認から1年を超えたものの数。KRI（R-10など）</td><td>1件以上で委員会</td><td>業務の持ち主の部長が確認を進める</td><td>委託先の台帳（34.8）</td></tr>
+          <tr><th scope="row">守りの期限</th><td>更新やライセンスの期限が60日を切り、手配が済んでいない守りの仕組みの数。KRI</td><td>1件以上で総務部長</td><td>契約の持ち主が手配する</td><td>守りの仕組みの点検表（表38-23）</td></tr>
+          </tbody></table></div>
+          <p>担当者は、各指標の定義（数えるもの、数えないもの、数える日）を別紙に書き、監視や教育の細かい指標は、これまでどおり四半期ごとの見直しで見ることにしました。経営の指標は、しきい値を超えたKRIを一番上に、重点の進み具合を次に並べて、四半期ごとに社長に、半年ごとに取締役会に報告することにしました（41.10）。</p>
+          <p>最初の集計で、「担当者一人しかできない作業」は14ありました（数は架空）。社長は、表を見て言いました。「やったことの数は、どれも悪くない。でも、この14は、担当者が抜けたら止まるものの数なんだな。これを減らすのは、誰の仕事だ」</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>KPIは目標に向かう進み具合と守りの働き具合を、KRIはリスクが許容できる範囲に近づいている兆しを測る。KRIにはしきい値と、超えたときに誰が何をするかを決める</li>
+            <li>KPIで「やったこと」を見るだけでなく、KRIで「リスクが悪くなっていないか」を見る</li>
+            <li>よい指標は、決めることにつながり、定義が書け、集めやすく、続けて比べられ、ゆがみにくい。経営の判断には、先に表れる指標が役立つ</li>
+            <li>指標を個人の成績にすると、数を隠す行動が起きやすい。指標は仕組みのどこを直すかを決めるために使う</li>
+            <li>指標は、現場・委員会・経営の三つの層で細かさと数を変え、経営の指標は10前後に絞って、どの数がどこから来たかを書いておく</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>KPI<small>Key Performance Indicator</small></dt><dd>重要業績評価指標。目標に向かう進み具合や、守りの仕組みの働き具合を測る指標。</dd></div>
+            <div class="terms__item"><dt>KRI<small>Key Risk Indicator</small></dt><dd>重要リスク指標。リスクが許容できる範囲に近づいている兆しを測る指標。しきい値を決めて使う。</dd></div>
+            <div class="terms__item"><dt>しきい値<small>threshold</small></dt><dd>KRIが超えたら、決めた人が決めた行動をとる値。リスク許容度から決める。<span class="terms__ref">→ 31.9を参照</span></dd></div>
+            <div class="terms__item"><dt>先に表れる指標</dt><dd>出来事の前に表れる数。期限切れの例外や更新の止まった端末など。経営の判断に役立ちやすい。</dd></div>
+            <div class="terms__item"><dt>経営の指標</dt><dd>社長と取締役会が見る、KPIとKRIを合わせて10前後に絞った指標。この章での呼び方。<span class="terms__ref">→ 41.10で使う</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">リスクが許容できる範囲に近づいている兆しを測り、しきい値を超えたら決めた行動をとる指標はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>KPI</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>KRI</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>ROSI</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　KRIは、リスク許容度から決めたしきい値と比べて見ます。KPIは目標の値と比べて進み具合を見ます。<a href="#difference">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">KPIがすべて目標どおりであれば、会社のセキュリティのリスクは上がっていないと判断できる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　KPIは「やったこと」を測ります。新しいサービスの増加などでリスクが上がることは、KRIで見ます。<a href="#difference">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">よい指標の条件として、本文に挙げられていないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>毎回、担当者が手で丁寧に集計すること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>決めることにつながること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>同じ定義で続けて比べられること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　毎回人が手で集計する数は続きません。仕組みの記録から決まった手順で取り出せる数を選びます。<a href="#good">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社長への報告に、これまでの章で作った30を超える指標をすべて載せようとしています。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>すべて載せ、社長に必要なものを選んでもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>数の悪い指標を外し、よい指標だけを載せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>重点と重いリスクに結び付くKPIとKRIを10前後に絞り、どの数がどこから来たかを書いておく</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　経営の指標は少数に絞り、細かい数は委員会と現場の層で見ます。都合の悪い数を外すのではありません。<a href="#layers">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の経営の指標の最初の集計を見た社長が、気にかけたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>担当者一人しかできない作業の数が、担当者が抜けたら止まるものの数であること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>訓練のメールを開いた人の名前</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>指標の数が少なすぎること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　社長は、14の作業を減らすのは誰の仕事かを尋ねました。次の節の体制の設計につながります。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>監視の評価指標：<a href="ch23-12.html">23.12 セキュリティ監視の評価指標</a></li>
+              <li>演習の指標：<a href="ch30-08.html">30.8 演習結果の測定</a></li>
+              <li>教育の効果の測定：<a href="ch36-09.html">36.9 教育効果の測定</a></li>
+            </ul>
+            <p>次の節では、社長の「これを減らすのは、誰の仕事だ」に答えるために、セキュリティの組織の形と、権限と報告の道筋を設計します。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NIST IR 8286C Rev. 1 Staging Cybersecurity Risks for Enterprise Risk Management and Governance Oversight」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/c/r1/final、2026年12月14日確認）：セキュリティのリスク登録簿の情報を会社全体のリスク登録簿とリスクプロファイルにまとめ、経営の監督を支えること。キーワードにKPIとKRIを含むこと</li>
+            <li>「NIST IR 8286 Rev. 1 Integrating Cybersecurity and Enterprise Risk Management (ERM)」（NIST、2025年12月、https://csrc.nist.gov/pubs/ir/8286/r1/final、2026年12月14日確認）：取締役と上級の経営層がセキュリティのリスクの状態を理解していることの大切さ、リスクアペタイトとリスク許容度</li>
+            <li>「SP 800-55 Vol. 1 Measurement Guide for Information Security: Volume 1 — Identifying and Selecting Measures」（NIST、2024年12月、https://csrc.nist.gov/pubs/sp/800/55/v1/final）：23.12で参照した文書です</li>
+            <li>「SP 800-55 Vol. 2 Measurement Guide for Information Security: Volume 2 — Developing an Information Security Measurement Program」（NIST、2024年12月、https://csrc.nist.gov/pubs/sp/800/55/v2/final、2026年12月14日確認）：測る仕組み（プログラム）の作り方。SP 800-55 Rev. 1（2008年7月）を置き換えたこと</li>
+            <li>表41-11、表41-12は、この資料で整理したものです。よい指標の条件、指標の三つの層、経営の指標の呼び方は、この資料での整理です。CASEの目標・しきい値・数は、説明のための架空の値です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch41-04.html"><small>PREV</small>41.4 投資効果の説明</a>
+          <a class="next" href="ch41-06.html"><small>NEXT</small>41.6 セキュリティ組織の設計</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

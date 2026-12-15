@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.1 IoT機器の特徴 | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="IoT機器とOTの言葉の範囲を整理し、会社の中にあるつながる機器の例と、数が多い、長く使う、計算の力と画面が限られる、守りの道具を入れにくい、初期の設定が残りやすい、持ち主がはっきりしないといった特徴が、守りにくさにどうつながるかを学びます。あおば商事が営業所の倉庫で、メーカーが付けた携帯回線のルーターを見つける場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.1 IoT機器の特徴</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.1</span>
+        </div>
+        <h1 class="article-hero__title">IoT機器の特徴</h1>
+        <p class="article-hero__lead">第43章では、パソコンやサーバーではない機器を守る方法を学びます。最初の節では、IoT機器とは何かを整理し、会社の中にどんな機器があるのか、なぜパソコンと同じようには守りにくいのかを考えます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">IoT機器とOT</a></li>
+            <li><a href="#traits">IoT機器の特徴と、守りにくさ</a></li>
+            <li><a href="#threats">何のために狙われるのか</a></li>
+            <li><a href="#owner">その機器は、誰のものか</a></li>
+            <li><a href="#aoba">倉庫の機械の横の、小さな箱</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">IoT機器とOT</h2></div>
+        <div class="article-content">
+          <p><strong>IoT</strong>は、Internet of Things（モノのインターネット）の略です。この章では、<span class="marker">パソコンやサーバー、スマートフォンのように人が画面で操作する汎用の端末ではなく、決まった役目のために作られ、ネットワークにつながる機器</span>をIoT機器と呼びます。家庭のWi-Fiルーターやネットワークカメラ、会社の複合機や防犯カメラの録画機、倉庫の機械の通信の部品などが当たります。</p>
+          <p>もう一つの言葉が<strong>OT</strong>（Operational Technology）です。NISTのSP 800-82 Rev. 3「Guide to Operational Technology (OT) Security」（2023年9月）は、OTを、物理的な環境と関わる（または、そうした機器を管理する）プログラム可能なシステムや機器の幅広い範囲と説明しています。例として、工場などの産業制御システム、ビルの空調や照明を動かす仕組み、交通の仕組み、入退室を管理する仕組み、環境を見張り測る仕組みを挙げています。IoTとOTは重なっています。違いを一言で言えば、OTは<span class="marker">物を動かしたり、物の状態を測ったりする</span>ことが役目です。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-1　会社の中の、つながる機器の例</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">つながる先の例</th><th scope="col">これまでの章</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">事務の機器</th><td>複合機、プリンター、会議室のテレビ会議の機器</td><td>社内のファイルサーバー、提供元の保守のサービス</td><td>13.3、15.2</td></tr>
+          <tr><th scope="row">防犯と入退室</th><td>防犯カメラと録画機、入口の電子錠</td><td>業者の保守、スマートフォンのアプリ</td><td>10.7、15.9、32.7</td></tr>
+          <tr><th scope="row">建物の設備</th><td>空調、照明、エレベーター、電気の使用量の計測</td><td>ビルの管理会社の監視の仕組み</td><td>この章で初めて扱う</td></tr>
+          <tr><th scope="row">倉庫と物流</th><td>ハンディターミナル、梱包や仕分けの機械、温度の記録計</td><td>受注のサービス、メーカーのクラウド</td><td>11.8、15.9</td></tr>
+          <tr><th scope="row">工場の設備（OT）</th><td>生産ラインの制御装置、ロボット、検査装置</td><td>工場の監視の仕組み、生産管理のシステム</td><td>43.2で学ぶ</td></tr>
+          </tbody></table></div>
+          <p>米国のNISTは、IoT機器の作り手と使う組織のために、機器が備えるべきセキュリティの機能の基本の組み合わせを、NISTIR 8259A「IoT Device Cybersecurity Capability Core Baseline」（2020年5月）にまとめています。機器を識別できること、設定を変えられる人を絞れること、ソフトウェアを更新できることなどが含まれます。これは、43.5と43.8で、機器を選ぶときの物差しとして使います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="traits" aria-labelledby="h-traits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-traits">IoT機器の特徴と、守りにくさ</h2></div>
+        <div class="article-content">
+          <p>IoT機器は、パソコンと同じくネットワークにつながるコンピューターです。それでも守りにくいのは、作られ方と使われ方が違うからです。総務省は、センサーやWebカメラなどのIoT機器について、機器の性能が限られている、管理が行き届きにくい、使う期間が長い、といった特徴があり、サイバー攻撃に狙われやすいと説明しています。この章では、特徴を表43-2の六つにまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-2　IoT機器の特徴と、守りにくさ</caption>
+          <thead><tr><th scope="col">特徴</th><th scope="col">どういうことか</th><th scope="col">守りにくさ</th><th scope="col">主な節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">数が多く、種類がばらばら</th><td>部署や拠点ごとに、別々の業者から入る</td><td>何があるかを誰も全部は知らない</td><td>43.7</td></tr>
+          <tr><th scope="row">長く使う</th><td>壊れるまで10年以上使うことも多い</td><td>作り手の更新の提供が先に終わる</td><td>43.4</td></tr>
+          <tr><th scope="row">計算の力と画面が限られる</th><td>小さな部品で動き、画面がないか小さい</td><td>動きを確かめる手段が少なく、乗っ取られても気付きにくい（10.7）</td><td>43.7、43.10</td></tr>
+          <tr><th scope="row">守りの道具を入れにくい</th><td>作り手が決めたソフトウェアだけが動く</td><td>EDRやウイルス対策ソフトを入れられない（R-09）</td><td>43.6</td></tr>
+          <tr><th scope="row">初期の設定が残りやすい</th><td>業者が設置して、そのまま使い続ける</td><td>初期のパスワードや不要な機能がそのまま残る（13.3）</td><td>43.5</td></tr>
+          <tr><th scope="row">持ち主がはっきりしない</th><td>買った部署、設置した業者、保守する会社、使う人が別々</td><td>更新や設定の変更を誰が決めるかがわからない</td><td>43.8</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>パソコンではない機器には、盗まれて困る情報がないので、狙われない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>IoT機器は、中の情報のためだけでなく、ほかの攻撃の踏み台、社内に入るための入口、映像や動きの盗み見、業務を止めることのために狙われます。中身の価値ではなく、つながっていることと、守りが弱いことが狙われる理由です（9.7）。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="threats" aria-labelledby="h-threats">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-threats">何のために狙われるのか</h2></div>
+        <div class="article-content">
+          <p>IoT機器が狙われる目的は、大きく四つに分けられます。</p>
+          <ul class="dot-list">
+          <li><b>踏み台にする</b>：乗っ取った多くの機器をボットネットにして、DDoS攻撃などに使う。10.7で見たMiraiとその後のIoTのボットが代表例</li>
+          <li><b>入口にする</b>：社内のネットワークにつながった機器を足がかりにして、ほかの端末やサーバーへ広がる（R-09の「EDRの入っていない機器からの探索」）</li>
+          <li><b>のぞき見る</b>：カメラの映像、入退室の記録、機械の稼働の情報を盗む</li>
+          <li><b>止める・動きを変える</b>：機械の設定や動きを変えて、業務を止めたり、人や物に害を与えたりする。OTで特に重い（43.2、43.9）</li>
+          </ul>
+          <p>攻撃者の多くは、特定の会社を選んでからその会社の機器を探すのではなく、インターネットから届く、弱い設定や古い版の機器を広く探します。CISAなどが2025年1月に出したOTの製品選びの指針も、攻撃者は特定の組織より、特定の製品を狙うと注意しています。会社が小さくても、機器が狙われにくくなるわけではありません。</p>
+          <p>IoT機器の乗っ取りは、自社だけの問題で終わりません。乗っ取られたルーターやカメラは、ほかの会社や社会への攻撃に使われます。このため日本では、ネットワークにつなぐ機器が満たすべき技術基準と、弱い機器の持ち主に知らせる取り組みが続けられています（43.5）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="owner" aria-labelledby="h-owner">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-owner">その機器は、誰のものか</h2></div>
+        <div class="article-content">
+          <p>IoT機器の守りで最初につまずくのは、技術より「誰が決めるのか」です。防犯カメラの録画機を例に、関わる人を書き出すと、表43-3のように分かれます。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-3　一つの機器に関わる人（防犯カメラの録画機の例）</caption>
+          <thead><tr><th scope="col">役割</th><th scope="col">例</th><th scope="col">決めること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">持ち主（所管する部署）</th><td>総務部長（31.8でR-09の所有者）</td><td>使う目的、予算、入れ替えの時期、残すリスクの受け入れ</td></tr>
+          <tr><th scope="row">作り手</th><td>録画機のメーカー</td><td>更新を出す期間、脆弱性の知らせ方、初期の設定</td></tr>
+          <tr><th scope="row">設置と保守の業者</th><td>設備の業者</td><td>設定、更新の作業、遠くからの保守</td></tr>
+          <tr><th scope="row">ネットワークの管理</th><td>担当者と導入業者</td><td>つなぐ区画、届く範囲（15.2、15.9）</td></tr>
+          <tr><th scope="row">使う人</th><td>営業所の所長と社員</td><td>映像を見る、異常に気付いたら知らせる</td></tr>
+          </tbody></table></div>
+          <p>関わる人が多いほど、それぞれが「誰かがやっている」と思い込みやすくなります。<span class="marker">機器ごとに持ち主を一人決め、作り手と業者に何を任せ、会社が何を確かめるかを書いておく</span>ことが、IoT機器の守りの出発点です。どの守りも、持ち主が決めなければ始まりません。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>「業者に任せてある」は、守りの答えになりません。任せた中身（設定、更新、遠くからの保守）と、会社が確かめること（区画、届く範囲、更新の状態、業者の作業の記録）を分けて書くと、抜けている部分が見えます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">倉庫の機械の横の、小さな箱</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「社内のネットワークには、つないでいないはずです」</p>
+          <p>委員会の前に、担当者は、情報システムの担当（41.7）と営業所の倉庫を見に行きました。倉庫では、近くの取引先への当日の出荷分を梱包し、配送の委託先に引き渡しています。3年前に入れた梱包と出荷ラベルの機械（以下、梱包機）は、営業所の所長が設備の予算で買ったもので、13.1の一覧にも、10.2の機器の台帳にも載っていませんでした。</p>
+          <p>倉庫の責任者は「社内のネットワークには、つないでいないはずです」と言いました。確かに、梱包機のケーブルは社内のスイッチにはつながっていませんでした。ところが、梱包機の制御盤の横に、アンテナの付いた小さな箱が取り付けられていました。メーカーが、遠くから故障を調べ、稼働の記録を集めるために付けた、携帯回線のルーターでした。保守の契約書には「遠隔保守のための通信の機器を設置する」と一行だけ書かれていました。</p>
+          <p>担当者は、ルーターの設定を自分で触ったり、つながる先を試したりはしませんでした。メーカーの保守の窓口に、ルーターの役目、つながる先、管理の画面のパスワードの扱い、遠くから入るときの手順を文書で尋ねることにしました（答えは43.5と43.6）。あわせて、録画機と同じように攻撃対象領域の一覧（9.7）に加え、リスク登録簿に<b>R-15</b>（IoT・OTの機器と、業者の遠隔保守の経路）を候補として加え、所有者の候補を営業所の所長にしました。</p>
+          <p>委員会で報告を聞いた社長は、「社内につないでいないなら、関係ないと思っていた。社内を通らずに、外とつながっていたのか」と言いました。担当者は、会社の中のつながる機器を、表43-1の種類ごとに全部書き出すことを提案しました（43.7）。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch43/ch43-01-router.png">
+          <figcaption><span>図43-1</span>社内のネットワークにはつながっていなくても、外とつながっていた</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい倉庫の中に、段ボール箱を運ぶ台の付いた梱包の機械が一台ある。機械の横の制御盤の側面に、短いアンテナの付いた小さな箱が取り付けられている。二人の人物が少し離れた場所から、その小さな箱を指さして確かめている。倉庫の壁の社内のネットワークの差し込み口には、何もつながっていない。"><span class="en">IMAGE</span>画像準備中：ch43-01-router.png</div>
+          <p class="figure__note">社内のスイッチにつながっていないことは、どこにもつながっていないことを意味しません。機器ごとに、外とつながる道があるかを確かめます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>IoT機器は、決まった役目のために作られ、ネットワークにつながる機器。OTは、物を動かしたり測ったりするプログラム可能な仕組みで、IoTと重なる</li>
+            <li>IoT機器は、数が多い、長く使う、計算の力と画面が限られる、守りの道具を入れにくい、初期の設定が残りやすい、持ち主がはっきりしない、という特徴を持つ</li>
+            <li>狙われる目的は、踏み台、入口、のぞき見、止める・動きを変えるの四つ。攻撃者は会社より弱い製品を広く探す</li>
+            <li>一つの機器に、持ち主、作り手、設置と保守の業者、ネットワークの管理、使う人が関わる。機器ごとに持ち主を決め、任せることと確かめることを分けて書く</li>
+            <li>社内のネットワークにつながっていなくても、外とつながる道があることがある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IoT機器<small>Internet of Things device</small></dt><dd>決まった役目のために作られ、ネットワークにつながる機器。カメラ、複合機、ルーター、機械の通信の部品など。</dd></div>
+            <div class="terms__item"><dt>OT<small>Operational Technology</small></dt><dd>物理的な環境と関わり、物を動かしたり状態を測ったりする、プログラム可能なシステムや機器。<span class="terms__ref">→ 43.2で詳しく</span></dd></div>
+            <div class="terms__item"><dt>NISTIR 8259A</dt><dd>NISTが、IoT機器が備えるべきセキュリティの機能の基本の組み合わせをまとめた文書（2020年5月）。<span class="terms__ref">→ 43.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>機器の持ち主</dt><dd>機器の使う目的、予算、入れ替え、残すリスクを決める人。作り手や保守の業者とは別に、会社の中で一人決める。<span class="terms__ref">→ 第31章を参照</span></dd></div>
+            <div class="terms__item"><dt>遠隔保守<small>remote maintenance</small></dt><dd>作り手や保守の業者が、離れた場所から機器を調べ、設定を変え、更新すること。<span class="terms__ref">→ 43.6で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">この章でのIoT機器の説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>社員が画面で操作する、パソコンとスマートフォンだけを指す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>インターネットに直接つながらない機器だけを指す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>決まった役目のために作られ、ネットワークにつながる機器を指す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　複合機、防犯カメラの録画機、ルーター、機械の通信の部品などが当たります。OTはこれと重なり、物を動かしたり測ったりすることが役目です。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">パソコンではない機器には、盗まれて困る情報がないので、攻撃者に狙われることはない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　IoT機器は、踏み台、入口、のぞき見、業務を止めることのために狙われます。つながっていることと守りが弱いことが狙われる理由です。<a href="#traits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次のIoT機器の特徴と、守りにくさの組み合わせとして、適切なものはどれですか。<br>① 長く使う　② 守りの道具を入れにくい　③ 持ち主がはっきりしない</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① 作り手の更新の提供が先に終わる　② EDRを入れられない　③ 更新や設定の変更を誰が決めるかわからない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① EDRを入れられない　② 更新を誰が決めるかわからない　③ 更新の提供が先に終わる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① 更新を誰が決めるかわからない　② 更新の提供が先に終わる　③ EDRを入れられない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　長く使う機器は更新の提供が先に終わり、作り手のソフトウェアだけが動く機器にはEDRを入れられず、関わる人が多い機器は誰が決めるかがあいまいになります。<a href="#traits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">攻撃者がIoT機器を探すやり方について、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>大きな会社を選んでから、その会社の機器だけを探す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>特定の会社より、弱い設定や古い版の製品をインターネットから広く探す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>画面のある機器だけを探す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　攻撃者は、特定の組織より特定の製品を狙うと注意されています。会社が小さくても、機器が狙われにくくなるわけではありません。<a href="#threats">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の担当者が、営業所の倉庫の梱包機に、メーカーが付けた携帯回線のルーターを見つけたときに行ったこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>ルーターの管理の画面に、初期のパスワードで入れるかを試した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社内のネットワークにつながっていないので、そのままにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>設定には触らず、メーカーに役目とつながる先と手順を文書で尋ね、一覧と登録簿の候補に加えた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　担当者は自分で試さず、メーカーに文書で尋ねました。攻撃対象領域の一覧に加え、R-15を候補として登録簿に加えました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>IoT機器を狙うボット：<a href="ch10-07.html">10.7 ボットネット</a></li>
+              <li>機器の初期の設定：<a href="ch13-03.html">13.3 設定ミス</a></li>
+              <li>攻撃対象領域の一覧：<a href="ch09-07.html">9.7 攻撃対象領域</a></li>
+              <li>リスクの所有者：<a href="ch31-08.html">31.8 リスク所有者</a></li>
+            </ul>
+            <p>次の節では、IoTと重なるOTのうち、工場や設備を動かす制御システムが、どんな部品と階層でできているのかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/82/r3/final）：OTの説明と例（産業制御システム、ビルの自動制御、交通、入退室の管理、環境の見張りと測定）。確認時点で、第4版の案（Rev. 4 Initial Public Draft）が2026年9月21日に公開され、意見の募集は2026年11月30日まで</li>
+            <li>「NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline」（NIST、2020年5月、https://csrc.nist.gov/pubs/ir/8259/a/final）：IoT機器が備えるべきセキュリティの機能の基本の組み合わせ</li>
+            <li>「脆弱なIoT機器及びマルウェアに感染しているIoT機器の利用者への注意喚起の実施状況」（総務省・NICT・ICT-ISAC、2019年6月28日、https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00033.html）：IoT機器は性能が限られ、管理が行き届きにくく、使う期間が長いなど、狙われやすい特徴を持つこと</li>
+            <li>「Secure by Demand: Priority Considerations for Operational Technology Owners and Operators when Selecting Digital Products」（CISAほか、2025年1月13日、https://www.cisa.gov/resources-tools/resources/secure-demand-priority-considerations-operational-technology-owners-and-operators-when-selecting）：攻撃者はOTの部品を狙うとき、特定の組織より特定の製品を狙うこと（CISAの公表の文と、カナダのサイバーセキュリティセンターの紹介のページで確認）</li>
+            <li>表43-1〜表43-3は、この資料で整理したものです。IoT機器の六つの特徴と、狙われる四つの目的の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-index.html"><small>PREV</small>第43章 IoT・OT・制御システムのセキュリティ</a>
+          <a class="next" href="ch43-02.html"><small>NEXT</small>43.2 工場・設備・制御システム</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

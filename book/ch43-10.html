@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.10 IoT・OTインシデント対応 | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="IoT・OTの機器のインシデント対応を、ITとの違い（優先、体制、初動、証拠、復旧、連絡先）から学びます。人の安全を確かめ、安全な状態と手作業に切り替え、外との道を切り、記録を残し、作り手と一緒に判断する初動と、控えと比べて確かめる復旧、訓練、リスク分析の手引きとC2M2による見直しを整理します。あおば商事が机上の訓練で梱包機と録画機の場面をたどり、プレイブックPB-10を作る場面を見て、章全体を振り返ります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.10 IoT・OTインシデント対応</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.10</span>
+        </div>
+        <h1 class="article-hero__title">IoT・OTインシデント対応</h1>
+        <p class="article-hero__lead">第24章では、インシデントに対応する流れと体制を学びました。この節では、その流れを、IoTとOTの機器に当てます。安全を先にした初動、控えからの復旧、作り手と現場の責任者と一緒に動く体制を確かめ、最後に章全体を振り返ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#diff">ITのインシデント対応と、何が違うのか</a></li>
+            <li><a href="#first">安全を先にした初動</a></li>
+            <li><a href="#recover">控えと比べて、戻す</a></li>
+            <li><a href="#aoba">机上の訓練で、たどる</a></li>
+            <li><a href="#review">章の振り返り：IoT・OTの三つの違いと守り</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="diff" aria-labelledby="h-diff">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-diff">ITのインシデント対応と、何が違うのか</h2></div>
+        <div class="article-content">
+          <p>24.1から24.14では、準備、検知と分析、封じ込め、根絶、復旧、報告、再発防止の流れを学びました。IoTとOTのインシデントでも、流れそのものは同じです。違うのは、それぞれの段で何を先にし、誰が決め、何を使うかです。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-24　ITとIoT・OTのインシデント対応の違い</caption>
+          <thead><tr><th scope="col">段</th><th scope="col">ITの端末やサーバー</th><th scope="col">IoT・OTの機器</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最初に確かめること</th><td>被害の広がりと、情報の漏えい</td><td>人の安全と、設備と環境が安全な状態か</td></tr>
+          <tr><th scope="row">体制</th><td>担当者、相談先、経営（24.2）</td><td>加えて、現場の責任者、生産と安全の担当、作り手と保守の業者</td></tr>
+          <tr><th scope="row">封じ込め</th><td>端末を隔離する（24.5）</td><td>外との道（遠隔保守、回線、中継の区画）を切る。制御のつながりは、設備の担当の判断で切る</td></tr>
+          <tr><th scope="row">証拠</th><td>メモリとディスクの写しを取る（第25章）</td><td>機器の中を調べる道具が限られる。画面の写真、区画の出入りの記録、作り手の記録、控えとの違いを残す</td></tr>
+          <tr><th scope="row">根絶と復旧</th><td>作り直し、バックアップから戻す（24.6、24.7）</td><td>作り手が、控えと比べて設定とプログラムを確かめ、控えから戻す。交換の機器を使う</td></tr>
+          <tr><th scope="row">再開の判断</th><td>担当者と業務の持ち主</td><td>現場の責任者が、安全を確かめてから動かす</td></tr>
+          <tr><th scope="row">連絡先</th><td>相談先、取引先、届け出の窓口（24.9、24.10）</td><td>加えて、作り手、保守の業者、設備を使う取引先の生産の担当</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>設備がマルウェアに感染したら、パソコンと同じように、すぐに電源を切ってネットワークから外すのが正しい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>設備によっては、急に電源を切ることや、制御のつながりを切ることが、それ自体で危険になったり、製品や設備を傷めたりします。まず人の安全を確かめ、設備ごとに決めた止め方（43.9）で安全な状態にしてから、外との道を切ります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="first" aria-labelledby="h-first">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-first">安全を先にした初動</h2></div>
+        <div class="article-content">
+          <p>IoT・OTの機器で異常に気付いたときの初動を、次の順で行います。どの段でも、<span class="marker">慌てて機器を操作せず、決めた人が決めた手順で動く</span>ことが大切です。</p>
+          <ol class="steps">
+          <li><div><b>人の安全を確かめる</b><span>人や物が危ないと感じたら、非常停止を押す。押した人を責めない（43.9）。</span></div></li>
+          <li><div><b>安全な状態にし、業務を続ける</b><span>設備ごとに決めた止め方で止め、手作業や代わりの手順に切り替える（43.9）。</span></div></li>
+          <li><div><b>外との道を切る</b><span>遠隔保守のスイッチ、業者の回線、中継の区画の通り道を切る。制御のつながりは、設備の担当の判断で切る。</span></div></li>
+          <li><div><b>記録を残す</b><span>画面の写真、時刻、気付いたこと、行った操作を書く。機器の電源を入れ直す前に、作り手に何を残すべきかを尋ねる。</span></div></li>
+          <li><div><b>知らせる</b><span>担当者、現場の責任者、作り手と保守の業者、相談先に知らせる。設備を使う取引先がいれば、取り決めた時間の中で知らせる。</span></div></li>
+          <li><div><b>一緒に判断する</b><span>作り手と現場の責任者と担当者が、原因の調べ方、戻し方、再開の条件を決める。重い判断は、インシデント対応規程の決める人が行う（32.8）。</span></div></li>
+          </ol>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>異常のときに、セキュリティの担当者が、自分の判断で設備の設定を変えたり、PLCのプログラムを書き換えたり、調べるための道具を制御のネットワークで動かしたりしないでください。設備の操作は、作り手と現場の責任者が、安全を確かめながら行います。セキュリティの担当者の役目は、外との道を切ることと、記録を集めること、判断の材料をそろえることです。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="recover" aria-labelledby="h-recover">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-recover">控えと比べて、戻す</h2></div>
+        <div class="article-content">
+          <p>OTの復旧では、<strong>控え</strong>（43.9）が中心になります。PLCのプログラム、HMIの設定、検査の条件の、正しく動いていたときの写しです。</p>
+          <ul class="dot-list">
+          <li><b>比べて確かめる</b>：今の設定とプログラムを控えと比べ、書き換えられたところがないかを確かめる。違いがあれば、それが証拠にもなる</li>
+          <li><b>控えから戻す</b>：書き換えや壊れがあれば、作り手が控えから戻す。控えそのものが書き換えられていないかを、版と日付と保管の場所で確かめる</li>
+          <li><b>入口を閉じてから再開する</b>：入られた道（遠隔保守の道、持ち込んだ媒体、知らない回線）を閉じ、同じ道で再び入られないことを確かめてから動かす</li>
+          <li><b>安全を確かめて動かす</b>：現場の責任者が、試しの運転で動きと安全を確かめてから、通常の運転に戻す</li>
+          </ul>
+          <p>控えがなければ、何が正しい状態かもわかりません。<span class="marker">控えは、復旧の道具であると同時に、異常に気付く物差しでもあります</span>。控えを取る間隔は、設定を変えるたびと、決めた間隔の両方にします。</p>
+          <h3 class="article-h3">続けて、よくする</h3>
+          <p>IoTとOTの守りも、一度決めて終わりではありません。IPAの「制御システムのセキュリティリスク分析ガイド」は、制御システムの事業者がリスク分析を行うための手順を示し、資産ごとの重要さと脅威と脆弱性から評価する方法と、事業の被害から攻撃の筋道をたどって評価する方法を解説しています（第2版の2026年4月版が公開されています）。工場や設備を持つ会社は、こうした手引きで定期的にリスクを見直します。</p>
+          <p>成熟度の物差しとして、41.11で紹介した米国エネルギー省の<strong>C2M2</strong>（Cybersecurity Capability Maturity Model）は、ITとOTの両方を対象に、10の領域の実践を成熟度の段階（MIL）で表します。工場や設備がある会社では、OTの領域を深く確かめるのに使えます。自動車の業界では、43.6の工場領域版のチェックシートが、OT環境の自己評価の基準になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">机上の訓練で、たどる</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「スイッチは、切れていたかな」</p>
+          <p>担当者は、相談先のセキュリティ会社に進行役を頼み、営業所の所長、倉庫の責任者、梱包機のメーカー、録画機の設備の業者、総務部長と、机上の訓練（24.13）を行いました。想定は二つです。①ある朝、梱包機のタッチパネルに見慣れない画面が出て、箱の大きさの設定が変わっていた。②同じ日の夜、機器の区画の録画機から外の見慣れない宛先への通信が拒否され、AB-01の知らせが出た。どちらも、説明のための架空の想定です。</p>
+          <p>①では、倉庫の責任者が表43-23のとおり機械を止め、手作業の梱包に切り替えました。続けて「スイッチは、切れていたかな」と記録の紙を見ると、前の週の点検の後に切った時刻が書かれていました。メーカーは、控えと比べるまで電源を入れ直さないよう頼みました。②では、相談先の当番が、録画機が隔離の対象外であることを確かめて担当者と総務部長に電話し、総務部長が設備の業者に連絡しました。業者が夜間に来られないことがわかり、翌朝まで機器の区画の外への通信の拒否が続いていることを確かめ続けることにしました。</p>
+          <p>振り返りでは、三つの課題が出ました。梱包機の控えを比べる作業がメーカーの技術者にしかできず、来てもらうまで半日かかること。録画機の業者の夜間の連絡先がなかったこと。取引先の工場で検査装置に異常が出たときに、あおば商事の誰が取引先から連絡を受けるかが決まっていなかったことです。担当者は、これらを反映して、プレイブックの一覧に<b>PB-10</b>「IoT・OTの機器の異常」を加えました。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-25　PB-10 IoT・OTの機器の異常（第1版、要約）</caption>
+          <thead><tr><th scope="col">段</th><th scope="col">行うこと</th><th scope="col">担当</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">安全と業務</th><td>人の安全を確かめ、機器ごとの止め方で止め、手作業に切り替える（表43-23）</td><td>現場の責任者</td></tr>
+          <tr><th scope="row">外との道</th><td>遠隔保守のスイッチ、業者の回線を切る。機器の区画の外への拒否を確かめる</td><td>現場の責任者、担当者</td></tr>
+          <tr><th scope="row">記録</th><td>画面の写真、時刻、操作を残す。電源を入れ直す前に作り手に尋ねる</td><td>現場の責任者</td></tr>
+          <tr><th scope="row">連絡</th><td>担当者、総務部長、作り手と保守の業者（夜間の連絡先を含む）、相談先。取引先の設備なら、営業部長が窓口になり、取り決めた時間の中で知らせる</td><td>担当者、営業部長</td></tr>
+          <tr><th scope="row">確かめと復旧</th><td>作り手が控えと比べて確かめ、戻す。入られた道を閉じる</td><td>作り手、担当者</td></tr>
+          <tr><th scope="row">再開</th><td>現場の責任者が安全を確かめて動かす</td><td>現場の責任者</td></tr>
+          </tbody></table></div>
+          <p>委員会は、R-15を登録簿に正式に加えました。固有のリスクは「中」とし、欠かせない守りを、作業の日だけ開ける遠隔保守のスイッチ（43.6）、機器ごとのパスワード（43.5）、控え（43.9）、PB-10としました。所有者の営業所の所長が、控えを比べる作業に半日かかることを残るリスクとして受け入れ、次の保守の契約の更新で、控えの比べ方を倉庫の責任者に教えてもらうことを条件にしました。録画機の業者とは、夜間の連絡先を保守の取り決めに加えました。</p>
+          <p>社長は、章の初めの自分の言葉を思い出して言いました。「パソコンではないから狙われない、社内につないでいないから関係ない、と言ったのは、どちらも違っていた。倉庫の機械も、取引先の工場の設備も、うちが知らないところで外とつながり、止まれば人が困る。守り方はパソコンと同じではなかったが、知ること、道を絞ること、止め方を決めることは、これまでと同じだったな」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="review" aria-labelledby="h-review">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-review">章の振り返り：IoT・OTの三つの違いと守り</h2></div>
+        <div class="article-content">
+          <p>この章で学んだことを、IoT・OTの三つの違い（図43-3）ごとに、表43-26にまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-26　IoT・OTの三つの違いと、あおば商事が決めたこと</caption>
+          <thead><tr><th scope="col">違い</th><th scope="col">守りの考え方</th><th scope="col">あおば商事が決めたこと</th><th scope="col">節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">全体</th><td>IoT機器の特徴、機器の持ち主、制御システムの部品と階層</td><td>梱包機の携帯回線のルーターを見つけ、R-15を候補にした</td><td>43.1、43.2</td></tr>
+          <tr><th scope="row">全体</th><td>ITとOTの違い、三つの違い</td><td>取引先への答えを、取引先の手順と停止の日に合わせて書き直した</td><td>43.3</td></tr>
+          <tr><th scope="row">長く使い、更新しにくい</th><td>理由ごとの考え方、補う守り、例外と期限</td><td>録画機と梱包機を例外の一覧に載せ直し、期限を決めた</td><td>43.4</td></tr>
+          <tr><th scope="row">長く使い、更新しにくい</th><td>初期の認証情報の四つの形、技術基準、入れたときの手順</td><td>ルーターのパスワードを変え、録画機の業者の交代の取り決めを加えた</td><td>43.5</td></tr>
+          <tr><th scope="row">長く使い、更新しにくい</th><td>ゾーンとコンジット、中継の区画、遠隔保守の入口</td><td>遠隔保守の道を、鍵付きのスイッチで作業の日だけ開けるようにした</td><td>43.6</td></tr>
+          <tr><th scope="row">多くの手で作られ、守られる</th><td>台帳の項目、止めずに見つける、古くしない</td><td>歩いて機器を見つけ、機器の台帳と購買の申請の欄を作った</td><td>43.7</td></tr>
+          <tr><th scope="row">多くの手で作られ、守られる</th><td>部品、調達で確かめること、JC-STAR、持ち込み</td><td>取引先の質問票に中身を確かめて答え、録画機の後継を条件で選んだ</td><td>43.8</td></tr>
+          <tr><th scope="row">物を動かし、人の安全に関わる</th><td>セーフティとセキュリティ、倒し方、ITの守りの当て方、手作業</td><td>梱包機の止め方の決まりと、控えの保管を決めた</td><td>43.9</td></tr>
+          <tr><th scope="row">物を動かし、人の安全に関わる</th><td>安全を先にした初動、控えからの復旧、訓練</td><td>机上の訓練を行い、PB-10を作り、R-15を登録した</td><td>43.10</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>IoT・OTのインシデント対応も流れはITと同じ。最初に人の安全を確かめ、現場の責任者と作り手と保守の業者を体制に加える</li>
+            <li>初動は、人の安全、安全な状態と手作業、外との道を切る、記録、知らせる、一緒に判断する、の順。セキュリティの担当者は設備を操作しない</li>
+            <li>復旧は控えが中心。控えと比べて書き換えを確かめ、控えから戻し、入られた道を閉じ、現場の責任者が安全を確かめて動かす</li>
+            <li>リスク分析の手引きやC2M2、業界の自己評価の基準で、定期的に見直して成熟させる</li>
+            <li>IoT・OTの守りは、知ること、道を絞ること、止め方を決めることで、これまでの守りを三つの違いに合わせて当て直すもの</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>IoT・OTのインシデント対応</dt><dd>IoTとOTの機器の異常や攻撃への対応。人の安全を先にし、現場の責任者と作り手と一緒に動く。<span class="terms__ref">→ 第24章を参照</span></dd></div>
+            <div class="terms__item"><dt>控えとの比較</dt><dd>今の設定とプログラムを、正しく動いていたときの控えと比べて、書き換えを確かめること。</dd></div>
+            <div class="terms__item"><dt>制御システムのセキュリティリスク分析ガイド</dt><dd>IPAが公開する、制御システムの事業者がリスク分析を行うための手引き。資産ベースと事業被害ベースの二つの方法を解説する。<span class="terms__ref">→ 第31章を参照</span></dd></div>
+            <div class="terms__item"><dt>C2M2<small>Cybersecurity Capability Maturity Model</small></dt><dd>米国エネルギー省の成熟度のモデル。ITとOTの両方を対象に、10の領域の実践を段階で表す。<span class="terms__ref">→ 第41章を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">IoT・OTの機器で異常に気付いたとき、最初に確かめることとして、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>情報が漏れたかどうか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>機器の中のメモリの写しを取れるかどうか</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>人の安全と、設備と環境が安全な状態かどうか</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　OTでは、まず人の安全を確かめます。設備ごとに決めた止め方で安全な状態にしてから、外との道を切ります。<a href="#diff">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">設備がマルウェアに感染したら、どの設備でも、パソコンと同じようにすぐに電源を切るのが正しい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　急に電源を切ることが、それ自体で危険になったり、設備を傷めたりすることがあります。決めた止め方で止めます。<a href="#diff">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">IoT・OTの機器の異常の初動として、正しい順番はどれですか。<br>① 外との道を切る　② 人の安全を確かめる　③ 記録を残す　④ 安全な状態にし、手作業に切り替える</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>②→④→①→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>①→③→②→④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>③→①→④→②</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　人の安全、安全な状態と手作業、外との道を切る、記録、の順です。その後に知らせて、一緒に判断します。<a href="#first">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">OTの復旧で、控えが果たす役目として、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>控えがあれば、入られた道を閉じなくても再開してよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>正しい状態に戻す道具であり、書き換えに気付く物差しでもある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>控えは、一度取れば取り直す必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　控えと比べて書き換えを確かめ、控えから戻します。設定を変えるたびと決めた間隔で取り直します。<a href="#recover">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の机上の訓練の振り返りで出た課題として、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>録画機の設備の業者の夜間の連絡先がなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>倉庫の責任者が、非常停止を押してはいけないと思っていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>遠隔保守のスイッチが、訓練の日も入ったままだった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　課題は、控えを比べる作業に半日かかること、録画機の業者の夜間の連絡先がないこと、取引先の設備の異常の窓口が決まっていないことでした。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>インシデント対応の流れ：<a href="ch24-05.html">24.5 封じ込め</a>、<a href="ch24-07.html">24.7 復旧</a></li>
+              <li>机上の訓練とプレイブック：<a href="ch24-13.html">24.13 インシデント対応訓練</a>、<a href="ch24-14.html">24.14 プレイブックの作成</a></li>
+              <li>成熟度の向上とC2M2：<a href="ch41-11.html">41.11 セキュリティ成熟度の向上</a></li>
+              <li>5G・エッジ、自動運転、デジタルツイン：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>この章の振り返りと確認問題、実践課題は、章末のページにまとめています。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security」（NIST、2023年9月、https://csrc.nist.gov/pubs/sp/800/82/r3/final）：OTの性能、信頼性、安全の要件に配慮した守り。第4版の案（2026年9月21日、https://csrc.nist.gov/pubs/sp/800/82/r4/ipd）は、CSF 2.0に沿った構成への見直しなどを含む</li>
+            <li>「制御システムのセキュリティリスク分析ガイド 第2版」（IPA、2026年4月版、最終更新日2026年6月22日、https://www.ipa.go.jp/security/controlsystem/riskanalysis.html）：資産ベースのリスク分析と事業被害ベースのリスク分析（攻撃シナリオと攻撃ツリー）、リスク分析のための素材、2026年4月版の主な修正</li>
+            <li>「Cybersecurity Capability Maturity Model (C2M2)」（米国エネルギー省、https://www.energy.gov/ceser/cybersecurity-capability-maturity-model-c2m2）：ITとOTの両方を対象にすること、10の領域、成熟度の段階（MIL）、Version 2.1（2022年6月）。41.11で2026年12月14日に確認した内容による</li>
+            <li>「自工会・部工会サイバーセキュリティガイドライン工場領域版（1.0版）を発行しました」（日本自動車部品工業会、https://www.japia.or.jp/topics_detail61/id=6537）：OT環境を対象とする業界共通の自己評価の基準と、チェックシート</li>
+            <li>表43-24〜表43-26は、この資料で整理したものです。初動の六つの段の分け方は、この資料での整理です。CASEの訓練の想定と結果は、説明のための架空の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-09.html"><small>PREV</small>43.9 安全性と可用性の優先</a>
+          <a class="next" href="ch43-summary.html"><small>NEXT</small>第43章 章末：まとめ・確認問題・実践課題</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

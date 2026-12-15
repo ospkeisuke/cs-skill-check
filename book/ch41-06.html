@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>41.6 セキュリティ組織の設計 | 第41章 セキュリティリーダーへの成長 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティの組織の形（兼任の担当者、専任のチーム、委員会、外部の活用、各部署への分散）と組み合わせ方、責任者の位置と権限と報告の道筋、三つのラインと確かめる役割の独立性、外に頼む範囲と社内に残す仕事、一つの相手に役割が集まりすぎない設計を学びます。あおば商事が「情報セキュリティの体制と権限 第1版」を決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch41-index.html">第41章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch41-index.html">第41章 セキュリティリーダーへの成長</a></li>
+          <li aria-current="page">41.6 セキュリティ組織の設計</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第41章 セキュリティリーダーへの成長</span>
+          <span class="article-hero__no">SECTION 41.6</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティ組織の設計</h1>
+        <p class="article-hero__lead">41.5で、社長は「担当者一人しかできない作業の数を減らすのは、誰の仕事だ」と尋ねました。社長が最初に考えた「担当者に肩書きを付ける」形では、この数は減りません。この節では、セキュリティの組織の形と、誰がどの権限で誰に報告するかを設計する方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#shapes">体制の形</a></li>
+            <li><a href="#authority">権限と報告の道筋</a></li>
+            <li><a href="#outsource">外に頼む範囲と、社内に残す仕事</a></li>
+            <li><a href="#aoba">情報セキュリティの体制と権限 第1版</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="shapes" aria-labelledby="h-shapes">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-shapes">体制の形</h2></div>
+        <div class="article-content">
+          <p>セキュリティの組織には、決まった正解の形はありません。会社の規模、扱う情報、使える人と予算で、表41-13の形を組み合わせます。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-13　セキュリティの体制の形</caption>
+          <thead><tr><th scope="col">形</th><th scope="col">内容</th><th scope="col">よいところ</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">兼任の担当者</th><td>情報システムなどの担当者が、ほかの仕事と一緒にセキュリティを担う</td><td>始めやすい。業務とシステムをよく知っている</td><td>一人に集まり、抜けると止まる。忙しい時期に後回しになる</td></tr>
+          <tr><th scope="row">専任のチーム</th><td>セキュリティだけを仕事にする人やチームを置く</td><td>継続して深く取り組める</td><td>人を集めにくい。ほかの部署から離れると、業務がわからなくなる</td></tr>
+          <tr><th scope="row">委員会</th><td>部長たちが集まり、方針、リスク、例外、進み具合を話し合って決める</td><td>部署をまたぐ判断ができる。部長がリスクの持ち主になれる（31.8）</td><td>報告を聞くだけの会になると、決める場にならない</td></tr>
+          <tr><th scope="row">外部の活用</th><td>監視、診断、助言、非常勤の責任者の役割などを外に頼む（37.12）</td><td>社内にない技術と体制をすぐに使える</td><td>決めること、許すこと、成果物を読むことは会社に残る</td></tr>
+          <tr><th scope="row">各部署への分散</th><td>各部署に推進役を置き、社員が自分の業務でセキュリティを考える（36.7）</td><td>現場の声が届き、決まりが守られやすい</td><td>推進役の時間と役割を決めないと、名前だけになる</td></tr>
+          </tbody></table></div>
+          <p>経済産業省とIPAの「サイバーセキュリティ体制構築・人材確保の手引き」第2.0版（経営ガイドラインの付録F）は、重要10項目の指示2（体制の構築）と指示3（資源の確保）を検討するときの参考として作られています。手引きは、通常の業務を行う人が、自分の業務に要るセキュリティの知識と技能を身につけることを<b>プラス・セキュリティ</b>と呼び、そのような人を別に確保するのではなく、今の業務の人が身につけることだとしています。表41-13の「各部署への分散」は、この考え方に近いものです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="authority" aria-labelledby="h-authority">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-authority">権限と報告の道筋</h2></div>
+        <div class="article-content">
+          <p>形を決めたら、誰がどの権限を持ち、誰に報告するかを、文書で決めます。NIST CSF 2.0も、セキュリティのリスク管理の役割、責任、権限を決め、伝え、理解され、実行されるようにすること（GV.RR-02）を挙げています。</p>
+          <p>責任者（CISOの役割を持つ人）の位置は、37.11で見た三つの点で確かめます。</p>
+          <ul class="dot-list">
+          <li><b>経営に直接話せるか</b>：社長に直接報告し、取締役会でも報告できる道筋がある</li>
+          <li><b>権限が文書で決まっているか</b>：戦略と基準の承認、例外の承認（32.9）、インシデントのときの決定（32.8）、予算の提案の権限</li>
+          <li><b>利害がぶつからないか</b>：自分で作った仕組みを、自分だけで良いと判断しない</li>
+          </ul>
+          <p>三つめの点では、37.10で学んだ<b>三つのライン</b>が役に立ちます。仕組みを作って動かす人（第1のライン）、リスクと決まりの面から支えて確かめる人（第2のライン）、独立した立場で保証する内部監査（第3のライン）を分けると、確かめる役割の独立性（40.6）を保てます。小さな会社では一人が二つのラインにまたがることもありますが、そのときは、判断を記録し、別の人が確かめる道を作ります。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>一番よく仕事をしている担当者を責任者にすれば、話が早く、決めるのも速い。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>仕組みを作って動かす人が、その良し悪しと、会社のリスクの受け入れまで一人で決めると、確かめる人がいなくなります。担当者には業務の止め方や予算を決める権限がないことも多く、受け入れの判断が抱え込みになりがちです（31.8）。動かす人と、確かめて決める人を分けます。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="outsource" aria-labelledby="h-outsource">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-outsource">外に頼む範囲と、社内に残す仕事</h2></div>
+        <div class="article-content">
+          <p>小さな会社では、外に頼む仕事が多くなります。37.12でまとめたように、外に頼める仕事は多いものの、<span class="marker">決めること、許すこと、会社の情報を渡すこと、成果物を読んで直すことは、会社に残ります</span>。IPAの「サイバーセキュリティ経営ガイドライン Ver 3.0実践のためのプラクティス集」第4版（2023年10月）も、委託すべき範囲をはっきりさせて管理する取り組みを、事例の一つに挙げています。</p>
+          <p>外に頼む範囲を決めるときは、次の点も確かめます。</p>
+          <ul class="dot-list">
+          <li><b>一つの相手に集まりすぎないか</b>：監視、助言、調査、訓練を同じ相手に頼むと、その相手が止まったときの影響が大きくなる（34.10、35.6）</li>
+          <li><b>確かめる相手が、確かめられる相手と別か</b>：内部監査を、相談先とは別の会社の監査人に頼んだように（33.11）、仕組みを動かす相手と確かめる相手を分ける</li>
+          <li><b>社内に、成果物を読める人がいるか</b>：報告書を読んで問いを立てる人がいないと、頼んだ仕事を直せない（第38章）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">情報セキュリティの体制と権限 第1版</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「動かす人と、確かめて決める人を分けてください」</p>
+          <p>担当者は、社長に、責任者の肩書きを受けない理由を説明しました。「私は、仕組みを作って動かす側です。自分の仕事の良し悪しと、部長の業務の止め方まで決める立場になると、確かめる人がいなくなります。動かす人と、確かめて決める人を分けてください」</p>
+          <p>社長、総務部長、担当者は、37.11の表37-21と、37.10の表37-19をもとに、表41-14の体制を決めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表41-14　あおば商事の情報セキュリティの体制と権限 第1版</caption>
+          <thead><tr><th scope="col">役割</th><th scope="col">人</th><th scope="col">主な権限と仕事</th><th scope="col">報告する先</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">最終の責任</th><td>社長</td><td>戦略と基本方針の承認、重いリスクの受け入れ（表31-22）、予算の決定</td><td>取締役会</td></tr>
+          <tr><th scope="row">責任者（CISO）</th><td>総務部長（兼任）。肩書きは情報セキュリティ責任者</td><td>戦略の持ち主、基準の承認、例外の承認（表32-21）、インシデントのときの決定（表32-18）、予算の提案。委員会の委員長</td><td>社長に直接。取締役会に半年ごと（41.10）</td></tr>
+          <tr><th scope="row">情報セキュリティ委員会</th><td>委員長は総務部長。各部長、営業所の所長1人、推進役の代表。事務局は担当者。相談先は助言の立場で出席</td><td>四半期ごとの見直しを委員会にする。リスク登録簿、経営の指標、例外、委託先、戦略の進み具合を確かめて決める</td><td>社長</td></tr>
+          <tr><th scope="row">実務の責任者</th><td>担当者</td><td>仕組みの設計と運用、委託先への依頼と成果物の確かめ、指標の集計、インシデントのときの技術の作業</td><td>総務部長</td></tr>
+          <tr><th scope="row">推進役</th><td>各部と二つの営業所に一人ずつ（36.7）</td><td>相談の窓口、朝礼の説明、端末の確認の持ち主など小さな持ち主の仕事（40.10）</td><td>担当者</td></tr>
+          <tr><th scope="row">外の支え</th><td>相談先、診断事業者、導入業者、制作会社</td><td>監視と夜間の隔離、助言、診断、機器とWebサイトの運用。範囲は委託先の台帳と取り決めで決める</td><td>担当者と総務部長</td></tr>
+          <tr><th scope="row">内部監査</th><td>相談先とは別の会社の監査人（主任）と経理部長（補助）</td><td>規程と仕組みが働いているかを独立して確かめる（33.11）</td><td>社長と監査役</td></tr>
+          </tbody></table></div>
+          <p>総務部長は、規程の持ち主で、いくつかのリスクの所有者でもあります。そのため、総務部長が自分で受け入れたリスクは、委員会で記録して社長が確かめること、総務部長が持つ規程は内部監査の範囲に入れることを、体制の文書に書き添えました。</p>
+          <p>あわせて、41.5の「担当者一人しかできない作業」を減らす仕事の持ち主を総務部長とし、委員会で四半期ごとに数を確かめることにしました。担当者が情報システムの仕事と兼ねていることが数を増やしていたため、情報システムの人を一人増やすことも決めました（41.7）。</p>
+          <p>社長は言いました。「肩書きを付ければリーダーになる、と思っていた。肩書きより先に、誰が何を決め、誰が確かめるかの表が要ったんだな」。社長は体制を承認し、次の取締役会で報告することにしました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>セキュリティの組織は、兼任の担当者、専任のチーム、委員会、外部の活用、各部署への分散を、規模と資源に合わせて組み合わせる</li>
+            <li>体制構築・人材確保の手引き 第2.0版は、通常の業務を行う人が自分の業務に要るセキュリティを身につけることをプラス・セキュリティと呼んでいる</li>
+            <li>責任者の位置は、経営に直接話せるか、権限が文書で決まっているか、利害がぶつからないかで確かめる。権限と報告の道筋を文書にする</li>
+            <li>三つのラインで、動かす人、支えて確かめる人、独立して保証する人を分けると、確かめる役割の独立性を保てる</li>
+            <li>外に頼める仕事は多いが、決めること、許すこと、情報を渡すこと、成果物を読んで直すことは社内に残る。一つの相手に役割が集まりすぎないようにする</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>情報セキュリティ委員会</dt><dd>部長たちが集まり、方針、リスク、例外、進み具合を話し合って決める場。報告を聞くだけの会にしない。</dd></div>
+            <div class="terms__item"><dt>プラス・セキュリティ</dt><dd>通常の業務を行う人が、自分の業務に要るセキュリティの知識と技能を身につけること。体制構築・人材確保の手引きの言葉。<span class="terms__ref">→ 41.7で詳しく</span></dd></div>
+            <div class="terms__item"><dt>報告の道筋<small>reporting line</small></dt><dd>誰に報告し、誰の判断を求めるかの道筋。責任者の話が途中で薄まらずに経営に届くかを左右する。<span class="terms__ref">→ 37.11を参照</span></dd></div>
+            <div class="terms__item"><dt>役割、責任、権限<small>NIST CSF 2.0 GV.RR-02</small></dt><dd>CSF 2.0の細分類の一つ。リスク管理の役割と権限を決め、伝え、理解され、実行されるようにすること。</dd></div>
+            <div class="terms__item"><dt>三つのライン<small>Three Lines Model</small></dt><dd>動かす人、支えて確かめる人、独立して保証する内部監査を分ける考え方。<span class="terms__ref">→ 37.10を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">表41-13の体制の形のうち、「部長がリスクの持ち主になれる」よいところがあるとされたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>兼任の担当者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>専任のチーム</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>委員会</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　委員会では、部署をまたぐ判断ができ、部長がリスクの持ち主として決める場になります。<a href="#shapes">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">外部の事業者に監視や助言を頼めば、何を決め、何を許すかも事業者に任せられる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　決めること、許すこと、会社の情報を渡すこと、成果物を読んで直すことは、外に頼んでも会社に残ります。<a href="#outsource">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">体制構築・人材確保の手引きで、通常の業務を行う人が自分の業務に要るセキュリティを身につけることを何と呼んでいますか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>プラス・セキュリティ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>三つのライン</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>報告の道筋</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　プラス・セキュリティは、別の人を確保するのではなく、今の業務の人が身につけることだとされています。<a href="#shapes">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">責任者の候補が、自分で設計して動かしている仕組みの良し悪しも、自分で判断することになりそうです。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>一番詳しいので、そのまま一人で判断してもらう</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>判断を記録し、委員会や内部監査など別の人が確かめる道を作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>確かめると時間がかかるので、判断の記録は残さない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　動かす人と確かめる人を分けられないときは、判断を記録し、別の人が確かめる道を作ります。<a href="#authority">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事の体制で、情報セキュリティ責任者（CISOの役割）を持つことになった人は誰ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>担当者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>相談先の担当者</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>総務部長</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　担当者は実務の責任者として動かす側に残り、総務部長が兼任で責任者になり、社長に直接報告します。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>CISOの置き方：<a href="ch37-11.html">37.11 CISO</a></li>
+              <li>三つのラインと独立性：<a href="ch37-10.html">37.10 GRC・監査担当者</a></li>
+              <li>役割の地図：<a href="ch37-12.html">37.12 セキュリティコンサルタント</a></li>
+            </ul>
+            <p>次の節では、体制で決めた「情報システムの人を一人増やす」を進めます。人を育てる、外に頼む、採用する、をどう選び、採用した人をどう育てるかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「サイバーセキュリティ体制構築・人材確保の手引き（第2.0版）」（経済産業省・IPA、2022年6月、サイバーセキュリティ経営ガイドラインの付録F）：重要10項目の指示2・指示3を検討するときの参考であること、プラス・セキュリティの定義と、別に人を確保する必要はないこと。経済産業省のWebサイトは確認時点で直接は開けなかったため、東京都「中小企業サイバーセキュリティ社内体制整備事業 フォローアップ」の解説（https://cybersecurity-taisaku.metro.tokyo.lg.jp/tip/security-ikusei/、2026年12月14日確認）と、37.1で参照した紹介で確かめた</li>
+            <li>「サイバーセキュリティ経営ガイドライン Ver 3.0実践のためのプラクティス集」第4版（IPA、2023年10月31日発行、https://www.ipa.go.jp/security/economics/csm-practice.html、最終更新日2025年12月3日、2026年12月14日確認）：プラクティス5-2「サイバーセキュリティ対策において委託すべき範囲の明確化とその管理」</li>
+            <li>「The NIST Cybersecurity Framework (CSF) 2.0」（NIST、CSWP 29、2024年2月26日）：GV.RR-02。細分類の文は「CSF Tools」（https://csf.tools/reference/nist-cybersecurity-framework/v2-0/gv/gv-rr/、2026年12月14日確認）で確かめた</li>
+            <li>表41-13、表41-14は、この資料で整理したものです。体制の形の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch41-05.html"><small>PREV</small>41.5 KPI・KRI</a>
+          <a class="next" href="ch41-07.html"><small>NEXT</small>41.7 人材の採用と育成</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

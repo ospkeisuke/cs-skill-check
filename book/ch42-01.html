@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42.1 AIがもたらす新しいリスク | 第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="AI、機械学習、生成AI、大規模言語モデル、AIエージェントの言葉の違いと、AIの五つの性質（もっともらしく誤る、指示とデータを分けられない、入れたものが残り広がる、本物らしいものを安く大量に作れる、道具を動かせる）が、これまでのリスクの起こり方をどう変えるかを学びます。使う、攻撃者が使う、狙われる、守りに使うの四つの面で章の全体を整理し、あおば商事が会社の中のAIの使い方を棚卸しする場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch42-index.html">第42章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch42-index.html">第42章 AIとセキュリティ</a></li>
+          <li aria-current="page">42.1 AIがもたらす新しいリスク</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第42章 AIとセキュリティ</span>
+          <span class="article-hero__no">SECTION 42.1</span>
+        </div>
+        <h1 class="article-hero__title">AIがもたらす新しいリスク</h1>
+        <p class="article-hero__lead">第10部では、これからのITセキュリティを学びます。最初の第42章はAIです。この節では、AIに関わる言葉を整理し、AIの性質が、これまで学んだリスクの起こり方をどう変えるのかを考えます。そのうえで、この章の12の節を四つの面に分けて見渡します。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#words">AIに関わる言葉</a></li>
+            <li><a href="#traits">AIの五つの性質と、変わるリスク</a></li>
+            <li><a href="#four">四つの面で見る</a></li>
+            <li><a href="#aoba">会社の中のAIを棚卸しする</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="words" aria-labelledby="h-words">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-words">AIに関わる言葉</h2></div>
+        <div class="article-content">
+          <p>AIは、Artificial Intelligence（人工知能）の略です。NISTのAIリスクマネジメントフレームワーク（AI RMF 1.0）は、AIシステムを、人が決めた目的に対して、予測、推奨、判断などの出力を作り、現実や仮想の環境に影響を与える機械の仕組みとして説明しています。この章では、AIを特別な魔法ではなく、<span class="marker">入力を受け取り、学んだ傾向から出力を作り、その出力がほかの仕組みや人の行動につながるシステム</span>として扱います。</p>
+          <p>AIに関わる言葉は、範囲の広いものから狭いものへ、表42-1のように重なっています。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-1　AIに関わる言葉</caption>
+          <thead><tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col">これまでの章の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">AI</th><td>予測、推奨、判断、文章や画像の作成などを行う機械の仕組みの総称</td><td>この章の全体</td></tr>
+          <tr><th scope="row">機械学習</th><td>データから傾向を学び、新しい入力に対して予測や分類をする方法。AIの多くはこの方法で作られる</td><td>迷惑メールの判定、DLPの文書の種類の推定（19.5）、EPSS（13.10）</td></tr>
+          <tr><th scope="row">生成AI</th><td>文章、画像、音声、動画、コードなどを作り出すAI（7.10）</td><td>詐欺の文面や偽の映像（7.10）、AIが書いたコード（20.9）</td></tr>
+          <tr><th scope="row">大規模言語モデル（LLM）</th><td>Large Language Model。大量の文章から学び、続きの言葉を予測して文章を作るモデル。文章の生成AIの中心</td><td>文章の作成や要約に使う生成AIのサービス（32.5）</td></tr>
+          <tr><th scope="row">AIエージェント</th><td>AIが目的に向けて手順を考え、検索、メールの送信、ファイルの操作などの道具を自分で使って作業を進める仕組み</td><td>この章の42.6、42.10</td></tr>
+          </tbody></table></div>
+          <p>AIの仕組みは、作る人、提供する人、使う人によって守る範囲が変わります。総務省と経済産業省の「AI事業者ガイドライン」（第1.2版、2026年3月）は、AIに関わる事業者を、<strong>AI開発者</strong>、<strong>AI提供者</strong>、<strong>AI利用者</strong>の三つの立場に分けています。同じ会社でも、業務でAIのサービスを使うときは利用者、自社のWebサイトにAIの機能を組み込んで取引先に使わせるときは提供者の立場に立ちます。立場によって、確かめることと説明する相手が変わります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="traits" aria-labelledby="h-traits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-traits">AIの五つの性質と、変わるリスク</h2></div>
+        <div class="article-content">
+          <p>AIのリスクの多くは、まったく新しい種類のものというより、これまで学んだリスクの起こり方を、AIの性質が変えるものです。この章では、AIの性質を五つにまとめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-2　AIの五つの性質と、変わるリスク</caption>
+          <thead><tr><th scope="col">性質</th><th scope="col">どういうことか</th><th scope="col">変わるリスク</th><th scope="col">主な節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">もっともらしく誤る</th><td>出力は学んだ傾向からの予測で、事実を確かめていない。誤っていても、自然で自信のある文章になる</td><td>誤った答えや存在しない部品を、確かめずに使う。人が確かめる力が落ちる</td><td>42.9、42.12</td></tr>
+          <tr><th scope="row">指示とデータを分けられない</th><td>利用者の指示も、読ませた文書やWebページの中身も、同じ文字の並びとして受け取る</td><td>読ませた文書の中に書かれた指示に従ってしまう（プロンプトインジェクション）</td><td>42.3</td></tr>
+          <tr><th scope="row">入れたものが残り、広がる</th><td>入力や学習に使ったデータが、事業者の保存、学習、ほかの人への答えに残ることがある</td><td>入力した情報の漏えい、消したいデータが消せない、権利の問題</td><td>42.2、42.7</td></tr>
+          <tr><th scope="row">本物らしいものを、安く大量に作れる</th><td>自然な文章、声、顔、Webページを、短い時間と少ない費用で作れる</td><td>フィッシングとなりすましの見分けにくさと量の増加</td><td>42.4、42.5</td></tr>
+          <tr><th scope="row">道具を動かせる</th><td>AIエージェントは、与えられた権限で検索、送信、操作を行う</td><td>AIの誤りやだまされた結果が、人の確認なしに実際の操作になる</td><td>42.6、42.10</td></tr>
+          </tbody></table></div>
+          <p>五つの性質は、これまでの章の守りの考え方とつながっています。指示とデータを分けられない性質は、SQLインジェクション（12.3）と同じ「渡した先で、値が命令として働く」問題に似ています。入れたものが残る性質は、データの分類と権限（19.1、19.4）の問題です。本物らしいものを作れる性質は、「届いた連絡の中の道を使わず、別の経路で確かめる」（7.2、7.10）で備えます。道具を動かせる性質は、最小権限（14.7、17.5）の問題です。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>AIのリスクは新しいものばかりなので、これまでのセキュリティの知識は役に立たない。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>AIに特有の弱点もありますが、多くは、データの分類と権限、信頼境界、別の経路での確認、委託先の評価、最小権限、記録といった、これまでの守りをAIに当て直すことで扱えます。新しいのは、AIの性質によって、どこに当て直すかが変わることです。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="four" aria-labelledby="h-four">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-four">四つの面で見る</h2></div>
+        <div class="article-content">
+          <p>AIとセキュリティの関係は、AIを誰が、何のために使うかで、四つの面に分けると整理しやすくなります。</p>
+          <figure class="figure">
+          <figcaption><span>図42-1</span>AIとセキュリティの四つの面</figcaption>
+          <div class="layers">
+          <div class="layer" style="--lv:7"><b>守りに使う</b><span>脅威の検知、知らせの要約、セキュリティ業務の自動化にAIを使う。誤りと任せすぎに備える（42.9、42.10）</span></div>
+          <div class="layer" style="--lv:6"><b>AIが狙われる</b><span>会社が使うAIや、会社が提供するAIの機能そのものが、だまされ、汚され、使いすぎられる（42.3、42.6）</span></div>
+          <div class="layer" style="--lv:5"><b>攻撃者が使う</b><span>攻撃者がAIで、本物らしいフィッシングやなりすましを、速く大量に作る（42.4、42.5）</span></div>
+          <div class="layer" style="--lv:4"><b>業務で使う</b><span>社員がAIのサービスに情報を入れ、出力を業務に使う。漏えい、誤り、権利に備える（42.2、42.7、42.8）</span></div>
+          </div>
+          <p class="figure__note">四つの面の守りは、どれもAI利用ガイドライン（42.11）と、人による最終判断（42.12）で束ねます。四つの面の分け方は、この資料での整理です。</p>
+          </figure>
+          <p>AIのリスクは、公的な機関も重く見ています。IPAの「情報セキュリティ10大脅威 2026」では、組織向けの3位に「AIの利用をめぐるサイバーリスク」が初めて選ばれました。また、国家サイバー統括室と関係省庁は、2026年5月に重要インフラ事業者などへの注意喚起を出し、AIの悪用で攻撃が速く大規模になるおそれと、AIで脆弱性の発見から悪用までの時間が非常に短くなるおそれを示しました。そのうえで、更新の適用、アクセス制御、構成の管理、記録の監視などの基本の対策を確実に行うことと、AIを守りに生かすことの両方を求めています。</p>
+          <p>注意喚起の対象は重要インフラ事業者などですが、示された考え方は、あおば商事のような会社にも当てはまります。AIの時代でも、守りの土台はこれまでの章で作った基本の対策です。脆弱性の発見と悪用が速くなることへの備えは、13.10の優先順位の決まりと13.9の更新の取り決めが土台になります。攻撃の自動化そのものは、第44章で扱います。</p>
+          <div class="box box--point"><div class="box__tab">POINT<span class="ja">要点</span></div><div class="box__body">
+          <p>AIの話題は、「AIは危ないから使わない」と「AIに任せれば守れる」の両極端に振れがちです。四つの面に分けると、どの面のどのリスクに、どの守りを当てるかを、一つずつ決められます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">会社の中のAIを棚卸しする</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「AIは、まだ使っていないはずだ」</p>
+          <p>情報セキュリティ委員会で、R-13（社員が取引先の情報を生成AIのサービスに入力し、意図しない範囲に保存・利用される）を取り上げる前に、担当者は、会社の中でAIがどこで使われているかを書き出すことにしました。社長は「うちはまだ、AIは使っていないはずだ」と言いました。</p>
+          <p>担当者は、相談の窓口（36.7）に届いた生成AIの相談、DNSフィルタリングの記録（15.7）で見た生成AIのサービスへの接続の件数（社員ごとには見ない。32.4の調べる範囲による）、委託先の提案、契約しているサービスの機能の説明を集めました。書き出すと、表42-3のようになりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-3　あおば商事で見つかったAIの使い方（要約）</caption>
+          <thead><tr><th scope="col">AIの使い方</th><th scope="col">面</th><th scope="col">あおば商事の立場</th><th scope="col">今の状態</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">メールの迷惑メールの判定、EDRの振る舞いの検知</th><td>守りに使う</td><td>利用者</td><td>すでに使っている（気付いていなかった）</td></tr>
+          <tr><th scope="row">社員の私用のアカウントの生成AIのサービス</th><td>業務で使う</td><td>利用者</td><td>暫定の決まり（32.5）では公開の情報だけ。毎日、接続がある</td></tr>
+          <tr><th scope="row">メールサービスのAIのアシスタント</th><td>業務で使う</td><td>利用者</td><td>営業部が希望。権限の見直しを待って未導入（19.4）</td></tr>
+          <tr><th scope="row">マイページのAIのチャット</th><td>AIが狙われる</td><td>提供者</td><td>制作会社が次の改修で提案</td></tr>
+          <tr><th scope="row">監視の知らせのAIによる要約</th><td>守りに使う</td><td>利用者（委託先が使う）</td><td>相談先のセキュリティ会社が提案</td></tr>
+          <tr><th scope="row">制作会社の開発者のAIの道具</th><td>業務で使う</td><td>利用者（委託先が使う）</td><td>本物のデータを入力しない取り決めあり（20.9）</td></tr>
+          </tbody></table></div>
+          <p>社長は表を見て言いました。「使っていないと思っていたのは、会社として認めたものがないというだけだったのか」。担当者は、R-13のほかに、会社が提供する側に立つマイページのAIのチャットのリスクを、R-14の候補として登録簿に加えることにしました。所有者の候補は、マイページを持つ営業部長です。</p>
+          <p>委員会の後、社長はこう言いました。「他社はもう使っている。うちも全部使えるようにしよう。危ないことは、AIのセキュリティ製品が見つけてくれるのだろう」。経理部長は反対しました。「AIは危ないから、全部禁止のままがいい」。担当者は、どちらの答えも出さず、表42-3の行ごとに、この章の方法で決めていくことを提案しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>AIは、入力を受け取り、学んだ傾向から出力を作り、その出力がほかの仕組みや人の行動につながるシステム。機械学習、生成AI、大規模言語モデル、AIエージェントの言葉は、範囲が重なっている</li>
+            <li>AI事業者ガイドラインは、AI開発者、AI提供者、AI利用者の三つの立場に分ける。同じ会社でも、使うときと提供するときで立場が変わる</li>
+            <li>AIの五つの性質（もっともらしく誤る、指示とデータを分けられない、入れたものが残り広がる、本物らしいものを安く大量に作れる、道具を動かせる）が、これまでのリスクの起こり方を変える</li>
+            <li>AIとセキュリティの関係は、業務で使う、攻撃者が使う、AIが狙われる、守りに使う、の四つの面で整理できる</li>
+            <li>守りの土台は、AIの時代でも基本の対策。これまでの守りを、AIの性質に合わせて当て直す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>大規模言語モデル<small>Large Language Model：LLM</small></dt><dd>大量の文章から学び、続きの言葉を予測して文章を作るモデル。文章の生成AIの中心。<span class="terms__ref">→ 42.3で詳しく</span></dd></div>
+            <div class="terms__item"><dt>AIエージェント<small>AI agent</small></dt><dd>AIが目的に向けて手順を考え、検索や送信などの道具を自分で使って作業を進める仕組み。<span class="terms__ref">→ 42.6、42.10で詳しく</span></dd></div>
+            <div class="terms__item"><dt>AI利用者・AI提供者<small>AI user / AI provider</small></dt><dd>AI事業者ガイドラインの立場の分け方。業務でAIを使う側と、AIの機能を組み込んで提供する側。<span class="terms__ref">→ 42.8で詳しく</span></dd></div>
+            <div class="terms__item"><dt>AIの五つの性質</dt><dd>もっともらしく誤る、指示とデータを分けられない、入れたものが残り広がる、本物らしいものを安く大量に作れる、道具を動かせる。この資料での整理。</dd></div>
+            <div class="terms__item"><dt>AIとセキュリティの四つの面</dt><dd>業務で使う、攻撃者が使う、AIが狙われる、守りに使う。この資料での整理。<span class="terms__ref">→ 42.12で振り返る</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AIエージェントの説明として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>画像だけを作り出すAI</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>AIが目的に向けて手順を考え、検索や送信などの道具を自分で使って作業を進める仕組み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>迷惑メールを判定するためだけに作られた機械学習の仕組み</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　AIエージェントは、与えられた道具と権限を使って、自分で作業を進めます。そのため、権限の大きさがリスクに直結します。<a href="#words">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">AIのリスクはまったく新しい種類のものばかりなので、これまでのセキュリティの守りの考え方は当てはまらない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　多くは、データの分類と権限、信頼境界、別の経路での確認、最小権限などの、これまでの守りをAIに当て直して扱えます。<a href="#traits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次のAIの性質と、変わるリスクの組み合わせとして、適切なものはどれですか。<br>① 指示とデータを分けられない　② 本物らしいものを安く大量に作れる　③ 道具を動かせる</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>① なりすましの見分けにくさ　② 誤った操作の実行　③ 読ませた文書の中の指示に従う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>① 誤った操作の実行　② 読ませた文書の中の指示に従う　③ なりすましの見分けにくさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>① 読ませた文書の中の指示に従う　② なりすましの見分けにくさ　③ 人の確認なしの誤った操作</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　指示とデータを分けられない性質はプロンプトインジェクションに、本物らしいものを作れる性質はフィッシングとなりすましに、道具を動かせる性質は確認なしの操作につながります。<a href="#traits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">会社の業務でAIのサービスを使うだけでなく、自社のWebサイトにAIの機能を組み込んで取引先に使わせるとき、AI事業者ガイドラインの立場として当てはまるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>AI提供者の立場にも立つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>AI開発者の立場だけに立つ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>どの立場にも当たらない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　AIの機能を組み込んで他者に使わせるときは、提供者の立場に立ち、確かめることと説明する相手が変わります。<a href="#words">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が会社の中のAIの使い方を書き出したとき、わかったこととして正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>AIはどこにも使われていなかった</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員の生成AIの利用は、すべて会社が認めたサービスで行われていた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>迷惑メールの判定やEDRなど、気付かないうちにすでに使っていたAIがあった</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　迷惑メールの判定やEDRの振る舞いの検知は、すでに使っていました。「使っていない」は「会社として認めたものがない」という意味でした。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ディープフェイクの基本：<a href="ch07-10.html">7.10 ディープフェイクへの備え</a></li>
+              <li>生成AIのサービスの暫定の決まり：<a href="ch32-05.html">32.5 クラウド利用規程</a></li>
+              <li>リスク登録簿とR-13：<a href="ch31-10.html">31.10 継続的なリスク評価</a></li>
+              <li>攻撃の自動化：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>次の節では、四つの面のうち「業務で使う」のいちばん身近なリスクである、生成AIに入力した情報の行き先と漏えいを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Artificial Intelligence Risk Management Framework (AI RMF 1.0)」（NIST、NIST AI 100-1、2023年1月、https://www.nist.gov/itl/ai-risk-management-framework）：AIシステムの説明、四つの機能（Govern、Map、Measure、Manage）。確認時点で、初めての改訂の案が2026年12月に公開され、意見を募集している</li>
+            <li>「AI事業者ガイドライン」（総務省・経済産業省、第1.2版、2026年3月31日、https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html）：AI開発者、AI提供者、AI利用者の三つの立場</li>
+            <li>「情報セキュリティ10大脅威 2026」（IPA、2026年1月29日公開・5月21日更新、https://www.ipa.go.jp/security/10threats/10threats2026.html）：組織向けの3位「AIの利用をめぐるサイバーリスク」が初めて選ばれたこと</li>
+            <li>「AI性能の高度化を踏まえたサイバーセキュリティ対策の強化について（重要インフラ事業者等に対する注意喚起）」（内閣官房国家サイバー統括室ほか、2026年5月18日、https://www.cyber.go.jp/pdf/press/20260518_AI_CS_Critical_Infrastructure.pdf）：AIの悪用による攻撃の高速化と大規模化のおそれ、脆弱性の発見から悪用までの時間の短縮、基本の対策の確実な実施とAIの守りへの活用</li>
+            <li>表42-1〜表42-3と図42-1は、この資料で整理したものです。AIの五つの性質、四つの面の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-index.html"><small>PREV</small>第42章 AIとセキュリティ</a>
+          <a class="next" href="ch42-02.html"><small>NEXT</small>42.2 生成AIからの情報漏えい</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

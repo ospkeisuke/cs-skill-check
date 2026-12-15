@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="パソコンやサーバーではない、つながる機器と工場・設備の制御システムのセキュリティを、IoT機器の特徴、制御システムの部品と階層、ITとOTの違い、更新できない機器、初期パスワード、ネットワーク分離と遠隔保守、資産の可視化、サプライチェーン、安全性と可用性の優先、IoT・OTのインシデント対応の順に学びます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="index.html#about">この資料について</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ch-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在位置">
+          <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+            <li aria-current="page">第43章</li>
+          </ol>
+        </nav>
+        <div class="ch-hero__meta" style="margin-top:32px">
+          <span class="part-label">第10部 これからのITセキュリティ</span>
+          <span class="ch-hero__chapter">CHAPTER 43</span>
+        </div>
+        <h1 class="ch-hero__title">IoT・OT・制御システムのセキュリティ</h1>
+        <p class="ch-hero__lead">これまでの章では、主にパソコン、サーバー、クラウド、Webアプリを守る方法を学びました。しかし会社の中には、防犯カメラの録画機や複合機のような「つながる機器」と、倉庫や工場で物を動かす機械があります。この章では、こうしたIoT機器と、工場や設備を動かすOT（制御システム）を守る方法を学びます。ITの守りをそのまま当てるのではなく、物を動かし人の安全に関わること、長く使い更新しにくいこと、作り手や保守の業者と一緒に守ることの三つの違いを前提に考えます。これまでの章で「第43章で学ぶ」とした、IoT機器の守り方、更新できない機器、工場や設備のネットワークの分離と倒し方、IoT機器の診断、機器の作り手との関わり、設備の事業継続、OTの成熟度も、ここで扱います。</p>
+      </div>
+    </section>
+
+    <section class="ch-intro" aria-labelledby="intro-title">
+      <div class="container ch-intro__grid">
+        <div class="panel panel--tint scene">
+          <h2 class="panel__title" id="intro-title"><span class="en">INTRO</span>「パソコンではないから、狙われない」</h2>
+          <p>42.12で社長が話したとおり、次の四半期の情報セキュリティ委員会では、パソコンやサーバーではない機器が議題になりました。営業所の防犯カメラの録画機は、更新の提供が終わったまま、入れ替えの予定の日が延びていました（R-09、31.7）。担当者が営業所の倉庫を見に行くと、3年前に入れた梱包と出荷ラベルの機械に、メーカーが遠隔保守のために付けた携帯回線の小さなルーターがあり、誰も一覧に載せていませんでした。</p>
+          <p>もう一つの議題は、取引先の自動車部品の会社からの質問票でした。あおば商事は、この会社に、製造装置メーカーの画像の検査装置を販売し、生産ラインに据え付ける話を進めています。質問票には、「納入する設備の初期パスワード、更新の提供期間、遠隔保守の方法」「工場に持ち込むパソコンとUSBメモリの扱い」などの問いが並んでいました。</p>
+          <p>社長は言いました。「倉庫の機械も録画機も、パソコンではないし、社内のネットワークにもつないでいないのだから、狙われることはないだろう。保守は業者に任せてある。取引先の工場のことは、うちのパソコンと同じように、すぐ更新して、怪しければすぐ止める、と答えておけばいい」。</p>
+          <p>担当者は、すぐには答えを書けませんでした。倉庫の機械が本当にどこにもつながっていないのか、取引先の工場で「すぐ止める」ことが正しいのかを、確かめたことがなかったからです。</p>
+          <p class="question"><small>この章の問い</small>パソコンやサーバーではない、つながる機器や工場の設備は、何が違い、どこから狙われるのでしょうか。止められない設備、更新できない機器、人の安全に関わる仕組みは、ITと同じ守り方で守れるのでしょうか。</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title"><span class="en">GOAL</span>この章で学ぶこと</h2>
+          <ul class="check-list">
+            <li>IoT機器の特徴と、工場や設備の制御システムの部品と階層を説明し、ITとOTで守る優先と進め方がどう違うかを説明できる</li>
+            <li>更新できない機器と初期パスワードの問題に、区画、届く道、補う守り、交換の計画、法令と制度の要求で備えられる</li>
+            <li>OTのネットワークを区画と決めた通り道で分け、遠隔保守の入口を会社が管理する形にする考え方を説明できる</li>
+            <li>IoT・OTの機器を、止めずに見つけて台帳にし、作り手、販売と保守の業者、取引先とのつながりを調達と契約で確かめられる</li>
+            <li>人の安全と止めない仕組みを優先した止め方と、IoT・OTのインシデントの初動と復旧を、手作業への切り替えと控えを使って計画できる</li>
+          </ul>
+          <div class="prereq">
+            <b>前提となる章と節</b>
+            <ul>
+              <li><a href="ch09-05.html">第9章 9.5 サプライチェーン攻撃</a></li>
+              <li><a href="ch10-07.html">第10章 10.7 ボットネット</a></li>
+              <li><a href="ch13-03.html">第13章 13.3 設定ミス</a></li>
+              <li><a href="ch13-09.html">第13章 13.9 パッチ管理</a></li>
+              <li><a href="ch15-01.html">第15章 15.1 ネットワーク分離</a></li>
+              <li><a href="ch15-09.html">第15章 15.9 NAC</a></li>
+              <li><a href="ch22-07.html">第22章 22.7 フェイルセーフ設計</a></li>
+              <li><a href="ch24-05.html">第24章 24.5 封じ込め</a></li>
+              <li><a href="ch28-04.html">第28章 28.4 ポートとサービスの確認</a></li>
+              <li><a href="ch31-07.html">第31章 31.7 残余リスク</a></li>
+              <li><a href="ch34-06.html">第34章 34.6 ソフトウェアサプライチェーン</a></li>
+              <li><a href="ch42-10.html">第42章 42.10 セキュリティ業務の自動化</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lessons-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="en">LESSONS</span>
+          <h2 id="lessons-title">この章の節</h2>
+        </div>
+        <ol class="lesson-list">
+          <li><a class="lesson" href="ch43-01.html"><span class="lesson__no">01</span><span><span class="lesson__title">IoT機器の特徴</span><span class="lesson__desc">会社の中のつながる機器の例と、数が多い・長く使う・見えにくい・持ち主がはっきりしないなどの特徴を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-02.html"><span class="lesson__no">02</span><span><span class="lesson__title">工場・設備・制御システム</span><span class="lesson__desc">PLC、HMI、SCADAなどの部品と、工場の階層の考え方、制御システムが狙われた例を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-03.html"><span class="lesson__no">03</span><span><span class="lesson__title">ITとOTの違い</span><span class="lesson__desc">守る優先、使う年数、更新の進め方、通信の方式の違いと、IoT・OTの三つの違いを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-04.html"><span class="lesson__no">04</span><span><span class="lesson__title">更新できない機器のリスク</span><span class="lesson__desc">更新できない理由ごとの考え方と、補う守り、例外としての扱い、交換の計画を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-05.html"><span class="lesson__no">05</span><span><span class="lesson__title">初期パスワードの問題</span><span class="lesson__desc">共通の初期パスワードと変えられない保守用の認証情報の問題、法令の技術基準、機器を入れたときの手順を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-06.html"><span class="lesson__no">06</span><span><span class="lesson__title">ネットワーク分離</span><span class="lesson__desc">ゾーンとコンジット、ITとOTの間の中継の区画、物理的な分離の限界、遠隔保守の入口の決まりを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-07.html"><span class="lesson__no">07</span><span><span class="lesson__title">資産の可視化</span><span class="lesson__desc">台帳に書く項目と、止めずに機器を見つける方法、台帳を古くしない仕組みを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-08.html"><span class="lesson__no">08</span><span><span class="lesson__title">サプライチェーンリスク</span><span class="lesson__desc">作り手、組み込みの部品、販売と保守の業者、取引先のつながりと、調達で確かめることを学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-09.html"><span class="lesson__no">09</span><span><span class="lesson__title">安全性と可用性の優先</span><span class="lesson__desc">人の安全を最初に置く理由、安全計装と倒し方、ITの守りをOTに当てるときの注意を学びます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson" href="ch43-10.html"><span class="lesson__no">10</span><span><span class="lesson__title">IoT・OTインシデント対応</span><span class="lesson__desc">ITとの違い、安全を先にした初動、控えからの復旧、訓練と成熟度を学び、章を振り返ります。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+          <li><a class="lesson lesson--summary" href="ch43-summary.html"><span class="lesson__no">END</span><span><span class="lesson__title">章末：まとめ・重要用語・確認問題・実践課題</span><span class="lesson__desc">第43章の内容を振り返り、確認問題と実践課題で理解を確かめます。</span></span><span class="lesson__state badge badge--open">公開中</span></a></li>
+        </ol>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-summary.html"><small>PREV</small>第42章 章末</a>
+          <a class="next" href="ch43-01.html"><small>NEXT</small>43.1 IoT機器の特徴</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

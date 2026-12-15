@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44.4 自動運転と組み込みシステム | 第44章 新しい技術と将来の脅威 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="製品の中に組み込まれたコンピューター（組み込みシステム）の特徴と、つながる車・自動運転の入口と影響を学びます。国連の規則UN-R155・R156と国内の基準、ソフトウェアの更新の許可制度、ISO/SAE 21434など作り手に求める決まりと、信頼の土台（安全な起動、署名された更新、TEE、セキュアエレメント）を確かめ、あおば商事が社用車の入れ替えで決まりを作る場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch44-index.html">第44章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch44-index.html">第44章 新しい技術と将来の脅威</a></li>
+          <li aria-current="page">44.4 自動運転と組み込みシステム</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第44章 新しい技術と将来の脅威</span>
+          <span class="article-hero__no">SECTION 44.4</span>
+        </div>
+        <h1 class="article-hero__title">自動運転と組み込みシステム</h1>
+        <p class="article-hero__lead">44.3では、つながる範囲が広がり、計算する場所が現場に散らばることを学びました。この節では、物を動かす仕組みの代表として、自動運転と、製品の中に組み込まれたコンピューターを学びます。利用者が中を直せない機器を、作り手への決まりと、使う側の管理で守る考え方を確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#embedded">組み込みシステムとは</a></li>
+            <li><a href="#car">つながる車と自動運転</a></li>
+            <li><a href="#rules">作り手に求める決まり</a></li>
+            <li><a href="#trust">組み込みの信頼の土台</a></li>
+            <li><a href="#aoba">社用車の入れ替え</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="embedded" aria-labelledby="h-embedded">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-embedded">組み込みシステムとは</h2></div>
+        <div class="article-content">
+          <p><strong>組み込みシステム</strong>は、製品の中に組み込まれ、決まった役目を果たすコンピューターです。車、検査装置、家電、医療機器、複合機の中にあり、利用者からは見えないことがほとんどです。43.1で学んだIoT機器も、組み込みシステムの一つです。</p>
+          <p>組み込みシステムには、パソコンやサーバーとは違う特徴があります。</p>
+          <ul class="dot-list">
+          <li><b>計算の力と記憶の量が限られる</b>：守りの仕組みを後から足しにくい</li>
+          <li><b>長く使われる</b>：製品と同じ年数、10年以上使われることがある（43.4）</li>
+          <li><b>利用者が中を直せない</b>：設定や更新の多くは作り手が行う</li>
+          <li><b>物の動きに関わる</b>：誤った動きが、けがや事故につながることがある（43.9）</li>
+          <li><b>多くの作り手の部品でできている</b>：部品の脆弱性が、多くの製品に広がる（43.8）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="car" aria-labelledby="h-car">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-car">つながる車と自動運転</h2></div>
+        <div class="article-content">
+          <p>今の車には、エンジン、ブレーキ、ハンドル、ドアの鍵、カーナビなどを制御する多くのコンピューター（電子制御装置）があり、車の中のネットワークでつながっています。そのうえ、多くの車が、携帯回線で作り手のクラウドとつながり、スマートフォンのアプリで鍵を開けたり、位置を確かめたりできるようになっています。</p>
+          <p>自動運転も進んでいます。国土交通省は2020年11月に、自動運行装置を備えた車（レベル3）に世界で初めて型式指定を行いました。2023年4月1日に施行された改正道路交通法では、特定の条件の下で運転者がいない自動運転（レベル4）が「特定自動運行」として定められ、都道府県公安委員会の許可制になりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-9　つながる車の主な入口と、狙われたときの影響</caption>
+          <thead><tr><th scope="col">入口</th><th scope="col">例</th><th scope="col">影響の例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">携帯回線と作り手のクラウド</th><td>遠くからの更新、位置の確認、遠隔の操作</td><td>多くの車に同時に影響が及ぶおそれ</td></tr>
+          <tr><th scope="row">スマートフォンのアプリ</th><td>鍵の開け閉め、エアコンの操作、位置の表示</td><td>アカウントの乗っ取りで、車の位置が知られたり、鍵を操作されたりする</td></tr>
+          <tr><th scope="row">近い距離の無線</th><td>Bluetooth、スマートキー、タイヤの空気圧の通信</td><td>近くにいる人からの不正な操作や、なりすまし</td></tr>
+          <tr><th scope="row">差し込み口と媒体</th><td>故障を調べる診断の差し込み口、USB、充電の口</td><td>不正な機器をつながれ、車の中のネットワークに届く</td></tr>
+          <tr><th scope="row">センサー</th><td>カメラ、レーダー、位置の信号</td><td>周りの状況を誤って認識させられる</td></tr>
+          </tbody></table></div>
+          <p>車のセキュリティでは、情報の漏えいより先に、<span class="marker">人の安全と、多くの車に同時に影響が及ぶこと</span>を考えます。43.3で学んだOTの守る優先の考え方が、ここでも当てはまります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules" aria-labelledby="h-rules">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-rules">作り手に求める決まり</h2></div>
+        <div class="article-content">
+          <p>車の利用者は、車の中のコンピューターを自分で直せません。そこで、作り手に守りの仕組みを求める決まりが作られています。</p>
+          <p>国連の自動車基準調和世界フォーラム（WP29）は、サイバーセキュリティの仕組みに関する協定規則（第155号、UN-R155）と、ソフトウェアの更新の仕組みに関する協定規則（第156号、UN-R156）を採択しました。国土交通省は2020年12月にこれらを国内の保安基準に取り入れ、それまで自動運行装置を備えた車に当てていたサイバーセキュリティとソフトウェアの更新の基準を、ほかの車にも当てることにしました。作り手は、車の開発から使われている間まで、脅威と脆弱性を見張って対応する仕組みを持つことが求められます。</p>
+          <p>また、通信を使って使用中の車のソフトウェアを更新し、性能を変えたり機能を加えたりすることについて、国土交通省は2020年11月から、自動車の特定改造等の許可制度を始めました。許可を受ける者には、適切な更新とサイバーセキュリティを確保する業務の管理の能力、更新の記録と保管、更新した車の脅威と脆弱性の見張りと対応、利用者への情報の提供などが求められます。</p>
+          <p>作り手と部品の作り手が開発の中で使う国際規格として、ISO/SAE 21434（車のサイバーセキュリティのエンジニアリング）があります。43.8で学んだ、買う側が作り手に求めることと同じ考え方を、法令と規格で業界全体に求めている形です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="trust" aria-labelledby="h-trust">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-trust">組み込みの信頼の土台</h2></div>
+        <div class="article-content">
+          <p>中を直せない機器では、<span class="marker">最初から正しいソフトウェアだけが動くこと、更新が本物であることを、機器の中の仕組みで確かめる</span>ことが守りの中心になります。表44-10は、その代表的な仕組みです。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-10　組み込みシステムの信頼の土台になる仕組み</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">守るもの</th><th scope="col">限界</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">信頼の起点（ルート・オブ・トラスト）</th><td>書き換えられない場所に置いた、確かめの出発点になる鍵とプログラム</td><td>起点の鍵が漏れたり弱くなったりすると、その先の確かめがすべて弱くなる</td></tr>
+          <tr><th scope="row">安全な起動（セキュアブート）</th><td>起動のたびに、署名を確かめ、正しいソフトウェアだけを動かす（10.8、14.6）</td><td>起動の後に入り込む攻撃は防げない</td></tr>
+          <tr><th scope="row">署名された更新</th><td>作り手が署名した更新だけを受け入れる（21.9）。古い版に戻されることを防ぐ</td><td>作り手の署名の鍵の管理に支えられる</td></tr>
+          <tr><th scope="row">TEE（Trusted Execution Environment）</th><td>CPUなどの中に作られた、外から中身をのぞけない隔離された実行の場所で、鍵や大事な処理を守る（19.3）</td><td>TEEの中のプログラムの不備や、ハードウェアへの特殊な攻撃は残る</td></tr>
+          <tr><th scope="row">セキュアエレメント</th><td>鍵を保管し、外に出さずに署名や暗号の計算をする専用の部品</td><td>部品を選んで組み込むのは作り手</td></tr>
+          <tr><th scope="row">遠隔証明</th><td>機器が、正しいソフトウェアで動いていることを、遠くの相手に証明する（44.3）</td><td>確かめる側が結果を見て判断する仕組みが要る</td></tr>
+          </tbody></table></div>
+          <p>長く使う機器では、ここでも時間が問題になります。更新の署名を確かめる鍵が、機器の使われる年数の間に古い方式になると、偽の更新を見分けられなくなるおそれがあります。英国NCSCは、長く使うハードウェアの信頼の起点の移行を、耐量子暗号への移行の計画に含めるよう求めています（44.2）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">社用車の入れ替え</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「車も、更新と登録を管理する機器なのか」</p>
+          <p>総務部長は、リースの期間が終わる営業の社用車を、つながる車に入れ替えることにしました。スマートフォンのアプリで鍵の開け閉めと車の位置の確認ができ、作り手から通信でソフトウェアの更新が届く車です。43.7で台帳に載せた通信型のドライブレコーダーも、車に付いた機能に置き換わります。</p>
+          <p>担当者は、営業部長と総務部長と一緒に、車を「機器の台帳に載る機器」として扱い、表44-11の決まりを作りました。社員の位置がわかる情報を扱うため、総務部長は、目的と見られる人を社員に説明する文書を作りました（14.11の考え方）。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-11　つながる社用車の決まり（要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">アカウント</th><td>作り手のアプリのアカウントは、社員の私用のアカウントではなく、会社のアカウントで登録する。管理者は総務部長と担当者の2人で、多要素認証を使う</td></tr>
+          <tr><th scope="row">鍵を使える人</th><td>アプリで鍵を使えるのは、その日の利用の予約をした社員の会社のスマートフォンだけ。退職と異動の一覧（17.11）に「社用車のアプリの登録を外す」を加える</td></tr>
+          <tr><th scope="row">更新</th><td>作り手から更新の知らせが届いたら、総務部長が内容を確かめ、走行の予定のない時間に当てる。当てた日を台帳に書く</td></tr>
+          <tr><th scope="row">位置の情報</th><td>見られるのは総務部長と、事故や盗難のときの担当者だけ。目的は車の管理と安全に限り、社員の行動の評価に使わない。保管の期間を決める</td></tr>
+          <tr><th scope="row">私物の機器</th><td>私物のスマートフォンを、車のBluetoothに登録しない。車の差し込み口に、会社が認めていない機器をつながない</td></tr>
+          <tr><th scope="row">返すとき</th><td>リースの終わりには、車の中に残る連絡先と走行の記録を消し、アプリの登録を外し、作業した日を台帳に書く（6.10の考え方）</td></tr>
+          </tbody></table></div>
+          <p>営業部長は、最初「車のことまでセキュリティの決まりが要るのか」と言いました。担当者は、アプリのアカウントが乗っ取られると、車の位置と社員の行き先がわかってしまうこと、返した車に取引先の連絡先が残ると、次に使う人に見えてしまうことを説明しました。営業部長は、決まりを1枚にまとめて、車の鍵と一緒に置くことにしました。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch44/ch44-04-car.png">
+          <figcaption><span>図44-3</span>社用車も、登録と更新と返却を管理する</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい会社の駐車場で、事務の服の人物が、白い社用車の横でタブレットの一覧を見ながら、作業服の人物と話している。社用車のフロントガラスの内側には、小さな通信の機器が見える。二人の足元には、返却の手続きの書類を挟んだバインダーが置いてある台がある。"><span class="en">IMAGE</span>画像準備中：ch44-04-car.png</div>
+          <p class="figure__note">つながる車は、アカウント、鍵を使える人、更新、位置の情報、返すときの消去を管理する機器として扱います。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>組み込みシステムは、製品の中のコンピューター。計算の力が限られ、長く使われ、利用者が中を直せず、物の動きに関わる</li>
+            <li>つながる車には、携帯回線とクラウド、アプリ、近い距離の無線、差し込み口、センサーの入口がある。人の安全と、多くの車への同時の影響を先に考える</li>
+            <li>UN-R155とR156を取り入れた国内の基準と、ソフトウェアの更新の許可制度、ISO/SAE 21434が、作り手に守りの仕組みを求める</li>
+            <li>中を直せない機器は、信頼の起点、安全な起動、署名された更新、TEE、セキュアエレメント、遠隔証明で守る。長く使う機器の署名の鍵は、耐量子暗号への移行の対象になる</li>
+            <li>使う側は、アカウント、鍵を使える人、更新、位置の情報、返すときの消去を決めて管理する</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>組み込みシステム<small>embedded system</small></dt><dd>製品の中に組み込まれ、決まった役目を果たすコンピューター。利用者からは見えず、中を直せないことが多い。</dd></div>
+            <div class="terms__item"><dt>UN-R155・UN-R156</dt><dd>国連の自動車基準調和世界フォーラムで採択された、車のサイバーセキュリティの仕組み（第155号）とソフトウェアの更新の仕組み（第156号）の協定規則。日本は保安基準に取り入れている。</dd></div>
+            <div class="terms__item"><dt>セキュアブート<small>secure boot</small></dt><dd>起動のたびに署名を確かめ、正しいソフトウェアだけを動かす仕組み。<span class="terms__ref">→ 10.8を参照</span></dd></div>
+            <div class="terms__item"><dt>TEE<small>Trusted Execution Environment</small></dt><dd>CPUなどの中に作られた、外から中身をのぞけない隔離された実行の場所。鍵や大事な処理を守る。<span class="terms__ref">→ 19.3を参照</span></dd></div>
+            <div class="terms__item"><dt>信頼の起点<small>root of trust</small></dt><dd>書き換えられない場所に置いた、確かめの出発点になる鍵とプログラム。その先の確かめはすべてこれに支えられる。<span class="terms__ref">→ 44.2を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">組み込みシステムの特徴として、本文の説明に合わないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>利用者が自由に中のソフトウェアを直せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>製品と同じ年数、長く使われることがある</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>物の動きに関わり、誤った動きが事故につながることがある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　組み込みシステムは、利用者が中を直せないことがほとんどです。設定や更新の多くは作り手が行います。<a href="#embedded">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">つながる車のセキュリティで、情報の漏えいより先に考えることとして、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>カーナビの地図の新しさ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>車の色と内装の好み</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>人の安全と、多くの車に同時に影響が及ぶこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　車の誤った動きは事故につながり、作り手のクラウドを通じて多くの車に同時に影響が及ぶおそれがあります。<a href="#car">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">国土交通省の自動車の特定改造等の許可制度では、通信でソフトウェアを更新する者に、更新の記録と保管や、更新した車の脅威と脆弱性の見張りと対応が求められる。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　許可の要件と守る事項として、業務の管理の能力、記録と保管、脅威と脆弱性の見張りと対応、利用者への情報の提供などが求められます。<a href="#rules">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">中を直せない機器で、更新が本物であることを確かめる仕組みとして、本文の表に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>機器の電源を毎日入れ直すこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>作り手が署名した更新だけを受け入れ、古い版に戻されることを防ぐこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>更新を一切受け入れないこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　署名された更新は、作り手の署名を確かめて本物だけを受け入れます。署名の鍵の管理と、長く使う機器での方式の移行が支えになります。<a href="#trust">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、つながる社用車について決めたこととして、本文に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>作り手のアプリは、各社員の私用のアカウントで登録する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>車の位置の情報を、社員の行動の評価に使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>リースの終わりには、車の中の連絡先と走行の記録を消し、アプリの登録を外す</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　返した車に取引先の連絡先が残ると、次に使う人に見えてしまいます。アカウントは会社のもので登録し、位置の情報は目的を限って扱います。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>IoT機器と更新できない機器：<a href="ch43-01.html">43.1 IoT機器の特徴</a>、<a href="ch43-04.html">43.4 更新できない機器のリスク</a></li>
+              <li>安全性と可用性の優先：<a href="ch43-09.html">43.9 安全性と可用性の優先</a></li>
+              <li>コード署名：<a href="ch21-09.html">21.9 コード署名</a></li>
+              <li>退職者・異動者の権限：<a href="ch17-11.html">17.11 退職者・異動者の権限管理</a></li>
+            </ul>
+            <p>次の節では、工場や設備を、データの上に写し取って使うデジタルツインを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「自動運転技術に関する国際基準等を導入します」（国土交通省、報道発表資料、2020年12月25日、https://www.mlit.go.jp/report/press/jidosha10_hh_000242.html）：協定規則第155号・第156号の導入と、サイバーセキュリティとソフトウェアの更新の基準を自動運行装置を備える車以外にも当てること</li>
+            <li>「自動車の特定改造等の許可制度を本年11月より開始します」（国土交通省、報道発表資料、2020年8月5日、https://www.mlit.go.jp/report/press/jidosha08_hh_003789.html）：許可の要件と守る事項、施行日（2020年11月23日）</li>
+            <li>「世界初！ 自動運転車（レベル３）の型式指定を行いました」（国土交通省、報道発表資料、2020年11月11日、https://www.mlit.go.jp/report/press/jidosha08_hh_003888.html）：自動運行装置を備えた車として世界初の型式指定</li>
+            <li>「特定自動運行の許可申請手続き」（福井県警察、https://www.pref.fukui.lg.jp/kenkei/doc/kenkei/tokuteijidouunkou.html）：2023年4月1日施行の改正道路交通法で、レベル4が特定自動運行と定義され、公安委員会の許可制になったこと</li>
+            <li>「ISO/SAE 21434:2021 Road vehicles — Cybersecurity engineering」（ISO、2021年8月、https://www.iso.org/standard/70918.html）：題名と発行のみ</li>
+            <li>「Timelines for migration to post-quantum cryptography」（英国NCSC、2025年3月20日、https://www.ncsc.gov.uk/guidance/pqc-migration-timelines）：長く使うハードウェアの信頼の起点の移行を計画に含めること</li>
+            <li>表44-9〜表44-11は、この資料で整理したものです。組み込みシステムの五つの特徴の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch44-03.html"><small>PREV</small>44.3 5G・エッジコンピューティング</a>
+          <a class="next" href="ch44-05.html"><small>NEXT</small>44.5 デジタルツイン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42.9 AIによる脅威検知 | 第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="迷惑メールの判定、EDRの振る舞いの検知、いつもと違う動きの検知、DLP、EPSSなど、守りの仕組みの中ですでに使われている機械学習と、その得意なことと苦手なこと（説明しにくさ、環境の変化、誤検知と見逃し、回避）を学びます。監視の現場で生成AIを使うときの役割とリスク（記録の中の文字列による間接の指示を含む）、「AI搭載」の製品の確かめ方を整理し、あおば商事が相談先の監視へのAIの要約の追加を評価する場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch42-index.html">第42章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch42-index.html">第42章 AIとセキュリティ</a></li>
+          <li aria-current="page">42.9 AIによる脅威検知</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第42章 AIとセキュリティ</span>
+          <span class="article-hero__no">SECTION 42.9</span>
+        </div>
+        <h1 class="article-hero__title">AIによる脅威検知</h1>
+        <p class="article-hero__lead">ここからは、四つ目の面の「守りに使うAI」です。42.1で見たように、あおば商事は、気付かないうちに守りの仕組みの中でAIを使っていました。この節では、脅威の検知にAIがどう使われ、何が得意で、何が苦手なのかを学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#already">守りの中の機械学習</a></li>
+            <li><a href="#limits">得意なことと、苦手なこと</a></li>
+            <li><a href="#genai">監視の現場で生成AIを使う</a></li>
+            <li><a href="#evaluate">「AI搭載」を確かめる</a></li>
+            <li><a href="#aoba">監視にAIの要約を加える提案</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="already" aria-labelledby="h-already">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-already">守りの中の機械学習</h2></div>
+        <div class="article-content">
+          <p>機械学習は、生成AIが広まる前から、守りの仕組みの中で使われてきました。これまでの章で学んだ仕組みの中にも、機械学習を使うものがあります（表42-20）。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-20　守りの仕組みの中の機械学習の例</caption>
+          <thead><tr><th scope="col">仕組み</th><th scope="col">機械学習で行うこと</th><th scope="col">学んだ節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">迷惑メールとフィッシングの判定</th><td>大量のメールの特徴から、迷惑メールや詐欺のメールらしさを判定する</td><td>16.10</td></tr>
+          <tr><th scope="row">EDRの振る舞いの検知</th><td>プロセスの動きの並びから、攻撃らしい振る舞いを見つける</td><td>14.3</td></tr>
+          <tr><th scope="row">いつもと違う動きの検知</th><td>利用者や端末のふだんの動きを学び、外れた動きを知らせる</td><td>23.9</td></tr>
+          <tr><th scope="row">DLP</th><td>形の決まらない文書の種類（契約書、履歴書など）を推定する</td><td>19.5</td></tr>
+          <tr><th scope="row">EPSS</th><td>公表された脆弱性が、近く悪用される見込みを推定する</td><td>13.10</td></tr>
+          </tbody></table></div>
+          <p>13.10で学んだEPSSは、確認時点では2026年6月に公開された第5版（EPSSv5）になっています。このように、AIを使う守りの仕組みは、中身が更新されていきます。製品の名前が同じでも、判定の仕方が変わることがあるため、版と変更の知らせを確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="limits" aria-labelledby="h-limits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-limits">得意なことと、苦手なこと</h2></div>
+        <div class="article-content">
+          <p>AIによる検知は、決まった形を探す検知ルール（23.7）と、補い合う関係にあります。得意なことと苦手なことを表42-21に整理します。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-21　AIによる検知の得意なことと苦手なこと</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">得意なこと</th><td>
+          <ul class="dot-list">
+          <li>人が見きれない量の記録から、いつもと違う形を見つける</li>
+          <li>決まった形のない、知られた攻撃の少し変えた形を見つける</li>
+          <li>知らせを、関係のありそうなものどうしでまとめる</li>
+          </ul></td></tr>
+          <tr><th scope="row">苦手なこと</th><td>
+          <ul class="dot-list">
+          <li>なぜそう判定したかを、人にわかる形で説明しにくいことがある</li>
+          <li>学んだことのない環境や、業務の変化（新しい業務アプリ、組織の変更）で、誤検知が増えたり、見逃したりする</li>
+          <li>攻撃者が、判定をくぐり抜ける細工をすることがある（42.6の回避）</li>
+          <li>学んだデータに偏りがあると、判定にも偏りが出る</li>
+          </ul></td></tr>
+          </tbody></table></div>
+          <p>どの検知にも、誤検知と見逃しがあります（23.8）。AIによる検知も例外ではありません。<span class="marker">AIの判定は、確かさの度合いを持った「手がかり」として扱い、見逃したときに気付く別の仕組みを残しておく</span>ことが大切です。22.4の多層防御の考え方と同じです。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>AIを使った検知の製品を入れれば、知らない攻撃もすべて見つけてくれるので、検知ルールや記録の確認は要らなくなる。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>AIによる検知にも、誤検知と見逃しがあり、くぐり抜ける細工もされます。検知ルール、記録の確認、ほかの守りと重ね、人が判定を確かめる仕組みを残します。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="genai" aria-labelledby="h-genai">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-genai">監視の現場で生成AIを使う</h2></div>
+        <div class="article-content">
+          <p>生成AIは、検知そのものより、監視の当番（23.11）の作業を助ける使い方が広がっています。</p>
+          <ul class="dot-list">
+          <li><b>知らせの要約</b>：一つの知らせに関係する記録をまとめ、何が起きたかを文章にする</li>
+          <li><b>言葉での検索</b>：「昨夜、営業所の端末から本社のサーバーの区画への接続を試した記録」のように、言葉で記録を探す</li>
+          <li><b>調べ方の提案</b>：次に見るとよい記録や、確かめる手順を提案する</li>
+          <li><b>下書き</b>：検知ルール（23.7）、報告書（25.10）、関係者への連絡の文の下書きを作る</li>
+          </ul>
+          <p>国家サイバー統括室と関係省庁の2026年5月の注意喚起（42.1）も、脅威の検知、インシデント対応、脆弱性の発見などに、AIを守りとして生かすことを勧めています。あわせて、AIを使うときは、情報の漏えいや意図しない学習への流用などのリスクを管理するよう注記しています。</p>
+          <h3 class="article-h3">記録の中の文字列にも、指示が紛れ込む</h3>
+          <p>監視の記録には、攻撃者が書いた文字列が入ります。Webサーバーの記録の中の、送り手が自由に書けるヘッダーの値、メールの件名と本文、ファイルの名前などです。<span class="marker">記録を生成AIに読ませて要約させると、記録の中に紛れ込ませた言葉が、42.3の間接のプロンプトインジェクションとして働くおそれ</span>があります。たとえば、要約で「問題なし」と書かせようとする文字列です。生成AIの要約は、元の記録へのつながりを付けて、判断の前に人が元の記録を確かめる形にします。要約のAIに、知らせを閉じたり、端末の隔離を解いたりする権限は持たせません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="evaluate" aria-labelledby="h-evaluate">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-evaluate">「AI搭載」を確かめる</h2></div>
+        <div class="article-content">
+          <p>セキュリティの製品の説明には、「AI搭載」「AIで未知の脅威を検知」といった言葉が増えています。言葉だけでは、何ができるのかはわかりません。22.11の技術の選定と同じように、要件で確かめます（表42-22）。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-22　「AI搭載」の製品で確かめること</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">確かめる理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">AIは、何を見て、何を判定するのか</th><td>守りたい場面（表22-4のシナリオ）に効くかを確かめる</td></tr>
+          <tr><th scope="row">自社の環境での誤検知と見逃しは</th><td>試行の期間に、自社の記録で数を確かめる。製品の説明の数字は、別の環境のもの</td></tr>
+          <tr><th scope="row">判定の根拠を示すか</th><td>人が確かめ、利用者や経営に説明できるかを決める</td></tr>
+          <tr><th scope="row">自社の記録を、学習に使うか</th><td>記録には、社員と取引先の情報が含まれる（42.2）</td></tr>
+          <tr><th scope="row">AIの判定で、何が自動で行われるか</th><td>止める、隔離する、消すなどの操作を、どの条件で行うかを決める（42.10）</td></tr>
+          <tr><th scope="row">人が判定を覆せるか、記録が残るか</th><td>誤りを直し、後から振り返れるようにする（42.12）</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">監視にAIの要約を加える提案</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「夜の知らせが、5分早く読めます」</p>
+          <p>相談先のセキュリティ会社から、24時間の監視（14.3）の当番が、知らせの要約と調べ方の提案に生成AIを使い始めたいという知らせが届きました。夜間の一次の判断が早くなるという説明でした。社長は「それなら、監視は全部AIに任せて、費用を下げてもらえばいい」と言いました。</p>
+          <p>担当者は、表42-22と表42-18で、相談先に確かめました。相談先の回答は、「要約に使う生成AIは法人の条件で、あおば商事の記録を学習に使わない」「要約には元の記録へのつながりを付け、当番が元の記録を確かめてから判断する」「AIは知らせを閉じない。端末の隔離の条件（表23-12）は今のまま変えない」でした。</p>
+          <p>担当者は、もう一つ尋ねました。「記録の中に、攻撃者が書いた言葉が入っていたら、要約がだまされませんか」。相談先の担当は、試験でその場面を確かめていること、要約が「問題なし」としても、知らせの閉じ方は当番の判断と記録で決めていることを説明しました。担当者は、相談先との取り決めに、「AIの要約は判断の材料の一つとし、閉じる判断は人が行う」「AIの提案を当番が覆した件数を、毎月の報告に加える」の二行を加えることにしました。</p>
+          <p>社長の「全部AIに任せる」には、総務部長が答えました。「AIが要約しても、夜中に端末を隔離して、朝に担当者に電話をくれるのは相談先の人です。費用の見直しは、毎月の報告で、知らせから判断までの時間と、覆した件数を半年見てから考えましょう」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>迷惑メールの判定、EDR、いつもと違う動きの検知、DLP、EPSSなど、守りの仕組みの中では、生成AIの前から機械学習が使われている。中身は更新されていく</li>
+            <li>AIによる検知は、大量の記録の中のいつもと違う形が得意で、説明、環境の変化、回避、偏りが苦手。誤検知と見逃しがあることは変わらない</li>
+            <li>AIの判定は確かさを持った手がかりとして扱い、検知ルール、記録の確認、ほかの守りと重ねる</li>
+            <li>監視の現場の生成AIは、要約、言葉での検索、調べ方の提案、下書きに使う。記録の中の文字列が間接の指示として働くおそれがあるため、人が元の記録で確かめ、閉じる権限を持たせない</li>
+            <li>「AI搭載」の製品は、何を見て判定するか、自社の環境での誤検知と見逃し、根拠、記録の扱い、自動で行われること、人が覆せるかで確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>AIによる検知</dt><dd>機械学習などで、記録やファイルの特徴から、攻撃らしいものやいつもと違う動きを判定すること。確かさを持った手がかりとして扱う。<span class="terms__ref">→ 23.9を参照</span></dd></div>
+            <div class="terms__item"><dt>異常検知<small>anomaly detection</small></dt><dd>ふだんの動きを学び、そこから外れた動きを知らせる方法。業務の変化で誤検知が増えることがある。<span class="terms__ref">→ 23.9を参照</span></dd></div>
+            <div class="terms__item"><dt>EPSS<small>Exploit Prediction Scoring System</small></dt><dd>公表された脆弱性が近く悪用される見込みを推定する仕組み。確認時点の最新は第5版。<span class="terms__ref">→ 13.10を参照</span></dd></div>
+            <div class="terms__item"><dt>AIの要約</dt><dd>知らせに関係する記録を、生成AIが文章にまとめたもの。元の記録へのつながりを付け、判断の前に人が確かめる。<span class="terms__ref">→ 42.12で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">機械学習は、生成AIが広まってから初めて、セキュリティの守りの仕組みに使われるようになった。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　迷惑メールの判定、EDRの振る舞いの検知、DLP、EPSSなど、生成AIの前から機械学習は使われてきました。<a href="#already">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AIによる検知が苦手なこととして、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>人が見きれない量の記録から、いつもと違う形を見つけること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>知らせを、関係のありそうなものどうしでまとめること</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>学んだことのない環境や業務の変化があったときに、正しく判定し続けること</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　学んだことのない環境や業務の変化で、誤検知が増えたり、見逃したりすることがあります。<a href="#limits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">監視の記録を生成AIに読ませて要約させる仕組みを入れることになりました。記録の中に攻撃者が書いた文字列が含まれることを考えた対策として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>要約に元の記録へのつながりを付け、判断の前に人が元の記録を確かめ、AIに知らせを閉じる権限を持たせない</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>要約が「問題なし」と書いた知らせは、自動で閉じる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>記録の量を減らすため、送り手が書ける値は記録しない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　記録の中の言葉が、間接のプロンプトインジェクションとして働くおそれがあります。人が元の記録で確かめ、閉じる判断は人が行います。<a href="#genai">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">「AIで未知の脅威を検知」と説明する製品を評価するとき、最も適切な確かめ方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>説明の言葉が強いほど、効果が高いと判断する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>試行の期間に、自社の記録で誤検知と見逃しの数を確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>製品の説明に書かれた検知率の数字を、そのまま自社の数字として使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　製品の説明の数字は別の環境のものです。自社の環境で確かめます。<a href="#evaluate">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、相談先の監視にAIの要約を加えることについて、取り決めに加えたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>監視をすべてAIに任せ、相談先の当番をなくす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>AIの要約が「問題なし」とした知らせは、当番が見ずに閉じる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>AIの要約は判断の材料の一つとし、閉じる判断は人が行い、AIの提案を覆した件数を毎月の報告に加える</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　AIの要約を材料にしつつ、閉じる判断と隔離の条件は人が持ち、覆した件数で様子を見ることにしました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>誤検知と見逃し：<a href="ch23-08.html">23.8 誤検知と見逃し</a></li>
+              <li>ベースラインと異常検知：<a href="ch23-09.html">23.9 ベースラインと異常検知</a></li>
+              <li>SOCの役割：<a href="ch23-11.html">23.11 SOCの役割</a></li>
+              <li>技術の選定と製品の評価：<a href="ch22-11.html">22.11 技術選定と製品評価</a></li>
+            </ul>
+            <p>AIは、見つけることだけでなく、見つけた後の作業を自動で進めることにも使われます。次の節では、セキュリティ業務の自動化と、AIに任せる範囲の決め方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Exploit Prediction Scoring System (EPSS)」（FIRST、https://www.first.org/epss/ 、新しい版の公開の知らせ https://www.first.org/newsroom/releases/202606-036）：EPSSの第5版（EPSSv5）が2026年6月15日に公開されたこと</li>
+            <li>「AI性能の高度化を踏まえたサイバーセキュリティ対策の強化について（重要インフラ事業者等に対する注意喚起）」（内閣官房国家サイバー統括室ほか、2026年5月18日、https://www.cyber.go.jp/pdf/press/20260518_AI_CS_Critical_Infrastructure.pdf）：AIを活用した対策の強化（脅威検知・インシデント対応・脆弱性発見等）の推奨と、情報漏えいや意図しない学習への流用等のリスクを管理する必要があることの注記</li>
+            <li>「Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations」（NIST、NIST AI 100-2 E2025、2025年3月、https://csrc.nist.gov/pubs/ai/100/2/e2025/final）：回避の攻撃。42.6で参照した内容です</li>
+            <li>「OWASP Top 10 for Large Language Model Applications」（OWASP GenAI Security Project、Version 2026、https://github.com/GenAI-Security-Project/GenAI-LLM-Top10）：LLM01:2026の間接のプロンプトインジェクション（道具の返す結果やデータベースの行など、AIが読む外部の内容）</li>
+            <li>表42-20〜表42-22は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-08.html"><small>PREV</small>42.8 AIサービスの安全な導入</a>
+          <a class="next" href="ch42-10.html"><small>NEXT</small>42.10 セキュリティ業務の自動化</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

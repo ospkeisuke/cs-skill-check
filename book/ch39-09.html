@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>39.9 インシデント時の冷静な判断 | 第39章 プロに必要な非技術的能力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="時間と情報が足りず、周りから急かされるインシデントのときに判断が崩れる理由と、時刻を書いて始め、わかっていることを3行に書き、今決めることと待てることを分け、元に戻せる判断と戻せない判断を区別し、次の確認の時刻を決め、一人で抱えない落ち着くための型を学びます。あおば商事の担当者が、夜11時に相談先から端末の隔離の電話を受ける場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch39-index.html">第39章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch39-index.html">第39章 プロに必要な非技術的能力</a></li>
+          <li aria-current="page">39.9 インシデント時の冷静な判断</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第39章 プロに必要な非技術的能力</span>
+          <span class="article-hero__no">SECTION 39.9</span>
+        </div>
+        <h1 class="article-hero__title">インシデント時の冷静な判断</h1>
+        <p class="article-hero__lead">第24章では、インシデント対応の流れと、誰が何を決めるかを学びました。しかし、決まりがあっても、夜中の電話や、急かす声の中では、人は慌てて判断を誤ることがあります。この節では、インシデントのときに落ち着いて判断するための、個人の型を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#pressure">判断が崩れる理由</a></li>
+            <li><a href="#habits">落ち着くための型</a></li>
+            <li><a href="#after">長引くときと、終わった後</a></li>
+            <li><a href="#aoba">夜11時の電話</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="pressure" aria-labelledby="h-pressure">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-pressure">判断が崩れる理由</h2></div>
+        <div class="article-content">
+          <p>インシデントのときは、ふだんなら起きない判断の誤りが起きやすくなります。能力が足りないからではなく、状況がそうさせます。</p>
+          <ul class="dot-list">
+          <li><b>時間の圧力</b>：急がないと被害が広がると感じ、確かめる手順を飛ばす</li>
+          <li><b>情報の不足</b>：わからないことが多く、最初に思いついた説明に飛びつく（39.2）</li>
+          <li><b>周りからの急かし</b>：「すぐ戻してほしい」「早く結論を」と言われ、確かめる前に答える</li>
+          <li><b>責任の重さ</b>：自分の判断で業務が止まることを恐れ、決めるべきことを先送りする</li>
+          <li><b>疲れ</b>：夜中や長い対応で、注意が続かなくなる</li>
+          </ul>
+          <p>その結果、全部を一度にやろうとする、記録をしない、確かめずに元に戻す、一人で抱え込む、といったことが起きます。FIRSTの倫理の枠組みであるEthicsfIRSTは、チームの務めの一つに、メンバーの体と心の健康を挙げ、危機に対応するためには、ふだんの運用がストレスを減らし、心の健康を支えるべきだとしています。落ち着いて判断できるかどうかは、個人の性格だけでなく、ふだんの備えで決まります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="habits" aria-labelledby="h-habits">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-habits">落ち着くための型</h2></div>
+        <div class="article-content">
+          <p>落ち着くために、気持ちを抑えようとするより、<span class="marker">決まった手順を、決まった順に行う</span>ほうが効きます。手順を行う間に、考える余裕が生まれます。</p>
+          <ol class="steps">
+          <li><div><b>時刻を書いて始める</b><span>知らせを受けた時刻、誰から、何を聞いたかを書く。記録は後の報告と振り返りの土台になる（24.8）。</span></div></li>
+          <li><div><b>わかっていることを3行に書く</b><span>何が起きたか、今どうなっているか、まだわからないこと。</span></div></li>
+          <li><div><b>今決めることと、待てることを分ける</b><span>今決めないと被害が広がることだけを、今決める（表39-23）。</span></div></li>
+          <li><div><b>決める人を確かめる</b><span>その判断は、自分が決めてよいものか（24.2）。決める人に連絡がつかないときの扱いも、前もって決めた範囲で動く。</span></div></li>
+          <li><div><b>次の確かめの時刻を決める</b><span>「30分後にもう一度確かめる」と決めると、待つ間に焦って手を出さずに済む。</span></div></li>
+          <li><div><b>一人で抱えない</b><span>指揮と手を動かす作業を分ける（37.3）。相談先、総務部長など、決めた相手に知らせる。</span></div></li>
+          <li><div><b>決めたことと理由を書く</b><span>何を、なぜ、誰が決めたか。決めなかったことと、その理由も書く。</span></div></li>
+          </ol>
+          <div class="table-wrap"><table>
+          <caption>表39-23　今決めることと、待てることの分け方</caption>
+          <thead><tr><th scope="col">分け方</th><th scope="col">例</th><th scope="col">考え方</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">今決める：元に戻せて、待つと広がるもの</th><td>1台の端末の隔離、1人のアカウントのセッションの取り消し</td><td>影響が小さく元に戻せるため、早く決める（24.2、24.5）</td></tr>
+          <tr><th scope="row">確かめてから決める：元に戻しにくいもの</th><td>隔離を解く、端末を初期化する、記録を消す、主なシステムを止める</td><td>証拠と業務への影響が大きい。確かめる時刻と決める人を決めて待つ（24.8）</td></tr>
+          <tr><th scope="row">決める人に任せるもの</th><td>公表、取引先への連絡、法令に基づく報告、大きな費用</td><td>経営層が決める。判断の材料をそろえて渡す（24.9〜24.11）</td></tr>
+          <tr><th scope="row">待てるもの</th><td>原因の詳しい調べ、再発防止の案</td><td>封じ込めと記録の後に行う。今は書き留めるだけにする</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>インシデントのときは、とにかく早く決めるほどよい。冷静な人とは、感情を表に出さない人のことだ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>元に戻せる小さな判断は早く行い、元に戻しにくい判断は、確かめる時刻を決めてから行います。冷静さは、感情がないことではなく、慌てても決まった手順に戻れることです。焦っている自分に気付いたら、時刻を書き、3行のメモに戻ります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="after" aria-labelledby="h-after">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-after">長引くときと、終わった後</h2></div>
+        <div class="article-content">
+          <p>対応が長引くときは、交代と休みを、対応の計画に入れます。疲れた人は、判断の誤りに気付きにくくなるからです。交代するときは、口で伝えるだけでなく、時刻付きの記録と、決めたこと、まだ決めていないこと、次に確かめる時刻を渡します。</p>
+          <p>終わった後の振り返り（24.12）では、判断を、結果だけで評価しないことが大切です。結果がよかったか悪かったかではなく、<b>その時点でわかっていたことから見て、筋の通った判断だったか</b>を見ます。結果だけで評価すると、次のインシデントで、人は決めることを恐れるようになります。</p>
+          <div class="box box--point"><div class="box__tab">POINT</div><div class="box__body">
+          <p class="box__title">落ち着くための道具を、ふだんから手元に置く</p>
+          <p>夜中の電話で、手順を一から思い出すのは難しいことです。10.12で全社員の端末の近くに置いた「切り離す。電源は切らない。触らずに報告する」のカードのように、担当者も、自分用の短いカードを手元に置きます。緊急連絡網（35.9）、プレイブック（24.14）、決める人の表（24.2）を、すぐ開ける場所に置き、訓練（24.13）で使ってみます。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">夜11時の電話</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「明日の朝の商談に使うので、すぐ戻してください」</p>
+          <p>ある平日の23時8分、担当者のスマートフォンに、相談先の監視の担当から電話がありました。「営業部の社員のパソコン1台で、見慣れない場所のプログラムがスクリプトを動かす動きをEDRが検知しました。取り決めどおり、端末を隔離しました」（14.3）。担当者は、机の引き出しから自分用のカードを出し、表39-24のように記録を始めました。</p>
+          <div class="table-wrap"><table>
+          <caption>表39-24　担当者の夜と朝の記録（抜粋、時刻は日本時間）</caption>
+          <thead><tr><th scope="col">時刻</th><th scope="col">記録</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">23:08</th><td>相談先から電話。営業部のパソコン1台で検知、隔離済み。ほかの端末で同じ動きは、今のところなし</td></tr>
+          <tr><th scope="row">23:12</th><td>3行：①1台で、見慣れない場所のプログラムがスクリプトを動かした　②隔離済み、広がりの兆候は今のところなし　③何のプログラムかは不明</td></tr>
+          <tr><th scope="row">23:15</th><td>今決める：隔離はこのまま（解かない）。待てる：原因の調べ、社員への連絡。プレイブックで、1台の隔離で広がりの兆候がないときは、総務部長への報告は翌朝でよいことを確かめた</td></tr>
+          <tr><th scope="row">23:18</th><td>相談先に依頼：ほかの端末を同じ条件で探すこと、プログラムの署名とハッシュ値を確かめること。次の連絡は0:30</td></tr>
+          <tr><th scope="row">0:30</th><td>相談先：受注の業務アプリの更新の道具の、新しい版の可能性がある。朝8時までに確かめる。ほかの端末に広がりなし。担当者は、決めたことを書き終えて休む</td></tr>
+          <tr><th scope="row">7:35</th><td>社員からチャット：「9時の商談の見積書がパソコンの中にあります。すぐ戻してください」</td></tr>
+          <tr><th scope="row">7:45</th><td>社員に返信：隔離は8時の結果を見て判断する。見積書の元のファイルが部署の共有フォルダーにあることを確かめ、予備のパソコンを用意した</td></tr>
+          <tr><th scope="row">8:00</th><td>相談先：プログラムは業務アプリの提供元の署名付きで、ハッシュ値も提供元の公開している値と一致。前日に導入業者が配った更新と合う。悪いものではない可能性が高い</td></tr>
+          <tr><th scope="row">8:15</th><td>総務部長に報告し、隔離を解くことを決めた。理由：署名とハッシュ値と更新の予定の三つが合い、ほかの端末に広がりがない</td></tr>
+          <tr><th scope="row">8:25</th><td>相談先が隔離を解いた。社員が商談の準備を確かめた</td></tr>
+          </tbody></table></div>
+          <p>7時35分のチャットを読んだとき、担当者は、すぐに隔離を解きたくなりました。社員の困りごとはもっともだったからです。しかし、カードの「戻しにくい判断は、確かめる時刻を決めて待つ」を見て、8時の結果を待つことにしました。その代わりに、社員の本当の困りごと（9時の商談に見積書が要る）を、隔離を解かずに解く方法を探しました。</p>
+          <p>振り返りでわかった原因は、業務アプリの新しい版で、更新の道具の置き場所が変わり、14.4で例外にした場所から外れていたことでした。担当者は、例外を新しい場所に直して理由と作った人を記録し、導入業者に「業務アプリの更新を配る前に、置き場所が変わるかを知らせてほしい」と頼みました。</p>
+          <p>担当者は、技術以外の力の表の9行目に、「インシデント時の冷静な判断：時刻を書いて3行で始め、今決めることと待てることを分け、戻しにくい判断は確かめる時刻を決めて待ち、困りごとは別の方法で解き、一人で抱えない」と書きました。</p>
+          </div></div>
+          <figure class="figure figure--image" data-img="images/ch39/ch39-09-night-call.png">
+          <figcaption><span>図39-4</span>夜の電話でも、時刻を書いて、決まった手順に戻る</figcaption>
+          <div class="figure__ph" role="img" aria-label="明かりのついた落ち着いた部屋で、一人の人物が机に向かい、片手でスマートフォンを耳に当てながら、もう片方の手でノートに書き込んでいる。机の上には、小さなカードと、置き時計と、湯気の立つマグカップがある。窓の外は夜の空で、部屋の中は暖かい色の照明で明るい。"><span class="en">IMAGE</span>画像準備中：ch39-09-night-call.png</div>
+          <p class="figure__note">手元のカードに沿って、時刻、わかっていること、今決めることと待てることを書いていきます。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>インシデントのときは、時間の圧力、情報の不足、周りからの急かし、責任の重さ、疲れで判断が崩れやすい。落ち着けるかどうかは、ふだんの備えで決まる</li>
+            <li>落ち着くための型は、時刻を書いて始め、わかっていることを3行に書き、今決めることと待てることを分け、決める人を確かめ、次の確かめの時刻を決め、一人で抱えず、決めたことと理由を書くこと</li>
+            <li>元に戻せて待つと広がる判断は早く、元に戻しにくい判断は確かめる時刻を決めてから行う。公表などは決める人に材料を渡す</li>
+            <li>長引くときは交代と休みを計画に入れ、記録を渡して引き継ぐ。振り返りでは、判断を結果ではなく、その時点の情報で筋が通っていたかで見る</li>
+            <li>周りの困りごとは、戻しにくい判断を急がずに、別の方法で解けないかを探す</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>冷静な判断</dt><dd>慌てても、決まった手順に戻って判断すること。感情がないことではない。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>3行のメモ</dt><dd>何が起きたか、今どうなっているか、まだわからないことを3行に書いたもの。</dd></div>
+            <div class="terms__item"><dt>今決めることと待てること</dt><dd>今決めないと被害が広がることだけを今決め、ほかは確かめる時刻を決めて待つ分け方。</dd></div>
+            <div class="terms__item"><dt>元に戻せる判断</dt><dd>隔離やセッションの取り消しのように、影響が小さく元に戻せる判断。早く行う。</dd></div>
+            <div class="terms__item"><dt>EthicsfIRST</dt><dd>FIRSTが示す、インシデント対応とセキュリティのチームの倫理の枠組み。<span class="terms__ref">→ 39.10で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">落ち着くための型として、本文の順番に並べたものはどれですか。①今決めることと待てることを分ける　②時刻を書いて始める　③次の確かめの時刻を決める　④わかっていることを3行に書く</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>④→②→③→①</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>②→④→①→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>①→②→④→③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　時刻を書いて始め、3行に書き、今決めることと待てることを分け、決める人を確かめ、次の確かめの時刻を決めます。<a href="#habits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の判断と扱いの組み合わせとして、本文の考え方に最も合うものはどれですか。①1台の端末の隔離　②隔離を解く　③被害の公表</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 早く決める　② 確かめる時刻を決めて待つ　③ 経営層に材料を渡す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 確かめる時刻を決めて待つ　② 早く決める　③ 担当者が決める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 経営層に材料を渡す　② 早く決める　③ 確かめる時刻を決めて待つ</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　元に戻せて待つと広がるものは早く、戻しにくいものは確かめてから、公表などは経営層が決めます。<a href="#habits">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">インシデントの振り返りでは、結果が悪かった判断は、その時点の情報にかかわらず、誤った判断として扱うのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　結果だけで評価すると、人は決めることを恐れるようになります。その時点でわかっていたことから筋が通っていたかを見ます。<a href="#after">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本文で、落ち着いて判断できるかどうかを左右するとしたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>生まれつきの性格だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>製品の性能だけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>ふだんの備え（手順、カード、訓練、ふだんの運用）</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　状況が判断を崩します。EthicsfIRSTも、危機に備えて、ふだんの運用が心の健康を支えるべきだとしています。<a href="#pressure">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">担当者が、7時35分に社員から「すぐ戻してください」と言われたときにとった行動として、本文のものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>隔離は8時の結果を見て判断することにし、見積書の元のファイルと予備のパソコンを用意した</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>社員が困っているので、すぐに隔離を解いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>返信をせず、8時まで待った</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　戻しにくい判断は確かめる時刻を決めて待ち、社員の本当の困りごとを、隔離を解かずに解く方法を探しました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>対応の体制と、誰が何を決めるか：<a href="ch24-02.html">24.2 対応体制と役割分担</a></li>
+              <li>封じ込めと証拠の保全：<a href="ch24-05.html">24.5 封じ込め</a>、<a href="ch24-08.html">24.8 証拠保全</a></li>
+              <li>訓練と緊急連絡網：<a href="ch24-13.html">24.13 インシデント対応訓練</a>、<a href="ch35-09.html">35.9 緊急連絡網</a></li>
+              <li>経営層のインシデント時の意思決定：第41章「セキュリティリーダーへの成長」</li>
+            </ul>
+            <p>次の節では、インシデントの対応でも、ふだんの仕事でも、見られる立場にある専門職が、機密の情報をどう扱うかを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「EthicsfIRST: Ethics for Incident Response and Security Teams」（FIRST、2026年12月14日確認、https://www.first.org/global/sigs/ethics/ethics-first）：Duty to Team health（チームのメンバーの体と心の健康を保つこと、危機に対応するために、ふだんの運用が心の健康とストレスを減らすことを支えるべきこと）</li>
+            <li>表39-23、表39-24は、この資料で整理したものです。落ち着くための型、今決めることと待てることの分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch39-08.html"><small>PREV</small>39.8 経営層とのコミュニケーション</a>
+          <a class="next" href="ch39-10.html"><small>NEXT</small>39.10 機密情報を扱う倫理観</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>42.10 セキュリティ業務の自動化 | 第42章 AIとセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="セキュリティ業務の自動化を、手順書、スクリプト、SOAR、AIエージェントの段階で整理し、任せてよい作業を、戻せるか、影響の範囲、確かさ、急ぐかの四つの問いで決める方法を学びます。担当者がAIの道具でスクリプトや手順書の下書きを作るときの決まりと、自動化が一斉に広げる誤り、自動化のアカウントの権限、止める仕組みを整理し、あおば商事がWAFの例外を自動で作るAIエージェントの提案を見直す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch42-index.html">第42章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch42-index.html">第42章 AIとセキュリティ</a></li>
+          <li aria-current="page">42.10 セキュリティ業務の自動化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第42章 AIとセキュリティ</span>
+          <span class="article-hero__no">SECTION 42.10</span>
+        </div>
+        <h1 class="article-hero__title">セキュリティ業務の自動化</h1>
+        <p class="article-hero__lead">38.7では、スクリプトで毎週の確認を自動にする方法を学び、23.6では、決まった対応を自動で進めるSOARを学びました。AIの登場で、自動化できる作業は広がっています。この節では、どの作業をどこまで自動にし、AIに任せてよいかの決め方を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#stages">自動化の段階</a></li>
+            <li><a href="#decide">任せてよい作業の決め方</a></li>
+            <li><a href="#tools">AIの道具で、担当者が作業するとき</a></li>
+            <li><a href="#risks">自動化が広げるもの</a></li>
+            <li><a href="#aoba">WAFの例外を自動で作る提案</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="stages" aria-labelledby="h-stages">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-stages">自動化の段階</h2></div>
+        <div class="article-content">
+          <p>セキュリティ業務の自動化には、いくつかの段階があります。段階が進むほど、人の手間は減りますが、動きを前もって読みにくくなります（表42-23）。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-23　セキュリティ業務の自動化の段階</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">誰が手順を決めるか</th><th scope="col">動きの読みやすさ</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">手順書・プレイブック</th><td>人が決め、人が行う</td><td>高い</td><td>乗っ取りのプレイブック（24.14）</td></tr>
+          <tr><th scope="row">スクリプト</th><td>人が決め、プログラムが同じ手順を繰り返す</td><td>高い。同じ入力には同じ動き</td><td>毎週の退職者のアカウントの確認（38.7）</td></tr>
+          <tr><th scope="row">SOAR</th><td>人が決めた条件と手順を、仕組みが知らせに合わせて行う</td><td>中。条件の組み合わせで動きが変わる</td><td>確かさの高い知らせで端末を隔離する（23.6、表23-12）</td></tr>
+          <tr><th scope="row">AIエージェント</th><td>AIが目的から手順を考え、道具を使って行う</td><td>低い。同じ頼みでも、毎回違う手順になることがある</td><td>「この知らせを調べて、必要な対応をして」と頼む</td></tr>
+          </tbody></table></div>
+          <p>AIエージェントは、決まった手順に収まらない作業を進められるのが強みです。その反面、42.1の「もっともらしく誤る」と「道具を動かせる」の二つの性質が重なります。<span class="marker">誤った判断が、人の確認なしに実際の操作になる</span>ことが、手順書やスクリプトとの大きな違いです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="decide" aria-labelledby="h-decide">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-decide">任せてよい作業の決め方</h2></div>
+        <div class="article-content">
+          <p>どの作業を自動にし、どの作業を人が行うかは、次の四つの問いで決めます。</p>
+          <ol class="steps">
+          <li><div><b>戻せるか</b><span>端末の隔離は解けば戻せるが、データの削除や外部への送信は戻せない。</span></div></li>
+          <li><div><b>影響の範囲はどれだけか</b><span>一台の端末か、全社員のアカウントか、取引先か。誤ったときに困る人の数。</span></div></li>
+          <li><div><b>判断の確かさはどれだけか</b><span>確かさの高い知らせか、手がかりの一つにすぎないか（42.9）。</span></div></li>
+          <li><div><b>急ぐか</b><span>人の判断を待つ間に、被害が広がるか。夜間に人がすぐ動けるか。</span></div></li>
+          </ol>
+          <p>四つの問いの答えを組み合わせて、作業を三つに分けます（表42-24）。</p>
+          <div class="table-wrap"><table>
+          <caption>表42-24　任せる範囲の三つの区分</caption>
+          <thead><tr><th scope="col">区分</th><th scope="col">当てはまる作業</th><th scope="col">例</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">自動で行う</th><td>戻せる、影響が小さい、確かさが高い、急ぐ</td><td>確かさの高い知らせでの端末の隔離（表23-12）、記録の集計、知らせの要約</td></tr>
+          <tr><th scope="row">提案して、人が承認する</th><td>戻しにくい、影響が広い、確かさが中くらい</td><td>アカウントの停止、WAFやファイアウォールの規則の変更、メールの一斉の削除</td></tr>
+          <tr><th scope="row">人が行う</th><td>戻せない、会社の外に影響する、責任と説明が要る</td><td>取引先や顧客への連絡、公表、身代金への対応、インシデントを閉じる判断（42.12）</td></tr>
+          </tbody></table></div>
+          <p>この区分は、AIを使うかどうかに関わらず使えます。AIエージェントに任せるときも、「自動で行う」に入る作業から始め、記録を見て、区分を見直します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tools" aria-labelledby="h-tools">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-tools">AIの道具で、担当者が作業するとき</h2></div>
+        <div class="article-content">
+          <p>自動化の仕組みに組み込まなくても、担当者が日々の作業にAIの道具を使う場面は増えています。スクリプトの下書き、記録の要約、英語の技術文書の翻訳（38.11）、手順書や報告書の下書きです。使うときは、20.9と38.6で学んだことを、セキュリティの作業にも当てはめます。</p>
+          <ul class="dot-list">
+          <li><b>入れない</b>：パスワード、APIキーなどのシークレット（20.8）、本物の顧客の情報、会社の構成の詳しい情報を、認めていない道具に入れない。認めた道具でも、入れてよい情報の分類を守る（42.11）</li>
+          <li><b>確かめる</b>：AIが書いたスクリプトや手順は、もっともらしくても、存在しない命令や古い書き方、危険な操作を含むことがある。一行ずつ読み、意味がわからない行は使わない</li>
+          <li><b>試す場所を分ける</b>：初めて動かすのは、検証の環境で、架空のデータで（27.8）。本番では、読むだけの権限から始める</li>
+          <li><b>記録する</b>：どの作業にAIの道具を使ったかを、作業の記録に残す。後で誤りが見つかったとき、同じ道具で作ったものを探せる</li>
+          </ul>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>AIの道具に、会社のシステムを操作する権限（管理者のアカウント、APIキー、端末を操作する道具の接続）を渡して、作業を任せないでください。どうしても必要な場合は、検証の環境で、業務に必要な最小限の権限で試し、会社の決まりに従って承認を得てから使います。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="risks" aria-labelledby="h-risks">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-risks">自動化が広げるもの</h2></div>
+        <div class="article-content">
+          <p>自動化は、正しい作業を速く広く行いますが、<span class="marker">誤った作業も、同じように速く広く行います</span>。自動化を作るときは、次の備えを一緒に作ります。</p>
+          <ul class="dot-list">
+          <li><b>一度に広がる範囲を絞る</b>：一回の実行で操作できる数の上限を決める。たとえば、一度に停止できるアカウントの数</li>
+          <li><b>自動化のアカウントの権限を絞る</b>：自動化のアカウントは、多くの場合、強い権限を持つ人以外のIDになる。業務に必要な最小限にし、特権アクセス管理（17.5）と同じく記録を見る</li>
+          <li><b>止める仕組みを作る</b>：おかしいと気付いたら、すぐに自動化を止められるようにし、誰が止められるかを決める</li>
+          <li><b>記録を残す</b>：何が、いつ、どの判断で、何をしたかを残す。AIエージェントなら、頼んだ内容、考えた手順、使った道具も残す</li>
+          <li><b>三つの条件を確かめる</b>：42.3の三つの条件（信頼できない入力を読む、機微なデータに届く、状態を変えるか外に送れる）がそろう自動化は、操作ごとに人の承認を求める</li>
+          </ul>
+          <p>たとえば、「届いたメールを読んで、怪しい送り主のアカウントを止める」AIエージェントは、外から届くメールを読み、アカウントの管理の権限を持ち、停止の操作ができます。三つがそろうため、メールの中の言葉にだまされて、正しい社員のアカウントを止めるおそれがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">WAFの例外を自動で作る提案</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「誤検知の例外を、AIが自動で作ります」</p>
+          <p>制作会社から、もう一つ提案がありました。WAF（15.4）が見積もり依頼の本文を誤って止めたとき、AIエージェントが記録を読んで、自動で例外の規則を作るというものでした。「誤検知のたびに連絡をもらう手間がなくなります」。</p>
+          <p>担当者は、表42-24に当てはめました。WAFの規則の変更は、戻せますが、例外を作り過ぎるとWAFが守らなくなり、影響はWebサイトのすべての利用者に及びます。また、AIエージェントが読むのは、会社の外から届いたリクエストの記録で、信頼できない入力です。攻撃者がわざと誤検知に見えるリクエストを送れば、AIが攻撃を通す例外を作るおそれがあります。担当者は、「提案して、人が承認する」の区分にし、AIエージェントは例外の案と理由を作るまでにして、制作会社の担当者が確かめ、15.4の取り決めどおり理由を毎月の報告に書く形を提案しました。制作会社は了承しました。</p>
+          <p>同じ週、担当者は、42.8で認めた生成AIのチャットで、38.7の毎週の退職者のアカウントの確認のスクリプトを、新しい人事の届けの形に合わせて直しました。AIには、架空の社員名と、項目の名前だけの見本を入れました。出てきた案に、確かめなしにアカウントを停止する行が含まれていたため、その行を消し、検証の環境で架空のデータで動かしてから、読むだけの権限で本番の一覧と突き合わせる形にしました。作業の記録には「生成AIの下書きを使用。停止の行を削除」と書きました。</p>
+          <p>情報システムの担当が「AIに直させたほうが早いのでは」と尋ねると、担当者は答えました。「下書きは早くなった。でも、何を止めるかを決めるのは、私たちの仕事のままだよ」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>自動化は、手順書、スクリプト、SOAR、AIエージェントの段階で進むほど、人の手間は減るが、動きを前もって読みにくくなる</li>
+            <li>任せる作業は、戻せるか、影響の範囲、判断の確かさ、急ぐかの四つの問いで、自動で行う、提案して人が承認する、人が行う、の三つに分ける</li>
+            <li>AIの道具で作業するときは、シークレットと本物のデータを入れず、出てきたものを一行ずつ確かめ、検証の環境と読むだけの権限から始め、使ったことを記録する</li>
+            <li>自動化は誤りも速く広く行う。一度に広がる範囲、自動化のアカウントの権限、止める仕組み、記録を一緒に作る</li>
+            <li>三つの条件がそろう自動化は、操作ごとに人の承認を求める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>SOAR<small>Security Orchestration, Automation and Response</small></dt><dd>人が決めた条件と手順で、知らせに合わせた対応を自動で進める仕組み。<span class="terms__ref">→ 23.6を参照</span></dd></div>
+            <div class="terms__item"><dt>任せる範囲の三つの区分</dt><dd>自動で行う、提案して人が承認する、人が行う。戻せるか、影響の範囲、確かさ、急ぐかで決める。この資料での整理。<span class="terms__ref">→ 42.12で詳しく</span></dd></div>
+            <div class="terms__item"><dt>自動化のアカウント</dt><dd>スクリプトやAIエージェントが操作に使う、人以外のID。業務に必要な最小限の権限にし、記録を見る。<span class="terms__ref">→ 17.5を参照</span></dd></div>
+            <div class="terms__item"><dt>止める仕組み</dt><dd>自動化がおかしいと気付いたときに、すぐに止められるようにしておく仕組みと、止められる人の決まり。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">自動化の段階のうち、同じ頼みでも毎回違う手順になることがあり、動きを前もって最も読みにくいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>AIエージェント</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>スクリプト</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>手順書・プレイブック</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　AIエージェントはAIが目的から手順を考えるため、動きを前もって読みにくくなります。<a href="#stages">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">組み合わせ</span>
+              <p class="quiz-item__stem">次の作業と、任せる範囲の区分の組み合わせとして、最も適切なものはどれですか。<br>① 確かさの高い知らせでの端末の隔離　② WAFの規則の変更　③ 取引先への事故の連絡</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>① 人が行う　② 自動で行う　③ 提案して人が承認する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>① 自動で行う　② 提案して人が承認する　③ 人が行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>① 提案して人が承認する　② 人が行う　③ 自動で行う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　戻せて急ぐ隔離は自動、影響の広い規則の変更は承認付き、会社の外に影響し責任の伴う連絡は人が行います。<a href="#decide">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">担当者が生成AIの道具でスクリプトの下書きを作るときの行動として、本文の考え方に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正確に作らせるため、本物のAPIキーと社員の一覧を入力する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>AIが書いたものは誤りがないので、そのまま本番で動かす</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>架空のデータの見本を入れ、出てきた案を一行ずつ確かめ、検証の環境で動かしてから使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　シークレットと本物のデータは入れず、出てきたものを確かめ、検証の環境と読むだけの権限から始めます。<a href="#tools">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">自動化は正しい作業を速く行うためのものなので、誤った作業が一度に広く行われることを考えて備える必要はない。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　自動化は誤りも速く広く行います。一度に広がる範囲の上限、止める仕組み、記録を一緒に作ります。<a href="#risks">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、WAFの例外を自動で作るAIエージェントの提案について決めたことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>AIエージェントは例外の案と理由を作るまでにし、制作会社の担当者が確かめてから例外を作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>AIエージェントが、確かめなしに自動で例外を作る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>誤検知の連絡をやめ、WAFを止める</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　外から届くリクエストを読むため、攻撃を通す例外を作るおそれがありました。「提案して、人が承認する」の区分にしました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>スクリプトによる自動化：<a href="ch38-07.html">38.7 スクリプトによる自動化</a></li>
+              <li>SOAR：<a href="ch23-06.html">23.6 SOAR</a></li>
+              <li>WAFと例外の報告：<a href="ch15-04.html">15.4 WAF</a></li>
+              <li>攻撃の自動化：第44章「新しい技術と将来の脅威」</li>
+            </ul>
+            <p>AIを業務と守りに使う場面がそろいました。次の節では、それらの決まりを一つにまとめる、AI利用ガイドラインの作り方を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「OWASP Top 10 for Large Language Model Applications」（OWASP GenAI Security Project、Version 2026、https://github.com/GenAI-Security-Project/GenAI-LLM-Top10）：LLM01:2026（取り消せない操作や外に出る操作の前の人の確認、確認の数が多いと判断が落ちること、三つの条件）、LLM03:2026 Excessive Agency</li>
+            <li>「LLM06:2025 Excessive Agency」（OWASP GenAI Security Project、2025年版、https://genai.owasp.org/llmrisk/llm062025-excessive-agency/）：機能、権限、自律が大きすぎること</li>
+            <li>表42-23、表42-24は、この資料で整理したものです。自動化の段階と任せる範囲の三つの区分は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch42-09.html"><small>PREV</small>42.9 AIによる脅威検知</a>
+          <a class="next" href="ch42-11.html"><small>NEXT</small>42.11 AI利用ガイドライン</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

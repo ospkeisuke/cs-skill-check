@@ -23,7 +23,9 @@ foreach ($srcFile in Get-ChildItem $SrcDir -Filter *.src | Sort-Object Name) {
 
   $ch = $meta['chapter'].Split('|')   # 3|ネットワークの基礎|1|第1部 ITとセキュリティの基礎
   $chNo = $ch[0]; $chTitle = $ch[1]; $partNo = $ch[2]; $partTitle = $ch[3]
-  $chPad = $chNo.PadLeft(2, '0')
+  $isFinal = ($chNo -eq '終')
+  $chPad = if ($isFinal) { '45' } else { $chNo.PadLeft(2, '0') }
+  $chShort = if ($isFinal) { '終章' } else { "第${chNo}章" }
   $secNo = $meta['no']; $title = $meta['title']
   $prev = $meta['prev'].Split('|'); $next = $meta['next'].Split('|')
 
@@ -127,7 +129,7 @@ foreach ($srcFile in Get-ChildItem $SrcDir -Filter *.src | Sort-Object Name) {
   $nextTag = if ($next[0] -eq '-') { "<span class=""next"" aria-disabled=""true""><small>NEXT</small>$(Esc $next[1])</span>" } else { "<a class=""next"" href=""$($next[0])""><small>NEXT</small>$(Esc $next[1])</a>" }
   [void]$sb.Append("        <nav class=""pager"" aria-label=""前後のページ"">`n          <a href=""$($prev[0])""><small>PREV</small>$(Esc $prev[1])</a>`n          $nextTag`n        </nav>`n      </div>`n    </section>`n")
 
-  $chLabel = "第${chNo}章 $chTitle"
+  $chLabel = "$chShort $chTitle"
   $page = @"
 <!DOCTYPE html>
 <html lang="ja">
@@ -153,7 +155,7 @@ foreach ($srcFile in Get-ChildItem $SrcDir -Filter *.src | Sort-Object Name) {
       </a>
       <nav class="site-nav" aria-label="サイト内">
         <a href="index.html">目次</a>
-        <a href="ch$chPad-index.html">第${chNo}章</a>
+        <a href="ch$chPad-index.html">$chShort</a>
       </nav>
     </div>
   </header>

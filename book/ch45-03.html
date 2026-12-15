@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>終.3 分からないことを安全に検証する | 終章 学び続けるセキュリティ専門家へ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="分からないことを推測で埋めず、他人のシステムで試さずに確かめるために、読む・聞く・試す・小さく本番で確かめる・試さない、の五つの段から確かめ方を選ぶ方法、試してよい範囲、生成AIやインターネット上の答えの確かめ方、確かめたことの記録の残し方を学びます。あおば商事が取引先の質問票の問いに、確かめてから答える場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch45-index.html">終章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch45-index.html">終章 学び続けるセキュリティ専門家へ</a></li>
+          <li aria-current="page">終.3 分からないことを安全に検証する</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">終章 学び続けるセキュリティ専門家へ</span>
+          <span class="article-hero__no">SECTION 終.3</span>
+        </div>
+        <h1 class="article-hero__title">分からないことを安全に検証する</h1>
+        <p class="article-hero__lead">専門家にも、分からないことは毎日のように出てきます。そのときに起きやすい失敗は二つあります。推測で答えてしまうことと、確かめようとして、試してはいけない場所で試してしまうことです。この節では、分からないことを、安全な順に確かめる方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#unknown">「分からない」から始める</a></li>
+            <li><a href="#ladder">確かめ方を選ぶ五つの段</a></li>
+            <li><a href="#boundary">試してよい範囲</a></li>
+            <li><a href="#ai">生成AIとインターネット上の答えを確かめる</a></li>
+            <li><a href="#record">確かめたことを残す</a></li>
+            <li><a href="#aoba">取引先の質問票の一問</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="unknown" aria-labelledby="h-unknown">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-unknown">「分からない」から始める</h2></div>
+        <div class="article-content">
+          <p>39.1では、事実、推測、分からないことを分けて書く方法を学びました。分からないことがあるのは、専門家として恥ずかしいことではありません。<span class="marker">問題になるのは、分からないことを推測で埋めて、事実のように伝えること</span>です。</p>
+          <p>分からないことに気付いたら、まず、次の三つを書き出します。</p>
+          <ul class="dot-list">
+          <li><b>何が分からないのか</b>：問いを一文にする（39.3）。「TLSは大丈夫か」ではなく、「自社のWebサイトは、TLS 1.0と1.1での接続を受け付けるか」のように書く</li>
+          <li><b>いつまでに、誰に答えるのか</b>：急ぐ問いか、確かめる時間がとれる問いか</li>
+          <li><b>間違えたら、何が困るのか</b>：誤った答えが、取引先への回答、設定の変更、経営の判断につながるか</li>
+          </ul>
+          <p>答えるまでに時間が要るときは、「確かめて、いつまでに答えます」と約束します（41.12）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ladder" aria-labelledby="h-ladder">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ladder">確かめ方を選ぶ五つの段</h2></div>
+        <div class="article-content">
+          <p>確かめ方には、安全で手軽なものから、影響が大きく準備の要るものまであります。表終-8の上の段から順に検討し、上の段で答えが出れば、下の段には進みません。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-8　確かめ方の五つの段</caption>
+          <thead><tr><th scope="col">段</th><th scope="col">方法</th><th scope="col">向いている問い</th><th scope="col">気を付けること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1 読む</th><td>提供元の文書、標準、法令、自社の構成の記録や台帳を読む（38.11、39.3）</td><td>仕様、初めの設定、期限、条文</td><td>版と日付を確かめる。解説記事は一次情報に戻る</td></tr>
+          <tr><th scope="row">2 聞く</th><td>提供元、委託先、相談先、社内の持ち主に尋ねる（39.6）</td><td>自社の環境での設定、契約の範囲、運用の実態</td><td>答えの根拠（画面の写し、文書）をもらう。会社の情報は必要な分だけ渡す</td></tr>
+          <tr><th scope="row">3 試す</th><td>自分が管理する検証環境で、本番から切り離して試す（第27章）</td><td>動き、記録に残るもの、手順の結果</td><td>架空のデータを使う。検証環境の決まりに従い、記録票を残す（27.6、27.8）</td></tr>
+          <tr><th scope="row">4 小さく本番で確かめる</th><td>承認を得て、範囲、時間、戻し方を決め、本番で小さく確かめる（39.7）</td><td>検証環境では再現できない、本番に固有の動き</td><td>持ち主の承認、止める条件、連絡先を決める。表示を見るだけの確かめを先に選ぶ</td></tr>
+          <tr><th scope="row">5 試さない</th><td>許可のない範囲では試さず、持ち主に知らせるか、専門の事業者に頼む</td><td>他人のシステムの弱さ、許可の範囲の外</td><td>不正アクセス禁止法などの法令、契約、事業者の決まりに触れるおそれがある（33.3）</td></tr>
+          </tbody></table></div>
+          <p>本書のCASEでも、担当者は、多くの問いを1段目と2段目で解いてきました。38.11では、日本語の記事の「7系すべて」を、英語の原文で確かめて「該当なし」と判断しました。39.3では、変更の記録と提供元の文書を読んで、原因をたどりました。<span class="marker">確かめるとは、まず試すことではなく、まず読んで聞くこと</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="boundary" aria-labelledby="h-boundary">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-boundary">試してよい範囲</h2></div>
+        <div class="article-content">
+          <p>3段目と4段目で試すときは、試す前に、試してよい範囲かを確かめます。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-9　試してよい範囲と、試してはいけない範囲</caption>
+          <thead><tr><th scope="col">対象</th><th scope="col">試してよいか</th><th scope="col">確かめること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">自分が作って管理する検証環境</th><td>試してよい</td><td>本番やインターネットに届かないこと、使うデータが架空であること（27.4、27.8）</td></tr>
+          <tr><th scope="row">主催者が許可した正規の演習の場</th><td>規則の範囲で試してよい</td><td>大会や演習の規則、対象の範囲、期間（40.7、40.11）</td></tr>
+          <tr><th scope="row">勤め先の本番の環境</th><td>持ち主の承認と、範囲・時間・戻し方を決めた場合だけ</td><td>会社の決まり、承認の記録、委託先の同意（27.9）</td></tr>
+          <tr><th scope="row">自社のサービスでも、ほかの会社が管理する設備</th><td>管理する会社の同意と、事業者の決まりの範囲だけ</td><td>制作会社、クラウドの事業者の試験の決まり（27.9）</td></tr>
+          <tr><th scope="row">他人のシステム、インターネット上のWebサイト</th><td>試さない</td><td>学ぶための操作でも、許可のない行為になりうる（33.3）</td></tr>
+          </tbody></table></div>
+          <p>FIRSTの倫理の枠組み（EthicsfIRST）は、インシデント対応やセキュリティのチームの人は、自分が許可されたシステムだけに対して行動し、自分の行動が影響する相手に、さらなる害を与えないようにすべきだとしています。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>他社のWebサイトやサービスを使っていて、弱さに気付いたように見えることがあります。そのときは、それ以上確かめるために試さないでください。見えたことを記録し、そのサービスの連絡の窓口（security.txtなど）か、IPAの脆弱性関連情報の届出の窓口に届け出ます（13.4）。勤め先の業務の中で気付いたときは、まず社内の担当者に相談します。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ai" aria-labelledby="h-ai">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ai">生成AIとインターネット上の答えを確かめる</h2></div>
+        <div class="article-content">
+          <p>分からないことを、生成AIのサービスや、インターネット上の質問の場で調べることは、今では当たり前になりました。どちらも、手がかりを早く得るのに役立ちます。ただし、42.1で学んだように、生成AIは、もっともらしく誤ることがあります。インターネット上の答えも、版や環境が違うことがあります。</p>
+          <ul class="dot-list">
+          <li><b>解説の段として扱う</b>：答えは、38.12の情報源の段階の「解説と事例」と同じ扱いにする。判断に使う点は、一次情報に戻って確かめる</li>
+          <li><b>入れてよい情報を守る</b>：会社の構成、記録、設定の内容は、会社が認めたサービスに、決まりで認められた分類だけを入れる（42.2、42.11）</li>
+          <li><b>命令はすぐに実行しない</b>：答えに書かれた命令やスクリプトは、何をするかを読んでから、検証環境で試す。本番では、表示するだけの命令から始める（38.7）</li>
+          <li><b>出どころを書く</b>：AIの答えを手がかりにしたときは、そのことと、確かめた一次情報を記録に書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="record" aria-labelledby="h-record">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-record">確かめたことを残す</h2></div>
+        <div class="article-content">
+          <p>確かめたことは、次に同じ問いが来たときと、後で誤りに気付いたときのために残します。39.3の調査メモと同じ考え方で、次の項目を書きます。</p>
+          <ol class="steps">
+          <li><div><b>問い</b><span>一文で書いた問い。</span></div></li>
+          <li><div><b>確かめ方</b><span>五つの段のどれで、何を読み、誰に聞き、どこで試したか。</span></div></li>
+          <li><div><b>結果と確からしさ</b><span>わかったことと、確からしさの言葉（25.10）。確かめられなかったことも書く。</span></div></li>
+          <li><div><b>範囲と日付</b><span>どの環境、どの版について確かめたか。確かめた日。</span></div></li>
+          <li><div><b>次に確かめる時期</b><span>版が変わる、契約が変わるなど、答えが変わりうるきっかけ。</span></div></li>
+          </ol>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>確かめられなかったことは、記録に書かないほうがよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>「確かめられなかった」「この範囲では見つからなかった」も、大切な結果です（37.6）。書いておけば、後で読む人が、答えの限界を知ることができます。推測で埋めると、後で読む人は事実と区別できません。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 06</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">取引先の質問票の一問</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「わかりません、から始めてよかった」</p>
+          <p>自動車部品の取引先から届いた質問票の更新版に、新しい問いが一つ加わっていました。「貴社のWebサイトは、TLS 1.0とTLS 1.1での接続を受け付けない設定になっていますか」。担当者は、すぐには答えられませんでした。Webサイトは制作会社が管理するクラウドの上で動き、利用者の通信はCDNを通っています（18.4）。どこでTLSの設定が決まっているのかを、正確には知りませんでした。</p>
+          <p>情報システムの担当は、「インターネット上の無料の検査サービスに、うちのサイトのアドレスを入れれば、すぐにわかりますよ」と提案しました。担当者は、自社のサイトでも、設備を管理しているのは制作会社とクラウドの事業者であることを思い出し（27.9）、まず表終-8の上の段から進めることにしました。</p>
+          <div class="table-wrap"><table>
+          <caption>表終-10　あおば商事の確かめの記録（要約）</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">問い</th><td>自社のWebサイトは、TLS 1.0とTLS 1.1での接続を受け付けないか</td></tr>
+          <tr><th scope="row">読む</th><td>三者の分担表（18.1）と構成の図を読み、利用者からのTLSの接続はCDNで終わり、その設定は制作会社が管理していることを確かめた</td></tr>
+          <tr><th scope="row">聞く</th><td>制作会社に尋ね、CDNの設定の画面の写しをもらった。受け付けるTLSの最も古い版は1.2になっていた</td></tr>
+          <tr><th scope="row">試す</th><td>担当者の会社のパソコンのブラウザーで自社のサイトを開き、開発者向けの画面で、自分の接続がTLS 1.3であることを見た（表示を見ただけ）</td></tr>
+          <tr><th scope="row">試さなかったこと</th><td>外部の検査サービスでの確かめ。使うときは、制作会社の同意とCDNの事業者の決まりを確かめてからにする</td></tr>
+          <tr><th scope="row">結果と範囲</th><td>CDNの設定では、TLS 1.2より古い版を受け付けない（確かめた日、制作会社の画面の写し）。CDNを通らずに利用者が届く公開の入口はない（18.4）</td></tr>
+          <tr><th scope="row">次に確かめる時期</th><td>CDNの設定の変更や、事業者の初めの設定の変更があったとき。制作会社の月次の報告の項目に加える</td></tr>
+          </tbody></table></div>
+          <p>担当者は、質問票に「はい」と答え、確かめた日と方法を書き添えました（設定の値は、説明のための架空の例）。</p>
+          <p>情報システムの担当は、「わかりません、と最初に言うのは少し勇気が要りますね。でも、どこで設定が決まっているかがわかったので、次に聞かれたら、すぐに答えられます」と話しました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>分からないことがあるのは問題ではない。分からないことを推測で埋めて、事実のように伝えることが問題になる</li>
+            <li>確かめ方は、読む、聞く、試す、小さく本番で確かめる、試さない、の五つの段の上から順に選ぶ。まず読んで聞く</li>
+            <li>試すのは、自分が管理する検証環境、許可された正規の演習の場、承認と範囲を決めた本番だけ。他人のシステムでは試さない</li>
+            <li>生成AIやインターネット上の答えは、解説の段として扱い、一次情報に戻って確かめる。命令は読んでから検証環境で試す</li>
+            <li>確かめたことは、問い、確かめ方、結果と確からしさ、範囲と日付、次に確かめる時期と一緒に残す。確かめられなかったことも書く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>確かめ方の五つの段</dt><dd>読む、聞く、試す、小さく本番で確かめる、試さない。安全で手軽な段から順に選ぶ。この資料での整理。<span class="terms__ref">→ 第27章、39.3を参照</span></dd></div>
+            <div class="terms__item"><dt>試してよい範囲</dt><dd>自分が管理し、試すことを許された対象の範囲。勤め先の本番やほかの会社が管理する設備では、持ち主の承認と同意が要る。<span class="terms__ref">→ 27.9、33.3を参照</span></dd></div>
+            <div class="terms__item"><dt>EthicsfIRST<small>Ethics for Incident Response and Security Teams</small></dt><dd>FIRSTが示す、インシデント対応とセキュリティのチームの倫理の枠組み。許可されたシステムだけに対して行動することなどを示す。<span class="terms__ref">→ 39.10を参照</span></dd></div>
+            <div class="terms__item"><dt>確かめの記録</dt><dd>問い、確かめ方、結果と確からしさ、範囲と日付、次に確かめる時期を書いた記録。39.3の調査メモと同じ考え方。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">取引先からの質問にすぐ答えられないときは、相手を待たせないために、推測でも「はい」と答えておくのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　推測で埋めず、「確かめて、いつまでに答えます」と約束します。<a href="#unknown">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">並べ替え</span>
+              <p class="quiz-item__stem">確かめ方の五つの段のうち、本文の考え方で先に検討する順に並べたものはどれですか。<br>① 試す　② 聞く　③ 小さく本番で確かめる　④ 読む</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>①→④→②→③</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>③→①→②→④</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>④→②→①→③</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　読む、聞く、試す、小さく本番で確かめる、の順に検討し、上の段で答えが出れば下の段には進みません。<a href="#ladder">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">個人で使っている他社の通販サイトで、URLの一部を変えると他人の注文が見えそうだと気付きました。最も適切な対応はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>それ以上試さず、見えたことを記録して、そのサイトの連絡の窓口かIPAの届出の窓口に届け出る</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>本当に見えるかを確かめるため、URLをいくつか変えて試す</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>SNSに書き込んで、ほかの人にも確かめてもらう</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　他人のシステムでは、学ぶためや確かめるための操作でも試しません。持ち主に知らせるか、届け出ます。<a href="#boundary">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">生成AIのサービスの答えにあった命令を使うときの扱いとして、本文に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>答えが自信のある書き方なら、本番ですぐに実行する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>何をする命令かを読んでから、検証環境で試す。判断に使う点は一次情報で確かめる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>AIの答えを手がかりにしたことは、記録に書かない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　生成AIの答えは解説の段として扱います。命令は読んでから検証環境で試し、出どころも記録します。<a href="#ai">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">取引先の質問票の問いに答えるとき、あおば商事が行ったことはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>情報システムの担当の提案どおり、外部の検査サービスで、すぐに自社のサイトを調べた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>わからないので、「はい」と答えた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>分担表と構成を読み、制作会社に設定の画面の写しをもらい、自分のブラウザーの表示を見て、確かめた日と方法を添えて答えた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　上の段から順に確かめ、外部の検査サービスは、制作会社の同意と事業者の決まりを確かめるまで使いませんでした。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>検証環境と法的・倫理的な注意：<a href="ch27-01.html">27.1 実験環境を分離する理由</a>、<a href="ch27-09.html">27.9 法的・倫理的な注意点</a></li>
+              <li>仮説検証と調査力：<a href="ch39-02.html">39.2 仮説検証</a>、<a href="ch39-03.html">39.3 調査力</a></li>
+              <li>脆弱性の届け出：<a href="ch13-04.html">13.4 既知の脆弱性と未知の脆弱性</a></li>
+              <li>次の節：確かめた知識を新しく保つために、最新の情報を継続的に集める仕組みを学びます。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「EthicsfIRST: Ethics for Incident Response and Security Teams」（FIRST、2026年12月14日確認、https://www.first.org/global/sigs/ethics/ethics-first）：チームのメンバーが許可されたシステムだけに対して行動し、自分の行動が影響する相手にさらなる害を与えないようにすること（Duty to acknowledgeの項）。務めの日本語は、この資料での訳</li>
+            <li>「脆弱性関連情報の届出受付」（IPA、https://www.ipa.go.jp/security/vuln/report/index.html）：13.4で確かめた内容です</li>
+            <li>「不正アクセス行為の禁止等に関する法律」（e-Gov法令検索、https://laws.e-gov.go.jp/law/411AC0000000128）：33.3と27.9で確かめた内容です</li>
+            <li>表終-8〜表終-10と、確かめ方の五つの段の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例で、TLSの設定の値は架空です。製品やサービスの名前は挙げていません。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch45-02.html"><small>PREV</small>終.2 技術・人・組織を総合的に見る</a>
+          <a class="next" href="ch45-04.html"><small>NEXT</small>終.4 最新情報を継続的に収集する</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

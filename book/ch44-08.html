@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44.8 サイバー攻撃の自動化 | 第44章 新しい技術と将来の脅威 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="攻撃の自動化の歴史と、AIで判断の要る段階まで自動になる変化を、英国NCSCの評価（公開から悪用までの時間の短縮、脆弱性の発見と悪用の支援）、日本政府の2026年5月の対策、AI事業者の報告から学びます。AIエージェントが狙われる将来と、速さには入口を減らす・更新を速くする・守りの自動化と人の承認・フィッシング耐性・入られる前提で備える考え方を確かめ、あおば商事が相談先の月次の報告から決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch44-index.html">第44章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch44-index.html">第44章 新しい技術と将来の脅威</a></li>
+          <li aria-current="page">44.8 サイバー攻撃の自動化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第44章 新しい技術と将来の脅威</span>
+          <span class="article-hero__no">SECTION 44.8</span>
+        </div>
+        <h1 class="article-hero__title">サイバー攻撃の自動化</h1>
+        <p class="article-hero__lead">44.7までは、信頼の置き場所とつながる範囲の変化を学びました。この節では、三つ目の問い「どれだけ速く、大きくなるか」を、攻撃の自動化に当てます。第42章で学んだ「攻撃者がAIを使う」面を、これから先の変化として確かめます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#history">自動化は、ずっと前から</a></li>
+            <li><a href="#ai">AIで、何が変わるのか</a></li>
+            <li><a href="#agents">AIエージェントが、狙われる</a></li>
+            <li><a href="#defense">速さには、仕組みで備える</a></li>
+            <li><a href="#aoba">相談先の月次の報告から</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="history" aria-labelledby="h-history">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-history">自動化は、ずっと前から</h2></div>
+        <div class="article-content">
+          <p>攻撃の自動化は、新しいことではありません。これまでの章で、次のような自動化を見てきました。</p>
+          <ul class="dot-list">
+          <li><b>探す</b>：インターネット全体のアドレスを、決まった順に調べ続けるスキャン（11.5）</li>
+          <li><b>試す</b>：漏れたパスワードの組を、多くのサービスに自動で試すログインの試み（11.6）</li>
+          <li><b>広げる</b>：初期のパスワードのままの機器に入り込み、自分を広げるボット（10.7）</li>
+          <li><b>売る</b>：攻撃の道具と手順を貸し出し、技術の少ない者でも使えるようにする仕組み（9.3）</li>
+          </ul>
+          <p>これらは、手順が決まっていて、判断の要らない作業の自動化でした。人が判断しなければならない段階、例えば、見つけた弱さをどう突くかを考える、入った先で何が大事なデータかを見極める、相手に合わせた自然な文章を書く、といった段階は、人の手と時間が必要でした。</p>
+          <p>AIで変わるのは、<span class="marker">この判断の要る段階の一部まで、機械が速く、大量に行えるようになる</span>ことです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="ai" aria-labelledby="h-ai">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ai">AIで、何が変わるのか</h2></div>
+        <div class="article-content">
+          <p>英国NCSCは、2025年5月に公表した評価で、2027年までの見通しを示しています。AIは侵入の活動の要素をより効果的で効率的にし続け、攻撃の頻度と強さを増やすことがほぼ確実だとしています。最も大きな変化は、AIの支援による脆弱性の調査と悪用の手段の開発で、脆弱性の公開から悪用までの時間はすでに数日に縮んでおり、AIでさらに縮むことがほぼ確実だとしています。また、AIの脅威に追い付ける仕組みと、追い付けない多くの仕組みの間で、差が広がることもほぼ確実だとしています。</p>
+          <p>日本でも、総務省の情報通信白書（令和8年版）は、最先端のAIのモデルで脆弱性の発見などの性能がこれまでのモデルを大きく上回っていることを受けて、政府が2026年5月に関係省庁の会議を開き、重要インフラへの対応と、脆弱性を見つけて直すときの対応の両方から、政府全体の対策をまとめたと説明しています。</p>
+          <p>AIの事業者も、悪用の報告を公表しています。Anthropicは2025年11月、国家を背景とすると評価した集団が、同社のAIを使って約30の組織への侵入を試みた活動を見つけて止めたと報告しました。報告によると、AIが侵入の作業の大部分を自分で進め、人は重要な判断の場面に関わっていました。一方で、AIが誤った結果を出すこともあったとしています。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-19　攻撃の段階ごとの、自動化で変わることと守り</caption>
+          <thead><tr><th scope="col">段階</th><th scope="col">自動化で変わること</th><th scope="col">守り</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">調べる</th><td>公開された情報と、インターネットから見える機器を、速く広く調べる</td><td>見えている入口を減らす（9.7）。公開する情報を絞る（42.4）</td></tr>
+          <tr><th scope="row">弱さを突く</th><td>公開された脆弱性の悪用の手段が、早く作られる</td><td>悪用が確認されたものを最優先で直す（13.10）。修正の前の回避策（13.5）</td></tr>
+          <tr><th scope="row">人をだます</th><td>相手に合わせた自然な文章や声が、大量に作られる（42.4、42.5）</td><td>フィッシング耐性のある認証（5.8）。別の経路で確かめる（第7章）</td></tr>
+          <tr><th scope="row">入った後</th><td>入った先の調べと横展開が、速く進む</td><td>最小権限と区切り（15.1、17.4）。いつもと違う動きに気付く（23.9）</td></tr>
+          <tr><th scope="row">目的を果たす</th><td>大事なデータの見極めと持ち出しが速くなる</td><td>持ち出しの見張り（19.5）。戻せる備え（19.8）</td></tr>
+          </tbody></table></div>
+          <p>NCSCは、2027年までの変化の多くは、まったく新しい攻撃の道ではなく、すでにある手口の強化によるものだとしています。<span class="marker">守りの考え方は変わらず、変わるのは、その守りを当てるまでに使える時間</span>です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="agents" aria-labelledby="h-agents">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-agents">AIエージェントが、狙われる</h2></div>
+        <div class="article-content">
+          <p>42.3と42.10で学んだように、会社の中でも、AIに道具と権限を渡して作業を任せる仕組み（AIエージェント）が使われ始めています。これからは、攻撃者が、AIエージェントそのものを狙うことが増えると考えられます。</p>
+          <ul class="dot-list">
+          <li><b>読ませて、動かす</b>：AIエージェントが読むメールや文書やWebページに、指示を紛れ込ませて、渡された道具を使わせる（42.3の間接の指示）</li>
+          <li><b>権限を借りる</b>：AIエージェントが持つアカウントやAPIキーの権限で、攻撃者が直接は届かないデータに届く</li>
+          <li><b>速さを借りる</b>：AIエージェントは人より速く多くの作業を行うため、誤った動きも速く広がる</li>
+          </ul>
+          <p>備えは、第42章で決めたことの延長です。AIエージェントに渡す道具と権限を、任せる作業に必要な分だけにする（17.4）、状態を変える操作や外に送る操作は人が承認する、記録を残して見張る、の三つを続けます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="defense" aria-labelledby="h-defense">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-defense">速さには、仕組みで備える</h2></div>
+        <div class="article-content">
+          <p>攻撃が速く大きくなるときに、守る側が人の手だけで追い付こうとすると、必ず遅れます。次の五つを、仕組みとして持っておきます。</p>
+          <ol class="steps">
+          <li><div><b>入口を減らす</b><span>インターネットから見える機器と管理の画面を減らし、残るものの一覧を、外から定期的に確かめる（9.7、第28章）。</span></div></li>
+          <li><div><b>直す速さを決めておく</b><span>悪用が確認された脆弱性の回避策をその日のうちに当てる、という決まりを前もって決めておく（13.10）。判断に時間をかけない。</span></div></li>
+          <li><div><b>守りも自動にし、人が承認する</b><span>決まった判断は自動で行い、影響の大きい判断は提案を人が承認する（42.10の三つの区分、23.6）。</span></div></li>
+          <li><div><b>だまされても入れない認証</b><span>自然な文章や声にだまされても、フィッシング耐性のある認証なら、偽のサイトに鍵は渡らない（5.8）。</span></div></li>
+          <li><div><b>入られる前提で備える</b><span>入られても広がらない区切りと、戻せるバックアップを持つ（15.1、19.8、第24章）。</span></div></li>
+          </ol>
+          <p>NCSCは、追い付ける仕組みと追い付けない仕組みの差が広がるため、多くの仕組みを一度に守る「規模のセキュリティ」がますます大切になるとしています。中小の会社にとっては、更新が自動で届き、初めから安全な設定になっている製品とサービスを選ぶこと（22.11）が、その一つになります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">相談先の月次の報告から</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「数時間で来るなら、待っている時間はない」</p>
+          <p>相談先のセキュリティ会社の月次の報告に、次のことが書かれていました。ある週、本社の出入口の機器の提供元が、VPNの機能の脆弱性と回避策を公表しました（説明のための架空の例）。公表の数時間後から、本社のVPNの入口に、その脆弱性を確かめるような通信が、多くのアドレスから届き始めました。あおば商事では、13.10の決まりどおり、導入業者が公表の日の夕方に回避策を当て、翌日に提供元の手順で侵害の跡がないことを確かめていました。</p>
+          <p>報告には、相談先からの提案も書かれていました。「悪用が確認された脆弱性を確かめる通信を送ってきたアドレスを、出入口の機器で自動で止める設定にしてはどうか」。担当者は、42.10で決めた任せる範囲の三つの区分に当てはめ、表44-20のように整理して、委員会に出しました。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-20　攻撃の速さに合わせて決めた、自動にすることと人が決めること（要約）</caption>
+          <thead><tr><th scope="col">作業</th><th scope="col">区分</th><th scope="col">理由と条件</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">悪用が確認された脆弱性を確かめる通信の送り主を、一定の期間止める</th><td>自動で行う</td><td>戻せる。業務の通信を止めるおそれが小さい。止めた件数を毎月の報告に入れる</td></tr>
+          <tr><th scope="row">悪用が確認された脆弱性の回避策を当てる</th><td>提案して、人が承認する</td><td>導入業者が案を作り、担当者が承認してその日のうちに当てる。夜間と休日は相談先の当番が担当者に電話する</td></tr>
+          <tr><th scope="row">VPNの入口そのものを止める</th><td>人が行う</td><td>営業所とテレワークの業務が止まる。総務部長が影響を見て決める</td></tr>
+          <tr><th scope="row">インターネットから見える機器の一覧の確かめ</th><td>自動で行う</td><td>相談先が外から毎週確かめ、一覧にない機器が見えたら担当者に知らせる（9.7）</td></tr>
+          </tbody></table></div>
+          <p>同じ委員会で、42.12で受け入れを保留していたR-14（マイページのAIのチャット）について、第1段階の公開前の診断の結果が報告されました。間接の指示を含む架空の文書を使った試験では、AIの答えにリンクを表示させようとする試みは、答えを表示する側の作りで止まり、注文の確定や外への送信はできないことが確かめられていました。所有者の営業部長は、残るリスクを受け入れ、第1段階を公開することを決めました。</p>
+          <p>社長は言いました。「攻撃が数時間で来るなら、そのときに会議を開いていては間に合わない。何を自動にして、何を誰が決めるかを、先に決めておくのだな」。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>攻撃の自動化は以前からある。AIで変わるのは、判断の要る段階の一部まで、速く大量に行えるようになること</li>
+            <li>英国NCSCは、脆弱性の公開から悪用までの時間がさらに縮み、追い付ける仕組みと追い付けない仕組みの差が広がると評価している</li>
+            <li>多くの変化は、新しい攻撃の道ではなく、すでにある手口の強化。変わるのは、守りを当てるまでに使える時間</li>
+            <li>AIエージェントは、読ませて動かす、権限を借りる、速さを借りる、の形で狙われる。道具と権限を絞り、人が承認し、記録する</li>
+            <li>入口を減らす、直す速さを決めておく、守りも自動にして人が承認する、フィッシング耐性、入られる前提、を仕組みとして持つ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>攻撃の自動化<small>attack automation</small></dt><dd>攻撃の手順を、機械で速く大量に行うこと。AIで、判断の要る段階の一部まで広がっている。<span class="terms__ref">→ 第42章を参照</span></dd></div>
+            <div class="terms__item"><dt>公開から悪用までの時間<small>time to exploit</small></dt><dd>脆弱性が公開されてから、攻撃に使われるまでの時間。英国NCSCは、すでに数日に縮み、さらに縮むと評価している。<span class="terms__ref">→ 13.11を参照</span></dd></div>
+            <div class="terms__item"><dt>AIエージェント<small>AI agent</small></dt><dd>AIに道具と権限を渡して、作業を任せる仕組み。読ませて動かす、権限を借りる、の形で狙われる。<span class="terms__ref">→ 42.10を参照</span></dd></div>
+            <div class="terms__item"><dt>規模のセキュリティ<small>cyber security at scale</small></dt><dd>多くの仕組みを一度に守る考え方。更新が自動で届き、初めから安全な設定の製品を選ぶことが含まれる。<span class="terms__ref">→ 22.11を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">AIによって攻撃の自動化で変わることとして、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>初めて、攻撃の手順が自動になる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>判断の要る段階の一部まで、機械が速く大量に行えるようになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>攻撃に人がまったく関わらなくなり、守りの考え方がすべて変わる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　スキャンやボットのような判断の要らない作業の自動化は以前からありました。AIで、判断の要る段階の一部まで広がります。<a href="#history">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">英国NCSCの評価では、脆弱性の公開から悪用までの時間はすでに数日に縮んでおり、AIでさらに縮むことがほぼ確実だとされている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A（正しい）</b>　NCSCは、AIの支援による脆弱性の調査と悪用の手段の開発が最も大きな変化だと評価しています。<a href="#ai">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">本文の説明で、AIエージェントが狙われる形として挙げられていないものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>読むメールや文書に指示を紛れ込ませて、渡された道具を使わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>AIエージェントが持つ権限で、攻撃者が直接は届かないデータに届く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>AIエージェントを使うと、パソコンの電源が自動で切れる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　読ませて動かす、権限を借りる、速さを借りる、の形で狙われます。道具と権限を絞り、人が承認し、記録します。<a href="#agents">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">公表の数時間後から脆弱性を確かめる通信が届くような状況への備えとして、本文の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>悪用が確認された脆弱性の回避策をその日のうちに当てる決まりと、自動にすることと人が決めることの区分を、前もって決めておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>通信が届いてから会議を開き、何をするかを話し合う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>守りの判断は、影響の大きいものも含めて、すべて自動にする</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　判断に時間をかけないよう前もって決めておきます。影響の大きい判断は、提案を人が承認する形にします。<a href="#defense">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、VPNの入口そのものを止める作業をどの区分にしましたか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>自動で行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>人が行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>提案して、人が承認する</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　VPNの入口を止めると、営業所とテレワークの業務が止まります。影響を見て総務部長が決めます。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>AIを利用した攻撃と業務の自動化：<a href="ch42-04.html">42.4 AIを利用したフィッシング</a>、<a href="ch42-10.html">42.10 セキュリティ業務の自動化</a></li>
+              <li>プロンプトインジェクション：<a href="ch42-03.html">42.3 プロンプトインジェクション</a></li>
+              <li>脆弱性の優先順位と悪用までの流れ：<a href="ch13-10.html">13.10 脆弱性の優先順位付け</a>、<a href="ch13-11.html">13.11 脆弱性を悪用されるまでの流れ</a></li>
+              <li>攻撃対象領域：<a href="ch09-07.html">9.7 攻撃対象領域</a></li>
+            </ul>
+            <p>次の節では、攻撃が国の資源で支えられるときの、国家関与型攻撃を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Impact of AI on cyber threat from now to 2027」（英国NCSC、評価の報告、2025年5月、https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027）：AIが侵入の活動を効果的で効率的にし続けること、脆弱性の調査と悪用の手段の開発が最も大きな変化であること、公開から悪用までの時間の短縮、追い付ける仕組みと追い付けない仕組みの差、多くの変化がすでにある手口の強化によること、規模のセキュリティ</li>
+            <li>「令和8年版 情報通信白書」第Ⅱ部第2章第5節「AIの高度化を踏まえたサイバーセキュリティ対策の推進」（総務省、https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd225440.html）：最先端のAIのモデルの脆弱性の発見などの性能、2026年5月の関係省庁の会議と政府全体の対策のパッケージ</li>
+            <li>「Disrupting the first reported AI-orchestrated cyber espionage campaign」（Anthropic、2025年11月、https://www.anthropic.com/news/disrupting-AI-espionage）：国家を背景とすると評価した集団の活動、約30の組織、AIが作業の大部分を進め人が重要な判断に関わったこと、AIの誤り。事業者の報告であり、この資料では評価の内容を確かめていない</li>
+            <li>表44-19、表44-20は、この資料で整理したものです。速さに備える五つの仕組みの分け方は、この資料での整理です。CASEの脆弱性と通信は、説明のための架空の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch44-07.html"><small>PREV</small>44.7 新しい認証技術</a>
+          <a class="next" href="ch44-09.html"><small>NEXT</small>44.9 国家関与型攻撃</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

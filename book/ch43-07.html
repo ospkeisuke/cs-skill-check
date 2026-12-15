@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43.7 資産の可視化 | 第43章 IoT・OT・制御システムのセキュリティ | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="IoT・OTの機器を守る出発点として、機器を見つけて台帳にする資産の可視化を学びます。台帳に書く項目と、重要さと役目による分類、書類と購買の記録、現地を歩くこと、通信を見守る受動的な方法、機器に問い合わせる能動的な方法の比べ方と、OTで能動的な方法を使うときの注意を整理し、台帳を古くしない仕組みを学びます。あおば商事が本社と営業所を歩いて、つながる機器を書き出す場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch43-index.html">第43章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch43-index.html">第43章 IoT・OT・制御システムのセキュリティ</a></li>
+          <li aria-current="page">43.7 資産の可視化</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第43章 IoT・OT・制御システムのセキュリティ</span>
+          <span class="article-hero__no">SECTION 43.7</span>
+        </div>
+        <h1 class="article-hero__title">資産の可視化</h1>
+        <p class="article-hero__lead">43.1では、誰も一覧に載せていなかった梱包機と携帯回線のルーターが見つかりました。この節では、偶然に頼らず、会社の中のIoT・OTの機器を見つけて台帳にし、台帳を古くしない方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#why">知らない機器は、守れない</a></li>
+            <li><a href="#items">台帳に書く項目</a></li>
+            <li><a href="#how">止めずに、見つける</a></li>
+            <li><a href="#keep">台帳を、古くしない</a></li>
+            <li><a href="#aoba">本社と営業所を、歩く</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="h-why">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-why">知らない機器は、守れない</h2></div>
+        <div class="article-content">
+          <p>13.1では脆弱性を管理するための一覧を、10.2では接続する機器の台帳を作りました。IoTとOTでも、守りの出発点は同じです。<span class="marker">何があり、どこにつながり、誰が持ち主かを知らなければ、区画にも分けられず、更新の知らせも受け取れず、異常にも気付けません</span>。</p>
+          <p>IoTとOTの機器は、ITの端末より見落とされやすい機器です。設備の予算で買われて情報システムの担当者を通らない、業者が設置して業者だけが中身を知っている、画面がなく見た目では通信の機器とわからない、といった理由です（43.1）。</p>
+          <p>米国のCISAなどは、2025年8月に、OTの持ち主と運用者向けの「Foundations for OT Cybersecurity: Asset Inventory Guidance for Owners and Operators」を公表しました。この指針は、OTの資産の台帳を作り、重要さと役目で機器を分類する分類の体系（タクソノミー）と組み合わせ、台帳を保ち、使うことを勧めています。台帳は、脆弱性の優先順位付け、許可していない機器の発見、ネットワークの区切りの改善、インシデントへの対応に使います。NISTのSP 800-82の第4版の案（2026年9月）でも、資産の管理とネットワークの見守りの指針が広げられています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="items" aria-labelledby="h-items">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-items">台帳に書く項目</h2></div>
+        <div class="article-content">
+          <p>IoT・OTの機器の台帳に書く項目の例を、表43-16にまとめます。13.1の一覧と10.2の台帳の項目に、IoTとOTに特有の項目を加えたものです。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-16　IoT・OTの機器の台帳に書く項目の例</caption>
+          <thead><tr><th scope="col">まとまり</th><th scope="col">項目</th><th scope="col">IoT・OTで特に大事な理由</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何か</th><td>種類、作り手、型番、ファームウェアやソフトウェアの版、中のOSの版</td><td>脆弱性の知らせと照らし合わせる。機器全体と中の部品の両方の版を書く（43.4）</td></tr>
+          <tr><th scope="row">どこか</th><td>置き場所、ネットワークの区画、IPアドレス、MACアドレス</td><td>現地で探せるように、建物と部屋まで書く</td></tr>
+          <tr><th scope="row">どうつながるか</th><td>通信の相手、使う通信の方式とポート、外への回線（携帯回線など）、遠隔保守の有無</td><td>社内を通らない道を見落とさない（43.1、43.6）</td></tr>
+          <tr><th scope="row">誰のものか</th><td>持ち主、作り手と保守の業者の連絡先、保守の契約の期限</td><td>誰が決めるかをはっきりさせる（43.1）</td></tr>
+          <tr><th scope="row">どれだけ大事か</th><td>止まったときの業務への影響、安全への影響、代わりの手順</td><td>重要さで分類し、守りと対応の順番を決める（43.9）</td></tr>
+          <tr><th scope="row">守りの状態</th><td>サポートの期限、初期パスワードを変えたか、例外の一覧の番号、設定とプログラムの控えの場所</td><td>更新できない機器を例外として追う（43.4）</td></tr>
+          </tbody></table></div>
+          <p>パスワードの値そのものは、台帳に書きません。保管の場所と持ち主を書きます（43.5）。台帳には攻撃者にとって役立つ情報が集まるため、見られる人を絞って保管します（19.4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="h-how">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-how">止めずに、見つける</h2></div>
+        <div class="article-content">
+          <p>機器を見つける方法は、表43-17の四つに分けられます。ITでは、許可を得て機器に問い合わせるスキャン（28.4）がよく使われますが、OTでは、止めない方法から先に使います。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-17　機器を見つける方法の比べ方</caption>
+          <thead><tr><th scope="col">方法</th><th scope="col">内容</th><th scope="col">得意なこと</th><th scope="col">注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">書類と記録を集める</th><td>購買の記録、保守の契約書、設備の図面、業者の作業報告を集める</td><td>持ち主と業者がわかる。現地に行かずに始められる</td><td>書類にない機器や、後から付けたものは漏れる</td></tr>
+          <tr><th scope="row">現地を歩く</th><td>建物と設備を、持ち主と一緒に歩いて、機器とケーブルとアンテナを確かめる</td><td>社内のネットワークにつながっていない機器や、携帯回線の機器を見つけられる</td><td>手間がかかる。機器に触らず、見るだけにする</td></tr>
+          <tr><th scope="row">通信を見守る（受動的）</th><td>区画の出入りの記録や、スイッチで写した通信を読んで、つながっている機器と相手を知る</td><td>機器に何も送らないので、止める心配がない</td><td>通信をしていない機器や、社内を通らない回線は見えない。通信の取得は許可された範囲で行う</td></tr>
+          <tr><th scope="row">機器に問い合わせる（能動的）</th><td>スキャンや、作り手の管理の道具で機器に問い合わせて、版や設定を知る</td><td>版や設定まで詳しくわかる</td><td>想定していない通信で止まる機器がある（28.4）。作り手と持ち主の了承を得て、止まってよい時間に行う</td></tr>
+          </tbody></table></div>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>動いている工場や設備のネットワークで、スキャンの道具を使わないでください。28.4で見たように、古い機器や組み込みの機器は、想定していない通信で止まったり、思わぬ動きをしたりすることがあります。機器に問い合わせる方法は、設備の持ち主と作り手の了承を得て、計画の停止の日など止まってよい時間に、作り手が勧める方法で行います。他社の工場や設備の機器を調べることは、許可がなければ行ってはいけません。</p>
+          </div></div>
+          <p>四つの方法は、組み合わせて使います。<span class="marker">書類で持ち主を知り、現地を歩いて形を確かめ、通信を見守って相手を知り、足りないところだけを了承を得て問い合わせる</span>、という順にすると、止めずに台帳を作れます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keep" aria-labelledby="h-keep">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keep">台帳を、古くしない</h2></div>
+        <div class="article-content">
+          <p>台帳は、作った日から古くなり始めます。機器は増え、業者は設定を変え、版は上がります。台帳を古くしないためには、次のきっかけで書き直す仕組みを作ります。</p>
+          <ul class="dot-list">
+          <li><b>買うとき</b>：購買の申請の様式に「ネットワークや回線につながるか」の欄を設け、つながる機器は台帳に載せてから使い始める（43.5の総務部長の決定）</li>
+          <li><b>業者が作業したとき</b>：作業報告に、変えた設定と版を書いてもらい、台帳を直す</li>
+          <li><b>知らない機器を見つけたとき</b>：区画の見守りで見慣れない機器が見えたら、持ち主を確かめる（15.9の見慣れないアクセスポイントの知らせと同じ考え方）</li>
+          <li><b>決めた間隔で</b>：年に1回、現地を歩いて台帳と突き合わせる</li>
+          </ul>
+          <p>台帳は、ほかの守りの入力になります。脆弱性の知らせを受けたときに該当するかを調べ（13.7）、区画の規則を決め（43.6）、インシデントのときに止まると困る機器と連絡先を探します（43.10）。<span class="marker">使われる台帳は、古くなるとすぐに困る人が出るので、古くなりにくい</span>ものです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">本社と営業所を、歩く</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「これも、つながっていたんですね」</p>
+          <p>担当者と情報システムの担当は、総務部長と各拠点の責任者と一緒に、本社と二つの営業所を半日ずつ歩きました。その前に、総務部と営業所の購買の記録と保守の契約書を3年分集め、つながる機器らしいものに印を付けておきました。歩くときは、機器には触らず、写真を撮るときは画面やラベルの認証情報が写らないようにしました。</p>
+          <p>書き出すと、13.1の一覧と10.2の台帳に載っていなかったものが、表43-18のように見つかりました。</p>
+          <div class="table-wrap"><table>
+          <caption>表43-18　歩いて見つかった、台帳になかった機器（要約）</caption>
+          <thead><tr><th scope="col">機器</th><th scope="col">つながり方</th><th scope="col">持ち主と、決めたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">営業所の倉庫の梱包機と携帯回線のルーター</th><td>携帯回線でメーカーのクラウドへ（43.1）</td><td>営業所の所長。43.5、43.6で対応済み</td></tr>
+          <tr><th scope="row">営業所の倉庫の温度の記録計</th><td>携帯回線で記録計の作り手のクラウドへ</td><td>営業所の所長。クラウドの管理のアカウントを17.2の一覧に加え、多要素認証を有効にした</td></tr>
+          <tr><th scope="row">本社の会議室のテレビ会議の機器</th><td>社員の端末の区画につながっていた</td><td>総務部長。機器の区画に移し、更新の担当を導入業者に決めた</td></tr>
+          <tr><th scope="row">本社のビルの入退室の機器と空調</th><td>ビルの管理会社の設備で、あおば商事のネットワークとはつながっていない</td><td>ビルの管理会社。入退室の記録の扱いと、事故のときの連絡先を確かめ、委託先の一覧に加えた</td></tr>
+          <tr><th scope="row">社用車の通信型のドライブレコーダー</th><td>携帯回線で作り手のクラウドへ</td><td>総務部長。映像を見られるアカウントの一覧と、映像の保管の期間を確かめた</td></tr>
+          </tbody></table></div>
+          <p>担当者は、13.1の脆弱性を管理するための一覧と、10.2の機器の台帳を一つにまとめ、表43-16の項目の列を加えて「機器の台帳」としました。重要さの欄には、43.9で決める「止まったときの業務と安全への影響」を書くことにしました。総務部長は、購買の申請の様式の新しい欄を、翌月から全部署で使い始めると決め、年に1回、現地を歩いて台帳と突き合わせることを、委員会の年間の予定に加えました。</p>
+          <p>社長は表を見て言いました。「車まで、つながっていたのか」。営業部長は「ドライブレコーダーは事故のときに役に立つから、外せません」と言い、担当者は「外すのではなく、誰が見られるかを決めるだけです」と答えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>何があり、どこにつながり、誰が持ち主かを知らなければ、区画にも分けられず、知らせも受け取れず、異常にも気付けない</li>
+            <li>台帳には、何か、どこか、どうつながるか、誰のものか、どれだけ大事か、守りの状態を書く。パスワードの値は書かず、見られる人を絞る</li>
+            <li>機器を見つける方法は、書類と記録、現地を歩く、通信を見守る（受動的）、機器に問い合わせる（能動的）の四つ。OTでは止めない方法から先に使う</li>
+            <li>動いている設備でスキャンをしない。問い合わせは持ち主と作り手の了承を得て、止まってよい時間に行う</li>
+            <li>買うとき、業者が作業したとき、知らない機器を見つけたとき、決めた間隔で台帳を直す。使われる台帳は古くなりにくい</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>資産の可視化<small>asset visibility</small></dt><dd>会社の中の機器を見つけ、何があり、どこにつながり、誰のものかを台帳にして見えるようにすること。</dd></div>
+            <div class="terms__item"><dt>資産の台帳<small>asset inventory</small></dt><dd>機器の種類、版、置き場所、つながり方、持ち主、重要さ、守りの状態を書いた一覧。<span class="terms__ref">→ 第13章を参照</span></dd></div>
+            <div class="terms__item"><dt>受動的な観測<small>passive monitoring</small></dt><dd>機器に何も送らず、流れている通信を読んで、つながっている機器と相手を知る方法。<span class="terms__ref">→ 第23章を参照</span></dd></div>
+            <div class="terms__item"><dt>能動的な問い合わせ<small>active scanning</small></dt><dd>スキャンなどで機器に問い合わせて、版や設定を知る方法。OTでは機器が止まることがある。<span class="terms__ref">→ 第28章を参照</span></dd></div>
+            <div class="terms__item"><dt>タクソノミー<small>taxonomy</small></dt><dd>機器を重要さと役目で分ける分類の体系。CISAなどのOTの資産の台帳の指針が勧める。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">CISAなどのOTの資産の台帳の指針が勧めていることとして、本文の説明に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>台帳は作るだけで、使わずに保管する</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>台帳を作り、重要さと役目による分類と組み合わせ、保ち、使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>台帳は、ITの機器だけについて作る</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　台帳は、脆弱性の優先順位付け、許可していない機器の発見、区切りの改善、インシデントへの対応に使います。<a href="#why">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">IoT・OTの機器の台帳には、すぐに使えるよう、管理の画面のパスワードの値も書いておく。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　パスワードの値は書かず、保管の場所と持ち主を書きます。台帳そのものも、見られる人を絞って保管します。<a href="#items">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">携帯回線でメーカーのクラウドにつながっている機器を見つけるのに、最も向いている方法はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>社内の区画の出入りの通信を見守るだけ</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>動いている設備のネットワークで、すぐにスキャンをする</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>持ち主と一緒に現地を歩いて、機器とアンテナを確かめる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　社内を通らない回線は、社内の通信を見守っても見えません。現地を歩くと、社内のネットワークにつながっていない機器も見つけられます。<a href="#how">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">工場の制御のネットワークの機器の版を詳しく知りたいとき、最も適切な進め方はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>持ち主と作り手の了承を得て、止まってよい時間に、作り手が勧める方法で問い合わせる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>生産中のラインで、すぐにスキャンの道具を使う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>版は知らなくても守れるので、調べない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　古い機器や組み込みの機器は、想定していない通信で止まることがあります。止めない方法を先に使い、足りないところだけ了承を得て問い合わせます。<a href="#how">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が本社と営業所を歩いた後に決めたこととして、正しいものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>見つかった機器は、すべて外すことにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>台帳は情報システムの担当者だけが作り、購買の部署には知らせないことにした</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>脆弱性の一覧と機器の台帳を一つの「機器の台帳」にまとめ、購買の申請の様式に新しい欄を設け、年に1回歩いて突き合わせることにした</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　外すのではなく、誰が持ち主で、誰が見られるかを決めました。買うときに台帳に載る仕組みで、古くしないようにします。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>脆弱性を管理するための一覧：<a href="ch13-01.html">13.1 脆弱性とは何か</a></li>
+              <li>機器の台帳：<a href="ch10-02.html">10.2 ウイルスとワーム</a></li>
+              <li>ポートとサービスの確認の注意：<a href="ch28-04.html">28.4 ポートとサービスの確認</a></li>
+              <li>委託先の一覧：<a href="ch34-10.html">34.10 サプライチェーン全体の可視化</a></li>
+            </ul>
+            <p>次の節では、台帳の「誰のものか」の欄に並んだ、作り手、組み込みの部品の作り手、販売と保守の業者、取引先とのつながりから生まれる、サプライチェーンのリスクを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「Foundations for OT Cybersecurity: Asset Inventory Guidance for Owners and Operators」（CISAほか、2025年8月13日、https://www.cisa.gov/news-events/alerts/2025/08/13/cisa-and-partners-release-asset-inventory-guidance-operational-technology-owners-and-operators）：OTの資産の台帳と分類の体系（タクソノミー）の作り方、保ち方、使い方。台帳が脆弱性の優先順位付け、許可していない機器の発見、ネットワークの区切り、インシデントへの対応に役立つこと（CISAのページは直接開けず、CISAの公表の文と説明会の案内の検索結果で確認）</li>
+            <li>「SP 800-82 Rev. 4 (Draft), Guide to Operational Technology (OT) Security」（NIST、2026年9月21日、https://csrc.nist.gov/pubs/sp/800/82/r4/ipd）：資産の管理とネットワークの見守りと検知を含む、OTのセキュリティの対策の指針の拡充。意見の募集は2026年11月30日まで</li>
+            <li>表43-16〜表43-18は、この資料で整理したものです。機器を見つける四つの方法の分け方は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch43-06.html"><small>PREV</small>43.6 ネットワーク分離</a>
+          <a class="next" href="ch43-08.html"><small>NEXT</small>43.8 サプライチェーンリスク</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

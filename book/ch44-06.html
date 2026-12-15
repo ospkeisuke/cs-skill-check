@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44.6 分散型技術 | 第44章 新しい技術と将来の脅威 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="中央の管理者を置かずに、多くの参加者で同じ記録を持つブロックチェーンなどの分散型技術の仕組みと、改ざんに気付きやすい・消せない・鍵をなくすと戻せない・公開されることがある、という強みと弱みを学びます。暗号資産の窃取の公表事例から、攻撃が仕組みの外側の人と鍵に向かうことと、スマートコントラクトとつなぎ目のリスクを確かめ、あおば商事が部品の来歴の共有の仕組みに参加する前に確かめる場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch44-index.html">第44章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch44-index.html">第44章 新しい技術と将来の脅威</a></li>
+          <li aria-current="page">44.6 分散型技術</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第44章 新しい技術と将来の脅威</span>
+          <span class="article-hero__no">SECTION 44.6</span>
+        </div>
+        <h1 class="article-hero__title">分散型技術</h1>
+        <p class="article-hero__lead">44.5までは、つながる範囲が広がる技術を学びました。この節では、一つ目の問い「何を信じる仕組みが変わるか」に戻り、中央の管理者を置かない分散型技術を学びます。信頼の置き場所が、管理者から仕組みと鍵に移ると、守るところも移ります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#what">分散型技術とは何か</a></li>
+            <li><a href="#strengths">強みと、その裏側</a></li>
+            <li><a href="#keys">鍵がすべてを決める</a></li>
+            <li><a href="#contracts">スマートコントラクトと、つなぎ目</a></li>
+            <li><a href="#aoba">部品の来歴の共有に、参加する前に</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="what" aria-labelledby="h-what">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-what">分散型技術とは何か</h2></div>
+        <div class="article-content">
+          <p>これまでの章で学んだ仕組みの多くには、中央の管理者がいました。銀行の口座の記録は銀行が、クラウドのデータはクラウドの事業者と利用者が管理します。<strong>分散型技術</strong>は、中央の管理者を置かずに、多くの参加者が同じ記録を持ち、決めた手順で記録を加えていく仕組みです。</p>
+          <p>代表的なものが<strong>ブロックチェーン</strong>です。NISTの報告書（NISTIR 8202）は、ブロックチェーンを、中央の管理者のいない形で、参加者が共有する改ざんに気付きやすい記録の仕組みとして説明しています。記録はブロックという単位にまとめられ、各ブロックには一つ前のブロックのハッシュ値（8.5）が入ります。過去のブロックを書き換えると、その後のすべてのブロックとの関係が崩れるため、書き換えに気付けます。</p>
+          <p>ブロックチェーンの上で、決めた条件を満たすと自動で動くプログラムを、<strong>スマートコントラクト</strong>と呼びます。暗号資産の受け渡しのほか、物の来歴の記録や、44.7で学ぶ身元の証明にも使われ始めています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="strengths" aria-labelledby="h-strengths">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-strengths">強みと、その裏側</h2></div>
+        <div class="article-content">
+          <p>分散型技術の性質は、多くが強みと弱みの両面を持っています（表44-14）。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-14　分散型技術の性質の、強みと裏側</caption>
+          <thead><tr><th scope="col">性質</th><th scope="col">強み</th><th scope="col">裏側</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">改ざんに気付きやすい</th><td>書かれた記録が後から書き換えられていないことを確かめられる</td><td>最初に誤った内容や偽の内容が書かれれば、それも「正しく残る」。入れる前の確かめは別に要る</td></tr>
+          <tr><th scope="row">消せない</th><td>記録が残り続ける</td><td>誤りや個人の情報を書くと、後から消せない。個人の情報の削除の求め（19.9、33.2）に応えにくい</td></tr>
+          <tr><th scope="row">中央の管理者がいない</th><td>一つの会社の都合や故障で止まりにくい</td><td>鍵をなくしたり盗まれたりしても、取り消して戻してくれる窓口がない</td></tr>
+          <tr><th scope="row">参加者が同じ記録を持つ</th><td>記録の写しが多く、一か所の故障に強い</td><td>公開型の仕組みでは、記録が誰からでも見えることがある。取引の相手や金額が推測される</td></tr>
+          <tr><th scope="row">プログラムで自動に動く</th><td>人の手を介さずに約束どおりに処理される</td><td>プログラムの誤りも、そのまま自動で動く。公開した後に直しにくい</td></tr>
+          </tbody></table></div>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>ブロックチェーンを使っているので、そのサービスは安全だ。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>改ざんに気付きやすいのは、仕組みに書かれた記録の部分です。記録を書く人の鍵、使う人の端末とアカウント、サービスのWebサイトとプログラム、他の仕組みとのつなぎ目は、これまでと同じように守る必要があります。</p></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keys" aria-labelledby="h-keys">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keys">鍵がすべてを決める</h2></div>
+        <div class="article-content">
+          <p>分散型の仕組みでは、記録を加えたり、資産を動かしたりする権利は、<strong>秘密鍵</strong>（8.4）を持っていることで示されます。秘密鍵を管理する道具を<strong>ウォレット</strong>と呼びます。<span class="marker">秘密鍵を持つ人が、その資産の持ち主として扱われる</span>ため、鍵の管理がすべてを決めます。</p>
+          <p>警察庁は2024年12月24日、米国のFBIなどとともに、北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」が、2024年5月に国内の暗号資産の交換業者から約482億円相当の暗号資産を盗んだことを特定したと公表しました。あわせて、NISCと金融庁と連名で、このグループの手口の例と緩和策の文書を公表しています。手口の例には、採用の担当者などを装って関係する会社の社員に近づくソーシャルエンジニアリングが含まれています。</p>
+          <p>この例からわかるのは、<span class="marker">攻撃者は仕組みそのものを破るのではなく、仕組みの外側にいる人と、鍵を扱う端末と手順を狙う</span>ということです。守りは、これまでの章で学んだことの組み合わせになります。</p>
+          <ul class="dot-list">
+          <li><b>鍵を分けて持つ</b>：大きな資産を動かすには、複数の人の鍵の承認を求める（17.5の特権の分割の考え方）</li>
+          <li><b>ネットワークから離して保管する</b>：普段使わない鍵は、インターネットにつながない場所に置く</li>
+          <li><b>鍵を扱う端末を分ける</b>：鍵を扱う作業は、メールや閲覧に使わない専用の端末で行う（14.8）</li>
+          <li><b>人を狙う手口に備える</b>：採用や取引を装った接触で、ファイルやプログラムを動かさない（9.4、42.5）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="contracts" aria-labelledby="h-contracts">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-contracts">スマートコントラクトと、つなぎ目</h2></div>
+        <div class="article-content">
+          <p>スマートコントラクトは、多くの場合、公開された後に直すことが難しいプログラムです。誤りがあれば、その誤りのとおりに、自動で資産が動きます。そのため、公開の前に、第20章で学んだ設計とレビューと検査を、通常のアプリより重く行います。直せる作りにする場合は、誰が直す権限を持つかが、新しい弱いところになります。</p>
+          <p>分散型の仕組みも、外の仕組みとつながって使われます。別のブロックチェーンとの間で資産を移す仕組みや、外の世界のデータ（価格、天気、物の到着）を取り込む仕組みが、つなぎ目になります。<span class="marker">中央の管理者のいない仕組みでも、つなぎ目には、実質的に管理者の役目を持つ人やプログラムがいる</span>ことがあり、そこが狙われます。第12章のAPIや、第21章のサプライチェーンの考え方が当てはまります。</p>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>仕事のパソコンやスマートフォンに、会社が認めていない暗号資産のウォレットや、投資や「無料配布」をうたうアプリを入れないでください。秘密鍵の入力や、復元のための言葉（シードフレーズ）の入力を求めるメールやメッセージ、Webサイトは、詐欺を疑ってください。正規のサービスが、それらを入力させることはありません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">部品の来歴の共有に、参加する前に</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「書いたら消せないなら、何を書くかを先に決めましょう」</p>
+          <p>取引先の自動車部品の会社から、部品の来歴（どの会社が、いつ、何を納めたか）を、関係する会社の間でブロックチェーンの仕組みを使って共有する取り組みに参加しないかという誘いがありました。あおば商事は、検査装置の納入と保守の記録を書き込む立場になります。仕組みは、取引先の業界の会社が集まって作る、参加者を限った型のものでした。</p>
+          <p>担当者は、参加を決める前に、運営する会社に表44-15の問いを文書で尋ねました。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-15　来歴の共有の仕組みに参加する前に確かめた問い（要約）</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">確かめたこと</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">何を書くか</th><td>書くのは、納入の日、装置の型と版、作業の種類だけ。担当者の名前、取引の金額、図面は書かない。書類そのものは各社が持ち、仕組みには書類のハッシュ値だけを書く</td></tr>
+          <tr><th scope="row">誰が書けるか</th><td>参加する会社ごとに書き込みの鍵があり、あおば商事の鍵で書けるのは自社の記録だけ</td></tr>
+          <tr><th scope="row">鍵をどこに置くか</th><td>運営する会社のサービスの中の、鍵を守る装置に置く。あおば商事の担当者は、会社のアカウントとパスキーで操作する</td></tr>
+          <tr><th scope="row">鍵をなくしたり盗まれたりしたら</th><td>運営する会社に連絡し、鍵を止めて新しい鍵を発行する手順がある。止めるまでに書かれた記録の扱いも、規約にある</td></tr>
+          <tr><th scope="row">誤って書いたら</th><td>消せないため、訂正の記録を追加する。訂正の手順は規約にある</td></tr>
+          <tr><th scope="row">運営する会社がやめたら</th><td>参加する会社が記録の写しを受け取れる。契約の終わりの扱い（34.9）を契約書で確かめる</td></tr>
+          </tbody></table></div>
+          <p>答えを読んだ営業部長は、「中央の管理者がいない仕組みだと聞いていたが、鍵の発行や止める手順を担う運営の会社がいるのだな」と言いました。担当者は、運営する会社を委託先の一つとして、34.2の区分Aのチェックシートで評価することにしました。総務部長は、会社として暗号資産を持たず、支払いや受け取りにも使わないことを、あらためて決まりに書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>分散型技術は、中央の管理者を置かずに多くの参加者が同じ記録を持つ仕組み。ブロックチェーンは、前のブロックのハッシュ値をつなぎ、書き換えに気付ける</li>
+            <li>改ざんに気付きやすい、消せない、管理者がいない、記録を共有する、自動で動く、の性質は、どれも強みと裏側を持つ</li>
+            <li>秘密鍵を持つ人が持ち主として扱われる。攻撃者は仕組みの外側の人と鍵を扱う端末を狙う</li>
+            <li>スマートコントラクトは公開の後に直しにくく、つなぎ目には実質的な管理者がいることがある</li>
+            <li>参加する前に、何を書くか、誰が書けるか、鍵の置き場所と止め方、訂正の方法、運営する会社がやめたときを確かめる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ブロックチェーン<small>blockchain</small></dt><dd>参加者が共有する、改ざんに気付きやすい記録の仕組み。ブロックが前のブロックのハッシュ値でつながる。</dd></div>
+            <div class="terms__item"><dt>スマートコントラクト<small>smart contract</small></dt><dd>ブロックチェーンの上で、決めた条件を満たすと自動で動くプログラム。公開の後に直しにくい。<span class="terms__ref">→ 第20章を参照</span></dd></div>
+            <div class="terms__item"><dt>ウォレット<small>wallet</small></dt><dd>分散型の仕組みで、資産を動かす秘密鍵を管理する道具。<span class="terms__ref">→ 8.11を参照</span></dd></div>
+            <div class="terms__item"><dt>TraderTraitor</dt><dd>北朝鮮を背景とするサイバー攻撃グループ。警察庁などが、2024年5月の暗号資産の窃取を特定したと公表した。<span class="terms__ref">→ 44.9で詳しく</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">ブロックチェーンで、過去の記録の書き換えに気付ける理由として、本文の説明に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>記録が、すべて紙にも印刷されているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>中央の管理者が、毎日すべての記録を目で確かめているから</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>各ブロックに一つ前のブロックのハッシュ値が入り、書き換えるとその後との関係が崩れるから</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　前のブロックのハッシュ値でつながっているため、過去を書き換えると、その後のすべてのブロックとの関係が崩れます。<a href="#what">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">ブロックチェーンに書かれた記録は改ざんに気付きやすいので、最初に書かれた内容が誤っていても、正しい内容に直される。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　最初に誤った内容が書かれれば、それもそのまま残ります。入れる前の確かめが別に必要です。<a href="#strengths">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">警察庁などが公表した暗号資産の窃取の例からわかることとして、本文に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>攻撃者は、仕組みそのものより、仕組みの外側にいる人と、鍵を扱う端末と手順を狙う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>ブロックチェーンの仕組みそのものが、量子コンピューターで破られた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>分散型の仕組みでは、鍵を盗まれても、管理者が必ず取り消してくれる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　手口の例には、採用の担当者などを装って社員に近づくソーシャルエンジニアリングが含まれています。守りは、鍵を分けて持つこと、専用の端末、人を狙う手口への備えです。<a href="#keys">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">スマートコントラクトについて、本文の説明に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>公開した後も、誰でもいつでも自由に直せる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>公開した後に直しにくく、誤りもそのまま自動で動くため、公開の前の設計とレビューと検査を重く行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>自動で動くので、つなぎ目を守る必要はない</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　誤りのとおりに資産が動きます。直せる作りにする場合は、直す権限を持つ人が新しい弱いところになります。<a href="#contracts">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、来歴の共有の仕組みに参加する前に確かめたこととして、本文に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>担当者の名前と取引の金額を、すべて仕組みに書くこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>鍵をなくしても、何もしなくてよいこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>書くのは納入の日や装置の型などだけにし、書類はハッシュ値だけを書くこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　書いたら消せないため、何を書くかを先に決めました。運営する会社は委託先として評価します。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>ハッシュ関数と公開鍵暗号：<a href="ch08-05.html">8.5 ハッシュ関数</a>、<a href="ch08-04.html">8.4 公開鍵暗号</a></li>
+              <li>特権の分割と専用の端末：<a href="ch17-05.html">17.5 特権アクセス管理</a>、<a href="ch14-08.html">14.8 特権アカウント管理</a></li>
+              <li>標的型攻撃：<a href="ch09-04.html">9.4 標的型攻撃</a></li>
+              <li>委託先の評価と契約の終わり：<a href="ch34-02.html">34.2 セキュリティチェックシート</a>、<a href="ch34-09.html">34.9 契約終了時のデータ処理</a></li>
+            </ul>
+            <p>次の節では、身元の証明がスマートフォンの中に入る時代の、新しい認証技術を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「NISTIR 8202, Blockchain Technology Overview」（NIST、2018年10月、https://csrc.nist.gov/pubs/ir/8202/final）：ブロックチェーンの仕組み（中央の管理者のいない、参加者が共有する改ざんに気付きやすい記録、ブロックとハッシュのつながり、スマートコントラクト）</li>
+            <li>「北朝鮮を背景とするサイバー攻撃グループTraderTraitorによる暗号資産関連事業者を標的としたサイバー攻撃について」（警察庁、2024年12月24日、https://www.npa.go.jp/bureau/cyber/koho/caution/caution20241224.html）：FBIとDC3との合同の特定と公表、約482億円相当の窃取（2024年5月）、NISCと金融庁との連名の手口の例と緩和策の文書。採用の担当者などを装う手口の例は、同ページから公開されている文書と報道による</li>
+            <li>表44-14、表44-15は、この資料で整理したものです。CASEは、説明のための架空の会社の例です。被害を受けた事業者の名前は、公表文書に記載がありますが、この資料では書いていません。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch44-05.html"><small>PREV</small>44.5 デジタルツイン</a>
+          <a class="next" href="ch44-07.html"><small>NEXT</small>44.7 新しい認証技術</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

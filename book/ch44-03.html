@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44.3 5G・エッジコンピューティング | 第44章 新しい技術と将来の脅威 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="5Gの特長（超高速、超低遅延、多数同時接続）と、ソフトウェアで作られる通信の仕組み、ネットワークスライシング、ローカル5Gがセキュリティに与える変化を学びます。5Gで強くなった守りと残る守りを区別し、利用者の近くで計算するエッジコンピューティングの弱さと守り方を確かめ、あおば商事が検査装置のエッジのサーバーについて取引先と決める場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="10">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch44-index.html">第44章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-10">第10部 これからのITセキュリティ</a></li>
+          <li><a href="ch44-index.html">第44章 新しい技術と将来の脅威</a></li>
+          <li aria-current="page">44.3 5G・エッジコンピューティング</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第44章 新しい技術と将来の脅威</span>
+          <span class="article-hero__no">SECTION 44.3</span>
+        </div>
+        <h1 class="article-hero__title">5G・エッジコンピューティング</h1>
+        <p class="article-hero__lead">44.1と44.2では、何を信じる仕組みが変わるかを、暗号で考えました。この節では、二つ目の問い「どこまで届くようになるか」を、5Gとエッジコンピューティングに当てます。つながる機器が増え、計算する場所がクラウドから現場の近くに広がると、守る場所も広がります。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#fiveg">5Gで何が変わるのか</a></li>
+            <li><a href="#mobile">5Gで強くなった守りと、残る守り</a></li>
+            <li><a href="#edge">エッジコンピューティング</a></li>
+            <li><a href="#design">エッジを守る考え方</a></li>
+            <li><a href="#aoba">検査装置のエッジのサーバー</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="fiveg" aria-labelledby="h-fiveg">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-fiveg">5Gで何が変わるのか</h2></div>
+        <div class="article-content">
+          <p><strong>5G</strong>は、第5世代の移動通信の仕組みです。総務省の情報通信白書（令和8年版）は、5Gの特長として、超高速に加えて、遠くのロボットなどを滑らかに操作できる超低遅延と、多数の機器が同時につながる多数同時接続を挙げ、5Gを、あらゆる物がインターネットにつながる社会に欠かせない基盤と説明しています。製品の画像をAIで検査する取り組みや、建設機械を遠くから動かす取り組みも例に挙げられています。</p>
+          <p>セキュリティの点では、通信の速さよりも、次の変化が大切です。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-6　5Gの変化と、セキュリティで考えること</caption>
+          <thead><tr><th scope="col">変化</th><th scope="col">内容</th><th scope="col">セキュリティで考えること</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">つながる機器が増える</th><td>多数同時接続で、センサーや機械が直接つながる</td><td>会社の社内のネットワークを通らずに外とつながる機器が増える（43.1の携帯回線のルーター）。台帳に載らない機器が増える</td></tr>
+          <tr><th scope="row">物の動きに使われる</th><td>超低遅延で、機械の遠隔操作や自動運転に使われる</td><td>通信が止まる、遅れる、書き換えられることが、物の動きと安全に影響する（44.4、43.9）</td></tr>
+          <tr><th scope="row">通信の仕組みがソフトウェアになる</th><td>通信事業者の仕組み（コア）が、クラウドと同じような基盤の上のソフトウェアとして動く</td><td>ソフトウェアの脆弱性、設定の誤り、基盤の分離が、通信の守りの一部になる</td></tr>
+          <tr><th scope="row">一つの回線を分けて使う</th><td>ネットワークスライシングで、用途ごとに仮想の専用の通信を作る</td><td>分けた通信の間の分離と、管理の設定の守りが大切になる</td></tr>
+          <tr><th scope="row">自分たちで5Gを持てる</th><td>ローカル5Gで、企業や自治体が自分の建物や敷地で5Gを運用できる</td><td>通信事業者が担っていた守りの一部を、運用する会社や委託先が担う</td></tr>
+          </tbody></table></div>
+          <p><strong>ネットワークスライシング</strong>について、米国のNSAとCISAは、通信事業者が一つのネットワークを用途や利用者ごとの独立した仮想のネットワークに分ける仕組みだと説明し、脅威と守りの考え方をまとめています。また、5Gの仕組みが動くクラウドの基盤についても、分離と設定の守りの手引きを公開しています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="mobile" aria-labelledby="h-mobile">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-mobile">5Gで強くなった守りと、残る守り</h2></div>
+        <div class="article-content">
+          <p>5Gでは、それまでの世代より強くなった守りがあります。例えば、端末が通信事業者につなぐときに、加入者を識別する番号を暗号化して送る仕組み（SUCI）があります。NISTは2026年3月に、この仕組みが5Gの標準では任意の機能であり、通信事業者が有効にすることで、加入者の識別子の守りとプライバシーの守りが得られると説明する手引きを公開しました。</p>
+          <p>一方で、5Gの守りは、通信事業者の区間の守りです。<span class="marker">5Gで守られるのは、端末と通信事業者の間の通信と、通信事業者の仕組みの中の守りで、会社のデータの守り全体ではありません</span>。</p>
+          <div class="box box--myth"><div class="box__tab">MISTAKE<span class="ja">よくある誤解</span></div><div class="box__body">
+          <div class="myth-row myth-row--wrong"><b>誤解</b><p>5Gの通信は暗号化されているので、業務の通信を、TLSやVPNを使わずにそのまま流してよい。</p></div>
+          <div class="myth-row myth-row--right"><b>実際</b><p>5Gの暗号化は、通信事業者の区間を守るものです。その先のインターネットや、相手のサーバーまでの通信は守りません。3.10や15.8で学んだように、業務の通信は、TLSやVPNで、相手まで守ります。また、端末そのものの守り（第14章）と、アカウントの守り（第17章）は、回線が変わっても必要です。</p></div>
+          </div></div>
+          <p>5Gの回線は、会社の出入口の機器（15.3）を通りません。会社の端末を5Gの回線で使うときは、15.7と15.8で学んだ、端末に付いて回る守り（EDR、DNSフィルタリング）と、会社が認めた機器だけがつながる仕組み（15.9）が役に立ちます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="edge" aria-labelledby="h-edge">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-edge">エッジコンピューティング</h2></div>
+        <div class="article-content">
+          <p><strong>エッジコンピューティング</strong>は、データを遠くのクラウドに送って計算するのではなく、データが生まれる場所の近く（工場、店舗、基地局の近くなど）で計算する考え方です。答えが速く返る、送るデータの量を減らせる、データを現場の外に出さずに済む、といった利点があります。</p>
+          <p>一方で、計算する場所が増え、現場に散らばることで、守り方が変わります（表44-7）。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-7　クラウドのデータセンターとエッジの違い</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">クラウドのデータセンター</th><th scope="col">エッジ</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">置き場所</th><td>入館の管理された建物</td><td>工場の棚、店舗の裏、屋外の箱など、人が近づける場所</td></tr>
+          <tr><th scope="row">数</th><td>少ない場所に集まる</td><td>多くの場所に、少しずつ散らばる</td></tr>
+          <tr><th scope="row">管理する人</th><td>クラウドの事業者と利用者（4.9、18.1）</td><td>機器の作り手、設置した業者、現場の会社、通信事業者など、多くの人が関わる</td></tr>
+          <tr><th scope="row">更新と見張り</th><td>事業者の仕組みで行われる</td><td>台数が多く、止められる時間が限られ、遅れやすい</td></tr>
+          <tr><th scope="row">盗まれる危険</th><td>小さい</td><td>機器ごと持ち去られたり、中を開けられたりするおそれがある</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="design" aria-labelledby="h-design">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-design">エッジを守る考え方</h2></div>
+        <div class="article-content">
+          <p>エッジの機器は、第43章のIoT・OTの機器と、第18章のクラウドの間にあるような存在です。守り方も、両方の考え方を組み合わせます。</p>
+          <ul class="dot-list">
+          <li><b>台帳と持ち主</b>：どこに、何台あり、誰が持ち主で、誰が更新するかを書く（43.7）</li>
+          <li><b>盗まれても読めない</b>：保存するデータと鍵を暗号化し、鍵は機器の中の守られた場所に置く（44.4）</li>
+          <li><b>起動と中身を確かめる</b>：正しいソフトウェアで起動したことを確かめ、遠くから確かめられる仕組み（遠隔証明）を使う（44.4）</li>
+          <li><b>まとめて管理して更新する</b>：一台ずつ人が出向くのではなく、中央の管理の仕組みから、決めた手順で更新する</li>
+          <li><b>届く範囲を絞る</b>：エッジの機器から届く相手を、必要なクラウドと現場の機器だけにする（43.6のゾーンとコンジット）</li>
+          <li><b>記録を集める</b>：記録を現場に置いたままにせず、見張る仕組みに送る（23.3）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--left" aria-hidden="true">Section 05</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">検査装置のエッジのサーバー</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「その箱は、誰のものですか」</p>
+          <p>43.8で取引先に答えた画像の検査装置について、製造装置メーカーから新しい構成の提案が届きました。取引先の工場に<b>ローカル5G</b>を入れる計画に合わせて、検査装置の画像をローカル5Gで工場の中の小さなサーバー（エッジのサーバー）に送り、そこでAIが良品かどうかを判定して、結果と装置の状態だけをメーカーのクラウドに送るという構成です。</p>
+          <p>担当者は、提案書に、エッジのサーバーの持ち主と更新する人が書かれていないことに気付きました。そこで、営業部長と一緒に、取引先の生産技術の担当者とメーカーに、表44-8の問いを文書で尋ねました。</p>
+          <div class="table-wrap"><table>
+          <caption>表44-8　エッジのサーバーについて確かめた問いと答え（要約）</caption>
+          <thead><tr><th scope="col">問い</th><th scope="col">答え</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">エッジのサーバーの持ち主は誰か</th><td>取引先。取引先の機器の台帳に載せる</td></tr>
+          <tr><th scope="row">更新と見張りは誰が行うか</th><td>メーカーが中央の管理の仕組みから更新の版を用意し、取引先の停止の日に当てる。記録は取引先の監視の仕組みに送る</td></tr>
+          <tr><th scope="row">画像は工場の外に出るか</th><td>出さない。メーカーのクラウドに送るのは判定の結果と装置の状態だけ</td></tr>
+          <tr><th scope="row">どのゾーンに置くか</th><td>取引先の中継のゾーン（43.6）。検査装置とメーカーのクラウドの間だけを通す</td></tr>
+          <tr><th scope="row">ローカル5Gの運用と守りは誰が担うか</th><td>取引先が委託する通信の業者。端末のSIMの管理と、つながる機器の制限を取引先の手順に加える</td></tr>
+          <tr><th scope="row">盗まれたらどうなるか</th><td>保存は暗号化。鍵は機器の中の守られた場所に置く。盗まれたら、メーカーのクラウドへの接続の資格を止める</td></tr>
+          </tbody></table></div>
+          <p>答えをそろえた後、営業部長は、提案書の構成図に、持ち主と更新する人を書き入れてから、取引先に出しました。担当者は、あおば商事が販売する機器の確認項目（43.8）に「計算する箱が増えるときは、持ち主、更新する人、置くゾーン、データが外に出るかを書く」を加えました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--right" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>5Gは、超高速、超低遅延、多数同時接続の特長を持つ。つながる機器が増え、物の動きに使われ、通信の仕組みがソフトウェアになる</li>
+            <li>ネットワークスライシングとローカル5Gで、分離と設定の守り、運用する会社の守りが大切になる</li>
+            <li>5Gで強くなった守り（加入者の識別子の暗号化など）は、通信事業者の区間の守り。業務の通信はTLSやVPNで相手まで守る</li>
+            <li>エッジは、人が近づける場所に多くの小さな計算機が散らばる。台帳、暗号化、起動の確かめ、まとめた更新、届く範囲、記録で守る</li>
+            <li>計算する箱が増えるときは、持ち主、更新する人、置くゾーン、データが外に出るかを先に決める</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--left" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>5G<small>5th Generation mobile communication system</small></dt><dd>第5世代の移動通信の仕組み。超高速、超低遅延、多数同時接続の特長を持つ。</dd></div>
+            <div class="terms__item"><dt>ネットワークスライシング<small>network slicing</small></dt><dd>通信事業者が一つのネットワークを、用途や利用者ごとの独立した仮想のネットワークに分ける仕組み。</dd></div>
+            <div class="terms__item"><dt>ローカル5G</dt><dd>企業や自治体などが、自分の建物や敷地で免許を受けて運用する5G。</dd></div>
+            <div class="terms__item"><dt>SUCI<small>Subscription Concealed Identifier</small></dt><dd>5Gで、加入者を識別する番号を暗号化して送る仕組み。標準では任意の機能。</dd></div>
+            <div class="terms__item"><dt>エッジコンピューティング<small>edge computing</small></dt><dd>データが生まれる場所の近くで計算する考え方。計算する場所が現場に散らばる。<span class="terms__ref">→ 44.4を参照</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--right" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">5Gの変化のうち、セキュリティで「社内のネットワークを通らずに外とつながる機器が増える」ことにつながるものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>通信の仕組みが、ソフトウェアになる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>多数同時接続で、センサーや機械が直接つながる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>音声の通話の品質がよくなる</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　多数の機器が直接つながると、会社の出入口を通らない機器が増え、台帳に載らない機器も増えます。<a href="#fiveg">→ Section 01</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">5Gの通信は暗号化されているので、業務のデータを、TLSやVPNを使わずに相手のサーバーまで送っても、途中で守られている。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　5Gの暗号化は、通信事業者の区間を守るものです。その先までは守らないため、業務の通信はTLSやVPNで相手まで守ります。<a href="#mobile">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">クラウドのデータセンターと比べたエッジの特徴として、本文の説明に合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>入館の管理された少数の建物に集まる</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>更新と見張りは、すべてクラウドの事業者が行う</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="c"><span class="quiz-opt__key">C</span><span>人が近づける場所に多く散らばり、機器ごと盗まれるおそれがある</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　エッジの機器は、工場の棚や店舗の裏などに散らばります。多くの人が関わり、更新が遅れやすく、盗まれるおそれもあります。<a href="#edge">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">エッジの機器の守りとして、本文の考え方に最も合うものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>台帳に載せ、保存を暗号化し、正しく起動したことを確かめ、中央から更新し、届く範囲を絞り、記録を集める</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>現場にあるので、更新は機器が壊れたときだけでよい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>盗まれないように、どのネットワークにもつながずに使う</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　エッジは、IoT・OTの機器とクラウドの両方の考え方を組み合わせて守ります。<a href="#design">→ Section 04</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">あおば商事が、エッジのサーバーの提案書について最初に気付いたことは何でしたか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>エッジのサーバーの性能が足りないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>ローカル5Gでは通信が暗号化されないこと</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>提案書に、エッジのサーバーの持ち主と更新する人が書かれていないこと</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　計算する箱が増えるときは、持ち主、更新する人、置くゾーン、データが外に出るかを先に決めます。担当者は、それを販売する機器の確認項目に加えました。<a href="#aoba">→ Section 05</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>外とつながる機器と台帳：<a href="ch43-01.html">43.1 IoT機器の特徴</a>、<a href="ch43-07.html">43.7 資産の可視化</a></li>
+              <li>ゾーンとコンジット：<a href="ch43-06.html">43.6 ネットワーク分離</a></li>
+              <li>端末に付いて回る守り：<a href="ch15-07.html">15.7 DNSフィルタリング</a>、<a href="ch15-08.html">15.8 VPNと安全なリモートアクセス</a></li>
+              <li>クラウドの責任分界：<a href="ch18-01.html">18.1 クラウドにおける責任分界</a></li>
+            </ul>
+            <p>次の節では、物を動かす仕組みの代表として、自動運転と、製品の中に組み込まれたコンピューターを学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「令和8年版 情報通信白書」第Ⅱ部第2章第3節「5Gの普及・展開」（総務省、https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd223310.html）：5Gの特長（超高速、超低遅延、多数同時接続）、AIの画像解析による製品の検査などの取り組み、5G SAの普及</li>
+            <li>「ローカル5G導入に関するガイドライン」（総務省、https://www.tele.soumu.go.jp/resource/j/system/ml/mobile/local5g/l5g_guideline.pdf）：地域や個別の需要に応じて、さまざまな主体が利用できる5G</li>
+            <li>「ESF Members NSA and CISA Provide Threat Assessment, Best Practices for 5G Network Slicing」（NSA、2022年12月、https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3244745/）と「5G Network Slicing: Security Considerations for Design, Deployment, and Maintenance」（NSA・CISA、2023年7月）：ネットワークスライシングの説明と、脅威と守りの考え方</li>
+            <li>「Security Guidance for 5G Cloud Infrastructures」（NSA・CISA、Part I〜IV、2021年）：5Gの仕組みが動くクラウドの基盤での分離と設定の守り</li>
+            <li>「CSWP 36A, Protecting Subscriber Identifiers with Subscription Concealed Identifier (SUCI)」（NIST、2026年3月19日、https://csrc.nist.gov/pubs/cswp/36/a/protecting-subscriber-identifiers-with-suci-applyi/final）：SUCIが5Gの標準では任意の機能であり、有効にすることで加入者の識別子の守りが得られること</li>
+            <li>表44-6〜表44-8は、この資料で整理したものです。エッジを守る六つの考え方の分け方は、この資料での整理です。CASEの提案と答えは、説明のための架空の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch44-02.html"><small>PREV</small>44.2 耐量子暗号</a>
+          <a class="next" href="ch44-04.html"><small>NEXT</small>44.4 自動運転と組み込みシステム</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

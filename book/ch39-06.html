@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>39.6 インタビューとヒアリング | 第39章 プロに必要な非技術的能力 | ITセキュリティ完全ロードマップ</title>
+  <meta name="description" content="要件の聞き取り、評価や監査での聞き取り、インシデントでの聞き取りなど、セキュリティの仕事で人から話を聞く場面と、目的と問いの一覧を決める準備、開いた質問と閉じた質問の使い分け、誘導しない聞き方、復唱と記録の確かめ方を学びます。あおば商事の担当者が、導入業者と営業所の社員から話を聞く場面を見ます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-part="9">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <p class="test-banner">制作中の版です。内容は今後見直す場合があります。</p>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">IS</span>
+        <span>ITセキュリティ完全ロードマップ<span class="logo__sub">初心者からプロフェッショナルまで</span></span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="index.html">目次</a>
+        <a href="ch39-index.html">第39章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="index.html#part-9">第9部 プロフェッショナルへの道</a></li>
+          <li><a href="ch39-index.html">第39章 プロに必要な非技術的能力</a></li>
+          <li aria-current="page">39.6 インタビューとヒアリング</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="article-hero">
+      <div class="article-hero__inner">
+        <div class="article-hero__meta">
+          <span class="part-label">第39章 プロに必要な非技術的能力</span>
+          <span class="article-hero__no">SECTION 39.6</span>
+        </div>
+        <h1 class="article-hero__title">インタビューとヒアリング</h1>
+        <p class="article-hero__lead">39.3の調査メモには、「業者がどの手順書で作業したか」という、記録だけではわからないことが残りました。記録に残らない事情や手順は、人に聞いて確かめます。この節では、相手が知っていることを、正しく、相手を責めずに聞き取る方法を学びます。</p>
+      </div>
+    </header>
+
+    <section class="block block--tint" aria-label="この節の目次">
+      <span class="block__label block__label--right" aria-hidden="true">Index</span>
+      <div class="block__inner">
+        <nav class="toc" aria-labelledby="toc-head">
+          <p class="toc__head" id="toc-head">目次</p>
+          <ol>
+            <li><a href="#scenes">話を聞く場面</a></li>
+            <li><a href="#prepare">準備</a></li>
+            <li><a href="#ask">聞き方</a></li>
+            <li><a href="#aoba">「はい」の後ろにあった手順</a></li>
+            <li><a href="#summary">まとめ・重要語句・理解度テスト</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="block" id="scenes" aria-labelledby="h-scenes">
+      <span class="block__label block__label--left" aria-hidden="true">Section 01</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-scenes">話を聞く場面</h2></div>
+        <div class="article-content">
+          <p>セキュリティの仕事では、記録と同じくらい、人の話が手がかりになります。この章では、決めた目的のために、相手に質問して話を聞くことを<strong>ヒアリング</strong>と呼び、面談の形で行うものを<strong>インタビュー</strong>と呼びます。NISTは、SP 800-53A Rev. 5などで、インタビューを、組織の中の人やグループと話し合い、理解を深め、あいまいな点をはっきりさせ、証拠の在りかを見つける、評価の方法の一つとして定義しています。</p>
+          <div class="table-wrap"><table>
+          <caption>表39-16　セキュリティの仕事で話を聞く主な場面</caption>
+          <thead><tr><th scope="col">場面</th><th scope="col">聞く相手</th><th scope="col">知りたいこと</th><th scope="col">本書の節</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">要件を決める</th><td>業務の部署、利用者</td><td>何を、誰が、どう使い、止まると何が困るか</td><td>22.1</td></tr>
+          <tr><th scope="row">業務の影響を調べる</th><td>業務の責任者</td><td>止まってよい時間、代わりの方法</td><td>35.3</td></tr>
+          <tr><th scope="row">評価と監査</th><td>担当者、管理者</td><td>決まりが実際にどう行われているか</td><td>33.11、37.10</td></tr>
+          <tr><th scope="row">委託先の確認</th><td>委託先の担当者</td><td>チェックシートの答えの中身と根拠</td><td>34.2</td></tr>
+          <tr><th scope="row">インシデントと障害</th><td>見つけた人、使っていた人、作業した人</td><td>何を見て、何をしたか。いつ頃か</td><td>24.4、25.7</td></tr>
+          <tr><th scope="row">相談を受ける</th><td>社員</td><td>何に困っていて、本当にしたいことは何か</td><td>36.7</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="prepare" aria-labelledby="h-prepare">
+      <span class="block__label block__label--right" aria-hidden="true">Section 02</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-prepare">準備</h2></div>
+        <div class="article-content">
+          <p>聞き取りの質は、始まる前の準備で多くが決まります。</p>
+          <ul class="dot-list">
+          <li><b>目的を一文にする</b>：何がわかれば終わりか。例：「導入業者が、どの手順で、何を確かめて作業したかを知る」</li>
+          <li><b>すでにわかっていることを書く</b>：記録で確かめたこと。相手に同じことを何度も聞かずに済み、話と記録を照らせる</li>
+          <li><b>問いの一覧を作る</b>：聞きたいことを、大きな問いから具体的な問いの順に並べる。全部を聞けなくても、最初の三つは必ず聞く</li>
+          <li><b>相手の立場を考える</b>：相手は、責められると思っていないか。誰が同席すると話しにくいか</li>
+          <li><b>役割を分ける</b>：話を聞く人と、記録を書く人を分ける（25.7）。録音するときは、相手の同意を得る</li>
+          <li><b>時間と場所を決める</b>：相手の仕事の都合に合わせ、始めに終わりの時刻を伝える</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ask" aria-labelledby="h-ask">
+      <span class="block__label block__label--left" aria-hidden="true">Section 03</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-ask">聞き方</h2></div>
+        <div class="article-content">
+          <p>質問には、相手が自由に話せる<strong>開いた質問</strong>と、「はい」「いいえ」や一つの答えで答える<strong>閉じた質問</strong>があります。どちらにも役割があります。</p>
+          <div class="table-wrap"><table>
+          <caption>表39-17　質問の種類と使い方</caption>
+          <thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">使う場面と注意</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">開いた質問</th><td>「金曜日の作業を、最初から順に教えてください」</td><td>始めに使う。聞く側が知らないことが出てくる</td></tr>
+          <tr><th scope="row">具体を聞く質問</th><td>「そのとき、画面には何と出ましたか」「それは何時ごろでしたか」</td><td>話の中の一点を詳しくする。時刻と、見たものと、したことを分けて聞く</td></tr>
+          <tr><th scope="row">閉じた質問</th><td>「基準のグループに加える操作はしましたか」</td><td>最後に確かめるために使う。始めに使うと、相手が「はい」と答えて終わることがある</td></tr>
+          <tr><th scope="row">誘導する質問（避ける）</th><td>「登録はしてくれましたよね」「パスワードを使い回していませんよね」</td><td>答えを決めつけ、相手が本当のことを言いにくくなる。開いた質問に言い換える</td></tr>
+          </tbody></table></div>
+          <ol class="steps">
+          <li><div><b>目的と、責めるためではないことを伝える</b><span>「手順を直すために、作業の流れを教えてください」。</span></div></li>
+          <li><div><b>開いた質問から始める</b><span>相手の言葉で、順番に話してもらう。途中で話を遮らない。</span></div></li>
+          <li><div><b>具体を聞く</b><span>時刻、見たもの、したこと、そのとき考えたことを分けて聞く。事実と意見を分ける。</span></div></li>
+          <li><div><b>閉じた質問で確かめる</b><span>記録と照らしたいことを、最後に一つずつ確かめる。</span></div></li>
+          <li><div><b>復唱して確かめる</b><span>「〜ということでよろしいですか」と、聞いたことを相手の前で言い直す。</span></div></li>
+          <li><div><b>最後に、聞き漏らしを聞く</b><span>「ほかに、私が聞いておくべきことはありますか」。</span></div></li>
+          </ol>
+          <p>聞き取りの後は、記録を相手に見てもらい、聞き違いがないかを確かめます。話と記録が違うときは、どちらかを消さず、違いがあることと、理由の見込みを書きます（25.7）。</p>
+          <figure class="figure figure--image" data-img="images/ch39/ch39-06-hearing.png">
+          <figcaption><span>図39-3</span>聞く人と書く人を分け、開いた質問から聞く</figcaption>
+          <div class="figure__ph" role="img" aria-label="明るい小さな会議室で、三人の人物がテーブルを囲んでいる。一人が手のひらを上に向けて、向かいの人物に話を促している。向かいの人物は、手振りを交えて順番に説明している。もう一人はテーブルの端で、ノートに書き留めている。テーブルの上には、時計と、二つのコップが置かれている。"><span class="en">IMAGE</span>画像準備中：ch39-06-hearing.png</div>
+          <p class="figure__note">話を聞く人と、記録を書く人を分けると、聞き漏らしと思い込みが入りにくくなります。</p>
+          </figure>
+          <div class="box box--caution"><div class="box__tab">CAUTION<span class="ja">注意</span></div><div class="box__body">
+          <p>聞き取りでは、目的に関係のない私生活や個人の事情に立ち入らないでください。社員の不正の疑いがあるときの聞き取りは、聞く人、同席する人、記録の扱いを、総務や人事、法務と前もって決めてから行います（24.2、33.2）。相手のパスワードなどの秘密の値は、聞き取りの中でも聞きません。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="aoba" aria-labelledby="h-aoba">
+      <span class="block__label block__label--right" aria-hidden="true">Section 04</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-aoba">「はい」の後ろにあった手順</h2></div>
+        <div class="article-content">
+          <div class="box box--case"><div class="box__tab">CASE<span class="ja">あおば商事株式会社</span></div><div class="box__body">
+          <p class="box__title">「登録はしましたか」では、わからなかった</p>
+          <p>実は、月曜日の朝、担当者は導入業者の担当者に電話で「金曜日に、3台を端末管理の仕組みに登録しましたか」と聞いていました。答えは「はい、登録しました」でした。登録は確かにされていたため、この答えは正しく、それ以上はわかりませんでした。</p>
+          <p>火曜日、担当者は、総務部長に記録を書く役を頼み、導入業者の担当者と30分の打ち合わせをしました。最初に、「手順を直すために、作業の流れを教えてください。誰かの責任を問うためではありません」と伝えました。そして、「金曜日の作業を、パソコンを受け取ったところから順に教えてください」と聞きました。</p>
+          <p>導入業者の担当者は、渡された一枚の手順を見ながら、箱から出して、アカウントを設定し、端末管理の仕組みに登録し、画面に「登録済み」と出たのを確かめて、机に置いて帰ったと話しました。担当者が「登録済みと出た後に、何か確かめることは書かれていましたか」と聞くと、「いいえ。いつも別の会社では、登録の後の設定はお客さまのほうでされるので」という答えでした。基準のグループに加える作業は、渡した手順にも、業者のふだんの作業にも入っていなかったのです。</p>
+          <p>最後に、担当者は「渡した手順には、基準のグループに加える作業と、状態が『満たす』になったことを確かめる作業がなかった、ということでよろしいですか」と復唱し、「ほかに、私が聞いておくべきことはありますか」と聞きました。業者の担当者は、「次からは、作業の後に画面の写しを送りましょうか。どの画面を写せばよいか、決めてもらえると助かります」と提案しました。担当者は、この提案を確認表の直し方に加えました（39.4）。</p>
+          <p>月曜日の午後には、国外からの失敗が1件あった社員（39.2）にも話を聞いていました。「パスワードを使い回していませんよね」とは聞かず、「会社のパスワードを、ほかのどこかで使ったことがあるかを、思い出せる範囲で教えてください」と聞きました。社員は、会社のパスワードは会社だけで使っていて、私用のサービスはパスワードマネージャーで別々にしていると答えました。担当者は、答えをそのまま記録し、パスワードの値は聞きませんでした。</p>
+          <p>担当者は、技術以外の力の表の6行目に、「インタビューとヒアリング：目的と問いの一覧を決め、聞く人と書く人を分け、開いた質問から始め、誘導せず、復唱して確かめる」と書きました。</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="summary" aria-labelledby="h-summary">
+      <span class="block__label block__label--left" aria-hidden="true">Summary</span>
+      <div class="block__inner">
+        <div class="summary">
+          <h2 class="summary__title" id="h-summary">この節のまとめ</h2>
+          <ul>
+            <li>記録に残らない事情や手順は、人に聞いて確かめる。要件、業務の影響、評価と監査、委託先の確認、インシデント、相談など、話を聞く場面は多い</li>
+            <li>準備では、目的を一文にし、わかっていることを書き、問いの一覧を作り、相手の立場を考え、聞く人と書く人を分ける</li>
+            <li>開いた質問から始め、具体を聞き、最後に閉じた質問で確かめる。答えを決めつける誘導の質問は避ける</li>
+            <li>聞いたことは復唱して確かめ、記録を相手にも見てもらう。話と記録が違うときは両方を残す</li>
+            <li>目的に関係のない私生活に立ち入らず、不正の疑いがあるときは聞き方を前もって決め、秘密の値は聞かない</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" id="keywords" aria-labelledby="h-keywords">
+      <span class="block__label block__label--right" aria-hidden="true">Keywords</span>
+      <div class="block__inner article-layout">
+        <div class="h2-wrap"><h2 class="article-h2" id="h-keywords">重要語句</h2></div>
+        <div class="article-content">
+          <dl class="terms">
+            <div class="terms__item"><dt>ヒアリング</dt><dd>決めた目的のために、相手に質問して話を聞くこと。この章での呼び方。</dd></div>
+            <div class="terms__item"><dt>インタビュー<small>interview</small></dt><dd>面談の形で話を聞くこと。NISTは評価の方法の一つとして定義している。<span class="terms__ref">→ 第41章で詳しく</span></dd></div>
+            <div class="terms__item"><dt>開いた質問<small>open question</small></dt><dd>相手が自由に話せる質問。始めに使うと、聞く側が知らないことが出てくる。</dd></div>
+            <div class="terms__item"><dt>閉じた質問<small>closed question</small></dt><dd>「はい」「いいえ」や一つの答えで答える質問。最後の確かめに使う。</dd></div>
+            <div class="terms__item"><dt>誘導する質問<small>leading question</small></dt><dd>答えを決めつける質問。相手が本当のことを言いにくくなるため避ける。</dd></div>
+            <div class="terms__item"><dt>復唱</dt><dd>聞いたことを、相手の前で言い直して確かめること。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check" aria-labelledby="h-check">
+      <span class="block__label block__label--left" aria-hidden="true">Check</span>
+      <div class="block__inner">
+        <div class="section-heading"><span class="en">CHECK</span><h2 id="h-check">理解度テスト</h2></div>
+        <div class="quiz">
+          <div class="quiz__intro"><p>選択肢を選ぶと、すぐに答えと解説が表示されます。</p><span class="quiz__score" aria-live="polite"></span></div>
+          <ol class="quiz__list">
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">選択</span>
+              <p class="quiz-item__stem">聞き取りの準備として、本文で挙げたものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="a"><span class="quiz-opt__key">A</span><span>話を聞く人と、記録を書く人を分ける</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="b"><span class="quiz-opt__key">B</span><span>相手に、答えの案を前もって渡しておく</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q1" value="c"><span class="quiz-opt__key">C</span><span>問いは決めずに、その場の流れで聞く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　聞く人が書くと、聞き漏らしや思い込みが入りやすいため、役割を分けます。<a href="#prepare">→ Section 02</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">用語</span>
+              <p class="quiz-item__stem">「金曜日の作業を、最初から順に教えてください」は、どの種類の質問ですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="a"><span class="quiz-opt__key">A</span><span>閉じた質問</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="b"><span class="quiz-opt__key">B</span><span>開いた質問</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q2" value="c"><span class="quiz-opt__key">C</span><span>誘導する質問</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B</b>　相手が自由に話せる開いた質問です。始めに使うと、聞く側が知らないことが出てきます。<a href="#ask">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="b">
+              <span class="quiz-item__type">正誤</span>
+              <p class="quiz-item__stem">聞き取りでは、早く結論を得るために、最初に閉じた質問をいくつか続けて聞くのがよい。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="a"><span class="quiz-opt__key">A</span><span>正しい</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q3" value="b"><span class="quiz-opt__key">B</span><span>誤り</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：B（誤り）</b>　始めに閉じた質問を使うと、相手が「はい」と答えて終わることがあります。開いた質問から始めます。<a href="#ask">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="c">
+              <span class="quiz-item__type">状況判断</span>
+              <p class="quiz-item__stem">社員がパスワードを使い回していないかを確かめたいときの聞き方として、最も適切なものはどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="a"><span class="quiz-opt__key">A</span><span>「パスワードを使い回していませんよね」と聞く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="b"><span class="quiz-opt__key">B</span><span>「念のため、今のパスワードを教えてください」と聞く</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q4" value="c"><span class="quiz-opt__key">C</span><span>「会社のパスワードを、ほかで使ったことがあるかを、思い出せる範囲で教えてください」と聞く</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：C</b>　答えを決めつける誘導の質問を避け、開いた質問にします。秘密の値は聞きません。<a href="#ask">→ Section 03</a></p></details>
+            </li>
+            <li class="quiz-item" data-answer="a">
+              <span class="quiz-item__type">ケース</span>
+              <p class="quiz-item__stem">月曜日の朝の電話でわからなかったことが、火曜日の打ち合わせでわかった主な理由はどれですか。</p>
+              <ul class="quiz-item__choices">
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="a"><span class="quiz-opt__key">A</span><span>閉じた質問ではなく、作業の流れを順に話してもらう開いた質問から聞いた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="b"><span class="quiz-opt__key">B</span><span>業者の担当者を厳しく問い詰めた</span><span class="quiz-opt__mark"></span></label></li>
+                <li><label class="quiz-opt"><input type="radio" name="q5" value="c"><span class="quiz-opt__key">C</span><span>記録を書く人を置かず、一人で集中して聞いた</span><span class="quiz-opt__mark"></span></label></li>
+              </ul>
+              <p class="quiz-item__result" aria-live="polite"></p>
+              <details class="quiz-exp"><summary>解説を見る</summary><p><b>正解：A</b>　「登録しましたか」には正しく「はい」と答えられていました。作業の流れを聞いたことで、手順に割り当ての作業がなかったことがわかりました。<a href="#aoba">→ Section 04</a></p></details>
+            </li>
+          </ol>
+          <button class="quiz__reset" type="button">もう一度解く</button>
+        </div>
+
+        <div class="box box--next">
+          <div class="box__tab">NEXT<span class="ja">この先で学ぶこと</span></div>
+          <div class="box__body">
+            <ul class="dot-list">
+              <li>人の話を記録と照らす：<a href="ch25-07.html">25.7 ログ分析</a></li>
+              <li>要件と業務の影響を聞く：<a href="ch22-01.html">22.1 セキュリティ要件の定義</a>、<a href="ch35-03.html">35.3 BIA</a></li>
+              <li>委託先に聞く：<a href="ch34-02.html">34.2 セキュリティチェックシート</a></li>
+            </ul>
+            <p>次の節では、聞き取りで見つかった直し方も含めて、期限のある仕事を計画どおりに進めるプロジェクト管理を学びます。</p>
+          </div>
+        </div>
+
+        <aside class="sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">参考資料と情報の確認日</h2>
+          <ul>
+            <li>「interview」（NIST Computer Security Resource Center Glossary、2026年12月14日確認、https://csrc.nist.gov/glossary/term/interview）：組織の中の人やグループと話し合い、理解を深め、あいまいな点をはっきりさせ、証拠の在りかを見つける評価の方法としての定義（出典：NIST SP 800-53A Rev. 5、SP 800-137）</li>
+            <li>「SP 800-53A Rev. 5 Assessing Security and Privacy Controls in Information Systems and Organizations」（NIST、2022年1月、2025年8月27日にRelease 5.2.0、https://csrc.nist.gov/pubs/sp/800/53/a/r5/final）：セキュリティとプライバシーの管理策の評価の方法と手順</li>
+            <li>表39-16、表39-17は、この資料で整理したものです。ヒアリングとインタビューの呼び分け、質問の種類の分け方と聞き取りの順番は、この資料での整理です。CASEは、説明のための架空の会社の例です。</li>
+            <li>情報の確認日：2026年12月14日</li>
+          </ul>
+        </aside>
+
+        <nav class="pager" aria-label="前後のページ">
+          <a href="ch39-05.html"><small>PREV</small>39.5 プレゼンテーション</a>
+          <a class="next" href="ch39-07.html"><small>NEXT</small>39.7 プロジェクト管理</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>ITセキュリティ完全ロードマップ</span>
+      <a href="index.html">目次へ戻る</a>
+    </div>
+  </footer>
+  <script src="assets/book.js"></script>
+</body>
+</html>

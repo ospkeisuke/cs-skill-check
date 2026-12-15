@@ -45,7 +45,14 @@
     "35": { status: "open", href: "ch35-index.html" },
     "36": { status: "open", href: "ch36-index.html" },
     "37": { status: "open", href: "ch37-index.html" },
-    "38": { status: "open", href: "ch38-index.html" }
+    "38": { status: "open", href: "ch38-index.html" },
+    "39": { status: "open", href: "ch39-index.html" },
+    "40": { status: "open", href: "ch40-index.html" },
+    "41": { status: "open", href: "ch41-index.html" },
+    "42": { status: "open", href: "ch42-index.html" },
+      "43": { status: "open", href: "ch43-index.html" },
+    "44": { status: "open", href: "ch44-index.html" },
+    "終": { status: "open", href: "ch45-index.html" }
   };
   var STATUS_LABEL = { open: "公開中", test: "テスト版", soon: "準備中" };
 
